@@ -30,14 +30,12 @@ public class RegionServiceImpl implements RegionService {
 
 	@Override
 	public List<Region> getAll() {
-		// TODO Auto-generated method stub
-		return null;
+		return dao.getAllRegions();
 	}
 
 	@Override
 	public Region get(Long id) {
-		// TODO Auto-generated method stub
-		return null;
+		return dao.findRegion(id);
 	}
 
 	@Override

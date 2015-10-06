@@ -1,8 +1,7 @@
-package com.demshin.medpro;
+package com.demshin.medpro.test;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -12,23 +11,25 @@ import org.springframework.test.context.junit4.SpringJUnit4ClassRunner;
 import org.springframework.test.context.web.WebAppConfiguration;
 
 import com.demshin.medpro.configuration.MySQLconfiguration;
-import com.demshin.medpro.entities.Speciality;
-import com.demshin.medpro.service.SpecialityService;
+import com.demshin.medpro.entities.Region;
+import com.demshin.medpro.service.RegionService;
 
 @RunWith(SpringJUnit4ClassRunner.class)
 @WebAppConfiguration
 @ContextConfiguration(classes = MySQLconfiguration.class)
-public class SpecialityServicePersistenceIntegrationTest {
+
+public class RegionServicePersistenceIntegrationTest {
 	
 	@Autowired
-	private SpecialityService service;
+	private RegionService service;
 
-	private Long ID=1L;
-	private String SPEC_NAME="TestSpeciality";
-	
+
 	@Test
 	public final void create() {
-		service.create(new Speciality(SPEC_NAME));
+		Region region1 = new Region(TestConstants.REG_1_NAME);
+		Region region2 = new Region(TestConstants.REG_2_NAME);
+		service.create(region1);
+		service.create(region2);
 	}
 	
 	@Test
@@ -38,12 +39,12 @@ public class SpecialityServicePersistenceIntegrationTest {
 	
 	@Test
 	public final void getById() {
-		assertEquals(SPEC_NAME, service.get(ID).getSpecName());
+		assertEquals(TestConstants.REG_1_NAME, service.get(TestConstants.ID).getRegName());
 	}
 	
-	@Test
-	public final void delete() {
-		assertTrue(service.delete(ID));
-	}
+//	@Test
+//	public final void delete() {
+//		assertTrue(distService.delete(TestConstants.ID));
+//	}
 
 }

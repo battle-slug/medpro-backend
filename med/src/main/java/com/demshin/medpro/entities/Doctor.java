@@ -4,6 +4,7 @@ import java.util.List;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
@@ -27,18 +28,18 @@ public class Doctor {
 	private String lastName;
 
 	@JoinTable(name = "doctors_specialities", joinColumns = @JoinColumn(name = "doctor_id") , inverseJoinColumns = @JoinColumn(name = "specialities_id") )
-	@ManyToMany
+	@ManyToMany(fetch = FetchType.EAGER)
 	private List<Speciality> specialities;
 
 	@ManyToMany(mappedBy = "doctors")
 	private List<Clinic> clinics;
 	
 	@JoinTable(name = "doctors_regions", joinColumns = @JoinColumn(name = "doctor_id") , inverseJoinColumns = @JoinColumn(name = "region_id") )
-	@ManyToMany
+	@ManyToMany(fetch = FetchType.EAGER)
 	private List<Region> regions;
 
 	@JoinTable(name = "doctors_districts", joinColumns = @JoinColumn(name = "doctor_id") , inverseJoinColumns = @JoinColumn(name = "district_id") )
-	@ManyToMany
+	@ManyToMany(fetch = FetchType.EAGER)
 	private List<District> districts;
 
 	public String getFirstName() {
