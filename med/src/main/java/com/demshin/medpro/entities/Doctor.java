@@ -31,7 +31,7 @@ public class Doctor {
 	@ManyToMany(fetch = FetchType.EAGER)
 	private List<Speciality> specialities;
 
-	@ManyToMany(mappedBy = "doctors")
+	@ManyToMany(fetch = FetchType.EAGER, mappedBy = "doctors")
 	private List<Clinic> clinics;
 	
 	@JoinTable(name = "doctors_regions", joinColumns = @JoinColumn(name = "doctor_id") , inverseJoinColumns = @JoinColumn(name = "region_id") )

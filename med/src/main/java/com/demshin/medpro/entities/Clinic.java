@@ -4,6 +4,7 @@ import java.util.List;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
@@ -62,19 +63,19 @@ public class Clinic {
 
 	
 	@JoinTable(name = "doctors_clinics", joinColumns = @JoinColumn(name = "clinic_id") , inverseJoinColumns = @JoinColumn(name = "doctor_id") )
-	@ManyToMany
+	@ManyToMany(fetch = FetchType.EAGER)
 	private List<Doctor> doctors;
 
 	@JoinTable(name = "clinics_districts", joinColumns = @JoinColumn(name = "clinic_id") , inverseJoinColumns = @JoinColumn(name = "district_id") )
-	@ManyToMany
+	@ManyToMany(fetch = FetchType.EAGER)
 	private List<District> districts;
 
 	@JoinTable(name = "clinics_regions", joinColumns = @JoinColumn(name = "clinic_id") , inverseJoinColumns = @JoinColumn(name = "region_id") )
-	@ManyToMany
+	@ManyToMany(fetch = FetchType.EAGER)
 	private List<Region> regions;
 	
 	@JoinTable(name = "clinics_specialities", joinColumns = @JoinColumn(name = "clinic_id") , inverseJoinColumns = @JoinColumn(name = "specialities_id") )
-	@ManyToMany
+	@ManyToMany(fetch = FetchType.EAGER)
 	private List<Speciality> specialities;
 
 	public Long getClinic_id() {
@@ -211,6 +212,14 @@ public class Clinic {
 
 	public void setRegions(List<Region> regions) {
 		this.regions = regions;
+	}
+
+	public List<Speciality> getSpecialities() {
+		return specialities;
+	}
+
+	public void setSpecialities(List<Speciality> specialities) {
+		this.specialities = specialities;
 	}
 
 }

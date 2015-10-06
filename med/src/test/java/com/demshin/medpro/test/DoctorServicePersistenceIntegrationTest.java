@@ -1,7 +1,6 @@
 package com.demshin.medpro.test;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -32,13 +31,13 @@ public class DoctorServicePersistenceIntegrationTest {
 	private DoctorService service;
 
 	@Autowired
-	DistrictService distService;
+	private DistrictService distService;
 
 	@Autowired
-	RegionService regService;
+	private RegionService regService;
 
 	@Autowired
-	SpecialityService specService;
+	private SpecialityService specService;
 
 	@Test
 	public final void create() {
@@ -68,9 +67,9 @@ public class DoctorServicePersistenceIntegrationTest {
 		assertEquals(TestConstants.DOC_FIRST_NAME, service.get(TestConstants.ID).getFirstName());
 	}
 
-	// @Test
-	// public final void delete() {
-	// assertTrue(service.delete(TestConstants.ID));
-	// }
+	 @Test
+	 public final void delete() {
+	 assertTrue(service.delete(TestConstants.ID));
+	 }
 
 }

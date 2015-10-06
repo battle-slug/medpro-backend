@@ -2,6 +2,7 @@ package com.demshin.medpro.test;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -37,9 +38,9 @@ public class SpecialityServicePersistenceIntegrationTest {
 		assertEquals(TestConstants.SPEC_NAME, service.get(TestConstants.ID).getSpecName());
 	}
 
-	// @Test
-	// public final void delete() {
-	// assertTrue(service.delete(TestConstants.ID));
-	// }
+	 @Test
+	 public final void delete() {
+	 assertTrue(service.delete(TestConstants.ID));
+	 }
 
 }

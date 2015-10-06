@@ -2,6 +2,7 @@ package com.demshin.medpro.test;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -42,9 +43,9 @@ public class RegionServicePersistenceIntegrationTest {
 		assertEquals(TestConstants.REG_1_NAME, service.get(TestConstants.ID).getRegName());
 	}
 	
-//	@Test
-//	public final void delete() {
-//		assertTrue(distService.delete(TestConstants.ID));
-//	}
+	@Test
+	public final void delete() {
+		assertTrue(service.delete(TestConstants.ID));
+	}
 
 }

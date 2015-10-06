@@ -1,15 +1,10 @@
 package com.demshin.medpro.entities;
 
-import java.util.List;
-
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
-import javax.persistence.JoinColumn;
-import javax.persistence.JoinTable;
-import javax.persistence.ManyToMany;
 import javax.persistence.Table;
 
 @Entity
@@ -23,26 +18,26 @@ public class Region {
 
 	@Column(name = "regname", length = 50, nullable = false)
 	private String regName;
-	
-//    @JoinColumn(name="district_id")
-//	@ManyToOne
-//	private District district;
-    
-    @JoinTable(
-	        name = "doctors_regions",joinColumns = @JoinColumn(name = "region_id"),
-	    	        inverseJoinColumns = @JoinColumn(name = "doctor_id")
-	)
-    
-	@ManyToMany
-	private List<Doctor> doctors;
-	
+
+	// @JoinColumn(name="district_id")
+	// @ManyToOne
+	// private District district;
+
+	// @JoinTable(
+	// name = "doctors_regions",joinColumns = @JoinColumn(name = "region_id"),
+	// inverseJoinColumns = @JoinColumn(name = "doctor_id")
+	// )
+	//
+	// @ManyToMany
+	// private List<Doctor> doctors;
+
 	public Region() {
 		super();
 		// TODO Auto-generated constructor stub
 	}
 
 	public Region(String regName) {
-		this.regName=regName;
+		this.regName = regName;
 	}
 
 	public String getRegName() {
@@ -61,21 +56,20 @@ public class Region {
 		this.region_id = region_id;
 	}
 
-//	public District getDistrict() {
-//		return district;
-//	}
-//
-//	public void setDistrict(District district) {
-//		this.district = district;
-//	}
+	// public District getDistrict() {
+	// return district;
+	// }
+	//
+	// public void setDistrict(District district) {
+	// this.district = district;
+	// }
 
-	public List<Doctor> getDoctors() {
-		return doctors;
-	}
+	// public List<Doctor> getDoctors() {
+	// return doctors;
+	// }
+	//
+	// public void setDoctors(List<Doctor> doctors) {
+	// this.doctors = doctors;
+	// }
 
-	public void setDoctors(List<Doctor> doctors) {
-		this.doctors = doctors;
-	}
-	
-	
 }

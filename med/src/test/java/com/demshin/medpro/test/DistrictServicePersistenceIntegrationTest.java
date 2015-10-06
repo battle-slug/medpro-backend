@@ -2,6 +2,7 @@ package com.demshin.medpro.test;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -51,9 +52,9 @@ public class DistrictServicePersistenceIntegrationTest {
 		assertEquals(TestConstants.DIST_NAME, distService.get(TestConstants.ID).getDistName());
 	}
 
-	// @Test
-	// public final void delete() {
-	// assertTrue(distService.delete(TestConstants.ID));
-	// }
+	 @Test
+	 public final void delete() {
+	 assertTrue(distService.delete(TestConstants.ID));
+	 }
 
 }
