@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<beans:beans 
-	xmlns:mvc="http://www.springframework.org/schema/mvc" xmlns:p="http://www.springframework.org/schema/p"
-	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+<beans:beans xmlns:mvc="http://www.springframework.org/schema/mvc"
+	xmlns:p="http://www.springframework.org/schema/p" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	xmlns:beans="http://www.springframework.org/schema/beans" xmlns:tx="http://www.springframework.org/schema/tx"
 	xmlns:context="http://www.springframework.org/schema/context"
 	xmlns:task="http://www.springframework.org/schema/task"
@@ -22,53 +21,9 @@
 	<!-- Enables the Spring MVC @Controller programming model -->
 	<mvc:annotation-driven />
 
-	<!-- <context:component-scan base-package="com.demshin" /> -->
-	
 	<beans:bean
 		class="org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor" />
 
-<!-- <beans:bean id="entityManagerFactory"
-		class="org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean">
-		<beans:property name="persistenceXmlLocation" value="classpath:/META-INF/persistence.xml"/>
-		<beans:property name="dataSource" ref="dataSource" />
-
-		<beans:property name="jpaVendorAdapter">
-			<beans:bean
-				class="org.springframework.orm.jpa.vendor.HibernateJpaVendorAdapter">
-				<beans:property name="database" value="MYSQL" />
-				<beans:property name="showSql" value="true" />
-			</beans:bean>
-		</beans:property>
-		
-	</beans:bean>
-
- <beans:bean id="dataSource" class="com.zaxxer.hikari.HikariDataSource"  destroy-method="close">
-	     			<beans:property name="dataSourceClassName" value="com.mysql.jdbc.jdbc2.optional.MysqlDataSource"/>
-					<beans:property name="maximumPoolSize" value="5" />
-			        <beans:property name="maxLifetime" value="30000" />
-			        <beans:property name="idleTimeout" value="30000" />
-					<beans:property name="dataSourceProperties">
-					          <beans:props>
-					              <beans:prop key="url">jdbc:mysql://192.168.56.101:3306/medpro</beans:prop>
-					              <beans:prop key="user">medprouser</beans:prop>
-					              <beans:prop key="password">medprouser</beans:prop>
-							       <beans:prop key="prepStmtCacheSize">250</beans:prop>
-							       <beans:prop key="prepStmtCacheSqlLimit">2048</beans:prop>
-					               <beans:prop key="cachePrepStmts">true</beans:prop>
-							       <beans:prop key="useServerPrepStmts">true</beans:prop>
-					          </beans:props>
-					</beans:property>
-	</beans:bean> -->
-
-
-<!-- 	<beans:bean id="transactionManager"
-		class="org.springframework.orm.jpa.JpaTransactionManager">
-		<beans:property name="entityManagerFactory" ref="entityManagerFactory" />
-	</beans:bean> -->
-	
-
-
-<!-- 	<tx:annotation-driven transaction-manager="transactionManager" /> -->
-    <task:annotation-driven/>
+	<task:annotation-driven />
 
 </beans:beans>

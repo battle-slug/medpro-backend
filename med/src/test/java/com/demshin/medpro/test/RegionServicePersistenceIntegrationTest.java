@@ -43,7 +43,7 @@ public class RegionServicePersistenceIntegrationTest {
 		assertEquals(TestConstants.REG_1_NAME, service.get(TestConstants.ID).getRegName());
 	}
 	
-	@Test
+//	@Test
 	public final void delete() {
 		assertTrue(service.delete(TestConstants.ID));
 	}

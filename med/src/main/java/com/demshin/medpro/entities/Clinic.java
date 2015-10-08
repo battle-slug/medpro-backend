@@ -16,6 +16,8 @@ import javax.persistence.Table;
 @Entity
 @Table(name = "clinics")
 public class Clinic {
+	
+//	TODO make parent class for Clinic and Doctor
 
 	@Id
 	@Column(name = "clinic_id")

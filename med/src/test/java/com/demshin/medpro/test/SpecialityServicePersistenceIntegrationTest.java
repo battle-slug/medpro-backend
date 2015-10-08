@@ -38,7 +38,7 @@ public class SpecialityServicePersistenceIntegrationTest {
 		assertEquals(TestConstants.SPEC_NAME, service.get(TestConstants.ID).getSpecName());
 	}
 
-	 @Test
+//	 @Test
 	 public final void delete() {
 	 assertTrue(service.delete(TestConstants.ID));
 	 }

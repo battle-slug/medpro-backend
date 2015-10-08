@@ -1,6 +1,8 @@
 package com.demshin.medpro.test;
 
-import static org.junit.Assert.*;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -28,7 +30,7 @@ import com.demshin.medpro.service.SpecialityService;
 public class DoctorServicePersistenceIntegrationTest {
 
 	@Autowired
-	private DoctorService service;
+	private DoctorService docService;
 
 	@Autowired
 	private DistrictService distService;
@@ -52,24 +54,34 @@ public class DoctorServicePersistenceIntegrationTest {
 		doctor.setDistricts(districts);
 		doctor.setRegions(tempRegs);
 		doctor.setSpecialities(specs);
-		service.create(doctor);
+		docService.create(doctor);
 	}
 
 	@Test
 	public final void getAll() {
-		List<Doctor> doctors = service.getAll();
+		List<Doctor> doctors = docService.getAll();
 		assertEquals(TestConstants.DOC_FIRST_NAME, doctors.get(0).getFirstName());
 		assertFalse(doctors.get(0).getRegions().isEmpty());
 	}
 
 	@Test
 	public final void getById() {
-		assertEquals(TestConstants.DOC_FIRST_NAME, service.get(TestConstants.ID).getFirstName());
+		assertEquals(TestConstants.DOC_FIRST_NAME, docService.get(TestConstants.ID).getFirstName());
 	}
 
-	 @Test
+//	 @Test
 	 public final void delete() {
-	 assertTrue(service.delete(TestConstants.ID));
+	 assertTrue(docService.delete(TestConstants.ID));
+	 }
+	 
+	 @Test
+	 public final void getByRegion() {
+		 List<Doctor> doctors = docService.getDoctorsByFilter(TestConstants.ID, null);
+		 assertTrue(doctors.size() == 1);
+		 assertEquals(TestConstants.ID, doctors.get(0).getDoctor_id());
+//		 List<Doctor> doctors1 = docService.getDoctorsByRegion(TestConstants.ID-1);
+//		 assertTrue(doctors1.size() == 1);
+//		 assertFalse(doctors1.get(0).getDoctor_id().equals(TestConstants.ID));
 	 }
 
 }

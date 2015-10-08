@@ -78,6 +78,7 @@ public class MySQLconfiguration {
 	      properties.setProperty("hibernate.hbm2ddl.auto", "update");
 	      properties.setProperty("hibernate.dialect", "org.hibernate.dialect.MySQLInnoDBDialect");
 	      properties.setProperty("hibernate.archive.autodetection", "class");
+	      properties.setProperty("hibernate.show_sql", "true");
 	      return properties;
 	   }
 	

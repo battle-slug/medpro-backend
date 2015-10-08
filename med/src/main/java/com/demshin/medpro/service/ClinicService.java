@@ -16,4 +16,5 @@ public interface ClinicService {
 
 	public void edit(Clinic clinic);
 
+	public List<Clinic> getClinicsByFilter(Long region_id, Long speciality_id);
 }

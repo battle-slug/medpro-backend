@@ -13,5 +13,9 @@ public interface DoctorService {
 
 	public boolean delete(Long id);
 
-	public Doctor edit(Doctor doctor);
+	public Doctor edit(Doctor doctor); 
+	
+	public List<Doctor> getDoctorsByFilter(Long region_id, Long speciality_id);
+	
+	public List<Doctor> getDoctorsByDistrict(Long district_id);
 }

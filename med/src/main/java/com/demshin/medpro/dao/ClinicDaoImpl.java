@@ -44,4 +44,36 @@ public class ClinicDaoImpl implements ClinicDao {
 		return query.getResultList();
 	}
 
+	@Override
+	public List<Clinic> getClinicsByRegion(Long region_id) {
+		TypedQuery<Clinic> query = entityManager
+				.createQuery("select d from Clinic d join d.regions r where r.region_id=:region_id", Clinic.class);
+		query.setParameter("region_id", region_id);
+		return query.getResultList();
+	}
+
+	@Override
+	public List<Clinic> getClinicsBySpeciality(Long speciality_id) {
+		TypedQuery<Clinic> query = entityManager.createQuery(
+				"select d from Clinic d join d.specialities s where s.speciality_id=:speciality_id", Clinic.class);
+		query.setParameter("speciality_id", speciality_id);
+		return query.getResultList();
+	}
+
+	@Override
+	public List<Clinic> getClinicsByRegionAndSpeciality(Long region_id, Long speciality_id) {
+		TypedQuery<Clinic> query = entityManager.createQuery(
+				"select d from Clinic d join d.regions r join d.specialities s where r.region_id=:region_id and s.speciality_id=:speciality_id",
+				Clinic.class);
+		query.setParameter("region_id", region_id);
+		query.setParameter("speciality_id", speciality_id);
+		return query.getResultList();
+	}
+
+	@Override
+	public List<Clinic> getClinicsByDistricts(Long district_id) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
 }

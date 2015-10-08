@@ -17,7 +17,7 @@ public class DoctorDaoImpl implements DoctorDao {
 
 	@PersistenceContext
 	EntityManager entityManager;
-	
+
 	public DoctorDaoImpl() {
 		super();
 		// TODO Auto-generated constructor stub
@@ -57,6 +57,48 @@ public class DoctorDaoImpl implements DoctorDao {
 
 	public void setEntityManager(EntityManager entityManager) {
 		this.entityManager = entityManager;
+	}
+
+	@Override
+	public List<Doctor> getDoctorsByRegion(Long region_id) {
+		// CriteriaBuilder cb = entityManager.getCriteriaBuilder();
+		// CriteriaQuery<Doctor> criteria = cb.createQuery(Doctor.class);
+		// Root<Doctor> doctorRoot = criteria.from(Doctor.class);
+		// Join regionJoin = doctorRoot.join("regions");
+		// Predicate predicate =
+		// cb.equal(doctorRoot.join("regions").get("region_id"), region_id);
+		// criteria.where(predicate);
+		// Query query = entityManager.createQuery(criteria);
+		// return query.getResultList();
+
+		TypedQuery<Doctor> query = entityManager
+				.createQuery("select d from Doctor d join d.regions r where r.region_id=:region_id", Doctor.class);
+		query.setParameter("region_id", region_id);
+		return query.getResultList();
+	}
+
+	@Override
+	public List<Doctor> getDoctorsByDistricts(Long district_id) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public List<Doctor> getDoctorsBySpeciality(Long speciality_id) {
+		TypedQuery<Doctor> query = entityManager.createQuery(
+				"select d from Doctor d join d.specialities s where s.speciality_id=:speciality_id", Doctor.class);
+		query.setParameter("speciality_id", speciality_id);
+		return query.getResultList();
+	}
+
+	@Override
+	public List<Doctor> getDoctorsByRegionAndSpeciality(Long region_id, Long speciality_id) {
+		TypedQuery<Doctor> query = entityManager.createQuery(
+				"select d from Doctor d join d.regions r join d.specialities s where r.region_id=:region_id and s.speciality_id=:speciality_id",
+				Doctor.class);
+		query.setParameter("region_id", region_id);
+		query.setParameter("speciality_id", speciality_id);
+		return query.getResultList();
 	}
 
 }

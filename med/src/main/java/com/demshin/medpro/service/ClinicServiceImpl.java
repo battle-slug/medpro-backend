@@ -15,7 +15,7 @@ public class ClinicServiceImpl implements ClinicService {
 
 	@Autowired
 	ClinicDao dao;
-	
+
 	public ClinicServiceImpl() {
 		super();
 		// TODO Auto-generated constructor stub
@@ -23,7 +23,7 @@ public class ClinicServiceImpl implements ClinicService {
 
 	@Override
 	public void create(Clinic clinic) {
-dao.saveClinic(clinic);
+		dao.saveClinic(clinic);
 	}
 
 	@Override
@@ -49,6 +49,19 @@ dao.saveClinic(clinic);
 	@Override
 	public void edit(Clinic clinic) {
 		dao.editClinic(clinic);
+	}
+// TODO Refactor using generics
+	@Override 
+	public List<Clinic> getClinicsByFilter(Long region_id, Long speciality_id) {
+		List<Clinic> clinics = null;
+		if (region_id != null && speciality_id != null) {
+			clinics = dao.getClinicsByRegionAndSpeciality(region_id, speciality_id);
+		} else if (region_id != null && speciality_id == null) {
+			clinics = dao.getClinicsByRegion(region_id);
+		} else if (region_id == null && speciality_id != null) {
+			clinics = dao.getClinicsBySpeciality(speciality_id);
+		}
+		return clinics;
 	}
 
 }
