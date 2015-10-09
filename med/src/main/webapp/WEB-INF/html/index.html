@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org" lang="en">
+
+<head>
+<meta charset="UTF-8" />
+<title th:text="#{home.title}">MedPro</title>
+<link rel="stylesheet" th:href="@{/spring/resources/css/styles.css}"
+	type="text/css" media="screen" />
+<script th:src="@{/spring/resources/js/functions.js}"
+	type="text/javascript"></script>
+<script th:src="@{/spring/resources/js/jquery-min-1.9.1.js}"
+	type="text/javascript"></script>
+</head>
+
+<body>
+
+<h1 th:text="#{quantityclinics}">TestClinics</h1>
+<h1 th:text="#{quantitydoctors}">TestDoctors</h1>
+<h1 th:text="#{quantityappointments}">TestAppointments</h1>
+
+
+	<label for="speciality_select" th:text="#{speciality.label}">Test
+		select:</label>
+	<select name="speciality_select" id="speciality_select">
+		<option th:each="speciality: ${specialities}"
+			th:value="${speciality.speciality_id}"
+			th:text="${speciality.specName}">Audi</option>
+	</select>
+	<label for="region_select" th:text="#{region.label}">Test
+		select:</label>
+	<select name="region_select" id="region_select">
+		<optgroup th:each="district: ${districts}"
+			th:label="${district.distName}">
+			<option th:each="region: ${district.regions}"
+				th:value="${region.region_id}" th:text="${region.regName}">Volvo</option>
+		</optgroup>
+	</select>
+
+
+
+</body>
+</html>

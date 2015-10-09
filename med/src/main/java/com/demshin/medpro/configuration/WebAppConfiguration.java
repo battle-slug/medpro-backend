@@ -42,14 +42,14 @@ public class WebAppConfiguration extends WebMvcConfigurerAdapter {
 	public ThymeleafViewResolver viewResolver() {
 		ThymeleafViewResolver viewResolver = new ThymeleafViewResolver();
 		viewResolver.setTemplateEngine(templateEngine());
-		return viewResolver;
+		return viewResolver; 
 	}
 	
 	@Bean
     @Description("Spring message resolver")
     public ResourceBundleMessageSource messageSource() {  
         ResourceBundleMessageSource messageSource = new ResourceBundleMessageSource();  
-        messageSource.setBasename("i18n/messages");  
+        messageSource.setBasename("/WEB-INF/local/messages");  
         return messageSource;  
     }
 	

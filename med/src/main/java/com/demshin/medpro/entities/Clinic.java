@@ -62,6 +62,9 @@ public class Clinic {
 
 	@Column(name = "schedule")
 	private String schedule;
+	
+	@Column(name="image")
+	private String image;
 
 	
 	@JoinTable(name = "doctors_clinics", joinColumns = @JoinColumn(name = "clinic_id") , inverseJoinColumns = @JoinColumn(name = "doctor_id") )

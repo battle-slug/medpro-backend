@@ -26,6 +26,9 @@ public class Doctor {
 
 	@Column(name = "lastname", length = 50, nullable = false)
 	private String lastName;
+	
+	@Column(name="image")
+	private String image;
 
 	@JoinTable(name = "doctors_specialities", joinColumns = @JoinColumn(name = "doctor_id") , inverseJoinColumns = @JoinColumn(name = "specialities_id") )
 	@ManyToMany(fetch = FetchType.EAGER)
