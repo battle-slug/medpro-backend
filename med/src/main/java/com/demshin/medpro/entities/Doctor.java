@@ -63,6 +63,7 @@ public class Doctor {
 	private List<Speciality> specialities;
 
 //	@JoinTable(name = "doctors_clinics", joinColumns = @JoinColumn(name = "doctor_id") , inverseJoinColumns = @JoinColumn(name = "clinic_id") )
+//	@ManyToMany(fetch = FetchType.LAZY)
 //	private List<Clinic> clinics;
 	
 	@JoinTable(name = "doctors_regions", joinColumns = @JoinColumn(name = "doctor_id") , inverseJoinColumns = @JoinColumn(name = "region_id") )

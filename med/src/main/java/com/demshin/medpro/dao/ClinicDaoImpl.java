@@ -37,7 +37,9 @@ public class ClinicDaoImpl implements ClinicDao {
 	@Override
 	public Clinic findClinic(Long id) {
 		Clinic clinic = entityManager.find(Clinic.class, id);
-		Hibernate.initialize(clinic.getDoctors());
+		if (clinic != null) {
+			Hibernate.initialize(clinic.getDoctors());
+		}
 		return clinic;
 	}
 
