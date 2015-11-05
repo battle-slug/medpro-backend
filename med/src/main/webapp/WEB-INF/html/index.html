@@ -1,44 +1,110 @@
 <!DOCTYPE html>
-
 <html xmlns="http://www.w3.org/1999/xhtml"
 	xmlns:th="http://www.thymeleaf.org" lang="en">
-
 <head>
-<meta charset="UTF-8" />
-<title th:text="#{home.title}">MedPro</title>
-<link rel="stylesheet" th:href="@{/spring/resources/css/styles.css}"
-	type="text/css" media="screen" />
-<script th:src="@{/spring/resources/js/functions.js}"
-	type="text/javascript"></script>
-<script th:src="@{/spring/resources/js/jquery-min-1.9.1.js}"
-	type="text/javascript"></script>
+
+<link rel="stylesheet" type="text/css" media="all"
+	th:href="@{/resources/css/style.css}" />
+
+<link rel="stylesheet" type="text/css"
+	th:href="@{/resources/css/reset.css}"/>
+<link rel="stylesheet" type="text/css"
+	th:href="@{/resources/css/fonts/Korolev/stylesheet.css}"/>
+<link rel="stylesheet" type="text/css"
+	th:href="@{/resources/css/fonts/Korolev_Condensed/stylesheet.css}"/>
+<link rel="stylesheet" type="text/css"
+	th:href="@{/resources/css/fonts/Korolev_Compressed/stylesheet.css}"/>
+<link rel="stylesheet" type="text/css"
+	th:href="@{/resources/css/index.css}"/>
+
+<link rel="stylesheet" type="text/css" href="../resources/css/reset.css"/>
+<link rel="stylesheet" type="text/css"
+	href="../resources/css/fonts/Korolev/stylesheet.css"/>
+<link rel="stylesheet" type="text/css"
+	href="../resources/css/fonts/Korolev_Condensed/stylesheet.css"/>
+<link rel="stylesheet" type="text/css"
+	href="../resources/css/fonts/Korolev_Compressed/stylesheet.css"/>
+<link rel="stylesheet" type="text/css" href="../resources/css/index.css"/>
+
+<link rel="stylesheet"
+	href="http://code.jquery.com/ui/1.11.4/themes/smoothness/jquery-ui.css"/>
+
+<script src="http://code.jquery.com/jquery-1.10.2.js"></script>
+<script src="http://code.jquery.com/ui/1.11.4/jquery-ui.js"></script>
+
+<title th:text="#{home.title}">Test</title>
+<meta charset="utf-8"/>
+<script>
+	$(document).ready(function() {
+	});
+</script>
 </head>
-
 <body>
+	<div id="container">
+		<div id="top-counters">
+			<div class="counter">
+				<div class="count">5342</div>
+				<div class="title" th:text="#{quantityappointments}">marcaçoes
+					por dia</div>
+			</div>
+			<div class="counter">
+				<div class="count">4600</div>
+				<div class="title" th:text="#{quantityclinics}">clinicas em
+					base</div>
+			</div>
+			<div class="counter">
+				<div class="count">12863</div>
+				<div class="title" th:text="#{quantitydoctors}">especialistas
+					em base</div>
+			</div>
+			<div class="counter">
+				<div class="count">50690</div>
+				<div class="title" th:text="#{quantityreviews}">avaliaçoes</div>
+			</div>
+		</div>
 
-<h1 th:text="#{quantityclinics}">TestClinics</h1>
-<h1 th:text="#{quantitydoctors}">TestDoctors</h1>
-<h1 th:text="#{quantityappointments}">TestAppointments</h1>
+		<div id="top-menu">
+			<div id="search">
+				<div id="especialidade-container">
+					<label for="especialidade" th:text="#{speciality.label}">Especialidade:
+					</label> <select name="especialidade" id="especialidade">
+						<option th:each="speciality: ${specialities}"
+							th:value="${speciality.speciality_id}"
+							th:text="${speciality.specName}"
+							th:unless="${#lists.isEmpty(specialities)}">DefSpec0</option>
+						<option th:remove="all">DefSpec1</option>
+						<option th:remove="all">DefSpec2</option>
+						<option th:remove="all">DefSpec3</option>
+						<option th:remove="all">DefSpec4</option>
+					</select>
+				</div>
 
+				<div id="location-container">
+					<label for="location" th:text="#{region.label}">Localização:
+					</label> <select name="location" id="location">
+						<optgroup th:each="district: ${districts}" label="testDist"
+							th:label="${district.distName}">
+							<option th:each="region: ${district.regions}"
+								th:value="${region.region_id}" th:text="${region.regName}">TestReg</option>
+						</optgroup>
+						<optgroup th:remove="all" label="BAdfa;f"></optgroup>
+						<optgroup th:remove="all" label="bEja"></optgroup>
+						<optgroup th:remove="all" label="Braga">
+							<option>Amares</option>
+							<option>Barcelos</option>
+							<option>Braga</option>
+							<option>Cabeceiras de Basto</option>
+							<option>Celorico de Basto</option>
+						</optgroup>
+					</select>
+				</div>
 
-	<label for="speciality_select" th:text="#{speciality.label}">Test
-		select:</label>
-	<select name="speciality_select" id="speciality_select">
-		<option th:each="speciality: ${specialities}"
-			th:value="${speciality.speciality_id}"
-			th:text="${speciality.specName}">Audi</option>
-	</select>
-	<label for="region_select" th:text="#{region.label}">Test
-		select:</label>
-	<select name="region_select" id="region_select">
-		<optgroup th:each="district: ${districts}"
-			th:label="${district.distName}">
-			<option th:each="region: ${district.regions}"
-				th:value="${region.region_id}" th:text="${region.regName}">Volvo</option>
-		</optgroup>
-	</select>
+				<button id="pesquisar" th:text="#{search.button}">Pesquisar</button>
+			</div>
+		</div>
 
-
-
+		<img id="index-logo" th:src="@{/resources/images/logo.png}"
+			src="../resources/images/logo.png"/>
+	</div>
 </body>
 </html>

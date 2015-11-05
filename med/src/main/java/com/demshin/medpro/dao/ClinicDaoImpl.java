@@ -6,6 +6,7 @@ import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;
 import javax.persistence.TypedQuery;
 
+import org.hibernate.Hibernate;
 import org.springframework.stereotype.Repository;
 
 import com.demshin.medpro.entities.Clinic;
@@ -35,7 +36,9 @@ public class ClinicDaoImpl implements ClinicDao {
 
 	@Override
 	public Clinic findClinic(Long id) {
-		return entityManager.find(Clinic.class, id);
+		Clinic clinic = entityManager.find(Clinic.class, id);
+		Hibernate.initialize(clinic.getDoctors());
+		return clinic;
 	}
 
 	@Override

@@ -16,8 +16,8 @@ import javax.persistence.Table;
 @Entity
 @Table(name = "clinics")
 public class Clinic {
-	
-//	TODO make parent class for Clinic and Doctor
+
+	// TODO make parent class for Clinic and Doctor
 
 	@Id
 	@Column(name = "clinic_id")
@@ -62,25 +62,53 @@ public class Clinic {
 
 	@Column(name = "schedule")
 	private String schedule;
-	
-	@Column(name="image")
+
+	@Column(name = "image")
 	private String image;
 
+	@Column(name = "description")
+	private String description;
 	
+	public String getRating() {
+		return rating;
+	}
+
+	public void setRating(String rating) {
+		this.rating = rating;
+	}
+
+	@Column(name = "rating")
+	private String rating;
+
+	// @OneToMany(fetch=FetchType.EAGER, cascade = CascadeType.ALL)
+	// @JoinTable( name="clinics_ratings",
+	// joinColumns=@JoinColumn(name="clinic_id"),
+	// inverseJoinColumns=@JoinColumn(name="rating_id"))
+	// private List<Rating> ratings;
+
+	public String getDescription() {
+		return description;
+	}
+
+	public void setDescription(String description) {
+		this.description = description;
+	}
+
 	@JoinTable(name = "doctors_clinics", joinColumns = @JoinColumn(name = "clinic_id") , inverseJoinColumns = @JoinColumn(name = "doctor_id") )
-	@ManyToMany(fetch = FetchType.EAGER)
+	@ManyToMany(fetch = FetchType.LAZY)
 	private List<Doctor> doctors;
 
-	@JoinTable(name = "clinics_districts", joinColumns = @JoinColumn(name = "clinic_id") , inverseJoinColumns = @JoinColumn(name = "district_id") )
-	@ManyToMany(fetch = FetchType.EAGER)
-	private List<District> districts;
+	// @JoinTable(name = "clinics_districts", joinColumns = @JoinColumn(name =
+	// "clinic_id") , inverseJoinColumns = @JoinColumn(name = "district_id") )
+	// @ManyToMany(fetch = FetchType.EAGER)
+	// private List<District> districts;
 
 	@JoinTable(name = "clinics_regions", joinColumns = @JoinColumn(name = "clinic_id") , inverseJoinColumns = @JoinColumn(name = "region_id") )
-	@ManyToMany(fetch = FetchType.EAGER)
+	@ManyToMany(fetch = FetchType.LAZY)
 	private List<Region> regions;
-	
+
 	@JoinTable(name = "clinics_specialities", joinColumns = @JoinColumn(name = "clinic_id") , inverseJoinColumns = @JoinColumn(name = "specialities_id") )
-	@ManyToMany(fetch = FetchType.EAGER)
+	@ManyToMany(fetch = FetchType.LAZY)
 	private List<Speciality> specialities;
 
 	public Long getClinic_id() {
@@ -203,13 +231,13 @@ public class Clinic {
 		this.doctors = doctors;
 	}
 
-	public List<District> getDistricts() {
-		return districts;
-	}
-
-	public void setDistricts(List<District> districts) {
-		this.districts = districts;
-	}
+	// public List<District> getDistricts() {
+	// return districts;
+	// }
+	//
+	// public void setDistricts(List<District> districts) {
+	// this.districts = districts;
+	// }
 
 	public List<Region> getRegions() {
 		return regions;
@@ -226,5 +254,21 @@ public class Clinic {
 	public void setSpecialities(List<Speciality> specialities) {
 		this.specialities = specialities;
 	}
+
+	public String getImage() {
+		return image;
+	}
+
+	public void setImage(String image) {
+		this.image = image;
+	}
+
+	// public List<Rating> getRatings() {
+	// return ratings;
+	// }
+	//
+	// public void setRatings(List<Rating> ratings) {
+	// this.ratings = ratings;
+	// }
 
 }

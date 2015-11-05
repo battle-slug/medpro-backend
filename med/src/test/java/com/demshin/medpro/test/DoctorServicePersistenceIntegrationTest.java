@@ -15,11 +15,9 @@ import org.springframework.test.context.junit4.SpringJUnit4ClassRunner;
 import org.springframework.test.context.web.WebAppConfiguration;
 
 import com.demshin.medpro.configuration.MySQLconfiguration;
-import com.demshin.medpro.entities.District;
 import com.demshin.medpro.entities.Doctor;
 import com.demshin.medpro.entities.Region;
 import com.demshin.medpro.entities.Speciality;
-import com.demshin.medpro.service.DistrictService;
 import com.demshin.medpro.service.DoctorService;
 import com.demshin.medpro.service.RegionService;
 import com.demshin.medpro.service.SpecialityService;
@@ -33,9 +31,6 @@ public class DoctorServicePersistenceIntegrationTest {
 	private DoctorService docService;
 
 	@Autowired
-	private DistrictService distService;
-
-	@Autowired
 	private RegionService regService;
 
 	@Autowired
@@ -43,7 +38,6 @@ public class DoctorServicePersistenceIntegrationTest {
 
 	@Test
 	public final void create() {
-		List<District> districts = distService.getAll();
 		List<Region> regions = regService.getAll();
 		List<Speciality> specs = specService.getAll();
 		Doctor doctor = new Doctor();
@@ -51,7 +45,6 @@ public class DoctorServicePersistenceIntegrationTest {
 		doctor.setLastName(TestConstants.DOC_LAST_NAME);
 		List<Region> tempRegs = new ArrayList<Region>();
 		tempRegs.add(regions.get(0));
-		doctor.setDistricts(districts);
 		doctor.setRegions(tempRegs);
 		doctor.setSpecialities(specs);
 		docService.create(doctor);

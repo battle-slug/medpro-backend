@@ -27,23 +27,51 @@ public class Doctor {
 	@Column(name = "lastname", length = 50, nullable = false)
 	private String lastName;
 	
+	@Column(name = "experience")
+	private int experience;
+	
 	@Column(name="image")
 	private String image;
+	
+	@Column(name = "rating")
+	private String rating;
+	
+//	@OneToMany(fetch=FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval=true)
+//	@JoinTable( name="doctors_ratings", 
+//    joinColumns=@JoinColumn(name="doctor_id"), 
+//    inverseJoinColumns=@JoinColumn(name="rating_id"))
+//	private List<Rating> ratings;
+
+	public int getExperience() {
+		return experience;
+	}
+
+	public void setExperience(int experience) {
+		this.experience = experience;
+	}
+
+	public String getRating() {
+		return rating;
+	}
+
+	public void setRating(String rating) {
+		this.rating = rating;
+	}
 
 	@JoinTable(name = "doctors_specialities", joinColumns = @JoinColumn(name = "doctor_id") , inverseJoinColumns = @JoinColumn(name = "specialities_id") )
-	@ManyToMany(fetch = FetchType.EAGER)
+	@ManyToMany(fetch = FetchType.LAZY)
 	private List<Speciality> specialities;
 
-	@ManyToMany(fetch = FetchType.EAGER, mappedBy = "doctors")
-	private List<Clinic> clinics;
+//	@JoinTable(name = "doctors_clinics", joinColumns = @JoinColumn(name = "doctor_id") , inverseJoinColumns = @JoinColumn(name = "clinic_id") )
+//	private List<Clinic> clinics;
 	
 	@JoinTable(name = "doctors_regions", joinColumns = @JoinColumn(name = "doctor_id") , inverseJoinColumns = @JoinColumn(name = "region_id") )
-	@ManyToMany(fetch = FetchType.EAGER)
+	@ManyToMany(fetch = FetchType.LAZY)
 	private List<Region> regions;
-
-	@JoinTable(name = "doctors_districts", joinColumns = @JoinColumn(name = "doctor_id") , inverseJoinColumns = @JoinColumn(name = "district_id") )
-	@ManyToMany(fetch = FetchType.EAGER)
-	private List<District> districts;
+ 
+//	@JoinTable(name = "doctors_districts", joinColumns = @JoinColumn(name = "doctor_id") , inverseJoinColumns = @JoinColumn(name = "district_id") )
+//	@ManyToMany(fetch = FetchType.EAGER)
+//	private List<District> districts;
 
 	public String getFirstName() {
 		return firstName;
@@ -77,13 +105,13 @@ public class Doctor {
 		this.doctor_id = doctor_id;
 	}
 
-	 public List<Clinic> getClinics() {
-	 return clinics;
-	 }
-	
-	 public void setClinics(List<Clinic> clinics) {
-	 this.clinics = clinics;
-	 }
+//	 public List<Clinic> getClinics() {
+//	 return clinics;
+//	 }
+//	
+//	 public void setClinics(List<Clinic> clinics) {
+//	 this.clinics = clinics;
+//	 }
 	
 	public List<Region> getRegions() {
 		return regions;
@@ -93,11 +121,27 @@ public class Doctor {
 		this.regions = regions;
 	}
 
-	public List<District> getDistricts() {
-		return districts;
+//	public List<District> getDistricts() {
+//		return districts;
+//	}
+//
+//	public void setDistricts(List<District> districts) {
+//		this.districts = districts;
+//	}
+
+	public String getImage() {
+		return image;
 	}
 
-	public void setDistricts(List<District> districts) {
-		this.districts = districts;
+	public void setImage(String image) {
+		this.image = image;
 	}
+
+//	public List<Rating> getRatings() {
+//		return ratings;
+//	}
+//
+//	public void setRatings(List<Rating> ratings) {
+//		this.ratings = ratings;
+//	}
 }

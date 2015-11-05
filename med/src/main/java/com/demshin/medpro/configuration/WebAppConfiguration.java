@@ -1,11 +1,15 @@
 package com.demshin.medpro.configuration;
 
+import java.util.List;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Description;
 import org.springframework.context.annotation.Import;
 import org.springframework.context.support.ResourceBundleMessageSource;
+import org.springframework.http.converter.HttpMessageConverter;
+import org.springframework.http.converter.json.MappingJackson2HttpMessageConverter;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurerAdapter;
@@ -13,11 +17,34 @@ import org.thymeleaf.spring4.SpringTemplateEngine;
 import org.thymeleaf.spring4.view.ThymeleafViewResolver;
 import org.thymeleaf.templateresolver.ServletContextTemplateResolver;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.datatype.hibernate4.Hibernate4Module;
+
 @EnableWebMvc
 @Configuration
 @ComponentScan("com.demshin.medpro")
 @Import(MySQLconfiguration.class)
 public class WebAppConfiguration extends WebMvcConfigurerAdapter {
+
+	@Bean
+	public MappingJackson2HttpMessageConverter jacksonMessageConverter() {
+		MappingJackson2HttpMessageConverter messageConverter = new MappingJackson2HttpMessageConverter();
+
+		ObjectMapper mapper = new ObjectMapper();
+		// Registering Hibernate4Module to support lazy objects
+		mapper.registerModule(new Hibernate4Module());
+
+		messageConverter.setObjectMapper(mapper);
+		return messageConverter;
+
+	}
+
+	@Override
+	public void configureMessageConverters(List<HttpMessageConverter<?>> converters) {
+		// Here we add our custom-configured HttpMessageConverter
+		converters.add(jacksonMessageConverter());
+		super.configureMessageConverters(converters);
+	}
 
 	@Bean
 	@Description("Thymeleaf template resolver serving HTML 5")
@@ -42,19 +69,19 @@ public class WebAppConfiguration extends WebMvcConfigurerAdapter {
 	public ThymeleafViewResolver viewResolver() {
 		ThymeleafViewResolver viewResolver = new ThymeleafViewResolver();
 		viewResolver.setTemplateEngine(templateEngine());
-		return viewResolver; 
+		return viewResolver;
 	}
-	
+
 	@Bean
-    @Description("Spring message resolver")
-    public ResourceBundleMessageSource messageSource() {  
-        ResourceBundleMessageSource messageSource = new ResourceBundleMessageSource();  
-        messageSource.setBasename("/WEB-INF/local/messages");  
-        return messageSource;  
-    }
-	
+	@Description("Spring message resolver")
+	public ResourceBundleMessageSource messageSource() {
+		ResourceBundleMessageSource messageSource = new ResourceBundleMessageSource();
+		messageSource.setBasename("/WEB-INF/i18n/messages");
+		return messageSource;
+	}
+
 	@Override
-    public void addResourceHandlers(ResourceHandlerRegistry registry) {
-        registry.addResourceHandler("/resources/**").addResourceLocations("/WEB-INF/resources/");
-    }
+	public void addResourceHandlers(ResourceHandlerRegistry registry) {
+		registry.addResourceHandler("/resources/**").addResourceLocations("/WEB-INF/resources/");
+	}
 }
