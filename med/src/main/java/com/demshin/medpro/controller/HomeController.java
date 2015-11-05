@@ -18,16 +18,17 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 import com.demshin.medpro.entities.Clinic;
+import com.demshin.medpro.entities.Counters;
 import com.demshin.medpro.entities.District;
 import com.demshin.medpro.entities.Doctor;
 import com.demshin.medpro.entities.Speciality;
 import com.demshin.medpro.service.ClinicService;
+import com.demshin.medpro.service.CountersService;
 import com.demshin.medpro.service.DistrictService;
 import com.demshin.medpro.service.DoctorService;
 import com.demshin.medpro.service.SpecialityService;
 import com.demshin.medpro.util.ReactRenderer;
 import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 
 /**
  * Handles requests for the application home page.
@@ -41,6 +42,9 @@ public class HomeController {
 	/**
 	 * Simply selects the home view to render by returning its name.
 	 */
+
+	@Autowired
+	CountersService countersService;
 
 	@Autowired
 	SpecialityService specService;
@@ -64,25 +68,31 @@ public class HomeController {
 		return distService.getAll();
 	}
 
+	@ModelAttribute("counters")
+	public Counters prepareCounters() {
+		return countersService.get();
+	}
+
 	@ModelAttribute("doctors")
 	public List<Doctor> prepareDoctorsListByFilter(Long region_id, Long speciality_id) {
 		return docService.getDoctorsByFilter(region_id, speciality_id);
 	}
-	
+
 	@Autowired
 	ReactRenderer react;
 
 	@RequestMapping(value = "/", method = RequestMethod.GET)
 	public String showIndex(Locale locale, Model model) throws JsonProcessingException {
 		logger.info("Welcome home! The client locale is {}.", locale);
-//		List<Clinic> clinics = clinService.getAll();
+		// List<Clinic> clinics = clinService.getAll();
 		prepareSpecialitiesList();
 		prepareDistrictsList();
-//		String clinicList = react.renderClinicBox(clinics);
-//		ObjectMapper mapper = new ObjectMapper();
-//		String data = mapper.writeValueAsString(clinics);
-//		model.addAttribute("clinics", clinicList);
-//		model.addAttribute("data", data);
+		prepareCounters();
+		// String clinicList = react.renderClinicBox(clinics);
+		// ObjectMapper mapper = new ObjectMapper();
+		// String data = mapper.writeValueAsString(clinics);
+		// model.addAttribute("clinics", clinicList);
+		// model.addAttribute("data", data);
 		return "index";
 	}
 

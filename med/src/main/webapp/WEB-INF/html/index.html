@@ -43,22 +43,22 @@
 	<div id="container">
 		<div id="top-counters">
 			<div class="counter">
-				<div class="count">5342</div>
+				<div class="count" th:text="${counters.quantityOfAppointments}">5342</div>
 				<div class="title" th:text="#{quantityappointments}">marcaçoes
 					por dia</div>
 			</div>
 			<div class="counter">
-				<div class="count">4600</div>
+				<div class="count" th:text="${counters.quantityOfClinics}">4600</div>
 				<div class="title" th:text="#{quantityclinics}">clinicas em
 					base</div>
 			</div>
 			<div class="counter">
-				<div class="count">12863</div>
+				<div class="count" th:text="${counters.quantityOfDoctors}">12863</div>
 				<div class="title" th:text="#{quantitydoctors}">especialistas
 					em base</div>
 			</div>
 			<div class="counter">
-				<div class="count">50690</div>
+				<div class="count" th:text="${counters.quantityOfReviews}">50690</div>
 				<div class="title" th:text="#{quantityreviews}">avaliaçoes</div>
 			</div>
 		</div>
