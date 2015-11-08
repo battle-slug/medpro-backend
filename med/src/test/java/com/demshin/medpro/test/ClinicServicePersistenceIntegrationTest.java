@@ -57,8 +57,8 @@ public class ClinicServicePersistenceIntegrationTest {
 		clinic.setDoctors(tempDoc);
 		clinic.setAddress(TestConstants.CLIN_ADDRESS);
 		clinic.setCommercial_name(TestConstants.CLIN_COM_NAME);
-		clinic.setOfficial_name(TestConstants.CLIN_OF_NAME);
-		clinic.setPhone(TestConstants.CLIN_PHONE);
+//		clinic.setOfficial_name(TestConstants.CLIN_OF_NAME);
+//		clinic.setPhone(TestConstants.CLIN_PHONE);
 		service.create(clinic);
 	}
 

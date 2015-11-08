@@ -396,6 +396,7 @@ div {
 .person .person-speciality {
 	color: #2ab673;
 	font-size: 10px;
+	text-transform: lowercase;
 }
 
 .person .person-description {

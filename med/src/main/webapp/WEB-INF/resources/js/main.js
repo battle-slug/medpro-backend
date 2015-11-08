@@ -59,6 +59,55 @@ var DoctorsList = React.createClass({
   }
 });
 
+function intersperse(arr, sep) {
+  if (arr.length === 0) {
+    return [];
+  }
+
+  return arr.slice(1).reduce(function (xs, x, i) {
+    return xs.concat([sep, x]);
+  }, [arr[0]]);
+};
+
+var SpecialityList = React.createClass({
+  displayName: "SpecialityList",
+
+  render: function render() {
+    var specNodes = this.props.data.map(function (speciality) {
+      return React.createElement(Speciality, { key: speciality.speciality_id, data: speciality.specName });
+    });
+    specNodes = intersperse(specNodes, ", ");
+
+    return React.createElement(
+      "div",
+      { className: "person-speciality" },
+      specNodes
+    )
+    // <div>
+    // <Doctor />
+    // <Doctor />
+    // </div>
+    ;
+  }
+});
+
+var Speciality = React.createClass({
+  displayName: "Speciality",
+
+  render: function render() {
+    return React.createElement(
+      "span",
+      null,
+      this.props.data
+    )
+    // <div>
+    // <Doctor />
+    // <Doctor />
+    // </div>
+    ;
+  }
+});
+
 var Doctor = React.createClass({
   displayName: "Doctor",
 
@@ -73,7 +122,7 @@ var Doctor = React.createClass({
         React.createElement("br", null),
         "esperiençia",
         React.createElement("br", null),
-        this.props.data.experience,
+        new Date().getFullYear() - this.props.data.startedWorking,
         " anos"
       ),
       React.createElement(
@@ -82,13 +131,11 @@ var Doctor = React.createClass({
         React.createElement(
           "h1",
           null,
-          "Tiago Pereira"
+          this.props.data.firstName,
+          " ",
+          this.props.data.lastName
         ),
-        React.createElement(
-          "div",
-          { className: "person-speciality" },
-          "urologia, cirurgia, andrologia"
-        ),
+        React.createElement(SpecialityList, { data: this.props.data.specialities }),
         React.createElement(
           "div",
           { className: "person-description" },
@@ -115,109 +162,15 @@ var Doctor = React.createClass({
           React.createElement(
             "span",
             { className: "coast" },
-            "49 €"
+            this.props.data.price,
+            " €"
           )
         ),
         React.createElement("div", { className: "break" }),
         React.createElement(
           "table",
-          { width: "100%", cellspacing: "0", cellpadding: "3" },
-          React.createElement(
-            "tr",
-            null,
-            React.createElement(
-              "td",
-              { className: "clinica", width: "200" },
-              "Clinica 1"
-            ),
-            React.createElement(
-              "td",
-              { className: "endereco", width: "200" },
-              "Endereço"
-            ),
-            React.createElement(
-              "td",
-              null,
-              React.createElement(
-                "span",
-                { className: "minutes" },
-                "14 min"
-              ),
-              " á pé"
-            )
-          ),
-          React.createElement(
-            "tr",
-            null,
-            React.createElement(
-              "td",
-              { className: "clinica" },
-              "Clinica 2"
-            ),
-            React.createElement(
-              "td",
-              { className: "endereco" },
-              "Endereço"
-            ),
-            React.createElement(
-              "td",
-              null,
-              React.createElement(
-                "span",
-                { className: "minutes" },
-                "18 min"
-              ),
-              " á pé"
-            )
-          ),
-          React.createElement(
-            "tr",
-            null,
-            React.createElement(
-              "td",
-              { className: "clinica" },
-              "Clinica 3"
-            ),
-            React.createElement(
-              "td",
-              { className: "endereco" },
-              "Endereço"
-            ),
-            React.createElement(
-              "td",
-              null,
-              React.createElement(
-                "span",
-                { className: "minutes" },
-                "5 min"
-              ),
-              " de carro"
-            )
-          ),
-          React.createElement(
-            "tr",
-            null,
-            React.createElement(
-              "td",
-              { className: "clinica" },
-              "Clinica 4"
-            ),
-            React.createElement(
-              "td",
-              { className: "endereco" },
-              "Endereço"
-            ),
-            React.createElement(
-              "td",
-              null,
-              React.createElement(
-                "span",
-                { className: "minutes" },
-                "15 min"
-              ),
-              " de carro"
-            )
-          )
+          { width: "100%", cellSpacing: "0", cellPadding: "3" },
+          React.createElement("tbody", null)
         ),
         React.createElement(
           "div",
@@ -230,7 +183,7 @@ var Doctor = React.createClass({
           React.createElement(
             "span",
             { className: "bal" },
-            "9"
+            this.props.data.rating
           ),
           React.createElement(
             "span",
@@ -249,7 +202,7 @@ var Doctor = React.createClass({
           React.createElement(
             "span",
             { className: "bal" },
-            "8"
+            this.props.data.reviews
           )
         )
       ),

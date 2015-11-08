@@ -34,6 +34,57 @@ var DoctorsList = React.createClass({
   }
 });
 
+
+function intersperse(arr, sep) {
+    if (arr.length === 0) {
+        return [];
+    }
+
+    return arr.slice(1).reduce(function(xs, x, i) {
+        return xs.concat([sep, x]);
+    }, [arr[0]]);
+};
+
+
+var SpecialityList = React.createClass({
+  render: function() {
+  var specNodes = this.props.data.map(function (speciality) {
+        return (
+          <Speciality key={speciality.speciality_id} data={speciality.specName}>
+          </Speciality>
+        );
+      });  
+  specNodes = intersperse(specNodes, ", ");  
+    
+    return (
+      <div className="person-speciality">
+            {specNodes}
+        </div>
+     // <div>
+     // <Doctor />
+     // <Doctor />
+     // </div>
+    );
+  }
+});
+
+
+var Speciality = React.createClass({
+  render: function() { 
+    return (
+      <span>
+            {this.props.data}
+      </span>
+     // <div>
+     // <Doctor />
+     // <Doctor />
+     // </div>
+    );
+  }
+});
+
+
+
 var Doctor = React.createClass({
   render: function() {
     return(
@@ -41,12 +92,14 @@ var Doctor = React.createClass({
 			<div className="photo">
 				<img className="circular" src={'resources/pics/'+this.props.data.image+'.png'}  /><br />
 				esperiençia<br />
-				{this.props.data.experience} anos
+				{new Date().getFullYear()-this.props.data.startedWorking} anos
 			</div>
 			
 			<div className="person-info">
 				<h1>{this.props.data.firstName} {this.props.data.lastName}</h1>
-				<div className="person-speciality">urologia, cirurgia, andrologia</div>
+			
+      <SpecialityList data={this.props.data.specialities} />
+
 				
 				<div className="person-description">
 					Ele é especialista no tratamento, diagnóstico de doenças do aparelho geniturinário no homem, do trato urinário em mulheres.<br />
@@ -57,12 +110,12 @@ var Doctor = React.createClass({
 				<span className="marcar">* Marcar consulta</span>
 				
 				<div className="price">
-					<span className="title">Preço:</span> <span className="coast">49 €</span>
+					<span className="title">Preço:</span> <span className="coast">{this.props.data.price} €</span>
 				</div>
 				
 				<div className="break"></div>
 				
-				<table width="100%" cellspacing="0" cellpadding="3">
+				<table width="100%" cellSpacing="0" cellPadding="3">
 					<tbody></tbody>
 				</table>
 				
@@ -74,7 +127,7 @@ var Doctor = React.createClass({
 				
 				<div className="avaliacoes">
 					<span className="title">Avaliações</span>
-					<span className="bal">8</span>
+					<span className="bal">{this.props.data.reviews}</span>
 				</div>
 
 				
