@@ -69,6 +69,7 @@ public class WebAppConfiguration extends WebMvcConfigurerAdapter {
 	public ThymeleafViewResolver viewResolver() {
 		ThymeleafViewResolver viewResolver = new ThymeleafViewResolver();
 		viewResolver.setTemplateEngine(templateEngine());
+		viewResolver.setContentType("text/html; charset=UTF-8");
 		return viewResolver;
 	}
 

@@ -11,7 +11,9 @@ import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.JoinTable;
 import javax.persistence.ManyToMany;
+import javax.persistence.OneToOne;
 import javax.persistence.Table;
+import javax.persistence.Transient;
 
 @Entity
 @Table(name = "clinics")
@@ -27,58 +29,43 @@ public class Clinic {
 	@Column(name = "commercial_name")
 	private String commercial_name;
 
-	@Column(name = "official_name")
-	private String official_name;
-
-	@Column(name = "nif")
-	private String nif;
-
-	@Column(name = "cae")
-	private String cae;
-
 	@Column(name = "address")
 	private String address;
-
-	@Column(name = "postcode")
-	private String postcode;
 
 	@Column(name = "gps_coord")
 	private String gps_coord;
 
-	@Column(name = "phone")
-	private String phone;
+	@Column(name = "image")
+	private String image;
 
-	@Column(name = "fax")
-	private String fax;
+	@Column(name = "rating")
+	private int rating;
 
-	@Column(name = "telemovel")
-	private String telemovel;
+	@Column(name = "reviews")
+	private int reviews;
 
-	@Column(name = "email")
-	private String email;
+	@Column(name = "map")
+	private String map;
 
-	@Column(name = "web")
-	private String web;
+	@Transient
+	private String distanceWalk;
+
+	@Transient
+	private String distanceCar;
+
+	public int getRating() {
+		return rating;
+	}
+
+	@Column(name = "description")
+	private String description;
 
 	@Column(name = "schedule")
 	private String schedule;
 
-	@Column(name = "image")
-	private String image;
-
-	@Column(name = "description")
-	private String description;
-	
-	public String getRating() {
-		return rating;
-	}
-
-	public void setRating(String rating) {
+	public void setRating(int rating) {
 		this.rating = rating;
 	}
-
-	@Column(name = "rating")
-	private String rating;
 
 	// @OneToMany(fetch=FetchType.EAGER, cascade = CascadeType.ALL)
 	// @JoinTable( name="clinics_ratings",
@@ -110,6 +97,10 @@ public class Clinic {
 	@JoinTable(name = "clinics_specialities", joinColumns = @JoinColumn(name = "clinic_id") , inverseJoinColumns = @JoinColumn(name = "specialities_id") )
 	@ManyToMany(fetch = FetchType.LAZY)
 	private List<Speciality> specialities;
+	
+	@JoinTable(name = "clinics_clinicprofiles", joinColumns = @JoinColumn(name = "clinic_id") , inverseJoinColumns = @JoinColumn(name = "clinicprofile_id") )
+	@OneToOne(fetch = FetchType.LAZY)
+	private ClinicProfile clinicProfile;
 
 	public Long getClinic_id() {
 		return clinic_id;
@@ -127,30 +118,6 @@ public class Clinic {
 		this.commercial_name = commercial_name;
 	}
 
-	public String getOfficial_name() {
-		return official_name;
-	}
-
-	public void setOfficial_name(String official_name) {
-		this.official_name = official_name;
-	}
-
-	public String getNif() {
-		return nif;
-	}
-
-	public void setNif(String nif) {
-		this.nif = nif;
-	}
-
-	public String getCae() {
-		return cae;
-	}
-
-	public void setCae(String cae) {
-		this.cae = cae;
-	}
-
 	public String getAddress() {
 		return address;
 	}
@@ -159,60 +126,12 @@ public class Clinic {
 		this.address = address;
 	}
 
-	public String getPostcode() {
-		return postcode;
-	}
-
-	public void setPostcode(String postcode) {
-		this.postcode = postcode;
-	}
-
 	public String getGps_coord() {
 		return gps_coord;
 	}
 
 	public void setGps_coord(String gps_coord) {
 		this.gps_coord = gps_coord;
-	}
-
-	public String getPhone() {
-		return phone;
-	}
-
-	public void setPhone(String phone) {
-		this.phone = phone;
-	}
-
-	public String getFax() {
-		return fax;
-	}
-
-	public void setFax(String fax) {
-		this.fax = fax;
-	}
-
-	public String getTelemovel() {
-		return telemovel;
-	}
-
-	public void setTelemovel(String telemovel) {
-		this.telemovel = telemovel;
-	}
-
-	public String getEmail() {
-		return email;
-	}
-
-	public void setEmail(String email) {
-		this.email = email;
-	}
-
-	public String getWeb() {
-		return web;
-	}
-
-	public void setWeb(String web) {
-		this.web = web;
 	}
 
 	public String getSchedule() {
@@ -261,6 +180,14 @@ public class Clinic {
 
 	public void setImage(String image) {
 		this.image = image;
+	}
+
+	public String getMap() {
+		return map;
+	}
+
+	public void setMap(String map) {
+		this.map = map;
 	}
 
 	// public List<Rating> getRatings() {

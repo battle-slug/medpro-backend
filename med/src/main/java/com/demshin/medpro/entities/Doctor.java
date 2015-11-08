@@ -1,5 +1,6 @@
 package com.demshin.medpro.entities;
 
+import java.sql.Timestamp;
 import java.util.List;
 
 import javax.persistence.Column;
@@ -12,6 +13,7 @@ import javax.persistence.JoinColumn;
 import javax.persistence.JoinTable;
 import javax.persistence.ManyToMany;
 import javax.persistence.Table;
+import javax.persistence.Transient;
 
 @Entity
 @Table(name = "doctors")
@@ -27,44 +29,51 @@ public class Doctor {
 	@Column(name = "lastname", length = 50, nullable = false)
 	private String lastName;
 	
-	@Column(name = "experience")
-	private int experience;
+	@Column(name = "startedworking")
+	private int startedWorking;
 	
 	@Column(name="image")
 	private String image;
 	
 	@Column(name = "rating")
-	private String rating;
+	private int rating;
+	
+	@Column(name = "reviews")
+	private int reviews;
+	
+	@Column(name = "price")
+	private float price;
+	
+	@Column(name = "description")
+	private String description;
+	
+	@Column(name = "timestamp")
+	private Timestamp timestamp;
 	
 //	@OneToMany(fetch=FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval=true)
 //	@JoinTable( name="doctors_ratings", 
 //    joinColumns=@JoinColumn(name="doctor_id"), 
 //    inverseJoinColumns=@JoinColumn(name="rating_id"))
 //	private List<Rating> ratings;
+	
+	@Transient
+	private List<DistanceToClinic> distances;
 
-	public int getExperience() {
-		return experience;
-	}
-
-	public void setExperience(int experience) {
-		this.experience = experience;
-	}
-
-	public String getRating() {
+	public int getRating() {
 		return rating;
 	}
 
-	public void setRating(String rating) {
+	public void setRating(int rating) {
 		this.rating = rating;
 	}
 
 	@JoinTable(name = "doctors_specialities", joinColumns = @JoinColumn(name = "doctor_id") , inverseJoinColumns = @JoinColumn(name = "specialities_id") )
-	@ManyToMany(fetch = FetchType.LAZY)
+	@ManyToMany(fetch = FetchType.EAGER)
 	private List<Speciality> specialities;
 
-//	@JoinTable(name = "doctors_clinics", joinColumns = @JoinColumn(name = "doctor_id") , inverseJoinColumns = @JoinColumn(name = "clinic_id") )
-//	@ManyToMany(fetch = FetchType.LAZY)
-//	private List<Clinic> clinics;
+	@JoinTable(name = "doctors_clinics", joinColumns = @JoinColumn(name = "doctor_id") , inverseJoinColumns = @JoinColumn(name = "clinic_id") )
+	@ManyToMany(fetch = FetchType.EAGER)
+	private List<Clinic> clinics;
 	
 	@JoinTable(name = "doctors_regions", joinColumns = @JoinColumn(name = "doctor_id") , inverseJoinColumns = @JoinColumn(name = "region_id") )
 	@ManyToMany(fetch = FetchType.LAZY)
@@ -136,6 +145,62 @@ public class Doctor {
 
 	public void setImage(String image) {
 		this.image = image;
+	}
+
+	public int getReviews() {
+		return reviews;
+	}
+
+	public void setReviews(int reviews) {
+		this.reviews = reviews;
+	}
+
+	public float getPrice() {
+		return price;
+	}
+
+	public void setPrice(float price) {
+		this.price = price;
+	}
+
+	public String getDescription() {
+		return description;
+	}
+
+	public void setDescription(String description) {
+		this.description = description;
+	}
+
+	public int getStartedWorking() {
+		return startedWorking;
+	}
+
+	public void setStartedWorking(int startedWorking) {
+		this.startedWorking = startedWorking;
+	}
+
+	public Timestamp getTimestamp() {
+		return timestamp;
+	}
+
+	public void setTimestamp(Timestamp timestamp) {
+		this.timestamp = timestamp;
+	}
+
+	public List<DistanceToClinic> getDistances() {
+		return distances;
+	}
+
+	public void setDistances(List<DistanceToClinic> distances) {
+		this.distances = distances;
+	}
+
+	public List<Clinic> getClinics() {
+		return clinics;
+	}
+
+	public void setClinics(List<Clinic> clinics) {
+		this.clinics = clinics;
 	}
 
 //	public List<Rating> getRatings() {

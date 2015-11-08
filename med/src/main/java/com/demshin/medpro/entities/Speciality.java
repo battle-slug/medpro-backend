@@ -67,4 +67,8 @@ public class Speciality {
 		this.description = description;
 	}
 
+	public SpecialityDescription getDescription() {
+		return description;
+	}
+
 }

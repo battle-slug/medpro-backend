@@ -6,6 +6,7 @@ import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;
 import javax.persistence.TypedQuery;
 
+import org.hibernate.Hibernate;
 import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Repository;
 
@@ -44,7 +45,11 @@ public class SpecialityDaoImpl implements SpecialityDao {
 
 	@Override
 	public Speciality findSpeciality(Long id) {
-		return entityManager.find(Speciality.class, id);
+		Speciality speciality = entityManager.find(Speciality.class, id);
+		if (speciality != null) {
+			Hibernate.initialize(speciality.getDescription());
+		}
+ 		return speciality;
 	}
 
 	@Override

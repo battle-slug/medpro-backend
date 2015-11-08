@@ -2,13 +2,18 @@ package com.demshin.medpro.entities;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.GeneratedValue;
+import javax.persistence.GenerationType;
+import javax.persistence.Id;
 import javax.persistence.Table;
 
 @Entity
 @Table(name = "specialitydescription")
 public class SpecialityDescription {
+	@Id
 	@Column(name = "description_id")
-	private String descriptionId;
+	@GeneratedValue(strategy = GenerationType.AUTO)
+	private Long descriptionId;
 	@Column(name = "description_text")
 	private String descriptionText;
 
@@ -17,11 +22,11 @@ public class SpecialityDescription {
 		// TODO Auto-generated constructor stub
 	}
 
-	public String getDescriptionId() {
+	public Long getDescriptionId() {
 		return descriptionId;
 	}
 
-	public void setDescriptionId(String descriptionId) {
+	public void setDescriptionId(Long descriptionId) {
 		this.descriptionId = descriptionId;
 	}
 

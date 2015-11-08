@@ -203,6 +203,12 @@ div {
 	float: left;
 }
 
+.circular {
+	width: 110px;
+	height: 110px;
+	border-radius: 55px;
+}
+
 #top-menu #search #location-container select {
 	color: #6bb476;
 	font: 300 14.28px Korolev;
