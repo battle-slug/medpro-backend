@@ -139,11 +139,7 @@ var Doctor = React.createClass({
         React.createElement(
           "div",
           { className: "person-description" },
-          "Ele é especialista no tratamento, diagnóstico de doenças do aparelho geniturinário no homem, do trato urinário em mulheres.",
-          React.createElement("br", null),
-          "Profissionalmente tratar a infertilidade masculina, adenoma de próstata, impotência, disfunção erétil, litíase urinária, e outros.",
-          React.createElement("br", null),
-          "Dr. Pereira cirurgia urológica carrega diferentes graus de complexidade."
+          this.props.data.description
         ),
         React.createElement(
           "span",
@@ -446,6 +442,8 @@ var Body = React.createClass({
   },
 
   render: function render() {
+	  
+	  
     return React.createElement(
       "div",
       { className: "main" },
@@ -458,7 +456,13 @@ var Body = React.createClass({
 });
 
 function search() {
+  var speciality = document.getElementById("especialidade");
+  var specialityId = speciality.options[speciality.selectedIndex].value;
+
+  var region = document.getElementById("location");
+  var regionId = region.options[region.selectedIndex].value;
+
   ReactDOM.render(React.createElement(Tabs, null), document.getElementById('tabstarget'));
-  ReactDOM.render(React.createElement(Body, { url: "http://localhost:8080/medpro/api/doctors/speciality/1/region/1" }), document.getElementById('body'));
+  ReactDOM.render(React.createElement(Body, { url: "http://localhost:8080/medpro/api/doctors/speciality/" + specialityId + "/region/" + regionId }), document.getElementById('body'));
 };
 

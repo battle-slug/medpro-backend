@@ -102,9 +102,7 @@ var Doctor = React.createClass({
 
 				
 				<div className="person-description">
-					Ele é especialista no tratamento, diagnóstico de doenças do aparelho geniturinário no homem, do trato urinário em mulheres.<br />
-					Profissionalmente tratar a infertilidade masculina, adenoma de próstata, impotência, disfunção erétil, litíase urinária, e outros.<br />
-					Dr. Pereira cirurgia urológica carrega diferentes graus de complexidade.
+					{this.props.data.description}
 				</div>
 				
 				<span className="marcar">* Marcar consulta</span>
@@ -262,12 +260,19 @@ var Body = React.createClass({
 });
 
 function search() {
+  var speciality = document.getElementById("especialidade");
+  var specialityId = speciality.options[speciality.selectedIndex].value;
+
+  var region = document.getElementById("location");
+  var regionId = region.options[region.selectedIndex].value;
+  alert(regionId);
+
   ReactDOM.render(
     <Tabs />,
     document.getElementById('tabstarget')
   );
   ReactDOM.render(
-    <Body url="http://localhost:8080/medpro/api/doctors/speciality/1/region/1" />,
+    <Body url={"http://localhost:8080/medpro/api/doctors/speciality/"+specialityId+"/region/"+regionId} />,
     document.getElementById('body')
   );
 };
