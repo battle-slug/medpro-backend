@@ -58,10 +58,10 @@ public class PageController {
 		return countersService.get();
 	}
 
-	@ModelAttribute("doctors")
-	public List<Doctor> prepareDoctorsListByFilter(Long region_id, Long speciality_id) {
-		return docService.getDoctorsByFilter(region_id, speciality_id);
-	}
+//	@ModelAttribute("doctors")
+//	public List<Doctor> prepareDoctorsListByFilter(Long region_id, Long speciality_id) {
+//		return docService.getDoctorsByFilter(region_id, speciality_id, 1);
+//	}
 
 	@Autowired
 	ReactRenderer react;

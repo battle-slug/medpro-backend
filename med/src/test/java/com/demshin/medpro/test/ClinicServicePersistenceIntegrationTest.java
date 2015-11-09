@@ -49,9 +49,9 @@ public class ClinicServicePersistenceIntegrationTest {
 		List<Speciality> specs = specService.getAll();
 		List<Speciality> tempSpec = new ArrayList<Speciality>();
 		tempSpec.add(specs.get(0));
-		List<Doctor> doctors = docService.getAll();
+//		List<Doctor> doctors = docService.getAll();
 		List<Doctor> tempDoc = new ArrayList<Doctor>();
-		tempDoc.add(doctors.get(0));
+//		tempDoc.add(doctors.get(0));
 		Clinic clinic = new Clinic();
 		clinic.setSpecialities(specs);
 		clinic.setDoctors(tempDoc);

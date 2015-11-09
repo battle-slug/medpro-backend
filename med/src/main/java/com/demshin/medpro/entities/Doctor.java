@@ -1,5 +1,6 @@
 package com.demshin.medpro.entities;
 
+import java.math.BigDecimal;
 import java.sql.Timestamp;
 import java.util.List;
 
@@ -28,36 +29,40 @@ public class Doctor {
 
 	@Column(name = "lastname", length = 50, nullable = false)
 	private String lastName;
-	
+
 	@Column(name = "startedworking")
 	private int startedWorking;
-	
-	@Column(name="image")
+
+	@Column(name = "image")
 	private String image;
-	
+
 	@Column(name = "rating")
 	private int rating;
-	
+
 	@Column(name = "reviews")
 	private int reviews;
-	
-	@Column(name = "price")
-	private float price;
-	
+
+	@Column(name = "price", precision = 12, scale = 2)
+	private BigDecimal price;
+
 	@Column(name = "description")
 	private String description;
 	
+	@Column(name = "children")
+	private boolean children;
+	
+	@Column(name = "home")
+	private boolean home;
+
 	@Column(name = "timestamp")
 	private Timestamp timestamp;
-	
-//	@OneToMany(fetch=FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval=true)
-//	@JoinTable( name="doctors_ratings", 
-//    joinColumns=@JoinColumn(name="doctor_id"), 
-//    inverseJoinColumns=@JoinColumn(name="rating_id"))
-//	private List<Rating> ratings;
-	
-	@Transient
-	private List<DistanceToClinic> distances;
+
+	// @OneToMany(fetch=FetchType.EAGER, cascade = CascadeType.ALL,
+	// orphanRemoval=true)
+	// @JoinTable( name="doctors_ratings",
+	// joinColumns=@JoinColumn(name="doctor_id"),
+	// inverseJoinColumns=@JoinColumn(name="rating_id"))
+	// private List<Rating> ratings;
 
 	public int getRating() {
 		return rating;
@@ -74,14 +79,15 @@ public class Doctor {
 	@JoinTable(name = "doctors_clinics", joinColumns = @JoinColumn(name = "doctor_id") , inverseJoinColumns = @JoinColumn(name = "clinic_id") )
 	@ManyToMany(fetch = FetchType.EAGER)
 	private List<Clinic> clinics;
-	
+
 	@JoinTable(name = "doctors_regions", joinColumns = @JoinColumn(name = "doctor_id") , inverseJoinColumns = @JoinColumn(name = "region_id") )
 	@ManyToMany(fetch = FetchType.LAZY)
 	private List<Region> regions;
- 
-//	@JoinTable(name = "doctors_districts", joinColumns = @JoinColumn(name = "doctor_id") , inverseJoinColumns = @JoinColumn(name = "district_id") )
-//	@ManyToMany(fetch = FetchType.EAGER)
-//	private List<District> districts;
+
+	// @JoinTable(name = "doctors_districts", joinColumns = @JoinColumn(name =
+	// "doctor_id") , inverseJoinColumns = @JoinColumn(name = "district_id") )
+	// @ManyToMany(fetch = FetchType.EAGER)
+	// private List<District> districts;
 
 	public String getFirstName() {
 		return firstName;
@@ -115,14 +121,14 @@ public class Doctor {
 		this.doctor_id = doctor_id;
 	}
 
-//	 public List<Clinic> getClinics() {
-//	 return clinics;
-//	 }
-//	
-//	 public void setClinics(List<Clinic> clinics) {
-//	 this.clinics = clinics;
-//	 }
-	
+	// public List<Clinic> getClinics() {
+	// return clinics;
+	// }
+	//
+	// public void setClinics(List<Clinic> clinics) {
+	// this.clinics = clinics;
+	// }
+
 	public List<Region> getRegions() {
 		return regions;
 	}
@@ -131,13 +137,13 @@ public class Doctor {
 		this.regions = regions;
 	}
 
-//	public List<District> getDistricts() {
-//		return districts;
-//	}
-//
-//	public void setDistricts(List<District> districts) {
-//		this.districts = districts;
-//	}
+	// public List<District> getDistricts() {
+	// return districts;
+	// }
+	//
+	// public void setDistricts(List<District> districts) {
+	// this.districts = districts;
+	// }
 
 	public String getImage() {
 		return image;
@@ -155,11 +161,11 @@ public class Doctor {
 		this.reviews = reviews;
 	}
 
-	public float getPrice() {
+	public BigDecimal getPrice() {
 		return price;
 	}
 
-	public void setPrice(float price) {
+	public void setPrice(BigDecimal price) {
 		this.price = price;
 	}
 
@@ -187,14 +193,6 @@ public class Doctor {
 		this.timestamp = timestamp;
 	}
 
-	public List<DistanceToClinic> getDistances() {
-		return distances;
-	}
-
-	public void setDistances(List<DistanceToClinic> distances) {
-		this.distances = distances;
-	}
-
 	public List<Clinic> getClinics() {
 		return clinics;
 	}
@@ -203,11 +201,27 @@ public class Doctor {
 		this.clinics = clinics;
 	}
 
-//	public List<Rating> getRatings() {
-//		return ratings;
-//	}
-//
-//	public void setRatings(List<Rating> ratings) {
-//		this.ratings = ratings;
-//	}
+	public boolean isChildren() {
+		return children;
+	}
+
+	public void setChildren(boolean children) {
+		this.children = children;
+	}
+
+	public boolean isHome() {
+		return home;
+	}
+
+	public void setHome(boolean home) {
+		this.home = home;
+	}
+
+	// public List<Rating> getRatings() {
+	// return ratings;
+	// }
+	//
+	// public void setRatings(List<Rating> ratings) {
+	// this.ratings = ratings;
+	// }
 }

@@ -46,8 +46,11 @@ public class DoctorDaoImpl implements DoctorDao {
 	}
 
 	@Override
-	public List<Doctor> getAllDoctors() {
+	public List<Doctor> getAllDoctors(int pageSize, int pageNumber) {
 		TypedQuery<Doctor> query = entityManager.createQuery("select e from Doctor e", Doctor.class);
+		int startRow = pageSize*(pageNumber-1);
+		query.setFirstResult(startRow);
+		query.setMaxResults(pageSize);
 		return query.getResultList();
 	}
 
@@ -60,7 +63,7 @@ public class DoctorDaoImpl implements DoctorDao {
 	}
 
 	@Override
-	public List<Doctor> getDoctorsByRegion(Long region_id) {
+	public List<Doctor> getDoctorsByRegion(Long region_id, int pageSize, int pageNumber) {
 		// CriteriaBuilder cb = entityManager.getCriteriaBuilder();
 		// CriteriaQuery<Doctor> criteria = cb.createQuery(Doctor.class);
 		// Root<Doctor> doctorRoot = criteria.from(Doctor.class);
@@ -77,11 +80,7 @@ public class DoctorDaoImpl implements DoctorDao {
 		return query.getResultList();
 	}
 
-	@Override
-	public List<Doctor> getDoctorsByDistricts(Long district_id) {
-		// TODO Auto-generated method stub
-		return null;
-	}
+
 
 	@Override
 	public List<Doctor> getDoctorsBySpeciality(Long speciality_id) {
@@ -92,13 +91,37 @@ public class DoctorDaoImpl implements DoctorDao {
 	}
 
 	@Override
-	public List<Doctor> getDoctorsByRegionAndSpeciality(Long region_id, Long speciality_id) {
+	public List<Doctor> getDoctorsByRegionAndSpeciality(Long region_id, Long speciality_id, int pageSize, int pageNumber) {
 		TypedQuery<Doctor> query = entityManager.createQuery(
 				"select d from Doctor d join d.regions r join d.specialities s where r.region_id=:region_id and s.speciality_id=:speciality_id",
 				Doctor.class);
 		query.setParameter("region_id", region_id);
 		query.setParameter("speciality_id", speciality_id);
 		return query.getResultList();
+	}
+
+	@Override
+	public int getCount() {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	@Override
+	public int getCountByRegion(Long region_id) {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	@Override
+	public int getCountBySpeciality(Long speciality_id) {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	@Override
+	public int getCountByRegionAndSpeciality(Long region_id, Long speciality_id) {
+		// TODO Auto-generated method stub
+		return 0;
 	}
 
 }

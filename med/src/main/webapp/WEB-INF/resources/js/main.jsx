@@ -222,14 +222,8 @@ var Pagination = React.createClass( {
   }
 });
 
-var Body = React.createClass({
-	
-	getInitialState: function() {
-	    return {data: []};
-	},
-	
-	
-  loadResultsFromServer: function() {
+
+  function loadResultsFromServer(url) {
     $.ajax({
       url: this.props.url,
       dataType: 'json',
@@ -241,11 +235,32 @@ var Body = React.createClass({
         console.error(this.props.url, status, err.toString());
       }.bind(this)
     });
-  },
+  };
 
-  componentDidMount: function() {
-    this.loadResultsFromServer();
-  },
+var Body = React.createClass({
+	
+	getInitialState: function() {
+	    return {data: []};
+	},
+	
+	
+  // loadResultsFromServer: function() {
+  //   $.ajax({
+  //     url: this.props.url,
+  //     dataType: 'json',
+  //     cache: false,
+  //     success: function(data) {
+  //       this.setState({data: data});
+  //     }.bind(this),
+  //     error: function(xhr, status, err) {
+  //       console.error(this.props.url, status, err.toString());
+  //     }.bind(this)
+  //   });
+  // },
+
+  // componentDidMount: function() {
+  //   loadResultsFromServer();
+  // },
 
   render: function() {
       return (
@@ -267,12 +282,14 @@ function search() {
   var regionId = region.options[region.selectedIndex].value;
   alert(regionId);
 
+  loadResultsFromServer("http://localhost:8080/medpro/api/doctors/speciality/"+specialityId+"/region/"+regionId);
+
   ReactDOM.render(
     <Tabs />,
     document.getElementById('tabstarget')
   );
   ReactDOM.render(
-    <Body url={"http://localhost:8080/medpro/api/doctors/speciality/"+specialityId+"/region/"+regionId} />,
+    <Body />,
     document.getElementById('body')
   );
 };

@@ -13,13 +13,21 @@ public interface DoctorDao {
 
 	public Doctor findDoctor(Long id);
 
-	public List<Doctor> getAllDoctors();
+	public List<Doctor> getAllDoctors(int pageSize, int pageNumber);
 
-	public List<Doctor> getDoctorsByRegion(Long region_id);
+	public List<Doctor> getDoctorsByRegion(Long region_id, int pageSize, int pageNumber);
 
 	public List<Doctor> getDoctorsBySpeciality(Long speciality_id);
 
-	public List<Doctor> getDoctorsByRegionAndSpeciality(Long region_id, Long speciality_id);
+	public List<Doctor> getDoctorsByRegionAndSpeciality(Long region_id, Long speciality_id, int pageSize, int pageNumber);
+	
+	
+	
+	public int getCount();
+	
+	public int getCountByRegion(Long region_id);
 
-	public List<Doctor> getDoctorsByDistricts(Long district_id);
+	public int getCountBySpeciality(Long speciality_id);
+
+	public int getCountByRegionAndSpeciality(Long region_id, Long speciality_id);
 }

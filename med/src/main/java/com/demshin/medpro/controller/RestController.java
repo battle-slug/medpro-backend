@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 
 import com.demshin.medpro.entities.Clinic;
 import com.demshin.medpro.entities.Doctor;
+import com.demshin.medpro.entities.Results;
 import com.demshin.medpro.service.ClinicService;
 import com.demshin.medpro.service.DistrictService;
 import com.demshin.medpro.service.DoctorService;
@@ -49,17 +50,17 @@ public class RestController {
 	@ResponseBody
 	@RequestMapping(value = "/api/doctors/speciality/{speciality_id}", method = RequestMethod.GET, produces = {
 			"application/json" })
-	public List<Doctor> showDoctorsBySpeciality(HttpServletRequest request, HttpServletResponse response,
+	public Results showDoctorsBySpeciality(HttpServletRequest request, HttpServletResponse response,
 			@PathVariable("speciality_id") String speciality_id) {
-		return docService.getDoctorsByFilter(null, Long.parseLong(speciality_id));
+		return docService.getDoctorsByFilter(null, Long.parseLong(speciality_id), 1);
 	}
 
 	@ResponseBody
 	@RequestMapping(value = "/api/doctors/speciality/{speciality_id}/region/{region_id}", method = RequestMethod.GET, produces = {
 			"application/json" })
-	public List<Doctor> showDoctorsBySpecialityAndRegion(HttpServletRequest request, HttpServletResponse response,
+	public Results showDoctorsBySpecialityAndRegion(HttpServletRequest request, HttpServletResponse response,
 			@PathVariable("speciality_id") String speciality_id, @PathVariable("region_id") String region_id) {
-		return docService.getDoctorsByFilter(Long.parseLong(region_id), Long.parseLong(speciality_id));
+		return docService.getDoctorsByFilter(Long.parseLong(region_id), Long.parseLong(speciality_id), 1);
 	}
 
 	@ResponseBody

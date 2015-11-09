@@ -2,7 +2,7 @@ window.onload = init;
 
 function init() {
   var button = document.getElementById("pesquisar");
-  button.onclick = search;
+  button.onclick = loadResultsFromServer;
 }
 "use strict";
 
@@ -416,53 +416,67 @@ var Pagination = React.createClass({
   }
 });
 
+function loadResultsFromServer() {
+	var speciality = document.getElementById("especialidade");
+	  var specialityId = speciality.options[speciality.selectedIndex].value;
+
+	  var region = document.getElementById("location");
+	  var regionId = region.options[region.selectedIndex].value;
+	var newurl = "http://localhost:8080/medpro/api/doctors/speciality/" + specialityId + "/region/" + regionId;
+  $.ajax({
+    url: newurl,
+    dataType: 'json',
+    cache: false,
+    success: (function (data) {
+    	search(data);
+    }).bind(this),
+    error: (function (xhr, status, err) {
+      console.error(this.props.url, status, err.toString());
+    }).bind(this)
+  });
+};
+
 var Body = React.createClass({
   displayName: "Body",
 
-  getInitialState: function getInitialState() {
-    return { data: [] };
-  },
+//  getInitialState: function getInitialState() {
+//    return { data: [] };
+//  },
 
-  loadResultsFromServer: function loadResultsFromServer() {
-    $.ajax({
-      url: this.props.url,
-      dataType: 'json',
-      cache: false,
-      success: (function (data) {
-        this.setState({ data: data });
-      }).bind(this),
-      error: (function (xhr, status, err) {
-        console.error(this.props.url, status, err.toString());
-      }).bind(this)
-    });
-  },
+  // loadResultsFromServer: function() {
+  //   $.ajax({
+  //     url: this.props.url,
+  //     dataType: 'json',
+  //     cache: false,
+  //     success: function(data) {
+  //       this.setState({data: data});
+  //     }.bind(this),
+  //     error: function(xhr, status, err) {
+  //       console.error(this.props.url, status, err.toString());
+  //     }.bind(this)
+  //   });
+  // },
 
-  componentDidMount: function componentDidMount() {
-    this.loadResultsFromServer();
-  },
+  // componentDidMount: function() {
+  //   loadResultsFromServer();
+  // },
 
   render: function render() {
-	  
-	  
+	  console.log(this.props.data);
     return React.createElement(
       "div",
       { className: "main" },
       React.createElement(BreadMedicos, null),
       React.createElement(SummaryMedicos, null),
-      React.createElement(DoctorsList, { data: this.state.data }),
+      
+      React.createElement(DoctorsList, { data: this.props.data }),
       React.createElement(Pagination, null)
     );
   }
 });
 
-function search() {
-  var speciality = document.getElementById("especialidade");
-  var specialityId = speciality.options[speciality.selectedIndex].value;
-
-  var region = document.getElementById("location");
-  var regionId = region.options[region.selectedIndex].value;
-
+function search(data) {
   ReactDOM.render(React.createElement(Tabs, null), document.getElementById('tabstarget'));
-  ReactDOM.render(React.createElement(Body, { url: "http://localhost:8080/medpro/api/doctors/speciality/" + specialityId + "/region/" + regionId }), document.getElementById('body'));
+  ReactDOM.render(React.createElement(Body, {data: data}), document.getElementById('body'));
 };
 

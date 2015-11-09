@@ -8,6 +8,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.demshin.medpro.dao.DoctorDao;
 import com.demshin.medpro.entities.Doctor;
+import com.demshin.medpro.entities.Results;
+import com.demshin.medpro.util.Constants;
 
 @Service
 @Transactional
@@ -15,6 +17,7 @@ public class DoctorServiceImpl implements DoctorService {
 
 	@Autowired
 	DoctorDao dao;
+	
 
 	public DoctorServiceImpl() {
 		super();
@@ -27,10 +30,10 @@ public class DoctorServiceImpl implements DoctorService {
 		return doctor;
 	}
 
-	@Override
-	public List<Doctor> getAll() {
-		return dao.getAllDoctors();
-	}
+	// @Override
+	// public List<Doctor> getAll() {
+	// return dao.getAllDoctors();
+	// }
 
 	@Override
 	public Doctor get(Long id) {
@@ -58,18 +61,26 @@ public class DoctorServiceImpl implements DoctorService {
 		// TODO Auto-generated method stub
 		return null;
 	}
+
 	// TODO Refactor using generics
 	@Override
-	public List<Doctor> getDoctorsByFilter(Long region_id, Long speciality_id) {
+	public Results getDoctorsByFilter(Long region_id, Long speciality_id, int pageNumber) {
 		List<Doctor> doctors = null;
+		int pageSize = Constants.PAGE_SIZE;
 		if (region_id != null && speciality_id != null) {
-			doctors = dao.getDoctorsByRegionAndSpeciality(region_id, speciality_id);
+			doctors = dao.getDoctorsByRegionAndSpeciality(region_id, speciality_id, pageSize, pageNumber);
 		} else if (region_id != null && speciality_id == null) {
-			doctors = dao.getDoctorsByRegion(region_id);
+			doctors = dao.getDoctorsByRegion(region_id, pageSize, pageNumber);
 		} else if (region_id == null && speciality_id != null) {
-			doctors = dao.getDoctorsBySpeciality(speciality_id);
-		}
-		return doctors;
+			doctors = dao.getDoctorsByRegion(speciality_id, pageSize, pageNumber);
+		} else
+			doctors = dao.getAllDoctors(pageSize, pageNumber);
+		Results results = new Results();
+		results.setCurrentPage(pageNumber);
+		results.setResultList(doctors);
+		
+
+		return results;
 	}
 
 }
