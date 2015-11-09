@@ -27,49 +27,149 @@ public class GenericDaoImpl<T> implements GenericDao {
 
 	@Override
 	public long count(Map params) {
-		final StringBuilder queryString = new StringBuilder("SELECT count(o) from ");
-		queryString.append(type.getSimpleName()).append(" o ");
-		queryString.append(getQueryParams(params, null));
+		final StringBuilder queryString = new StringBuilder("SELECT count(d) from ");
+		queryString.append(type.getSimpleName()).append(" d ");
+		queryString.append(getQueryParams(params));
 		final Query query = this.em.createQuery(queryString.toString());
 		return (Long) query.getSingleResult();
 	}
-	
-	public List<T> getListByRegion(Map params, Long region_id, Integer pageSize, Integer pageNumber, String orderBy) {
-		final StringBuilder queryString = new StringBuilder("SELECT d from ");
-		queryString.append(type.getSimpleName()).append(" d ");
-		queryString.append(" join d.regions r where r.region_id=:region_id");
 
-		queryString.append(getQueryParams(params, null));
+	@Override
+	public long countBySpecialityAndRegion(Map params, Long speciality_id, Long region_id) {
+		final StringBuilder queryString = new StringBuilder("SELECT count(d) from ");
+		queryString.append(type.getSimpleName()).append(
+				" d  join d.regions r join d.specialities s where r.region_id=:region_id and s.speciality_id=:speciality_id");
+		queryString.append(getQueryParamsJoin(params));
+		final Query query = this.em.createQuery(queryString.toString());
+		query.setParameter("region_id", region_id);
+		query.setParameter("speciality_id", speciality_id);
+		return (Long) query.getSingleResult();
+	}
+
+	@Override
+	public long countByRegion(Map params, Long region_id) {
+		final StringBuilder queryString = new StringBuilder("SELECT count(d) from ");
+		queryString.append(type.getSimpleName()).append(" d  join d.regions r where r.region_id=:region_id");
+		queryString.append(getQueryParamsJoin(params));
+		final Query query = this.em.createQuery(queryString.toString());
+		query.setParameter("region_id", region_id);
+		return (Long) query.getSingleResult();
+	}
+
+	@Override
+	public long countBySpeciality(Map params, Long speciality_id) {
+		final StringBuilder queryString = new StringBuilder("SELECT count(d) from ");
+		queryString.append(type.getSimpleName())
+				.append(" d  join d.specialities s where s.speciality_id=:speciality_id");
+		queryString.append(getQueryParamsJoin(params));
+		final Query query = this.em.createQuery(queryString.toString());
+		query.setParameter("speciality_id", speciality_id);
+		return (Long) query.getSingleResult();
+	}
+
+	@Override
+	public List<T> getListBySpecialityAndRegion(Map params, Long speciality_id, Long region_id, Integer pageSize,
+			Integer pageNumber, String orderBy) {
+		final StringBuilder queryString = new StringBuilder("SELECT d from ");
+		queryString.append(type.getSimpleName()).append(
+				" d  join d.regions r join d.specialities s where r.region_id=:region_id and s.speciality_id=:speciality_id");
+		queryString.append(getQueryParamsJoin(params));
 		if (orderBy != null && !orderBy.equals("")) {
 			queryString.append(orderBy);
 		}
+		System.out.println(queryString.toString());
+		final Query query = this.em.createQuery(queryString.toString());
+		query.setParameter("region_id", region_id);
+		query.setParameter("speciality_id", speciality_id);
+		if (pageSize != null && pageNumber != null) {
+			int startRow = pageSize * (pageNumber - 1);
+			query.setFirstResult(startRow);
+			query.setMaxResults(pageSize);
+		}
+		return (List<T>) query.getResultList();
+	}
+
+	@Override
+	public List<T> getListBySpeciality(Map params, Long speciality_id, Integer pageSize, Integer pageNumber,
+			String orderBy) {
+		final StringBuilder queryString = new StringBuilder("SELECT d from ");
+		queryString.append(type.getSimpleName())
+				.append(" d  join d.specialities s where s.speciality_id=:speciality_id");
+		queryString.append(getQueryParamsJoin(params));
+		if (orderBy != null && !orderBy.equals("")) {
+			queryString.append(orderBy);
+		}
+		System.out.println(queryString.toString());
+		final Query query = this.em.createQuery(queryString.toString());
+		query.setParameter("speciality_id", speciality_id);
+		if (pageSize != null && pageNumber != null) {
+			int startRow = pageSize * (pageNumber - 1);
+			query.setFirstResult(startRow);
+			query.setMaxResults(pageSize);
+		}
+		return (List<T>) query.getResultList();
+	}
+
+	@Override
+	public List<T> getListByRegion(Map params, Long region_id, Integer pageSize, Integer pageNumber, String orderBy) {
+		final StringBuilder queryString = new StringBuilder("SELECT d from ");
+		queryString.append(type.getSimpleName()).append(" d  join d.regions r where r.region_id=:region_id");
+		queryString.append(getQueryParamsJoin(params));
+		if (orderBy != null && !orderBy.equals("")) {
+			queryString.append(orderBy);
+		}
+		System.out.println(queryString.toString());
 		final Query query = this.em.createQuery(queryString.toString());
 		query.setParameter("region_id", region_id);
 		if (pageSize != null && pageNumber != null) {
-			int startRow = pageSize*(pageNumber-1);
-			query.setFirstResult(startRow);
-			query.setMaxResults(pageSize);
-		}
-		return (List<T>) query.getResultList();
-	}
-	
-	public List<T> getList(Map params, Integer pageSize, Integer pageNumber, String orderBy) {
-		final StringBuilder queryString = new StringBuilder("SELECT d from ");
-		queryString.append(type.getSimpleName()).append(" d ");
-		queryString.append(getQueryParams(params, null));
-		if (orderBy != null && !orderBy.equals("")) {
-			queryString.append(orderBy);
-		}
-		final Query query = this.em.createQuery(queryString.toString());
-		if (pageSize != null && pageNumber != null) {
-			int startRow = pageSize*(pageNumber-1);
+			int startRow = pageSize * (pageNumber - 1);
 			query.setFirstResult(startRow);
 			query.setMaxResults(pageSize);
 		}
 		return (List<T>) query.getResultList();
 	}
 
-	private String getQueryParams(final Map<String, Object> params, final Map<String, Object> orderParams) {
+	@Override
+	public List<T> getList(Map params, Integer pageSize, Integer pageNumber, String orderBy) {
+		final StringBuilder queryString = new StringBuilder("SELECT d from ");
+		queryString.append(type.getSimpleName()).append(" d ");
+		queryString.append(getQueryParams(params));
+		if (orderBy != null && !orderBy.equals("")) {
+			queryString.append(orderBy);
+		}
+		final Query query = this.em.createQuery(queryString.toString());
+		if (pageSize != null && pageNumber != null) {
+			int startRow = pageSize * (pageNumber - 1);
+			query.setFirstResult(startRow);
+			query.setMaxResults(pageSize);
+		}
+		return (List<T>) query.getResultList();
+	}
+
+	private String getQueryParamsJoin(final Map<String, Object> params) {
+		final StringBuilder queryString = new StringBuilder();
+		if ((params != null) && !params.isEmpty()) {
+			queryString.append(" and ");
+			for (final Iterator<Map.Entry<String, Object>> it = params.entrySet().iterator(); it.hasNext();) {
+				final Map.Entry<String, Object> entry = it.next();
+				if (entry.getValue() instanceof Boolean) {
+					queryString.append(entry.getKey()).append(" is ").append(entry.getValue()).append(" ");
+				} else {
+					if (entry.getValue() instanceof Number) {
+						queryString.append(entry.getKey()).append(" = ").append(entry.getValue());
+					} else {
+						queryString.append(entry.getKey()).append(" = '").append(entry.getValue()).append("'");
+					}
+				}
+				if (it.hasNext()) {
+					queryString.append(" and ");
+				}
+			}
+		}
+		return queryString.toString();
+	}
+
+	private String getQueryParams(final Map<String, Object> params) {
 		final StringBuilder queryString = new StringBuilder();
 		if ((params != null) && !params.isEmpty()) {
 			queryString.append(" where ");

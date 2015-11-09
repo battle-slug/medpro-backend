@@ -23,45 +23,38 @@ public class ClinicServiceImpl implements ClinicService {
 
 	@Override
 	public void create(Clinic clinic) {
-		dao.saveClinic(clinic);
+		// TODO Auto-generated method stub
+		
 	}
 
 	@Override
 	public List<Clinic> getAll() {
-		return dao.getAllClinics();
+		// TODO Auto-generated method stub
+		return null;
 	}
 
 	@Override
 	public Clinic get(Long id) {
-		return dao.findClinic(id);
+		// TODO Auto-generated method stub
+		return null;
 	}
 
 	@Override
 	public boolean delete(Long id) {
-		Clinic tempClin = dao.findClinic(id);
-		if (tempClin != null) {
-			dao.deleteClinic(tempClin);
-			return true;
-		}
+		// TODO Auto-generated method stub
 		return false;
 	}
 
 	@Override
 	public void edit(Clinic clinic) {
-		dao.editClinic(clinic);
+		// TODO Auto-generated method stub
+		
 	}
-// TODO Refactor using generics
-	@Override 
+
+	@Override
 	public List<Clinic> getClinicsByFilter(Long region_id, Long speciality_id) {
-		List<Clinic> clinics = null;
-		if (region_id != null && speciality_id != null) {
-			clinics = dao.getClinicsByRegionAndSpeciality(region_id, speciality_id);
-		} else if (region_id != null && speciality_id == null) {
-			clinics = dao.getClinicsByRegion(region_id);
-		} else if (region_id == null && speciality_id != null) {
-			clinics = dao.getClinicsBySpeciality(speciality_id);
-		}
-		return clinics;
+		// TODO Auto-generated method stub
+		return null;
 	}
 
 }

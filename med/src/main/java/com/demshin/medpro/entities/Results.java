@@ -3,7 +3,7 @@ package com.demshin.medpro.entities;
 import java.util.List;
 
 public class Results {
-	private int totalFound;
+	private long totalFound;
 	private int currentPage;
 	private int maxPage;
 	private Speciality speciality;
@@ -14,11 +14,11 @@ public class Results {
 		// TODO Auto-generated constructor stub
 	}
 
-	public int getTotalFound() {
+	public long getTotalFound() {
 		return totalFound;
 	}
 
-	public void setTotalFound(int totalFound) {
+	public void setTotalFound(long totalFound) {
 		this.totalFound = totalFound;
 	}
 

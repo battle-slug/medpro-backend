@@ -56,6 +56,12 @@ public class Clinic {
 	public int getRating() {
 		return rating;
 	}
+	
+	@Column(name = "children")
+	private boolean children;
+	
+	@Column(name = "home")
+	private boolean home;
 
 	@Column(name = "description")
 	private String description;
@@ -188,6 +194,54 @@ public class Clinic {
 
 	public void setMap(String map) {
 		this.map = map;
+	}
+
+	public int getReviews() {
+		return reviews;
+	}
+
+	public void setReviews(int reviews) {
+		this.reviews = reviews;
+	}
+
+	public String getDistanceWalk() {
+		return distanceWalk;
+	}
+
+	public void setDistanceWalk(String distanceWalk) {
+		this.distanceWalk = distanceWalk;
+	}
+
+	public String getDistanceCar() {
+		return distanceCar;
+	}
+
+	public void setDistanceCar(String distanceCar) {
+		this.distanceCar = distanceCar;
+	}
+
+	public boolean isChildren() {
+		return children;
+	}
+
+	public void setChildren(boolean children) {
+		this.children = children;
+	}
+
+	public boolean isHome() {
+		return home;
+	}
+
+	public void setHome(boolean home) {
+		this.home = home;
+	}
+
+	public ClinicProfile getClinicProfile() {
+		return clinicProfile;
+	}
+
+	public void setClinicProfile(ClinicProfile clinicProfile) {
+		this.clinicProfile = clinicProfile;
 	}
 
 	// public List<Rating> getRatings() {

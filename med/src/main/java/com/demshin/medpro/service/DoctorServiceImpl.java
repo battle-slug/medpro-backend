@@ -1,14 +1,17 @@
 package com.demshin.medpro.service;
 
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.demshin.medpro.dao.DoctorDao;
+import com.demshin.medpro.dao.SpecialityDao;
 import com.demshin.medpro.entities.Doctor;
 import com.demshin.medpro.entities.Results;
+import com.demshin.medpro.entities.Speciality;
 import com.demshin.medpro.util.Constants;
 
 @Service
@@ -17,7 +20,9 @@ public class DoctorServiceImpl implements DoctorService {
 
 	@Autowired
 	DoctorDao dao;
-	
+
+	@Autowired
+	SpecialityDao specDao;
 
 	public DoctorServiceImpl() {
 		super();
@@ -26,25 +31,20 @@ public class DoctorServiceImpl implements DoctorService {
 
 	@Override
 	public Doctor create(Doctor doctor) {
-		dao.saveDoctor(doctor);
+		dao.create(doctor);
 		return doctor;
 	}
 
-	// @Override
-	// public List<Doctor> getAll() {
-	// return dao.getAllDoctors();
-	// }
-
 	@Override
 	public Doctor get(Long id) {
-		return dao.findDoctor(id);
+		return (Doctor) dao.find(id);
 	}
 
 	@Override
 	public boolean delete(Long id) {
-		Doctor tempDoc = dao.findDoctor(id);
+		Doctor tempDoc = (Doctor) dao.find(id);
 		if (tempDoc != null) {
-			dao.deleteDoctor(tempDoc);
+			dao.delete(tempDoc);
 			return true;
 		}
 		return false;
@@ -52,34 +52,50 @@ public class DoctorServiceImpl implements DoctorService {
 
 	@Override
 	public Doctor edit(Doctor doctor) {
-		dao.editDoctor(doctor);
+		dao.update(doctor);
 		return doctor;
 	}
 
 	@Override
-	public List<Doctor> getDoctorsByDistrict(Long district_id) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	// TODO Refactor using generics
-	@Override
-	public Results getDoctorsByFilter(Long region_id, Long speciality_id, int pageNumber) {
-		List<Doctor> doctors = null;
+	public Results getDoctorsByFilter(Map params, Long speciality_id, Long region_id, int pageNumber, String order) {
+		List<Doctor> list = null;
 		int pageSize = Constants.PAGE_SIZE;
+		long count = 0L;
+		String orderBy = "";
+		Speciality speciality = null;
+		if (order.equals("price")) {
+			orderBy = Constants.ORDER_BY_PRICE;
+		} else if (order.equals("reviews")) {
+			orderBy = Constants.ORDER_BY_REVIEWS;
+		} else if (order.equals("rating")) {
+			orderBy = Constants.ORDER_BY_RATING;
+		}
 		if (region_id != null && speciality_id != null) {
-			doctors = dao.getDoctorsByRegionAndSpeciality(region_id, speciality_id, pageSize, pageNumber);
+			list = (List<Doctor>) dao.getListBySpecialityAndRegion(params, region_id, speciality_id, pageSize,
+					pageNumber, orderBy);
+			count = dao.countBySpecialityAndRegion(params, speciality_id, region_id);
+			speciality = specDao.findSpeciality(speciality_id);
+			speciality.getDescription();
 		} else if (region_id != null && speciality_id == null) {
-			doctors = dao.getDoctorsByRegion(region_id, pageSize, pageNumber);
+			list = dao.getListByRegion(params, region_id, pageSize, pageNumber, orderBy);
+			count = dao.countByRegion(params, region_id);
 		} else if (region_id == null && speciality_id != null) {
-			doctors = dao.getDoctorsByRegion(speciality_id, pageSize, pageNumber);
-		} else
-			doctors = dao.getAllDoctors(pageSize, pageNumber);
+			list = dao.getListBySpeciality(params, speciality_id, pageSize, pageNumber, orderBy);
+			count = dao.countBySpeciality(params, speciality_id);
+			speciality = specDao.findSpeciality(speciality_id);
+			speciality.getDescription();
+		} else {
+			list = dao.getList(params, pageSize, pageNumber, orderBy);
+			count = dao.count(params);
+		}
+
 		Results results = new Results();
 		results.setCurrentPage(pageNumber);
-		results.setResultList(doctors);
-		
-
+		results.setResultList(list);
+		results.setTotalFound(count);
+		results.setMaxPage((int) (count / pageSize + 1));
+		if (speciality != null)
+			results.setSpeciality(speciality);
 		return results;
 	}
 

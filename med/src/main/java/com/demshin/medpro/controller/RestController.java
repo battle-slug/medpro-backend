@@ -1,6 +1,8 @@
 package com.demshin.medpro.controller;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -12,6 +14,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 import com.demshin.medpro.entities.Clinic;
@@ -47,20 +50,64 @@ public class RestController {
 	@Autowired
 	ClinicService clinService;
 
-	@ResponseBody
-	@RequestMapping(value = "/api/doctors/speciality/{speciality_id}", method = RequestMethod.GET, produces = {
-			"application/json" })
-	public Results showDoctorsBySpeciality(HttpServletRequest request, HttpServletResponse response,
-			@PathVariable("speciality_id") String speciality_id) {
-		return docService.getDoctorsByFilter(null, Long.parseLong(speciality_id), 1);
-	}
+	// @ResponseBody
+	// @RequestMapping(value = "/api/doctors/speciality/{speciality_id}", method
+	// = RequestMethod.GET, produces = {
+	// "application/json" })
+	// public Results showDoctorsBySpeciality(HttpServletRequest request,
+	// HttpServletResponse response,
+	// @PathVariable("speciality_id") String speciality_id) {
+	// return docService.getDoctorsByFilter(null, Long.parseLong(speciality_id),
+	// 1);
+	// }
+
+	// @ResponseBody
+	// @RequestMapping(value =
+	// "/api/doctors/speciality/{speciality_id}/region/{region_id}", method =
+	// RequestMethod.GET, produces = {
+	// "application/json" })
+	// public Results showDoctorsBySpecialityAndRegion(HttpServletRequest
+	// request, HttpServletResponse response,
+	// @PathVariable("speciality_id") String speciality_id,
+	// @PathVariable("region_id") String region_id) {
+	// return docService.getDoctorsByFilter(Long.parseLong(region_id),
+	// Long.parseLong(speciality_id), 1);
+	// }
+
+	// @ResponseBody
+	// @RequestMapping(value =
+	// "/api/doctors/speciality/{speciality_id}/region/{region_id}", params = {
+	// "child", "home",
+	// "page", "orderBy" }, method = RequestMethod.GET, produces = {
+	// "application/json" })
+	// public Results showDoctorsBySpecialityAndRegion(HttpServletRequest
+	// request, HttpServletResponse response,
+	// @PathVariable("speciality_id") String speciality_id,
+	// @PathVariable("region_id") String region_id,
+	// @RequestParam(value = "child") boolean child, @RequestParam(value =
+	// "home") boolean home,
+	// @RequestParam(value = "page") int page, @RequestParam(value = "orderBy")
+	// String orderBy) {
+	// return docService.getDoctorsByFilter(new HashMap<String, String>(),
+	// Long.parseLong(speciality_id),
+	// Long.parseLong(region_id), 2, Constants.ORDER_BY_RATING);
+	// }
 
 	@ResponseBody
-	@RequestMapping(value = "/api/doctors/speciality/{speciality_id}/region/{region_id}", method = RequestMethod.GET, produces = {
-			"application/json" })
+	@RequestMapping(value = "/api/doctors/speciality/{speciality_id}/region/{region_id}", params = { "_filter",
+			"children", "home", "page", "orderBy" }, method = RequestMethod.GET, produces = { "application/json" })
 	public Results showDoctorsBySpecialityAndRegion(HttpServletRequest request, HttpServletResponse response,
-			@PathVariable("speciality_id") String speciality_id, @PathVariable("region_id") String region_id) {
-		return docService.getDoctorsByFilter(Long.parseLong(region_id), Long.parseLong(speciality_id), 1);
+			@PathVariable("speciality_id") String speciality_id, @PathVariable("region_id") String region_id,
+			@RequestParam(value = "_filter") boolean _filter, @RequestParam(value = "children") boolean children,
+			@RequestParam(value = "home") boolean home, @RequestParam(value = "page") int page,
+			@RequestParam(value = "orderBy") String orderBy) {
+		Map params = new HashMap<String, Object>();
+		if (_filter) {
+			params.put("children", children);
+			params.put("home", home);
+		}
+		return docService.getDoctorsByFilter(params, Long.parseLong(speciality_id), Long.parseLong(region_id), page,
+				orderBy);
 	}
 
 	@ResponseBody
