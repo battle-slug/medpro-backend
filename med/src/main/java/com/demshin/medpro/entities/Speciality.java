@@ -26,9 +26,10 @@ public class Speciality {
 	@Column(name = "locale", length = 10, nullable = false)
 	private String locale;
 
-	@JoinTable(name = "specialities_descriptions", joinColumns = @JoinColumn(name = "speciality_id") , inverseJoinColumns = @JoinColumn(name = "description_id") )
-	@OneToOne(fetch = FetchType.LAZY)
-	private SpecialityDescription description;
+////	@JoinTable(name = "specialities_descriptions", joinColumns = @JoinColumn(name = "speciality_id") , inverseJoinColumns = @JoinColumn(name = "description_id") )
+//	@OneToOne(fetch = FetchType.LAZY)
+//	@JoinColumn(name="description_id")
+//	private SpecialityDescription description;
 
 	public Speciality() {
 		super();
@@ -63,12 +64,12 @@ public class Speciality {
 		this.locale = locale;
 	}
 
-	public void setDescription(SpecialityDescription description) {
-		this.description = description;
-	}
-
-	public SpecialityDescription getDescription() {
-		return description;
-	}
+//	public void setDescription(SpecialityDescription description) {
+//		this.description = description;
+//	}
+//
+//	public SpecialityDescription getDescription() {
+//		return this.description;
+//	}
 
 }

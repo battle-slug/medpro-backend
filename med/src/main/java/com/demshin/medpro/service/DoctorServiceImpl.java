@@ -8,10 +8,10 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.demshin.medpro.dao.DoctorDao;
-import com.demshin.medpro.dao.SpecialityDao;
+import com.demshin.medpro.dao.SpecialityDescriptionDao;
 import com.demshin.medpro.entities.Doctor;
 import com.demshin.medpro.entities.Results;
-import com.demshin.medpro.entities.Speciality;
+import com.demshin.medpro.entities.SpecialityDescription;
 import com.demshin.medpro.util.Constants;
 
 @Service
@@ -22,7 +22,7 @@ public class DoctorServiceImpl implements DoctorService {
 	DoctorDao dao;
 
 	@Autowired
-	SpecialityDao specDao;
+	SpecialityDescriptionDao specDao;
 
 	public DoctorServiceImpl() {
 		super();
@@ -62,7 +62,7 @@ public class DoctorServiceImpl implements DoctorService {
 		int pageSize = Constants.PAGE_SIZE;
 		long count = 0L;
 		String orderBy = "";
-		Speciality speciality = null;
+		SpecialityDescription speciality = null;
 		if (order.equals("price")) {
 			orderBy = Constants.ORDER_BY_PRICE;
 		} else if (order.equals("reviews")) {
@@ -74,16 +74,14 @@ public class DoctorServiceImpl implements DoctorService {
 			list = (List<Doctor>) dao.getListBySpecialityAndRegion(params, region_id, speciality_id, pageSize,
 					pageNumber, orderBy);
 			count = dao.countBySpecialityAndRegion(params, speciality_id, region_id);
-			speciality = specDao.findSpeciality(speciality_id);
-			speciality.getDescription();
+			speciality = specDao.getBySpecialityId(speciality_id);
 		} else if (region_id != null && speciality_id == null) {
 			list = dao.getListByRegion(params, region_id, pageSize, pageNumber, orderBy);
 			count = dao.countByRegion(params, region_id);
 		} else if (region_id == null && speciality_id != null) {
 			list = dao.getListBySpeciality(params, speciality_id, pageSize, pageNumber, orderBy);
 			count = dao.countBySpeciality(params, speciality_id);
-			speciality = specDao.findSpeciality(speciality_id);
-			speciality.getDescription();
+			speciality = specDao.getBySpecialityId(speciality_id);
 		} else {
 			list = dao.getList(params, pageSize, pageNumber, orderBy);
 			count = dao.count(params);
@@ -95,7 +93,7 @@ public class DoctorServiceImpl implements DoctorService {
 		results.setTotalFound(count);
 		results.setMaxPage((int) (count / pageSize + 1));
 		if (speciality != null)
-			results.setSpeciality(speciality);
+			results.setSpecialityDescription(speciality.getDescriptionText());
 		return results;
 	}
 

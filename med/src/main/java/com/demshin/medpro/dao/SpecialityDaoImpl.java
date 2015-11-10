@@ -46,9 +46,9 @@ public class SpecialityDaoImpl implements SpecialityDao {
 	@Override
 	public Speciality findSpeciality(Long id) {
 		Speciality speciality = entityManager.find(Speciality.class, id);
-		if (speciality != null) {
-			Hibernate.initialize(speciality.getDescription());
-		}
+//		if (speciality != null) {
+//			Hibernate.initialize(speciality.getDescription());
+//		}
  		return speciality;
 	}
 

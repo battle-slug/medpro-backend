@@ -2,9 +2,12 @@ package com.demshin.medpro.entities;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.OneToOne;
 import javax.persistence.Table;
 
 @Entity
@@ -16,6 +19,10 @@ public class SpecialityDescription {
 	private Long descriptionId;
 	@Column(name = "description_text")
 	private String descriptionText;
+
+	@OneToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name="speciality_id")
+	private Speciality speciality;
 
 	public SpecialityDescription() {
 		super();

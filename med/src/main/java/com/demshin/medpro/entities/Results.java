@@ -6,7 +6,7 @@ public class Results {
 	private long totalFound;
 	private int currentPage;
 	private int maxPage;
-	private Speciality speciality;
+	private String specialityDescription;
 	private List resultList;
 
 	public Results() {
@@ -38,20 +38,20 @@ public class Results {
 		this.maxPage = maxPage;
 	}
 
-	public Speciality getSpeciality() {
-		return speciality;
-	}
-
-	public void setSpeciality(Speciality speciality) {
-		this.speciality = speciality;
-	}
-
 	public List getResultList() {
 		return resultList;
 	}
 
 	public void setResultList(List resultList) {
 		this.resultList = resultList;
+	}
+
+	public String getSpecialityDescription() {
+		return specialityDescription;
+	}
+
+	public void setSpecialityDescription(String specialityDescription) {
+		this.specialityDescription = specialityDescription;
 	}
 
 }
