@@ -15,25 +15,36 @@ var Tabs = React.createClass({
       { className: "tabs" },
       React.createElement(
         "div",
-        { id: "clinicswitch", className: "button1" },
-        "* Clinics"
+        { id: "clinicswitch",
+          className: "button1" },
+        " * Clinics "
       ),
+      " ",
       React.createElement(
         "div",
-        { id: "doctorswitch", className: "button2" },
-        "* Doctors"
+        { id: "doctorswitch",
+          className: "button2" },
+        " * Doctors "
       ),
+      " ",
       React.createElement(
         "span",
         { className: "text" },
-        "Find your clinic or doctor"
+        " Find your clinic or doctor "
       ),
-      React.createElement("span", { className: "arrows" }),
+      " ",
+      React.createElement(
+        "span",
+        { className: "arrows" },
+        " "
+      ),
+      " ",
       React.createElement(
         "span",
         { className: "text" },
-        "Schedule your appointment online"
-      )
+        " Schedule your appointment online "
+      ),
+      " "
     );
   }
 });
@@ -43,19 +54,17 @@ var DoctorsList = React.createClass({
 
   render: function render() {
     var doctorNodes = this.props.data.map(function (doctor) {
-      return React.createElement(Doctor, { key: doctor.doctor_id, data: doctor });
+      return React.createElement(Doctor, { key: doctor.doctor_id,
+        data: doctor });
     });
 
     return React.createElement(
       "div",
       null,
-      doctorNodes
-    )
-    // <div>
-    // <Doctor />
-    // <Doctor />
-    // </div>
-    ;
+      " ",
+      doctorNodes,
+      " "
+    );
   }
 });
 
@@ -63,7 +72,6 @@ function intersperse(arr, sep) {
   if (arr.length === 0) {
     return [];
   }
-
   return arr.slice(1).reduce(function (xs, x, i) {
     return xs.concat([sep, x]);
   }, [arr[0]]);
@@ -74,20 +82,18 @@ var SpecialityList = React.createClass({
 
   render: function render() {
     var specNodes = this.props.data.map(function (speciality) {
-      return React.createElement(Speciality, { key: speciality.speciality_id, data: speciality.specName });
+      return React.createElement(Speciality, { key: speciality.speciality_id,
+        data: speciality.specName });
     });
     specNodes = intersperse(specNodes, ", ");
 
     return React.createElement(
       "div",
       { className: "person-speciality" },
-      specNodes
-    )
-    // <div>
-    // <Doctor />
-    // <Doctor />
-    // </div>
-    ;
+      " ",
+      specNodes,
+      " "
+    );
   }
 });
 
@@ -98,13 +104,10 @@ var Speciality = React.createClass({
     return React.createElement(
       "span",
       null,
-      this.props.data
-    )
-    // <div>
-    // <Doctor />
-    // <Doctor />
-    // </div>
-    ;
+      " ",
+      this.props.data,
+      " "
+    );
   }
 });
 
@@ -120,8 +123,9 @@ var Doctor = React.createClass({
         { className: "photo" },
         React.createElement("img", { className: "circular", src: 'resources/pics/' + this.props.data.image + '.png' }),
         React.createElement("br", null),
-        "esperiençia",
+        "esperiençia ",
         React.createElement("br", null),
+        " ",
         new Date().getFullYear() - this.props.data.startedWorking,
         " anos"
       ),
@@ -131,9 +135,11 @@ var Doctor = React.createClass({
         React.createElement(
           "h1",
           null,
+          " ",
           this.props.data.firstName,
           " ",
-          this.props.data.lastName
+          this.props.data.lastName,
+          " "
         ),
         React.createElement(SpecialityList, { data: this.props.data.specialities }),
         React.createElement(
@@ -144,7 +150,7 @@ var Doctor = React.createClass({
         React.createElement(
           "span",
           { className: "marcar" },
-          "* Marcar consulta"
+          "*Marcar consulta"
         ),
         React.createElement(
           "div",
@@ -152,7 +158,7 @@ var Doctor = React.createClass({
           React.createElement(
             "span",
             { className: "title" },
-            "Preço:"
+            "Preço: "
           ),
           " ",
           React.createElement(
@@ -174,11 +180,13 @@ var Doctor = React.createClass({
           React.createElement(
             "span",
             { className: "title" },
-            "Rating"
+            " Rating "
           ),
+          " ",
           React.createElement(
             "span",
             { className: "bal" },
+            " ",
             this.props.data.rating
           ),
           React.createElement(
@@ -195,6 +203,7 @@ var Doctor = React.createClass({
             { className: "title" },
             "Avaliações"
           ),
+          " ",
           React.createElement(
             "span",
             { className: "bal" },
@@ -202,7 +211,11 @@ var Doctor = React.createClass({
           )
         )
       ),
-      React.createElement("div", { className: "break" })
+      React.createElement(
+        "div",
+        { className: "break" },
+        " "
+      )
     );
   }
 });
@@ -224,24 +237,30 @@ var DoctorClinic = React.createClass({
       null,
       React.createElement(
         "td",
-        { className: "clinica", width: "200" },
-        "Clinica 1"
+        { className: "clinica",
+          width: "200" },
+        " Clinica 1 "
       ),
+      " ",
       React.createElement(
         "td",
-        { className: "endereco", width: "200" },
-        "Endereço"
+        { className: "endereco",
+          width: "200" },
+        " Endereço "
       ),
+      " ",
       React.createElement(
         "td",
         null,
+        " ",
         React.createElement(
           "span",
           { className: "minutes" },
-          "14 min"
+          " 14 min "
         ),
-        " á pé"
-      )
+        " á pé "
+      ),
+      " "
     );
   }
 });
@@ -256,7 +275,7 @@ var SummaryMedicos = React.createClass({
       React.createElement(
         "span",
         { className: "total-medicos" },
-        "108"
+        this.props.totalFound
       ),
       " ",
       React.createElement(
@@ -307,6 +326,8 @@ var BreadMedicos = React.createClass({
   displayName: "BreadMedicos",
 
   render: function render() {
+    var speciality = document.getElementById("especialidade");
+    var specialityName = speciality.options[speciality.selectedIndex].text;
     return React.createElement(
       "div",
       null,
@@ -316,7 +337,7 @@ var BreadMedicos = React.createClass({
         React.createElement(
           "a",
           { href: "#" },
-          "Home"
+          " Home "
         ),
         " \\ ",
         React.createElement(
@@ -327,108 +348,111 @@ var BreadMedicos = React.createClass({
         " \\ ",
         React.createElement(
           "a",
-          { href: "#", className: "current" },
-          "Andrologia"
-        )
+          { href: "#",
+            className: "current" },
+          " Andrologia "
+        ),
+        " "
       ),
       React.createElement(
         "h1",
         null,
-        "Andrologia"
+        " ",
+        specialityName,
+        " "
       ),
+      " ",
       React.createElement(
         "span",
         null,
-        "Andrologista - um médico, que é responsável para o diagnóstico, tratamento e prevenção de doenças do sistema reprodutivo masculino.",
-        React.createElement("br", null),
-        "O foco do trabalho - estudo dos problemas de infertilidade eo desenvolvimento de métodos de intervenção terapêutica."
+        this.props.description
       ),
       React.createElement("hr", null)
     );
   }
 });
 
-var Pagination = React.createClass({
-  displayName: "Pagination",
+function Pagination(currentPage, maxPage) {
+  var current = currentPage;
+  var max = maxPage;
+  var pages = [];
+
+  function page(pageText, pageClassName, pageValue) {
+    this.pageText = pageText;
+    this.pageClassName = pageClassName;
+    this.pageValue = pageValue;
+  }
+
+  if (current > 1) {
+    pages.push(new page("first", "first", 1));
+    pages.push(new page("previous", "prev", current - 1));
+  }
+
+  for (var i = current - 3; i < current + 4; i++) {
+    if (i > 0 && i <= max && i != current) {
+      pages.push(new page(i, "page", i));
+    }
+    if (i == current) {
+      pages.push(new page(i, "page current", i));
+    }
+  }
+
+  if (current < max) {
+    pages.push(new page("next", "next", current + 1));
+    pages.push(new page("last", "last", max));
+  }
+
+  return pages;
+}
+
+var PageList = React.createClass({
+  displayName: "PageList",
 
   render: function render() {
+    var pageNodes = this.props.data.map(function (page) {
+      return React.createElement(Page, { key: page.pageValue + page.pageText, data: page });
+    });
+
     return React.createElement(
       "div",
       { className: "pagination" },
-      React.createElement(
-        "a",
-        { className: "first" },
-        "Primeira página"
-      ),
-      React.createElement(
-        "a",
-        { className: "prev" },
-        "Página anterior"
-      ),
-      React.createElement(
-        "a",
-        { className: "page" },
-        "1"
-      ),
-      "...",
-      React.createElement(
-        "a",
-        { className: "page" },
-        "6"
-      ),
-      React.createElement(
-        "a",
-        { className: "page" },
-        "7"
-      ),
-      React.createElement(
-        "a",
-        { className: "page current" },
-        "8"
-      ),
-      React.createElement(
-        "a",
-        { className: "page" },
-        "9"
-      ),
-      React.createElement(
-        "a",
-        { className: "page" },
-        "10"
-      ),
-      "...",
-      React.createElement(
-        "a",
-        { className: "page" },
-        "12"
-      ),
-      React.createElement(
-        "a",
-        { className: "next" },
-        "Página seguinte"
-      ),
-      React.createElement(
-        "a",
-        { className: "last" },
-        "Última página"
-      )
+      " ",
+      pageNodes,
+      " "
+    );
+  }
+});
+
+var Page = React.createClass({
+  displayName: "Page",
+
+  render: function render() {
+    return React.createElement(
+      "a",
+      { className: this.props.data.pageClassName },
+      " ",
+      this.props.data.pageText,
+      " "
     );
   }
 });
 
 function loadResultsFromServer() {
-	var speciality = document.getElementById("especialidade");
-	  var specialityId = speciality.options[speciality.selectedIndex].value;
+  var speciality = document.getElementById("especialidade");
+  var specialityId = speciality.options[speciality.selectedIndex].value;
 
-	  var region = document.getElementById("location");
-	  var regionId = region.options[region.selectedIndex].value;
-	var newurl = "http://localhost:8080/medpro/api/doctors/speciality/" + specialityId + "/region/" + regionId;
+  var region = document.getElementById("location");
+  var regionId = region.options[region.selectedIndex].value;
+  var children = document.getElementById("forchildren");
+  var home = document.getElementById("forhome");
+  var newurl = "http://localhost:8080/medpro/api/doctors/speciality/" + specialityId + "/region/" + regionId + "?children=false&home=false&page=2&orderBy=rating";
+
   $.ajax({
     url: newurl,
     dataType: 'json',
     cache: false,
     success: (function (data) {
-    	search(data);
+      search(data);
     }).bind(this),
     error: (function (xhr, status, err) {
       console.error(this.props.url, status, err.toString());
@@ -439,44 +463,34 @@ function loadResultsFromServer() {
 var Body = React.createClass({
   displayName: "Body",
 
-//  getInitialState: function getInitialState() {
-//    return { data: [] };
-//  },
-
-  // loadResultsFromServer: function() {
-  //   $.ajax({
-  //     url: this.props.url,
-  //     dataType: 'json',
-  //     cache: false,
-  //     success: function(data) {
-  //       this.setState({data: data});
-  //     }.bind(this),
-  //     error: function(xhr, status, err) {
-  //       console.error(this.props.url, status, err.toString());
-  //     }.bind(this)
-  //   });
-  // },
-
-  // componentDidMount: function() {
-  //   loadResultsFromServer();
-  // },
+  getInitialState: function getInitialState() {
+    return {
+      data: []
+    };
+  },
 
   render: function render() {
-	  console.log(this.props.data);
+    var pageData = Pagination(this.props.data.currentPage, this.props.data.maxPage);
     return React.createElement(
       "div",
       { className: "main" },
-      React.createElement(BreadMedicos, null),
-      React.createElement(SummaryMedicos, null),
-      
-      React.createElement(DoctorsList, { data: this.props.data }),
-      React.createElement(Pagination, null)
+      React.createElement(BreadMedicos, { description: this.props.data.specialityDescription }),
+      React.createElement(SummaryMedicos, { totalFound: this.props.data.totalFound
+      }),
+      " ",
+      React.createElement(DoctorsList, { data: this.props.data.resultList
+      }),
+      " ",
+      React.createElement(PageList, { data: pageData
+      }),
+      " "
     );
   }
 });
 
 function search(data) {
   ReactDOM.render(React.createElement(Tabs, null), document.getElementById('tabstarget'));
-  ReactDOM.render(React.createElement(Body, {data: data}), document.getElementById('body'));
+  ReactDOM.render(React.createElement(Body, { data: data
+  }), document.getElementById('body'));
 };
 

@@ -71,7 +71,7 @@ public class DoctorServiceImpl implements DoctorService {
 			orderBy = Constants.ORDER_BY_RATING;
 		}
 		if (region_id != null && speciality_id != null) {
-			list = (List<Doctor>) dao.getListBySpecialityAndRegion(params, region_id, speciality_id, pageSize,
+			list = (List<Doctor>) dao.getListBySpecialityAndRegion(params,speciality_id, region_id, pageSize,
 					pageNumber, orderBy);
 			count = dao.countBySpecialityAndRegion(params, speciality_id, region_id);
 			speciality = specDao.getBySpecialityId(speciality_id);

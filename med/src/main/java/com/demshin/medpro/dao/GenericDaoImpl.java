@@ -70,6 +70,8 @@ public class GenericDaoImpl<T> implements GenericDao {
 	@Override
 	public List<T> getListBySpecialityAndRegion(Map params, Long speciality_id, Long region_id, Integer pageSize,
 			Integer pageNumber, String orderBy) {
+		System.out.print("speciality_id="+speciality_id);
+		System.out.print("region_id="+region_id);
 		final StringBuilder queryString = new StringBuilder("SELECT d from ");
 		queryString.append(type.getSimpleName()).append(
 				" d  join d.regions r join d.specialities s where r.region_id=:region_id and s.speciality_id=:speciality_id");
