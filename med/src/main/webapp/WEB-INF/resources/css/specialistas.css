@@ -546,6 +546,7 @@ div {
 	margin-right: 10px;
 	font: 500 9px "Korolev";
 	display: inline;
+	cursor: pointer;
 }
 
 .page {
@@ -563,6 +564,8 @@ div {
 }
 
 .pagination .current {
+	margin-left: 3px;
+	margin-right: 3px;
 	color: white;
 	background-color: #2ab673;
 	font-size: 14px; /* Приближение из-за подстановки шрифтов */

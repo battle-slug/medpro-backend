@@ -11,6 +11,7 @@ import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.JoinTable;
 import javax.persistence.ManyToMany;
+import javax.persistence.ManyToOne;
 import javax.persistence.OneToOne;
 import javax.persistence.Table;
 import javax.persistence.Transient;
@@ -97,8 +98,8 @@ public class Clinic {
 	// private List<District> districts;
 
 	@JoinTable(name = "clinics_regions", joinColumns = @JoinColumn(name = "clinic_id") , inverseJoinColumns = @JoinColumn(name = "region_id") )
-	@ManyToMany(fetch = FetchType.LAZY)
-	private List<Region> regions;
+	@ManyToOne(fetch = FetchType.EAGER)
+	private Region region;
 
 	@JoinTable(name = "clinics_specialities", joinColumns = @JoinColumn(name = "clinic_id") , inverseJoinColumns = @JoinColumn(name = "specialities_id") )
 	@ManyToMany(fetch = FetchType.LAZY)
@@ -164,12 +165,12 @@ public class Clinic {
 	// this.districts = districts;
 	// }
 
-	public List<Region> getRegions() {
-		return regions;
+	public Region getRegion() {
+		return region;
 	}
 
-	public void setRegions(List<Region> regions) {
-		this.regions = regions;
+	public void setRegion(Region region) {
+		this.region = region;
 	}
 
 	public List<Speciality> getSpecialities() {

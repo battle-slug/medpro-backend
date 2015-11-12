@@ -1,29 +1,35 @@
+window.onload = init;
+
+function init() {
+  var button = document.getElementById("pesquisar");
+
+  button.onclick = loadResultsFromServer;
+}
+
+
 var Tabs = React.createClass({
   render: function() {
-    return ( < div className = "tabs" >
-      < div id = "clinicswitch"
-      className = "button1" > * Clinics < /div> < div id = "doctorswitch"
-      className = "button2" > * Doctors < /div> < span className = "text" > Find your clinic or doctor < /span > < span className = "arrows" > < /span> < span className = "text" > Schedule your appointment online < /span > < /div>
+    return ( 
+      < div className = "tabs" >
+        <div id = "clinicswitch" className="button1">*Clinics</div>
+        <div id = "doctorswitch" className="button2">*Doctors</div>
+        <span className="text">Find your clinic or doctor</span><span className="arrows"></span><span className="text">Schedule your appointment online</span>
+      </div>
     );
   }
 });
 
 var DoctorsList = React.createClass({
   render: function() {
-    var doctorNodes = this.props.data.map(function(doctor) {
-      return ( < Doctor key = {
-          doctor.doctor_id
-        }
-        data = {
-          doctor
-        } >
+    var doctorNodes=this.props.data.map(function(doctor) {
+      return ( 
+        <Doctor key={doctor.doctor_id} data={doctor}>
         < /Doctor>
       );
     });
 
-    return ( < div > {
-      doctorNodes
-    } < /div>);
+    return ( 
+      <div> {doctorNodes} </div>);
   }
 });
 
@@ -41,29 +47,25 @@ function intersperse(arr, sep) {
 var SpecialityList = React.createClass({
   render: function() {
     var specNodes = this.props.data.map(function(speciality) {
-      return ( < Speciality key = {
-          speciality.speciality_id
-        }
-        data = {
-          speciality.specName
-        } >
+      return ( 
+        <Speciality key={speciality.speciality_id} data={speciality.specName}>
         < /Speciality>
       );
     });
     specNodes = intersperse(specNodes, ", ");
 
-    return ( < div className = "person-speciality" > {
-      specNodes
-    } < /div>);
+    return ( 
+      <div className="person-speciality">{specNodes}</div>
+      );
   }
 });
 
 
 var Speciality = React.createClass({
   render: function() {
-    return ( < span > {
-      this.props.data
-    } < /span>);
+    return ( 
+      <span> {this.props.data}</span>
+      );
   }
 });
 
@@ -86,7 +88,7 @@ var Doctor = React.createClass({
         <span className = "marcar" >*Marcar consulta</span>
 
         <div className = "price">
-        < span className = "title">Preço: </span> <span className="coast">{this.props.data.price} €</span ></div>
+        <span className = "title">Preço: </span> <span className="coast">{this.props.data.price} €</span ></div>
 
         <div className = "break"></div>
 
@@ -174,24 +176,27 @@ function Pagination(currentPage, maxPage) {
     this.pageValue = pageValue;
   }
 
+if (maxPage > 1) {
 
-if (current > 1) {
-  pages.push(new page("first", "first", 1));
-  pages.push(new page("previous", "prev", current - 1));
-}
-
-for (var i = current - 3; i < current + 4; i++) {
-  if (i > 0 && i <= max && i != current) {
-    pages.push(new page(i, "page", i));
+  if (current > 1) {
+    pages.push(new page("first", "first", 1));
+    pages.push(new page("previous", "prev", current - 1));
   }
-  if (i == current) {
-    pages.push(new page(i, "page current", i));
-  }
-}
 
-if (current < max) {
-  pages.push(new page("next", "next", current + 1));
-  pages.push(new page("last", "last", max));
+  for (var i = current - 3; i < current + 4; i++) {
+    if (i > 0 && i <= max && i != current) {
+      pages.push(new page(i, "page", i));
+    }
+    if (i == current) {
+      pages.push(new page(i, "current", i));
+    }
+  }
+
+  if (current < max) {
+    pages.push(new page("next", "next", current + 1));
+    pages.push(new page("last", "last", max));
+  }
+
 }
 
 return (pages);
@@ -215,28 +220,37 @@ var PageList = React.createClass({
       }
     });
 
-
-  var Page = React.createClass({
-      render: function() {
-        return ( < a className = {
-            this.props.data.pageClassName
-          } > {
-            this.props.data.pageText
-          } < /a>);
-        }
-      });
+var Page = React.createClass({
+    render: function() {
+      return (
+        <a className={this.props.data.pageClassName}>{this.props.data.pageText}</a>
+      );
+    }
+});
 
 
 
-    function loadResultsFromServer() {
+    function loadResultsFromServer(children, home, page, orderBy) {
       var speciality = document.getElementById("especialidade");
       var specialityId = speciality.options[speciality.selectedIndex].value;
-
       var region = document.getElementById("location");
       var regionId = region.options[region.selectedIndex].value;
       var children = document.getElementById("forchildren");
+      if (children==null) {
+        children=false;
+      }
       var home = document.getElementById("forhome");
-      var newurl = "http://localhost:8080/medpro/api/doctors/speciality/" + specialityId + "/region/" + regionId + "?children=false&home=false&page=1&orderBy=rating";
+      if (home==null) {
+        home=false;
+      }
+      if (page==null) {
+        page=1;
+      }
+      if (orderBy==null) {
+        orderBy="rating";
+      }
+
+      var newurl = "http://localhost:8080/medpro/api/doctors/speciality/" + specialityId + "/region/" + regionId + "?children=false&home=false&page="+page+"&orderBy="+orderBy;
 
       $.ajax({
         url: newurl,
@@ -251,40 +265,26 @@ var PageList = React.createClass({
       });
     };
 
-    var Body = React.createClass({
-
+    var BodyDoctors = React.createClass({
         getInitialState: function() {
-          return {
-            data: []
-          };
+          return {data: []};
         },
 
         render: function() {
           var pageData = Pagination(this.props.data.currentPage, this.props.data.maxPage);
-          return ( < div className = "main" >
-            < BreadMedicos description = {this.props.data.specialityDescription} / >
-            < SummaryMedicos totalFound = {
-              this.props.data.totalFound
-            }
-            /> < DoctorsList data = {
-            this.props.data.resultList
-          }
-          /> < PageList data = {
-          pageData
-        }
-        /> < /div >
+          return ( 
+            <div className = "main">
+              <BreadMedicos description = {this.props.data.specialityDescription} />
+              <SummaryMedicos totalFound = {this.props.data.totalFound} />
+              <DoctorsList data = {this.props.data.resultList}/>
+              <PageList data = {pageData} />
+            </div>
       );
     }
   });
 
 function search(data) {
-  ReactDOM.render( < Tabs / > ,
-    document.getElementById('tabstarget')
-  );
-  ReactDOM.render( < Body data = {
-      data
-    }
-    />,
-    document.getElementById('body')
-  );
+  ReactDOM.render( <Tabs />, document.getElementById('tabstarget'));
+  ReactDOM.render( <BodyDoctors data = {data}/>, document.getElementById('body'));
 };
+
