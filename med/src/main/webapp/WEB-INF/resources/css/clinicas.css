@@ -175,7 +175,7 @@ a {
     float: left;
 }
 
-#top-menu #search #especialidade-container select {
+#top-menu #search #especialidade-container #especialidade {
     color: #6bb476;
     font: 300 14.28px Korolev !important;
     width: 245px;
@@ -186,13 +186,8 @@ a {
     background-repeat: no-repeat;
     background-position: 100% 80%;
     padding: 0;
-}
-
-#top-menu #search #especialidade-container select option {
-    color: #6bb476;
-    font: 300 14.28px Korolev;
-    background-color: white;
-    border: 0;
+    display: inline-block;
+    cursor: pointer;
 }
 
 #top-menu #search #location-container {
@@ -204,7 +199,7 @@ a {
     float: left;
 }
 
-#top-menu #search #location-container select {
+#top-menu #search #location-container #location {
     color: #6bb476;
     font: 300 14.28px Korolev;
     width: 245px;
@@ -214,14 +209,10 @@ a {
     background-image: url(../images/dropdown-marker.png);
     background-repeat: no-repeat;
     background-position: 100% 80%;
+    display: inline-block;
+    cursor: pointer;
 }
 
-#top-menu #search #location-container select option {
-    color: #6bb476;
-    font: 300 14.28px Korolev;
-    background-color: white;
-    border: 0;
-}
 
 #top-menu #search #pesquisar {
     color: #6bb476;

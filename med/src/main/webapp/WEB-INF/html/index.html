@@ -22,102 +22,34 @@
 
 <link rel="stylesheet" type="text/css"
 	th:href="@{/resources/css/specialistas.css}" />
+	<link rel="stylesheet" type="text/css"
+	th:href="@{/resources/css/example.css}" />
 
 <link rel="stylesheet"
 	href="http://code.jquery.com/ui/1.11.4/themes/smoothness/jquery-ui.css" />
 
-<script
-	src="https://cdnjs.cloudflare.com/ajax/libs/react/0.14.0/react.js"></script>
-<script
-	src="https://cdnjs.cloudflare.com/ajax/libs/react/0.14.0/react-dom.js"></script>
+<!-- <script
+	src="https://cdnjs.cloudflare.com/ajax/libs/react/0.14.0/react.js"></script> -->
+<!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/react/0.14.0/react-dom.js"></script> -->
 <script
 	src="https://cdnjs.cloudflare.com/ajax/libs/babel-core/5.6.15/browser.js"
 	charset="utf-8"></script>
 
 <script src="http://code.jquery.com/jquery-1.10.2.js"></script>
 <script src="http://code.jquery.com/ui/1.11.4/jquery-ui.js"></script>
-<script src="https://npmcdn.com/react-router/umd/ReactRouter.min.js"></script>
+<!-- <script src="https://npmcdn.com/history/umd/History.min.js"></script>
+<script src="https://npmcdn.com/react-router/umd/ReactRouter.min.js"></script> -->
 
 <title th:text="#{home.title}">Test</title>
 
-<script>
+<!-- <script>
 	$(document).ready(function() {
 	});
-</script>
+</script> -->
 </head>
 <body>
-	<div id="container">
-		<div id="top-counters">
-			<div class="counter">
-				<div class="count" th:text="${counters.quantityOfAppointments}">5342</div>
-				<div class="title" th:text="#{quantityappointments}">marcaçoes
-					por dia</div>
-			</div>
-			<div class="counter">
-				<div class="count" th:text="${counters.quantityOfClinics}">4600</div>
-				<div class="title" th:text="#{quantityclinics}">clinicas em
-					base</div>
-			</div>
-			<div class="counter">
-				<div class="count" th:text="${counters.quantityOfDoctors}">12863</div>
-				<div class="title" th:text="#{quantitydoctors}">especialistas
-					em base</div>
-			</div>
-			<div class="counter">
-				<div class="count" th:text="${counters.quantityOfReviews}">50690</div>
-				<div class="title" th:text="#{quantityreviews}">avaliaçoes</div>
-			</div>
-		</div>
 
-		<div id="top-menu">
-
-
-			<div id="search">
-				<div id="especialidade-container">
-					<label for="especialidade" th:text="#{speciality.label}">Especialidade:
-					</label> <select name="especialidade" id="especialidade">
-						<option th:each="speciality: ${specialities}"
-							th:value="${speciality.speciality_id}"
-							th:text="${speciality.specName}"
-							th:unless="${#lists.isEmpty(specialities)}">DefSpec0</option>
-						<option th:remove="all">DefSpec1</option>
-						<option th:remove="all">DefSpec2</option>
-						<option th:remove="all">DefSpec3</option>
-						<option th:remove="all">DefSpec4</option>
-					</select>
-				</div>
-
-				<div id="location-container">
-					<label for="location" th:text="#{region.label}">Localização:
-					</label> <select name="location" id="location">
-						<optgroup th:each="district: ${districts}" label="testDist"
-							th:label="${district.distName}">
-							<option th:each="region: ${district.regions}"
-								th:value="${region.region_id}" th:text="${region.regName}">TestReg</option>
-						</optgroup>
-						<optgroup th:remove="all" label="BAdfa;f"></optgroup>
-						<optgroup th:remove="all" label="bEja"></optgroup>
-						<optgroup th:remove="all" label="Braga">
-							<option>Amares</option>
-							<option>Barcelos</option>
-							<option>Braga</option>
-							<option>Cabeceiras de Basto</option>
-							<option>Celorico de Basto</option>
-						</optgroup>
-					</select>
-				</div>
-				<form>
-					<input id="pesquisar" type="button" th:value="#{search.button}" />
-				</form>
-			</div>
-			<div id="tabstarget"></div>
-
-		</div>
-		<div id="body"></div>
-		
-		<img id="index-logo" th:src="@{/resources/images/logo.png}"
-			src="../resources/images/logo.png" />
-	</div>
+		<div id="container"></div>
 	
 	<script th:src="@{/resources/js/main.js}"></script>
 	

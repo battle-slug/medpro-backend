@@ -41,3 +41,14 @@ table {
 	border-collapse: collapse;
 	border-spacing: 0;
 }
+
+.searchlink a,
+.searchlink a:visited,
+.searchlink a:hover,
+.searchlink a:active {
+    text-decoration: none;
+    color: inherit;
+    	background-image: url(images/top-menu-search-icon.png);
+    		background-repeat: no-repeat;
+	background-position:  right;
+}

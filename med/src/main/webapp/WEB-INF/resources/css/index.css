@@ -62,13 +62,6 @@ body {
 	background-color: white;
 }
 
-
-
-:focus {
-	outline: 1;
-	outline-color: #6bb476;
-}
-
 #container {
 	width: 1090px;
 	margin-left: calc(50% - 545px);
@@ -77,7 +70,6 @@ body {
 
 #top-counters {
 	height: 95px;
-	margin-top: 23px;
 }
 
 #top-counters .counter:first-child {
@@ -118,6 +110,7 @@ body {
 	border: 2px solid #add2af;
 	color: #6bb476;
 	font: 300 14.28px Korolev;
+	vertical-align: middle;
 }
 
 #top-menu #search #especialidade-container {
@@ -127,9 +120,10 @@ body {
 	margin-left: 16px;
 	width: 350px;
 	float: left;
+	vertical-align: middle;
 }
 
-#top-menu #search #especialidade-container select {
+#top-menu #search #especialidade-container #especialidade {
 	color: #6bb476;
 	font: 300 14.28px Korolev !important;
 	width: 245px;
@@ -140,13 +134,9 @@ body {
 	background-repeat: no-repeat;
 	background-position: 100% 80%;
 	padding: 0;
-}
-
-#top-menu #search #especialidade-container select option {
-	color: #6bb476;
-	font: 300 14.28px Korolev;
-	background-color: white;
-	border: 0;
+	display: inline-block;
+	cursor: pointer;
+	vertical-align: middle;
 }
 
 #top-menu #search #location-container {
@@ -156,36 +146,45 @@ body {
 	margin-left: 16px;
 	width: 350px;
 	float: left;
+	vertical-align: middle;
 }
 
-#top-menu #search #location-container select {
+#top-menu #search #location-container #location {
 	color: #6bb476;
 	font: 300 14.28px Korolev;
 	width: 245px;
 	background: none;
 	border: none;
 	-webkit-appearance: none;
-	background-image: url(../images/dropdown-marker.png);
+	/*     background-image: url(../images/dropdown-marker.png); */
 	background-repeat: no-repeat;
 	background-position: 100% 80%;
+	display: inline-block;
+	cursor: pointer;
+	vertical-align: middle;
 }
 
-#top-menu #search #location-container select option {
-	color: #6bb476;
-	font: 300 14.28px Korolev;
-	background-color: white;
-	border: 0;
+.search-label {
+	vertical-align: middle;
 }
 
+.searchlink a, .searchlink a:link, .searchlink a:visited, .searchlink a:hover, .searchlink a:active
+	{
+	text-decoration: none;
+	color: inherit;
+	background-image: url(images/top-menu-search-icon.png);
+	background-repeat: no-repeat;
+	background-position: center right;
+}
 #top-menu #search #pesquisar {
 	color: #6bb476;
 	font: 500 14.28px Korolev;
 	border: 0;
 	background-color: white;
 	margin-top: 12px;
-	background-image: url(images/top-menu-search-icon.png);
+/* 	background-image: url(images/top-menu-search-icon.png);
 	background-repeat: no-repeat;
-	background-position: center right;
+	background-position: center right; */
 	height: 28px;
 	width: 100px;
 	line-height: 28px;

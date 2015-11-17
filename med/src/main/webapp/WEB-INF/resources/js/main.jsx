@@ -1,290 +1,266 @@
-window.onload = init;
-
-function init() {
-  var button = document.getElementById("pesquisar");
-
-  button.onclick = loadResultsFromServer;
-}
-
-
-var Tabs = React.createClass({
-  render: function() {
-    return ( 
-      < div className = "tabs" >
-        <div id = "clinicswitch" className="button1">*Clinics</div>
-        <div id = "doctorswitch" className="button2">*Doctors</div>
-        <span className="text">Find your clinic or doctor</span><span className="arrows"></span><span className="text">Schedule your appointment online</span>
-      </div>
-    );
-  }
-});
-
-var DoctorsList = React.createClass({
-  render: function() {
-    var doctorNodes=this.props.data.map(function(doctor) {
-      return ( 
-        <Doctor key={doctor.doctor_id} data={doctor}>
-        < /Doctor>
-      );
-    });
-
-    return ( 
-      <div> {doctorNodes} </div>);
-  }
-});
+var React = require('react');
+var ReactDOM = require('react-dom');
+var Router = require('react-router').Router;
+var Route = require('react-router').Route;
+var Link = require('react-router').Link;
+var createBrowserHistory = require('history/lib/createBrowserHistory');
+var Select = require('react-select');
 
 
-function intersperse(arr, sep) {
-  if (arr.length === 0) {
-    return [];
-  }
-  return arr.slice(1).reduce(function(xs, x, i) {
-    return xs.concat([sep, x]);
-  }, [arr[0]]);
-};
+var Counters = React.createClass({
+
+    loadCountersFromServer: function () {
+        $.ajax({
+            url: "/api/counters/",
+            dataType: 'json',
+            cache: false,
+            success: function (data) {
+                this.setState({data: data});
+            }.bind(this),
+            error: function (xhr, status, err) {
+                console.error(this.props.url, status, err.toString());
+            }.bind(this)
+        });
+    },
+
+    getInitialState: function () {
+        return {data: {}};
+    },
+
+    componentDidMount: function () {
+        this.loadCountersFromServer();
+    },
 
 
-var SpecialityList = React.createClass({
-  render: function() {
-    var specNodes = this.props.data.map(function(speciality) {
-      return ( 
-        <Speciality key={speciality.speciality_id} data={speciality.specName}>
-        < /Speciality>
-      );
-    });
-    specNodes = intersperse(specNodes, ", ");
-
-    return ( 
-      <div className="person-speciality">{specNodes}</div>
-      );
-  }
-});
-
-
-var Speciality = React.createClass({
-  render: function() {
-    return ( 
-      <span> {this.props.data}</span>
-      );
-  }
-});
-
-
-
-var Doctor = React.createClass({
-  render: function() {
-      return ( 
-        <div className = "person">
-        <div className = "photo">
-        <img className = "circular" src = {'resources/pics/' + this.props.data.image + '.png'} /><br />esperiençia <br /> {new Date().getFullYear() - this.props.data.startedWorking} anos</div>
-
-        <div className = "person-info">
-        <h1> {this.props.data.firstName} {this.props.data.lastName} < /h1>
-        < SpecialityList data = {this.props.data.specialities}/>
-
-
-        <div className = "person-description">{this.props.data.description}</div>
-
-        <span className = "marcar" >*Marcar consulta</span>
-
-        <div className = "price">
-        <span className = "title">Preço: </span> <span className="coast">{this.props.data.price} €</span ></div>
-
-        <div className = "break"></div>
-
-        <table width="100%" cellSpacing="0" cellPadding="3">
-          <tbody></tbody>
-        </table>
-
-        <div className = "rating">
-        <span className = "title"> Rating </span> <span className = "bal"> {this.props.data.rating}</span><span className = "total-bal">/10</span></div>
-        <div className = "avaliacoes">
-        <span className = "title">Avaliações</span> <span className = "bal">{this.props.data.reviews}</span></div>
-    </div>
-    <div className = "break"> </div>
-    </div>
-);
-}
-});
-
-var DoctorClinicsList = React.createClass({
-  render: function() {
-    return ( < DoctorClinic / > );
-  }
-});
-
-var DoctorClinic = React.createClass({
-  render: function() {
-    return (
-
-      < tr >
-      < td className = "clinica"
-      width = "200" > Clinica 1 < /td> < td className = "endereco"
-      width = "200" > Endereço < /td> < td > < span className = "minutes" > 14 min < /span > á pé < /td > < /tr >
-    );
-  }
-});
-
-var SummaryMedicos = React.createClass({
-  render: function() {
-    return (
-      <div className="summary">
-            <span className="total-medicos">{this.props.totalFound}</span> <span className="title-medicos">médicos</span>
-            
-            <span className="ordenar"><b>Ordenar par:</b> &nbsp;&nbsp;&nbsp;<u>Avaliações</u> &nbsp;&nbsp;&nbsp;<u>Rating</u> &nbsp;&nbsp;&nbsp;<u>Preço</u></span>
-            
-            <span className="atendimento">
-              Atendimento ao domicílio
-              <input type="checkbox" />
-              Para crianças
-              <input type="checkbox" />
-            </span>
-          </div>
-    );
-  }
-});
-
-var BreadMedicos = React.createClass({
-
-  render: function() {
-      var speciality = document.getElementById("especialidade");
-      var specialityName = speciality.options[speciality.selectedIndex].text;
-    return ( < div >
-      < div className = "breadcrumbs" >
-      < a href = "#" > Home < /a> \ <a href="#">Osmedicos</a > \ < a href = "#"
-      className = "current" > Andrologia < /a> < /div >
-
-      <h1> {specialityName} </h1> <span>{this.props.description}</span>
-
-      <
-      hr / >
-      < /div>
-    );
-  }
-});
-
-
-
-function Pagination(currentPage, maxPage) {
-  var current = currentPage;
-  var max = maxPage;
-  var pages = [];
-
-  function page(pageText, pageClassName, pageValue) {
-    this.pageText = pageText;
-    this.pageClassName = pageClassName;
-    this.pageValue = pageValue;
-  }
-
-if (maxPage > 1) {
-
-  if (current > 1) {
-    pages.push(new page("first", "first", 1));
-    pages.push(new page("previous", "prev", current - 1));
-  }
-
-  for (var i = current - 3; i < current + 4; i++) {
-    if (i > 0 && i <= max && i != current) {
-      pages.push(new page(i, "page", i));
-    }
-    if (i == current) {
-      pages.push(new page(i, "current", i));
-    }
-  }
-
-  if (current < max) {
-    pages.push(new page("next", "next", current + 1));
-    pages.push(new page("last", "last", max));
-  }
-
-}
-
-return (pages);
-
-}
-
-
-
-var PageList = React.createClass({
-    render: function() {
-      var pageNodes = this.props.data.map(function(page) {
-        return ( 
-          <Page key = {page.pageValue+page.pageText} data = {page}>
-          < /Page>
+    render: function () {
+        return (
+            <div id="top-counters">
+                <div className="counter">
+                    <div className="count">{this.state.data.quantityOfAppointments}</div>
+                    <div className="title">marcaçoes
+                        por dia
+                    </div>
+                </div>
+                <div className="counter">
+                    <div className="count">{this.state.data.quantityOfClinics}</div>
+                    <div className="title">clinicas em
+                        base
+                    </div>
+                </div>
+                <div className="counter">
+                    <div className="count">{this.state.data.quantityOfDoctors}</div>
+                    <div className="title">especialistas
+                        em base
+                    </div>
+                </div>
+                <div className="counter">
+                    <div className="count">{this.state.data.quantityOfReviews}</div>
+                    <div className="title">avaliaçoes</div>
+                </div>
+            </div>
         );
-      });
+    }
+});
 
-      return ( < div className = "pagination" > {
-          pageNodes
-        } < /div>);
-      }
-    });
+var Header = React.createClass({
+    render: function () {
+        return (
+            <div id="header">
+                <a href="" class="search">Pesquisa livre</a>
+                <a href="" class="logo"></a>
 
-var Page = React.createClass({
-    render: function() {
-      return (
-        <a className={this.props.data.pageClassName}>{this.props.data.pageText}</a>
-      );
+                <div class="lang">
+                    <a href="">EN</a> / <a href="" class="current">PT</a>
+                </div>
+            </div>
+        );
     }
 });
 
 
+var SearchField = React.createClass({
 
-    function loadResultsFromServer(children, home, page, orderBy) {
-      var speciality = document.getElementById("especialidade");
-      var specialityId = speciality.options[speciality.selectedIndex].value;
-      var region = document.getElementById("location");
-      var regionId = region.options[region.selectedIndex].value;
-      var children = document.getElementById("forchildren");
-      if (children==null) {
-        children=false;
-      }
-      var home = document.getElementById("forhome");
-      if (home==null) {
-        home=false;
-      }
-      if (page==null) {
-        page=1;
-      }
-      if (orderBy==null) {
-        orderBy="rating";
-      }
+        loadRegionsFromServer: function () {
 
-      var newurl = "http://localhost:8080/medpro/api/doctors/speciality/" + specialityId + "/region/" + regionId + "?children=false&home=false&page="+page+"&orderBy="+orderBy;
+            function option(value, label) {
+                this.value = value;
+                this.label = label;
+            }
 
-      $.ajax({
-        url: newurl,
-        dataType: 'json',
-        cache: false,
-        success: (function(data) {
-          search(data);
-        }).bind(this),
-        error: (function(xhr, status, err) {
-          console.error(this.props.url, status, err.toString());
-        }).bind(this)
-      });
-    };
+            $.ajax({
+                url: "/api/regions/",
+                dataType: 'json',
+                cache: false,
+                success: function (data) {
+                    var optionsReg = [];
+                    for (var i = 0; i < data.length; i++) {
+                        var opt = new option(data[i].district_id + data[i].distName, data[i].distName + ":");
+                        opt.disabled = true;
+                        opt.color = '#E32864';
+                        optionsReg.push(opt);
+                        var regs = data[i].regions;
+                        for (var j = 0; j < regs.length; j++) {
+                            var opt = new option(regs[j].region_id, "-" + regs[j].regName);
 
-    var BodyDoctors = React.createClass({
-        getInitialState: function() {
-          return {data: []};
+                            optionsReg.push(opt);
+                        }
+                        ;
+                    }
+                    ;
+                    this.setState({optionsReg: optionsReg});
+                }.bind(this),
+                error: function (xhr, status, err) {
+                    console.error(this.props.url, status, err.toString());
+                }.bind(this)
+            });
         },
 
-        render: function() {
-          var pageData = Pagination(this.props.data.currentPage, this.props.data.maxPage);
-          return ( 
-            <div className = "main">
-              <BreadMedicos description = {this.props.data.specialityDescription} />
-              <SummaryMedicos totalFound = {this.props.data.totalFound} />
-              <DoctorsList data = {this.props.data.resultList}/>
-              <PageList data = {pageData} />
+        loadSpecialitiesFromServer: function () {
+
+            function option(value, label) {
+                this.value = value;
+                this.label = label;
+            }
+
+            $.ajax({
+                url: "/api/specialities/",
+                dataType: 'json',
+                cache: false,
+                success: function (data) {
+                    var optionsSpec = [];
+                    for (var i = 0; i < data.length; i++) {
+                        optionsSpec.push(new option(data[i].speciality_id, data[i].specName))
+                    }
+                    ;
+                    this.setState({optionsSpec: optionsSpec});
+                }.bind(this),
+                error: function (xhr, status, err) {
+                    console.error(this.props.url, status, err.toString());
+                }.bind(this)
+            });
+        },
+
+        propTypes: {
+            label: React.PropTypes.string,
+            searchable: React.PropTypes.bool,
+        },
+
+        getInitialState()
+        {
+            return {
+                searchable: true,
+                selectSpecValue: this.props.newSpecValue,
+                selectLocValue: this.props.newLocValue,
+                optionsSpec: [],
+                optionsReg: [],
+                searchType: this.props.searchType
+            };
+        },
+
+        componentDidMount() {
+            this.setState({
+                optionsSpec: this.loadSpecialitiesFromServer(),
+                optionsReg: this.loadRegionsFromServer()
+            });
+        },
+
+        renderOption: function (option) {
+            return <span style={{ color: option.color }}>{option.label} {option.link}</span>;
+        },
+
+        renderLocValue: function (option) {
+            return <strong style={{ color: '#add2af' }}>{option.label}</strong>;
+        },
+
+        renderLocValue: function (option) {
+            return <strong style={{ color: '#add2af' }}>{option.label}</strong>;
+        },
+
+        updateSpecValue (newValue) {
+            this.setState({
+                selectSpecValue: newValue
+            });
+        },
+
+        updateLocValue (newValue) {
+            this.setState({
+                selectLocValue: newValue
+            });
+        },
+
+        updateType (newType) {
+            this.setState({
+                searchType: newType
+            });
+        },
+
+
+        render: function () {
+            return (
+                <div id="search">
+                    <div id="especialidade-container">
+                        <label className="search-label" htmlFor="especialidade">Especialidade: </label>
+
+                        <div name="especialidade" id="especialidade">
+                            <Select ref="stateSelect" autofocus
+                                    options={this.state.optionsSpec}
+                                    optionRenderer={this.renderOption}
+                                    value={this.state.selectSpecValue}
+                                    onChange={this.updateSpecValue}
+                                    valueRenderer={this.renderValue}
+                                    searchable={this.state.searchable}
+                                    placeholder="enter speciality"/>
+                        </div>
+
+                    </div>
+
+
+                    <div id="location-container">
+                        <label className="search-label" htmlFor="location">Localização: </label>
+
+                        <div name="location" id="location">
+                            <Select ref="stateSelect" autofocus
+                                    options={this.state.optionsReg}
+                                    optionRenderer={this.renderOption}
+                                    value={this.state.selectLocValue}
+                                    onChange={this.updateLocValue}
+                                    valueRenderer={this.renderLocValue}
+                                    searchable={this.state.searchable}
+                                    placeholder="enter region"/>
+                        </div>
+                    </div>
+
+                    <button className="searchlink" id="pesquisar"><Link to={"/"+this.state.searchType+"/speciality/"+this.state.selectSpecValue+"/region/"+ this.state.selectLocValue+"?children=false&home=false&page=1&orderBy=rating"} >Pesquisar</Link></button>
+
+                </div>
+            );
+        }
+    })
+    ;
+
+var Index = React.createClass({
+    render: function () {
+        return (
+            <div>
+                <Counters />
+
+                <div id="top-menu">
+                    <SearchField searchType="doctors" />
+                </div>
+                <img id="index-logo" src="/resources/images/logo.png"/>
             </div>
-      );
+        );
     }
-  });
+});
 
-function search(data) {
-  ReactDOM.render( <Tabs />, document.getElementById('tabstarget'));
-  ReactDOM.render( <BodyDoctors data = {data}/>, document.getElementById('body'));
-};
+var DoctorsResults
 
+
+ReactDOM.render(
+    <Router history={createBrowserHistory()}>
+        <Route path="/" component={Index}>
+
+        </Route>
+    </Router>,
+    document.getElementById("container")
+)

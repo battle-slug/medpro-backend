@@ -18,9 +18,13 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 import com.demshin.medpro.entities.Clinic;
+import com.demshin.medpro.entities.Counters;
+import com.demshin.medpro.entities.District;
 import com.demshin.medpro.entities.Doctor;
 import com.demshin.medpro.entities.Results;
+import com.demshin.medpro.entities.Speciality;
 import com.demshin.medpro.service.ClinicService;
+import com.demshin.medpro.service.CountersService;
 import com.demshin.medpro.service.DistrictService;
 import com.demshin.medpro.service.DoctorService;
 import com.demshin.medpro.service.SpecialityService;
@@ -49,6 +53,9 @@ public class RestController {
 
 	@Autowired
 	ClinicService clinService;
+	
+	@Autowired
+	CountersService countersService;
 
 	// @ResponseBody
 	// @RequestMapping(value = "/api/doctors/speciality/{speciality_id}", method
@@ -126,6 +133,27 @@ public class RestController {
 	public List<Clinic> showClinicsBySpecialityAndRegion(HttpServletRequest request, HttpServletResponse response,
 			@PathVariable("speciality_id") String speciality_id, @PathVariable("region_id") String region_id) {
 		return clinService.getClinicsByFilter(Long.parseLong(region_id), Long.parseLong(speciality_id));
+	}
+	
+	@ResponseBody
+	@RequestMapping(value = "/api/counters/", method = RequestMethod.GET, produces = {
+			"application/json" })
+	public Counters getCounters(HttpServletRequest request, HttpServletResponse response) {
+		return countersService.get();
+	}
+	
+	@ResponseBody
+	@RequestMapping(value = "/api/specialities/", method = RequestMethod.GET, produces = {
+			"application/json" })
+	public List<Speciality> getSpecialities(HttpServletRequest request, HttpServletResponse response) {
+		return specService.getAll();
+	}
+	
+	@ResponseBody
+	@RequestMapping(value = "/api/regions/", method = RequestMethod.GET, produces = {
+			"application/json" })
+	public List<District> getRegions(HttpServletRequest request, HttpServletResponse response) {
+		return distService.getAll();
 	}
 
 	@ResponseBody
