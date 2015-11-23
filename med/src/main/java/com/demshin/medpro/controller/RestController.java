@@ -102,20 +102,28 @@ public class RestController {
 
 	@ResponseBody
 	@RequestMapping(value = "/api/doctors/speciality/{speciality_id}/region/{region_id}", params = {
-			"children", "home", "page", "orderBy" }, method = RequestMethod.GET, produces = { "application/json" })
+			"kids", "home", "page", "orderBy" }, method = RequestMethod.GET, produces = { "application/json" })
 	public Results showDoctorsBySpecialityAndRegion(HttpServletRequest request, HttpServletResponse response,
 			@PathVariable("speciality_id") String speciality_id, @PathVariable("region_id") String region_id,
-			@RequestParam(value = "children", defaultValue="false") boolean children,
+			@RequestParam(value = "kids", defaultValue="false") boolean kids,
 			@RequestParam(value = "home", defaultValue="false") boolean home, @RequestParam(value = "page") int page,
 			@RequestParam(value = "orderBy") String orderBy) {
 		Map params = new HashMap<String, Object>();
-		if (children) {
-			params.put("children", children);
+		Long specialityIdParsed = null;
+		Long regionIdParsed = null;
+		if (kids) {
+			params.put("kids", kids);
 		}
 		if (home) {
 			params.put("home", home);
 		}
-		return docService.getDoctorsByFilter(params, Long.parseLong(speciality_id), Long.parseLong(region_id), page,
+		if (speciality_id.matches("[0-9]+")) {
+			specialityIdParsed = Long.parseLong(speciality_id);
+		}
+		if (region_id.matches("[0-9]+")) {
+			regionIdParsed = Long.parseLong(region_id);
+		}
+		return docService.getDoctorsByFilter(params, specialityIdParsed, regionIdParsed, page,
 				orderBy);
 	}
 

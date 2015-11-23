@@ -8,6 +8,7 @@ public class Results {
 	private int maxPage;
 	private String specialityDescription;
 	private List resultList;
+	private Speciality speciality;
 
 	public Results() {
 		super();
@@ -52,6 +53,14 @@ public class Results {
 
 	public void setSpecialityDescription(String specialityDescription) {
 		this.specialityDescription = specialityDescription;
+	}
+
+	public Speciality getSpeciality() {
+		return speciality;
+	}
+
+	public void setSpeciality(Speciality speciality) {
+		this.speciality = speciality;
 	}
 
 }

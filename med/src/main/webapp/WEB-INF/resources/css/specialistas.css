@@ -211,15 +211,6 @@ body {
     cursor: pointer;
 }
 
-/* .searchlink a, .searchlink a:link, .searchlink a:visited, .searchlink a:hover, .searchlink a:active
-	{
-	text-decoration: none;
-	color: inherit;
-	background-image: url(images/top-menu-search-icon.png);
-	background-repeat: no-repeat;
-	background-position: center right;
-}
-
 
 #top-menu #search #pesquisar {
     color: #6bb476;
@@ -237,8 +228,10 @@ body {
     text-align: left;
     cursor: pointer;
     vertical-align: middle;
+    display: inline-block;
+    text-decoration: none;
 }
- */
+
 #index-logo {
     margin-left: calc(50% - 48px);
     margin-top: 20px;

@@ -57,10 +57,10 @@ public class Clinic {
 	public int getRating() {
 		return rating;
 	}
-	
-	@Column(name = "children")
-	private boolean children;
-	
+
+	@Column(name = "kids")
+	private boolean kids;
+
 	@Column(name = "home")
 	private boolean home;
 
@@ -104,7 +104,7 @@ public class Clinic {
 	@JoinTable(name = "clinics_specialities", joinColumns = @JoinColumn(name = "clinic_id") , inverseJoinColumns = @JoinColumn(name = "specialities_id") )
 	@ManyToMany(fetch = FetchType.LAZY)
 	private List<Speciality> specialities;
-	
+
 	@JoinTable(name = "clinics_clinicprofiles", joinColumns = @JoinColumn(name = "clinic_id") , inverseJoinColumns = @JoinColumn(name = "clinicprofile_id") )
 	@OneToOne(fetch = FetchType.LAZY)
 	private ClinicProfile clinicProfile;
@@ -221,12 +221,12 @@ public class Clinic {
 		this.distanceCar = distanceCar;
 	}
 
-	public boolean isChildren() {
-		return children;
+	public boolean isKids() {
+		return kids;
 	}
 
-	public void setChildren(boolean children) {
-		this.children = children;
+	public void setKids(boolean kids) {
+		this.kids = kids;
 	}
 
 	public boolean isHome() {

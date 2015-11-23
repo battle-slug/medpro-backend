@@ -22,7 +22,7 @@ public class DoctorServiceImpl implements DoctorService {
 	DoctorDao dao;
 
 	@Autowired
-	SpecialityDescriptionDao specDao;
+	SpecialityDescriptionDao specDescDao;
 
 	public DoctorServiceImpl() {
 		super();
@@ -62,7 +62,7 @@ public class DoctorServiceImpl implements DoctorService {
 		int pageSize = Constants.PAGE_SIZE;
 		long count = 0L;
 		String orderBy = "";
-		SpecialityDescription speciality = null;
+		SpecialityDescription specialityDesc = null;
 		if (order.equals("price")) {
 			orderBy = Constants.ORDER_BY_PRICE;
 		} else if (order.equals("reviews")) {
@@ -71,17 +71,17 @@ public class DoctorServiceImpl implements DoctorService {
 			orderBy = Constants.ORDER_BY_RATING;
 		}
 		if (region_id != null && speciality_id != null) {
-			list = (List<Doctor>) dao.getListBySpecialityAndRegion(params,speciality_id, region_id, pageSize,
+			list = (List<Doctor>) dao.getListBySpecialityAndRegion(params, speciality_id, region_id, pageSize,
 					pageNumber, orderBy);
 			count = dao.countBySpecialityAndRegion(params, speciality_id, region_id);
-			speciality = specDao.getBySpecialityId(speciality_id);
+			specialityDesc = specDescDao.getBySpecialityId(speciality_id);
 		} else if (region_id != null && speciality_id == null) {
 			list = dao.getListByRegion(params, region_id, pageSize, pageNumber, orderBy);
 			count = dao.countByRegion(params, region_id);
 		} else if (region_id == null && speciality_id != null) {
 			list = dao.getListBySpeciality(params, speciality_id, pageSize, pageNumber, orderBy);
 			count = dao.countBySpeciality(params, speciality_id);
-			speciality = specDao.getBySpecialityId(speciality_id);
+			specialityDesc = specDescDao.getBySpecialityId(speciality_id);
 		} else {
 			list = dao.getList(params, pageSize, pageNumber, orderBy);
 			count = dao.count(params);
@@ -92,8 +92,10 @@ public class DoctorServiceImpl implements DoctorService {
 		results.setResultList(list);
 		results.setTotalFound(count);
 		results.setMaxPage((int) (count / pageSize + 1));
-		if (speciality != null)
-			results.setSpecialityDescription(speciality.getDescriptionText());
+		if (specialityDesc != null) {
+			results.setSpecialityDescription(specialityDesc.getDescriptionText());
+		}
+		;
 		return results;
 	}
 

@@ -70,6 +70,7 @@ body {
 
 #top-counters {
 	height: 95px;
+	padding-top: 20px;
 }
 
 #top-counters .counter:first-child {
@@ -104,7 +105,6 @@ body {
 #top-menu #search {
 	height: 50px;
 	width: 850px;
-	margin-top: 74px;
 	margin-left: calc(50% - 425px);
 	background-color: white;
 	border: 2px solid #add2af;
@@ -168,23 +168,15 @@ body {
 	vertical-align: middle;
 }
 
-.searchlink a, .searchlink a:link, .searchlink a:visited, .searchlink a:hover, .searchlink a:active
-	{
-	text-decoration: none;
-	color: inherit;
-	background-image: url(images/top-menu-search-icon.png);
-	background-repeat: no-repeat;
-	background-position: center right;
-}
 #top-menu #search #pesquisar {
 	color: #6bb476;
 	font: 500 14.28px Korolev;
 	border: 0;
 	background-color: white;
-	margin-top: 12px;
-/* 	background-image: url(images/top-menu-search-icon.png);
+	margin-top: 10px;
+	background-image: url(images/top-menu-search-icon.png);
 	background-repeat: no-repeat;
-	background-position: center right; */
+	background-position: center right;
 	height: 28px;
 	width: 100px;
 	line-height: 28px;
@@ -192,9 +184,17 @@ body {
 	text-align: left;
 	cursor: pointer;
 	vertical-align: middle;
+	display: inline-block;
+	text-decoration: none;
 }
 
 #index-logo {
 	margin-left: calc(50% - 48px);
 	margin-top: calc(50% - 306px);
+}
+
+.circular {
+	width: 130px;
+	height: 130px;
+	border-radius: 50%;
 }

@@ -47,10 +47,10 @@ public class Doctor {
 
 	@Column(name = "description")
 	private String description;
-	
-	@Column(name = "children")
-	private boolean children;
-	
+
+	@Column(name = "kids")
+	private boolean kids;
+
 	@Column(name = "home")
 	private boolean home;
 
@@ -201,12 +201,12 @@ public class Doctor {
 		this.clinics = clinics;
 	}
 
-	public boolean isChildren() {
-		return children;
+	public boolean isKids() {
+		return kids;
 	}
 
-	public void setChildren(boolean children) {
-		this.children = children;
+	public void setKids(boolean kids) {
+		this.kids = kids;
 	}
 
 	public boolean isHome() {
