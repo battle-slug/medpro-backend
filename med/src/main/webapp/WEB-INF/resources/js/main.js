@@ -26976,6 +26976,12 @@ function loadResultsFromServer(url, callback) {
 var DoctorsContainer = React.createClass({
     displayName: 'DoctorsContainer',
 
+    handleTab: function handleTab() {
+        console.log("handleTab fired, field");
+        this.props.dispatch(searchTypeCreator('clinics'));
+        this.context.history.pushState(null, '/clinics/speciality/' + this.props.specialityId + '/region/' + this.props.regionId + '?kids=' + this.props.kids + '&home=' + this.props.home + '&page=1' + '&orderBy=' + this.props.orderBy);
+    },
+
     render: function render() {
         var index = false;
         var pageData = Pagination(this.props.doctors.currentPage, this.props.doctors.maxPage, this.props.location.pathname, this.props.kids, this.props.home, this.props.orderBy);
@@ -27016,7 +27022,7 @@ var DoctorsContainer = React.createClass({
                     { className: 'tabs' },
                     React.createElement(
                         'div',
-                        { className: 'button1' },
+                        { className: 'button1', onClick: this.handleTab },
                         '* Clínicas'
                     ),
                     React.createElement(
@@ -27083,6 +27089,10 @@ var DoctorsContainer = React.createClass({
         );
     }
 });
+
+DoctorsContainer.contextTypes = {
+    history: React.PropTypes.object.isRequired
+};
 
 var Doctors = connect(mapStateToProps)(DoctorsContainer);
 
