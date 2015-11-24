@@ -504,7 +504,7 @@ var SearchField = React.createClass({
                     {console.log("Props in Search are: ", this.props)}
                     <Link id="pesquisar"
                           to={`/${this.props.searchType}/speciality/${this.props.specialityId}/region/${this.props.regionId}`}
-                          query={{ kids: this.props.kids, home: this.props.home, page: 1, orderBy: "rating" }}>Pesquisar</Link>
+                          query={{ kids: this.props.kids, home: this.props.home, page: 1, orderBy: this.props.orderBy }}>Pesquisar</Link>
 
                 </div>
             );
@@ -525,7 +525,8 @@ var IndexContainer = React.createClass({
                                  home={this.props.home} dispatch={this.props.dispatch}
                                  optionsReg={this.props.optionsReg} specialityId={this.props.specialityId}
                                  regionId={this.props.regionId}
-                                 searchType={this.props.searchType}/>
+                                 searchType={this.props.searchType}
+                                 orderBy={this.props.orderBy}/>
                 </div>
                 {console.log("IndexContainer props are ", this.props)}
                 <img id="index-logo" src="/resources/images/logo.png"/>
@@ -644,7 +645,7 @@ var DoctorClinic = React.createClass({
     render: function () {
         return (
             <div>
-                <label className="collapse" htmlFor={this.props.data.clinic_id}>{this.props.data.commercial_name}</label>
+                <label className="collapse" htmlFor={this.props.data.clinic_id}>{this.props.data.commercial_name}............{this.props.data.address}<span>(click to show the map)</span></label>
                 <input id={this.props.data.clinic_id} type="checkbox"/>
 
                 <div>{this.props.data.address}</div>
@@ -668,23 +669,46 @@ var SummaryMedicos = React.createClass({
 
         },
 
+        handleRating: function () {
+            this.props.dispatch(orderByCreator('rating'))
+        },
+
+        handleReviews: function () {
+            this.props.dispatch(orderByCreator('reviews'))
+        },
+
+        handlePrice: function () {
+            this.props.dispatch(orderByCreator('price'))
+        },
+
         render: function () {
             return (
                 <div className="summary">
                     <span className="total-medicos">{this.props.totalFound}</span> <span
                     className="title-medicos">médicos</span>
 
-                <span className="ordenar"><b>Ordenar par:</b> &nbsp;&nbsp;&nbsp;<u>Avaliações</u> &nbsp;&nbsp;&nbsp;<u>Rating</u> &nbsp;&nbsp;&nbsp;
-                    <u>Preço</u></span>
-
-                        <span className="atendimento">
+                <span className="ordenar"><b>Ordenar par:</b> &nbsp;&nbsp;&nbsp;
+                    <Link
+                        to={`/${this.props.searchType}/speciality/${this.props.specialityId}/region/${this.props.regionId}`}
+                        query={{ kids: this.props.kids, home: this.props.home, page: 1, orderBy: 'reviews' }}
+                        onClick={this.handleReviews}>Avaliações</Link> &nbsp;&nbsp;&nbsp;
+                    <Link
+                        to={`/${this.props.searchType}/speciality/${this.props.specialityId}/region/${this.props.regionId}`}
+                        query={{ kids: this.props.kids, home: this.props.home, page: 1, orderBy: 'rating' }}
+                        onClick={this.handleRating}>Rating</Link> &nbsp;&nbsp;&nbsp;
+                    <Link
+                        to={`/${this.props.searchType}/speciality/${this.props.specialityId}/region/${this.props.regionId}`}
+                        query={{ kids: this.props.kids, home: this.props.home, page: 1, orderBy: 'price' }}
+                        onClick={this.handlePrice}>Preço</Link>
+                </span>
+                    <span className="atendimento">
                         Atendimento ao domicílio
                         <input type="checkbox" defaultChecked={this.props.home}
                                onChange={this.handleChange.bind(this, 'home')}/>
                         Para crianças
                         <input type="checkbox" defaultChecked={this.props.kids}
                                onChange={this.handleChange.bind(this, 'kids')}/>
-                        </span>
+                    </span>
                 </div>
             );
         }
@@ -714,6 +738,7 @@ var BreadMedicos = React.createClass({
 });
 
 function Pagination(currentPage, maxPage, pathname, kids, home, orderBy) {
+    console.log("Pagination pathname ", pathname);
     var pages = [];
     console.log("Pagination currentPage", currentPage, "and maxPage ", maxPage)
     function page(pageText, pageClassName, pageValue, url) {
@@ -823,7 +848,8 @@ var PageList = React.createClass({
 var Page = React.createClass({
     render: function () {
         return (
-            <Link to={`${this.props.data.url.pathname}`} query={this.props.data.url.query}
+
+            <Link to={`${this.props.data.url.to}`} query={this.props.data.url.query}
                   className={this.props.data.pageClassName}>{this.props.data.pageText}</Link>
         );
     }

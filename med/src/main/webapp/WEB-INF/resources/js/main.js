@@ -26440,7 +26440,7 @@ var SearchField = React.createClass({
                 Link,
                 { id: 'pesquisar',
                     to: '/' + this.props.searchType + '/speciality/' + this.props.specialityId + '/region/' + this.props.regionId,
-                    query: { kids: this.props.kids, home: this.props.home, page: 1, orderBy: "rating" } },
+                    query: { kids: this.props.kids, home: this.props.home, page: 1, orderBy: this.props.orderBy } },
                 'Pesquisar'
             )
         );
@@ -26463,7 +26463,8 @@ var IndexContainer = React.createClass({
                     home: this.props.home, dispatch: this.props.dispatch,
                     optionsReg: this.props.optionsReg, specialityId: this.props.specialityId,
                     regionId: this.props.regionId,
-                    searchType: this.props.searchType })
+                    searchType: this.props.searchType,
+                    orderBy: this.props.orderBy })
             ),
             console.log("IndexContainer props are ", this.props),
             React.createElement('img', { id: 'index-logo', src: '/resources/images/logo.png' })
@@ -26659,7 +26660,14 @@ var DoctorClinic = React.createClass({
             React.createElement(
                 'label',
                 { className: 'collapse', htmlFor: this.props.data.clinic_id },
-                this.props.data.commercial_name
+                this.props.data.commercial_name,
+                '............',
+                this.props.data.address,
+                React.createElement(
+                    'span',
+                    null,
+                    '(click to show the map)'
+                )
             ),
             React.createElement('input', { id: this.props.data.clinic_id, type: 'checkbox' }),
             React.createElement(
@@ -26683,6 +26691,18 @@ var SummaryMedicos = React.createClass({
             this.props.dispatch(kidsCreator(e.target.checked));
             this.context.history.pushState(null, '/' + this.props.searchType + '/speciality/' + this.props.specialityId + '/region/' + this.props.regionId + '?kids=' + e.target.checked + '&home=' + this.props.home + '&page=1' + '&orderBy=' + this.props.orderBy);
         }
+    },
+
+    handleRating: function handleRating() {
+        this.props.dispatch(orderByCreator('rating'));
+    },
+
+    handleReviews: function handleReviews() {
+        this.props.dispatch(orderByCreator('reviews'));
+    },
+
+    handlePrice: function handlePrice() {
+        this.props.dispatch(orderByCreator('price'));
     },
 
     render: function render() {
@@ -26711,20 +26731,29 @@ var SummaryMedicos = React.createClass({
                 ),
                 '    ',
                 React.createElement(
-                    'u',
-                    null,
+                    Link,
+                    {
+                        to: '/' + this.props.searchType + '/speciality/' + this.props.specialityId + '/region/' + this.props.regionId,
+                        query: { kids: this.props.kids, home: this.props.home, page: 1, orderBy: 'reviews' },
+                        onClick: this.handleReviews },
                     'Avaliações'
                 ),
                 '    ',
                 React.createElement(
-                    'u',
-                    null,
+                    Link,
+                    {
+                        to: '/' + this.props.searchType + '/speciality/' + this.props.specialityId + '/region/' + this.props.regionId,
+                        query: { kids: this.props.kids, home: this.props.home, page: 1, orderBy: 'rating' },
+                        onClick: this.handleRating },
                     'Rating'
                 ),
                 '    ',
                 React.createElement(
-                    'u',
-                    null,
+                    Link,
+                    {
+                        to: '/' + this.props.searchType + '/speciality/' + this.props.specialityId + '/region/' + this.props.regionId,
+                        query: { kids: this.props.kids, home: this.props.home, page: 1, orderBy: 'price' },
+                        onClick: this.handlePrice },
                     'Preço'
                 )
             ),
@@ -26791,6 +26820,7 @@ var BreadMedicos = React.createClass({
 });
 
 function Pagination(currentPage, maxPage, pathname, kids, home, orderBy) {
+    console.log("Pagination pathname ", pathname);
     var pages = [];
     console.log("Pagination currentPage", currentPage, "and maxPage ", maxPage);
     function page(pageText, pageClassName, pageValue, url) {
@@ -26903,7 +26933,7 @@ var Page = React.createClass({
     render: function render() {
         return React.createElement(
             Link,
-            { to: '' + this.props.data.url.pathname, query: this.props.data.url.query,
+            { to: '' + this.props.data.url.to, query: this.props.data.url.query,
                 className: this.props.data.pageClassName },
             this.props.data.pageText
         );
