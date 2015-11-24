@@ -198,3 +198,21 @@ body {
 	height: 130px;
 	border-radius: 50%;
 }
+
+.collapse {
+	color: #6d6e71; 
+	font-size : 12px;
+	display: block !important;
+}
+
+.collapse+input {
+	display: none !important;
+}
+
+.collapse+input+* {
+	display: none !important;
+}
+
+.collapse+input:checked+* {
+	display: block !important;
+}

@@ -15,16 +15,51 @@ var optionsReg = [];
 
 var optionsSpec = [];
 
+var initialState = {
+    "location": {
+        "hash": "",
+        "search": "",
+        "pathname": "/",
+        "port": "8080",
+        "hostname": "localhost",
+        "host": "localhost:8080",
+        "protocol": "http:",
+        "origin": "http://localhost:8080",
+        "href": "http://localhost:8080/",
+        "ancestorOrigins": {}
+    },
+    "doctors": {
+        "totalFound": 0,
+        "currentPage": 0,
+        "maxPage": 0,
+        "specialityDescription": 0,
+        "resultList": []
+    },
+    "home": false,
+    "kids": false,
+    "searchType": "doctors",
+    "orderBy": "rating",
+    "region": {
+        "region_id": "all",
+        "regName": ""
+    },
+    "speciality": {
+        "speciality_id": "all",
+        "specName": "",
+        "locale": "pt_PT"
+    }
+};
+
 var setRegCreator = function (optionsReg) {
     return {
-        type: 'ADD_REG',
+        type: 'ADD_REGS',
         data: optionsReg
     }
 };
 
 var setSpecCreator = function (optionsSpec) {
     return {
-        type: 'ADD_SPEC',
+        type: 'ADD_SPECS',
         data: optionsSpec
     }
 };
@@ -78,6 +113,27 @@ var locationCreator = function (location) {
     }
 };
 
+var currentSpecIdCreator = function (specialityId) {
+    return {
+        type: 'SPEC_ID',
+        data: specialityId
+    }
+};
+
+var currentSpecNameCreator = function (specialityName) {
+    return {
+        type: 'SPEC_NAME',
+        data: specialityName
+    }
+};
+
+var currentRegIdCreator = function (regionId) {
+    return {
+        type: 'REG_ID',
+        data: regionId
+    }
+};
+
 var regDispatcher = function (optionsReg) {
     store.dispatch(setRegCreator(optionsReg));
 };
@@ -94,19 +150,24 @@ var clinDispatcher = function (clinics) {
     store.dispatch(clinicsCreator(clinics));
 };
 
-var setOptReducer = function (state = {}, action) {
+var setOptReducer = function (state = initialState, action) {
     console.log('itemsReducer was called with state', state, 'and action', action)
 
     switch (action.type) {
-        case 'ADD_REG':
+        case 'ADD_REGS':
             return {
                 ...state,
                 optionsReg: action.data
             }
-        case 'ADD_SPEC':
+        case 'ADD_SPECS':
             return {
                 ...state,
                 optionsSpec: action.data
+            }
+        case 'SEARCH_TYPE':
+            return {
+                ...state,
+                searchType: action.data
             }
         case 'DOCTORS':
             return {
@@ -138,6 +199,16 @@ var setOptReducer = function (state = {}, action) {
                 ...state,
                 orderBy: action.data
             }
+        case 'SPEC_ID':
+            return {
+                ...state,
+                specialityId: action.data
+            }
+        case 'REG_ID':
+            return {
+                ...state,
+                regionId: action.data
+            }
         default:
             return state;
     }
@@ -166,6 +237,13 @@ const store = createStore(setOptReducer, {});
 function init() {
     loadRegionsFromServer(regDispatcher);
     loadSpecialitiesFromServer(specDispatcher);
+    store.dispatch(currentRegIdCreator('all'));
+    store.dispatch(currentSpecIdCreator('all'));
+    store.dispatch(currentSpecNameCreator(''));
+    store.dispatch(homeCreator(false));
+    store.dispatch(kidsCreator(false));
+    store.dispatch(searchTypeCreator('doctors'));
+    store.dispatch(orderByCreator('rating'))
     docDispatcher(
         {
             totalFound: 0,
@@ -175,10 +253,7 @@ function init() {
             resultList: []
         }
     );
-    store.dispatch(homeCreator(false));
-    store.dispatch(kidsCreator(false));
-    store.dispatch(searchTypeCreator('doctors'));
-    store.dispatch(orderByCreator('rating'))
+
 };
 
 function mapStateToProps(state) {
@@ -189,8 +264,12 @@ function mapStateToProps(state) {
         clinics: state.clinics,
         kids: state.kids,
         home: state.home,
+        searchType: state.searchType,
         location: state.location,
-        orderBy: state.orderBy
+        orderBy: state.orderBy,
+        regionId: state.regionId,
+        specialityId: state.specialityId,
+        specialityName: state.specialityName
     };
 };
 
@@ -338,30 +417,48 @@ var SearchField = React.createClass({
         {
             return {
                 searchable: true,
-                selectSpecValue: this.props.newSpecValue,
-                selectLocValue: this.props.newLocValue,
+                selectSpecValue: this.props.specialityId == 'all' ? undefined : this.props.specialityId,
+                selectRegValue: this.props.regionId == 'all' ? undefined : this.props.regionId
             };
         },
 
 
         renderOption: function (option) {
-            return <span style={{ color: option.color }}>{option.label} {option.link}</span>;
+            return <span style={{ color: option.color }}>{option.label} </span>;
         },
 
 
-        renderValue: function (option) {
+        renderRegValue: function (option) {
             return <strong style={{ color: '#add2af' }}>{option.label}</strong>;
         },
 
+
+        renderSpecValue: function (option) {
+            return <strong style={{ color: '#add2af' }}>{option.label}</strong>;
+        },
+
+
         updateSpecValue (newValue) {
+            if (newValue == "") {
+                this.props.dispatch(currentSpecIdCreator('all'))
+            }
+            else {
+                this.props.dispatch(currentSpecIdCreator(newValue))
+            }
             this.setState({
                 selectSpecValue: newValue
             });
         },
 
-        updateLocValue (newValue) {
+        updateRegValue (newValue) {
+            if (newValue == "") {
+                this.props.dispatch(currentRegIdCreator('all'))
+            }
+            else {
+                this.props.dispatch(currentRegIdCreator(newValue))
+            }
             this.setState({
-                selectLocValue: newValue
+                selectRegValue: newValue
             });
         },
 
@@ -382,7 +479,7 @@ var SearchField = React.createClass({
                                     optionRenderer={this.renderOption}
                                     value={this.state.selectSpecValue}
                                     onChange={this.updateSpecValue}
-                                    valueRenderer={this.renderValue}
+                                    valueRenderer={this.renderSpecValue}
                                     searchable={this.state.searchable}
                                     placeholder="enter speciality"/>
                         </div>
@@ -397,16 +494,16 @@ var SearchField = React.createClass({
                             <Select ref="stateSelect"
                                     options={this.props.optionsReg}
                                     optionRenderer={this.renderOption}
-                                    value={this.state.selectLocValue}
-                                    onChange={this.updateLocValue}
-                                    valueRenderer={this.renderValue}
+                                    value={this.state.selectRegValue}
+                                    onChange={this.updateRegValue}
+                                    valueRenderer={this.renderRegValue}
                                     searchable={this.state.searchable}
                                     placeholder="enter region"/>
                         </div>
                     </div>
                     {console.log("Props in Search are: ", this.props)}
                     <Link id="pesquisar"
-                          to={`/${this.props.searchType}/speciality/${this.state.selectSpecValue}/region/${this.state.selectLocValue}`}
+                          to={`/${this.props.searchType}/speciality/${this.props.specialityId}/region/${this.props.regionId}`}
                           query={{ kids: this.props.kids, home: this.props.home, page: 1, orderBy: "rating" }}>Pesquisar</Link>
 
                 </div>
@@ -426,8 +523,9 @@ var IndexContainer = React.createClass({
                 <div id="top-menu">
                     <SearchField index={index} optionsSpec={this.props.optionsSpec} kids={this.props.kids}
                                  home={this.props.home} dispatch={this.props.dispatch}
-                                 optionsReg={this.props.optionsReg}
-                                 searchType="doctors"/>
+                                 optionsReg={this.props.optionsReg} specialityId={this.props.specialityId}
+                                 regionId={this.props.regionId}
+                                 searchType={this.props.searchType}/>
                 </div>
                 {console.log("IndexContainer props are ", this.props)}
                 <img id="index-logo" src="/resources/images/logo.png"/>
@@ -514,9 +612,9 @@ var Doctor = React.createClass({
 
                     <div className="break"></div>
 
-                    <table width="100%" cellSpacing="0" cellPadding="3">
-                        <tbody></tbody>
-                    </table>
+
+                    <DoctorClinicsList data={this.props.data.clinics}/>
+
 
                     <div className="rating">
                         <span className="title"> Rating </span> <span
@@ -533,45 +631,48 @@ var Doctor = React.createClass({
 
 var DoctorClinicsList = React.createClass({
     render: function () {
-        return ( < DoctorClinic />);
+        var clinicNodes = this.props.data.map(function (clinic) {
+            return (
+                <DoctorClinic key={clinic.clinic_id} data={clinic}/>
+            );
+        });
+        return <div> {clinicNodes} </div>;
     }
 });
 
 var DoctorClinic = React.createClass({
     render: function () {
         return (
+            <div>
+                <label className="collapse" htmlFor={this.props.data.clinic_id}>{this.props.data.commercial_name}</label>
+                <input id={this.props.data.clinic_id} type="checkbox"/>
 
-            < tr >
-                < td className="clinica"
-                     width="200"> Clinica 1
-                </td>
-                < td className="endereco"
-                     width="200"> Endereço
-                </td>
-                < td >< span className="minutes"> 14 min </span > á pé</td>
-            </tr>
+                <div>{this.props.data.address}</div>
+            </div>
         );
     }
 });
 
 var SummaryMedicos = React.createClass({
 
-    handleChange: function (field, e) {
-        console.log("handle change fired, field: ", field, "e: ", e)
-        if (field == 'home') {
-            this.props.dispatch(homeCreator(e.target.checked))
-        }
-        else if (field == 'kids') {
-            this.props.dispatch(kidsCreator(e.target.checked))
-        }
-    },
+        handleChange: function (field, e) {
+            console.log("handleAndTransit fired, field: ", field, "e: ", e);
+            if (field == 'home') {
+                this.props.dispatch(homeCreator(e.target.checked))
+                this.context.history.pushState(null, '/' + this.props.searchType + '/speciality/' + this.props.specialityId + '/region/' + this.props.regionId + '?kids=' + this.props.kids + '&home=' + e.target.checked + '&page=1' + '&orderBy=' + this.props.orderBy)
+            }
+            else if (field == 'kids') {
+                this.props.dispatch(kidsCreator(e.target.checked))
+                this.context.history.pushState(null, '/' + this.props.searchType + '/speciality/' + this.props.specialityId + '/region/' + this.props.regionId + '?kids=' + e.target.checked + '&home=' + this.props.home + '&page=1' + '&orderBy=' + this.props.orderBy)
+            }
 
-    render: function () {
-        var checked = true;
-        return (
-            <div className="summary">
-                <span className="total-medicos">{this.props.totalFound}</span> <span
-                className="title-medicos">médicos</span>
+        },
+
+        render: function () {
+            return (
+                <div className="summary">
+                    <span className="total-medicos">{this.props.totalFound}</span> <span
+                    className="title-medicos">médicos</span>
 
                 <span className="ordenar"><b>Ordenar par:</b> &nbsp;&nbsp;&nbsp;<u>Avaliações</u> &nbsp;&nbsp;&nbsp;<u>Rating</u> &nbsp;&nbsp;&nbsp;
                     <u>Preço</u></span>
@@ -584,19 +685,25 @@ var SummaryMedicos = React.createClass({
                         <input type="checkbox" defaultChecked={this.props.kids}
                                onChange={this.handleChange.bind(this, 'kids')}/>
                         </span>
-            </div>
-        );
-    }
-});
+                </div>
+            );
+        }
+    })
+    ;
+
+SummaryMedicos.contextTypes = {
+    history: React.PropTypes.object.isRequired
+};
+
 
 var BreadMedicos = React.createClass({
 
     render: function () {
-        return ( < div >
-                < div className="breadcrumbs">
-                    < a href="/"> Home </a> \ <a href="#">Medicos</a > \ < a href="#"
-                                                                             className="current"> Andrologia </a>
-                </div >
+        return ( <div>
+                <div className="breadcrumbs">
+                    <Link to="/"> Home </Link> \ <Link to="/">Medicos</Link> \
+                    <a className="current"> Andrologia </a>
+                </div>
 
                 <h1> specialityName </h1> <span>{this.props.description}</span>
 
@@ -606,36 +713,89 @@ var BreadMedicos = React.createClass({
     }
 });
 
-function Pagination(currentPage, maxPage) {
-    var current = currentPage;
-    var max = maxPage;
+function Pagination(currentPage, maxPage, pathname, kids, home, orderBy) {
     var pages = [];
-console.log("Pagination currentPage",current, "and maxPage ", max)
-    function page(pageText, pageClassName, pageValue) {
+    console.log("Pagination currentPage", currentPage, "and maxPage ", maxPage)
+    function page(pageText, pageClassName, pageValue, url) {
         this.pageText = pageText;
         this.pageClassName = pageClassName;
         this.pageValue = pageValue;
+        this.url = url;
     }
 
     if (maxPage > 1) {
 
-        if (current > 1) {
-            pages.push(new page("first", "first", 1));
-            pages.push(new page("previous", "prev", current - 1));
+        if (currentPage > 1) {
+            pages.push(new page("first", "first", 1, {
+                to: pathname,
+                query: {
+
+                    kids: kids,
+                    home: home,
+                    page: 1,
+                    orderBy: orderBy
+                }
+            }));
+            pages.push(new page("previous", "prev", currentPage - 1, {
+                to: pathname,
+                query: {
+
+                    kids: kids,
+                    home: home,
+                    page: currentPage - 1,
+                    orderBy: orderBy
+                }
+            }));
         }
 
-        for (var i = current - 3; i < current + 4; i++) {
-            if (i > 0 && i <= max && i != current) {
-                pages.push(new page(i, "page", i));
+        for (var i = currentPage - 3; i < currentPage + 4; i++) {
+            if (i > 0 && i <= maxPage && i != currentPage) {
+                pages.push(new page(i, "page", i, {
+                    to: pathname,
+                    query: {
+
+                        kids: kids,
+                        home: home,
+                        page: i,
+                        orderBy: orderBy
+                    }
+                }));
             }
-            if (i == current) {
-                pages.push(new page(i, "current", i));
+            if (i == currentPage) {
+                pages.push(new page(i, "current", i, {
+                    to: pathname,
+                    query: {
+
+                        kids: kids,
+                        home: home,
+                        page: i,
+                        orderBy: orderBy
+                    }
+                }));
             }
         }
 
-        if (current < max) {
-            pages.push(new page("next", "next", current + 1));
-            pages.push(new page("last", "last", max));
+        if (currentPage < maxPage) {
+            pages.push(new page("next", "next", currentPage + 1, {
+                to: pathname,
+                query: {
+
+                    kids: kids,
+                    home: home,
+                    page: currentPage + 1,
+                    orderBy: orderBy
+                }
+            }));
+            pages.push(new page("last", "last", maxPage, {
+                to: pathname,
+                query: {
+
+                    kids: kids,
+                    home: home,
+                    page: maxPage,
+                    orderBy: orderBy
+                }
+            }));
         }
 
     }
@@ -647,10 +807,9 @@ console.log("Pagination currentPage",current, "and maxPage ", max)
 
 var PageList = React.createClass({
     render: function () {
-        var location=this.props.location;
-        var pageNodes = this.props.data.map(function (page, location) {
+        var pageNodes = this.props.data.map(function (page) {
             return (
-                <Page key={page.pageValue + page.pageText} data={page} location={location}>
+                <Page key={page.pageValue + page.pageText} data={page}>
                 </Page>
             );
         });
@@ -663,11 +822,8 @@ var PageList = React.createClass({
 
 var Page = React.createClass({
     render: function () {
-        var newUrl = ""+this.props.location.pathname+this.props.location.search;
-        newUrl.replace(/page=.+&/,"page="+this.props.data.value);
-        console.log("New url in Page is ",newUrl);
         return (
-            <Link to="/doctors/speciality/1/region/1?kids=false&home=false&page=1&orderBy=price"
+            <Link to={`${this.props.data.url.pathname}`} query={this.props.data.url.query}
                   className={this.props.data.pageClassName}>{this.props.data.pageText}</Link>
         );
     }
@@ -715,8 +871,8 @@ var DoctorsContainer = React.createClass({
 
     render: function () {
         var index = false;
-        var pageData = Pagination(this.props.doctors.currentPage, this.props.doctors.maxPage, );
-        console.log("DoctorsContainer props ", this.props.query)
+        var pageData = Pagination(this.props.doctors.currentPage, this.props.doctors.maxPage, this.props.location.pathname, this.props.kids, this.props.home, this.props.orderBy);
+        console.log("DoctorsContainer props ", this.props)
         return (
             <div>
                 <div id="header">
@@ -737,21 +893,43 @@ var DoctorsContainer = React.createClass({
                         <span className="text">Marque a sua consulta on-line!</span>
                     </div>
 
-                    <SearchField index={index} optionsSpec={this.props.optionsSpec} optionsReg={this.props.optionsReg}
+                    <SearchField index={index}
+                                 optionsSpec={this.props.optionsSpec}
+                                 optionsReg={this.props.optionsReg}
                                  kids={this.props.kids}
-                                 home={this.props.home} dispatch={this.props.dispatch}
-                                 searchType={this.props.searchType}/>
+                                 home={this.props.home}
+                                 dispatch={this.props.dispatch}
+                                 searchType={this.props.searchType}
+                                 specialityId={this.props.specialityId}
+                                 regionId={this.props.regionId}
+                                 specialityName={this.props.specialityName}
+                                 orderBy={this.props.orderBy}/>
                 </div>
-
+                {console.log("This context is ", this.context)}
                 <div id="body">
                     <div className="main">
                         <BreadMedicos description={this.props.doctors.specialityDescription}/>
-                        <SummaryMedicos orderBy={this.props.orderBy} totalFound={this.props.doctors.totalFound} kids={this.props.kids}
-                                        home={this.props.home} dispatch={this.props.dispatch}
-                                        params={this.props.params}/>
+                        <SummaryMedicos totalFound={this.props.doctors.totalFound}
+                                        page={this.props.doctors.currentPage}
+                                        kids={this.props.kids}
+                                        home={this.props.home}
+                                        dispatch={this.props.dispatch}
+                                        searchType={this.props.searchType}
+                                        specialityId={this.props.specialityId}
+                                        regionId={this.props.regionId}
+                                        orderBy={this.props.orderBy}/>
                         <DoctorsList data={this.props.doctors.resultList}/>
-                        <PageList orderBy={this.props.orderBy} data={pageData} kids={this.props.kids}
-                                  home={this.props.home} pathname={this.props.location.pathname}/>
+                        <PageList orderBy={this.props.orderBy}
+                                  data={pageData}
+                                  kids={this.props.kids}
+                                  home={this.props.home}
+                                  pathname={this.props.location.pathname}/>
+
+                        <div className="break"></div>
+
+                        <div className="bottom-text">Deixe-nos os seus comentários. Eles permitem-nos tornar o nosso
+                            serviço melhor e mais conveniente para si
+                        </div>
                     </div>
                 </div>
                 <img id="index-logo" src="/resources/images/logo.png"/>
@@ -759,7 +937,6 @@ var DoctorsContainer = React.createClass({
         );
     }
 });
-
 
 var Doctors = connect(mapStateToProps)(DoctorsContainer);
 
