@@ -86,7 +86,7 @@ body {
 	display: pointer;
 }
 
-#top-menu .tabs .button1 {
+#top-menu .tabs .button1notactive {
 	border-bottom: 30px solid #d1ecee;
 	border-right: 20px solid transparent;
 	height: 0;
@@ -99,7 +99,58 @@ body {
 	cursor: pointer;
 }
 
-#top-menu .tabs .button2 {
+#top-menu .tabs .button1active {
+	border-bottom: 30px solid #2cb674;
+	border-right: 20px solid transparent;
+	height: 0;
+	width: 75px;
+	color: white;
+	font-size: 12px;
+	line-height: 30px;
+	text-align: center;
+	float: left;
+}
+
+
+#top-menu .tabs .button2notactive {
+	height: 30px;
+	background-color: #d1ecee;
+	width: 75px;
+	color: #2ab673;
+	font-size: 12px;
+	line-height: 30px;
+	text-align: center;
+	float: left;
+	position: relative;
+	margin-left: 2px;
+	cursor: pointer;
+	margin-right: 40px;
+}
+
+#top-menu .tabs .button2notactive:before {
+	content: "";
+	position: absolute;
+	left: -20px;
+	width: 0;
+	height: 0;
+	border-top: 30px solid #d1ecee;
+	border-left: 20px solid transparent;
+	cursor: pointer;
+}
+
+#top-menu .tabs .button2notactive:after {
+	content: "";
+	position: absolute;
+	right: -20px;
+	width: 0;
+	height: 0;
+	border-bottom: 30px solid #d1ecee;
+	border-right: 20px solid transparent;
+	cursor: pointer;
+}
+
+
+#top-menu .tabs .button2active {
 	height: 30px;
 	background-color: #2cb674;
 	width: 75px;
@@ -114,7 +165,7 @@ body {
 	margin-right: 40px;
 }
 
-#top-menu .tabs .button2:before {
+#top-menu .tabs .button2active:before {
 	content: "";
 	position: absolute;
 	left: -20px;
@@ -125,7 +176,7 @@ body {
 
 }
 
-#top-menu .tabs .button2:after {
+#top-menu .tabs .button2active:after {
 	content: "";
 	position: absolute;
 	right: -20px;

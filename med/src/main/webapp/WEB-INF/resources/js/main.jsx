@@ -253,6 +253,15 @@ function init() {
             resultList: []
         }
     );
+    clinDispatcher(
+        {
+            "totalFound": 0,
+            "currentPage": 0,
+            "maxPage": 0,
+            "specialityDescription": 0,
+            "resultList": []
+        }
+    );
 
 };
 
@@ -654,7 +663,7 @@ var DoctorClinic = React.createClass({
     }
 });
 
-var SummaryMedicos = React.createClass({
+var Summary = React.createClass({
 
         handleChange: function (field, e) {
             console.log("handleAndTransit fired, field: ", field, "e: ", e);
@@ -715,12 +724,12 @@ var SummaryMedicos = React.createClass({
     })
     ;
 
-SummaryMedicos.contextTypes = {
+Summary.contextTypes = {
     history: React.PropTypes.object.isRequired
 };
 
 
-var BreadMedicos = React.createClass({
+var Breadcrumbs = React.createClass({
 
     render: function () {
         return ( <div>
@@ -839,9 +848,10 @@ var PageList = React.createClass({
             );
         });
 
-        return ( < div className="pagination"> {
-            pageNodes
-        } </div>);
+        return (
+            <div className="pagination">
+                {pageNodes}
+            </div>);
     }
 });
 
@@ -851,6 +861,33 @@ var Page = React.createClass({
 
             <Link to={`${this.props.data.url.to}`} query={this.props.data.url.query}
                   className={this.props.data.pageClassName}>{this.props.data.pageText}</Link>
+        );
+    }
+});
+
+var SpecList = React.createClass({
+    render: function () {
+        var specNodes = this.props.data.map(function (spec) {
+            return (
+                <Spec key={spec.value} data={spec}>
+                </Spec>
+            );
+        });
+
+        return ( <div className="specs">
+            <h1>Todas as especialidades</h1>
+            <ul>
+                {specNodes}
+            </ul>
+
+        </div>);
+    }
+});
+
+var Spec = React.createClass({
+    render: function () {
+        return (
+            <li><Link to="/">{this.props.data.label}</Link></li>
         );
     }
 });
@@ -904,22 +941,14 @@ var DoctorsContainer = React.createClass({
     render: function () {
         var index = false;
         var pageData = Pagination(this.props.doctors.currentPage, this.props.doctors.maxPage, this.props.location.pathname, this.props.kids, this.props.home, this.props.orderBy);
-        console.log("DoctorsContainer props ", this.props)
         return (
             <div>
-                <div id="header">
-                    <a href="/" className="search">Pesquisa livre</a>
-                    <Link to="/" className="logo"></Link>
+                <Header />
 
-                    <div className="lang">
-                        <a href="">EN</a> / <a href="" className="current">PT</a>
-                    </div>
-                </div>
                 <div id="top-menu">
-
                     <div className="tabs">
-                        <div className="button1" onClick={this.handleTab}>* Clínicas</div>
-                        <div className="button2">* Médicos</div>
+                        <div className="button1notactive" onClick={this.handleTab}>* Clínicas</div>
+                        <div className="button2active">* Médicos</div>
                         <span className="text">Encontre o seu médico ou clínica preferida</span>
                         <span className="arrows"></span>
                         <span className="text">Marque a sua consulta on-line!</span>
@@ -937,19 +966,19 @@ var DoctorsContainer = React.createClass({
                                  specialityName={this.props.specialityName}
                                  orderBy={this.props.orderBy}/>
                 </div>
-                {console.log("This context is ", this.context)}
+
                 <div id="body">
                     <div className="main">
-                        <BreadMedicos description={this.props.doctors.specialityDescription}/>
-                        <SummaryMedicos totalFound={this.props.doctors.totalFound}
-                                        page={this.props.doctors.currentPage}
-                                        kids={this.props.kids}
-                                        home={this.props.home}
-                                        dispatch={this.props.dispatch}
-                                        searchType={this.props.searchType}
-                                        specialityId={this.props.specialityId}
-                                        regionId={this.props.regionId}
-                                        orderBy={this.props.orderBy}/>
+                        <Breadcrumbs description={this.props.doctors.specialityDescription}/>
+                        <Summary totalFound={this.props.doctors.totalFound}
+                                 page={this.props.doctors.currentPage}
+                                 kids={this.props.kids}
+                                 home={this.props.home}
+                                 dispatch={this.props.dispatch}
+                                 searchType={this.props.searchType}
+                                 specialityId={this.props.specialityId}
+                                 regionId={this.props.regionId}
+                                 orderBy={this.props.orderBy}/>
                         <DoctorsList data={this.props.doctors.resultList}/>
                         <PageList orderBy={this.props.orderBy}
                                   data={pageData}
@@ -963,6 +992,7 @@ var DoctorsContainer = React.createClass({
                             serviço melhor e mais conveniente para si
                         </div>
                     </div>
+                    <SpecList data={this.props.optionsSpec}/>
                 </div>
                 <img id="index-logo" src="/resources/images/logo.png"/>
             </div>
@@ -976,6 +1006,96 @@ DoctorsContainer.contextTypes = {
 
 var Doctors = connect(mapStateToProps)(DoctorsContainer);
 
+var Header = React.createClass({
+    render: function () {
+        return (
+            <div id="header">
+                <a href="/" className="search">Pesquisa livre</a>
+                <Link to="/" className="logo"></Link>
+
+                <div className="lang">
+                    <a href="">EN</a> / <a href="" className="current">PT</a>
+                </div>
+            </div>
+        );
+    }
+});
+
+var ClinicsContainer = React.createClass({
+
+    handleTab: function () {
+        this.props.dispatch(searchTypeCreator('doctors'))
+        this.context.history.pushState(null, '/doctors/speciality/' + this.props.specialityId + '/region/' + this.props.regionId + '?kids=' + this.props.kids + '&home=' + this.props.home + '&page=1' + '&orderBy=' + this.props.orderBy)
+    },
+
+    render: function () {
+        var index = false;
+        var pageData = Pagination(this.props.clinics.currentPage, this.props.clinics.maxPage, this.props.location.pathname, this.props.kids, this.props.home, this.props.orderBy);
+        return (
+            <div>
+                <Header />
+
+                <div id="top-menu">
+
+                    <div className="tabs">
+                        <div className="button1active">* Clínicas</div>
+                        <div className="button2notactive" onClick={this.handleTab}>* Médicos</div>
+                        <span className="text">Encontre o seu médico ou clínica preferida</span>
+                        <span className="arrows"></span>
+                        <span className="text">Marque a sua consulta on-line!</span>
+                    </div>
+
+                    <SearchField index={index}
+                                 optionsSpec={this.props.optionsSpec}
+                                 optionsReg={this.props.optionsReg}
+                                 kids={this.props.kids}
+                                 home={this.props.home}
+                                 dispatch={this.props.dispatch}
+                                 searchType={this.props.searchType}
+                                 specialityId={this.props.specialityId}
+                                 regionId={this.props.regionId}
+                                 specialityName={this.props.specialityName}
+                                 orderBy={this.props.orderBy}/>
+                </div>
+                <div id="body">
+                    <div className="main">
+                        <Breadcrumbs description={this.props.clinics.specialityDescription}/>
+                        <Summary totalFound={this.props.clinics.totalFound}
+                                 page={this.props.clinics.currentPage}
+                                 kids={this.props.kids}
+                                 home={this.props.home}
+                                 dispatch={this.props.dispatch}
+                                 searchType={this.props.searchType}
+                                 specialityId={this.props.specialityId}
+                                 regionId={this.props.regionId}
+                                 orderBy={this.props.orderBy}/>
+
+                        <PageList orderBy={this.props.orderBy}
+                                  data={pageData}
+                                  kids={this.props.kids}
+                                  home={this.props.home}
+                                  pathname={this.props.location.pathname}/>
+
+                        <div className="break"></div>
+
+                        <div className="bottom-text">Deixe-nos os seus comentários. Eles permitem-nos tornar o nosso
+                            serviço melhor e mais conveniente para si
+                        </div>
+                    </div>
+                    <SpecList data={this.props.optionsSpec}/>
+                </div>
+                <img id="index-logo" src="/resources/images/logo.png"/>
+            </div>
+        );
+    }
+});
+
+ClinicsContainer.contextTypes = {
+    history: React.PropTypes.object.isRequired
+};
+
+var Clinics = connect(mapStateToProps)(ClinicsContainer);
+
 var history = createBrowserHistory();
 history.listen(() => fetch(location));
 
@@ -987,6 +1107,7 @@ ReactDOM.render(
             <Route path="/" component={Index}>
             </Route>
             <Route path="doctors/speciality/:speciality_id/region/:region_id" component={Doctors}/>
+            <Route path="clinics/speciality/:speciality_id/region/:region_id" component={Clinics}/>
         </Router>
     </Provider>,
     document.getElementById("container")
