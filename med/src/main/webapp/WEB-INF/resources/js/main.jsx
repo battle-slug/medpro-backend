@@ -486,7 +486,7 @@ var SearchField = React.createClass({
                             <Select ref="stateSelect" autofocus
                                     options={this.props.optionsSpec}
                                     optionRenderer={this.renderOption}
-                                    value={this.state.selectSpecValue}
+                                    value={this.props.specialityId == 'all' ? undefined : this.props.specialityId}
                                     onChange={this.updateSpecValue}
                                     valueRenderer={this.renderSpecValue}
                                     searchable={this.state.searchable}
@@ -867,12 +867,14 @@ var Page = React.createClass({
 
 var SpecList = React.createClass({
     render: function () {
-        var specNodes = this.props.data.map(function (spec) {
-            return (
-                <Spec key={spec.value} data={spec}>
-                </Spec>
-            );
-        });
+        var specNodes = [];
+
+        for (var i = 0; i < this.props.data.length; i++) {
+            specNodes.push(<Spec key={this.props.data[i].value} data={this.props.data[i]}
+                                 searchType={this.props.searchType}
+                                 dispatch={this.props.dispatch}/>)
+        }
+        ;
 
         return ( <div className="specs">
             <h1>Todas as especialidades</h1>
@@ -885,9 +887,16 @@ var SpecList = React.createClass({
 });
 
 var Spec = React.createClass({
+    handleClick: function () {
+        this.props.dispatch(currentSpecIdCreator(this.props.data.value))
+    },
+
     render: function () {
         return (
-            <li><Link to="/">{this.props.data.label}</Link></li>
+            <li><Link to={`/${this.props.searchType}/speciality/${this.props.data.value}/region/all`}
+                      query={{ kids: false, home: false, page: 1, orderBy: 'rating' }}
+                      onClick={this.handleClick}>{this.props.data.label}
+            </Link></li>
         );
     }
 });
@@ -992,7 +1001,8 @@ var DoctorsContainer = React.createClass({
                             serviço melhor e mais conveniente para si
                         </div>
                     </div>
-                    <SpecList data={this.props.optionsSpec}/>
+                    <SpecList data={this.props.optionsSpec} searchType={this.props.searchType}
+                              dispatch={this.props.dispatch}/>
                 </div>
                 <img id="index-logo" src="/resources/images/logo.png"/>
             </div>
@@ -1082,7 +1092,8 @@ var ClinicsContainer = React.createClass({
                             serviço melhor e mais conveniente para si
                         </div>
                     </div>
-                    <SpecList data={this.props.optionsSpec}/>
+                    <SpecList data={this.props.optionsSpec} searchType={this.props.searchType}
+                              dispatch={this.props.dispatch}/>
                 </div>
                 <img id="index-logo" src="/resources/images/logo.png"/>
             </div>

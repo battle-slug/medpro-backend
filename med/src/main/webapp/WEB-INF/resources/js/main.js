@@ -26414,7 +26414,7 @@ var SearchField = React.createClass({
                     React.createElement(Select, { ref: 'stateSelect', autofocus: true,
                         options: this.props.optionsSpec,
                         optionRenderer: this.renderOption,
-                        value: this.state.selectSpecValue,
+                        value: this.props.specialityId == 'all' ? undefined : this.props.specialityId,
                         onChange: this.updateSpecValue,
                         valueRenderer: this.renderSpecValue,
                         searchable: this.state.searchable,
@@ -26949,9 +26949,14 @@ var SpecList = React.createClass({
     displayName: 'SpecList',
 
     render: function render() {
-        var specNodes = this.props.data.map(function (spec) {
-            return React.createElement(Spec, { key: spec.value, data: spec });
-        });
+        var specNodes = [];
+
+        for (var i = 0; i < this.props.data.length; i++) {
+            specNodes.push(React.createElement(Spec, { key: this.props.data[i].value, data: this.props.data[i],
+                searchType: this.props.searchType,
+                dispatch: this.props.dispatch }));
+        }
+        ;
 
         return React.createElement(
             'div',
@@ -26973,13 +26978,19 @@ var SpecList = React.createClass({
 var Spec = React.createClass({
     displayName: 'Spec',
 
+    handleClick: function handleClick() {
+        this.props.dispatch(currentSpecIdCreator(this.props.data.value));
+    },
+
     render: function render() {
         return React.createElement(
             'li',
             null,
             React.createElement(
                 Link,
-                { to: '/' },
+                { to: '/' + this.props.searchType + '/speciality/' + this.props.data.value + '/region/all',
+                    query: { kids: false, home: false, page: 1, orderBy: 'rating' },
+                    onClick: this.handleClick },
                 this.props.data.label
             )
         );
@@ -27104,7 +27115,8 @@ var DoctorsContainer = React.createClass({
                         'Deixe-nos os seus comentários. Eles permitem-nos tornar o nosso serviço melhor e mais conveniente para si'
                     )
                 ),
-                React.createElement(SpecList, { data: this.props.optionsSpec })
+                React.createElement(SpecList, { data: this.props.optionsSpec, searchType: this.props.searchType,
+                    dispatch: this.props.dispatch })
             ),
             React.createElement('img', { id: 'index-logo', src: '/resources/images/logo.png' })
         );
@@ -27232,7 +27244,8 @@ var ClinicsContainer = React.createClass({
                         'Deixe-nos os seus comentários. Eles permitem-nos tornar o nosso serviço melhor e mais conveniente para si'
                     )
                 ),
-                React.createElement(SpecList, { data: this.props.optionsSpec })
+                React.createElement(SpecList, { data: this.props.optionsSpec, searchType: this.props.searchType,
+                    dispatch: this.props.dispatch })
             ),
             React.createElement('img', { id: 'index-logo', src: '/resources/images/logo.png' })
         );
