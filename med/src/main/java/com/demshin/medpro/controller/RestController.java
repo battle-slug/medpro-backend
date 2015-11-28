@@ -28,6 +28,7 @@ import com.demshin.medpro.service.CountersService;
 import com.demshin.medpro.service.DistrictService;
 import com.demshin.medpro.service.DoctorService;
 import com.demshin.medpro.service.SpecialityService;
+import com.demshin.medpro.util.Constants;
 
 /**
  * Handles requests for the application home page.
@@ -53,60 +54,17 @@ public class RestController {
 
 	@Autowired
 	ClinicService clinService;
-	
+
 	@Autowired
 	CountersService countersService;
 
-	// @ResponseBody
-	// @RequestMapping(value = "/api/doctors/speciality/{speciality_id}", method
-	// = RequestMethod.GET, produces = {
-	// "application/json" })
-	// public Results showDoctorsBySpeciality(HttpServletRequest request,
-	// HttpServletResponse response,
-	// @PathVariable("speciality_id") String speciality_id) {
-	// return docService.getDoctorsByFilter(null, Long.parseLong(speciality_id),
-	// 1);
-	// }
-
-	// @ResponseBody
-	// @RequestMapping(value =
-	// "/api/doctors/speciality/{speciality_id}/region/{region_id}", method =
-	// RequestMethod.GET, produces = {
-	// "application/json" })
-	// public Results showDoctorsBySpecialityAndRegion(HttpServletRequest
-	// request, HttpServletResponse response,
-	// @PathVariable("speciality_id") String speciality_id,
-	// @PathVariable("region_id") String region_id) {
-	// return docService.getDoctorsByFilter(Long.parseLong(region_id),
-	// Long.parseLong(speciality_id), 1);
-	// }
-
-	// @ResponseBody
-	// @RequestMapping(value =
-	// "/api/doctors/speciality/{speciality_id}/region/{region_id}", params = {
-	// "child", "home",
-	// "page", "orderBy" }, method = RequestMethod.GET, produces = {
-	// "application/json" })
-	// public Results showDoctorsBySpecialityAndRegion(HttpServletRequest
-	// request, HttpServletResponse response,
-	// @PathVariable("speciality_id") String speciality_id,
-	// @PathVariable("region_id") String region_id,
-	// @RequestParam(value = "child") boolean child, @RequestParam(value =
-	// "home") boolean home,
-	// @RequestParam(value = "page") int page, @RequestParam(value = "orderBy")
-	// String orderBy) {
-	// return docService.getDoctorsByFilter(new HashMap<String, String>(),
-	// Long.parseLong(speciality_id),
-	// Long.parseLong(region_id), 2, Constants.ORDER_BY_RATING);
-	// }
-
 	@ResponseBody
-	@RequestMapping(value = "/api/doctors/speciality/{speciality_id}/region/{region_id}", params = {
-			"kids", "home", "page", "orderBy" }, method = RequestMethod.GET, produces = { "application/json" })
+	@RequestMapping(value = "/api/doctors/speciality/{speciality_id}/region/{region_id}", params = { "kids", "home",
+			"page", "orderBy" }, method = RequestMethod.GET, produces = { "application/json" })
 	public Results showDoctorsBySpecialityAndRegion(HttpServletRequest request, HttpServletResponse response,
 			@PathVariable("speciality_id") String speciality_id, @PathVariable("region_id") String region_id,
-			@RequestParam(value = "kids", defaultValue="false") boolean kids,
-			@RequestParam(value = "home", defaultValue="false") boolean home, @RequestParam(value = "page") int page,
+			@RequestParam(value = "kids", defaultValue = "false") boolean kids,
+			@RequestParam(value = "home", defaultValue = "false") boolean home, @RequestParam(value = "page") int page,
 			@RequestParam(value = "orderBy") String orderBy) {
 		Map params = new HashMap<String, Object>();
 		Long specialityIdParsed = null;
@@ -123,43 +81,47 @@ public class RestController {
 		if (region_id.matches("[0-9]+")) {
 			regionIdParsed = Long.parseLong(region_id);
 		}
-		return docService.getDoctorsByFilter(params, specialityIdParsed, regionIdParsed, page,
-				orderBy);
+		return docService.getDoctorsByFilter(params, specialityIdParsed, regionIdParsed, page, orderBy);
 	}
 
 	@ResponseBody
-	@RequestMapping(value = "/api/clinics/speciality/{speciality_id}", method = RequestMethod.GET, produces = {
-			"application/json" })
-	public List<Clinic> showClinicsBySpeciality(HttpServletRequest request, HttpServletResponse response,
-			@PathVariable("speciality_id") String speciality_id) {
-		return clinService.getClinicsByFilter(null, Long.parseLong(speciality_id));
+	@RequestMapping(value = "/api/clinics/speciality/{speciality_id}/region/{region_id}", params = { "network", "page",
+			"orderBy" }, method = RequestMethod.GET, produces = { "application/json" })
+	public Results showClinicsBySpecialityAndRegion(HttpServletRequest request, HttpServletResponse response,
+			@PathVariable("speciality_id") String speciality_id, @PathVariable("region_id") String region_id,
+			@RequestParam(value = "network", defaultValue = "all") String network,
+			@RequestParam(value = "page") int page, @RequestParam(value = "orderBy") String orderBy) {
+		Map params = new HashMap<String, Object>();
+		Long specialityIdParsed = null;
+		Long regionIdParsed = null;
+		if (network.equals(Constants.FALSE)) {
+			params.put("network", false);
+		} else if (network.equals(Constants.TRUE)) {
+			params.put("network", true);
+		}
+		if (speciality_id.matches("[0-9]+")) {
+			specialityIdParsed = Long.parseLong(speciality_id);
+		}
+		if (region_id.matches("[0-9]+")) {
+			regionIdParsed = Long.parseLong(region_id);
+		}
+		return clinService.getClinicsByFilter(params, specialityIdParsed, regionIdParsed, page, orderBy);
 	}
 
 	@ResponseBody
-	@RequestMapping(value = "/api/clinics/speciality/{speciality_id}/region/{region_id}", method = RequestMethod.GET, produces = {
-			"application/json" })
-	public List<Clinic> showClinicsBySpecialityAndRegion(HttpServletRequest request, HttpServletResponse response,
-			@PathVariable("speciality_id") String speciality_id, @PathVariable("region_id") String region_id) {
-		return clinService.getClinicsByFilter(Long.parseLong(region_id), Long.parseLong(speciality_id));
-	}
-	
-	@ResponseBody
-	@RequestMapping(value = "/api/counters/", method = RequestMethod.GET, produces = {
-			"application/json" })
+	@RequestMapping(value = "/api/counters/", method = RequestMethod.GET, produces = { "application/json" })
 	public Counters getCounters(HttpServletRequest request, HttpServletResponse response) {
 		return countersService.get();
 	}
-	
+
 	@ResponseBody
-	@RequestMapping(value = "/api/specialities/", method = RequestMethod.GET, produces = {
-			"application/json" })
+	@RequestMapping(value = "/api/specialities/", method = RequestMethod.GET, produces = { "application/json" })
 	public List<Speciality> getSpecialities(HttpServletRequest request, HttpServletResponse response) {
 		return specService.getAll();
 	}
-	
+
 	@ResponseBody
-	@RequestMapping(value = "/api/regions/", method = RequestMethod.GET, produces = {
-			"application/json" })
+	@RequestMapping(value = "/api/regions/", method = RequestMethod.GET, produces = { "application/json" })
 	public List<District> getRegions(HttpServletRequest request, HttpServletResponse response) {
 		return distService.getAll();
 	}

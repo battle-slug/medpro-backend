@@ -6,7 +6,7 @@ import com.demshin.medpro.entities.Doctor;
 import com.demshin.medpro.entities.Results;
 
 public interface DoctorService {
-	public Doctor create(Doctor doctor);
+	public Doctor create(final Doctor doctor);
 
 	public Doctor get(Long id);
 

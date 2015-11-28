@@ -1,20 +1,18 @@
 package com.demshin.medpro.service;
 
-import java.util.List;
+import java.util.Map;
 
 import com.demshin.medpro.entities.Clinic;
+import com.demshin.medpro.entities.Results;
 
 public interface ClinicService {
-
-	public void create(final Clinic clinic);
-
-	public List<Clinic> getAll();
+	public Clinic create(final Clinic clinic);
 
 	public Clinic get(Long id);
 
 	public boolean delete(Long id);
 
-	public void edit(Clinic clinic);
+	public Clinic edit(Clinic clinic);
 
-	public List<Clinic> getClinicsByFilter(Long region_id, Long speciality_id);
+	public Results getClinicsByFilter(Map params, Long speciality_id, Long region_id, int pageNumber, String order);
 }

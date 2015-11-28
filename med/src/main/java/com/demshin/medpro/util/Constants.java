@@ -12,4 +12,7 @@ public class Constants {
 	public static String ORDER_BY_PRICE = " order by price asc ";
 	public static String ORDER_BY_REVIEWS = " order by reviews desc ";
 	public static String ORDER_BY_RATING = " order by rating desc ";
+	public static String ALL = "all";
+	public static String TRUE = "true";
+	public static String FALSE = "false";
 }

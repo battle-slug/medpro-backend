@@ -95,7 +95,6 @@ public class DoctorServiceImpl implements DoctorService {
 		if (specialityDesc != null) {
 			results.setSpecialityDescription(specialityDesc.getDescriptionText());
 		}
-		;
 		return results;
 	}
 

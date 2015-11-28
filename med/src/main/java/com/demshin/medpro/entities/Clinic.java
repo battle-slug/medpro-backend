@@ -58,11 +58,8 @@ public class Clinic {
 		return rating;
 	}
 
-	@Column(name = "kids")
-	private boolean kids;
-
-	@Column(name = "home")
-	private boolean home;
+	@Column(name = "network")
+	private boolean network;
 
 	@Column(name = "description")
 	private String description;
@@ -221,20 +218,12 @@ public class Clinic {
 		this.distanceCar = distanceCar;
 	}
 
-	public boolean isKids() {
-		return kids;
+	public boolean isNetwork() {
+		return network;
 	}
 
-	public void setKids(boolean kids) {
-		this.kids = kids;
-	}
-
-	public boolean isHome() {
-		return home;
-	}
-
-	public void setHome(boolean home) {
-		this.home = home;
+	public void setNetwork(boolean network) {
+		this.network = network;
 	}
 
 	public ClinicProfile getClinicProfile() {

@@ -62,11 +62,7 @@ public class ClinicServicePersistenceIntegrationTest {
 		service.create(clinic);
 	}
 
-	@Test
-	public final void getAll() {
-		List<Clinic> clinics = service.getAll();
-		assertFalse(clinics.isEmpty());
-	}
+
 
 	@Test
 	public final void getById() {

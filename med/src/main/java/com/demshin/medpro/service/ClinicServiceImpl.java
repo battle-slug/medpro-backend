@@ -1,13 +1,19 @@
 package com.demshin.medpro.service;
 
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.demshin.medpro.dao.ClinicDao;
+import com.demshin.medpro.dao.SpecialityDescriptionDao;
 import com.demshin.medpro.entities.Clinic;
+import com.demshin.medpro.entities.Doctor;
+import com.demshin.medpro.entities.Results;
+import com.demshin.medpro.entities.SpecialityDescription;
+import com.demshin.medpro.util.Constants;
 
 @Service
 @Transactional
@@ -16,19 +22,11 @@ public class ClinicServiceImpl implements ClinicService {
 	@Autowired
 	ClinicDao dao;
 
-	public ClinicServiceImpl() {
-		super();
-		// TODO Auto-generated constructor stub
-	}
+	@Autowired
+	SpecialityDescriptionDao specDescDao;
 
 	@Override
-	public void create(Clinic clinic) {
-		// TODO Auto-generated method stub
-		
-	}
-
-	@Override
-	public List<Clinic> getAll() {
+	public Clinic create(Clinic clinic) {
 		// TODO Auto-generated method stub
 		return null;
 	}
@@ -46,15 +44,50 @@ public class ClinicServiceImpl implements ClinicService {
 	}
 
 	@Override
-	public void edit(Clinic clinic) {
-		// TODO Auto-generated method stub
-		
-	}
-
-	@Override
-	public List<Clinic> getClinicsByFilter(Long region_id, Long speciality_id) {
+	public Clinic edit(Clinic clinic) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
+	@Override
+	public Results getClinicsByFilter(Map params, Long speciality_id, Long region_id, int pageNumber, String order) {
+		List<Clinic> list = null;
+		int pageSize = Constants.PAGE_SIZE;
+		long count = 0L;
+		String orderBy = "";
+		SpecialityDescription specialityDesc = null;
+		if (order.equals("price")) {
+			orderBy = Constants.ORDER_BY_PRICE;
+		} else if (order.equals("reviews")) {
+			orderBy = Constants.ORDER_BY_REVIEWS;
+		} else if (order.equals("rating")) {
+			orderBy = Constants.ORDER_BY_RATING;
+		}
+		if (region_id != null && speciality_id != null) {
+			list = (List<Clinic>) dao.getListBySpecialityAndRegion(params, speciality_id, region_id, pageSize,
+					pageNumber, orderBy);
+			count = dao.countBySpecialityAndRegion(params, speciality_id, region_id);
+			specialityDesc = specDescDao.getBySpecialityId(speciality_id);
+		} else if (region_id != null && speciality_id == null) {
+			list = dao.getListByRegion(params, region_id, pageSize, pageNumber, orderBy);
+			count = dao.countByRegion(params, region_id);
+		} else if (region_id == null && speciality_id != null) {
+			list = dao.getListBySpeciality(params, speciality_id, pageSize, pageNumber, orderBy);
+			count = dao.countBySpeciality(params, speciality_id);
+			specialityDesc = specDescDao.getBySpecialityId(speciality_id);
+		} else {
+			list = dao.getList(params, pageSize, pageNumber, orderBy);
+			count = dao.count(params);
+		}
+
+		Results results = new Results();
+		results.setCurrentPage(pageNumber);
+		results.setResultList(list);
+		results.setTotalFound(count);
+		results.setMaxPage((int) (count / pageSize + 1));
+		if (specialityDesc != null) {
+			results.setSpecialityDescription(specialityDesc.getDescriptionText());
+		}
+		return results;
+	}
 }
