@@ -199,6 +199,11 @@ body {
 	border-radius: 50%;
 }
 
+.regular {
+	width: 130px;
+	height: 130px;
+}
+
 .collapse {
 	color: #6d6e71; 
 	font-size : 12px;

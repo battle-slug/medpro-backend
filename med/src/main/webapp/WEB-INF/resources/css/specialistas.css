@@ -419,13 +419,13 @@ body {
 	float: left;
 }
 
-.person .person-info {
+.person .info {
 	float: left;
 	margin-left: 30px;
 	width: calc(100% - 150px);
 }
 
-.person .person-info h1 {
+.person .info h1 {
 	margin: 0;
 	padding: 0;
 }
@@ -435,7 +435,7 @@ body {
 	font-size: 10px;
 }
 
-.person .person-description {
+.person .description {
 	margin-top: 10px;
 	font-family: Korolev;
 	color: #6d6e71;
@@ -444,7 +444,7 @@ body {
 }
 
 
-.person .marcar {
+.marcar {
 	height: 30px;
 	background-color: #2cb674;
 	color: white;
@@ -460,7 +460,7 @@ body {
 	margin-top: 10px;
 }
 
-.person .marcar:before {
+.marcar:before {
 	content: "";
 	position: absolute;
 	left: -20px;
@@ -471,7 +471,7 @@ body {
 	cursor: pointer;
 }
 
-.person .marcar:after {
+.marcar:after {
 	content: "";
 	position: absolute;
 	right: -20px;

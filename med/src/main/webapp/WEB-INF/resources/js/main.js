@@ -26571,7 +26571,7 @@ var Doctor = React.createClass({
             ),
             React.createElement(
                 'div',
-                { className: 'person-info' },
+                { className: 'info' },
                 React.createElement(
                     'h1',
                     null,
@@ -26584,7 +26584,7 @@ var Doctor = React.createClass({
                 React.createElement(SpecialityList, { data: this.props.data.specialities }),
                 React.createElement(
                     'div',
-                    { className: 'person-description' },
+                    { className: 'description' },
                     this.props.data.description
                 ),
                 React.createElement(
@@ -26610,6 +26610,126 @@ var Doctor = React.createClass({
                 ),
                 React.createElement('div', { className: 'break' }),
                 React.createElement(DoctorClinicsList, { data: this.props.data.clinics }),
+                React.createElement(
+                    'div',
+                    { className: 'rating' },
+                    React.createElement(
+                        'span',
+                        { className: 'title' },
+                        ' Rating '
+                    ),
+                    ' ',
+                    React.createElement(
+                        'span',
+                        {
+                            className: 'bal' },
+                        ' ',
+                        this.props.data.rating
+                    ),
+                    React.createElement(
+                        'span',
+                        { className: 'total-bal' },
+                        '/10'
+                    )
+                ),
+                React.createElement(
+                    'div',
+                    { className: 'avaliacoes' },
+                    React.createElement(
+                        'span',
+                        { className: 'title' },
+                        'Avaliações'
+                    ),
+                    ' ',
+                    React.createElement(
+                        'span',
+                        { className: 'bal' },
+                        this.props.data.reviews
+                    )
+                )
+            ),
+            React.createElement('div', { className: 'break' })
+        );
+    }
+});
+
+var ClinicsList = React.createClass({
+    displayName: 'ClinicsList',
+
+    render: function render() {
+        var clinicNodes = this.props.data.map(function (clinic) {
+            return React.createElement(Clinic, { key: clinic.clinic_id, data: clinic });
+        });
+
+        return React.createElement(
+            'div',
+            null,
+            ' ',
+            clinicNodes,
+            ' '
+        );
+    }
+});
+
+var Clinic = React.createClass({
+    displayName: 'Clinic',
+
+    render: function render() {
+        return React.createElement(
+            'div',
+            { className: 'person' },
+            React.createElement(
+                'div',
+                { className: 'photo' },
+                React.createElement('img', { className: 'regular', src: '/resources/pics/' + this.props.data.image + '.png' })
+            ),
+            React.createElement(
+                'div',
+                { className: 'info' },
+                React.createElement(
+                    'h1',
+                    null,
+                    ' ',
+                    this.props.data.commercial_name
+                ),
+                React.createElement('br', null),
+                React.createElement('br', null),
+                React.createElement(
+                    'div',
+                    { className: 'description' },
+                    this.props.data.description
+                ),
+                React.createElement(
+                    'span',
+                    { className: 'marcar' },
+                    '*Marcar consulta'
+                ),
+                React.createElement('div', { className: 'break' }),
+                React.createElement(
+                    'div',
+                    null,
+                    React.createElement(
+                        'label',
+                        { className: 'collapse', htmlFor: this.props.data.clinic_id },
+                        this.props.data.address,
+                        React.createElement(
+                            'span',
+                            null,
+                            '(click to show the map)'
+                        )
+                    ),
+                    React.createElement('input', { id: this.props.data.clinic_id, type: 'checkbox' }),
+                    React.createElement(
+                        'div',
+                        null,
+                        React.createElement('iframe', {
+                            width: '300',
+                            height: '300',
+                            frameBorder: '0', style: { border: 0 },
+                            src: "https://www.google.com/maps/embed/v1/place?key=AIzaSyDZfQSO6WYiBPXi2ouQ6cmzu7JY8P95hQM&q=" + encodeURIComponent(this.props.data.address),
+                            allowFullScreen: true })
+                    )
+                ),
                 React.createElement(
                     'div',
                     { className: 'rating' },
@@ -26693,14 +26813,19 @@ var DoctorClinic = React.createClass({
             React.createElement(
                 'div',
                 null,
-                this.props.data.address
+                React.createElement('iframe', {
+                    width: '300',
+                    height: '300',
+                    frameBorder: '0', style: { border: 0 },
+                    src: "https://www.google.com/maps/embed/v1/place?key=AIzaSyDZfQSO6WYiBPXi2ouQ6cmzu7JY8P95hQM&q=" + encodeURIComponent(this.props.data.address),
+                    allowFullScreen: true })
             )
         );
     }
 });
 
-var Summary = React.createClass({
-    displayName: 'Summary',
+var SummaryMedicos = React.createClass({
+    displayName: 'SummaryMedicos',
 
     handleRating: function handleRating() {
         this.props.dispatch(orderByCreator('rating'));
@@ -26766,7 +26891,67 @@ var Summary = React.createClass({
                     'Preço'
                 )
             ),
-            this.props.children
+            React.createElement(ChecksDoctors, this.props)
+        );
+    }
+});
+
+var SummaryClinics = React.createClass({
+    displayName: 'SummaryClinics',
+
+    handleRating: function handleRating() {
+        this.props.dispatch(orderByCreator('rating'));
+    },
+
+    handleReviews: function handleReviews() {
+        this.props.dispatch(orderByCreator('reviews'));
+    },
+
+    render: function render() {
+        return React.createElement(
+            'div',
+            { className: 'summary' },
+            React.createElement(
+                'span',
+                { className: 'total-medicos' },
+                this.props.totalFound
+            ),
+            ' ',
+            React.createElement(
+                'span',
+                {
+                    className: 'title-medicos' },
+                'clinicas'
+            ),
+            React.createElement(
+                'span',
+                { className: 'ordenar' },
+                React.createElement(
+                    'b',
+                    null,
+                    'Ordenar par:'
+                ),
+                '    ',
+                React.createElement(
+                    Link,
+                    {
+                        to: '/' + this.props.searchType + '/speciality/' + this.props.specialityId + '/region/' + this.props.regionId,
+                        query: { network: this.props.network, page: 1, orderBy: 'reviews' },
+                        onClick: this.handleReviews },
+                    'Avaliações'
+                ),
+                '    ',
+                React.createElement(
+                    Link,
+                    {
+                        to: '/' + this.props.searchType + '/speciality/' + this.props.specialityId + '/region/' + this.props.regionId,
+                        query: { network: this.props.network, page: 1, orderBy: 'rating' },
+                        onClick: this.handleRating },
+                    'Rating'
+                ),
+                '    '
+            ),
+            React.createElement(RadioClinics, this.props)
         );
     }
 });
@@ -26878,8 +27063,8 @@ var Breadcrumbs = React.createClass({
     }
 });
 
-function Pagination(currentPage, maxPage, pathname, kids, home, orderBy) {
-    console.log("Pagination pathname ", pathname);
+function Pagination(searchType, currentPage, maxPage, pathname, kids, home, network, orderBy) {
+    console.log("Pagination orderby ", orderBy);
     var pages = [];
     console.log("Pagination currentPage", currentPage, "and maxPage ", maxPage);
     function page(pageText, pageClassName, pageValue, url) {
@@ -26894,21 +27079,27 @@ function Pagination(currentPage, maxPage, pathname, kids, home, orderBy) {
         if (currentPage > 1) {
             pages.push(new page("first", "first", 1, {
                 to: pathname,
-                query: {
-
+                query: searchType == 'doctors' ? {
                     kids: kids,
                     home: home,
                     page: 1,
+                    orderBy: orderBy
+                } : {
+                    page: 1,
+                    network: network,
                     orderBy: orderBy
                 }
             }));
             pages.push(new page("previous", "prev", currentPage - 1, {
                 to: pathname,
-                query: {
-
+                query: searchType == 'doctors' ? {
                     kids: kids,
                     home: home,
                     page: currentPage - 1,
+                    orderBy: orderBy
+                } : {
+                    page: currentPage - 1,
+                    network: network,
                     orderBy: orderBy
                 }
             }));
@@ -26918,11 +27109,14 @@ function Pagination(currentPage, maxPage, pathname, kids, home, orderBy) {
             if (i > 0 && i <= maxPage && i != currentPage) {
                 pages.push(new page(i, "page", i, {
                     to: pathname,
-                    query: {
-
+                    query: searchType == 'doctors' ? {
                         kids: kids,
                         home: home,
                         page: i,
+                        orderBy: orderBy
+                    } : {
+                        page: i,
+                        network: network,
                         orderBy: orderBy
                     }
                 }));
@@ -26930,11 +27124,14 @@ function Pagination(currentPage, maxPage, pathname, kids, home, orderBy) {
             if (i == currentPage) {
                 pages.push(new page(i, "current", i, {
                     to: pathname,
-                    query: {
-
+                    query: searchType == 'doctors' ? {
                         kids: kids,
                         home: home,
                         page: i,
+                        orderBy: orderBy
+                    } : {
+                        page: i,
+                        network: network,
                         orderBy: orderBy
                     }
                 }));
@@ -26944,21 +27141,27 @@ function Pagination(currentPage, maxPage, pathname, kids, home, orderBy) {
         if (currentPage < maxPage) {
             pages.push(new page("next", "next", currentPage + 1, {
                 to: pathname,
-                query: {
-
+                query: searchType == 'doctors' ? {
                     kids: kids,
                     home: home,
                     page: currentPage + 1,
+                    orderBy: orderBy
+                } : {
+                    page: currentPage + 1,
+                    network: network,
                     orderBy: orderBy
                 }
             }));
             pages.push(new page("last", "last", maxPage, {
                 to: pathname,
-                query: {
-
+                query: searchType == 'doctors' ? {
                     kids: kids,
                     home: home,
                     page: maxPage,
+                    orderBy: orderBy
+                } : {
+                    page: maxPage,
+                    network: network,
                     orderBy: orderBy
                 }
             }));
@@ -26972,7 +27175,8 @@ var PageList = React.createClass({
     displayName: 'PageList',
 
     render: function render() {
-        var pageNodes = this.props.data.map(function (page) {
+        var data = Pagination(this.props.searchType, this.props.entities.currentPage, this.props.entities.maxPage, this.props.location.pathname, this.props.kids, this.props.home, this.props.network, this.props.orderBy);
+        var pageNodes = data.map(function (page) {
             return React.createElement(Page, { key: page.pageValue + page.pageText, data: page });
         });
 
@@ -27006,7 +27210,9 @@ var SpecList = React.createClass({
         for (var i = 0; i < this.props.data.length; i++) {
             specNodes.push(React.createElement(Spec, { key: this.props.data[i].value, data: this.props.data[i],
                 searchType: this.props.searchType,
-                dispatch: this.props.dispatch }));
+                dispatch: this.props.dispatch, orderBy: this.props.orderBy,
+                network: this.props.network, kids: this.props.kids,
+                home: this.props.home }));
         }
         ;
 
@@ -27035,23 +27241,20 @@ var Spec = React.createClass({
     },
 
     render: function render() {
+
         return React.createElement(
             'li',
             null,
             React.createElement(
                 Link,
                 { to: '/' + this.props.searchType + '/speciality/' + this.props.data.value + '/region/all',
-                    query: { kids: false, home: false, page: 1, orderBy: 'rating' },
+                    query: this.props.searchType === 'doctors' ? { kids: this.props.kids, home: this.props.home, page: 1, orderBy: this.props.orderBy } : { network: this.props.network, page: 1, orderBy: this.props.orderBy },
                     onClick: this.handleClick },
                 this.props.data.label
             )
         );
     }
 });
-
-function fetchTest(location) {
-    console.log("location now is ", location);
-}
 
 function fetch(location) {
 
@@ -27093,7 +27296,7 @@ var DoctorsContainer = React.createClass({
 
     render: function render() {
         var index = false;
-        var pageData = Pagination(this.props.doctors.currentPage, this.props.doctors.maxPage, this.props.location.pathname, this.props.kids, this.props.home, this.props.orderBy);
+
         return React.createElement(
             'div',
             null,
@@ -27146,7 +27349,7 @@ var DoctorsContainer = React.createClass({
                     { className: 'main' },
                     React.createElement(Breadcrumbs, { description: this.props.doctors.specialityDescription }),
                     React.createElement(
-                        Summary,
+                        SummaryMedicos,
                         { totalFound: this.props.doctors.totalFound,
                             page: this.props.doctors.currentPage,
                             kids: this.props.kids,
@@ -27159,11 +27362,12 @@ var DoctorsContainer = React.createClass({
                         React.createElement(ChecksDoctors, this.props)
                     ),
                     React.createElement(DoctorsList, { data: this.props.doctors.resultList }),
-                    React.createElement(PageList, { orderBy: this.props.orderBy,
-                        data: pageData,
+                    React.createElement(PageList, { entities: this.props.doctors,
+                        searchType: this.props.searchType,
                         kids: this.props.kids,
                         home: this.props.home,
-                        pathname: this.props.location.pathname }),
+                        orderBy: this.props.orderBy,
+                        location: this.props.location }),
                     React.createElement('div', { className: 'break' }),
                     React.createElement(
                         'div',
@@ -27171,8 +27375,12 @@ var DoctorsContainer = React.createClass({
                         'Deixe-nos os seus comentários. Eles permitem-nos tornar o nosso serviço melhor e mais conveniente para si'
                     )
                 ),
-                React.createElement(SpecList, { data: this.props.optionsSpec, searchType: this.props.searchType,
-                    dispatch: this.props.dispatch })
+                React.createElement(SpecList, { data: this.props.optionsSpec,
+                    searchType: this.props.searchType,
+                    dispatch: this.props.dispatch,
+                    kids: this.props.kids,
+                    home: this.props.home,
+                    orderBy: this.props.orderBy })
             ),
             React.createElement('img', { id: 'index-logo', src: '/resources/images/logo.png' })
         );
@@ -27227,7 +27435,6 @@ var ClinicsContainer = React.createClass({
 
     render: function render() {
         var index = false;
-        var pageData = Pagination(this.props.clinics.currentPage, this.props.clinics.maxPage, this.props.location.pathname, this.props.kids, this.props.home, this.props.orderBy);
         return React.createElement(
             'div',
             null,
@@ -27278,22 +27485,20 @@ var ClinicsContainer = React.createClass({
                     'div',
                     { className: 'main' },
                     React.createElement(Breadcrumbs, { description: this.props.clinics.specialityDescription }),
-                    React.createElement(
-                        Summary,
-                        { totalFound: this.props.clinics.totalFound,
-                            page: this.props.clinics.currentPage,
-                            network: this.props.network,
-                            dispatch: this.props.dispatch,
-                            searchType: this.props.searchType,
-                            specialityId: this.props.specialityId,
-                            regionId: this.props.regionId,
-                            orderBy: this.props.orderBy },
-                        React.createElement(RadioClinics, this.props)
-                    ),
-                    React.createElement(PageList, { orderBy: this.props.orderBy,
-                        data: pageData,
+                    React.createElement(SummaryClinics, { totalFound: this.props.clinics.totalFound,
+                        page: this.props.clinics.currentPage,
                         network: this.props.network,
-                        pathname: this.props.location.pathname }),
+                        dispatch: this.props.dispatch,
+                        searchType: this.props.searchType,
+                        specialityId: this.props.specialityId,
+                        regionId: this.props.regionId,
+                        orderBy: this.props.orderBy }),
+                    React.createElement(ClinicsList, { data: this.props.clinics.resultList }),
+                    React.createElement(PageList, { entities: this.props.clinics,
+                        searchType: this.props.searchType,
+                        network: this.props.network,
+                        orderBy: this.props.orderBy,
+                        location: this.props.location }),
                     React.createElement('div', { className: 'break' }),
                     React.createElement(
                         'div',
@@ -27301,8 +27506,11 @@ var ClinicsContainer = React.createClass({
                         'Deixe-nos os seus comentários. Eles permitem-nos tornar o nosso serviço melhor e mais conveniente para si'
                     )
                 ),
-                React.createElement(SpecList, { data: this.props.optionsSpec, searchType: this.props.searchType,
-                    dispatch: this.props.dispatch })
+                React.createElement(SpecList, { data: this.props.optionsSpec,
+                    searchType: this.props.searchType,
+                    dispatch: this.props.dispatch,
+                    orderBy: this.props.orderBy,
+                    network: this.props.network })
             ),
             React.createElement('img', {
                 id: 'index-logo',
