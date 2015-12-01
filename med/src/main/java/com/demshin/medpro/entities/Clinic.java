@@ -96,7 +96,7 @@ public class Clinic {
 
 	@JoinTable(name = "clinics_regions", joinColumns = @JoinColumn(name = "clinic_id") , inverseJoinColumns = @JoinColumn(name = "region_id") )
 	@ManyToOne(fetch = FetchType.EAGER)
-	private Region region;
+	private Region regions;
 
 	@JoinTable(name = "clinics_specialities", joinColumns = @JoinColumn(name = "clinic_id") , inverseJoinColumns = @JoinColumn(name = "specialities_id") )
 	@ManyToMany(fetch = FetchType.LAZY)
@@ -162,12 +162,12 @@ public class Clinic {
 	// this.districts = districts;
 	// }
 
-	public Region getRegion() {
-		return region;
+	public Region getRegions() {
+		return regions;
 	}
 
-	public void setRegion(Region region) {
-		this.region = region;
+	public void setRegions(Region regions) {
+		this.regions = regions;
 	}
 
 	public List<Speciality> getSpecialities() {

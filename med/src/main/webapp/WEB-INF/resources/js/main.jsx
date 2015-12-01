@@ -141,6 +141,13 @@ var networkCreator = function (network) {
     }
 };
 
+var specNameCreator = function (specName) {
+    return {
+        type: 'SPEC_NAME',
+        data: specName
+    }
+};
+
 var regDispatcher = function (optionsReg) {
     store.dispatch(setRegCreator(optionsReg));
 };
@@ -210,6 +217,11 @@ var setOptReducer = function (state = initialState, action) {
             return {
                 ...state,
                 specialityId: action.data
+            }
+        case 'SPEC_NAME':
+            return {
+                ...state,
+                specName: action.data
             }
         case 'REG_ID':
             return {
@@ -292,7 +304,8 @@ function mapStateToProps(state) {
         regionId: state.regionId,
         specialityId: state.specialityId,
         specialityName: state.specialityName,
-        network: state.network
+        network: state.network,
+        specName: state.specName
     };
 };
 
@@ -462,27 +475,44 @@ var SearchField = React.createClass({
 
 
         updateSpecValue (newValue) {
-            if (newValue == "") {
-                this.props.dispatch(currentSpecIdCreator('all'))
+
+            var tempValue = newValue == "" ? 'all' : newValue
+
+            var specName = this.getSpecName(tempValue)
+            this.props.dispatch(currentSpecIdCreator(tempValue))
+            this.props.dispatch(specNameCreator(specName))
+            if (this.props.searchType == 'clinics') {
+                this.props.history.pushState(null, '/' + this.props.searchType + '/speciality/' + tempValue + '/region/' + this.props.regionId + '?network=' + this.props.network + '&page=1' + '&orderBy=' + this.props.orderBy)
+            } else if (this.props.searchType == 'doctors') {
+                this.props.history.pushState(null, '/' + this.props.searchType + '/speciality/' + tempValue + '/region/' + this.props.regionId + '?kids=' + this.props.kids + '&home=' + this.props.home + '&page=1' + '&orderBy=' + this.props.orderBy)
             }
-            else {
-                this.props.dispatch(currentSpecIdCreator(newValue))
-            }
+
             this.setState({
                 selectSpecValue: newValue
             });
         },
 
         updateRegValue (newValue) {
-            if (newValue == "") {
-                this.props.dispatch(currentRegIdCreator('all'))
-            }
-            else {
-                this.props.dispatch(currentRegIdCreator(newValue))
+            var tempValue = newValue == "" ? 'all' : newValue
+            this.props.dispatch(currentRegIdCreator(tempValue))
+            if (this.props.searchType == 'clinics') {
+                this.props.history.pushState(null, '/' + this.props.searchType + '/speciality/' + this.props.specialityId + '/region/' + tempValue + '?network=' + this.props.network + '&page=1' + '&orderBy=' + this.props.orderBy)
+            } else if (this.props.searchType == 'doctors') {
+                this.props.history.pushState(null, '/' + this.props.searchType + '/speciality/' + this.props.specialityId + '/region/' + tempValue + '?kids=' + this.props.kids + '&home=' + this.props.home + '&page=1' + '&orderBy=' + this.props.orderBy)
             }
             this.setState({
                 selectRegValue: newValue
             });
+        },
+
+        getSpecName: function (specId) {
+            console.log("getSpecName called with id", specId)
+            for (var i = 0; i < this.props.optionsSpec.length; i++) {
+                if (this.props.optionsSpec[i].value == specId) {
+                    console.log("New spec name is ", this.props.optionsSpec[i].label)
+                    return this.props.optionsSpec[i].label
+                }
+            }
         },
 
 
@@ -527,7 +557,7 @@ var SearchField = React.createClass({
                     {console.log("Props in Search are: ", this.props)}
                     <Link id="pesquisar"
                           to={`/${this.props.searchType}/speciality/${this.props.specialityId}/region/${this.props.regionId}`}
-                          query={{ kids: this.props.kids, home: this.props.home, page: 1, orderBy: this.props.orderBy }}>Pesquisar</Link>
+                          query={this.props.searchType === 'doctors' ? { kids: this.props.kids, home: this.props.home, page: 1, orderBy: this.props.orderBy } :{ network: this.props.network, page: 1, orderBy: this.props.orderBy  }}>Pesquisar</Link>
 
                 </div>
             );
@@ -889,14 +919,23 @@ ChecksDoctors.contextTypes = {
 
 var Breadcrumbs = React.createClass({
 
+    handleClick: function () {
+        this.props.dispatch(currentRegIdCreator('all'))
+        this.props.dispatch(currentSpecIdCreator('all'))
+    },
+
     render: function () {
         return ( <div>
                 <div className="breadcrumbs">
-                    <Link to="/"> Home </Link> \ <Link to="/">Medicos</Link> \
-                    <a className="current"> Andrologia </a>
+                    <Link to="/"> Home </Link> \ <Link to={`/${this.props.searchType}/speciality/all/region/all`}
+                                                       query={this.props.searchType === 'doctors' ? { kids: this.props.kids, home: this.props.home, page: 1, orderBy: this.props.orderBy } :{ network: this.props.network, page: 1, orderBy: this.props.orderBy  }}
+                                                       onClick={this.handleClick}>{this.props.searchType == 'doctors' ? 'Medicos' : 'Clinicas'}</Link>
+                    \
+                    <a className="current"> {this.props.specialityId == 'all' ? null : this.props.specName} </a>
                 </div>
 
-                <h1> specialityName </h1> <span>{this.props.description}</span>
+                <h1>{this.props.specialityId == 'all' ? null : this.props.specName}</h1>
+                <span>{this.props.specialityDescription}</span>
 
                 <hr/>
             </div>
@@ -1048,11 +1087,14 @@ var SpecList = React.createClass({
         var specNodes = [];
 
         for (var i = 0; i < this.props.data.length; i++) {
-            specNodes.push(<Spec key={this.props.data[i].value} data={this.props.data[i]}
+            specNodes.push(<Spec key={this.props.data[i].value}
+                                 data={this.props.data[i]}
                                  searchType={this.props.searchType}
-                                 dispatch={this.props.dispatch} orderBy={this.props.orderBy}
+                                 dispatch={this.props.dispatch}
+                                 orderBy={this.props.orderBy}
                                  network={this.props.network} kids={this.props.kids}
-                                 home={this.props.home}/>)
+                                 home={this.props.home}
+                                 regionId={this.props.regionId}/>)
         }
         ;
 
@@ -1069,13 +1111,14 @@ var SpecList = React.createClass({
 var Spec = React.createClass({
     handleClick: function () {
         this.props.dispatch(currentSpecIdCreator(this.props.data.value))
+        this.props.dispatch(specNameCreator(this.props.data.label))
     },
 
     render: function () {
 
 
         return (
-            <li><Link to={`/${this.props.searchType}/speciality/${this.props.data.value}/region/all`}
+            <li><Link to={`/${this.props.searchType}/speciality/${this.props.data.value}/region/${this.props.regionId}`}
                       query={this.props.searchType === 'doctors' ? { kids: this.props.kids, home: this.props.home, page: 1, orderBy: this.props.orderBy } :{ network: this.props.network, page: 1, orderBy: this.props.orderBy  }}
                       onClick={this.handleClick}>{this.props.data.label}
             </Link></li>
@@ -1150,12 +1193,21 @@ var DoctorsContainer = React.createClass({
                                  specialityId={this.props.specialityId}
                                  regionId={this.props.regionId}
                                  specialityName={this.props.specialityName}
-                                 orderBy={this.props.orderBy}/>
+                                 orderBy={this.props.orderBy}
+                                 network={this.props.network}
+                                 history={this.context.history}/>
                 </div>
 
                 <div id="body">
                     <div className="main">
-                        <Breadcrumbs description={this.props.doctors.specialityDescription}/>
+                        <Breadcrumbs specialityDescription={this.props.doctors.specialityDescription}
+                                     kids={this.props.kids}
+                                     home={this.props.home}
+                                     searchType={this.props.searchType}
+                                     orderBy={this.props.orderBy}
+                                     dispatch={this.props.dispatch}
+                                     specName={this.props.specName}
+                                     specialityId={this.props.specialityId}/>
                         <SummaryMedicos totalFound={this.props.doctors.totalFound}
                                         page={this.props.doctors.currentPage}
                                         kids={this.props.kids}
@@ -1186,7 +1238,8 @@ var DoctorsContainer = React.createClass({
                               dispatch={this.props.dispatch}
                               kids={this.props.kids}
                               home={this.props.home}
-                              orderBy={this.props.orderBy}/>
+                              orderBy={this.props.orderBy}
+                              regionId={this.props.regionId}/>
                 </div>
                 <img id="index-logo" src="/resources/images/logo.png"/>
             </div>
@@ -1247,11 +1300,19 @@ var ClinicsContainer = React.createClass({
                                  specialityId={this.props.specialityId}
                                  regionId={this.props.regionId}
                                  specialityName={this.props.specialityName}
-                                 orderBy={this.props.orderBy}/>
+                                 orderBy={this.props.orderBy}
+                                 network={this.props.network}
+                                 history={this.context.history}/>
                 </div>
                 <div id="body">
                     <div className="main">
-                        <Breadcrumbs description={this.props.clinics.specialityDescription}/>
+                        <Breadcrumbs specialityDescription={this.props.clinics.specialityDescription}
+                                     network={this.props.network}
+                                     searchType={this.props.searchType}
+                                     orderBy={this.props.orderBy}
+                                     dispatch={this.props.dispatch}
+                                     specName={this.props.specName}
+                                     specialityId={this.props.specialityId}/>
                         <SummaryClinics totalFound={this.props.clinics.totalFound}
                                         page={this.props.clinics.currentPage}
                                         network={this.props.network}
@@ -1278,7 +1339,8 @@ var ClinicsContainer = React.createClass({
                               searchType={this.props.searchType}
                               dispatch={this.props.dispatch}
                               orderBy={this.props.orderBy}
-                              network={this.props.network}/>
+                              network={this.props.network}
+                              regionId={this.props.regionId}/>
                 </div>
                 <img
                     id="index-logo"

@@ -84,7 +84,7 @@ public class ClinicServiceImpl implements ClinicService {
 		results.setCurrentPage(pageNumber);
 		results.setResultList(list);
 		results.setTotalFound(count);
-		results.setMaxPage((int) (count / pageSize + 1));
+		results.setMaxPage((int)Math.ceil((count / (double)pageSize)));
 		if (specialityDesc != null) {
 			results.setSpecialityDescription(specialityDesc.getDescriptionText());
 		}

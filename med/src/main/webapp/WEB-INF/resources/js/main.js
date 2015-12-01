@@ -26021,6 +26021,13 @@ var networkCreator = function networkCreator(network) {
     };
 };
 
+var specNameCreator = function specNameCreator(specName) {
+    return {
+        type: 'SPEC_NAME',
+        data: specName
+    };
+};
+
 var regDispatcher = function regDispatcher(optionsReg) {
     store.dispatch(setRegCreator(optionsReg));
 };
@@ -26083,6 +26090,10 @@ var setOptReducer = function setOptReducer() {
         case 'SPEC_ID':
             return _extends({}, state, {
                 specialityId: action.data
+            });
+        case 'SPEC_NAME':
+            return _extends({}, state, {
+                specName: action.data
             });
         case 'REG_ID':
             return _extends({}, state, {
@@ -26159,7 +26170,8 @@ function mapStateToProps(state) {
         regionId: state.regionId,
         specialityId: state.specialityId,
         specialityName: state.specialityName,
-        network: state.network
+        network: state.network,
+        specName: state.specName
     };
 };
 
@@ -26386,24 +26398,43 @@ var SearchField = React.createClass({
     },
 
     updateSpecValue: function updateSpecValue(newValue) {
-        if (newValue == "") {
-            this.props.dispatch(currentSpecIdCreator('all'));
-        } else {
-            this.props.dispatch(currentSpecIdCreator(newValue));
+
+        var tempValue = newValue == "" ? 'all' : newValue;
+
+        var specName = this.getSpecName(tempValue);
+        this.props.dispatch(currentSpecIdCreator(tempValue));
+        this.props.dispatch(specNameCreator(specName));
+        if (this.props.searchType == 'clinics') {
+            this.props.history.pushState(null, '/' + this.props.searchType + '/speciality/' + tempValue + '/region/' + this.props.regionId + '?network=' + this.props.network + '&page=1' + '&orderBy=' + this.props.orderBy);
+        } else if (this.props.searchType == 'doctors') {
+            this.props.history.pushState(null, '/' + this.props.searchType + '/speciality/' + tempValue + '/region/' + this.props.regionId + '?kids=' + this.props.kids + '&home=' + this.props.home + '&page=1' + '&orderBy=' + this.props.orderBy);
         }
+
         this.setState({
             selectSpecValue: newValue
         });
     },
     updateRegValue: function updateRegValue(newValue) {
-        if (newValue == "") {
-            this.props.dispatch(currentRegIdCreator('all'));
-        } else {
-            this.props.dispatch(currentRegIdCreator(newValue));
+        var tempValue = newValue == "" ? 'all' : newValue;
+        this.props.dispatch(currentRegIdCreator(tempValue));
+        if (this.props.searchType == 'clinics') {
+            this.props.history.pushState(null, '/' + this.props.searchType + '/speciality/' + this.props.specialityId + '/region/' + tempValue + '?network=' + this.props.network + '&page=1' + '&orderBy=' + this.props.orderBy);
+        } else if (this.props.searchType == 'doctors') {
+            this.props.history.pushState(null, '/' + this.props.searchType + '/speciality/' + this.props.specialityId + '/region/' + tempValue + '?kids=' + this.props.kids + '&home=' + this.props.home + '&page=1' + '&orderBy=' + this.props.orderBy);
         }
         this.setState({
             selectRegValue: newValue
         });
+    },
+
+    getSpecName: function getSpecName(specId) {
+        console.log("getSpecName called with id", specId);
+        for (var i = 0; i < this.props.optionsSpec.length; i++) {
+            if (this.props.optionsSpec[i].value == specId) {
+                console.log("New spec name is ", this.props.optionsSpec[i].label);
+                return this.props.optionsSpec[i].label;
+            }
+        }
     },
 
     render: function render() {
@@ -26460,7 +26491,7 @@ var SearchField = React.createClass({
                 Link,
                 { id: 'pesquisar',
                     to: '/' + this.props.searchType + '/speciality/' + this.props.specialityId + '/region/' + this.props.regionId,
-                    query: { kids: this.props.kids, home: this.props.home, page: 1, orderBy: this.props.orderBy } },
+                    query: this.props.searchType === 'doctors' ? { kids: this.props.kids, home: this.props.home, page: 1, orderBy: this.props.orderBy } : { network: this.props.network, page: 1, orderBy: this.props.orderBy } },
                 'Pesquisar'
             )
         );
@@ -27022,6 +27053,11 @@ ChecksDoctors.contextTypes = {
 var Breadcrumbs = React.createClass({
     displayName: 'Breadcrumbs',
 
+    handleClick: function handleClick() {
+        this.props.dispatch(currentRegIdCreator('all'));
+        this.props.dispatch(currentSpecIdCreator('all'));
+    },
+
     render: function render() {
         return React.createElement(
             'div',
@@ -27037,26 +27073,29 @@ var Breadcrumbs = React.createClass({
                 ' \\ ',
                 React.createElement(
                     Link,
-                    { to: '/' },
-                    'Medicos'
+                    { to: '/' + this.props.searchType + '/speciality/all/region/all',
+                        query: this.props.searchType === 'doctors' ? { kids: this.props.kids, home: this.props.home, page: 1, orderBy: this.props.orderBy } : { network: this.props.network, page: 1, orderBy: this.props.orderBy },
+                        onClick: this.handleClick },
+                    this.props.searchType == 'doctors' ? 'Medicos' : 'Clinicas'
                 ),
-                ' \\',
+                '\\',
                 React.createElement(
                     'a',
                     { className: 'current' },
-                    ' Andrologia '
+                    ' ',
+                    this.props.specialityId == 'all' ? null : this.props.specName,
+                    ' '
                 )
             ),
             React.createElement(
                 'h1',
                 null,
-                ' specialityName '
+                this.props.specialityId == 'all' ? null : this.props.specName
             ),
-            ' ',
             React.createElement(
                 'span',
                 null,
-                this.props.description
+                this.props.specialityDescription
             ),
             React.createElement('hr', null)
         );
@@ -27208,11 +27247,14 @@ var SpecList = React.createClass({
         var specNodes = [];
 
         for (var i = 0; i < this.props.data.length; i++) {
-            specNodes.push(React.createElement(Spec, { key: this.props.data[i].value, data: this.props.data[i],
+            specNodes.push(React.createElement(Spec, { key: this.props.data[i].value,
+                data: this.props.data[i],
                 searchType: this.props.searchType,
-                dispatch: this.props.dispatch, orderBy: this.props.orderBy,
+                dispatch: this.props.dispatch,
+                orderBy: this.props.orderBy,
                 network: this.props.network, kids: this.props.kids,
-                home: this.props.home }));
+                home: this.props.home,
+                regionId: this.props.regionId }));
         }
         ;
 
@@ -27238,6 +27280,7 @@ var Spec = React.createClass({
 
     handleClick: function handleClick() {
         this.props.dispatch(currentSpecIdCreator(this.props.data.value));
+        this.props.dispatch(specNameCreator(this.props.data.label));
     },
 
     render: function render() {
@@ -27247,7 +27290,7 @@ var Spec = React.createClass({
             null,
             React.createElement(
                 Link,
-                { to: '/' + this.props.searchType + '/speciality/' + this.props.data.value + '/region/all',
+                { to: '/' + this.props.searchType + '/speciality/' + this.props.data.value + '/region/' + this.props.regionId,
                     query: this.props.searchType === 'doctors' ? { kids: this.props.kids, home: this.props.home, page: 1, orderBy: this.props.orderBy } : { network: this.props.network, page: 1, orderBy: this.props.orderBy },
                     onClick: this.handleClick },
                 this.props.data.label
@@ -27339,7 +27382,9 @@ var DoctorsContainer = React.createClass({
                     specialityId: this.props.specialityId,
                     regionId: this.props.regionId,
                     specialityName: this.props.specialityName,
-                    orderBy: this.props.orderBy })
+                    orderBy: this.props.orderBy,
+                    network: this.props.network,
+                    history: this.context.history })
             ),
             React.createElement(
                 'div',
@@ -27347,7 +27392,14 @@ var DoctorsContainer = React.createClass({
                 React.createElement(
                     'div',
                     { className: 'main' },
-                    React.createElement(Breadcrumbs, { description: this.props.doctors.specialityDescription }),
+                    React.createElement(Breadcrumbs, { specialityDescription: this.props.doctors.specialityDescription,
+                        kids: this.props.kids,
+                        home: this.props.home,
+                        searchType: this.props.searchType,
+                        orderBy: this.props.orderBy,
+                        dispatch: this.props.dispatch,
+                        specName: this.props.specName,
+                        specialityId: this.props.specialityId }),
                     React.createElement(
                         SummaryMedicos,
                         { totalFound: this.props.doctors.totalFound,
@@ -27380,7 +27432,8 @@ var DoctorsContainer = React.createClass({
                     dispatch: this.props.dispatch,
                     kids: this.props.kids,
                     home: this.props.home,
-                    orderBy: this.props.orderBy })
+                    orderBy: this.props.orderBy,
+                    regionId: this.props.regionId })
             ),
             React.createElement('img', { id: 'index-logo', src: '/resources/images/logo.png' })
         );
@@ -27476,7 +27529,9 @@ var ClinicsContainer = React.createClass({
                     specialityId: this.props.specialityId,
                     regionId: this.props.regionId,
                     specialityName: this.props.specialityName,
-                    orderBy: this.props.orderBy })
+                    orderBy: this.props.orderBy,
+                    network: this.props.network,
+                    history: this.context.history })
             ),
             React.createElement(
                 'div',
@@ -27484,7 +27539,13 @@ var ClinicsContainer = React.createClass({
                 React.createElement(
                     'div',
                     { className: 'main' },
-                    React.createElement(Breadcrumbs, { description: this.props.clinics.specialityDescription }),
+                    React.createElement(Breadcrumbs, { specialityDescription: this.props.clinics.specialityDescription,
+                        network: this.props.network,
+                        searchType: this.props.searchType,
+                        orderBy: this.props.orderBy,
+                        dispatch: this.props.dispatch,
+                        specName: this.props.specName,
+                        specialityId: this.props.specialityId }),
                     React.createElement(SummaryClinics, { totalFound: this.props.clinics.totalFound,
                         page: this.props.clinics.currentPage,
                         network: this.props.network,
@@ -27510,7 +27571,8 @@ var ClinicsContainer = React.createClass({
                     searchType: this.props.searchType,
                     dispatch: this.props.dispatch,
                     orderBy: this.props.orderBy,
-                    network: this.props.network })
+                    network: this.props.network,
+                    regionId: this.props.regionId })
             ),
             React.createElement('img', {
                 id: 'index-logo',
