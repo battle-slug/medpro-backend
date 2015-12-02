@@ -11,44 +11,57 @@ var connect = require('react-redux').connect;
 
 window.onload = init;
 
+
 var optionsReg = [];
 
 var optionsSpec = [];
 
 var initialState = {
-    "location": {
-        "hash": "",
-        "search": "",
-        "pathname": "/",
-        "port": "8080",
-        "hostname": "localhost",
-        "host": "localhost:8080",
-        "protocol": "http:",
-        "origin": "http://localhost:8080",
-        "href": "http://localhost:8080/",
-        "ancestorOrigins": {}
+    location: {
+        hash: "",
+        search: "",
+        pathname: "/",
+        port: "8080",
+        hostname: "localhost",
+        host: "localhost:8080",
+        protocol: "http:",
+        origin: "http://localhost:8080",
+        href: "http://localhost:8080/",
+        ancestorOrigins: {}
     },
-    "doctors": {
-        "totalFound": 0,
-        "currentPage": 0,
-        "maxPage": 0,
-        "specialityDescription": 0,
-        "resultList": []
+    doctors: {
+        totalFound: 0,
+        currentPage: 0,
+        maxPage: 0,
+        specialityDescription: 0,
+        resultList: []
     },
-    "home": false,
-    "kids": false,
-    "searchType": "doctors",
-    "orderBy": "rating",
-    "region": {
-        "region_id": "all",
-        "regName": ""
+    clinics: {
+        totalFound: 0,
+        currentPage: 0,
+        maxPage: 0,
+        specialityDescription: 0,
+        resultList: []
     },
-    "speciality": {
-        "speciality_id": "all",
-        "specName": "",
-        "locale": "pt_PT"
-    }
+    home: false,
+    kids: false,
+    searchType: "doctors",
+    orderBy: "rating",
+    network : 'all',
+    region: {
+        region_id: "all",
+        regName: ""
+    },
+    speciality: {
+        speciality_id: "all",
+        specName: "",
+        locale: "pt_PT"
+    },
+    optionsReg: [],
+    optionsSpec: []
 };
+
+
 
 var setRegCreator = function (optionsReg) {
     return {
@@ -238,56 +251,11 @@ var setOptReducer = function (state = initialState, action) {
     }
 }
 
-var ResultsReducer = function (state = [], action) {
-    console.log('itemsReducer was called with state', state, 'and action', action)
-    switch (action.type) {
-        case 'DOCTORS':
-            return {
-                ...state,
-                doctors: action.data
-            }
-        case 'CLINICS':
-            return {
-                ...state,
-                clinics: action.data
-            }
-        default:
-            return state;
-    }
-}
-
-const store = createStore(setOptReducer, {});
+const store = createStore(setOptReducer, window.__INITIAL_STATE__);
 
 function init() {
     loadRegionsFromServer(regDispatcher);
     loadSpecialitiesFromServer(specDispatcher);
-    store.dispatch(currentRegIdCreator('all'));
-    store.dispatch(currentSpecIdCreator('all'));
-    store.dispatch(currentSpecNameCreator(''));
-    store.dispatch(homeCreator(false));
-    store.dispatch(kidsCreator(false));
-    store.dispatch(searchTypeCreator('doctors'));
-    store.dispatch(orderByCreator('rating'));
-    store.dispatch(networkCreator('all'));
-    docDispatcher(
-        {
-            totalFound: 0,
-            currentPage: 0,
-            maxPage: 0,
-            specialityDescription: 0,
-            resultList: []
-        }
-    );
-    clinDispatcher(
-        {
-            "totalFound": 0,
-            "currentPage": 0,
-            "maxPage": 0,
-            "specialityDescription": 0,
-            "resultList": []
-        }
-    );
-
 };
 
 function mapStateToProps(state) {
@@ -370,6 +338,7 @@ function loadSpecialitiesFromServer(callback) {
     });
 };
 
+window.__INITIAL_STATE__ = initialState;
 
 var Counters = React.createClass({
 
