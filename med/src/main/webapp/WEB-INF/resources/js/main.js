@@ -26486,13 +26486,18 @@ var IndexContainer = React.createClass({
                     optionsReg: this.props.optionsReg, specialityId: this.props.specialityId,
                     regionId: this.props.regionId,
                     searchType: this.props.searchType,
-                    orderBy: this.props.orderBy })
+                    orderBy: this.props.orderBy,
+                    history: this.context.history })
             ),
             console.log("IndexContainer props are ", this.props),
             React.createElement('img', { id: 'index-logo', src: '/resources/images/logo.png' })
         );
     }
 });
+
+IndexContainer.contextTypes = {
+    history: React.PropTypes.object.isRequired
+};
 
 var Index = connect(mapStateToProps)(IndexContainer);
 

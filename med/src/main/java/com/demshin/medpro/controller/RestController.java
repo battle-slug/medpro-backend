@@ -59,8 +59,7 @@ public class RestController {
 	CountersService countersService;
 
 	@ResponseBody
-	@RequestMapping(value = "/api/doctors/speciality/{speciality_id}/region/{region_id}", params = { "kids", "home",
-			"page", "orderBy" }, method = RequestMethod.GET, produces = { "application/json" })
+	@RequestMapping(value = "/api/doctors/speciality/{speciality_id}/region/{region_id}", method = RequestMethod.GET, produces = { "application/json" })
 	public Results showDoctorsBySpecialityAndRegion(HttpServletRequest request, HttpServletResponse response,
 			@PathVariable("speciality_id") String speciality_id, @PathVariable("region_id") String region_id,
 			@RequestParam(value = "kids", defaultValue = "false") boolean kids,
@@ -85,12 +84,12 @@ public class RestController {
 	}
 
 	@ResponseBody
-	@RequestMapping(value = "/api/clinics/speciality/{speciality_id}/region/{region_id}", params = { "network", "page",
-			"orderBy" }, method = RequestMethod.GET, produces = { "application/json" })
+	@RequestMapping(value = "/api/clinics/speciality/{speciality_id}/region/{region_id}", method = RequestMethod.GET, produces = { "application/json" })
 	public Results showClinicsBySpecialityAndRegion(HttpServletRequest request, HttpServletResponse response,
 			@PathVariable("speciality_id") String speciality_id, @PathVariable("region_id") String region_id,
-			@RequestParam(value = "network", defaultValue = "all") String network,
-			@RequestParam(value = "page") int page, @RequestParam(value = "orderBy") String orderBy) {
+			@RequestParam(value = "network", defaultValue = "all", required=false) String network,
+			@RequestParam(value = "page", defaultValue = "1", required=false) int page,
+			@RequestParam(value = "orderBy", defaultValue = "rating", required=false) String orderBy) {
 		Map params = new HashMap<String, Object>();
 		Long specialityIdParsed = null;
 		Long regionIdParsed = null;
