@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml"
 	xmlns:th="http://www.thymeleaf.org" lang="en">
 <head>
-<meta charset="UTF-8"/>
+<meta charset="UTF-8" />
 <link rel="icon" type="image/ico" href="../resources/images/favicon.ico"
 	th:href="@{/resources/images/favicon.ico}" />
 
@@ -17,17 +17,23 @@
 
 <link rel="stylesheet" type="text/css"
 	th:href="@{/resources/css/specialistas.css}" />
-	<link rel="stylesheet" type="text/css"
+<link rel="stylesheet" type="text/css"
 	th:href="@{/resources/css/example.css}" />
-	<link rel="stylesheet" type="text/css"
+<link rel="stylesheet" type="text/css"
 	th:href="@{/resources/css/index.css}" />
+
+<link rel="stylesheet" type="text/css" href="../resources/css/reset.css" />
+<link rel="stylesheet" type="text/css"
+	href="../resources/css/fonts/Korolev/stylesheet.css" />
+<link rel="stylesheet" type="text/css"
+	href="../resources/css/fonts/Korolev_Condensed/stylesheet.css" />
+<link rel="stylesheet" type="text/css"
+	href="../resources/css/fonts/Korolev_Compressed/stylesheet.css" />
+<link rel="stylesheet" type="text/css" href="../resources/css/index.css" />
 
 <link rel="stylesheet"
 	href="http://code.jquery.com/ui/1.11.4/themes/smoothness/jquery-ui.css" />
 
-<!-- <script
-	src="https://cdnjs.cloudflare.com/ajax/libs/react/0.14.0/react.js"></script> -->
-<!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/react/0.14.0/react-dom.js"></script> -->
 <script
 	src="https://cdnjs.cloudflare.com/ajax/libs/babel-core/5.6.15/browser.js"
 	charset="utf-8"></script>
@@ -36,12 +42,122 @@
 <script src="http://code.jquery.com/ui/1.11.4/jquery-ui.js"></script>
 
 <title th:text="#{home.title}">Test</title>
-  </head>
+</head>
 
-  <body>
-  <div id="content">"${content}"</div>
-    <p th:text="#{home.welcome}">Welcome to our grocery store!</p>
-  
-  </body>
+<body>
+	<div id="container">
+		<div id="especialidade-container">
+			<form method="get" action='/search/doctors'>
+				<div id="header">
+					<a href="/" class="search">Pesquisa livre</a> <a href="/"
+						class="logo"></a>
+					<div class="lang">
+						<a href="/">EN</a> / <a href="" class="current">PT</a>
+					</div>
+				</div>
+
+				<div id="top-menu">
+					<div class="tabs">
+						<div class="button1notactive" th:text="#{clinics}">*
+							Clínicas</div>
+						<div class="button2active" th:text="#{doctors}">* Médicos</div>
+						<span class="text" th:text="#{findyour}">Encontre o seu
+							médico ou clínica preferida</span> <span class="arrows"></span> <span
+							class="text" th:text="#{scheduleyour}">Marque a sua
+							consulta on-line!</span>
+					</div>
+
+					<div id="search">
+
+						<div id="especialidade-container">
+							<label for="especialidade" th:text="#{speciality.label}">Especialidade:
+							</label> <select name="speciality" id="especialidade">
+								<option value='all'></option>
+								<option th:each="speciality: ${specialities}"
+									th:value="${speciality.speciality_id}"
+									th:text="${speciality.specName}"
+									th:unless="${#lists.isEmpty(specialities)}">DefSpec0</option>
+								<option th:remove="all">DefSpec1</option>
+								<option th:remove="all">DefSpec2</option>
+								<option th:remove="all">DefSpec3</option>
+								<option th:remove="all">DefSpec4</option>
+							</select>
+						</div>
+
+						<div id="location-container">
+							<label for="location" th:text="#{region.label}">Localização:
+							</label> <select name="region" id="location">
+								<option value='all'></option>
+								<optgroup th:each="district: ${districts}" label="testDist"
+									th:label="${district.distName}">
+									<option th:each="region: ${district.regions}"
+										th:value="${region.region_id}" th:text="${region.regName}">TestReg</option>
+								</optgroup>
+								<optgroup th:remove="all" label="BAdfa;f"></optgroup>
+								<optgroup th:remove="all" label="bEja"></optgroup>
+								<optgroup th:remove="all" label="Braga">
+									<option>Amares</option>
+									<option>Barcelos</option>
+									<option>Braga</option>
+									<option>Cabeceiras de Basto</option>
+									<option>Celorico de Basto</option>
+								</optgroup>
+							</select>
+						</div>
+						<button id="pesquisar" th:text="#{search.button}">Pesquisar</button>
+					</div>
+				</div>
+
+				<div id="body">
+					<div class="main">
+						<div class="breadcrumbs">
+							<a href="/">Home</a> \ <a href="/search/doctors"
+								th:text="#{doctors}">Osmedicos</a> \ <a class="current"
+								th:text="${specName}">Andrologia</a>
+						</div>
+						<h1 th:text="${specName}">Andrologia</h1>
+						<span th:text="${doctors.specialityDescription}">Andrologista
+							- um médico, que é responsável para o diagnóstico, tratamento e
+							prevenção de doenças do sistema reprodutivo masculino.O foco do
+							trabalho - estudo dos problemas de infertilidade eo
+							desenvolvimento de métodos de intervenção terapêutica. </span>
+						<hr />
+						<div class="summary">
+							<span class="total-medicos" th:text="${doctors.totalFound}">108</span>
+							<span class="title-medicos" th:text="#{doctors}">médicos</span> <span
+								class="ordenar"><b th:text="#{orderby}">Ordenar par:</b>
+								&nbsp;&nbsp;&nbsp;<u th:text="#{reviews}">Avaliações</u>
+								&nbsp;&nbsp;&nbsp;<u th:text="#{rating}">Rating</u>
+								&nbsp;&nbsp;&nbsp;<u th:text="#{price}">Preço</u></span> <span
+								class="atendimento"> <label for="home"
+								th:text="#{forhome}"></label><input value="true" name="home"
+								id="home" type="checkbox" /> <label for="kids"
+								th:text="#{forchildren}"></label> <input value="true"
+								name="kids" id="kids" type="checkbox" /></span>
+						</div>
+
+						<hr />
+
+
+
+					</div>
+
+					<div class="specs">
+						<h1 th:text="#{allspecialities}">Todas as especialidades</h1>
+						<ul>
+							<li th:each="spec: ${specialities}"><a href=""
+								th:value="${spec}" th:text="${spec.specName}"></a></li>
+						</ul>
+					</div>
+
+					<div class="break"></div>
+				</div>
+			</form>
+			<img id="index-logo" th:src="@{/resources/images/logo.png}"
+				src="../resources/images/logo.png" />
+		</div>
+
+	</div>
+</body>
 
 </html>

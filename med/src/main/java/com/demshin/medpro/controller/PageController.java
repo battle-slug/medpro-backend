@@ -77,7 +77,7 @@ public class PageController {
 		return "index";
 	}
 
-	@RequestMapping(value = "/api/search/doctors", method = RequestMethod.GET)
+	@RequestMapping(value = "/search/doctors", method = RequestMethod.GET)
 	public String showDoctorsBySpecialityAndRegion(Locale locale, Model model,
 			@RequestParam(value = "speciality", defaultValue = "all") String speciality_id,
 			@RequestParam(value = "region", defaultValue = "all") String region_id,
@@ -85,10 +85,12 @@ public class PageController {
 			@RequestParam(value = "home", defaultValue = "all") String home,
 			@RequestParam(value = "page", defaultValue = "1") int page,
 			@RequestParam(value = "orderBy", defaultValue = "rating") String orderBy) {
-		logger.info("Welcome home! The client locale is {}.", locale);
-		
-		
-		
+		Results results = docService.getDoctorsByFilter(speciality_id, region_id, kids, home, page, orderBy);
+		model.addAttribute("doctors", results);
+		if (speciality_id.matches("[0-9]+")) {
+			String specName = specService.get(Long.parseLong(speciality_id)).getSpecName();
+			model.addAttribute("specName", specName);
+		}
 		return "doctors";
 	}
 
