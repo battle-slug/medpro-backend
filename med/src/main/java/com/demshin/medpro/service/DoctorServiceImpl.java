@@ -1,5 +1,6 @@
 package com.demshin.medpro.service;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -57,7 +58,23 @@ public class DoctorServiceImpl implements DoctorService {
 	}
 
 	@Override
-	public Results getDoctorsByFilter(Map params, Long speciality_id, Long region_id, int pageNumber, String order) {
+	public Results getDoctorsByFilter(String speciality, String region, String kids, String home, int pageNumber,
+			String order) {
+		Map params = new HashMap<String, Object>();
+		Long speciality_id = null;
+		Long region_id = null;
+		if (kids.equals(Constants.TRUE)) {
+			params.put("kids", Boolean.parseBoolean(kids));
+		}
+		if (home.equals(Constants.TRUE)) {
+			params.put("home", Boolean.parseBoolean(home));
+		}
+		if (speciality.matches("[0-9]+")) {
+			speciality_id = Long.parseLong(speciality);
+		}
+		if (region.matches("[0-9]+")) {
+			region_id = Long.parseLong(region);
+		}
 		List<Doctor> list = null;
 		int pageSize = Constants.PAGE_SIZE;
 		long count = 0L;
@@ -91,7 +108,7 @@ public class DoctorServiceImpl implements DoctorService {
 		results.setCurrentPage(pageNumber);
 		results.setResultList(list);
 		results.setTotalFound(count);
-		results.setMaxPage((int)Math.ceil((count / (double)pageSize)));
+		results.setMaxPage((int) Math.ceil((count / (double) pageSize)));
 		if (specialityDesc != null) {
 			results.setSpecialityDescription(specialityDesc.getDescriptionText());
 		}

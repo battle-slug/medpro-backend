@@ -11,7 +11,6 @@ var connect = require('react-redux').connect;
 
 window.onload = init;
 
-
 var optionsReg = [];
 
 var optionsSpec = [];
@@ -43,11 +42,11 @@ var initialState = {
         specialityDescription: 0,
         resultList: []
     },
-    home: false,
-    kids: false,
+    home: 'all',
+    kids: 'all',
     searchType: "doctors",
     orderBy: "rating",
-    network : 'all',
+    network: 'all',
     region: {
         region_id: "all",
         regName: ""
@@ -60,7 +59,6 @@ var initialState = {
     optionsReg: [],
     optionsSpec: []
 };
-
 
 
 var setRegCreator = function (optionsReg) {
@@ -451,9 +449,57 @@ var SearchField = React.createClass({
             this.props.dispatch(currentSpecIdCreator(tempValue))
             this.props.dispatch(specNameCreator(specName))
             if (this.props.searchType == 'clinics') {
-                this.props.history.pushState(null, '/' + this.props.searchType + '/speciality/' + tempValue + '/region/' + this.props.regionId + '?network=' + this.props.network + '&page=1' + '&orderBy=' + this.props.orderBy)
+                var url = formUrl('/search/clinics', [
+                    {
+                        name: 'speciality',
+                        value: tempValue
+                    },
+                    {
+                        name: 'region',
+                        value: this.props.regionId
+                    },
+                    {
+                        name: 'network',
+                        value: this.props.network
+                    },
+                    {
+                        name: 'page',
+                        value: 1
+                    },
+                    {
+                        name: 'orderBy',
+                        value: this.props.orderBy
+                    },
+                ])
+                this.props.history.pushState(null, url)
             } else if (this.props.searchType == 'doctors') {
-                this.props.history.pushState(null, '/' + this.props.searchType + '/speciality/' + tempValue + '/region/' + this.props.regionId + '?kids=' + this.props.kids + '&home=' + this.props.home + '&page=1' + '&orderBy=' + this.props.orderBy)
+                var url = formUrl('/search/doctors', [
+                    {
+                        name: 'speciality',
+                        value: tempValue
+                    },
+                    {
+                        name: 'region',
+                        value: this.props.regionId
+                    },
+                    {
+                        name: 'kids',
+                        value: this.props.kids
+                    },
+                    {
+                        name: 'home',
+                        value: this.props.home
+                    },
+                    {
+                        name: 'page',
+                        value: 1
+                    },
+                    {
+                        name: 'orderBy',
+                        value: this.props.orderBy
+                    },
+                ])
+                this.props.history.pushState(null, url)
             }
 
             this.setState({
@@ -465,9 +511,57 @@ var SearchField = React.createClass({
             var tempValue = newValue == "" ? 'all' : newValue
             this.props.dispatch(currentRegIdCreator(tempValue))
             if (this.props.searchType == 'clinics') {
-                this.props.history.pushState(null, '/' + this.props.searchType + '/speciality/' + this.props.specialityId + '/region/' + tempValue + '?network=' + this.props.network + '&page=1' + '&orderBy=' + this.props.orderBy)
+                var url = formUrl('/search/clinics', [
+                    {
+                        name: 'speciality',
+                        value: this.props.specialityId
+                    },
+                    {
+                        name: 'region',
+                        value: tempValue
+                    },
+                    {
+                        name: 'network',
+                        value: this.props.network
+                    },
+                    {
+                        name: 'page',
+                        value: 1
+                    },
+                    {
+                        name: 'orderBy',
+                        value: this.props.orderBy
+                    },
+                ])
+                this.props.history.pushState(null, url)
             } else if (this.props.searchType == 'doctors') {
-                this.props.history.pushState(null, '/' + this.props.searchType + '/speciality/' + this.props.specialityId + '/region/' + tempValue + '?kids=' + this.props.kids + '&home=' + this.props.home + '&page=1' + '&orderBy=' + this.props.orderBy)
+                var url = formUrl('/search/doctors', [
+                    {
+                        name: 'speciality',
+                        value: this.props.specialityId
+                    },
+                    {
+                        name: 'region',
+                        value: tempValue
+                    },
+                    {
+                        name: 'kids',
+                        value: this.props.kids
+                    },
+                    {
+                        name: 'home',
+                        value: this.props.home
+                    },
+                    {
+                        name: 'page',
+                        value: 1
+                    },
+                    {
+                        name: 'orderBy',
+                        value: this.props.orderBy
+                    },
+                ])
+                this.props.history.pushState(null, url)
             }
             this.setState({
                 selectRegValue: newValue
@@ -486,6 +580,54 @@ var SearchField = React.createClass({
 
 
         render: function () {
+            var query = this.props.searchType == 'doctors' ? formQuery([
+                {
+                    name: 'speciality',
+                    value: this.props.specialityId
+                },
+                {
+                    name: 'region',
+                    value: this.props.regionId
+                },
+                {
+                    name: 'kids',
+                    value: this.props.kids
+                },
+                {
+                    name: 'home',
+                    value: this.props.home
+                },
+                {
+                    name: 'page',
+                    value: 1
+                },
+                {
+                    name: 'orderBy',
+                    value: this.props.orderBy
+                },
+            ]) : formQuery([
+                {
+                    name: 'speciality',
+                    value: this.props.specialityId
+                },
+                {
+                    name: 'region',
+                    value: this.props.regionId
+                },
+                {
+                    name: 'network',
+                    value: this.props.network
+                },
+                {
+                    name: 'page',
+                    value: 1
+                },
+                {
+                    name: 'orderBy',
+                    value: this.props.orderBy
+                },
+            ]);
+
             var indexSearchStyle = {
                 marginTop: 74
             };
@@ -525,8 +667,8 @@ var SearchField = React.createClass({
                     </div>
                     {console.log("Props in Search are: ", this.props)}
                     <Link id="pesquisar"
-                          to={`/${this.props.searchType}/speciality/${this.props.specialityId}/region/${this.props.regionId}`}
-                          query={this.props.searchType === 'doctors' ? { kids: this.props.kids, home: this.props.home, page: 1, orderBy: this.props.orderBy } :{ network: this.props.network, page: 1, orderBy: this.props.orderBy  }}>Pesquisar</Link>
+                          to={`/search/${this.props.searchType}`}
+                          query={query}>Pesquisar</Link>
 
                 </div>
             );
@@ -543,12 +685,9 @@ var IndexContainer = React.createClass({
                 <Counters />
 
                 <div id="top-menu">
-                    <SearchField index={index} optionsSpec={this.props.optionsSpec} kids={this.props.kids}
-                                 home={this.props.home} dispatch={this.props.dispatch}
-                                 optionsReg={this.props.optionsReg} specialityId={this.props.specialityId}
-                                 regionId={this.props.regionId}
-                                 searchType={this.props.searchType}
-                                 orderBy={this.props.orderBy}/>
+                    <SearchField index={index}
+                        {...this.props}
+                                 history={this.context.history}/>
                 </div>
                 {console.log("IndexContainer props are ", this.props)}
                 <img id="index-logo" src="/resources/images/logo.png"/>
@@ -556,6 +695,11 @@ var IndexContainer = React.createClass({
         );
     }
 });
+
+IndexContainer.contextTypes = {
+    history: React.PropTypes.object.isRequired
+};
+
 
 var Index = connect(mapStateToProps)(IndexContainer);
 
@@ -764,6 +908,84 @@ var SummaryMedicos = React.createClass({
     },
 
     render: function () {
+        var queryRating = formQuery([
+            {
+                name: 'speciality',
+                value: this.props.specialityId
+            },
+            {
+                name: 'region',
+                value: this.props.regionId
+            },
+            {
+                name: 'kids',
+                value: this.props.kids
+            },
+            {
+                name: 'home',
+                value: this.props.home
+            },
+            {
+                name: 'page',
+                value: 1
+            },
+            {
+                name: 'orderBy',
+                value: 'rating'
+            },
+        ])
+        var queryReviews = formQuery([
+            {
+                name: 'speciality',
+                value: this.props.specialityId
+            },
+            {
+                name: 'region',
+                value: this.props.regionId
+            },
+            {
+                name: 'kids',
+                value: this.props.kids
+            },
+            {
+                name: 'home',
+                value: this.props.home
+            },
+            {
+                name: 'page',
+                value: 1
+            },
+            {
+                name: 'orderBy',
+                value: 'rating'
+            },
+        ])
+        var queryPrice = formQuery([
+            {
+                name: 'speciality',
+                value: this.props.specialityId
+            },
+            {
+                name: 'region',
+                value: this.props.regionId
+            },
+            {
+                name: 'kids',
+                value: this.props.kids
+            },
+            {
+                name: 'home',
+                value: this.props.home
+            },
+            {
+                name: 'page',
+                value: 1
+            },
+            {
+                name: 'orderBy',
+                value: 'price'
+            },
+        ])
         return (
             <div className="summary">
                 <span className="total-medicos">{this.props.totalFound}</span> <span
@@ -771,16 +993,16 @@ var SummaryMedicos = React.createClass({
 
                 <span className="ordenar"><b>Ordenar par:</b> &nbsp;&nbsp;&nbsp;
                     <Link
-                        to={`/${this.props.searchType}/speciality/${this.props.specialityId}/region/${this.props.regionId}`}
-                        query={{ kids: this.props.kids, home: this.props.home, page: 1, orderBy: 'reviews' }}
+                        to={`/search/${this.props.searchType}`}
+                        query={queryReviews}
                         onClick={this.handleReviews}>Avaliações</Link> &nbsp;&nbsp;&nbsp;
                     <Link
-                        to={`/${this.props.searchType}/speciality/${this.props.specialityId}/region/${this.props.regionId}`}
-                        query={{ kids: this.props.kids, home: this.props.home, page: 1, orderBy: 'rating' }}
+                        to={`/search/${this.props.searchType}`}
+                        query={queryRating}
                         onClick={this.handleRating}>Rating</Link> &nbsp;&nbsp;&nbsp;
                     <Link
-                        to={`/${this.props.searchType}/speciality/${this.props.specialityId}/region/${this.props.regionId}`}
-                        query={{ kids: this.props.kids, home: this.props.home, page: 1, orderBy: 'price' }}
+                        to={`/search/${this.props.searchType}`}
+                        query={queryPrice}
                         onClick={this.handlePrice}>Preço</Link>
                 </span>
                 <ChecksDoctors {...this.props}/>
@@ -801,20 +1023,66 @@ var SummaryClinics = React.createClass({
         this.props.dispatch(orderByCreator('reviews'))
     },
 
+
     render: function () {
+
+        var queryRating = formQuery([
+            {
+                name: 'speciality',
+                value: this.props.specialityId
+            },
+            {
+                name: 'region',
+                value: this.props.regionId
+            },
+            {
+                name: 'network',
+                value: this.props.network
+            },
+            {
+                name: 'page',
+                value: 1
+            },
+            {
+                name: 'orderBy',
+                value: 'rating'
+            },
+        ])
+        var queryReviews = formQuery([
+            {
+                name: 'speciality',
+                value: this.props.specialityId
+            },
+            {
+                name: 'region',
+                value: this.props.regionId
+            },
+            {
+                name: 'network',
+                value: this.props.network
+            },
+            {
+                name: 'page',
+                value: 1
+            },
+            {
+                name: 'orderBy',
+                value: 'rating'
+            },
+        ])
         return (
             <div className="summary">
-                <span className="total-medicos">{this.props.totalFound}</span> <span
+                <span className="total-medicos">{this.props.clinics.totalFound}</span> <span
                 className="title-medicos">clinicas</span>
 
                 <span className="ordenar"><b>Ordenar par:</b> &nbsp;&nbsp;&nbsp;
                     <Link
-                        to={`/${this.props.searchType}/speciality/${this.props.specialityId}/region/${this.props.regionId}`}
-                        query={{ network: this.props.network, page: 1, orderBy: 'reviews' }}
+                        to={`/search/clinics`}
+                        query={queryReviews}
                         onClick={this.handleReviews}>Avaliações</Link> &nbsp;&nbsp;&nbsp;
                     <Link
-                        to={`/${this.props.searchType}/speciality/${this.props.specialityId}/region/${this.props.regionId}`}
-                        query={{ network: this.props.network, page: 1, orderBy: 'rating' }}
+                        to={`/search/clinics`}
+                        query={queryRating}
                         onClick={this.handleRating}>Rating</Link> &nbsp;&nbsp;&nbsp;
                 </span>
                 <RadioClinics {...this.props}/>
@@ -829,7 +1097,29 @@ var RadioClinics = React.createClass({
         console.log("RadioClinics handle change: ", e.target.value)
         console.log("This props.network is", this.props.network)
         this.props.dispatch(networkCreator(e.target.value))
-        this.context.history.pushState(null, '/clinics/speciality/' + this.props.specialityId + '/region/' + this.props.regionId + '?network=' + e.target.value + '&page=1' + '&orderBy=' + this.props.orderBy)
+        var url = formUrl('/search/clinics', [
+            {
+                name: 'speciality',
+                value: this.props.specialityId
+            },
+            {
+                name: 'region',
+                value: tempValue
+            },
+            {
+                name: 'network',
+                value: e.target.value
+            },
+            {
+                name: 'page',
+                value: 1
+            },
+            {
+                name: 'orderBy',
+                value: this.props.orderBy
+            }
+        ])
+        this.context.history.pushState(null, url)
     },
 
     render: function () {
@@ -856,13 +1146,67 @@ RadioClinics.contextTypes = {
 var ChecksDoctors = React.createClass({
     handleChange: function (field, e) {
         console.log("handleAndTransit fired, field: ", field, "e: ", e);
+        var checkedValue = e.target.checked ? e.target.checked : 'all';
+
         if (field == 'home') {
-            this.props.dispatch(homeCreator(e.target.checked))
-            this.context.history.pushState(null, '/doctors/speciality/' + this.props.specialityId + '/region/' + this.props.regionId + '?kids=' + this.props.kids + '&home=' + e.target.checked + '&page=1' + '&orderBy=' + this.props.orderBy)
+            var url = formUrl('/search/doctors', [
+                {
+                    name: 'speciality',
+                    value: this.props.specialityId
+                },
+                {
+                    name: 'region',
+                    value: this.props.regionId
+                },
+                {
+                    name: 'kids',
+                    value: this.props.kids
+                },
+                {
+                    name: 'home',
+                    value: checkedValue
+                },
+                {
+                    name: 'page',
+                    value: 1
+                },
+                {
+                    name: 'orderBy',
+                    value: this.props.orderBy
+                },
+            ])
+            this.props.dispatch(homeCreator(checkedValue))
+            this.context.history.pushState(null, url)
         }
         else if (field == 'kids') {
-            this.props.dispatch(kidsCreator(e.target.checked))
-            this.context.history.pushState(null, '/doctors/speciality/' + this.props.specialityId + '/region/' + this.props.regionId + '?kids=' + e.target.checked + '&home=' + this.props.home + '&page=1' + '&orderBy=' + this.props.orderBy)
+            var url = formUrl('/search/doctors', [
+                {
+                    name: 'speciality',
+                    value: this.props.specialityId
+                },
+                {
+                    name: 'region',
+                    value: this.props.regionId
+                },
+                {
+                    name: 'kids',
+                    value: checkedValue
+                },
+                {
+                    name: 'home',
+                    value: this.props.home
+                },
+                {
+                    name: 'page',
+                    value: 1
+                },
+                {
+                    name: 'orderBy',
+                    value: this.props.orderBy
+                },
+            ])
+            this.props.dispatch(kidsCreator(checkedValue))
+            this.context.history.pushState(null, url)
         }
 
     },
@@ -871,10 +1215,10 @@ var ChecksDoctors = React.createClass({
         return (
             <span className="atendimento">
                         Atendimento ao domicílio
-                        <input type="checkbox" defaultChecked={this.props.home}
+                        <input type="checkbox" defaultChecked={this.props.home=='all'?false:true}
                                onChange={this.handleChange.bind(this, 'home')}/>
                         Para crianças
-                        <input type="checkbox" defaultChecked={this.props.kids}
+                        <input type="checkbox" defaultChecked={this.props.kids=='all'?false:true}
                                onChange={this.handleChange.bind(this, 'kids')}/>
                     </span>
         );
@@ -894,10 +1238,41 @@ var Breadcrumbs = React.createClass({
     },
 
     render: function () {
+        var query = this.props.searchType == 'doctors' ? formQuery([
+            {
+                name: 'kids',
+                value: this.props.kids
+            },
+            {
+                name: 'home',
+                value: this.props.home
+            },
+            {
+                name: 'page',
+                value: 1
+            },
+            {
+                name: 'orderBy',
+                value: this.props.orderBy
+            },
+        ]) : formQuery([
+            {
+                name: 'network',
+                value: this.props.network
+            },
+            {
+                name: 'page',
+                value: 1
+            },
+            {
+                name: 'orderBy',
+                value: this.props.orderBy
+            },
+        ]);
         return ( <div>
                 <div className="breadcrumbs">
-                    <Link to="/"> Home </Link> \ <Link to={`/${this.props.searchType}/speciality/all/region/all`}
-                                                       query={this.props.searchType === 'doctors' ? { kids: this.props.kids, home: this.props.home, page: 1, orderBy: this.props.orderBy } :{ network: this.props.network, page: 1, orderBy: this.props.orderBy  }}
+                    <Link to="/"> Home </Link> \ <Link to={`/search/${this.props.searchType}`}
+                                                       query={query}
                                                        onClick={this.handleClick}>{this.props.searchType == 'doctors' ? 'Medicos' : 'Clinicas'}</Link>
                     \
                     <a className="current"> {this.props.specialityId == 'all' ? null : this.props.specName} </a>
@@ -913,10 +1288,9 @@ var Breadcrumbs = React.createClass({
 });
 
 
-function Pagination(searchType, currentPage, maxPage, pathname, kids, home, network, orderBy) {
-    console.log("Pagination orderby ", orderBy);
+function Pagination(searchType, specialityId, regionId, currentPage, maxPage, pathname, kids, home, network, orderBy) {
     var pages = [];
-    console.log("Pagination currentPage", currentPage, "and maxPage ", maxPage)
+    console.log('Pagination ', searchType, specialityId, regionId, currentPage, maxPage, pathname, kids, home, network, orderBy)
     function page(pageText, pageClassName, pageValue, url) {
         this.pageText = pageText;
         this.pageClassName = pageClassName;
@@ -929,29 +1303,105 @@ function Pagination(searchType, currentPage, maxPage, pathname, kids, home, netw
         if (currentPage > 1) {
             pages.push(new page("first", "first", 1, {
                 to: pathname,
-                query: (searchType == 'doctors') ? {
-                    kids: kids,
-                    home: home,
-                    page: 1,
-                    orderBy: orderBy
-                } : {
-                    page: 1,
-                    network: network,
-                    orderBy: orderBy
-                }
+
+                query: (searchType == 'doctors') ? formQuery([
+                    {
+                        name: 'speciality',
+                        value: specialityId
+                    },
+                    {
+                        name: 'region',
+                        value: regionId
+                    },
+                    {
+                        name: 'kids',
+                        value: kids
+                    },
+                    {
+                        name: 'home',
+                        value: home
+                    },
+                    {
+                        name: 'page',
+                        value: 1
+                    },
+                    {
+                        name: 'orderBy',
+                        value: orderBy
+                    },
+                ]) : formQuery([
+                    {
+                        name: 'speciality',
+                        value: specialityId
+                    },
+                    {
+                        name: 'region',
+                        value: regionId
+                    },
+                    {
+                        name: 'network',
+                        value: network
+                    },
+                    {
+                        name: 'page',
+                        value: 1
+                    },
+                    {
+                        name: 'orderBy',
+                        value: orderBy
+                    },
+                ])
             }));
             pages.push(new page("previous", "prev", currentPage - 1, {
                 to: pathname,
-                query: (searchType == 'doctors') ? {
-                    kids: kids,
-                    home: home,
-                    page: currentPage - 1,
-                    orderBy: orderBy
-                } : {
-                    page: currentPage - 1,
-                    network: network,
-                    orderBy: orderBy
-                }
+
+                query: (searchType == 'doctors') ? formQuery([
+                    {
+                        name: 'speciality',
+                        value: specialityId
+                    },
+                    {
+                        name: 'region',
+                        value: regionId
+                    },
+                    {
+                        name: 'kids',
+                        value: kids
+                    },
+                    {
+                        name: 'home',
+                        value: home
+                    },
+                    {
+                        name: 'page',
+                        value: currentPage - 1,
+                    },
+                    {
+                        name: 'orderBy',
+                        value: orderBy
+                    },
+                ]) : formQuery([
+                    {
+                        name: 'speciality',
+                        value: specialityId
+                    },
+                    {
+                        name: 'region',
+                        value: regionId
+                    },
+                    {
+                        name: 'network',
+                        value: network
+                    },
+                    {
+                        name: 'page',
+                        value: currentPage - 1,
+                    },
+                    {
+                        name: 'orderBy',
+                        value: orderBy
+                    },
+                ])
             }));
         }
 
@@ -959,31 +1409,105 @@ function Pagination(searchType, currentPage, maxPage, pathname, kids, home, netw
             if (i > 0 && i <= maxPage && i != currentPage) {
                 pages.push(new page(i, "page", i, {
                     to: pathname,
-                    query: (searchType == 'doctors') ? {
-                        kids: kids,
-                        home: home,
-                        page: i,
-                        orderBy: orderBy
-                    } : {
-                        page: i,
-                        network: network,
-                        orderBy: orderBy
-                    }
+                    query: (searchType == 'doctors') ? formQuery([
+                        {
+                            name: 'speciality',
+                            value: specialityId
+                        },
+                        {
+                            name: 'region',
+                            value: regionId
+                        },
+                        {
+                            name: 'kids',
+                            value: kids
+                        },
+                        {
+                            name: 'home',
+                            value: home
+                        },
+                        {
+                            name: 'page',
+                            value: i,
+                        },
+                        {
+                            name: 'orderBy',
+                            value: orderBy
+                        },
+                    ]) : formQuery([
+                        {
+                            name: 'speciality',
+                            value: specialityId
+                        },
+                        {
+                            name: 'region',
+                            value: regionId
+                        },
+                        {
+                            name: 'network',
+                            value: network
+                        },
+                        {
+                            name: 'page',
+                            value: i,
+                        },
+                        {
+                            name: 'orderBy',
+                            value: orderBy
+                        },
+                    ])
                 }));
             }
             if (i == currentPage) {
                 pages.push(new page(i, "current", i, {
                     to: pathname,
-                    query: (searchType == 'doctors') ? {
-                        kids: kids,
-                        home: home,
-                        page: i,
-                        orderBy: orderBy
-                    } : {
-                        page: i,
-                        network: network,
-                        orderBy: orderBy
-                    }
+                    query: (searchType == 'doctors') ? formQuery([
+                        {
+                            name: 'speciality',
+                            value: specialityId
+                        },
+                        {
+                            name: 'region',
+                            value: regionId
+                        },
+                        {
+                            name: 'kids',
+                            value: kids
+                        },
+                        {
+                            name: 'home',
+                            value: home
+                        },
+                        {
+                            name: 'page',
+                            value: i,
+                        },
+                        {
+                            name: 'orderBy',
+                            value: orderBy
+                        },
+                    ]) : formQuery([
+                        {
+                            name: 'speciality',
+                            value: specialityId
+                        },
+                        {
+                            name: 'region',
+                            value: regionId
+                        },
+                        {
+                            name: 'network',
+                            value: network
+                        },
+                        {
+                            name: 'page',
+                            value: i,
+                        },
+                        {
+                            name: 'orderBy',
+                            value: orderBy
+                        },
+                    ])
                 }));
             }
         }
@@ -991,34 +1515,108 @@ function Pagination(searchType, currentPage, maxPage, pathname, kids, home, netw
         if (currentPage < maxPage) {
             pages.push(new page("next", "next", currentPage + 1, {
                 to: pathname,
-                query: (searchType == 'doctors') ? {
-                    kids: kids,
-                    home: home,
-                    page: currentPage + 1,
-                    orderBy: orderBy
-                } : {
-                    page: currentPage + 1,
-                    network: network,
-                    orderBy: orderBy
-                }
+                query: (searchType == 'doctors') ? formQuery([
+                    {
+                        name: 'speciality',
+                        value: specialityId
+                    },
+                    {
+                        name: 'region',
+                        value: regionId
+                    },
+                    {
+                        name: 'kids',
+                        value: kids
+                    },
+                    {
+                        name: 'home',
+                        value: home
+                    },
+                    {
+                        name: 'page',
+                        value: currentPage + 1,
+                    },
+                    {
+                        name: 'orderBy',
+                        value: orderBy
+                    },
+                ]) : formQuery([
+                    {
+                        name: 'speciality',
+                        value: specialityId
+                    },
+                    {
+                        name: 'region',
+                        value: regionId
+                    },
+                    {
+                        name: 'network',
+                        value: network
+                    },
+                    {
+                        name: 'page',
+                        value: currentPage + 1,
+                    },
+                    {
+                        name: 'orderBy',
+                        value: orderBy
+                    },
+                ])
             }));
             pages.push(new page("last", "last", maxPage, {
                 to: pathname,
-                query: (searchType == 'doctors') ? {
-                    kids: kids,
-                    home: home,
-                    page: maxPage,
-                    orderBy: orderBy
-                } : {
-                    page: maxPage,
-                    network: network,
-                    orderBy: orderBy
-                }
+                query: (searchType == 'doctors') ? formQuery([
+                    {
+                        name: 'speciality',
+                        value: specialityId
+                    },
+                    {
+                        name: 'region',
+                        value: regionId
+                    },
+                    {
+                        name: 'kids',
+                        value: kids
+                    },
+                    {
+                        name: 'home',
+                        value: home
+                    },
+                    {
+                        name: 'page',
+                        value: maxPage,
+                    },
+                    {
+                        name: 'orderBy',
+                        value: orderBy
+                    },
+                ]) : formQuery([
+                    {
+                        name: 'speciality',
+                        value: specialityId
+                    },
+                    {
+                        name: 'region',
+                        value: regionId
+                    },
+                    {
+                        name: 'network',
+                        value: network
+                    },
+                    {
+                        name: 'page',
+                        value: maxPage,
+                    },
+                    {
+                        name: 'orderBy',
+                        value: orderBy
+                    },
+                ])
             }));
         }
 
     }
-
+    console.log('Pagination pages: ', pages)
     return (pages);
 
 }
@@ -1026,7 +1624,8 @@ function Pagination(searchType, currentPage, maxPage, pathname, kids, home, netw
 
 var PageList = React.createClass({
     render: function () {
-        var data = Pagination(this.props.searchType, this.props.entities.currentPage, this.props.entities.maxPage, this.props.location.pathname, this.props.kids, this.props.home, this.props.network, this.props.orderBy);
+        console.log("PageList ", this.props)
+        var data = Pagination(this.props.searchType, this.props.specialityId, this.props.regionId, this.props.entities.currentPage, this.props.entities.maxPage, this.props.location.pathname, this.props.kids, this.props.home, this.props.network, this.props.orderBy);
         var pageNodes = data.map(function (page) {
             return (
                 <Page key={page.pageValue + page.pageText} data={page}>
@@ -1055,15 +1654,15 @@ var SpecList = React.createClass({
     render: function () {
         var specNodes = [];
 
-        for (var i = 0; i < this.props.data.length; i++) {
-            specNodes.push(<Spec key={this.props.data[i].value}
-                                 data={this.props.data[i]}
+        for (var i = 0; i < this.props.optionsSpec.length; i++) {
+            specNodes.push(<Spec key={this.props.optionsSpec[i].value}
+                                 data={this.props.optionsSpec[i]}
                                  searchType={this.props.searchType}
                                  dispatch={this.props.dispatch}
                                  orderBy={this.props.orderBy}
-                                 network={this.props.network} kids={this.props.kids}
-                                 home={this.props.home}
-                                 regionId={this.props.regionId}/>)
+                                 network={this.props.network}
+                                 kids={this.props.kids}
+                                 home={this.props.home}/>)
         }
         ;
 
@@ -1084,11 +1683,49 @@ var Spec = React.createClass({
     },
 
     render: function () {
-
+        var query = this.props.searchType == 'doctors' ? formQuery([
+            {
+                name: 'speciality',
+                value: this.props.data.value
+            },
+            {
+                name: 'kids',
+                value: this.props.kids
+            },
+            {
+                name: 'home',
+                value: this.props.home
+            },
+            {
+                name: 'page',
+                value: 1
+            },
+            {
+                name: 'orderBy',
+                value: this.props.orderBy
+            },
+        ]) : formQuery([
+            {
+                name: 'speciality',
+                value: this.props.data.value
+            },
+            {
+                name: 'network',
+                value: this.props.network
+            },
+            {
+                name: 'page',
+                value: 1
+            },
+            {
+                name: 'orderBy',
+                value: this.props.orderBy
+            },
+        ]);
 
         return (
-            <li><Link to={`/${this.props.searchType}/speciality/${this.props.data.value}/region/${this.props.regionId}`}
-                      query={this.props.searchType === 'doctors' ? { kids: this.props.kids, home: this.props.home, page: 1, orderBy: this.props.orderBy } :{ network: this.props.network, page: 1, orderBy: this.props.orderBy  }}
+            <li><Link to={`/search/${this.props.searchType}`}
+                      query={query}
                       onClick={this.handleClick}>{this.props.data.label}
             </Link></li>
         );
@@ -1101,10 +1738,10 @@ function fetch(location) {
     store.dispatch(locationCreator(location));
     var url = "/api" + location.pathname + location.search;
     console.log("Url in fetch is ", url);
-    if (location.pathname.indexOf("doctors") > -1) {
+    if (location.pathname.indexOf("search/doctors") > -1) {
         loadResultsFromServer(url, docDispatcher)
     }
-    else if (location.pathname.indexOf("clinics") > -1) {
+    else if (location.pathname.indexOf("search/clinics") > -1) {
         loadResultsFromServer(url, clinDispatcher)
     }
 
@@ -1131,8 +1768,30 @@ var DoctorsContainer = React.createClass({
 
     handleTab: function () {
         console.log("handleTabDoctor fired, field");
+        var url = formUrl('/search/clinics', [
+            {
+                name: 'speciality',
+                value: this.props.specialityId
+            },
+            {
+                name: 'region',
+                value: this.props.regionId
+            },
+            {
+                name: 'network',
+                value: this.props.network
+            },
+            {
+                name: 'page',
+                value: 1
+            },
+            {
+                name: 'orderBy',
+                value: this.props.orderBy
+            },
+        ])
         this.props.dispatch(searchTypeCreator('clinics'))
-        this.context.history.pushState(null, '/clinics/speciality/' + this.props.specialityId + '/region/' + this.props.regionId + '?network=' + this.props.network + '&page=1' + '&orderBy=' + this.props.orderBy)
+        this.context.history.pushState(null, url)
     },
 
 
@@ -1202,13 +1861,7 @@ var DoctorsContainer = React.createClass({
                             serviço melhor e mais conveniente para si
                         </div>
                     </div>
-                    <SpecList data={this.props.optionsSpec}
-                              searchType={this.props.searchType}
-                              dispatch={this.props.dispatch}
-                              kids={this.props.kids}
-                              home={this.props.home}
-                              orderBy={this.props.orderBy}
-                              regionId={this.props.regionId}/>
+                    <SpecList {...this.props}/>
                 </div>
                 <img id="index-logo" src="/resources/images/logo.png"/>
             </div>
@@ -1237,11 +1890,63 @@ var Header = React.createClass({
     }
 });
 
-var ClinicsContainer = React.createClass({
+function formUrl(pathname, parameters) {
+    console.log('FormUrl parameters are ', parameters)
+    var url = pathname
+    for (var i = 0; i < parameters.length; i++) {
+        if (parameters[i].value == null || parameters[i].value == undefined || parameters[i].value == '' || parameters[i].value == 'all') {
+            continue
+        }
+        else {
+            url = url.indexOf('?') > 0 ? url.concat('&', parameters[i].name, '=', parameters[i].value) : url.concat('?', parameters[i].name, '=', parameters[i].value)
+        }
+    }
+    console.log('FormUrl final url is ', url)
+    return url
+}
 
+function formQuery(parameters) {
+    var query = {};
+    for (var i = 0; i < parameters.length; i++) {
+        if (parameters[i].value == null || parameters[i].value == undefined || parameters[i].value == '' || parameters[i].value == 'all') {
+            continue
+        } else {
+            query[parameters[i].name] = parameters[i].value
+        }
+    }
+    return query
+}
+
+var ClinicsContainer = React.createClass({
     handleTab: function () {
         this.props.dispatch(searchTypeCreator('doctors'))
-        this.context.history.pushState(null, '/doctors/speciality/' + this.props.specialityId + '/region/' + this.props.regionId + '?kids=' + this.props.kids + '&home=' + this.props.home + '&page=1' + '&orderBy=' + this.props.orderBy)
+        var url = formUrl('/search/doctors', [
+            {
+                name: 'speciality',
+                value: this.props.specialityId
+            },
+            {
+                name: 'region',
+                value: this.props.regionId
+            },
+            {
+                name: 'kids',
+                value: this.props.kids
+            },
+            {
+                name: 'home',
+                value: this.props.home
+            },
+            {
+                name: 'page',
+                value: 1
+            },
+            {
+                name: 'orderBy',
+                value: this.props.orderBy
+            },
+        ]);
+        this.context.history.pushState(null, url)
     },
 
     render: function () {
@@ -1261,42 +1966,17 @@ var ClinicsContainer = React.createClass({
                     </div>
 
                     <SearchField index={index}
-                                 optionsSpec={this.props.optionsSpec}
-                                 optionsReg={this.props.optionsReg}
-                                 network={this.props.network}
-                                 dispatch={this.props.dispatch}
-                                 searchType={this.props.searchType}
-                                 specialityId={this.props.specialityId}
-                                 regionId={this.props.regionId}
-                                 specialityName={this.props.specialityName}
-                                 orderBy={this.props.orderBy}
-                                 network={this.props.network}
-                                 history={this.context.history}/>
+                        {...this.props}/>
                 </div>
                 <div id="body">
                     <div className="main">
                         <Breadcrumbs specialityDescription={this.props.clinics.specialityDescription}
-                                     network={this.props.network}
-                                     searchType={this.props.searchType}
-                                     orderBy={this.props.orderBy}
-                                     dispatch={this.props.dispatch}
-                                     specName={this.props.specName}
-                                     specialityId={this.props.specialityId}/>
-                        <SummaryClinics totalFound={this.props.clinics.totalFound}
-                                        page={this.props.clinics.currentPage}
-                                        network={this.props.network}
-                                        dispatch={this.props.dispatch}
-                                        searchType={this.props.searchType}
-                                        specialityId={this.props.specialityId}
-                                        regionId={this.props.regionId}
-                                        orderBy={this.props.orderBy}/>
+                            {...this.props}/>
+                        <SummaryClinics {...this.props}/>
                         <ClinicsList data={this.props.clinics.resultList}/>
 
                         <PageList entities={this.props.clinics}
-                                  searchType={this.props.searchType}
-                                  network={this.props.network}
-                                  orderBy={this.props.orderBy}
-                                  location={this.props.location}/>
+                            {...this.props}/>
 
                         <div className="break"></div>
 
@@ -1304,12 +1984,7 @@ var ClinicsContainer = React.createClass({
                             serviço melhor e mais conveniente para si
                         </div>
                     </div>
-                    <SpecList data={this.props.optionsSpec}
-                              searchType={this.props.searchType}
-                              dispatch={this.props.dispatch}
-                              orderBy={this.props.orderBy}
-                              network={this.props.network}
-                              regionId={this.props.regionId}/>
+                    <SpecList {...this.props}/>
                 </div>
                 <img
                     id="index-logo"
@@ -1334,8 +2009,8 @@ ReactDOM.render(
         <Router history={history}>
             <Route path="/" component={Index}>
             </Route>
-            <Route path="doctors/speciality/:speciality_id/region/:region_id" component={Doctors}/>
-            <Route path="clinics/speciality/:speciality_id/region/:region_id" component={Clinics}/>
+            <Route path="/search/doctors" component={Doctors}/>
+            <Route path="/search/clinics" component={Clinics}/>
         </Router>
     </Provider>,
     document.getElementById("container")

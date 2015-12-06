@@ -77,14 +77,18 @@ public class PageController {
 		return "index";
 	}
 
-	@RequestMapping(value = "/doctors/speciality/{speciality_id}/region/{region_id}", params = { "kids", "home",
-			"page", "orderBy" }, method = RequestMethod.GET, produces = { "application/json" })
+	@RequestMapping(value = "/api/search/doctors", method = RequestMethod.GET)
 	public String showDoctorsBySpecialityAndRegion(Locale locale, Model model,
-			@PathVariable("speciality_id") String speciality_id, @PathVariable("region_id") String region_id,
-			@RequestParam(value = "kids", defaultValue = "false") boolean kids,
-			@RequestParam(value = "home", defaultValue = "false") boolean home, @RequestParam(value = "page") int page,
-			@RequestParam(value = "orderBy") String orderBy) {
+			@RequestParam(value = "speciality", defaultValue = "all") String speciality_id,
+			@RequestParam(value = "region", defaultValue = "all") String region_id,
+			@RequestParam(value = "kids", defaultValue = "all") String kids,
+			@RequestParam(value = "home", defaultValue = "all") String home,
+			@RequestParam(value = "page", defaultValue = "1") int page,
+			@RequestParam(value = "orderBy", defaultValue = "rating") String orderBy) {
 		logger.info("Welcome home! The client locale is {}.", locale);
+		
+		
+		
 		return "doctors";
 	}
 

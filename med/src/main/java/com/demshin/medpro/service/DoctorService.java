@@ -12,7 +12,8 @@ public interface DoctorService {
 
 	public boolean delete(Long id);
 
-	public Doctor edit(Doctor doctor); 
-	
-	public Results getDoctorsByFilter(Map params, Long speciality_id, Long region_id, int pageNumber, String orderBy);
+	public Doctor edit(Doctor doctor);
+
+	public Results getDoctorsByFilter(String speciality_id, String region_id, String kids, String home, int pageNumber,
+			String order);
 }

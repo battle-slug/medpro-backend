@@ -14,5 +14,5 @@ public interface ClinicService {
 
 	public Clinic edit(Clinic clinic);
 
-	public Results getClinicsByFilter(Map params, Long speciality_id, Long region_id, int pageNumber, String order);
+	public Results getClinicsByFilter(String speciality_id, String region_id, String network, int pageNumber, String order);
 }

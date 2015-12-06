@@ -59,52 +59,26 @@ public class RestController {
 	CountersService countersService;
 
 	@ResponseBody
-	@RequestMapping(value = "/api/doctors/speciality/{speciality_id}/region/{region_id}", method = RequestMethod.GET, produces = { "application/json" })
+	@RequestMapping(value = "/api/search/doctors", method = RequestMethod.GET, produces = { "application/json" })
 	public Results showDoctorsBySpecialityAndRegion(HttpServletRequest request, HttpServletResponse response,
-			@PathVariable("speciality_id") String speciality_id, @PathVariable("region_id") String region_id,
-			@RequestParam(value = "kids", defaultValue = "false") boolean kids,
-			@RequestParam(value = "home", defaultValue = "false") boolean home, @RequestParam(value = "page") int page,
-			@RequestParam(value = "orderBy") String orderBy) {
-		Map params = new HashMap<String, Object>();
-		Long specialityIdParsed = null;
-		Long regionIdParsed = null;
-		if (kids) {
-			params.put("kids", kids);
-		}
-		if (home) {
-			params.put("home", home);
-		}
-		if (speciality_id.matches("[0-9]+")) {
-			specialityIdParsed = Long.parseLong(speciality_id);
-		}
-		if (region_id.matches("[0-9]+")) {
-			regionIdParsed = Long.parseLong(region_id);
-		}
-		return docService.getDoctorsByFilter(params, specialityIdParsed, regionIdParsed, page, orderBy);
+			@RequestParam(value = "speciality", defaultValue = "all") String speciality_id,
+			@RequestParam(value = "region", defaultValue = "all") String region_id,
+			@RequestParam(value = "kids", defaultValue = "all") String kids,
+			@RequestParam(value = "home", defaultValue = "all") String home,
+			@RequestParam(value = "page", defaultValue = "1") int page,
+			@RequestParam(value = "orderBy", defaultValue = "rating") String orderBy) {
+		return docService.getDoctorsByFilter(speciality_id, region_id, kids, home, page, orderBy);
 	}
 
 	@ResponseBody
-	@RequestMapping(value = "/api/clinics/speciality/{speciality_id}/region/{region_id}", method = RequestMethod.GET, produces = { "application/json" })
+	@RequestMapping(value = "/api/search/clinics", method = RequestMethod.GET, produces = { "application/json" })
 	public Results showClinicsBySpecialityAndRegion(HttpServletRequest request, HttpServletResponse response,
-			@PathVariable("speciality_id") String speciality_id, @PathVariable("region_id") String region_id,
-			@RequestParam(value = "network", defaultValue = "all", required=false) String network,
-			@RequestParam(value = "page", defaultValue = "1", required=false) int page,
-			@RequestParam(value = "orderBy", defaultValue = "rating", required=false) String orderBy) {
-		Map params = new HashMap<String, Object>();
-		Long specialityIdParsed = null;
-		Long regionIdParsed = null;
-		if (network.equals(Constants.FALSE)) {
-			params.put("network", false);
-		} else if (network.equals(Constants.TRUE)) {
-			params.put("network", true);
-		}
-		if (speciality_id.matches("[0-9]+")) {
-			specialityIdParsed = Long.parseLong(speciality_id);
-		}
-		if (region_id.matches("[0-9]+")) {
-			regionIdParsed = Long.parseLong(region_id);
-		}
-		return clinService.getClinicsByFilter(params, specialityIdParsed, regionIdParsed, page, orderBy);
+			@RequestParam(value = "speciality", defaultValue = "all") String speciality_id,
+			@RequestParam(value = "region", defaultValue = "all") String region_id,
+			@RequestParam(value = "network", defaultValue = "all", required = false) String network,
+			@RequestParam(value = "page", defaultValue = "1", required = false) int page,
+			@RequestParam(value = "orderBy", defaultValue = "rating", required = false) String orderBy) {
+		return clinService.getClinicsByFilter(speciality_id, region_id, network, page, orderBy);
 	}
 
 	@ResponseBody
