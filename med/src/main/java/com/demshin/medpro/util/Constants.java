@@ -18,4 +18,13 @@ public class Constants {
 	public static final String DOCTORS = "doctors";
 	public static final String CLINICS = "clinics";
 	public static final String SPEC_NAME = "specName";
+	public static final String PAGE_VALUE = "pageValue";
+	public static final String PAGE_TEXT = "pageText";
+	public static final String PAGE_CLASS = "pageClass";
+	public static final String FIRST = "first";
+	public static final String LAST = "last";
+	public static final String PAGE_CURRENT = "current";
+	public static final String NEXT = "next";
+	public static final String PREVIOUS = "previous";
+	public static final String PAGE = "page";
 }

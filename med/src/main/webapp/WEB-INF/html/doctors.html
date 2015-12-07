@@ -126,26 +126,99 @@
 							<span class="total-medicos" th:text="${doctors.totalFound}">108</span>
 							<span class="title-medicos" th:text="#{doctors}">médicos</span> <span
 								class="ordenar"><b th:text="#{orderby}">Ordenar par:</b>
-								&nbsp;&nbsp;&nbsp;<u th:text="#{reviews}">Avaliações</u>
-								&nbsp;&nbsp;&nbsp;<u th:text="#{rating}">Rating</u>
-								&nbsp;&nbsp;&nbsp;<u th:text="#{price}">Preço</u></span> <span
-								class="atendimento"> <label for="home"
+								&nbsp;&nbsp;&nbsp;<a th:text="#{reviews}"
+								th:href="@{'/search/'+${initialState.searchType}(speciality=${initialState.specialityId},region=${initialState.regionId},kids=${initialState.kids},home=${initialState.home},page=1,orderBy='reviews')}">Avaliações</a>
+								&nbsp;&nbsp;&nbsp;<a th:text="#{rating}"
+								th:href="@{'/search/'+${initialState.searchType}(speciality=${initialState.specialityId},region=${initialState.regionId},kids=${initialState.kids},home=${initialState.home},page=1,orderBy='rating')}">Rating</a>
+								&nbsp;&nbsp;&nbsp;<a th:text="#{price}"
+								th:href="@{'/search/'+${initialState.searchType}(speciality=${initialState.specialityId},region=${initialState.regionId},kids=${initialState.kids},home=${initialState.home},page=1,orderBy='price')}">Preço</a></span>
+							<span class="atendimento"> <label for="home"
 								th:text="#{forhome}"></label><input value="true" name="home"
 								id="home" type="checkbox" /> <label for="kids"
 								th:text="#{forchildren}"></label> <input value="true"
 								name="kids" id="kids" type="checkbox" /></span>
 						</div>
-
 						<hr />
 
+						<div class="person" th:each="person: ${doctors.resultList}">
+							<div class="photo">
+								<img class="circular"
+									th:src="@{/resources/pics/}+${person.image}+'.png'" /><br />
+								<span th:text="#{experience}">experiencia</span><br /> <span
+									th:text="${#dates.year(#dates.createNow())-person.startedWorking}">100</span>
+								<span th:text="#{years}">anos</span>
+							</div>
 
 
+							<div class="info">
+								<h1 th:text="${person.firstName}+' '+${person.lastName}">Tiago
+									Pereira</h1>
+								<div class="person-speciality">
+									<span th:each="spec: ${person.specialities}"
+										th:text="${spec.specName}+' '">experiencia</span>
+								</div>
+								<div class="person-description" th:text="${person.description}">TEST
+									DESCRIPTION</div>
+								<span class="marcar" th:text="#{scheduleanappointment}">Marcar
+									consulta</span>
+								<div class="price">
+									<span class="title" th:text="#{price}">Preço:</span> <span
+										class="coast" th:text="${person.price}+' €'">49 €</span>
+								</div>
+
+								<div class="break"></div>
+								<div th:each="clinic: ${person.clinics}">
+									<label class="collapse" th:for="${clinic.clinic_id}"><span
+										class="clinica" th:text="${clinic.commercial_name}"></span> <span
+										class="endereco" th:text="${clinic.address}"></span><span
+										class="minutes" th:text="#{showmap}"></span></label> <input
+										th:id="${clinic.clinic_id}" type="checkbox" />
+
+									<div>
+										<iframe width="300" height="300" frameBorder="0"
+											allowfullscreen="true" style="border: 0"
+											th:src="${beans.utils.GOOGLE+beans.utils.encodeUrl(clinic.address)}">
+										</iframe>
+									</div>
+								</div>
+
+
+								<div class="rating">
+									<span class="title" th:text="#{rating}">Rating</span> <span
+										class="bal" th:text="${person.rating}">9</span> <span
+										class="total-bal">/10</span>
+								</div>
+
+								<div class="avaliacoes">
+									<span class="title" th:text="#{reviews}">Avaliações</span> <span
+										class="bal" th:text="${person.reviews}">8</span>
+								</div>
+							</div>
+
+							<div class="break"></div>
+						</div>
+
+
+
+
+						<div class="pagination">
+							<a th:each="page: ${pages}"
+								th:href="@{'/search/'+${initialState.searchType}(speciality=${initialState.specialityId},region=${initialState.regionId},kids=${initialState.kids},home=${initialState.home},page=${page.pageValue},orderBy=${initialState.orderBy})}"
+								th:text="${page.pageText}" th:class="${page.pageClass}"></a>
+						</div>
+
+						<div class="break"></div>
+
+						<div class="bottom-text" th:text="#{bottomtext}">Deixe-nos
+							os seus comentários. Eles permitem-nos tornar o nosso serviço
+							melhor e mais conveniente para si</div>
 					</div>
 
 					<div class="specs">
 						<h1 th:text="#{allspecialities}">Todas as especialidades</h1>
 						<ul>
-							<li th:each="spec: ${specialities}"><a href=""
+							<li th:each="spec: ${specialities}"><a
+								th:href="@{/search/doctors?speciality=}+${spec.speciality_id}"
 								th:value="${spec}" th:text="${spec.specName}"></a></li>
 						</ul>
 					</div>

@@ -26908,12 +26908,19 @@ var DoctorClinic = React.createClass({
             React.createElement(
                 'label',
                 { className: 'collapse', htmlFor: this.props.data.clinic_id },
-                this.props.data.commercial_name,
-                '............',
-                this.props.data.address,
                 React.createElement(
                     'span',
-                    null,
+                    { className: 'clinica' },
+                    this.props.data.commercial_name
+                ),
+                React.createElement(
+                    'span',
+                    { className: 'endereco' },
+                    this.props.data.address
+                ),
+                React.createElement(
+                    'span',
+                    { className: 'minutes' },
                     '(click to show the map)'
                 )
             ),

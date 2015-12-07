@@ -351,7 +351,7 @@ body {
 }
 
 .main hr {
-	width: 98%;
+	width: 101.4%;
 	height: 0;
 	border-top: 1px solid #d1ecee;
 	border-bottom: none;
@@ -487,23 +487,27 @@ body {
 	margin-bottom: 10px;
 }
 
-.person table td {
+.person .collapse {
 	border-bottom: 1px solid #d1ecee !important;
 }
 
-.person table td.clinica {
+.person .collapse .clinica {
 	color: #2ab673;
 	font-size: 12px; /* Приближение из-за подстановки шрифтов */
+	float:left;
 }
 
-.person table td.endereco {
+.person .collapse .endereco {
 	color: #6d6e71;
 	font-size: 12px; /* Приближение из-за подстановки шрифтов */
+	padding-right: 20px;
+	padding-left: 20px;
 }
 
-.person table td .minutes {
+.person .collapse .minutes {
 	color: #2ab673;
 	font-size: 10px; /* Приближение из-за подстановки шрифтов */
+	float:right;
 }
 
 .rating {
@@ -580,7 +584,7 @@ body {
 	text-align: center;
 }
 
-.first, .prev, .next, .last {
+.first, .previous, .next, .last {
 	color: #2ab673;
 	margin-left: 10px;
 	margin-right: 10px;

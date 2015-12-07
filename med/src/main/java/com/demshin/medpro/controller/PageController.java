@@ -1,11 +1,7 @@
 package com.demshin.medpro.controller;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
-
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -13,13 +9,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import com.demshin.medpro.entities.Counters;
 import com.demshin.medpro.entities.District;
+import com.demshin.medpro.entities.InitialState;
 import com.demshin.medpro.entities.Results;
 import com.demshin.medpro.entities.Speciality;
 import com.demshin.medpro.service.ClinicService;
@@ -27,9 +23,10 @@ import com.demshin.medpro.service.CountersService;
 import com.demshin.medpro.service.DistrictService;
 import com.demshin.medpro.service.DoctorService;
 import com.demshin.medpro.service.SpecialityService;
+import com.demshin.medpro.util.Constants;
+import com.demshin.medpro.util.Paginator;
 import com.demshin.medpro.util.ReactRenderer;
 import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 
 @Controller
 public class PageController {
@@ -87,10 +84,22 @@ public class PageController {
 			@RequestParam(value = "orderBy", defaultValue = "rating") String orderBy) {
 		Results results = docService.getDoctorsByFilter(speciality_id, region_id, kids, home, page, orderBy);
 		model.addAttribute("doctors", results);
+		InitialState initialState = new InitialState();
+		initialState.setDoctors(results);
+		initialState.setHome(home);
+		initialState.setKids(kids);
+		initialState.setOrderBy(orderBy);
+		initialState.setNetwork(Constants.ALL);
+		initialState.setRegionId(region_id);
+		initialState.setSpecialityId(speciality_id);
+		initialState.setSearchType("doctors");
 		if (speciality_id.matches("[0-9]+")) {
 			String specName = specService.get(Long.parseLong(speciality_id)).getSpecName();
 			model.addAttribute("specName", specName);
+			initialState.setSpecName(specName);
 		}
+		model.addAttribute("pages", Paginator.paginate(page, results.getMaxPage()));
+		model.addAttribute("initialState", initialState);
 		return "doctors";
 	}
 

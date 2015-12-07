@@ -1,0 +1,115 @@
+package com.demshin.medpro.entities;
+
+import java.util.AbstractMap.SimpleEntry;
+import java.util.List;
+
+public class InitialState {
+	private List<SimpleEntry<String, String>> optionsReg;
+	private List<SimpleEntry<String, String>> optionsSpec;
+	private Results doctors;
+	private Results clinics;
+	private String searchType;
+	private String home;
+	private String kids;
+	private String network;
+	private String orderBy;
+	private String regionId;
+	private String specialityId;
+	private String specName;
+
+	public List<SimpleEntry<String, String>> getOptionsReg() {
+		return optionsReg;
+	}
+
+	public void setOptionsReg(List<SimpleEntry<String, String>> optionsReg) {
+		this.optionsReg = optionsReg;
+	}
+
+	public List<SimpleEntry<String, String>> getOptionsSpec() {
+		return optionsSpec;
+	}
+
+	public void setOptionsSpec(List<SimpleEntry<String, String>> optionsSpec) {
+		this.optionsSpec = optionsSpec;
+	}
+
+	public Results getDoctors() {
+		return doctors;
+	}
+
+	public void setDoctors(Results doctors) {
+		this.doctors = doctors;
+	}
+
+	public Results getClinics() {
+		return clinics;
+	}
+
+	public void setClinics(Results clinics) {
+		this.clinics = clinics;
+	}
+
+	public String getSearchType() {
+		return searchType;
+	}
+
+	public void setSearchType(String searchType) {
+		this.searchType = searchType;
+	}
+
+	public String getHome() {
+		return home;
+	}
+
+	public void setHome(String home) {
+		this.home = home;
+	}
+
+	public String getKids() {
+		return kids;
+	}
+
+	public void setKids(String kids) {
+		this.kids = kids;
+	}
+
+	public String getNetwork() {
+		return network;
+	}
+
+	public void setNetwork(String network) {
+		this.network = network;
+	}
+
+	public String getOrderBy() {
+		return orderBy;
+	}
+
+	public void setOrderBy(String orderBy) {
+		this.orderBy = orderBy;
+	}
+
+	public String getRegionId() {
+		return regionId;
+	}
+
+	public void setRegionId(String regionId) {
+		this.regionId = regionId;
+	}
+
+	public String getSpecialityId() {
+		return specialityId;
+	}
+
+	public void setSpecialityId(String specialityId) {
+		this.specialityId = specialityId;
+	}
+
+	public String getSpecName() {
+		return specName;
+	}
+
+	public void setSpecName(String specName) {
+		this.specName = specName;
+	}
+}

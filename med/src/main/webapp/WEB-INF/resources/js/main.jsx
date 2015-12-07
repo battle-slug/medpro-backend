@@ -779,7 +779,6 @@ var Doctor = React.createClass({
 
                     <div className="break"></div>
 
-
                     <DoctorClinicsList data={this.props.data.clinics}/>
 
 
@@ -874,7 +873,7 @@ var DoctorClinic = React.createClass({
     render: function () {
         return (
             <div>
-                <label className="collapse" htmlFor={this.props.data.clinic_id}>{this.props.data.commercial_name}............{this.props.data.address}<span>(click to show the map)</span></label>
+                <label className="collapse" htmlFor={this.props.data.clinic_id}><span className="clinica">{this.props.data.commercial_name}</span><span className="endereco">{this.props.data.address}</span><span className="minutes">(click to show the map)</span></label>
                 <input id={this.props.data.clinic_id} type="checkbox"/>
 
                 <div>
