@@ -1,5 +1,6 @@
 package com.demshin.medpro.controller;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
@@ -27,6 +28,8 @@ import com.demshin.medpro.util.Constants;
 import com.demshin.medpro.util.Paginator;
 import com.demshin.medpro.util.ReactRenderer;
 import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.datatype.hibernate4.Hibernate4Module;
 
 @Controller
 public class PageController {
@@ -86,6 +89,7 @@ public class PageController {
 		model.addAttribute("doctors", results);
 		InitialState initialState = new InitialState();
 		initialState.setDoctors(results);
+		initialState.setClinics(new Results());
 		initialState.setHome(home);
 		initialState.setKids(kids);
 		initialState.setOrderBy(orderBy);
@@ -93,14 +97,69 @@ public class PageController {
 		initialState.setRegionId(region_id);
 		initialState.setSpecialityId(speciality_id);
 		initialState.setSearchType("doctors");
+		initialState.setOptionsReg(new ArrayList());
+		initialState.setOptionsSpec(new ArrayList());
 		if (speciality_id.matches("[0-9]+")) {
 			String specName = specService.get(Long.parseLong(speciality_id)).getSpecName();
 			model.addAttribute("specName", specName);
 			initialState.setSpecName(specName);
 		}
+		ObjectMapper mapper = new ObjectMapper();
+		// Registering Hibernate4Module to support lazy objects
+		mapper.registerModule(new Hibernate4Module());
+		String stringInitState = "";
+		try {
+			stringInitState = mapper.writeValueAsString(initialState);
+		} catch (JsonProcessingException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
 		model.addAttribute("pages", Paginator.paginate(page, results.getMaxPage()));
+		model.addAttribute("stringInitState", stringInitState);
 		model.addAttribute("initialState", initialState);
 		return "doctors";
 	}
 
+	@RequestMapping(value = "/search/clinics", method = RequestMethod.GET)
+	public String showClinicsBySpecialityAndRegion(Locale locale, Model model,
+			@RequestParam(value = "speciality", defaultValue = "all") String speciality_id,
+			@RequestParam(value = "region", defaultValue = "all") String region_id,
+			@RequestParam(value = "network", defaultValue = "all") String network,
+			@RequestParam(value = "page", defaultValue = "1") int page,
+			@RequestParam(value = "orderBy", defaultValue = "rating") String orderBy) {
+		Results results = clinService.getClinicsByFilter(speciality_id, region_id, network, page, orderBy);
+		model.addAttribute("clinics", results);
+		InitialState initialState = new InitialState();
+		initialState.setDoctors(results);
+		initialState.setClinics(new Results());
+		initialState.setHome(Constants.ALL);
+		initialState.setKids(Constants.ALL);
+		initialState.setOrderBy(orderBy);
+		initialState.setNetwork(network);
+		initialState.setRegionId(region_id);
+		initialState.setSpecialityId(speciality_id);
+		initialState.setSearchType("clinics");
+		initialState.setOptionsReg(new ArrayList());
+		initialState.setOptionsSpec(new ArrayList());
+		if (speciality_id.matches("[0-9]+")) {
+			String specName = specService.get(Long.parseLong(speciality_id)).getSpecName();
+			model.addAttribute("specName", specName);
+			initialState.setSpecName(specName);
+		}
+		ObjectMapper mapper = new ObjectMapper();
+		// Registering Hibernate4Module to support lazy objects
+		mapper.registerModule(new Hibernate4Module());
+		String stringInitState = "";
+		try {
+			stringInitState = mapper.writeValueAsString(initialState);
+		} catch (JsonProcessingException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		model.addAttribute("pages", Paginator.paginate(page, results.getMaxPage()));
+		model.addAttribute("stringInitState", stringInitState);
+		model.addAttribute("initialState", initialState);
+		return "clinics";
+	}
+	
 }

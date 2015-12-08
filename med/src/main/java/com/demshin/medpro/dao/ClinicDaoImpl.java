@@ -11,7 +11,7 @@ public class ClinicDaoImpl extends GenericDaoImpl<Clinic>implements ClinicDao {
 
 	public Object find(Object id) {
 		Clinic clinic = this.em.find(Clinic.class, id);
-		Hibernate.initialize(clinic.getClinicProfile());
+
 		Hibernate.initialize(clinic.getSpecialities());
 		Hibernate.initialize(clinic.getDoctors());
 		return clinic;

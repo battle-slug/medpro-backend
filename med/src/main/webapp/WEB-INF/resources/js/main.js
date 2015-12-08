@@ -26819,10 +26819,14 @@ var Clinic = React.createClass({
                     React.createElement(
                         'label',
                         { className: 'collapse', htmlFor: this.props.data.clinic_id },
-                        this.props.data.address,
                         React.createElement(
                             'span',
-                            null,
+                            { className: 'endereco' },
+                            this.props.data.address
+                        ),
+                        React.createElement(
+                            'span',
+                            { className: 'minutes' },
                             '(click to show the map)'
                         )
                     ),
@@ -26991,7 +26995,7 @@ var SummaryMedicos = React.createClass({
             value: 1
         }, {
             name: 'orderBy',
-            value: 'rating'
+            value: 'reviews'
         }]);
         var queryPrice = formQuery([{
             name: 'speciality',
@@ -27173,7 +27177,7 @@ var RadioClinics = React.createClass({
             value: this.props.specialityId
         }, {
             name: 'region',
-            value: tempValue
+            value: this.props.regionId
         }, {
             name: 'network',
             value: e.target.value
@@ -27405,7 +27409,7 @@ function Pagination(searchType, specialityId, regionId, currentPage, maxPage, pa
                     value: orderBy
                 }])
             }));
-            pages.push(new page("previous", "prev", currentPage - 1, {
+            pages.push(new page("previous", "previous", currentPage - 1, {
                 to: pathname,
 
                 query: searchType == 'doctors' ? formQuery([{

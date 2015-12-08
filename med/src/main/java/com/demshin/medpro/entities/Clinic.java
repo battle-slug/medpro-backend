@@ -16,6 +16,8 @@ import javax.persistence.OneToOne;
 import javax.persistence.Table;
 import javax.persistence.Transient;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
+
 @Entity
 @Table(name = "clinics")
 public class Clinic {
@@ -84,7 +86,7 @@ public class Clinic {
 	public void setDescription(String description) {
 		this.description = description;
 	}
-
+	@JsonInclude(JsonInclude.Include.NON_NULL)
 	@JoinTable(name = "doctors_clinics", joinColumns = @JoinColumn(name = "clinic_id") , inverseJoinColumns = @JoinColumn(name = "doctor_id") )
 	@ManyToMany(fetch = FetchType.LAZY)
 	private List<Doctor> doctors;
@@ -101,9 +103,9 @@ public class Clinic {
 	@JoinTable(name = "clinics_specialities", joinColumns = @JoinColumn(name = "clinic_id") , inverseJoinColumns = @JoinColumn(name = "specialities_id") )
 	@ManyToMany(fetch = FetchType.LAZY)
 	private List<Speciality> specialities;
-
+	@JsonInclude(JsonInclude.Include.NON_NULL)
 	@JoinTable(name = "clinics_clinicprofiles", joinColumns = @JoinColumn(name = "clinic_id") , inverseJoinColumns = @JoinColumn(name = "clinicprofile_id") )
-	@OneToOne(fetch = FetchType.LAZY)
+	@OneToOne(fetch = FetchType.EAGER)
 	private ClinicProfile clinicProfile;
 
 	public Long getClinic_id() {

@@ -831,7 +831,7 @@ var Clinic = React.createClass({
                     <div className="break"></div>
 
                     <div>
-                        <label className="collapse" htmlFor={this.props.data.clinic_id}>{this.props.data.address}<span>(click to show the map)</span></label>
+                        <label className="collapse" htmlFor={this.props.data.clinic_id}><span className="endereco">{this.props.data.address}</span><span className="minutes">(click to show the map)</span></label>
                         <input id={this.props.data.clinic_id} type="checkbox"/>
 
                         <div>
@@ -956,7 +956,7 @@ var SummaryMedicos = React.createClass({
             },
             {
                 name: 'orderBy',
-                value: 'rating'
+                value: 'reviews'
             },
         ])
         var queryPrice = formQuery([
@@ -1103,7 +1103,7 @@ var RadioClinics = React.createClass({
             },
             {
                 name: 'region',
-                value: tempValue
+                value: this.props.regionId
             },
             {
                 name: 'network',
@@ -1351,7 +1351,7 @@ function Pagination(searchType, specialityId, regionId, currentPage, maxPage, pa
                     },
                 ])
             }));
-            pages.push(new page("previous", "prev", currentPage - 1, {
+            pages.push(new page("previous", "previous", currentPage - 1, {
                 to: pathname,
 
                 query: (searchType == 'doctors') ? formQuery([

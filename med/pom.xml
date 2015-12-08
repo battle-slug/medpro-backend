@@ -16,7 +16,7 @@
 		<hibernate.version>4.3.8.Final</hibernate.version>
 		<hikaricp.version>2.4.1</hikaricp.version>
 		<thymeleaf.version>2.1.4.RELEASE</thymeleaf.version>
-		<jackson.version>2.2.3</jackson.version>
+		<jackson.version>2.3.4</jackson.version>
 	</properties>
 
 

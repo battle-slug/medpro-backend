@@ -58,8 +58,9 @@
 
 				<div id="top-menu">
 					<div class="tabs">
-						<div class="button1notactive" th:text="#{clinics}">*
-							Clínicas</div>
+						<a class="button1notactive" th:text="#{clinics}"
+							th:href="@{'/search/clinics'(speciality=${initialState.specialityId},region=${initialState.regionId},kids=${initialState.kids},home=${initialState.home},page=1,orderBy=${initialState.orderBy})}">*
+							Clínicas</a>
 						<div class="button2active" th:text="#{doctors}">* Médicos</div>
 						<span class="text" th:text="#{findyour}">Encontre o seu
 							médico ou clínica preferida</span> <span class="arrows"></span> <span
@@ -134,9 +135,9 @@
 								th:href="@{'/search/'+${initialState.searchType}(speciality=${initialState.specialityId},region=${initialState.regionId},kids=${initialState.kids},home=${initialState.home},page=1,orderBy='price')}">Preço</a></span>
 							<span class="atendimento"> <label for="home"
 								th:text="#{forhome}"></label><input value="true" name="home"
-								id="home" type="checkbox" /> <label for="kids"
+								id="home" type="checkbox" th:checked="${initialState.home=='true'?true:false}"  /> <label for="kids"
 								th:text="#{forchildren}"></label> <input value="true"
-								name="kids" id="kids" type="checkbox" /></span>
+								name="kids" id="kids" type="checkbox" th:checked="${initialState.kids=='true'?true:false}"/></span>
 						</div>
 						<hr />
 
@@ -231,6 +232,11 @@
 		</div>
 
 	</div>
+	<script th:inline="javascript">
+	var jsonString = /*[[${stringInitState}]]*/
+	window.__INITIAL_STATE__ = JSON.parse(jsonString)
+	</script>
+	<script th:src="@{/resources/js/main.js}"></script>
 </body>
 
 </html>

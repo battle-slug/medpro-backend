@@ -1,5 +1,6 @@
 package com.demshin.medpro.entities;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class Results {
@@ -11,7 +12,11 @@ public class Results {
 
 	public Results() {
 		super();
-		// TODO Auto-generated constructor stub
+		this.totalFound=0L;
+		this.currentPage=1;
+		this.maxPage=1;
+		this.specialityDescription="";
+		this.resultList=new ArrayList();
 	}
 
 	public long getTotalFound() {
