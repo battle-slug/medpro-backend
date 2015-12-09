@@ -49,7 +49,7 @@ public class DistrictDaoImpl implements DistrictDao {
 
 	@Override
 	public List<District> getAllDistricts() {
-		TypedQuery<District> query = entityManager.createQuery("select e from District e", District.class);
+		TypedQuery<District> query = entityManager.createQuery("select distinct e from District e left outer join fetch e.regions", District.class);
 		return query.getResultList();
 	}
 

@@ -25,11 +25,15 @@ public class District {
 
 	@Column(name = "distname", length = 50, nullable = false)
 	private String distName;
-
+//
+//	@OneToMany(fetch=FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval=true)
+//	@JoinTable( name="district_region", 
+//    joinColumns=@JoinColumn(name="district_id"), 
+//    inverseJoinColumns=@JoinColumn(name="region_id"))
+//	private List<Region> regions;
+//	
 	@OneToMany(fetch=FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval=true)
-	@JoinTable( name="district_region", 
-    joinColumns=@JoinColumn(name="district_id"), 
-    inverseJoinColumns=@JoinColumn(name="region_id"))
+	@JoinColumn(name="district_id")
 	private List<Region> regions;
 
 	public District(String distName) {

@@ -2,9 +2,12 @@ package com.demshin.medpro.entities;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
 import javax.persistence.Table;
 
 @Entity
@@ -18,10 +21,10 @@ public class Region {
 
 	@Column(name = "regname", length = 50, nullable = false)
 	private String regName;
-
-	// @JoinColumn(name="district_id")
-	// @ManyToOne
-	// private District district;
+//
+//	@JoinColumn(name = "district_id")
+//	@ManyToOne(fetch = FetchType.LAZY)
+//	private District district;
 
 	// @JoinTable(
 	// name = "doctors_regions",joinColumns = @JoinColumn(name = "region_id"),
@@ -56,13 +59,13 @@ public class Region {
 		this.region_id = region_id;
 	}
 
-	// public District getDistrict() {
-	// return district;
-	// }
-	//
-	// public void setDistrict(District district) {
-	// this.district = district;
-	// }
+//	public District getDistrict() {
+//		return district;
+//	}
+//
+//	public void setDistrict(District district) {
+//		this.district = district;
+//	}
 
 	// public List<Doctor> getDoctors() {
 	// return doctors;
