@@ -774,7 +774,8 @@ var Doctor = React.createClass({
                     <span className="marcar">*Marcar consulta</span>
 
                     <div className="price">
-                        <span className="title">Preço: </span> <span className="coast">{this.props.data.price.toFixed(2)} €</span >
+                        <span className="title">Preço: </span> <span
+                        className="coast">{this.props.data.price.toFixed(2)} €</span >
                     </div>
 
                     <div className="break"></div>
@@ -831,7 +832,8 @@ var Clinic = React.createClass({
                     <div className="break"></div>
 
                     <div>
-                        <label className="collapse" htmlFor={this.props.data.clinic_id}><span className="endereco">{this.props.data.address}</span><span className="minutes">(click to show the map)</span></label>
+                        <label className="collapse" htmlFor={this.props.data.clinic_id}><span
+                            className="endereco">{this.props.data.address}</span><span className="minutes">(click to show the map)</span></label>
                         <input id={this.props.data.clinic_id} type="checkbox"/>
 
                         <div>
@@ -873,7 +875,9 @@ var DoctorClinic = React.createClass({
     render: function () {
         return (
             <div>
-                <label className="collapse" htmlFor={this.props.data.clinic_id}><span className="clinica">{this.props.data.commercial_name}</span><span className="endereco">{this.props.data.address}</span><span className="minutes">(click to show the map)</span></label>
+                <label className="collapse" htmlFor={this.props.data.clinic_id}><span
+                    className="clinica">{this.props.data.commercial_name}</span><span
+                    className="endereco">{this.props.data.address}</span><span className="minutes">(click to show the map)</span></label>
                 <input id={this.props.data.clinic_id} type="checkbox"/>
 
                 <div>
@@ -1125,6 +1129,16 @@ var RadioClinics = React.createClass({
         return (
             <span className="atendimento">
 
+                <label htmlFor="networkall">showall</label>
+                <input type="radio" name="myRadioInput" value="all" id="networkall" onChange={this.handleChange}
+                       checked={this.props.network=='all'}/>
+                <label htmlFor="networkfalse">private</label>
+                <input type="radio" name="myRadioInput" value="false" id="networkfalse" onChange={this.handleChange}
+                       checked={this.props.network=='false'}/>
+                <label htmlFor="networktrue">network</label>
+                <input type="radio" name="myRadioInput" value="true" id="networktrue" onChange={this.handleChange}
+                       checked={this.props.network=='true'}/>
+
             </span>
         );
     }
@@ -1205,11 +1219,11 @@ var ChecksDoctors = React.createClass({
     render: function () {
         return (
             <span className="atendimento">
-                        Atendimento ao domicílio
-                        <input type="checkbox" defaultChecked={this.props.home=='all'?false:true}
+                <label htmlFor="home">Atendimento ao domicílio</label>
+                        <input id="home" type="checkbox" defaultChecked={this.props.home=='all'?false:true}
                                onChange={this.handleChange.bind(this, 'home')}/>
-                        Para crianças
-                        <input type="checkbox" defaultChecked={this.props.kids=='all'?false:true}
+                 <label htmlFor="kids">Para crianças</label>
+                        <input id="kids" type="checkbox" defaultChecked={this.props.kids=='all'?false:true}
                                onChange={this.handleChange.bind(this, 'kids')}/>
                     </span>
         );

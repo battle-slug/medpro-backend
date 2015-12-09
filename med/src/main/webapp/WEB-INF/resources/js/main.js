@@ -26711,7 +26711,8 @@ var Doctor = React.createClass({
                     ' ',
                     React.createElement(
                         'span',
-                        { className: 'coast' },
+                        {
+                            className: 'coast' },
                         this.props.data.price.toFixed(2),
                         ' €'
                     )
@@ -26821,7 +26822,8 @@ var Clinic = React.createClass({
                         { className: 'collapse', htmlFor: this.props.data.clinic_id },
                         React.createElement(
                             'span',
-                            { className: 'endereco' },
+                            {
+                                className: 'endereco' },
                             this.props.data.address
                         ),
                         React.createElement(
@@ -26914,12 +26916,14 @@ var DoctorClinic = React.createClass({
                 { className: 'collapse', htmlFor: this.props.data.clinic_id },
                 React.createElement(
                     'span',
-                    { className: 'clinica' },
+                    {
+                        className: 'clinica' },
                     this.props.data.commercial_name
                 ),
                 React.createElement(
                     'span',
-                    { className: 'endereco' },
+                    {
+                        className: 'endereco' },
                     this.props.data.address
                 ),
                 React.createElement(
@@ -27192,7 +27196,31 @@ var RadioClinics = React.createClass({
     },
 
     render: function render() {
-        return React.createElement('span', { className: 'atendimento' });
+        return React.createElement(
+            'span',
+            { className: 'atendimento' },
+            React.createElement(
+                'label',
+                { htmlFor: 'networkall' },
+                'showall'
+            ),
+            React.createElement('input', { type: 'radio', name: 'myRadioInput', value: 'all', id: 'networkall', onChange: this.handleChange,
+                checked: this.props.network == 'all' }),
+            React.createElement(
+                'label',
+                { htmlFor: 'networkfalse' },
+                'private'
+            ),
+            React.createElement('input', { type: 'radio', name: 'myRadioInput', value: 'false', id: 'networkfalse', onChange: this.handleChange,
+                checked: this.props.network == 'false' }),
+            React.createElement(
+                'label',
+                { htmlFor: 'networktrue' },
+                'network'
+            ),
+            React.createElement('input', { type: 'radio', name: 'myRadioInput', value: 'true', id: 'networktrue', onChange: this.handleChange,
+                checked: this.props.network == 'true' })
+        );
     }
 });
 
@@ -27258,11 +27286,19 @@ var ChecksDoctors = React.createClass({
         return React.createElement(
             'span',
             { className: 'atendimento' },
-            'Atendimento ao domicílio',
-            React.createElement('input', { type: 'checkbox', defaultChecked: this.props.home == 'all' ? false : true,
+            React.createElement(
+                'label',
+                { htmlFor: 'home' },
+                'Atendimento ao domicílio'
+            ),
+            React.createElement('input', { id: 'home', type: 'checkbox', defaultChecked: this.props.home == 'all' ? false : true,
                 onChange: this.handleChange.bind(this, 'home') }),
-            'Para crianças',
-            React.createElement('input', { type: 'checkbox', defaultChecked: this.props.kids == 'all' ? false : true,
+            React.createElement(
+                'label',
+                { htmlFor: 'kids' },
+                'Para crianças'
+            ),
+            React.createElement('input', { id: 'kids', type: 'checkbox', defaultChecked: this.props.kids == 'all' ? false : true,
                 onChange: this.handleChange.bind(this, 'kids') })
         );
     }
