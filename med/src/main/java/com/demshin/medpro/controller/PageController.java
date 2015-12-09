@@ -130,8 +130,8 @@ public class PageController {
 		Results results = clinService.getClinicsByFilter(speciality_id, region_id, network, page, orderBy);
 		model.addAttribute("clinics", results);
 		InitialState initialState = new InitialState();
-		initialState.setDoctors(results);
-		initialState.setClinics(new Results());
+		initialState.setDoctors(new Results());
+		initialState.setClinics(results);
 		initialState.setHome(Constants.ALL);
 		initialState.setKids(Constants.ALL);
 		initialState.setOrderBy(orderBy);

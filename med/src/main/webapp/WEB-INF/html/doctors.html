@@ -3,7 +3,7 @@
 	xmlns:th="http://www.thymeleaf.org" lang="en">
 <head>
 <meta charset="UTF-8" />
-<link rel="icon" type="image/ico" href="../resources/images/favicon.ico"
+<link rel="icon" type="image/ico" 
 	th:href="@{/resources/images/favicon.ico}" />
 
 <link rel="stylesheet" type="text/css"
@@ -14,33 +14,13 @@
 	th:href="@{/resources/css/fonts/Korolev_Condensed/stylesheet.css}" />
 <link rel="stylesheet" type="text/css"
 	th:href="@{/resources/css/fonts/Korolev_Compressed/stylesheet.css}" />
-
 <link rel="stylesheet" type="text/css"
 	th:href="@{/resources/css/specialistas.css}" />
 <link rel="stylesheet" type="text/css"
 	th:href="@{/resources/css/example.css}" />
 <link rel="stylesheet" type="text/css"
 	th:href="@{/resources/css/index.css}" />
-
-<link rel="stylesheet" type="text/css" href="../resources/css/reset.css" />
-<link rel="stylesheet" type="text/css"
-	href="../resources/css/fonts/Korolev/stylesheet.css" />
-<link rel="stylesheet" type="text/css"
-	href="../resources/css/fonts/Korolev_Condensed/stylesheet.css" />
-<link rel="stylesheet" type="text/css"
-	href="../resources/css/fonts/Korolev_Compressed/stylesheet.css" />
-<link rel="stylesheet" type="text/css" href="../resources/css/index.css" />
-
-<link rel="stylesheet"
-	href="http://code.jquery.com/ui/1.11.4/themes/smoothness/jquery-ui.css" />
-
-<script
-	src="https://cdnjs.cloudflare.com/ajax/libs/babel-core/5.6.15/browser.js"
-	charset="utf-8"></script>
-
 <script src="http://code.jquery.com/jquery-1.10.2.js"></script>
-<script src="http://code.jquery.com/ui/1.11.4/jquery-ui.js"></script>
-
 <title th:text="#{home.title}">Test</title>
 </head>
 
@@ -59,7 +39,7 @@
 				<div id="top-menu">
 					<div class="tabs">
 						<a class="button1notactive" th:text="#{clinics}"
-							th:href="@{'/search/clinics'(speciality=${initialState.specialityId},region=${initialState.regionId},kids=${initialState.kids},home=${initialState.home},page=1,orderBy=${initialState.orderBy})}">*
+							th:href="@{'/search/clinics'(speciality=${initialState.specialityId},region=${initialState.regionId},network=${initialState.network},page=1,orderBy=${initialState.orderBy})}">*
 							Clínicas</a>
 						<div class="button2active" th:text="#{doctors}">* Médicos</div>
 						<span class="text" th:text="#{findyour}">Encontre o seu
@@ -135,9 +115,11 @@
 								th:href="@{'/search/'+${initialState.searchType}(speciality=${initialState.specialityId},region=${initialState.regionId},kids=${initialState.kids},home=${initialState.home},page=1,orderBy='price')}">Preço</a></span>
 							<span class="atendimento"> <label for="home"
 								th:text="#{forhome}"></label><input value="true" name="home"
-								id="home" type="checkbox" th:checked="${initialState.home=='true'?true:false}"  /> <label for="kids"
-								th:text="#{forchildren}"></label> <input value="true"
-								name="kids" id="kids" type="checkbox" th:checked="${initialState.kids=='true'?true:false}"/></span>
+								id="home" type="checkbox"
+								th:checked="${initialState.home=='true'?true:false}" /> <label
+								for="kids" th:text="#{forchildren}"></label> <input value="true"
+								name="kids" id="kids" type="checkbox"
+								th:checked="${initialState.kids=='true'?true:false}" /></span>
 						</div>
 						<hr />
 
@@ -176,7 +158,7 @@
 										th:id="${clinic.clinic_id}" type="checkbox" />
 
 									<div>
-										<iframe width="300" height="300" frameBorder="0"
+										<iframe width="520" height="250" frameBorder="0"
 											allowfullscreen="true" style="border: 0"
 											th:src="${beans.utils.GOOGLE+beans.utils.encodeUrl(clinic.address)}">
 										</iframe>
@@ -233,8 +215,8 @@
 
 	</div>
 	<script th:inline="javascript">
-	var jsonString = /*[[${stringInitState}]]*/
-	window.__INITIAL_STATE__ = JSON.parse(jsonString)
+		var jsonString = /*[[${stringInitState}]]*/
+		window.__INITIAL_STATE__ = JSON.parse(jsonString)
 	</script>
 	<script th:src="@{/resources/js/main.js}"></script>
 </body>

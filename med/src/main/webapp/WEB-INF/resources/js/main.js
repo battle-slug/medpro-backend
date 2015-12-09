@@ -26712,7 +26712,7 @@ var Doctor = React.createClass({
                     React.createElement(
                         'span',
                         { className: 'coast' },
-                        this.props.data.price,
+                        this.props.data.price.toFixed(2),
                         ' €'
                     )
                 ),
@@ -26835,8 +26835,8 @@ var Clinic = React.createClass({
                         'div',
                         null,
                         React.createElement('iframe', {
-                            width: '300',
-                            height: '300',
+                            width: '520',
+                            height: '250',
                             frameBorder: '0', style: { border: 0 },
                             src: "https://www.google.com/maps/embed/v1/place?key=AIzaSyDZfQSO6WYiBPXi2ouQ6cmzu7JY8P95hQM&q=" + encodeURIComponent(this.props.data.address),
                             allowFullScreen: true })
@@ -26933,8 +26933,8 @@ var DoctorClinic = React.createClass({
                 'div',
                 null,
                 React.createElement('iframe', {
-                    width: '300',
-                    height: '300',
+                    width: '520',
+                    height: '250',
                     frameBorder: '0', style: { border: 0 },
                     src: "https://www.google.com/maps/embed/v1/place?key=AIzaSyDZfQSO6WYiBPXi2ouQ6cmzu7JY8P95hQM&q=" + encodeURIComponent(this.props.data.address),
                     allowFullScreen: true })
@@ -27192,19 +27192,7 @@ var RadioClinics = React.createClass({
     },
 
     render: function render() {
-        return React.createElement(
-            'span',
-            { className: 'atendimento' },
-            'show all',
-            React.createElement('input', { type: 'radio', name: 'myRadioInput', value: 'all', onChange: this.handleChange,
-                checked: this.props.network == 'all' }),
-            'publicas',
-            React.createElement('input', { type: 'radio', name: 'myRadioInput', value: 'false', onChange: this.handleChange,
-                checked: this.props.network == 'false' }),
-            'de rede',
-            React.createElement('input', { type: 'radio', name: 'myRadioInput', value: 'true', onChange: this.handleChange,
-                checked: this.props.network == 'true' })
-        );
+        return React.createElement('span', { className: 'atendimento' });
     }
 });
 

@@ -774,7 +774,7 @@ var Doctor = React.createClass({
                     <span className="marcar">*Marcar consulta</span>
 
                     <div className="price">
-                        <span className="title">Preço: </span> <span className="coast">{this.props.data.price} €</span >
+                        <span className="title">Preço: </span> <span className="coast">{this.props.data.price.toFixed(2)} €</span >
                     </div>
 
                     <div className="break"></div>
@@ -836,8 +836,8 @@ var Clinic = React.createClass({
 
                         <div>
                             <iframe
-                                width="300"
-                                height="300"
+                                width="520"
+                                height="250"
                                 frameBorder="0" style={{border:0}}
                                 src={"https://www.google.com/maps/embed/v1/place?key=AIzaSyDZfQSO6WYiBPXi2ouQ6cmzu7JY8P95hQM&q="+encodeURIComponent(this.props.data.address)}
                                 allowFullScreen>
@@ -878,8 +878,8 @@ var DoctorClinic = React.createClass({
 
                 <div>
                     <iframe
-                        width="300"
-                        height="300"
+                        width="520"
+                        height="250"
                         frameBorder="0" style={{border:0}}
                         src={"https://www.google.com/maps/embed/v1/place?key=AIzaSyDZfQSO6WYiBPXi2ouQ6cmzu7JY8P95hQM&q="+encodeURIComponent(this.props.data.address)}
                         allowFullScreen>
@@ -1124,15 +1124,7 @@ var RadioClinics = React.createClass({
     render: function () {
         return (
             <span className="atendimento">
-                show all
-                <input type="radio" name="myRadioInput" value="all" onChange={this.handleChange}
-                       checked={this.props.network=='all'}/>
-                publicas
-                <input type="radio" name="myRadioInput" value="false" onChange={this.handleChange}
-                       checked={this.props.network=='false'}/>
-                de rede
-                <input type="radio" name="myRadioInput" value="true" onChange={this.handleChange}
-                       checked={this.props.network=='true'}/>
+
             </span>
         );
     }
