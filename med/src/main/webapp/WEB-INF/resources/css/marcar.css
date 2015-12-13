@@ -1,0 +1,392 @@
+.korolev-bold-italic {
+	font-family: Korolev !important;
+	font-weight: bold !important;
+	font-style: italic !important;
+}
+
+.korolev-bold {
+	font-family: Korolev !important;
+	font-weight: bold !important;
+	font-style: normal !important;
+}
+
+.korolev-heavy-italic {
+	font-family: Korolev !important;
+	font-weight: bolder !important;
+	font-style: italic !important;
+}
+
+.korolev-heavy {
+	font-family: Korolev !important;
+	font-weight: bolder !important;
+	font-style: normal !important;
+}
+
+.korolev-light-italic {
+	font-family: Korolev !important;
+	font-weight: 300 !important;
+	font-style: italic !important;
+}
+
+.korolev-light {
+	font-family: Korolev !important;
+	font-weight: 300 !important;
+	font-style: normal !important;
+}
+
+.korolev-italic {
+	font-family: Korolev !important;
+	font-weight: normal !important;
+	font-style: italic !important;
+}
+
+.korolev {
+	font-family: Korolev !important;
+	font-weight: normal !important;
+	font-style: normal !important;
+}
+
+.korolev-thin-italic {
+	font-family: Korolev !important;
+	font-weight: 100 !important;
+	font-style: italic !important;
+}
+
+.korolev-thin {
+	font-family: Korolev !important;
+	font-weight: 100 !important;
+	font-style: normal !important;
+}
+
+body {
+	background-color: white;
+}
+
+#container {
+	width: 1090px;
+	margin-left: calc(50% - 545px);
+	min-height: 100vh;
+}
+
+.center {
+	text-align: center;
+}
+
+.border-bottom {
+	border-bottom: 1px solid #e7f5f5;
+}
+
+#registration-panel {
+	width: 850px;
+	border: 1px solid #2cb674;
+	margin: 95px;
+	padding: 25px;
+}
+
+#registration-panel label {
+	color: #2cb674;
+	font: 300 12px "Korolev";
+	width: 120px;
+	display: inline-block;
+}
+
+#registration-panel h1 {
+	color: #2cb674;
+	font: 700 21px "Korolev";
+	margin-bottom: 20px;
+}
+
+#registration-panel>div {
+	padding-bottom: 5px;
+	padding-top: 5px;
+}
+
+#registration-panel>div h1 {
+	color: #a7a9ac;
+	font: 700 18px "Korolev";
+	text-transform: uppercase;
+}
+
+#registration-panel input {
+	margin: 0;
+	padding: 0 5px 0 5px;
+	height: 36px;
+	width: 290px;
+	border: 1px solid #2cb674;
+	margin-right: 35px;
+	margin-bottom: 5px;
+	color: #2cb674;
+	font: 600 12px "Korolev";
+}
+
+#registration-panel textarea {
+	color: #2cb674;
+	font: 600 12px "Korolev";
+	margin: 0 0 5px 0;
+	padding: 5px;
+	height: 80px;
+	width: 290px;
+	border: 1px solid #2cb674;
+	margin-right: 35px;
+	resize: none;
+	vertical-align: top;
+}
+
+#registration-panel .short-input {
+	width: 208px;
+}
+
+#registration-panel button.button {
+	height: 45px;
+	background-color: #2cb674;
+	color: white;
+	line-height: 45px;
+	text-align: center;
+	position: relative;
+	cursor: pointer;
+	font: 700 19px "Korolev";
+	border: 0;
+	padding-left: 13px;
+	padding-right: 13px;
+}
+
+#registration-panel button.button:before {
+	content: "";
+	position: absolute;
+	left: -30px;
+	top: 0;
+	width: 0;
+	height: 0;
+	border-top: 45px solid #2cb674;
+	border-left: 30px solid transparent;
+	cursor: pointer;
+}
+
+#registration-panel button.button:after {
+	content: "";
+	position: absolute;
+	right: -30px;
+	top: 0;
+	width: 0;
+	height: 0;
+	border-bottom: 45px solid #2cb674;
+	border-right: 30px solid transparent;
+	cursor: pointer;
+}
+
+.break {
+	height: 0;
+	clear: both;
+}
+
+button.center {
+	min-width: 100px;
+	/*margin-left: auto !important;*/
+	/*margin-right: auto !important;*/
+	margin: auto !important;
+	display: block;
+}
+
+label.special {
+	font: italic 100 9px "Korolev" !important;
+	width: auto !important;
+}
+
+input[type="checkbox"] {
+	width: 11px !important;
+	height: 11px !important;
+	border: 1px solid grey !important;
+	background-color: transparent !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	vertical-align: middle;
+}
+
+#registration-panel span {
+/* 	background-color: #d1ecee;
+	padding: 5px; */
+/* 	width: 350px; */
+	display: inline-block;
+	vertical-align: top;
+	color: #2cb674;
+	font: 300 12px "Korolev";
+	text-align: justify;
+}
+
+#phoneemail {
+	display: inline-block;
+}
+
+#medico {
+	border: 1px solid #2cb674;
+	color: #6bb476;
+	font: 300 14.28px Korolev !important;
+	width: 250px;
+	height: 36px;
+	background: none;
+	-webkit-appearance: none;
+	background-image: url(../images/dropdown-marker-small.png);
+	background-repeat: no-repeat;
+	background-position: 98% 50%;
+	padding: 0;
+	display: inline-block;
+	cursor: pointer;
+	margin-right: 50px;
+}
+
+#medico span {
+	background: none !important;
+	line-height: 28px !important;
+}
+
+.confirm div {
+	display: inline-block;
+	width: 49%;
+	vertical-align: top;
+}
+
+.confirm div label {
+	width: 110px !important;
+}
+
+.confirm div input {
+	width: 250px !important;
+}
+
+.half {
+	display: inline-block;
+	width: 49%;
+	vertical-align: top;
+	color: #6bb476;
+	font: 300 14.28px Korolev !important;
+}
+
+.half label {
+	width: 110px !important;
+}
+
+.half input {
+	width: 250px !important;
+}
+
+.half textarea {
+	width: 250px !important;
+}
+
+#form\[day\] {
+	margin-right: 6px !important;
+	width: 50px !important;
+}
+
+#form\[month\] {
+	margin-right: 6px !important;
+	margin-left: 6px !important;
+	width: 50px !important;
+}
+
+#form\[year\] {
+	margin-left: 6px !important;
+	width: 80px !important;
+}
+
+input[type=checkbox] {
+	border: 1px solid red important;
+	width: 10px !important;
+}
+
+#form\[1-consulta\] {
+	margin-left: 115px !important;
+}
+
+.calendar {
+	width: 360px;
+	height: 370px;
+	border: 1px solid #6bb476;
+	padding: 5px;
+}
+
+.big-text {
+	color: #38673D !important;
+	font: 500 23px "Korolev" !important;
+	background: none !important;
+	width: 240px !important;
+	vertical-align: middle !important;
+	padding: 0 !important;
+}
+
+h2 {
+	color: #38673D;
+	font: 400 14px "Korolev";
+	display: inline-block;
+	margin: 10px 0 10px 0;
+}
+
+h3 {
+	color: #A6A8AA;
+	font: 200 14px "Korolev";
+	display: inline-block;
+	margin: 10px 0 10px 0;
+}
+
+.list label {
+	width: 300px !important;
+	margin-left: 20px;
+}
+
+.align-right {
+	text-align: right;
+	color: #2cb674;
+	font: 300 12px "Korolev" !important;
+}
+
+#person {
+	height: 125px;
+	background-color: #D8EBED;
+	margin-left: -25px;
+	margin-right: -25px;
+	position: relative;
+}
+
+#person img {
+	margin-left: 25px;
+	margin-top: 5px;
+}
+
+#person .name {
+	color: #38673D;
+	font: 500 20px "Korolev";
+	position: absolute;
+	top: 40px;
+	left: 160px;
+}
+
+#person .specs {
+	color: #2cb674 !important;
+	font: 300 12px "Korolev" !important;
+	position: absolute;
+	left: 160px;
+	top: 66px;
+}
+
+#person .specs a {
+	color: #2cb674 !important;
+	text-decoration: none;
+}
+
+#person table {
+	position: absolute;
+	top: 35px;
+	left: 500px;
+}
+
+#person table td {
+	font: 300 12px "Korolev";
+	padding-top: 3px;
+	padding-bottom: 3px;
+	padding-right: 50px;
+	color: #6D6E70;
+}
+
+#person table td.green {
+	color: #2cb674;
+}

@@ -10,6 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -75,6 +76,11 @@ public class PageController {
 		prepareDistrictsList();
 		prepareCounters();
 		return "index";
+	}
+	
+	@RequestMapping(value = "/schedule/{doctor_id}", method = RequestMethod.GET)
+	public String showDoctor(Locale locale, Model model, @PathVariable("doctor_id") String doctor_id) throws JsonProcessingException {
+		return "schedule";
 	}
 
 	@RequestMapping(value = "/search/doctors", method = RequestMethod.GET)

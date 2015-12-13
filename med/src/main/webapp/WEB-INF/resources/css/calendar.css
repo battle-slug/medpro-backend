@@ -1,0 +1,235 @@
+#calendar {
+	margin: 10px;
+	border: 1px solid #add2af;
+	width: 364px;
+	padding-top: 10px;
+	padding-left: 10px;
+	padding-right: 9px;
+	padding-bottom: 9px;
+}
+
+#calendar .day {
+	width: 45px;
+	height: 42px;
+	color: white;
+	font: 700 14px "Korolev";
+	background-color: #a7a9ac;
+	margin: 0 1px 1px 0;
+	display: inline-block;
+	line-height: 55px;
+	text-align: right;
+	padding-right: 6px;
+	cursor: pointer;
+}
+
+#calendar .day_names .day {
+	width: 45px;
+	height: 35px;
+	color: black;
+	font: 700 14px "Korolev";
+	background-color: #9b9909;
+	margin: 0 1px 1px 0;
+	display: inline-block;
+	line-height: 55px;
+	text-align: center;
+	padding-right: 6px;
+}
+
+.today {
+	background-color: #e5d22e!important;
+}
+
+.different-month {
+	background-color: #e1eaea!important;
+		color: #cecece!important;
+}
+
+.selected {
+	background-color: #006738!important;
+}
+
+.green {
+	background-color: #006738 !important;
+}
+
+.pastDay {
+	background-color: #ff0009!important;
+	cursor: default !important;
+}
+
+#calendar .top {
+	margin-bottom: 15px;
+}
+
+#calendar .top .title {
+	color: #2bb673;
+	font: 300 12px "Korolev";
+	display: inline-block;
+	width: 110px;
+}
+
+#calendar .top span.outobro {
+	color: #2bb673;
+	font: 700 14px "Korolev" !important;
+	display: inline-block;
+	width: 120px;
+	text-align: center;
+	position: relative;
+	vertical-align: middle;
+	background-color: white;
+	padding: 0px;
+}
+
+#calendar .top .outobro span {
+	color: #2bb673;
+	font: 700 14px "Korolev" !important;
+	display: inline-block;
+	width: 120px;
+	text-align: center;
+	position: relative;
+	vertical-align: middle;
+	background-color: white;
+	padding: 0px;
+}
+
+#calendar .top span.outobro_before {
+	content: '';
+	background-image: url('images/arrow_left.png');
+	display: inline-block;
+	width: 10px;
+	height: 10px;
+	background-repeat: no-repeat;
+	left: 0;
+	cursor: pointer;
+	top: 4px;
+	vertical-align: middle;
+	background-color: white;
+	padding: 0px;
+	margin-left: 105px;
+}
+
+
+#calendar .top span.outobro_before_off {
+	content: '';
+
+	display: inline-block;
+	width: 10px;
+	height: 10px;
+	background-repeat: no-repeat;
+	left: 0;
+	top: 4px;
+	vertical-align: middle;
+	background-color: white;
+	padding: 0px;
+	margin-left: 105px;
+}
+
+#calendar .top span.outobro_after {
+	content: '';
+	background-image: url('images/arrow_right.png');
+	display: inline-block;
+	width: 10px;
+	height: 10px;
+	background-repeat: no-repeat;
+	right: 0;
+	cursor: pointer;
+	top: 4px;
+	vertical-align: middle;
+	background-color: white;
+	padding: 0px;
+}
+
+#calendar .top .year {
+	color: #2bb673;
+	font: 700 14px "Korolev";
+	display: inline-block;
+	width: 80px;
+	text-align: center;
+	position: relative;
+	margin-left: 30px;
+}
+
+#calendar .top .year:before {
+	content: '';
+	background-image: url('../images/arrow_left.png');
+	display: inline-block;
+	width: 10px;
+	height: 10px;
+	background-repeat: no-repeat;
+	left: 0;
+	position: absolute;
+	top: 4px;
+}
+
+#calendar .top .year:after {
+	content: '';
+	background-image: url('../images/arrow_right.png');
+	display: inline-block;
+	width: 10px;
+	height: 10px;
+	background-repeat: no-repeat;
+	right: 0;
+	position: absolute;
+	top: 4px;
+}
+#calendar .times .title {
+	color: #2bb673;
+	font: 300 12px "Korolev";
+	display: block;
+	margin-top: 10px;
+	margin-bottom: 10px;
+}
+
+#calendar .times .time {
+	color: black;
+	font: 400 8px "Korolev";
+	width: 51px;
+	height: 32px;
+	margin: 0 1px 1px 0;
+	display: inline-block;
+	line-height: 45px;
+	cursor: pointer;
+	position: relative;
+	cursor: pointer;
+}
+
+#calendar .times .time:before {
+	content: '';
+	height: 16px;
+	width: 51px;
+	display: block;
+	background-color: #a7a9ac;
+	position: absolute;
+	top: 0;
+	left: 0;
+}
+
+#calendar .times .bred:before { background-color: #ed1c24 !important; }
+
+#calendar .legend {
+	margin-top: 10px;
+	text-align: right;
+}
+
+#calendar .legend span {
+	display: inline-block;
+	color: #2bb673;
+	font: 400 12px "Korolev";
+	margin-left: 25px;
+	position: relative;
+	padding: 0 15px 0 0 !important;
+}
+
+#calendar .legend span:after {
+	content: '';
+	display: block;
+	position: absolute;
+	right: 0;
+	width: 7px;
+	height: 7px;
+	top: 5px;
+}
+
+#calendar .legend .marca:after { background-color: #006738; }
+#calendar .legend .ocupado:after { background-color: #ed1c24; }
+#calendar .legend .vasio:after { background-color: #a7a9ac; }
