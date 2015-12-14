@@ -1,7 +1,9 @@
 package com.demshin.medpro.entities;
 
+import java.util.Date;
 import java.util.List;
 
+import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
@@ -12,8 +14,11 @@ import javax.persistence.JoinColumn;
 import javax.persistence.JoinTable;
 import javax.persistence.ManyToMany;
 import javax.persistence.ManyToOne;
+import javax.persistence.OneToMany;
 import javax.persistence.OneToOne;
 import javax.persistence.Table;
+import javax.persistence.Temporal;
+import javax.persistence.TemporalType;
 import javax.persistence.Transient;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -44,8 +49,8 @@ public class Clinic {
 	@Column(name = "rating")
 	private int rating;
 
-	@Column(name = "reviews")
-	private int reviews;
+	@Column(name = "reviewsnumber")
+	private int reviewsNumber;
 
 	@Column(name = "map")
 	private String map;
@@ -56,10 +61,6 @@ public class Clinic {
 	@Transient
 	private String distanceCar;
 
-	public int getRating() {
-		return rating;
-	}
-
 	@Column(name = "network")
 	private boolean network;
 
@@ -68,33 +69,19 @@ public class Clinic {
 
 	@Column(name = "schedule")
 	private String schedule;
+	
+	@Column(name = "created", columnDefinition="TIMESTAMP DEFAULT CURRENT_TIMESTAMP", insertable=false, updatable=false)
+	@Temporal(TemporalType.TIMESTAMP)
+	private Date created;
 
-	public void setRating(int rating) {
-		this.rating = rating;
-	}
+	@OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
+	@JoinColumn(name = "clinic_id")
+	private List<Review> reviews;
 
-	// @OneToMany(fetch=FetchType.EAGER, cascade = CascadeType.ALL)
-	// @JoinTable( name="clinics_ratings",
-	// joinColumns=@JoinColumn(name="clinic_id"),
-	// inverseJoinColumns=@JoinColumn(name="rating_id"))
-	// private List<Rating> ratings;
-
-	public String getDescription() {
-		return description;
-	}
-
-	public void setDescription(String description) {
-		this.description = description;
-	}
 	@JsonInclude(JsonInclude.Include.NON_NULL)
 	@JoinTable(name = "doctors_clinics", joinColumns = @JoinColumn(name = "clinic_id") , inverseJoinColumns = @JoinColumn(name = "doctor_id") )
 	@ManyToMany(fetch = FetchType.LAZY)
 	private List<Doctor> doctors;
-
-	// @JoinTable(name = "clinics_districts", joinColumns = @JoinColumn(name =
-	// "clinic_id") , inverseJoinColumns = @JoinColumn(name = "district_id") )
-	// @ManyToMany(fetch = FetchType.EAGER)
-	// private List<District> districts;
 
 	@JoinTable(name = "clinics_regions", joinColumns = @JoinColumn(name = "clinic_id") , inverseJoinColumns = @JoinColumn(name = "region_id") )
 	@ManyToOne(fetch = FetchType.EAGER)
@@ -105,7 +92,7 @@ public class Clinic {
 	private List<Speciality> specialities;
 	@JsonInclude(JsonInclude.Include.NON_NULL)
 	@JoinTable(name = "clinics_clinicprofiles", joinColumns = @JoinColumn(name = "clinic_id") , inverseJoinColumns = @JoinColumn(name = "clinicprofile_id") )
-	@OneToOne(fetch = FetchType.EAGER)
+	@OneToOne(optional = false, fetch = FetchType.LAZY)
 	private ClinicProfile clinicProfile;
 
 	public Long getClinic_id() {
@@ -156,14 +143,6 @@ public class Clinic {
 		this.doctors = doctors;
 	}
 
-	// public List<District> getDistricts() {
-	// return districts;
-	// }
-	//
-	// public void setDistricts(List<District> districts) {
-	// this.districts = districts;
-	// }
-
 	public Region getRegions() {
 		return regions;
 	}
@@ -194,14 +173,6 @@ public class Clinic {
 
 	public void setMap(String map) {
 		this.map = map;
-	}
-
-	public int getReviews() {
-		return reviews;
-	}
-
-	public void setReviews(int reviews) {
-		this.reviews = reviews;
 	}
 
 	public String getDistanceWalk() {
@@ -236,12 +207,44 @@ public class Clinic {
 		this.clinicProfile = clinicProfile;
 	}
 
-	// public List<Rating> getRatings() {
-	// return ratings;
-	// }
-	//
-	// public void setRatings(List<Rating> ratings) {
-	// this.ratings = ratings;
-	// }
+	public Date getCreated() {
+		return created;
+	}
+
+	public void setCreated(Date created) {
+		this.created = created;
+	}
+
+	public int getRating() {
+		return rating;
+	}
+
+	public void setRating(int rating) {
+		this.rating = rating;
+	}
+
+	public int getReviewsNumber() {
+		return reviewsNumber;
+	}
+
+	public void setReviewsNumber(int reviewsNumber) {
+		this.reviewsNumber = reviewsNumber;
+	}
+
+	public String getDescription() {
+		return description;
+	}
+
+	public void setDescription(String description) {
+		this.description = description;
+	}
+
+	public List<Review> getReviews() {
+		return reviews;
+	}
+
+	public void setReviews(List<Review> reviews) {
+		this.reviews = reviews;
+	}
 
 }

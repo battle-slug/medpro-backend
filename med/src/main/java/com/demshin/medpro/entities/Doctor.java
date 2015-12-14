@@ -1,9 +1,11 @@
 package com.demshin.medpro.entities;
 
 import java.math.BigDecimal;
-import java.sql.Timestamp;
+import java.util.Date;
 import java.util.List;
 
+import javax.persistence.Basic;
+import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
@@ -13,8 +15,10 @@ import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.JoinTable;
 import javax.persistence.ManyToMany;
+import javax.persistence.OneToMany;
 import javax.persistence.Table;
-import javax.persistence.Transient;
+import javax.persistence.Temporal;
+import javax.persistence.TemporalType;
 
 @Entity
 @Table(name = "doctors")
@@ -39,8 +43,8 @@ public class Doctor {
 	@Column(name = "rating")
 	private int rating;
 
-	@Column(name = "reviews")
-	private int reviews;
+	@Column(name = "reviewsnumber")
+	private int reviewsNumber;
 
 	@Column(name = "price", precision = 12, scale = 2)
 	private BigDecimal price;
@@ -54,8 +58,17 @@ public class Doctor {
 	@Column(name = "home")
 	private boolean home;
 
-	@Column(name = "timestamp")
-	private Timestamp timestamp;
+	@OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
+	@JoinColumn(name = "doctor_id")
+	private List<Schedule> schedules;
+
+	@OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
+	@JoinColumn(name = "doctor_id")
+	private List<Review> reviews;
+
+	@Column(name = "created", columnDefinition="TIMESTAMP DEFAULT CURRENT_TIMESTAMP", insertable=false, updatable=false)
+	@Temporal(TemporalType.TIMESTAMP)
+	private Date created;
 
 	// @OneToMany(fetch=FetchType.EAGER, cascade = CascadeType.ALL,
 	// orphanRemoval=true)
@@ -153,14 +166,6 @@ public class Doctor {
 		this.image = image;
 	}
 
-	public int getReviews() {
-		return reviews;
-	}
-
-	public void setReviews(int reviews) {
-		this.reviews = reviews;
-	}
-
 	public BigDecimal getPrice() {
 		return price;
 	}
@@ -183,14 +188,6 @@ public class Doctor {
 
 	public void setStartedWorking(int startedWorking) {
 		this.startedWorking = startedWorking;
-	}
-
-	public Timestamp getTimestamp() {
-		return timestamp;
-	}
-
-	public void setTimestamp(Timestamp timestamp) {
-		this.timestamp = timestamp;
 	}
 
 	public List<Clinic> getClinics() {
@@ -217,11 +214,36 @@ public class Doctor {
 		this.home = home;
 	}
 
-	// public List<Rating> getRatings() {
-	// return ratings;
-	// }
-	//
-	// public void setRatings(List<Rating> ratings) {
-	// this.ratings = ratings;
-	// }
+	public List<Schedule> getSchedules() {
+		return schedules;
+	}
+
+	public void setSchedules(List<Schedule> schedules) {
+		this.schedules = schedules;
+	}
+
+	public List<Review> getReviews() {
+		return reviews;
+	}
+
+	public void setReviews(List<Review> reviews) {
+		this.reviews = reviews;
+	}
+
+	public Date getCreated() {
+		return created;
+	}
+
+	public void setCreated(Date created) {
+		this.created = created;
+	}
+
+	public int getReviewsNumber() {
+		return reviewsNumber;
+	}
+
+	public void setReviewsNumber(int reviewsNumber) {
+		this.reviewsNumber = reviewsNumber;
+	}
+
 }
