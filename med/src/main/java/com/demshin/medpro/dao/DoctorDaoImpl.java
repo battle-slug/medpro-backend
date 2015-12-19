@@ -12,7 +12,7 @@ public class DoctorDaoImpl extends GenericDaoImpl<Doctor>implements DoctorDao {
 	public Object find(Object id) {
 		Doctor doctor = this.em.find(Doctor.class, id);
 		Hibernate.initialize(doctor.getReviews());
-		Hibernate.initialize(doctor.getSchedules());
+//		Hibernate.initialize(doctor.getSchedules());
 
 		return doctor;
 	}

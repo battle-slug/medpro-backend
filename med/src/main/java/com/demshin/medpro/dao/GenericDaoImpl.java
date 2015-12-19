@@ -70,8 +70,8 @@ public class GenericDaoImpl<T> implements GenericDao {
 	@Override
 	public List<T> getListBySpecialityAndRegion(Map params, Long speciality_id, Long region_id, Integer pageSize,
 			Integer pageNumber, String orderBy) {
-		System.out.print("speciality_id="+speciality_id);
-		System.out.print("region_id="+region_id);
+		System.out.print("speciality_id=" + speciality_id);
+		System.out.print("region_id=" + region_id);
 		final StringBuilder queryString = new StringBuilder("SELECT d from ");
 		queryString.append(type.getSimpleName()).append(
 				" d  join d.regions r join d.specialities s where r.region_id=:region_id and s.speciality_id=:speciality_id");
@@ -158,7 +158,11 @@ public class GenericDaoImpl<T> implements GenericDao {
 					queryString.append(entry.getKey()).append(" is ").append(entry.getValue()).append(" ");
 				} else {
 					if (entry.getValue() instanceof Number) {
-						queryString.append(entry.getKey()).append(" = ").append(entry.getValue());
+						if (entry.getKey().substring(0, 3).equals("not")) {
+							queryString.append(entry.getKey().substring(4)).append(" <> ").append(entry.getValue());
+						} else {
+							queryString.append(entry.getKey()).append(" = ").append(entry.getValue());
+						}
 					} else {
 						queryString.append(entry.getKey()).append(" = '").append(entry.getValue()).append("'");
 					}

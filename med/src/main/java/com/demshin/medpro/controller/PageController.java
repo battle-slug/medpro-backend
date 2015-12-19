@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import com.demshin.medpro.entities.Counters;
 import com.demshin.medpro.entities.District;
+import com.demshin.medpro.entities.Doctor;
 import com.demshin.medpro.entities.InitialState;
 import com.demshin.medpro.entities.Results;
 import com.demshin.medpro.entities.Speciality;
@@ -77,9 +78,24 @@ public class PageController {
 		prepareCounters();
 		return "index";
 	}
-	
+
 	@RequestMapping(value = "/schedule/{doctor_id}", method = RequestMethod.GET)
-	public String showDoctor(Locale locale, Model model, @PathVariable("doctor_id") String doctor_id) throws JsonProcessingException {
+	public String showDoctor(Locale locale, Model model, @PathVariable("doctor_id") String doctor_id)
+			throws JsonProcessingException {
+		Doctor doctor = docService.get(Long.parseLong(doctor_id));
+
+		ObjectMapper mapper = new ObjectMapper();
+		// Registering Hibernate4Module to support lazy objects
+		mapper.registerModule(new Hibernate4Module());
+		String stringInitState = "";
+		try {
+			stringInitState = mapper.writeValueAsString(doctor);
+		} catch (JsonProcessingException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		model.addAttribute("stringInitState", stringInitState);
+
 		return "schedule";
 	}
 
@@ -91,7 +107,8 @@ public class PageController {
 			@RequestParam(value = "home", defaultValue = "all") String home,
 			@RequestParam(value = "page", defaultValue = "1") int page,
 			@RequestParam(value = "orderBy", defaultValue = "rating") String orderBy) {
-		Results results = docService.getDoctorsByFilter(speciality_id, region_id, kids, home, page, orderBy);
+		Results results = docService.getDoctorsByFilter(speciality_id, region_id, kids, home, Constants.PAGE_SIZE, page,
+				orderBy);
 		model.addAttribute("doctors", results);
 		InitialState initialState = new InitialState();
 		initialState.setDoctors(results);
@@ -167,5 +184,53 @@ public class PageController {
 		model.addAttribute("initialState", initialState);
 		return "clinics";
 	}
-	
+
+	@RequestMapping(value = "/doctors/{doctor_id}", method = RequestMethod.GET)
+	public String showClinicsBySpecialityAndRegion(Locale locale, Model model,
+			@PathVariable("doctor_id") String doctor_id,
+			@RequestParam(value = "speciality", defaultValue = "all") String speciality_id,
+			@RequestParam(value = "region", defaultValue = "all") String region_id) {
+		Doctor doctor = null;
+
+		if (doctor_id.matches("[0-9]+")) {
+			doctor = docService.get(Long.parseLong(doctor_id));
+			model.addAttribute("person", doctor);
+		}
+		InitialState initialState = new InitialState();
+		if (speciality_id.matches("[0-9]+")) {
+			String specName = specService.get(Long.parseLong(speciality_id)).getSpecName();
+			model.addAttribute("specName", specName);
+			initialState.setSpecName(specName);
+		}
+		initialState.setDoctors(new Results());
+		initialState.setHome(Constants.ALL);
+		initialState.setKids(Constants.ALL);
+		initialState.setNetwork(Constants.ALL);
+		initialState.setRegionId(region_id);
+		initialState.setSpecialityId(speciality_id);
+		initialState.setSearchType("doctors");
+		initialState.setHome(Constants.ALL);
+		initialState.setKids(Constants.ALL);
+		initialState.setOptionsReg(new ArrayList());
+		initialState.setOptionsSpec(new ArrayList());
+		initialState.setDoctor(doctor);
+
+		List<Doctor> similars = docService.getAlike(doctor);
+		model.addAttribute("similars", similars);
+		initialState.setSimilars(similars);
+		ObjectMapper mapper = new ObjectMapper();
+		// Registering Hibernate4Module to support lazy objects
+		mapper.registerModule(new Hibernate4Module());
+		String stringInitState = "";
+		try {
+			stringInitState = mapper.writeValueAsString(initialState);
+		} catch (JsonProcessingException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		model.addAttribute("stringInitState", stringInitState);
+		model.addAttribute("initialState", initialState);
+		return "doctor";
+	}
+
 }

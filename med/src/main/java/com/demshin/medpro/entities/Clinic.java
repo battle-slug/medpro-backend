@@ -90,6 +90,16 @@ public class Clinic {
 	@JoinTable(name = "clinics_specialities", joinColumns = @JoinColumn(name = "clinic_id") , inverseJoinColumns = @JoinColumn(name = "specialities_id") )
 	@ManyToMany(fetch = FetchType.LAZY)
 	private List<Speciality> specialities;
+	
+//	@OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval=true)
+//	@JoinColumn(name = "clinic_id")
+//	private List<Schedule> schedules;
+	
+	@JoinTable(name = "clinics_insuranceCompanies", joinColumns = @JoinColumn(name = "clinic_id") , inverseJoinColumns = @JoinColumn(name = "company_id") )
+	@ManyToMany(fetch = FetchType.LAZY)
+	private List<InsuranceCompany> insuranceCompanies;
+	
+	
 	@JsonInclude(JsonInclude.Include.NON_NULL)
 	@JoinTable(name = "clinics_clinicprofiles", joinColumns = @JoinColumn(name = "clinic_id") , inverseJoinColumns = @JoinColumn(name = "clinicprofile_id") )
 	@OneToOne(optional = false, fetch = FetchType.LAZY)

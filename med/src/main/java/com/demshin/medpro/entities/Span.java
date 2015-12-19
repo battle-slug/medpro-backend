@@ -2,6 +2,8 @@ package com.demshin.medpro.entities;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.GeneratedValue;
+import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.Table;
 
@@ -9,6 +11,7 @@ import javax.persistence.Table;
 @Table(name = "span")
 public class Span {
 	@Id
+	@GeneratedValue(strategy = GenerationType.AUTO)
 	@Column(name = "span_id")
 	private Long span_id;
 	@Column(name = "text")
@@ -52,6 +55,13 @@ public class Span {
 	}
 
 	public void setEnd(String end) {
+		this.end = end;
+	}
+
+	public Span(String text, String start, String end) {
+		super();
+		this.text = text;
+		this.start = start;
 		this.end = end;
 	}
 }

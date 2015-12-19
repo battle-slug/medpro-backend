@@ -26753,7 +26753,7 @@ var Doctor = React.createClass({
                     React.createElement(
                         'span',
                         { className: 'bal' },
-                        this.props.data.reviews
+                        this.props.data.reviewsNumber
                     )
                 )
             ),
@@ -26878,7 +26878,7 @@ var Clinic = React.createClass({
                     React.createElement(
                         'span',
                         { className: 'bal' },
-                        this.props.data.reviews
+                        this.props.data.reviewsNumber
                     )
                 )
             ),
@@ -26955,7 +26955,7 @@ var SummaryMedicos = React.createClass({
     },
 
     handleReviews: function handleReviews() {
-        this.props.dispatch(orderByCreator('reviews'));
+        this.props.dispatch(orderByCreator('reviewsNumber'));
     },
 
     handlePrice: function handlePrice() {
@@ -26999,7 +26999,7 @@ var SummaryMedicos = React.createClass({
             value: 1
         }, {
             name: 'orderBy',
-            value: 'reviews'
+            value: 'reviewsNumber'
         }]);
         var queryPrice = formQuery([{
             name: 'speciality',
@@ -27084,7 +27084,7 @@ var SummaryClinics = React.createClass({
     },
 
     handleReviews: function handleReviews() {
-        this.props.dispatch(orderByCreator('reviews'));
+        this.props.dispatch(orderByCreator('reviewsNumber'));
     },
 
     render: function render() {
@@ -27119,7 +27119,7 @@ var SummaryClinics = React.createClass({
             value: 1
         }, {
             name: 'orderBy',
-            value: 'rating'
+            value: 'reviewsNumber'
         }]);
         return React.createElement(
             'div',

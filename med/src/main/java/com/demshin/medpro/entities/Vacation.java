@@ -1,6 +1,6 @@
 package com.demshin.medpro.entities;
 
-import java.sql.Date;
+import java.util.Date;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
@@ -50,6 +50,12 @@ public class Vacation {
 	}
 
 	public void setEnd(Date end) {
+		this.end = end;
+	}
+
+	public Vacation(Date start, Date end) {
+		super();
+		this.start = start;
 		this.end = end;
 	}
 }

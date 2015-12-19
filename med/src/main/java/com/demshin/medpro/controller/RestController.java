@@ -67,7 +67,7 @@ public class RestController {
 			@RequestParam(value = "home", defaultValue = "all") String home,
 			@RequestParam(value = "page", defaultValue = "1") int page,
 			@RequestParam(value = "orderBy", defaultValue = "rating") String orderBy) {
-		return docService.getDoctorsByFilter(speciality_id, region_id, kids, home, page, orderBy);
+		return docService.getDoctorsByFilter(speciality_id, region_id, kids, home, Constants.PAGE_SIZE, page, orderBy);
 	}
 
 	@ResponseBody

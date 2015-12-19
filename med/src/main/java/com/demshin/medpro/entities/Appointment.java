@@ -7,7 +7,9 @@ public class Appointment {
 	private String patientEmail;
 	private String patientName;
 	private String patientPhone;
-	private Rating rating;
+	private String patientAddress;
+	private String insuranceNumber;
+	private InsuranceCompany insuranceCompany;
 	private boolean processed;
 	private boolean confirmed;
 	private boolean occuredByClinic;
@@ -32,14 +34,6 @@ public class Appointment {
 
 	public void setPatientName(String patientName) {
 		this.patientName = patientName;
-	}
-
-	public Rating getRating() {
-		return rating;
-	}
-
-	public void setRating(Rating rating) {
-		this.rating = rating;
 	}
 
 	public Clinic getClinic() {

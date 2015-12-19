@@ -1,6 +1,8 @@
 (function e(t,n,r){function s(o,u){if(!n[o]){if(!t[o]){var a=typeof require=="function"&&require;if(!u&&a)return a(o,!0);if(i)return i(o,!0);var f=new Error("Cannot find module '"+o+"'");throw f.code="MODULE_NOT_FOUND",f}var l=n[o]={exports:{}};t[o][0].call(l.exports,function(e){var n=t[o][1][e];return s(n?n:e)},l,l.exports,e,t,n,r)}return n[o].exports}var i=typeof require=="function"&&require;for(var o=0;o<r.length;o++)s(r[o]);return s})({1:[function(require,module,exports){
 'use strict';
 
+var _extends = Object.assign || function (target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i]; for (var key in source) { if (Object.prototype.hasOwnProperty.call(source, key)) { target[key] = source[key]; } } } return target; };
+
 var React = require('react');
 var ReactDOM = require('react-dom');
 var Router = require('react-router').Router;
@@ -12,6 +14,38 @@ var createStore = require('redux').createStore;
 var Provider = require('react-redux').Provider;
 var connect = require('react-redux').connect;
 var moment = require('moment');
+
+var setOptReducer = function setOptReducer() {
+    var state = arguments.length <= 0 || arguments[0] === undefined ? initialState : arguments[0];
+    var action = arguments[1];
+
+    console.log('itemsReducer was called with state', state, 'and action', action);
+
+    switch (action.type) {
+        case 'SCHEDULE':
+            return _extends({}, state, {
+                schedule: action.data
+            });
+
+        default:
+            return state;
+    }
+};
+
+var scheduleCreator = function scheduleCreator(schedule) {
+    return {
+        type: 'SCHEDULE',
+        data: schedule
+    };
+};
+
+var store = createStore(setOptReducer, window.__INITIAL_STATE__);
+
+function mapStateToProps(state) {
+    return {
+        schedule: state.schedules[0]
+    };
+}
 
 var momentPtLocale = {
     months: "Janeiro_Fevereiro_Março_Abril_Maio_Junho_Julho_Agosto_Setembro_Outubro_Novembro_Dezembro".split("_"),
@@ -59,10 +93,11 @@ var momentPtLocale = {
 
 moment.locale('pt', momentPtLocale);
 
-var Body = React.createClass({
-    displayName: 'Body',
+var BodyContainer = React.createClass({
+    displayName: 'BodyContainer',
 
     render: function render() {
+        console.log("This schedule is ", this.props.schedule);
         return React.createElement(
             'div',
             { id: 'registration-panel' },
@@ -181,7 +216,8 @@ var Body = React.createClass({
                 React.createElement(
                     'div',
                     { className: 'half' },
-                    React.createElement(Calendar, { selected: moment().startOf("day") })
+                    React.createElement(Calendar, { schedule: this.props.schedule, selected: moment().startOf("day"),
+                        created: moment.unix(this.props.schedule.created / 1000) })
                 ),
                 React.createElement('div', { className: 'break' }),
                 React.createElement(
@@ -357,6 +393,8 @@ var Body = React.createClass({
     }
 });
 
+var Body = connect(mapStateToProps)(BodyContainer);
+
 var LeftArrow = React.createClass({
     displayName: 'LeftArrow',
 
@@ -399,16 +437,15 @@ var Calendar = React.createClass({
     select: function select(day) {
         this.setState({ month: day.date, selected: day.date });
         console.log("Selected called, ", day);
+        console.log("Week number is ", day.date.isoWeek());
     },
 
     render: function render() {
 
         var leftArr;
         if (this.state.month.isAfter(this.props.selected, 'month')) {
-            console.log("State selected is after props selected");
             leftArr = React.createElement(LeftArrow, { previous: this.previous });
         } else {
-            console.log("State selected is same or before props selected");
             leftArr = React.createElement(LeftArrowEmpty, null);
         }
 
@@ -460,7 +497,8 @@ var Calendar = React.createClass({
 
         while (!done) {
             weeks.push(React.createElement(Week, { key: date.toString(), date: date.clone(), month: this.state.month, select: this.select,
-                selected: this.state.selected }));
+                selected: this.state.selected, schedule: this.props.schedule,
+                created: this.props.created }));
             date.add(1, "w");
             done = count++ > 2 && monthIndex !== date.month();
             monthIndex = date.month();
@@ -595,6 +633,10 @@ var Times = React.createClass({
     }
 });
 
+function isEven(n) {
+    return n % 2 == 0;
+}
+
 var Week = React.createClass({
     displayName: 'Week',
 
@@ -641,7 +683,11 @@ var Week = React.createClass({
     }
 });
 
-ReactDOM.render(React.createElement(Body, null), document.getElementById("container"));
+ReactDOM.render(React.createElement(
+    Provider,
+    { store: store },
+    React.createElement(Body, null)
+), document.getElementById("container"));
 
 },{"history/lib/createBrowserHistory":7,"moment":27,"react":225,"react-dom":28,"react-redux":31,"react-router":57,"react-select":65,"redux":227}],2:[function(require,module,exports){
 /**

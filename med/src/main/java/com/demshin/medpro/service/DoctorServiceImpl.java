@@ -58,16 +58,16 @@ public class DoctorServiceImpl implements DoctorService {
 	}
 
 	@Override
-	public Results getDoctorsByFilter(String speciality, String region, String kids, String home, int pageNumber,
-			String order) {
+	public Results getDoctorsByFilter(String speciality, String region, String kids, String home, int pageSize,
+			int pageNumber, String order) {
 		Map params = new HashMap<String, Object>();
 		Long speciality_id = null;
 		Long region_id = null;
 		if (kids.equals(Constants.TRUE)) {
-			params.put("kids", Boolean.parseBoolean(kids));
+			params.put("kids", true);
 		}
 		if (home.equals(Constants.TRUE)) {
-			params.put("home", Boolean.parseBoolean(home));
+			params.put("home", true);
 		}
 		if (speciality.matches("[0-9]+")) {
 			speciality_id = Long.parseLong(speciality);
@@ -76,7 +76,6 @@ public class DoctorServiceImpl implements DoctorService {
 			region_id = Long.parseLong(region);
 		}
 		List<Doctor> list = null;
-		int pageSize = Constants.PAGE_SIZE;
 		long count = 0L;
 		String orderBy = "";
 		SpecialityDescription specialityDesc = null;
@@ -113,6 +112,21 @@ public class DoctorServiceImpl implements DoctorService {
 			results.setSpecialityDescription(specialityDesc.getDescriptionText());
 		}
 		return results;
+	}
+
+	@Override
+	public List<Doctor> getAlike(Doctor doctor) {
+		Map params = new HashMap<String, Object>();
+		Long region_id = null;
+		if (doctor.isKids()) {
+			params.put("kids", true);
+		}
+		if (doctor.isHome()) {
+			params.put("home", true);
+		}
+		params.put("not d.doctor_id", doctor.getDoctor_id());
+		Long speciality_id = doctor.getSpecialities().iterator().next().getSpeciality_id();
+		return (List<Doctor>) dao.getListBySpeciality(params, speciality_id, 2, 1, Constants.ORDER_BY_RATING);
 	}
 
 }

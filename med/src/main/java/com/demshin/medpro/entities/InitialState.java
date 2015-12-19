@@ -8,6 +8,8 @@ public class InitialState {
 	private List<SimpleEntry<String, String>> optionsSpec;
 	private Results doctors;
 	private Results clinics;
+	private Doctor doctor;
+	private Clinic clinic;
 	private String searchType;
 	private String home;
 	private String kids;
@@ -16,6 +18,7 @@ public class InitialState {
 	private String regionId;
 	private String specialityId;
 	private String specName;
+	private List<?> similars;
 
 	public List<SimpleEntry<String, String>> getOptionsReg() {
 		return optionsReg;
@@ -112,4 +115,29 @@ public class InitialState {
 	public void setSpecName(String specName) {
 		this.specName = specName;
 	}
+
+	public Doctor getDoctor() {
+		return doctor;
+	}
+
+	public void setDoctor(Doctor doctor) {
+		this.doctor = doctor;
+	}
+
+	public Clinic getClinic() {
+		return clinic;
+	}
+
+	public void setClinic(Clinic clinic) {
+		this.clinic = clinic;
+	}
+
+	public List<?> getSimilars() {
+		return similars;
+	}
+
+	public void setSimilars(List<?> similars) {
+		this.similars = similars;
+	}
+
 }

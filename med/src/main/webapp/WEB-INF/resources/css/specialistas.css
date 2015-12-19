@@ -618,9 +618,175 @@ body {
 	pointer-events: none;
 }
 
+.green-link {
+    color: #2ab673;
+    font: 300 9px "Korolev";
+    text-decoration: none;
+}
+
 .bottom-text {
 	margin-top: 20px;
 	color: #2ab673;
 	text-align: center;
 	font: 500 12px "Korolev";
+}
+
+#detail .title {
+    color: #006738;
+    font: 400 16px "Korolev";
+}
+
+#detail .text {
+    color: #6d6e70;
+    font: 300 9px "Korolev";
+    text-align: justify;
+}
+
+.aval {
+    padding: 5px;
+}
+
+.aval span:first-child {
+    color: #006738;
+    font: 400 12px "Korolev";
+}
+
+.aval span:nth-child(1) {
+    display: inline-block;
+    width: 260px;
+}
+
+.aval span:nth-child(2n), .aval span:nth-child(3) {
+    width: 120px;
+    text-align: right;
+    display: inline-block;
+}
+
+.aval:nth-child(even) {
+    background-color: #d1ecee;
+}
+
+.aval span[data-rating] {
+    color: #2ab673;
+    font: 300 9px "Korolev";
+    background-repeat: no-repeat;
+    background-position: 100% 25%;
+}
+
+.aval span[data-rating]:before {
+    color: #2ab673;
+    font: italic 400 26px "Korolev";
+    margin-right: 5px;
+}
+
+.aval span:nth-child(3):before {
+    margin-right: 30px;
+}
+
+.aval span[data-rating="10"]:before { content: '10'; }
+.aval span[data-rating="9"]:before { content: '9'; }
+.aval span[data-rating="8"]:before { content: '8'; }
+.aval span[data-rating="7"]:before { content: '7'; }
+.aval span[data-rating="6"]:before { content: '6'; }
+.aval span[data-rating="5"]:before { content: '5'; }
+.aval span[data-rating="4"]:before { content: '4'; }
+.aval span[data-rating="3"]:before { content: '3'; }
+.aval span[data-rating="2"]:before { content: '2'; }
+.aval span[data-rating="1"]:before { content: '1'; }
+.aval span[data-rating="0"]:before { content: '0'; }
+
+.aval span[data-rating="10"] {
+    background-image: url(images/rating10.png);
+}
+
+.aval span[data-rating="9"], .aval span[data-rating="8"] {
+    background-image: url(images/rating8.png);
+}
+
+.aval span[data-rating="7"], .aval span[data-rating="6"] {
+    background-image: url(images/rating6.png);
+}
+
+.aval span[data-rating="5"], .aval span[data-rating="4"] {
+    background-image: url(images/rating4.png);
+}
+
+.aval span[data-rating="3"], .aval span[data-rating="2"] {
+    background-image: url(images/rating2.png);
+}
+
+.aval span[data-rating="1"], .aval span[data-rating="0"] {
+    background-image: url(images/rating0.png);
+}
+
+#parcedias {
+    color: #006738;
+    font: 400 16px "Korolev";
+}
+
+#parcedias .person {
+    display: inline-block;
+    position: relative;
+    width: 220px;
+    height: 140px;
+    border: 0;
+    margin-left: 10px;
+}
+
+#parcedias .person .name {
+    font: 400 12px "Korolev";
+    color: #006738;
+    text-decoration: none;
+    position: absolute;
+    left: 120px;
+    top: 40px;
+}
+
+#parcedias .person .spec {
+    position: absolute;
+    left: 120px;
+    top: 50px;
+}
+
+#parcedias .person span[data-rating], #parcedias .person span[data-aval] {
+    color: #929496;
+    font: italic 400 25px "Korolev";
+    display: inline-block;
+    line-height: 25px;
+    margin-right: 20px;
+}
+
+#parcedias .person span[data-rating] {
+    position: absolute;
+    top: 115px;
+    left: 0;
+}
+
+#parcedias .person span[data-aval] {
+    position: absolute;
+    top: 115px;
+    left: 80px;
+}
+
+#parcedias .person span[data-rating]:after {
+    content: '/10';
+    color: #929496;
+    font: italic 400 15px "Korolev";
+    vertical-align: top;
+}
+
+#parcedias .person span[data-rating]:before {
+    content: 'Rating';
+    color: #929496;
+    font: italic 400 8px "Korolev";
+    margin-right: 2px;
+    vertical-align: top;
+}
+
+#parcedias .person span[data-aval]:before {
+    content: 'Avaliações';
+    color: #929496;
+    font: italic 400 8px "Korolev";
+    margin-right: 2px;
+    vertical-align: top;
 }

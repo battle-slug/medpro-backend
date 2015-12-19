@@ -25,9 +25,9 @@ public class Week {
 	@Column(name = "weeknumber")
 	private int weekNumber;
 
-	@OneToMany(fetch=FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval=true)
-	@JoinColumn(name="week_id")
-	private List<Day> days;
+//	@OneToMany(fetch=FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval=true)
+//	@JoinColumn(name="week_id")
+//	private List<Day> days;
 
 	public int getWeekNumber() {
 		return weekNumber;
@@ -50,12 +50,12 @@ public class Week {
 		this.week_id = week_id;
 	}
 
-	public List<Day> getDays() {
-		return days;
-	}
-
-	public void setDays(List<Day> days) {
-		this.days = days;
-	}
+//	public List<Day> getDays() {
+//		return days;
+//	}
+//
+//	public void setDays(List<Day> days) {
+//		this.days = days;
+//	}
 
 }

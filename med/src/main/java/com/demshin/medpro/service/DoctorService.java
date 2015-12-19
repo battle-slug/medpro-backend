@@ -1,6 +1,6 @@
 package com.demshin.medpro.service;
 
-import java.util.Map;
+import java.util.List;
 
 import com.demshin.medpro.entities.Doctor;
 import com.demshin.medpro.entities.Results;
@@ -14,6 +14,8 @@ public interface DoctorService {
 
 	public Doctor edit(Doctor doctor);
 
-	public Results getDoctorsByFilter(String speciality_id, String region_id, String kids, String home, int pageNumber,
+	public Results getDoctorsByFilter(String speciality_id, String region_id, String kids, String home, int pageNumber, int pageSize,
 			String order);
+	
+	public List<Doctor> getAlike(Doctor doctor);
 }
