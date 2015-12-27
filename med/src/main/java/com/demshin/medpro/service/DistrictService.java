@@ -16,4 +16,6 @@ public interface DistrictService {
 
 	public void edit(District district);
 
+	public District getByRegion(Long id);
+
 }

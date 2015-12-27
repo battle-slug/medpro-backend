@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import com.demshin.medpro.entities.Clinic;
 import com.demshin.medpro.entities.Counters;
 import com.demshin.medpro.entities.District;
 import com.demshin.medpro.entities.Doctor;
@@ -28,7 +29,6 @@ import com.demshin.medpro.service.DoctorService;
 import com.demshin.medpro.service.SpecialityService;
 import com.demshin.medpro.util.Constants;
 import com.demshin.medpro.util.Paginator;
-import com.demshin.medpro.util.ReactRenderer;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.hibernate4.Hibernate4Module;
@@ -67,8 +67,8 @@ public class PageController {
 		return countersService.get();
 	}
 
-	@Autowired
-	ReactRenderer react;
+//	@Autowired
+//	ReactRenderer react;
 
 	@RequestMapping(value = "/", method = RequestMethod.GET)
 	public String showIndex(Locale locale, Model model) throws JsonProcessingException {
@@ -98,6 +98,8 @@ public class PageController {
 
 		return "schedule";
 	}
+	
+	
 
 	@RequestMapping(value = "/search/doctors", method = RequestMethod.GET)
 	public String showDoctorsBySpecialityAndRegion(Locale locale, Model model,
@@ -186,7 +188,7 @@ public class PageController {
 	}
 
 	@RequestMapping(value = "/doctors/{doctor_id}", method = RequestMethod.GET)
-	public String showClinicsBySpecialityAndRegion(Locale locale, Model model,
+	public String showDoctor(Locale locale, Model model,
 			@PathVariable("doctor_id") String doctor_id,
 			@RequestParam(value = "speciality", defaultValue = "all") String speciality_id,
 			@RequestParam(value = "region", defaultValue = "all") String region_id) {
@@ -232,5 +234,106 @@ public class PageController {
 		model.addAttribute("initialState", initialState);
 		return "doctor";
 	}
+	
+	@RequestMapping(value = "/clinics/{clinic_id}", method = RequestMethod.GET)
+	public String showClinic(Locale locale, Model model,
+			@PathVariable("clinic_id") String clinic_id,
+			@RequestParam(value = "speciality", defaultValue = "all") String speciality_id,
+			@RequestParam(value = "region", defaultValue = "all") String region_id) {
+		Clinic clinic = null;
+
+		if (clinic_id.matches("[0-9]+")) {
+			clinic = clinService.get(Long.parseLong(clinic_id));
+			model.addAttribute("clinic", clinic);
+		}
+		InitialState initialState = new InitialState();
+		if (speciality_id.matches("[0-9]+")) {
+			String specName = specService.get(Long.parseLong(speciality_id)).getSpecName();
+			model.addAttribute("specName", specName);
+			initialState.setSpecName(specName);
+		}
+		String distName = distService.getByRegion(clinic.getRegions().getRegion_id()).getDistName();
+		initialState.setDistName(distName);
+		initialState.setDoctors(new Results());
+		initialState.setHome(Constants.ALL);
+		initialState.setKids(Constants.ALL);
+		initialState.setNetwork(Constants.ALL);
+		initialState.setRegionId(region_id);
+		initialState.setSpecialityId(speciality_id);
+		initialState.setSearchType("doctors");
+		initialState.setHome(Constants.ALL);
+		initialState.setKids(Constants.ALL);
+		initialState.setOptionsReg(new ArrayList());
+		initialState.setOptionsSpec(new ArrayList());
+		initialState.setClinic(clinic);
+
+		List<Clinic> similars = clinService.getAlike(clinic);
+		model.addAttribute("similars", similars);
+		initialState.setSimilars(similars);
+		ObjectMapper mapper = new ObjectMapper();
+		// Registering Hibernate4Module to support lazy objects
+		mapper.registerModule(new Hibernate4Module());
+		String stringInitState = "";
+		try {
+			stringInitState = mapper.writeValueAsString(initialState);
+		} catch (JsonProcessingException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		model.addAttribute("stringInitState", stringInitState);
+		model.addAttribute("initialState", initialState);
+		return "clinic";
+	}
+	
+	@RequestMapping(value = "/clinics/{clinic_id}/reviews", method = RequestMethod.GET)
+	public String showClinicReviews(Locale locale, Model model,
+			@PathVariable("clinic_id") String clinic_id,
+			@RequestParam(value = "speciality", defaultValue = "all") String speciality_id,
+			@RequestParam(value = "region", defaultValue = "all") String region_id) {
+		Clinic clinic = null;
+
+		if (clinic_id.matches("[0-9]+")) {
+			clinic = clinService.get(Long.parseLong(clinic_id));
+			model.addAttribute("clinic", clinic);
+		}
+		InitialState initialState = new InitialState();
+		if (speciality_id.matches("[0-9]+")) {
+			String specName = specService.get(Long.parseLong(speciality_id)).getSpecName();
+			model.addAttribute("specName", specName);
+			initialState.setSpecName(specName);
+		}
+		String distName = distService.getByRegion(clinic.getRegions().getRegion_id()).getDistName();
+		initialState.setDistName(distName);
+		initialState.setDoctors(new Results());
+		initialState.setHome(Constants.ALL);
+		initialState.setKids(Constants.ALL);
+		initialState.setNetwork(Constants.ALL);
+		initialState.setRegionId(region_id);
+		initialState.setSpecialityId(speciality_id);
+		initialState.setSearchType("doctors");
+		initialState.setHome(Constants.ALL);
+		initialState.setKids(Constants.ALL);
+		initialState.setOptionsReg(new ArrayList());
+		initialState.setOptionsSpec(new ArrayList());
+		initialState.setClinic(clinic);
+
+		List<Clinic> similars = clinService.getAlike(clinic);
+		model.addAttribute("similars", similars);
+		initialState.setSimilars(similars);
+		ObjectMapper mapper = new ObjectMapper();
+		// Registering Hibernate4Module to support lazy objects
+		mapper.registerModule(new Hibernate4Module());
+		String stringInitState = "";
+		try {
+			stringInitState = mapper.writeValueAsString(initialState);
+		} catch (JsonProcessingException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		model.addAttribute("stringInitState", stringInitState);
+		model.addAttribute("initialState", initialState);
+		return "clinic-reviews";
+	}
+
 
 }

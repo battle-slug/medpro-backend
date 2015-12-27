@@ -141,7 +141,8 @@
 								<div class="description" th:text="${clinic.description}">TEST
 									DESCRIPTION</div>
 								<span class="marcar" th:text="#{scheduleanappointment}">Marcar
-									consulta</span>
+									consulta</span> <span class="worktime" th:text="#{schedule}+${clinic.schedule}">Horário:
+									9.00 - 19.00, intervalo: 13.00 - 14.00</span>
 
 
 								<div class="break"></div>
@@ -167,7 +168,7 @@
 
 								<div class="avaliacoes">
 									<span class="title" th:text="#{reviews}">Avaliações</span> <span
-										class="bal" th:text="${clinic.reviews}">8</span>
+										class="bal" th:text="${clinic.reviewsNumber}">8</span>
 								</div>
 							</div>
 
@@ -206,7 +207,7 @@
 		</div>
 
 	</div>
-	<script th:inline="javascript">
+		<script th:inline="javascript">
 		var jsonString = /*[[${stringInitState}]]*/
 		window.__INITIAL_STATE__ = JSON.parse(jsonString)
 	</script>

@@ -1,7 +1,9 @@
 package com.demshin.medpro.entities;
 
+import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
+import java.util.Set;
 
 import javax.persistence.CascadeType;
 import javax.persistence.Column;
@@ -15,16 +17,15 @@ import javax.persistence.JoinTable;
 import javax.persistence.ManyToMany;
 import javax.persistence.ManyToOne;
 import javax.persistence.OneToMany;
-import javax.persistence.OneToOne;
 import javax.persistence.Table;
 import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
 import javax.persistence.Transient;
 
-import com.fasterxml.jackson.annotation.JsonInclude;
-
 @Entity
-@Table(name = "clinics")
+@Table(name = "clinic")
+// @JsonIdentityInfo(generator = ObjectIdGenerators.PropertyGenerator.class,
+// property = "clinic_id")
 public class Clinic {
 
 	// TODO make parent class for Clinic and Doctor
@@ -69,41 +70,73 @@ public class Clinic {
 
 	@Column(name = "schedule")
 	private String schedule;
+
+	@Column(name = "official_name")
+	private String official_name;
+
+	@Column(name = "nif")
+	private String nif;
+
+	@Column(name = "cae")
+	private String cae;
+
+	@Column(name = "postcode")
+	private String postcode;
+
+	@Column(name = "phone")
+	private String phone;
+
+	@Column(name = "fax")
+	private String fax;
+
+	@Column(name = "telemovel")
+	private String telemovel;
+
+	@Column(name = "email")
+	private String email;
 	
-	@Column(name = "created", columnDefinition="TIMESTAMP DEFAULT CURRENT_TIMESTAMP", insertable=false, updatable=false)
+	@Column(name="price")
+	private BigDecimal price;
+
+	@Column(name = "web")
+	private String web;
+
+	@Column(name = "created", columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP", insertable = false, updatable = false)
 	@Temporal(TemporalType.TIMESTAMP)
 	private Date created;
 
 	@OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
 	@JoinColumn(name = "clinic_id")
-	private List<Review> reviews;
+	private Set<Review> reviews;
 
-	@JsonInclude(JsonInclude.Include.NON_NULL)
-	@JoinTable(name = "doctors_clinics", joinColumns = @JoinColumn(name = "clinic_id") , inverseJoinColumns = @JoinColumn(name = "doctor_id") )
+	@OneToMany(fetch = FetchType.LAZY, mappedBy = "clinic")
+	private Set<Deal> deals;
+
+	@JoinTable(name = "doctor_clinic", joinColumns = @JoinColumn(name = "clinic_id") , inverseJoinColumns = @JoinColumn(name = "doctor_id") )
 	@ManyToMany(fetch = FetchType.LAZY)
-	private List<Doctor> doctors;
+	private Set<Doctor> doctors;
 
-	@JoinTable(name = "clinics_regions", joinColumns = @JoinColumn(name = "clinic_id") , inverseJoinColumns = @JoinColumn(name = "region_id") )
-	@ManyToOne(fetch = FetchType.EAGER)
+	@JoinTable(name = "clinic_region", joinColumns = @JoinColumn(name = "clinic_id") , inverseJoinColumns = @JoinColumn(name = "region_id") )
+	@ManyToOne(fetch = FetchType.LAZY)
 	private Region regions;
 
-	@JoinTable(name = "clinics_specialities", joinColumns = @JoinColumn(name = "clinic_id") , inverseJoinColumns = @JoinColumn(name = "specialities_id") )
+	@JoinTable(name = "clinic_speciality", joinColumns = @JoinColumn(name = "clinic_id") , inverseJoinColumns = @JoinColumn(name = "speciality_id") )
 	@ManyToMany(fetch = FetchType.LAZY)
-	private List<Speciality> specialities;
-	
-//	@OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval=true)
-//	@JoinColumn(name = "clinic_id")
-//	private List<Schedule> schedules;
-	
-	@JoinTable(name = "clinics_insuranceCompanies", joinColumns = @JoinColumn(name = "clinic_id") , inverseJoinColumns = @JoinColumn(name = "company_id") )
-	@ManyToMany(fetch = FetchType.LAZY)
+	private Set<Speciality> specialities;
+
+	@OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true, mappedBy = "clinic")
+	private List<Price> prices;
+
+	// @OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL,
+	// orphanRemoval=true)
+	// @JoinColumn(name = "clinic_id")
+	// private List<Schedule> schedules;
+
+	@ManyToMany(fetch = FetchType.LAZY, mappedBy = "clinics")
 	private List<InsuranceCompany> insuranceCompanies;
-	
-	
-	@JsonInclude(JsonInclude.Include.NON_NULL)
-	@JoinTable(name = "clinics_clinicprofiles", joinColumns = @JoinColumn(name = "clinic_id") , inverseJoinColumns = @JoinColumn(name = "clinicprofile_id") )
-	@OneToOne(optional = false, fetch = FetchType.LAZY)
-	private ClinicProfile clinicProfile;
+
+	// @OneToOne(optional = false, fetch = FetchType.LAZY, mappedBy="clinic")
+	// private ClinicProfile clinicProfile;
 
 	public Long getClinic_id() {
 		return clinic_id;
@@ -145,28 +178,12 @@ public class Clinic {
 		this.schedule = schedule;
 	}
 
-	public List<Doctor> getDoctors() {
-		return doctors;
-	}
-
-	public void setDoctors(List<Doctor> doctors) {
-		this.doctors = doctors;
-	}
-
 	public Region getRegions() {
 		return regions;
 	}
 
 	public void setRegions(Region regions) {
 		this.regions = regions;
-	}
-
-	public List<Speciality> getSpecialities() {
-		return specialities;
-	}
-
-	public void setSpecialities(List<Speciality> specialities) {
-		this.specialities = specialities;
 	}
 
 	public String getImage() {
@@ -209,13 +226,13 @@ public class Clinic {
 		this.network = network;
 	}
 
-	public ClinicProfile getClinicProfile() {
-		return clinicProfile;
-	}
-
-	public void setClinicProfile(ClinicProfile clinicProfile) {
-		this.clinicProfile = clinicProfile;
-	}
+	// public ClinicProfile getClinicProfile() {
+	// return clinicProfile;
+	// }
+	//
+	// public void setClinicProfile(ClinicProfile clinicProfile) {
+	// this.clinicProfile = clinicProfile;
+	// }
 
 	public Date getCreated() {
 		return created;
@@ -249,12 +266,124 @@ public class Clinic {
 		this.description = description;
 	}
 
-	public List<Review> getReviews() {
+	public Set<Review> getReviews() {
 		return reviews;
 	}
 
-	public void setReviews(List<Review> reviews) {
+	public void setReviews(Set<Review> reviews) {
 		this.reviews = reviews;
+	}
+
+	public Set<Doctor> getDoctors() {
+		return doctors;
+	}
+
+	public void setDoctors(Set<Doctor> doctors) {
+		this.doctors = doctors;
+	}
+
+	public Set<Speciality> getSpecialities() {
+		return specialities;
+	}
+
+	public void setSpecialities(Set<Speciality> specialities) {
+		this.specialities = specialities;
+	}
+
+	public List<InsuranceCompany> getInsuranceCompanies() {
+		return insuranceCompanies;
+	}
+
+	public void setInsuranceCompanies(List<InsuranceCompany> insuranceCompanies) {
+		this.insuranceCompanies = insuranceCompanies;
+	}
+
+	public String getOfficial_name() {
+		return official_name;
+	}
+
+	public void setOfficial_name(String official_name) {
+		this.official_name = official_name;
+	}
+
+	public String getNif() {
+		return nif;
+	}
+
+	public void setNif(String nif) {
+		this.nif = nif;
+	}
+
+	public String getCae() {
+		return cae;
+	}
+
+	public void setCae(String cae) {
+		this.cae = cae;
+	}
+
+	public String getPostcode() {
+		return postcode;
+	}
+
+	public void setPostcode(String postcode) {
+		this.postcode = postcode;
+	}
+
+	public String getPhone() {
+		return phone;
+	}
+
+	public void setPhone(String phone) {
+		this.phone = phone;
+	}
+
+	public String getFax() {
+		return fax;
+	}
+
+	public void setFax(String fax) {
+		this.fax = fax;
+	}
+
+	public String getTelemovel() {
+		return telemovel;
+	}
+
+	public void setTelemovel(String telemovel) {
+		this.telemovel = telemovel;
+	}
+
+	public String getEmail() {
+		return email;
+	}
+
+	public void setEmail(String email) {
+		this.email = email;
+	}
+
+	public String getWeb() {
+		return web;
+	}
+
+	public void setWeb(String web) {
+		this.web = web;
+	}
+
+	public Set<Deal> getDeals() {
+		return deals;
+	}
+
+	public void setDeals(Set<Deal> deals) {
+		this.deals = deals;
+	}
+
+	public BigDecimal getPrice() {
+		return price;
+	}
+
+	public void setPrice(BigDecimal price) {
+		this.price = price;
 	}
 
 }

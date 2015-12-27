@@ -18,6 +18,7 @@ public class InitialState {
 	private String regionId;
 	private String specialityId;
 	private String specName;
+	private String distName;
 	private List<?> similars;
 
 	public List<SimpleEntry<String, String>> getOptionsReg() {
@@ -138,6 +139,14 @@ public class InitialState {
 
 	public void setSimilars(List<?> similars) {
 		this.similars = similars;
+	}
+
+	public String getDistName() {
+		return distName;
+	}
+
+	public void setDistName(String distName) {
+		this.distName = distName;
 	}
 
 }

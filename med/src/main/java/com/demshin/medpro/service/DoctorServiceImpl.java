@@ -1,8 +1,11 @@
 package com.demshin.medpro.service;
 
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.TreeSet;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -11,6 +14,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.demshin.medpro.dao.DoctorDao;
 import com.demshin.medpro.dao.SpecialityDescriptionDao;
 import com.demshin.medpro.entities.Doctor;
+import com.demshin.medpro.entities.Price;
 import com.demshin.medpro.entities.Results;
 import com.demshin.medpro.entities.SpecialityDescription;
 import com.demshin.medpro.util.Constants;
@@ -21,6 +25,9 @@ public class DoctorServiceImpl implements DoctorService {
 
 	@Autowired
 	DoctorDao dao;
+
+	@Autowired
+	PriceService priceService;
 
 	@Autowired
 	SpecialityDescriptionDao specDescDao;
@@ -63,6 +70,8 @@ public class DoctorServiceImpl implements DoctorService {
 		Map params = new HashMap<String, Object>();
 		Long speciality_id = null;
 		Long region_id = null;
+		SpecialityDescription specialityDesc = null;
+
 		if (kids.equals(Constants.TRUE)) {
 			params.put("kids", true);
 		}
@@ -71,41 +80,63 @@ public class DoctorServiceImpl implements DoctorService {
 		}
 		if (speciality.matches("[0-9]+")) {
 			speciality_id = Long.parseLong(speciality);
+			specialityDesc = specDescDao.getBySpecialityId(speciality_id);
 		}
 		if (region.matches("[0-9]+")) {
 			region_id = Long.parseLong(region);
 		}
-		List<Doctor> list = null;
+		List<Doctor> doctors = dao.getListBySpecialityAndRegion(params, speciality_id, region_id, pageSize, pageNumber, order);
 		long count = 0L;
-		String orderBy = "";
-		SpecialityDescription specialityDesc = null;
-		if (order.equals("price")) {
-			orderBy = Constants.ORDER_BY_PRICE;
-		} else if (order.equals("reviews")) {
-			orderBy = Constants.ORDER_BY_REVIEWS;
-		} else if (order.equals("rating")) {
-			orderBy = Constants.ORDER_BY_RATING;
-		}
-		if (region_id != null && speciality_id != null) {
-			list = (List<Doctor>) dao.getListBySpecialityAndRegion(params, speciality_id, region_id, pageSize,
-					pageNumber, orderBy);
-			count = dao.countBySpecialityAndRegion(params, speciality_id, region_id);
-			specialityDesc = specDescDao.getBySpecialityId(speciality_id);
-		} else if (region_id != null && speciality_id == null) {
-			list = dao.getListByRegion(params, region_id, pageSize, pageNumber, orderBy);
-			count = dao.countByRegion(params, region_id);
-		} else if (region_id == null && speciality_id != null) {
-			list = dao.getListBySpeciality(params, speciality_id, pageSize, pageNumber, orderBy);
-			count = dao.countBySpeciality(params, speciality_id);
-			specialityDesc = specDescDao.getBySpecialityId(speciality_id);
-		} else {
-			list = dao.getList(params, pageSize, pageNumber, orderBy);
-			count = dao.count(params);
-		}
+		count = dao.countBySpecialityAndRegion(params, speciality_id, region_id);
+
+
+//		if (order.equals("price")) {
+//			Comparator<Doctor> byPrice = (p, o) -> p.getPrice().compareTo(o.getPrice());
+//
+//		} else if (order.equals("reviews")) {
+//			Comparator<Doctor> byReviews = (p, o) -> p.getReviewsNumber().compareTo(o.getReviewsNumber());
+//
+//		} else if (order.equals("rating")) {
+//			Comparator<Doctor> byRating = (p, o) -> p.getRating().compareTo(o.getRating());
+//
+//		}
+//		List<Price> prices = priceService.getByRegionAndSpeciality(params, speciality_id, region_id, pageSize,
+//				pageNumber, order);
+//		System.out.println("Size of p is " + prices.size());
+//		for (Price price : prices) {
+//			Doctor doctor = price.getDoctor();
+//			doctor.setPrice(price.getPrice());
+//			if(!doctors.contains(doctor)) {
+//				doctors.add(doctor);
+//			}
+//		}
+//		System.out.println("Size of d is " + doctors.size());
+		// if (region_id != null && speciality_id != null) {
+		// list = (List<Doctor>) dao.getListBySpecialityAndRegion(params,
+		// speciality_id, region_id, pageSize,
+		// pageNumber, orderBy);
+		// count = dao.countBySpecialityAndRegion(params, speciality_id,
+		// region_id);
+		// specialityDesc = specDescDao.getBySpecialityId(speciality_id);
+		// } else if (region_id != null && speciality_id == null) {
+		// list = dao.getListByRegion(params, region_id, pageSize, pageNumber,
+		// orderBy);
+		// count = dao.countByRegion(params, region_id);
+		// } else if (region_id == null && speciality_id != null) {
+		// list = dao.getListBySpeciality(params, speciality_id, pageSize,
+		// pageNumber, orderBy);
+		// count = dao.countBySpeciality(params, speciality_id);
+		// specialityDesc = specDescDao.getBySpecialityId(speciality_id);
+		// } else {
+		// list = dao.getList(params, pageSize, pageNumber, orderBy);
+		// count = dao.count(params);
+		// }
+		
+		
 
 		Results results = new Results();
 		results.setCurrentPage(pageNumber);
-		results.setResultList(list);
+		results.setResultList(doctors);
 		results.setTotalFound(count);
 		results.setMaxPage((int) Math.ceil((count / (double) pageSize)));
 		if (specialityDesc != null) {

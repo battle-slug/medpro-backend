@@ -11,7 +11,7 @@ import javax.persistence.ManyToOne;
 import javax.persistence.Table;
 
 @Entity
-@Table(name = "regions")
+@Table(name = "region")
 public class Region {
 
 	@Id
@@ -22,9 +22,9 @@ public class Region {
 	@Column(name = "regname", length = 50, nullable = false)
 	private String regName;
 //
-//	@JoinColumn(name = "district_id")
-//	@ManyToOne(fetch = FetchType.LAZY)
-//	private District district;
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "district_id")
+	private District district;
 
 	// @JoinTable(
 	// name = "doctors_regions",joinColumns = @JoinColumn(name = "region_id"),

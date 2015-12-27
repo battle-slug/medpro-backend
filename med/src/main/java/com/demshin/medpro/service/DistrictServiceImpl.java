@@ -56,6 +56,11 @@ public class DistrictServiceImpl implements DistrictService {
 	public void edit(District district) {
 		dao.editDistrict(district);
 	}
+
+	@Override
+	public District getByRegion(Long id) {
+		return dao.getByRegion(id);
+	}
 	
 	
 

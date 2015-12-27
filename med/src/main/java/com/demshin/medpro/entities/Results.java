@@ -1,22 +1,22 @@
 package com.demshin.medpro.entities;
 
 import java.util.ArrayList;
-import java.util.List;
+import java.util.Collection;
 
 public class Results {
 	private long totalFound;
 	private int currentPage;
 	private int maxPage;
 	private String specialityDescription;
-	private List resultList;
+	private Collection resultList;
 
 	public Results() {
 		super();
-		this.totalFound=0L;
-		this.currentPage=1;
-		this.maxPage=1;
-		this.specialityDescription="";
-		this.resultList=new ArrayList();
+		this.totalFound = 0L;
+		this.currentPage = 1;
+		this.maxPage = 1;
+		this.specialityDescription = "";
+		this.resultList = new ArrayList();
 	}
 
 	public long getTotalFound() {
@@ -43,20 +43,20 @@ public class Results {
 		this.maxPage = maxPage;
 	}
 
-	public List getResultList() {
-		return resultList;
-	}
-
-	public void setResultList(List resultList) {
-		this.resultList = resultList;
-	}
-
 	public String getSpecialityDescription() {
 		return specialityDescription;
 	}
 
 	public void setSpecialityDescription(String specialityDescription) {
 		this.specialityDescription = specialityDescription;
+	}
+
+	public Collection getResultList() {
+		return resultList;
+	}
+
+	public void setResultList(Collection resultList) {
+		this.resultList = resultList;
 	}
 
 }

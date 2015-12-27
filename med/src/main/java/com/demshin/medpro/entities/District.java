@@ -15,7 +15,7 @@ import javax.persistence.OneToMany;
 import javax.persistence.Table;
 
 @Entity
-@Table(name = "districts")
+@Table(name = "district")
 public class District {
 
 	@Id
@@ -32,8 +32,7 @@ public class District {
 //    inverseJoinColumns=@JoinColumn(name="region_id"))
 //	private List<Region> regions;
 //	
-	@OneToMany(fetch=FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval=true)
-	@JoinColumn(name="district_id")
+	@OneToMany(fetch=FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval=true, mappedBy="district")
 	private List<Region> regions;
 
 	public District(String distName) {

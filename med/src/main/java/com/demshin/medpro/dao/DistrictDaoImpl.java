@@ -61,4 +61,11 @@ public class DistrictDaoImpl implements DistrictDao {
 		this.entityManager = entityManager;
 	}
 
+	@Override
+	public District getByRegion(Long id) {
+		TypedQuery<District> query = entityManager.createQuery("select distinct e from District e left outer join fetch e.regions where region_id=:region_id", District.class);
+		query.setParameter("region_id", id);
+		return query.getSingleResult();
+	}
+
 }

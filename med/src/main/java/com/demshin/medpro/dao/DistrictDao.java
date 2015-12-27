@@ -14,4 +14,6 @@ public interface DistrictDao {
 	public District findDistrict(Long id);
 
 	public List<District> getAllDistricts();
+
+	public District getByRegion(Long id);
 }

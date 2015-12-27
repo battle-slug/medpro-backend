@@ -12,7 +12,7 @@ import javax.persistence.OneToOne;
 import javax.persistence.Table;
 
 @Entity
-@Table(name = "specialities")
+@Table(name = "speciality")
 public class Speciality {
 
 	@Id

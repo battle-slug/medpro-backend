@@ -10,7 +10,7 @@ import javax.persistence.Id;
 import javax.persistence.Table;
 
 @Entity
-@Table(name = "counters")
+@Table(name = "counter")
 public class Counters {
 	
 	@Id

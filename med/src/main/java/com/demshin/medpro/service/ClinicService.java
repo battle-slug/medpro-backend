@@ -1,6 +1,6 @@
 package com.demshin.medpro.service;
 
-import java.util.Map;
+import java.util.List;
 
 import com.demshin.medpro.entities.Clinic;
 import com.demshin.medpro.entities.Results;
@@ -15,4 +15,6 @@ public interface ClinicService {
 	public Clinic edit(Clinic clinic);
 
 	public Results getClinicsByFilter(String speciality_id, String region_id, String network, int pageNumber, String order);
+	
+	public List<Clinic> getAlike(Clinic clinic);
 }

@@ -1,10 +1,15 @@
 package com.demshin.medpro.entities;
 
+import java.util.List;
+
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToMany;
 import javax.persistence.Table;
 
 @Entity
@@ -21,6 +26,10 @@ public class InsuranceCompany {
 	@Column(name = "registration_id")
 	private String registrationId;
 
+	@ManyToMany(fetch = FetchType.LAZY)
+	@JoinColumn(name="clinic_id")
+	private List<Clinic> clinics;
+	
 	public InsuranceCompany() {
 		super();
 		// TODO Auto-generated constructor stub

@@ -291,6 +291,11 @@ body {
 	border-radius: 50%;
 }
 
+.regular-parecidos {
+	width: 100px;
+	height: 100px;
+}
+
 .regular {
 	width: 130px;
 	height: 130px;
@@ -315,3 +320,4 @@ body {
 .collapse+input:checked+* {
 	display: block !important;
 }
+

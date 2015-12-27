@@ -57,7 +57,12 @@ var initialState = {
         locale: "pt_PT"
     },
     optionsReg: [],
-    optionsSpec: []
+    optionsSpec: [],
+    doctor: {
+        clinics: [],
+        specialities: [],
+        reviews: []
+    }
 };
 
 
@@ -65,6 +70,20 @@ var setRegCreator = function (optionsReg) {
     return {
         type: 'ADD_REGS',
         data: optionsReg
+    }
+};
+
+var setDocCreator = function (doctor) {
+    return {
+        type: 'DOCTOR',
+        data: doctor
+    }
+};
+
+var setClinCreator = function (clinic) {
+    return {
+        type: 'CLINIC',
+        data: clinic
     }
 };
 
@@ -175,6 +194,10 @@ var clinDispatcher = function (clinics) {
     store.dispatch(clinicsCreator(clinics));
 };
 
+var docIndDispatcher = function (doctor) {
+    store.dispatch(setDocCreator(doctor));
+};
+
 var setOptReducer = function (state = initialState, action) {
     console.log('itemsReducer was called with state', state, 'and action', action)
 
@@ -244,6 +267,16 @@ var setOptReducer = function (state = initialState, action) {
                 ...state,
                 network: action.data
             }
+        case 'DOCTOR':
+            return {
+                ...state,
+                doctor: action.data
+            }
+        case 'CLINIC':
+            return {
+                ...state,
+                clinic: action.data
+            }
         default:
             return state;
     }
@@ -271,7 +304,9 @@ function mapStateToProps(state) {
         specialityId: state.specialityId,
         specialityName: state.specialityName,
         network: state.network,
-        specName: state.specName
+        specName: state.specName,
+        doctor: state.doctor,
+        clinic: state.clinic
     };
 };
 
@@ -760,12 +795,14 @@ var Doctor = React.createClass({
         return (
             <div className="person">
                 <div className="photo">
-                    <img className="circular" src={'/resources/pics/' + this.props.data.image + '.png'}/><br />esperiençia
+                    <Link to={`/doctors/${this.props.data.doctor_id}`}><img className="circular"
+                                                                            src={'/resources/pics/' + this.props.data.image + '.png'}/></Link><br />esperiençia
                     <br /> {new Date().getFullYear() - this.props.data.startedWorking} anos
                 </div>
 
                 <div className="info">
-                    <h1> {this.props.data.firstName} {this.props.data.lastName} </h1>
+                    <Link to={`/doctors/${this.props.data.doctor_id}`}>
+                        <h1>{this.props.data.firstName} {this.props.data.lastName} </h1></Link>
                     <SpecialityList data={this.props.data.specialities}/>
 
 
@@ -773,9 +810,10 @@ var Doctor = React.createClass({
 
                     <span className="marcar">*Marcar consulta</span>
 
+
                     <div className="price">
-                        <span className="title">Preço: </span> <span
-                        className="coast">{this.props.data.price.toFixed(2)} €</span >
+                        <span className="title">{this.props.data.price == null ? null : 'Preço: '}</span> <span
+                        className="coast">{this.props.data.price == null ? null : this.props.data.price.toFixed(2) + ' €'}</span >
                     </div>
 
                     <div className="break"></div>
@@ -787,7 +825,8 @@ var Doctor = React.createClass({
                         <span className="title"> Rating </span> <span
                         className="bal"> {this.props.data.rating}</span><span className="total-bal">/10</span></div>
                     <div className="avaliacoes">
-                        <span className="title">Avaliações</span> <span className="bal">{this.props.data.reviews}</span>
+                        <span className="title">Avaliações</span> <span
+                        className="bal">{this.props.data.reviewsNumber}</span>
                     </div>
                 </div>
                 <div className="break"></div>
@@ -833,7 +872,8 @@ var Clinic = React.createClass({
 
                     <div>
                         <label className="collapse" htmlFor={this.props.data.clinic_id}><span
-                            className="endereco">{this.props.data.address}</span><span className="minutes">(click to show the map)</span></label>
+                            className="endereco">{this.props.data.address}</span><span
+                            className="minutes">(show map)</span></label>
                         <input id={this.props.data.clinic_id} type="checkbox"/>
 
                         <div>
@@ -851,7 +891,8 @@ var Clinic = React.createClass({
                         <span className="title"> Rating </span> <span
                         className="bal"> {this.props.data.rating}</span><span className="total-bal">/10</span></div>
                     <div className="avaliacoes">
-                        <span className="title">Avaliações</span> <span className="bal">{this.props.data.reviews}</span>
+                        <span className="title">Avaliações</span> <span
+                        className="bal">{this.props.data.reviewsNumber}</span>
                     </div>
                 </div>
                 <div className="break"></div>
@@ -877,7 +918,8 @@ var DoctorClinic = React.createClass({
             <div>
                 <label className="collapse" htmlFor={this.props.data.clinic_id}><span
                     className="clinica">{this.props.data.commercial_name}</span><span
-                    className="endereco">{this.props.data.address}</span><span className="minutes">(click to show the map)</span></label>
+                    className="endereco">{this.props.data.address}</span><span
+                    className="minutes">(show map)</span></label>
                 <input id={this.props.data.clinic_id} type="checkbox"/>
 
                 <div>
@@ -903,7 +945,7 @@ var SummaryMedicos = React.createClass({
     },
 
     handleReviews: function () {
-        this.props.dispatch(orderByCreator('reviews'))
+        this.props.dispatch(orderByCreator('reviewsNumber'))
     },
 
     handlePrice: function () {
@@ -960,7 +1002,7 @@ var SummaryMedicos = React.createClass({
             },
             {
                 name: 'orderBy',
-                value: 'reviews'
+                value: 'reviewsNumber'
             },
         ])
         var queryPrice = formQuery([
@@ -991,7 +1033,7 @@ var SummaryMedicos = React.createClass({
         ])
         return (
             <div className="summary">
-                <span className="total-medicos">{this.props.totalFound}</span> <span
+                <span className="total-medicos">{this.props.doctors.totalFound}</span> <span
                 className="title-medicos">médicos</span>
 
                 <span className="ordenar"><b>Ordenar par:</b> &nbsp;&nbsp;&nbsp;
@@ -1023,7 +1065,7 @@ var SummaryClinics = React.createClass({
     },
 
     handleReviews: function () {
-        this.props.dispatch(orderByCreator('reviews'))
+        this.props.dispatch(orderByCreator('reviewsNumber'))
     },
 
 
@@ -1070,7 +1112,7 @@ var SummaryClinics = React.createClass({
             },
             {
                 name: 'orderBy',
-                value: 'rating'
+                value: 'reviewsNumber'
             },
         ])
         return (
@@ -1276,10 +1318,10 @@ var Breadcrumbs = React.createClass({
         ]);
         return ( <div>
                 <div className="breadcrumbs">
-                    <Link to="/"> Home </Link> \ <Link to={`/search/${this.props.searchType}`}
+                    <Link to="/"> Home </Link> / <Link to={`/search/${this.props.searchType}`}
                                                        query={query}
                                                        onClick={this.handleClick}>{this.props.searchType == 'doctors' ? 'Medicos' : 'Clinicas'}</Link>
-                    \
+                    /
                     <a className="current"> {this.props.specialityId == 'all' ? null : this.props.specName} </a>
                 </div>
 
@@ -1749,6 +1791,9 @@ function fetch(location) {
     else if (location.pathname.indexOf("search/clinics") > -1) {
         loadResultsFromServer(url, clinDispatcher)
     }
+    else if (location.pathname.indexOf("/doctors") == 0) {
+        loadResultsFromServer(url, docIndDispatcher)
+    }
 
 };
 
@@ -1792,7 +1837,7 @@ var DoctorsContainer = React.createClass({
             },
             {
                 name: 'orderBy',
-                value: this.props.orderBy
+                value: this.props.orderBy == 'price' ? 'rating' : this.props.orderBy
             },
         ])
         this.props.dispatch(searchTypeCreator('clinics'))
@@ -1817,48 +1862,19 @@ var DoctorsContainer = React.createClass({
                     </div>
 
                     <SearchField index={index}
-                                 optionsSpec={this.props.optionsSpec}
-                                 optionsReg={this.props.optionsReg}
-                                 kids={this.props.kids}
-                                 home={this.props.home}
-                                 dispatch={this.props.dispatch}
-                                 searchType={this.props.searchType}
-                                 specialityId={this.props.specialityId}
-                                 regionId={this.props.regionId}
-                                 specialityName={this.props.specialityName}
-                                 orderBy={this.props.orderBy}
-                                 network={this.props.network}
-                                 history={this.context.history}/>
+                        {...this.props}/>
                 </div>
 
                 <div id="body">
                     <div className="main">
                         <Breadcrumbs specialityDescription={this.props.doctors.specialityDescription}
-                                     kids={this.props.kids}
-                                     home={this.props.home}
-                                     searchType={this.props.searchType}
-                                     orderBy={this.props.orderBy}
-                                     dispatch={this.props.dispatch}
-                                     specName={this.props.specName}
-                                     specialityId={this.props.specialityId}/>
-                        <SummaryMedicos totalFound={this.props.doctors.totalFound}
-                                        page={this.props.doctors.currentPage}
-                                        kids={this.props.kids}
-                                        home={this.props.home}
-                                        dispatch={this.props.dispatch}
-                                        searchType={this.props.searchType}
-                                        specialityId={this.props.specialityId}
-                                        regionId={this.props.regionId}
-                                        orderBy={this.props.orderBy}>
+                            {...this.props}/>
+                        <SummaryMedicos {...this.props}>
                             <ChecksDoctors {...this.props} />
                         </SummaryMedicos>
                         <DoctorsList data={this.props.doctors.resultList}/>
                         <PageList entities={this.props.doctors}
-                                  searchType={this.props.searchType}
-                                  kids={this.props.kids}
-                                  home={this.props.home}
-                                  orderBy={this.props.orderBy}
-                                  location={this.props.location}/>
+                            {...this.props}/>
 
                         <div className="break"></div>
 
@@ -2009,6 +2025,185 @@ var history = createBrowserHistory();
 history.listen(() => fetch(location));
 
 
+var BcInd = React.createClass({
+
+    handleClick: function () {
+        this.props.dispatch(currentRegIdCreator('all'))
+        this.props.dispatch(currentSpecIdCreator('all'))
+    },
+
+
+    render: function () {
+
+        var query = this.props.searchType == 'doctors' ? formQuery([
+            {
+                name: 'kids',
+                value: this.props.kids
+            },
+            {
+                name: 'home',
+                value: this.props.home
+            },
+            {
+                name: 'page',
+                value: 1
+            },
+            {
+                name: 'orderBy',
+                value: this.props.orderBy
+            },
+        ]) : formQuery([
+            {
+                name: 'network',
+                value: this.props.network
+            },
+            {
+                name: 'page',
+                value: 1
+            },
+            {
+                name: 'orderBy',
+                value: this.props.orderBy
+            },
+        ]);
+
+        return ( <div>
+                <div className="breadcrumbs">
+                    <Link to="/"> Home </Link> / <Link to={`/search/${this.props.searchType}`}
+                                                       query={query}
+                                                       onClick={this.handleClick}>{this.props.searchType == 'doctors' ? 'Medicos' : 'Clinicas'}</Link>
+                    /
+                    <Link to={`/search/${this.props.searchType}`}
+                          query={{speciality: this.props.specialityId}}>{this.props.specialityId == 'all' ? null : this.props.specialityId == undefined ? null : this.props.specName + ' / ' }</Link>
+                    <a className="current">{this.props.searchType == 'doctors' ? this.props.doctor.firstName + ' ' + this.props.doctor.lastName : this.props.clinic.commercial_name}</a>
+                </div>
+
+                <hr/>
+            </div>
+        );
+    }
+});
+
+
+var ReviewList = React.createClass({
+    render: function () {
+        var reviewNodes = this.props.data.map(function (review) {
+            return (
+                <Review key={review.review_id} data={review}>
+                </Review>
+            );
+        });
+        return (
+            <div> {reviewNodes}</div>
+        )
+    }
+});
+
+var Review = React.createClass({
+    render: function () {
+        return (
+            <div className="aval">
+                <span>{this.props.data.authorName}</span><span data-rating={this.props.data.scoreProf}>Profisionalismo</span><span data-rating={this.props.data.scoreAtent}>Atenção</span><span data-rating={this.props.data.scorePrice}>Preço\Qualidade</span><div>{this.props.data.reviewText}</div>
+            </div>
+        );
+    }
+});
+
+
+var DocContainer = React.createClass({
+    handleTab: function () {
+        console.log("handleTabDoctor fired, field");
+        var url = formUrl('/search/clinics', [
+            {
+                name: 'speciality',
+                value: this.props.specialityId
+            },
+            {
+                name: 'region',
+                value: this.props.regionId
+            },
+            {
+                name: 'network',
+                value: this.props.network
+            },
+            {
+                name: 'page',
+                value: 1
+            },
+            {
+                name: 'orderBy',
+                value: this.props.orderBy == 'price' ? 'rating' : this.props.orderBy
+            },
+        ])
+        this.props.dispatch(searchTypeCreator('clinics'))
+        this.context.history.pushState(null, url)
+    },
+
+    render: function () {
+        var index = false
+
+
+        return (
+            <div>
+                <Header />
+
+                <div id="top-menu">
+                    <div className="tabs">
+                        <div className="button1notactive" onClick={this.handleTab}>* Clínicas</div>
+                        <div className="button2active">* Médicos</div>
+                        <span className="text">Encontre o seu médico ou clínica preferida</span>
+                        <span className="arrows"></span>
+                        <span className="text">Marque a sua consulta on-line!</span>
+                    </div>
+
+                    <SearchField index={index}
+                        {...this.props}/>
+                </div>
+
+                <div id="body">
+                    <div className="main">
+                        <BcInd {...this.props}/>
+                        <Doctor data={this.props.doctor}/>
+
+                        <div className="break"></div>
+
+                        <table id="detail" width="100%" cellPadding="5" cellSpacing="0">
+                            <tbody>
+                            <tr>
+                                <td className="title" width="150">Serviços</td>
+                                <td className="text">{this.props.doctor.services}</td>
+                            </tr>
+
+
+                            <tr>
+                                <td className="title">Cursos</td>
+                                <td className="text">{this.props.doctor.courses}</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                        <div className="break"></div>
+                        <hr />
+                        <h1>Avaliações</h1>
+                        <ReviewList data={this.props.doctor.reviews}/>
+                        <hr />
+                        <div className="bottom-text">Deixe-nos os seus comentários. Eles permitem-nos tornar o nosso
+                            serviço melhor e mais conveniente para si
+                        </div>
+                    </div>
+                    <SpecList {...this.props}/>
+                </div>
+                <img id="index-logo" src="/resources/images/logo.png"/>
+            </div>
+        )
+    }
+});
+
+DocContainer.contextTypes = {
+    history: React.PropTypes.object.isRequired
+};
+
+var Doc = connect(mapStateToProps)(DocContainer);
+
 ReactDOM.render(
     <Provider store={store}>
         <Router history={history}>
@@ -2016,6 +2211,8 @@ ReactDOM.render(
             </Route>
             <Route path="/search/doctors" component={Doctors}/>
             <Route path="/search/clinics" component={Clinics}/>
+
+            <Route path="/doctors/:doctor_id" component={Doc}/>
         </Router>
     </Provider>,
     document.getElementById("container")

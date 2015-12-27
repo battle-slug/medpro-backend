@@ -11,7 +11,6 @@ import org.springframework.transaction.annotation.Transactional;
 import com.demshin.medpro.dao.ClinicDao;
 import com.demshin.medpro.dao.SpecialityDescriptionDao;
 import com.demshin.medpro.entities.Clinic;
-import com.demshin.medpro.entities.Doctor;
 import com.demshin.medpro.entities.Results;
 import com.demshin.medpro.entities.SpecialityDescription;
 import com.demshin.medpro.util.Constants;
@@ -34,8 +33,7 @@ public class ClinicServiceImpl implements ClinicService {
 
 	@Override
 	public Clinic get(Long id) {
-		// TODO Auto-generated method stub
-		return null;
+		return (Clinic) dao.find(id);
 	}
 
 	@Override
@@ -102,5 +100,19 @@ public class ClinicServiceImpl implements ClinicService {
 			results.setSpecialityDescription(specialityDesc.getDescriptionText());
 		}
 		return results;
+	}
+
+	@Override
+	public List<Clinic> getAlike(Clinic clinic) {
+		Map params = new HashMap<String, Object>();
+
+		if (clinic.isNetwork()) {
+			params.put("network", true);
+		}
+
+		params.put("not d.clinic_id", clinic.getClinic_id());
+		Long speciality_id = clinic.getSpecialities().iterator().next().getSpeciality_id();
+		Long region_id = clinic.getRegions().getRegion_id();
+		return (List<Clinic>) dao.getListBySpecialityAndRegion(params, speciality_id, region_id, 2, 1, Constants.ORDER_BY_RATING);
 	}
 }

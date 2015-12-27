@@ -19,9 +19,13 @@ import javax.persistence.OneToMany;
 import javax.persistence.Table;
 import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
+import javax.persistence.Transient;
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 
 @Entity
-@Table(name = "doctors")
+@Table(name = "doctor")
 public class Doctor {
 	@Id
 	@Column(name = "doctor_id")
@@ -41,7 +45,7 @@ public class Doctor {
 	private String image;
 
 	@Column(name = "rating")
-	private int rating;
+	private Integer rating;
 
 	@Column(name = "services")
 	private String services;
@@ -50,10 +54,7 @@ public class Doctor {
 	private String courses;
 
 	@Column(name = "reviewsnumber")
-	private int reviewsNumber;
-
-	@Column(name = "price", precision = 12, scale = 2)
-	private BigDecimal price;
+	private Integer reviewsNumber;
 
 	@Column(name = "description")
 	private String description;
@@ -64,44 +65,30 @@ public class Doctor {
 	@Column(name = "home")
 	private boolean home;
 
-	// @OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL,
-	// orphanRemoval = true)
-	// @JoinColumn(name = "doctor_id")
-	// private List<Schedule> schedules;
+	@Column(name = "price")
+	private BigDecimal price;
 
-	 @OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL,
-	 orphanRemoval = true)
-	 @JoinColumn(name = "doctor_id")
-	 private Set<Review> reviews;
+	@OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true, mappedBy = "doctor")
+	private List<Price> prices;
+
+	@OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
+	@JoinColumn(name = "doctor_id")
+	private Set<Review> reviews;
 
 	@Column(name = "created", columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP", insertable = false, updatable = false)
 	@Temporal(TemporalType.TIMESTAMP)
 	private Date created;
 
-	public int getRating() {
-		return rating;
-	}
-
-	public void setRating(int rating) {
-		this.rating = rating;
-	}
-
-	@JoinTable(name = "doctors_specialities", joinColumns = @JoinColumn(name = "doctor_id") , inverseJoinColumns = @JoinColumn(name = "specialities_id") )
+	@JoinTable(name = "doctor_speciality", joinColumns = @JoinColumn(name = "doctor_id") , inverseJoinColumns = @JoinColumn(name = "speciality_id") )
 	@ManyToMany(fetch = FetchType.EAGER)
 	private Set<Speciality> specialities;
 
-	@JoinTable(name = "doctors_clinics", joinColumns = @JoinColumn(name = "doctor_id") , inverseJoinColumns = @JoinColumn(name = "clinic_id") )
-	@ManyToMany(fetch = FetchType.EAGER)
+	@ManyToMany(mappedBy = "doctors", fetch = FetchType.EAGER)
 	private Set<Clinic> clinics;
 
-	@JoinTable(name = "doctors_regions", joinColumns = @JoinColumn(name = "doctor_id") , inverseJoinColumns = @JoinColumn(name = "region_id") )
+	@JoinTable(name = "doctor_region", joinColumns = @JoinColumn(name = "doctor_id") , inverseJoinColumns = @JoinColumn(name = "region_id") )
 	@ManyToMany(fetch = FetchType.LAZY)
 	private Set<Region> regions;
-
-	// @JoinTable(name = "doctors_districts", joinColumns = @JoinColumn(name =
-	// "doctor_id") , inverseJoinColumns = @JoinColumn(name = "district_id") )
-	// @ManyToMany(fetch = FetchType.EAGER)
-	// private List<District> districts;
 
 	public String getFirstName() {
 		return firstName;
@@ -127,36 +114,12 @@ public class Doctor {
 		this.doctor_id = doctor_id;
 	}
 
-	// public List<Clinic> getClinics() {
-	// return clinics;
-	// }
-	//
-	// public void setClinics(List<Clinic> clinics) {
-	// this.clinics = clinics;
-	// }
-
-	// public List<District> getDistricts() {
-	// return districts;
-	// }
-	//
-	// public void setDistricts(List<District> districts) {
-	// this.districts = districts;
-	// }
-
 	public String getImage() {
 		return image;
 	}
 
 	public void setImage(String image) {
 		this.image = image;
-	}
-
-	public BigDecimal getPrice() {
-		return price;
-	}
-
-	public void setPrice(BigDecimal price) {
-		this.price = price;
 	}
 
 	public String getDescription() {
@@ -191,28 +154,12 @@ public class Doctor {
 		this.home = home;
 	}
 
-	// public List<Schedule> getSchedules() {
-	// return schedules;
-	// }
-	//
-	// public void setSchedules(List<Schedule> schedules) {
-	// this.schedules = schedules;
-	// }
-
 	public Date getCreated() {
 		return created;
 	}
 
 	public void setCreated(Date created) {
 		this.created = created;
-	}
-
-	public int getReviewsNumber() {
-		return reviewsNumber;
-	}
-
-	public void setReviewsNumber(int reviewsNumber) {
-		this.reviewsNumber = reviewsNumber;
 	}
 
 	public Set<Clinic> getClinics() {
@@ -261,6 +208,36 @@ public class Doctor {
 
 	public void setReviews(Set<Review> reviews) {
 		this.reviews = reviews;
+	}
+
+	public BigDecimal getPrice() {
+		return price;
+	}
+
+	public void setPrice(BigDecimal price) {
+		this.price = price;
+	}
+
+	public Integer getReviewsNumber() {
+		return reviewsNumber;
+	}
+
+	public void setReviewsNumber(Integer reviewsNumber) {
+		this.reviewsNumber = reviewsNumber;
+	}
+
+	public void setRating(Integer rating) {
+		this.rating = rating;
+	}
+
+	public Integer getRating() {
+		return rating;
+	}
+
+	@Override
+	public boolean equals(Object doctor) {
+		Doctor o = (Doctor) doctor;
+		return this.doctor_id.equals(o.getDoctor_id());
 	}
 
 }
