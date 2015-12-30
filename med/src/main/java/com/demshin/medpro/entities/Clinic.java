@@ -16,11 +16,14 @@ import javax.persistence.JoinColumn;
 import javax.persistence.JoinTable;
 import javax.persistence.ManyToMany;
 import javax.persistence.ManyToOne;
+import javax.persistence.NamedNativeQueries;
+import javax.persistence.NamedNativeQuery;
 import javax.persistence.OneToMany;
 import javax.persistence.Table;
 import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
 import javax.persistence.Transient;
+
 
 @Entity
 @Table(name = "clinic")
@@ -94,9 +97,6 @@ public class Clinic {
 
 	@Column(name = "email")
 	private String email;
-	
-	@Column(name="price")
-	private BigDecimal price;
 
 	@Column(name = "web")
 	private String web;
@@ -117,7 +117,7 @@ public class Clinic {
 	private Set<Doctor> doctors;
 
 	@JoinTable(name = "clinic_region", joinColumns = @JoinColumn(name = "clinic_id") , inverseJoinColumns = @JoinColumn(name = "region_id") )
-	@ManyToOne(fetch = FetchType.LAZY)
+	@ManyToOne(fetch = FetchType.EAGER)
 	private Region regions;
 
 	@JoinTable(name = "clinic_speciality", joinColumns = @JoinColumn(name = "clinic_id") , inverseJoinColumns = @JoinColumn(name = "speciality_id") )
@@ -134,9 +134,6 @@ public class Clinic {
 
 	@ManyToMany(fetch = FetchType.LAZY, mappedBy = "clinics")
 	private List<InsuranceCompany> insuranceCompanies;
-
-	// @OneToOne(optional = false, fetch = FetchType.LAZY, mappedBy="clinic")
-	// private ClinicProfile clinicProfile;
 
 	public Long getClinic_id() {
 		return clinic_id;
@@ -376,14 +373,6 @@ public class Clinic {
 
 	public void setDeals(Set<Deal> deals) {
 		this.deals = deals;
-	}
-
-	public BigDecimal getPrice() {
-		return price;
-	}
-
-	public void setPrice(BigDecimal price) {
-		this.price = price;
 	}
 
 }

@@ -20,6 +20,7 @@ public class InitialState {
 	private String specName;
 	private String distName;
 	private List<?> similars;
+	private List<Doctor> clindocs;
 
 	public List<SimpleEntry<String, String>> getOptionsReg() {
 		return optionsReg;
@@ -147,6 +148,14 @@ public class InitialState {
 
 	public void setDistName(String distName) {
 		this.distName = distName;
+	}
+
+	public List<Doctor> getClindocs() {
+		return clindocs;
+	}
+
+	public void setClindocs(List<Doctor> clindocs) {
+		this.clindocs = clindocs;
 	}
 
 }

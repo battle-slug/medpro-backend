@@ -1,6 +1,7 @@
 package com.demshin.medpro.controller;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 
@@ -19,6 +20,7 @@ import com.demshin.medpro.entities.Clinic;
 import com.demshin.medpro.entities.Counters;
 import com.demshin.medpro.entities.District;
 import com.demshin.medpro.entities.Doctor;
+import com.demshin.medpro.entities.DoctorSimilar;
 import com.demshin.medpro.entities.InitialState;
 import com.demshin.medpro.entities.Results;
 import com.demshin.medpro.entities.Speciality;
@@ -26,6 +28,7 @@ import com.demshin.medpro.service.ClinicService;
 import com.demshin.medpro.service.CountersService;
 import com.demshin.medpro.service.DistrictService;
 import com.demshin.medpro.service.DoctorService;
+import com.demshin.medpro.service.DoctorSimilarService;
 import com.demshin.medpro.service.SpecialityService;
 import com.demshin.medpro.util.Constants;
 import com.demshin.medpro.util.Paginator;
@@ -36,6 +39,7 @@ import com.fasterxml.jackson.datatype.hibernate4.Hibernate4Module;
 @Controller
 public class PageController {
 	private static final Logger logger = LoggerFactory.getLogger(PageController.class);
+	private static final ObjectMapper mapper = new ObjectMapper().registerModule(new Hibernate4Module());
 
 	@Autowired
 	CountersService countersService;
@@ -52,6 +56,9 @@ public class PageController {
 	@Autowired
 	ClinicService clinService;
 
+	@Autowired
+	DoctorSimilarService doctorShortService;
+
 	@ModelAttribute("specialities")
 	public List<Speciality> prepareSpecialitiesList() {
 		return specService.getAll();
@@ -67,15 +74,31 @@ public class PageController {
 		return countersService.get();
 	}
 
-//	@Autowired
-//	ReactRenderer react;
-
 	@RequestMapping(value = "/", method = RequestMethod.GET)
 	public String showIndex(Locale locale, Model model) throws JsonProcessingException {
 		logger.info("Welcome home! The client locale is {}.", locale);
-		prepareSpecialitiesList();
-		prepareDistrictsList();
-		prepareCounters();
+		InitialState initialState = new InitialState();
+		initialState.setDoctors(new Results());
+		initialState.setClinics(new Results());
+		initialState.setHome("false");
+		initialState.setKids("false");
+		initialState.setOrderBy("rating");
+		initialState.setNetwork(Constants.ALL);
+		initialState.setRegionId(Constants.ALL);
+		initialState.setSpecialityId(Constants.ALL);
+		initialState.setSearchType("doctors");
+		initialState.setOptionsReg(new ArrayList());
+		initialState.setOptionsSpec(new ArrayList());
+		initialState.setDoctor(new Doctor(new HashSet(), new HashSet(), new HashSet()));
+		initialState.setClinic(new Clinic());
+		initialState.setClindocs(new ArrayList<Doctor>());
+		String stringInitState = "";
+		try {
+			stringInitState = mapper.writeValueAsString(initialState);
+		} catch (JsonProcessingException e) {
+			e.printStackTrace();
+		}
+		model.addAttribute("stringInitState", stringInitState);
 		return "index";
 	}
 
@@ -83,10 +106,6 @@ public class PageController {
 	public String showDoctor(Locale locale, Model model, @PathVariable("doctor_id") String doctor_id)
 			throws JsonProcessingException {
 		Doctor doctor = docService.get(Long.parseLong(doctor_id));
-
-		ObjectMapper mapper = new ObjectMapper();
-		// Registering Hibernate4Module to support lazy objects
-		mapper.registerModule(new Hibernate4Module());
 		String stringInitState = "";
 		try {
 			stringInitState = mapper.writeValueAsString(doctor);
@@ -98,8 +117,6 @@ public class PageController {
 
 		return "schedule";
 	}
-	
-	
 
 	@RequestMapping(value = "/search/doctors", method = RequestMethod.GET)
 	public String showDoctorsBySpecialityAndRegion(Locale locale, Model model,
@@ -129,9 +146,6 @@ public class PageController {
 			model.addAttribute("specName", specName);
 			initialState.setSpecName(specName);
 		}
-		ObjectMapper mapper = new ObjectMapper();
-		// Registering Hibernate4Module to support lazy objects
-		mapper.registerModule(new Hibernate4Module());
 		String stringInitState = "";
 		try {
 			stringInitState = mapper.writeValueAsString(initialState);
@@ -171,9 +185,9 @@ public class PageController {
 			model.addAttribute("specName", specName);
 			initialState.setSpecName(specName);
 		}
-		ObjectMapper mapper = new ObjectMapper();
-		// Registering Hibernate4Module to support lazy objects
-		mapper.registerModule(new Hibernate4Module());
+		// ObjectMapper mapper = new ObjectMapper();
+		// // Registering Hibernate4Module to support lazy objects
+		// mapper.registerModule(new Hibernate4Module());
 		String stringInitState = "";
 		try {
 			stringInitState = mapper.writeValueAsString(initialState);
@@ -188,12 +202,11 @@ public class PageController {
 	}
 
 	@RequestMapping(value = "/doctors/{doctor_id}", method = RequestMethod.GET)
-	public String showDoctor(Locale locale, Model model,
-			@PathVariable("doctor_id") String doctor_id,
+	public String showDoctor(Locale locale, Model model, @PathVariable("doctor_id") String doctor_id,
 			@RequestParam(value = "speciality", defaultValue = "all") String speciality_id,
 			@RequestParam(value = "region", defaultValue = "all") String region_id) {
 		Doctor doctor = null;
-
+		logger.info("Welcome home! The client locale is {}.", locale);
 		if (doctor_id.matches("[0-9]+")) {
 			doctor = docService.get(Long.parseLong(doctor_id));
 			model.addAttribute("person", doctor);
@@ -216,13 +229,9 @@ public class PageController {
 		initialState.setOptionsReg(new ArrayList());
 		initialState.setOptionsSpec(new ArrayList());
 		initialState.setDoctor(doctor);
-
-		List<Doctor> similars = docService.getAlike(doctor);
+		List<DoctorSimilar> similars = doctorShortService.getAlike(doctor);
 		model.addAttribute("similars", similars);
 		initialState.setSimilars(similars);
-		ObjectMapper mapper = new ObjectMapper();
-		// Registering Hibernate4Module to support lazy objects
-		mapper.registerModule(new Hibernate4Module());
 		String stringInitState = "";
 		try {
 			stringInitState = mapper.writeValueAsString(initialState);
@@ -234,10 +243,9 @@ public class PageController {
 		model.addAttribute("initialState", initialState);
 		return "doctor";
 	}
-	
+
 	@RequestMapping(value = "/clinics/{clinic_id}", method = RequestMethod.GET)
-	public String showClinic(Locale locale, Model model,
-			@PathVariable("clinic_id") String clinic_id,
+	public String showClinic(Locale locale, Model model, @PathVariable("clinic_id") String clinic_id,
 			@RequestParam(value = "speciality", defaultValue = "all") String speciality_id,
 			@RequestParam(value = "region", defaultValue = "all") String region_id) {
 		Clinic clinic = null;
@@ -270,9 +278,6 @@ public class PageController {
 		List<Clinic> similars = clinService.getAlike(clinic);
 		model.addAttribute("similars", similars);
 		initialState.setSimilars(similars);
-		ObjectMapper mapper = new ObjectMapper();
-		// Registering Hibernate4Module to support lazy objects
-		mapper.registerModule(new Hibernate4Module());
 		String stringInitState = "";
 		try {
 			stringInitState = mapper.writeValueAsString(initialState);
@@ -284,10 +289,9 @@ public class PageController {
 		model.addAttribute("initialState", initialState);
 		return "clinic";
 	}
-	
+
 	@RequestMapping(value = "/clinics/{clinic_id}/reviews", method = RequestMethod.GET)
-	public String showClinicReviews(Locale locale, Model model,
-			@PathVariable("clinic_id") String clinic_id,
+	public String showClinicReviews(Locale locale, Model model, @PathVariable("clinic_id") String clinic_id,
 			@RequestParam(value = "speciality", defaultValue = "all") String speciality_id,
 			@RequestParam(value = "region", defaultValue = "all") String region_id) {
 		Clinic clinic = null;
@@ -320,9 +324,6 @@ public class PageController {
 		List<Clinic> similars = clinService.getAlike(clinic);
 		model.addAttribute("similars", similars);
 		initialState.setSimilars(similars);
-		ObjectMapper mapper = new ObjectMapper();
-		// Registering Hibernate4Module to support lazy objects
-		mapper.registerModule(new Hibernate4Module());
 		String stringInitState = "";
 		try {
 			stringInitState = mapper.writeValueAsString(initialState);
@@ -334,6 +335,5 @@ public class PageController {
 		model.addAttribute("initialState", initialState);
 		return "clinic-reviews";
 	}
-
 
 }

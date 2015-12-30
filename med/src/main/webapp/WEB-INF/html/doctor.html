@@ -132,11 +132,11 @@
 
 							<div class="break"></div>
 							<div th:each="clinic: ${person.clinics}">
-								<label class="collapse" th:for="${clinic.clinic_id}"><span
+								<label class="collapse" th:for="${clinic.id.clinic_id}"><span
 									class="clinica" th:text="${clinic.commercial_name}"></span> <span
 									class="endereco" th:text="${clinic.address}"></span><span
 									class="minutes" th:text="#{showmap}"></span></label> <input
-									th:id="${clinic.clinic_id}" type="checkbox" />
+									th:id="${clinic.id.clinic_id}" type="checkbox" />
 
 								<div>
 									<iframe width="520" height="250" frameBorder="0"
@@ -231,11 +231,11 @@
 		</div>
 
 	</div>
-	<!-- 	<script th:inline="javascript">
+		<script th:inline="javascript">
 		var jsonString = /*[[${stringInitState}]]*/
 		window.__INITIAL_STATE__ = JSON.parse(jsonString)
 	</script>
-	<script th:src="@{/resources/js/main.js}"></script> -->
+	<script th:src="@{/resources/js/main.js}"></script>
 </body>
 
 </html>

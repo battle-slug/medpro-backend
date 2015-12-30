@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Map;
 
 import javax.persistence.Query;
+import javax.persistence.TypedQuery;
 
 import org.hibernate.Hibernate;
 import org.springframework.stereotype.Repository;
@@ -16,6 +17,7 @@ public class DoctorDaoImpl extends GenericDaoImpl<Doctor>implements DoctorDao {
 
 	@Override
 	public Object find(Object id) {
+		System.out.println("Doctor find invoked");
 		Doctor doctor = this.em.find(Doctor.class, id);
 		Hibernate.initialize(doctor.getReviews());
 		// Hibernate.initialize(doctor.getSchedules());
@@ -35,7 +37,7 @@ public class DoctorDaoImpl extends GenericDaoImpl<Doctor>implements DoctorDao {
 			queryString.append(" where speciality.speciality_id=:speciality_id");
 		}
 		queryString.append(getQueryParamsJoin(params));
-			queryString.append(" group by doctor_id");
+		queryString.append(" group by doctor_id");
 		queryString.append(") as select2");
 		final Query query = this.em.createNativeQuery(queryString.toString());
 		if (region_id != null && speciality_id != null) {
@@ -98,6 +100,21 @@ public class DoctorDaoImpl extends GenericDaoImpl<Doctor>implements DoctorDao {
 		List<Doctor> doctors = query.getResultList();
 
 		return doctors;
+	}
+
+	@Override
+	public List<Doctor> getListByClinicAndSpeciality(Long clinic_id, Long speciality_id) {
+		TypedQuery<Doctor> query = this.em.createQuery("select distinct d from Doctor d join d.specialities ds left outer join fetch d.clinics dc left outer join fetch d.specialities where dc.id.clinic_id=:clinic_id and ds.speciality_id=:speciality_id", Doctor.class);
+		query.setParameter("clinic_id", clinic_id);
+		query.setParameter("speciality_id", speciality_id);
+		return query.getResultList();
+	}
+
+	@Override
+	public List<Doctor> getListByClinic(Long clinic_id) {
+		TypedQuery<Doctor> query = this.em.createQuery("select distinct d from Doctor d left outer join fetch d.clinics dc left outer join fetch d.specialities where dc.id.clinic_id=:clinic_id", Doctor.class);
+		query.setParameter("clinic_id", clinic_id);
+		return query.getResultList();
 	}
 
 }

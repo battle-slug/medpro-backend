@@ -115,4 +115,5 @@ public class ClinicServiceImpl implements ClinicService {
 		Long region_id = clinic.getRegions().getRegion_id();
 		return (List<Clinic>) dao.getListBySpecialityAndRegion(params, speciality_id, region_id, 2, 1, Constants.ORDER_BY_RATING);
 	}
+
 }

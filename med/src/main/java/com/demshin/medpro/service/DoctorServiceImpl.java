@@ -1,11 +1,9 @@
 package com.demshin.medpro.service;
 
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.TreeSet;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -14,7 +12,6 @@ import org.springframework.transaction.annotation.Transactional;
 import com.demshin.medpro.dao.DoctorDao;
 import com.demshin.medpro.dao.SpecialityDescriptionDao;
 import com.demshin.medpro.entities.Doctor;
-import com.demshin.medpro.entities.Price;
 import com.demshin.medpro.entities.Results;
 import com.demshin.medpro.entities.SpecialityDescription;
 import com.demshin.medpro.util.Constants;
@@ -27,7 +24,7 @@ public class DoctorServiceImpl implements DoctorService {
 	DoctorDao dao;
 
 	@Autowired
-	PriceService priceService;
+	ClinicService clinService;
 
 	@Autowired
 	SpecialityDescriptionDao specDescDao;
@@ -45,7 +42,9 @@ public class DoctorServiceImpl implements DoctorService {
 
 	@Override
 	public Doctor get(Long id) {
-		return (Doctor) dao.find(id);
+		System.out.println("Doctor service inv");
+		Doctor doctor = (Doctor) dao.find(id);
+		return doctor;
 	}
 
 	@Override
@@ -85,32 +84,36 @@ public class DoctorServiceImpl implements DoctorService {
 		if (region.matches("[0-9]+")) {
 			region_id = Long.parseLong(region);
 		}
-		List<Doctor> doctors = dao.getListBySpecialityAndRegion(params, speciality_id, region_id, pageSize, pageNumber, order);
+		List<Doctor> doctors = dao.getListBySpecialityAndRegion(params, speciality_id, region_id, pageSize, pageNumber,
+				order);
 		long count = 0L;
 		count = dao.countBySpecialityAndRegion(params, speciality_id, region_id);
 
-
-//		if (order.equals("price")) {
-//			Comparator<Doctor> byPrice = (p, o) -> p.getPrice().compareTo(o.getPrice());
-//
-//		} else if (order.equals("reviews")) {
-//			Comparator<Doctor> byReviews = (p, o) -> p.getReviewsNumber().compareTo(o.getReviewsNumber());
-//
-//		} else if (order.equals("rating")) {
-//			Comparator<Doctor> byRating = (p, o) -> p.getRating().compareTo(o.getRating());
-//
-//		}
-//		List<Price> prices = priceService.getByRegionAndSpeciality(params, speciality_id, region_id, pageSize,
-//				pageNumber, order);
-//		System.out.println("Size of p is " + prices.size());
-//		for (Price price : prices) {
-//			Doctor doctor = price.getDoctor();
-//			doctor.setPrice(price.getPrice());
-//			if(!doctors.contains(doctor)) {
-//				doctors.add(doctor);
-//			}
-//		}
-//		System.out.println("Size of d is " + doctors.size());
+		// if (order.equals("price")) {
+		// Comparator<Doctor> byPrice = (p, o) ->
+		// p.getPrice().compareTo(o.getPrice());
+		//
+		// } else if (order.equals("reviews")) {
+		// Comparator<Doctor> byReviews = (p, o) ->
+		// p.getReviewsNumber().compareTo(o.getReviewsNumber());
+		//
+		// } else if (order.equals("rating")) {
+		// Comparator<Doctor> byRating = (p, o) ->
+		// p.getRating().compareTo(o.getRating());
+		//
+		// }
+		// List<Price> prices = priceService.getByRegionAndSpeciality(params,
+		// speciality_id, region_id, pageSize,
+		// pageNumber, order);
+		// System.out.println("Size of p is " + prices.size());
+		// for (Price price : prices) {
+		// Doctor doctor = price.getDoctor();
+		// doctor.setPrice(price.getPrice());
+		// if(!doctors.contains(doctor)) {
+		// doctors.add(doctor);
+		// }
+		// }
+		// System.out.println("Size of d is " + doctors.size());
 		// if (region_id != null && speciality_id != null) {
 		// list = (List<Doctor>) dao.getListBySpecialityAndRegion(params,
 		// speciality_id, region_id, pageSize,
@@ -131,8 +134,6 @@ public class DoctorServiceImpl implements DoctorService {
 		// list = dao.getList(params, pageSize, pageNumber, orderBy);
 		// count = dao.count(params);
 		// }
-		
-		
 
 		Results results = new Results();
 		results.setCurrentPage(pageNumber);
@@ -158,6 +159,22 @@ public class DoctorServiceImpl implements DoctorService {
 		params.put("not d.doctor_id", doctor.getDoctor_id());
 		Long speciality_id = doctor.getSpecialities().iterator().next().getSpeciality_id();
 		return (List<Doctor>) dao.getListBySpeciality(params, speciality_id, 2, 1, Constants.ORDER_BY_RATING);
+	}
+
+	@Override
+	public List<Doctor> getListByClinicAndSpeciality(String clinic_id, String speciality_id) {
+		Long speciality = null;
+		Long clinic = null;
+		if (speciality_id.matches("[0-9]+") && clinic_id.matches("[0-9]+")) {
+			speciality = Long.parseLong(speciality_id);
+			clinic = Long.parseLong(clinic_id);
+			return dao.getListByClinicAndSpeciality(clinic, speciality);
+		}
+		else if (clinic_id.matches("[0-9]+")) {
+			clinic = Long.parseLong(clinic_id);
+			return dao.getListByClinic(clinic);
+		}
+		return new ArrayList<Doctor>();
 	}
 
 }

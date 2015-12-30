@@ -19,14 +19,11 @@ import javax.persistence.OneToMany;
 import javax.persistence.Table;
 import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
-import javax.persistence.Transient;
-
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 
 @Entity
 @Table(name = "doctor")
 public class Doctor {
+
 	@Id
 	@Column(name = "doctor_id")
 	@GeneratedValue(strategy = GenerationType.AUTO)
@@ -83,8 +80,9 @@ public class Doctor {
 	@ManyToMany(fetch = FetchType.EAGER)
 	private Set<Speciality> specialities;
 
-	@ManyToMany(mappedBy = "doctors", fetch = FetchType.EAGER)
-	private Set<Clinic> clinics;
+	@OneToMany(fetch = FetchType.EAGER)
+	@JoinColumn(name = "doctor_id")
+	private Set<ClinicPrice> clinics;
 
 	@JoinTable(name = "doctor_region", joinColumns = @JoinColumn(name = "doctor_id") , inverseJoinColumns = @JoinColumn(name = "region_id") )
 	@ManyToMany(fetch = FetchType.LAZY)
@@ -162,13 +160,13 @@ public class Doctor {
 		this.created = created;
 	}
 
-	public Set<Clinic> getClinics() {
-		return clinics;
-	}
-
-	public void setClinics(Set<Clinic> clinics) {
-		this.clinics = clinics;
-	}
+	// public Set<Clinic> getClinics() {
+	// return clinics;
+	// }
+	//
+	// public void setClinics(Set<Clinic> clinics) {
+	// this.clinics = clinics;
+	// }
 
 	public Set<Speciality> getSpecialities() {
 		return specialities;
@@ -234,10 +232,25 @@ public class Doctor {
 		return rating;
 	}
 
-	@Override
-	public boolean equals(Object doctor) {
-		Doctor o = (Doctor) doctor;
-		return this.doctor_id.equals(o.getDoctor_id());
+	public Set<ClinicPrice> getClinics() {
+		return clinics;
+	}
+
+	public void setClinics(Set<ClinicPrice> clinics) {
+		this.clinics = clinics;
+	}
+	
+	public Doctor(Set<Review> reviews, Set<Speciality> specialities,
+			Set<ClinicPrice> clinics) {
+		super();
+		this.reviews = reviews;
+		this.specialities = specialities;
+		this.clinics = clinics;
+	}
+
+	public Doctor() {
+		super();
+		// TODO Auto-generated constructor stub
 	}
 
 }

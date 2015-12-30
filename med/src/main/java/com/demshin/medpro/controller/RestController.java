@@ -19,14 +19,15 @@ import com.demshin.medpro.entities.Clinic;
 import com.demshin.medpro.entities.Counters;
 import com.demshin.medpro.entities.District;
 import com.demshin.medpro.entities.Doctor;
-import com.demshin.medpro.entities.Price;
+import com.demshin.medpro.entities.DoctorSimilar;
 import com.demshin.medpro.entities.Results;
 import com.demshin.medpro.entities.Speciality;
 import com.demshin.medpro.service.ClinicService;
 import com.demshin.medpro.service.CountersService;
 import com.demshin.medpro.service.DistrictService;
+import com.demshin.medpro.service.DoctorPriceService;
 import com.demshin.medpro.service.DoctorService;
-import com.demshin.medpro.service.PriceService;
+import com.demshin.medpro.service.DoctorSimilarService;
 import com.demshin.medpro.service.SpecialityService;
 import com.demshin.medpro.util.Constants;
 
@@ -47,9 +48,6 @@ public class RestController {
 	SpecialityService specService;
 
 	@Autowired
-	PriceService priceService;
-
-	@Autowired
 	DistrictService distService;
 
 	@Autowired
@@ -60,6 +58,12 @@ public class RestController {
 
 	@Autowired
 	CountersService countersService;
+
+	@Autowired
+	DoctorSimilarService doctorShortService;
+
+	@Autowired
+	DoctorPriceService doctorPriceService;
 
 	@ResponseBody
 	@RequestMapping(value = "/api/search/doctors", method = RequestMethod.GET, produces = { "application/json" })
@@ -106,7 +110,17 @@ public class RestController {
 	@RequestMapping(value = "/api/doctors/{doctor_id}", method = RequestMethod.GET, produces = { "application/json" })
 	public Doctor showDoctorById(HttpServletRequest request, HttpServletResponse response,
 			@PathVariable("doctor_id") String doctor_id) {
-		return docService.get(Long.parseLong(doctor_id));
+		System.out.println("Doctor rest inv");
+		Doctor doctor = docService.get(Long.parseLong(doctor_id));
+		return doctor;
+	}
+
+	@ResponseBody
+	@RequestMapping(value = "/api/alike/doctors/{doctor_id}", method = RequestMethod.GET, produces = {
+			"application/json" })
+	public List<DoctorSimilar> showAlikeDoctors(HttpServletRequest request, HttpServletResponse response,
+			@PathVariable("doctor_id") String doctor_id) {
+		return doctorShortService.getAlike(docService.get(Long.parseLong(doctor_id)));
 	}
 
 	@ResponseBody
@@ -116,28 +130,15 @@ public class RestController {
 		return clinService.get(Long.parseLong(clinic_id));
 	}
 
-//	@ResponseBody
-//	@RequestMapping(value = "/api/prices", method = RequestMethod.GET, produces = { "application/json" })
-//	public List<Price> showPrices(HttpServletRequest request, HttpServletResponse response,
-//			@RequestParam(value = "clinic", defaultValue = "all") String clinic_id,
-//			@RequestParam(value = "region", defaultValue = "all") String region_id,
-//			@RequestParam(value = "speciality", defaultValue = "all") String speciality_id) {
-//		if (clinic_id.equals(Constants.ALL)) {
-//			
-//			List<Price> prices = priceService.getByRegionAndSpeciality(Long.parseLong(region_id), Long.parseLong(speciality_id));
-//			System.out.println("Size of prices is "+ prices.size());
-//			for (Price price : prices) {
-//				System.out.println("price id "+ price.getPrice_id());
-//			}
-//			return prices; 
-//		}
-//		
-//		List<Price> prices = priceService.getByClinic(Long.parseLong(clinic_id));
-//		System.out.println("Size of prices is "+ prices.size());
-//		for (Price price : prices) {
-//			System.out.println("price id "+ price.getPrice_id());
-//		}
-//		return prices; 
-//	}
+	@ResponseBody
+	@RequestMapping(value = "/api/doctorsbyclinic/{clinic_id}", method = RequestMethod.GET, produces = {
+			"application/json" })
+	public List<Doctor> showDoctorsByClinic(HttpServletRequest request, HttpServletResponse response,
+			@PathVariable("clinic_id") String clinic_id,
+			@RequestParam(value = "speciality", defaultValue = "all") String speciality_id) {
+		// return doctorPriceService.getByClinicAndSpeciality(clinic_id,
+		// speciality_id);
+		return docService.getListByClinicAndSpeciality(clinic_id, speciality_id);
+	}
 
 }

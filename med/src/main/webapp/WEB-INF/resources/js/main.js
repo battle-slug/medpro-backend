@@ -25891,60 +25891,6 @@ var connect = require('react-redux').connect;
 
 window.onload = init;
 
-var optionsReg = [];
-
-var optionsSpec = [];
-
-var initialState = {
-    location: {
-        hash: "",
-        search: "",
-        pathname: "/",
-        port: "8080",
-        hostname: "localhost",
-        host: "localhost:8080",
-        protocol: "http:",
-        origin: "http://localhost:8080",
-        href: "http://localhost:8080/",
-        ancestorOrigins: {}
-    },
-    doctors: {
-        totalFound: 0,
-        currentPage: 0,
-        maxPage: 0,
-        specialityDescription: 0,
-        resultList: []
-    },
-    clinics: {
-        totalFound: 0,
-        currentPage: 0,
-        maxPage: 0,
-        specialityDescription: 0,
-        resultList: []
-    },
-    home: 'all',
-    kids: 'all',
-    searchType: "doctors",
-    orderBy: "rating",
-    network: 'all',
-    region: {
-        region_id: "all",
-        regName: ""
-    },
-    speciality: {
-        speciality_id: "all",
-        specName: "",
-        locale: "pt_PT"
-    },
-    optionsReg: [],
-    optionsSpec: [],
-    doctor: {
-        clinics: [],
-        specialities: [],
-        reviews: []
-    }
-};
-
 var setRegCreator = function setRegCreator(optionsReg) {
     return {
         type: 'ADD_REGS',
@@ -25963,6 +25909,13 @@ var setClinCreator = function setClinCreator(clinic) {
     return {
         type: 'CLINIC',
         data: clinic
+    };
+};
+
+var setClinDocsCreator = function setClinDocsCreator(clindocs) {
+    return {
+        type: 'CLINDOCS',
+        data: clindocs
     };
 };
 
@@ -26077,6 +26030,10 @@ var docIndDispatcher = function docIndDispatcher(doctor) {
     store.dispatch(setDocCreator(doctor));
 };
 
+var clinIndDispatcher = function clinIndDispatcher(clinic) {
+    store.dispatch(setClinCreator(clinic));
+};
+
 var setOptReducer = function setOptReducer() {
     var state = arguments.length <= 0 || arguments[0] === undefined ? initialState : arguments[0];
     var action = arguments[1];
@@ -26144,6 +26101,10 @@ var setOptReducer = function setOptReducer() {
             return _extends({}, state, {
                 clinic: action.data
             });
+        case 'CLINDOCS':
+            return _extends({}, state, {
+                clindocs: action.data
+            });
         default:
             return state;
     }
@@ -26173,7 +26134,8 @@ function mapStateToProps(state) {
         network: state.network,
         specName: state.specName,
         doctor: state.doctor,
-        clinic: state.clinic
+        clinic: state.clinic,
+        clindocs: state.clindocs
     };
 };
 
@@ -26237,7 +26199,7 @@ function loadSpecialitiesFromServer(callback) {
     });
 };
 
-window.__INITIAL_STATE__ = initialState;
+//window.__INITIAL_STATE__ = initialState;
 
 var Counters = React.createClass({
     displayName: 'Counters',
@@ -26696,6 +26658,7 @@ var Doctor = React.createClass({
     displayName: 'Doctor',
 
     render: function render() {
+        console.log("Doctor in Doctor is ", this.props.data);
         return React.createElement(
             'div',
             { className: 'person' },
@@ -26831,16 +26794,25 @@ var Clinic = React.createClass({
             React.createElement(
                 'div',
                 { className: 'photo' },
-                React.createElement('img', { className: 'regular', src: '/resources/pics/' + this.props.data.image + '.png' })
+                React.createElement(
+                    Link,
+                    { to: '/clinics/' + this.props.data.clinic_id },
+                    React.createElement('img', { className: 'regular',
+                        src: '/resources/pics/' + this.props.data.image + '.png' })
+                )
             ),
             React.createElement(
                 'div',
                 { className: 'info' },
                 React.createElement(
-                    'h1',
-                    null,
-                    ' ',
-                    this.props.data.commercial_name
+                    Link,
+                    { to: '/clinics/' + this.props.data.clinic_id },
+                    React.createElement(
+                        'h1',
+                        null,
+                        ' ',
+                        this.props.data.commercial_name
+                    )
                 ),
                 React.createElement('br', null),
                 React.createElement('br', null),
@@ -26850,9 +26822,13 @@ var Clinic = React.createClass({
                     this.props.data.description
                 ),
                 React.createElement(
-                    'span',
-                    { className: 'marcar' },
-                    '*Marcar consulta'
+                    Link,
+                    { to: '/clinics/' + this.props.data.clinic_id },
+                    React.createElement(
+                        'span',
+                        { className: 'marcar' },
+                        '*Marcar consulta'
+                    )
                 ),
                 React.createElement('div', { className: 'break' }),
                 React.createElement(
@@ -26935,7 +26911,7 @@ var DoctorClinicsList = React.createClass({
 
     render: function render() {
         var clinicNodes = this.props.data.map(function (clinic) {
-            return React.createElement(DoctorClinic, { key: clinic.clinic_id, data: clinic });
+            return React.createElement(DoctorClinic, { key: clinic.id.clinic_id, data: clinic });
         });
         return React.createElement(
             'div',
@@ -26956,12 +26932,19 @@ var DoctorClinic = React.createClass({
             null,
             React.createElement(
                 'label',
-                { className: 'collapse', htmlFor: this.props.data.clinic_id },
+                { className: 'collapse', htmlFor: this.props.data.id.clinic_id },
                 React.createElement(
                     'span',
                     {
                         className: 'clinica' },
                     this.props.data.commercial_name
+                ),
+                React.createElement(
+                    'span',
+                    null,
+                    ', Preço: ',
+                    this.props.data.price.toFixed(2),
+                    '€'
                 ),
                 React.createElement(
                     'span',
@@ -26976,7 +26959,7 @@ var DoctorClinic = React.createClass({
                     '(show map)'
                 )
             ),
-            React.createElement('input', { id: this.props.data.clinic_id, type: 'checkbox' }),
+            React.createElement('input', { id: this.props.data.id.clinic_id, type: 'checkbox' }),
             React.createElement(
                 'div',
                 null,
@@ -27802,13 +27785,14 @@ function fetch(location) {
     console.log("Location in fetch is ", location);
     store.dispatch(locationCreator(location));
     var url = "/api" + location.pathname + location.search;
-    console.log("Url in fetch is ", url);
     if (location.pathname.indexOf("search/doctors") > -1) {
         loadResultsFromServer(url, docDispatcher);
     } else if (location.pathname.indexOf("search/clinics") > -1) {
         loadResultsFromServer(url, clinDispatcher);
-    } else if (location.pathname.indexOf("/doctors") == 0) {
+    } else if (location.pathname.indexOf("/doctors/") == 0) {
         loadResultsFromServer(url, docIndDispatcher);
+    } else if (location.pathname.indexOf("/clinics/") == 0) {
+        loadResultsFromServer(url, clinIndDispatcher);
     }
 };
 
@@ -28188,12 +28172,14 @@ var Review = React.createClass({
             ),
             React.createElement(
                 'span',
-                { 'data-rating': this.props.data.scoreProf },
+                {
+                    'data-rating': this.props.data.scoreProf },
                 'Profisionalismo'
             ),
             React.createElement(
                 'span',
-                { 'data-rating': this.props.data.scoreAtent },
+                {
+                    'data-rating': this.props.data.scoreAtent },
                 'Atenção'
             ),
             React.createElement(
@@ -28205,6 +28191,86 @@ var Review = React.createClass({
                 'div',
                 null,
                 this.props.data.reviewText
+            )
+        );
+    }
+});
+
+var DocSimList = React.createClass({
+    displayName: 'DocSimList',
+
+    getInitialState: function getInitialState() {
+        return {};
+    },
+
+    componentWillReceiveProps: function componentWillReceiveProps(nextProps) {
+
+        $.ajax({
+            url: "/api/alike/doctors/" + nextProps.doctor.doctor_id,
+            dataType: 'json',
+            cache: false,
+            success: (function (data) {
+                this.setState({
+                    data: data
+                });
+            }).bind(this),
+            error: (function (xhr, status, err) {
+                console.error(this.props.url, status, err.toString());
+            }).bind(this)
+        });
+    },
+
+    render: function render() {
+        if (this.state.data !== undefined) {
+            var docNodes = this.state.data.map(function (doc) {
+                return React.createElement(DocSim, { key: doc.doctor_id, data: doc });
+            });
+            return React.createElement(
+                'div',
+                { id: 'parcedias' },
+                'Especialistas parecidos:',
+                docNodes
+            );
+        } else return null;
+    }
+});
+
+var DocSim = React.createClass({
+    displayName: 'DocSim',
+
+    render: function render() {
+        return React.createElement(
+            'div',
+            { className: 'person' },
+            React.createElement(
+                Link,
+                { to: '/doctors/' + this.props.data.doctor_id },
+                React.createElement('img', {
+                    className: 'circular-parecidos',
+                    src: '/resources/pics/' + this.props.data.image + '.png' })
+            ),
+            ' ',
+            React.createElement(
+                Link,
+                {
+                    to: '/doctors/' + this.props.data.doctor_id,
+                    className: 'name' },
+                this.props.data.firstName,
+                ' ',
+                this.props.data.lastName,
+                ' '
+            ),
+            ' ',
+            React.createElement(
+                'span',
+                {
+                    'data-rating': '0' },
+                this.props.data.rating
+            ),
+            React.createElement(
+                'span',
+                { 'data-aval': '0' },
+                this.props.data.reviewsNumber
             )
         );
     }
@@ -28237,6 +28303,7 @@ var DocContainer = React.createClass({
 
     render: function render() {
         var index = false;
+        console.log("Doctor is ", this.props.doctor);
 
         return React.createElement(
             'div',
@@ -28327,6 +28394,8 @@ var DocContainer = React.createClass({
                     ),
                     React.createElement(ReviewList, { data: this.props.doctor.reviews }),
                     React.createElement('hr', null),
+                    React.createElement(DocSimList, { doctor: this.props.doctor }),
+                    React.createElement('div', { className: 'break' }),
                     React.createElement(
                         'div',
                         { className: 'bottom-text' },
@@ -28346,6 +28415,228 @@ DocContainer.contextTypes = {
 
 var Doc = connect(mapStateToProps)(DocContainer);
 
+var ClinContainer = React.createClass({
+    displayName: 'ClinContainer',
+
+    getInitialState: function getInitialState() {
+        return {
+            clinTab: 'doctors',
+            searchable: true,
+            doctors: []
+        };
+    },
+
+    handleTab: function handleTab() {
+        this.props.dispatch(searchTypeCreator('doctors'));
+        var url = formUrl('/search/doctors', [{
+            name: 'speciality',
+            value: this.props.specialityId
+        }, {
+            name: 'region',
+            value: this.props.regionId
+        }, {
+            name: 'kids',
+            value: this.props.kids
+        }, {
+            name: 'home',
+            value: this.props.home
+        }, {
+            name: 'page',
+            value: 1
+        }, {
+            name: 'orderBy',
+            value: this.props.orderBy
+        }]);
+        this.context.history.pushState(null, url);
+    },
+
+    clinTabClick: function clinTabClick(value) {
+        console.log("clinTabClick invoked, ", value);
+        this.setState({ clinTab: value });
+    },
+
+    render: function render() {
+        var index = false;
+        return React.createElement(
+            'div',
+            null,
+            React.createElement(Header, null),
+            React.createElement(
+                'div',
+                { id: 'top-menu' },
+                React.createElement(
+                    'div',
+                    { className: 'tabs' },
+                    React.createElement(
+                        'div',
+                        { className: 'button1active' },
+                        '* Clínicas'
+                    ),
+                    React.createElement(
+                        'div',
+                        { className: 'button2notactive', onClick: this.handleTab },
+                        '* Médicos'
+                    ),
+                    React.createElement(
+                        'span',
+                        { className: 'text' },
+                        'Encontre o seu médico ou clínica preferida'
+                    ),
+                    React.createElement('span', { className: 'arrows' }),
+                    React.createElement(
+                        'span',
+                        { className: 'text' },
+                        'Marque a sua consulta on-line!'
+                    )
+                ),
+                React.createElement(SearchField, _extends({ index: index
+                }, this.props))
+            ),
+            React.createElement(
+                'div',
+                { id: 'body' },
+                React.createElement(
+                    'div',
+                    { className: 'main' },
+                    React.createElement(BcInd, this.props),
+                    React.createElement(Clinic, { data: this.props.clinic }),
+                    React.createElement('div', { className: 'break' }),
+                    React.createElement(
+                        'div',
+                        { id: 'clinica-menu' },
+                        React.createElement(
+                            'a',
+                            { className: this.state.clinTab == 'doctors' ? 'current' : 'no',
+                                onClick: this.clinTabClick.bind(null, 'doctors') },
+                            'Médicos'
+                        ),
+                        ' ',
+                        React.createElement(
+                            'a',
+                            {
+                                className: this.state.clinTab == 'reviews' ? 'current' : 'no',
+                                onClick: this.clinTabClick.bind(null, 'reviews') },
+                            'Avaliações'
+                        ),
+                        ' ',
+                        React.createElement(
+                            'a',
+                            {
+                                className: this.state.clinTab == 'deals' ? 'current' : 'no',
+                                onClick: this.clinTabClick.bind(null, 'deals') },
+                            'Ações'
+                        )
+                    ),
+                    React.createElement('div', { className: 'break' }),
+                    React.createElement('hr', null),
+                    this.state.clinTab == 'doctors' ? React.createElement(ClinDocList, this.props) : this.state.clinTab == 'reviews' ? React.createElement(ReviewList, { data: this.props.clinic.reviews }) : React.createElement(ReviewList, { data: this.props.clinic.reviews }),
+                    React.createElement(
+                        'div',
+                        { className: 'bottom-text' },
+                        'Deixe-nos os seus comentários. Eles permitem-nos tornar o nosso serviço melhor e mais conveniente para si'
+                    )
+                ),
+                React.createElement(SpecList, this.props)
+            ),
+            React.createElement('img', {
+                id: 'index-logo',
+                src: '/resources/images/logo.png' })
+        );
+    }
+});
+ClinContainer.contextTypes = {
+    history: React.PropTypes.object.isRequired
+};
+var Clin = connect(mapStateToProps)(ClinContainer);
+
+var ClinDocList = React.createClass({
+    displayName: 'ClinDocList',
+
+    componentDidMount: function componentDidMount() {
+        this.loadDoctorsFromServer(this.props.clinic, this.state.specId);
+    },
+
+    componentWillReceiveProps: function componentWillReceiveProps(nextProps) {
+        if (nextProps.clinic.clinic_id !== this.props.clinic.clinic_id) {
+            this.loadDoctorsFromServer(nextProps.clinic, this.state.specId);
+        }
+    },
+
+    loadDoctorsFromServer: function loadDoctorsFromServer(clinic, specId) {
+        var newurl = '/api/doctorsbyclinic/' + clinic.clinic_id + '?speciality=' + specId;
+        $.ajax({
+            url: newurl,
+            dataType: 'json',
+            cache: false,
+            success: (function (data) {
+                this.props.dispatch(setClinDocsCreator(data));
+            }).bind(this),
+            error: (function (xhr, status, err) {
+                console.error("Error in loadResultsFromServer, url is ", newurl, status, err.toString());
+            }).bind(this)
+        });
+    },
+
+    getInitialState: function getInitialState() {
+        return {
+            clinTab: 'doctors',
+            searchable: true
+        };
+    },
+
+    propTypes: {
+        label: React.PropTypes.string,
+        searchable: React.PropTypes.bool
+    },
+
+    renderOption: function renderOption(option) {
+        return React.createElement(
+            'span',
+            { style: { color: option.color } },
+            option.label,
+            ' '
+        );
+    },
+
+    renderSpecValue: function renderSpecValue(option) {
+        return React.createElement(
+            'strong',
+            { style: { color: '#add2af' } },
+            option.label
+        );
+    },
+
+    updateSpecValue: function updateSpecValue(newValue) {
+        this.loadDoctorsFromServer(this.props.clinic, newValue);
+        this.setState({
+            specId: newValue
+        });
+    },
+
+    render: function render() {
+        var docNodes = this.props.clindocs.map(function (doc) {
+            return React.createElement(Doctor, { key: doc.doctor_id, data: doc });
+        });
+        return React.createElement(
+            'div',
+            null,
+            React.createElement(
+                'div',
+                { name: 'especialidade', id: 'especialidade' },
+                React.createElement(Select, { ref: 'stateSelect',
+                    options: this.props.optionsSpec,
+                    optionRenderer: this.renderOption,
+                    value: this.state.specId,
+                    onChange: this.updateSpecValue,
+                    valueRenderer: this.renderSpecValue,
+                    searchable: this.state.searchable,
+                    placeholder: 'enter speciality to find doctor' })
+            ),
+            docNodes
+        );
+    }
+});
+
 ReactDOM.render(React.createElement(
     Provider,
     { store: store },
@@ -28355,6 +28646,7 @@ ReactDOM.render(React.createElement(
         React.createElement(Route, { path: '/', component: Index }),
         React.createElement(Route, { path: '/search/doctors', component: Doctors }),
         React.createElement(Route, { path: '/search/clinics', component: Clinics }),
+        React.createElement(Route, { path: '/clinics/:clinic_id', component: Clin }),
         React.createElement(Route, { path: '/doctors/:doctor_id', component: Doc })
     )
 ), document.getElementById("container"));

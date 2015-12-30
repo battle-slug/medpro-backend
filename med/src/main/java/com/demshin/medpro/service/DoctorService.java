@@ -18,4 +18,6 @@ public interface DoctorService {
 			String order);
 	
 	public List<Doctor> getAlike(Doctor doctor);
+	
+	public List<Doctor> getListByClinicAndSpeciality(String clinic_id, String speciality_id);
 }

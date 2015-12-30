@@ -94,7 +94,11 @@
 			src="../resources/images/logo.png" />
 	</div>
 
-		<script th:src="@{/resources/js/main.js}"></script>
+		<script th:inline="javascript">
+		var jsonString = /*[[${stringInitState}]]*/
+		window.__INITIAL_STATE__ = JSON.parse(jsonString)
+	</script>
+	<script th:src="@{/resources/js/main.js}"></script>
 
 </body>
 </html>

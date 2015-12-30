@@ -17,4 +17,5 @@ public interface ClinicService {
 	public Results getClinicsByFilter(String speciality_id, String region_id, String network, int pageNumber, String order);
 	
 	public List<Clinic> getAlike(Clinic clinic);
+	
 }
