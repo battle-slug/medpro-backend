@@ -10,7 +10,7 @@ public class Constants {
 	public static final String SUNDAY = "Sunday";
 	public static final int PAGE_SIZE = 2;
 	public static final String ORDER_BY_PRICE = " order by price asc ";
-	public static final String ORDER_BY_REVIEWS = " order by reviews desc ";
+	public static final String ORDER_BY_REVIEWS = " order by reviewsnumber desc ";
 	public static final String ORDER_BY_RATING = " order by rating desc ";
 	public static final String ALL = "all";
 	public static final String TRUE = "true";
@@ -27,4 +27,5 @@ public class Constants {
 	public static final String NEXT = "next";
 	public static final String PREVIOUS = "previous";
 	public static final String PAGE = "page";
+	public static final int SIMILARS_NUMBER = 2;
 }

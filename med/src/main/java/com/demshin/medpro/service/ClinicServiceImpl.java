@@ -67,9 +67,7 @@ public class ClinicServiceImpl implements ClinicService {
 		long count = 0L;
 		String orderBy = "";
 		SpecialityDescription specialityDesc = null;
-		if (order.equals("price")) {
-			orderBy = Constants.ORDER_BY_PRICE;
-		} else if (order.equals("reviews")) {
+		if (order.equals("reviewsNumber")) {
 			orderBy = Constants.ORDER_BY_REVIEWS;
 		} else if (order.equals("rating")) {
 			orderBy = Constants.ORDER_BY_RATING;
@@ -113,7 +111,8 @@ public class ClinicServiceImpl implements ClinicService {
 		params.put("not d.clinic_id", clinic.getClinic_id());
 		Long speciality_id = clinic.getSpecialities().iterator().next().getSpeciality_id();
 		Long region_id = clinic.getRegions().getRegion_id();
-		return (List<Clinic>) dao.getListBySpecialityAndRegion(params, speciality_id, region_id, 2, 1, Constants.ORDER_BY_RATING);
+		return (List<Clinic>) dao.getListBySpecialityAndRegion(params, speciality_id, region_id, 2, 1,
+				Constants.ORDER_BY_RATING);
 	}
 
 }

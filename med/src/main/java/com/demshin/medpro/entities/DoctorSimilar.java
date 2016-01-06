@@ -22,10 +22,10 @@ public class DoctorSimilar implements Serializable {
 	@Column(name = "speciality_id")
 	private Long speciality_id;
 
-	@Column(name = "firstname", length = 50, nullable = false)
+	@Column(name = "firstname")
 	private String firstName;
 
-	@Column(name = "lastname", length = 50, nullable = false)
+	@Column(name = "lastname")
 	private String lastName;
 
 	@Column(name = "image")

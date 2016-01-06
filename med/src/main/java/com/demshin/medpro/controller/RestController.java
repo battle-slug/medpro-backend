@@ -16,18 +16,22 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 import com.demshin.medpro.entities.Clinic;
+import com.demshin.medpro.entities.ClinicSimilar;
 import com.demshin.medpro.entities.Counters;
 import com.demshin.medpro.entities.District;
 import com.demshin.medpro.entities.Doctor;
 import com.demshin.medpro.entities.DoctorSimilar;
 import com.demshin.medpro.entities.Results;
+import com.demshin.medpro.entities.Schedule;
 import com.demshin.medpro.entities.Speciality;
 import com.demshin.medpro.service.ClinicService;
+import com.demshin.medpro.service.ClinicSimilarService;
 import com.demshin.medpro.service.CountersService;
 import com.demshin.medpro.service.DistrictService;
 import com.demshin.medpro.service.DoctorPriceService;
 import com.demshin.medpro.service.DoctorService;
 import com.demshin.medpro.service.DoctorSimilarService;
+import com.demshin.medpro.service.ScheduleService;
 import com.demshin.medpro.service.SpecialityService;
 import com.demshin.medpro.util.Constants;
 
@@ -48,6 +52,9 @@ public class RestController {
 	SpecialityService specService;
 
 	@Autowired
+	ScheduleService scheduleService;
+	
+	@Autowired
 	DistrictService distService;
 
 	@Autowired
@@ -55,6 +62,9 @@ public class RestController {
 
 	@Autowired
 	ClinicService clinService;
+
+	@Autowired
+	ClinicSimilarService clinicSimilarService;
 
 	@Autowired
 	CountersService countersService;
@@ -89,19 +99,19 @@ public class RestController {
 	}
 
 	@ResponseBody
-	@RequestMapping(value = "/api/counters/", method = RequestMethod.GET, produces = { "application/json" })
+	@RequestMapping(value = "/api/counters", method = RequestMethod.GET, produces = { "application/json" })
 	public Counters getCounters(HttpServletRequest request, HttpServletResponse response) {
 		return countersService.get();
 	}
 
 	@ResponseBody
-	@RequestMapping(value = "/api/specialities/", method = RequestMethod.GET, produces = { "application/json" })
+	@RequestMapping(value = "/api/specialities", method = RequestMethod.GET, produces = { "application/json" })
 	public List<Speciality> getSpecialities(HttpServletRequest request, HttpServletResponse response) {
 		return specService.getAll();
 	}
 
 	@ResponseBody
-	@RequestMapping(value = "/api/regions/", method = RequestMethod.GET, produces = { "application/json" })
+	@RequestMapping(value = "/api/regions", method = RequestMethod.GET, produces = { "application/json" })
 	public List<District> getRegions(HttpServletRequest request, HttpServletResponse response) {
 		return distService.getAll();
 	}
@@ -124,6 +134,14 @@ public class RestController {
 	}
 
 	@ResponseBody
+	@RequestMapping(value = "/api/alike/clinics/{clinic_id}", method = RequestMethod.GET, produces = {
+			"application/json" })
+	public List<ClinicSimilar> showAlikeClinics(HttpServletRequest request, HttpServletResponse response,
+			@PathVariable("clinic_id") String clinic_id) {
+		return clinicSimilarService.getAlike(clinService.get(Long.parseLong(clinic_id)));
+	}
+
+	@ResponseBody
 	@RequestMapping(value = "/api/clinics/{clinic_id}", method = RequestMethod.GET, produces = { "application/json" })
 	public Clinic showClinicById(HttpServletRequest request, HttpServletResponse response,
 			@PathVariable("clinic_id") String clinic_id) {
@@ -139,6 +157,17 @@ public class RestController {
 		// return doctorPriceService.getByClinicAndSpeciality(clinic_id,
 		// speciality_id);
 		return docService.getListByClinicAndSpeciality(clinic_id, speciality_id);
+	}
+	
+	@ResponseBody
+	@RequestMapping(value = "/api/schedule", method = RequestMethod.GET, produces = {
+			"application/json" })
+	public Schedule getScheduleByDoctorAndClinic(HttpServletRequest request, HttpServletResponse response,
+			@PathVariable("clinic_id") String clinic_id,
+			@RequestParam(value = "doctor_id") String doctor_id) {
+		// return doctorPriceService.getByClinicAndSpeciality(clinic_id,
+		// speciality_id);
+		return scheduleService.getByDoctorAndClinic(doctor_id, clinic_id);
 	}
 
 }

@@ -3,7 +3,7 @@
 	xmlns:th="http://www.thymeleaf.org" lang="en">
 <head>
 <meta charset="UTF-8" />
-<link rel="icon" type="image/ico" 
+<link rel="icon" type="image/ico"
 	th:href="@{/resources/images/favicon.ico}" />
 
 <link rel="stylesheet" type="text/css"
@@ -21,6 +21,13 @@
 	th:href="@{/resources/css/example.css}" />
 <link rel="stylesheet" type="text/css"
 	th:href="@{/resources/css/index.css}" />
+
+<link rel="stylesheet" type="text/css"
+	th:href="@{/resources/css/calendar.css}" />
+
+<link rel="stylesheet" type="text/css"
+	th:href="@{/resources/css/marcar.css}" />
+
 <script src="http://code.jquery.com/jquery-1.10.2.js"></script>
 <title th:text="#{home.title}">Test</title>
 
@@ -51,41 +58,41 @@
 
 		<div id="top-menu">
 			<div id="search-index">
-			<form method="get" action='/api'>
-				<div id="especialidade-container">
-					<label for="especialidade" th:text="#{speciality.label}">Especialidade:
-					</label> <select name="speciality" id="especialidade">
-						<option th:each="speciality: ${specialities}"
-							th:value="${speciality.speciality_id}"
-							th:text="${speciality.specName}"
-							th:unless="${#lists.isEmpty(specialities)}">DefSpec0</option>
-						<option th:remove="all">DefSpec1</option>
-						<option th:remove="all">DefSpec2</option>
-						<option th:remove="all">DefSpec3</option>
-						<option th:remove="all">DefSpec4</option>
-					</select>
-				</div>
+				<form method="get" action='/api'>
+					<div id="especialidade-container">
+						<label for="especialidade" th:text="#{speciality.label}">Especialidade:
+						</label> <select name="speciality" id="especialidade">
+							<option th:each="speciality: ${specialities}"
+								th:value="${speciality.speciality_id}"
+								th:text="${speciality.specName}"
+								th:unless="${#lists.isEmpty(specialities)}">DefSpec0</option>
+							<option th:remove="all">DefSpec1</option>
+							<option th:remove="all">DefSpec2</option>
+							<option th:remove="all">DefSpec3</option>
+							<option th:remove="all">DefSpec4</option>
+						</select>
+					</div>
 
-				<div id="location-container">
-					<label for="location" th:text="#{region.label}">Localização:
-					</label> <select name="region" id="location">
-						<optgroup th:each="district: ${districts}" label="testDist"
-							th:label="${district.distName}">
-							<option th:each="region: ${district.regions}"
-								th:value="${region.region_id}" th:text="${region.regName}">TestReg</option>
-						</optgroup>
-						<optgroup th:remove="all" label="BAdfa;f"></optgroup>
-						<optgroup th:remove="all" label="bEja"></optgroup>
-						<optgroup th:remove="all" label="Braga">
-							<option>Amares</option>
-							<option>Barcelos</option>
-							<option>Braga</option>
-							<option>Cabeceiras de Basto</option>
-							<option>Celorico de Basto</option>
-						</optgroup>
-					</select>
-				</div>
-				<button id="pesquisar" th:text="#{search.button}">Pesquisar</button>
+					<div id="location-container">
+						<label for="location" th:text="#{region.label}">Localização:
+						</label> <select name="region" id="location">
+							<optgroup th:each="district: ${districts}" label="testDist"
+								th:label="${district.distName}">
+								<option th:each="region: ${district.regions}"
+									th:value="${region.region_id}" th:text="${region.regName}">TestReg</option>
+							</optgroup>
+							<optgroup th:remove="all" label="BAdfa;f"></optgroup>
+							<optgroup th:remove="all" label="bEja"></optgroup>
+							<optgroup th:remove="all" label="Braga">
+								<option>Amares</option>
+								<option>Barcelos</option>
+								<option>Braga</option>
+								<option>Cabeceiras de Basto</option>
+								<option>Celorico de Basto</option>
+							</optgroup>
+						</select>
+					</div>
+					<button id="pesquisar" th:text="#{search.button}">Pesquisar</button>
 				</form>
 			</div>
 		</div>
@@ -94,7 +101,7 @@
 			src="../resources/images/logo.png" />
 	</div>
 
-		<script th:inline="javascript">
+	<script th:inline="javascript">
 		var jsonString = /*[[${stringInitState}]]*/
 		window.__INITIAL_STATE__ = JSON.parse(jsonString)
 	</script>

@@ -1,7 +1,7 @@
 package com.demshin.medpro.entities;
 
-import java.math.BigDecimal;
 import java.util.Date;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
@@ -16,8 +16,6 @@ import javax.persistence.JoinColumn;
 import javax.persistence.JoinTable;
 import javax.persistence.ManyToMany;
 import javax.persistence.ManyToOne;
-import javax.persistence.NamedNativeQueries;
-import javax.persistence.NamedNativeQuery;
 import javax.persistence.OneToMany;
 import javax.persistence.Table;
 import javax.persistence.Temporal;
@@ -107,7 +105,7 @@ public class Clinic {
 
 	@OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
 	@JoinColumn(name = "clinic_id")
-	private Set<Review> reviews;
+	private Set<Review> reviews = new HashSet<Review>();
 
 	@OneToMany(fetch = FetchType.LAZY, mappedBy = "clinic")
 	private Set<Deal> deals;

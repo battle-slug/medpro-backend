@@ -13,6 +13,7 @@ import org.springframework.stereotype.Repository;
 
 import com.demshin.medpro.entities.Doctor;
 import com.demshin.medpro.entities.DoctorSimilar;
+import com.demshin.medpro.util.Constants;
 
 @Repository
 public class DoctorSimilarDaoImpl implements DoctorSimilarDao {
@@ -36,11 +37,11 @@ public class DoctorSimilarDaoImpl implements DoctorSimilarDao {
 		final StringBuilder queryString = new StringBuilder("select d from DoctorSimilar d");
 		queryString.append(getQueryParams(params));
 		TypedQuery<DoctorSimilar> query = em.createQuery(queryString.toString(), DoctorSimilar.class);
-		query.setMaxResults(2);
+		query.setMaxResults(Constants.SIMILARS_NUMBER);
 		return query.getResultList();
 	}
 	
-	protected String getQueryParams(final Map<String, Object> params) {
+	private String getQueryParams(final Map<String, Object> params) {
 		final StringBuilder queryString = new StringBuilder();
 		if ((params != null) && !params.isEmpty()) {
 			queryString.append(" where ");

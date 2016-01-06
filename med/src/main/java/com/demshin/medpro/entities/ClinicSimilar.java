@@ -1,0 +1,72 @@
+package com.demshin.medpro.entities;
+
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.Id;
+import javax.persistence.Table;
+
+@Entity
+@Table(name = "clinic")
+public class ClinicSimilar {
+	@Id
+	@Column(name = "clinic_id")
+	private Long clinic_id;
+
+	@Column(name = "commercial_name")
+	private String commercial_name;
+
+	@Column(name = "image")
+	private String image;
+
+	@Column(name = "rating")
+	private int rating;
+
+	@Column(name = "reviewsnumber")
+	private int reviewsNumber;
+
+	public ClinicSimilar() {
+		super();
+		// TODO Auto-generated constructor stub
+	}
+
+	public Long getClinic_id() {
+		return clinic_id;
+	}
+
+	public void setClinic_id(Long clinic_id) {
+		this.clinic_id = clinic_id;
+	}
+
+	public String getCommercial_name() {
+		return commercial_name;
+	}
+
+	public void setCommercial_name(String commercial_name) {
+		this.commercial_name = commercial_name;
+	}
+
+	public String getImage() {
+		return image;
+	}
+
+	public void setImage(String image) {
+		this.image = image;
+	}
+
+	public int getRating() {
+		return rating;
+	}
+
+	public void setRating(int rating) {
+		this.rating = rating;
+	}
+
+	public int getReviewsNumber() {
+		return reviewsNumber;
+	}
+
+	public void setReviewsNumber(int reviewsNumber) {
+		this.reviewsNumber = reviewsNumber;
+	}
+
+}

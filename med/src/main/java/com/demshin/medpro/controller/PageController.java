@@ -80,8 +80,8 @@ public class PageController {
 		InitialState initialState = new InitialState();
 		initialState.setDoctors(new Results());
 		initialState.setClinics(new Results());
-		initialState.setHome("false");
-		initialState.setKids("false");
+		initialState.setHome(Constants.ALL);
+		initialState.setKids(Constants.ALL);
 		initialState.setOrderBy("rating");
 		initialState.setNetwork(Constants.ALL);
 		initialState.setRegionId(Constants.ALL);

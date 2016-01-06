@@ -451,6 +451,7 @@ body {
 	margin-left: 20px;
 	margin-right: 40px;
 	margin-top: 10px;
+		margin-bottom: 30px;
 }
 
 .marcar:before {
@@ -484,20 +485,20 @@ body {
 	border-bottom: 1px solid #d1ecee !important;
 }
 
-.person .collapse .clinica {
+.person .clinica {
 	color: #2ab673;
 	font-size: 12px; /* Приближение из-за подстановки шрифтов */
 	float: left;
 }
 
-.person .collapse .endereco {
+.person .endereco {
 	color: #6d6e71;
 	font-size: 12px; /* Приближение из-за подстановки шрифтов */
 	padding-right: 20px;
 	padding-left: 20px;
 }
 
-.person .collapse .minutes {
+.person .minutes {
 	color: #2ab673;
 	font-size: 10px; /* Приближение из-за подстановки шрифтов */
 	float: right;
