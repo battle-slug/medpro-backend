@@ -2,9 +2,12 @@ package com.demshin.medpro.entities;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
 import javax.persistence.Table;
 
 @Entity
@@ -35,6 +38,10 @@ public class Review {
 
 	@Column(name = "author_email")
 	private String authorEmail;
+	
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "patient_id")
+	private Patient patient;
 
 	public Review() {
 		super();
@@ -103,6 +110,14 @@ public class Review {
 
 	public void setAuthorEmail(String authorEmail) {
 		this.authorEmail = authorEmail;
+	}
+
+	public Patient getPatient() {
+		return patient;
+	}
+
+	public void setPatient(Patient patient) {
+		this.patient = patient;
 	}
 
 }

@@ -162,12 +162,13 @@ public class RestController {
 	@ResponseBody
 	@RequestMapping(value = "/api/schedule", method = RequestMethod.GET, produces = {
 			"application/json" })
-	public Schedule getScheduleByDoctorAndClinic(HttpServletRequest request, HttpServletResponse response,
+	public List<Schedule> getScheduleByDoctorAndClinic(HttpServletRequest request, HttpServletResponse response,
 			@PathVariable("clinic_id") String clinic_id,
 			@RequestParam(value = "doctor_id") String doctor_id) {
 		// return doctorPriceService.getByClinicAndSpeciality(clinic_id,
 		// speciality_id);
-		return scheduleService.getByDoctorAndClinic(doctor_id, clinic_id);
+		
+		return scheduleService.getAllByDoctorAndClinic(doctor_id, clinic_id);
 	}
 
 }

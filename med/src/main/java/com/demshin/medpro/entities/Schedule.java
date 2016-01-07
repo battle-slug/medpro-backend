@@ -1,10 +1,18 @@
 package com.demshin.medpro.entities;
 
 import java.util.Date;
+import java.util.List;
 
+import javax.persistence.CascadeType;
 import javax.persistence.Column;
-import javax.persistence.EmbeddedId;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
+import javax.persistence.GeneratedValue;
+import javax.persistence.GenerationType;
+import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
+import javax.persistence.OneToMany;
 import javax.persistence.Table;
 import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
@@ -13,30 +21,29 @@ import javax.persistence.TemporalType;
 @Table(name = "schedule")
 public class Schedule {
 
-	@EmbeddedId
-	ScheduleOwner owner;
-	
-	@Column(name="vacation")
-	private Long vacation;
+	@Id
+	@Column(name = "schedule_id")
+	@GeneratedValue(strategy = GenerationType.AUTO)
+	private Long schedule_id;
+
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "clinic_id")
+	private Clinic clinic;
+
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "doctor_id")
+	private Doctor doctor;
 
 	@Column(name = "created", columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP", insertable = false, updatable = false)
-	@Temporal(TemporalType.TIMESTAMP)
+	@Temporal(TemporalType.DATE)
 	private Date created;
 
 	@Column(name = "validity")
+	@Temporal(TemporalType.DATE)
 	private Date validity;
 
-//	@OneToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval = true)
-//	@JoinColumn(name = "vacation", referencedColumnName="owner")
-//	private List<Vacation> vacations;
-
-//	@JoinTable(name = "schedule_weekodd", joinColumns = @JoinColumn(name = "schedule_id") , inverseJoinColumns = @JoinColumn(name = "day_id") )
-//	@OneToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval = true)
-//	private List<Day> weekOdd;
-//
-//	@JoinTable(name = "schedule_weekeven", joinColumns = @JoinColumn(name = "schedule_id") , inverseJoinColumns = @JoinColumn(name = "day_id") )
-//	@OneToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval = true)
-//	private List<Day> weekEven;
+	@OneToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL, mappedBy = "schedule")
+	private List<Day> days;
 
 	public Schedule() {
 		super();
@@ -59,45 +66,36 @@ public class Schedule {
 		this.validity = validity;
 	}
 
-//	public ScheduleOwner getOwner() {
-//		return owner;
-//	}
-//
-//	public void setOwner(ScheduleOwner owner) {
-//		this.owner = owner;
-//	}
-
-	public Long getVacation() {
-		return vacation;
+	public List<Day> getDays() {
+		return days;
 	}
 
-	public void setVacation(Long vacation) {
-		this.vacation = vacation;
+	public void setDays(List<Day> days) {
+		this.days = days;
 	}
 
+	public Long getSchedule_id() {
+		return schedule_id;
+	}
 
-//	public List<Vacation> getVacations() {
-//		return vacations;
-//	}
-//
-//	public void setVacations(List<Vacation> vacations) {
-//		this.vacations = vacations;
-//	}
-//
-//	public List<Day> getWeekOdd() {
-//		return weekOdd;
-//	}
-//
-//	public void setWeekOdd(List<Day> weekOdd) {
-//		this.weekOdd = weekOdd;
-//	}
-//
-//	public List<Day> getWeekEven() {
-//		return weekEven;
-//	}
-//
-//	public void setWeekEven(List<Day> weekEven) {
-//		this.weekEven = weekEven;
-//	}
+	public void setSchedule_id(Long schedule_id) {
+		this.schedule_id = schedule_id;
+	}
+
+	public Clinic getClinic() {
+		return clinic;
+	}
+
+	public void setClinic(Clinic clinic) {
+		this.clinic = clinic;
+	}
+
+	public Doctor getDoctor() {
+		return doctor;
+	}
+
+	public void setDoctor(Doctor doctor) {
+		this.doctor = doctor;
+	}
 
 }

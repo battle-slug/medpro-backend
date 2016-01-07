@@ -4,10 +4,15 @@ import java.util.Date;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
 import javax.persistence.Table;
+import javax.persistence.Temporal;
+import javax.persistence.TemporalType;
 
 @Entity
 @Table(name = "vacation")
@@ -18,11 +23,21 @@ public class Vacation {
 	@GeneratedValue(strategy = GenerationType.AUTO)
 	private Long vacation_id;
 
-	@Column(name = "start")
-	private Date start;
+	@Column(name = "startingdate")
+	@Temporal(TemporalType.TIMESTAMP)
+	private Date startingdate;
 
-	@Column(name = "end")
-	private Date end;
+	@Column(name = "endingdate")
+	@Temporal(TemporalType.TIMESTAMP)
+	private Date endingdate;
+
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "clinic_id")
+	private Clinic clinic;
+
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "doctor_id")
+	private Doctor doctor;
 
 	public Vacation() {
 		super();
@@ -37,25 +52,36 @@ public class Vacation {
 		this.vacation_id = vacation_id;
 	}
 
-	public Date getStart() {
-		return start;
+	public Date getStartingdate() {
+		return startingdate;
 	}
 
-	public void setStart(Date start) {
-		this.start = start;
+	public void setStartingdate(Date startingdate) {
+		this.startingdate = startingdate;
 	}
 
-	public Date getEnd() {
-		return end;
+	public Date getEndingdate() {
+		return endingdate;
 	}
 
-	public void setEnd(Date end) {
-		this.end = end;
+	public void setEndingdate(Date endingdate) {
+		this.endingdate = endingdate;
 	}
 
-	public Vacation(Date start, Date end) {
-		super();
-		this.start = start;
-		this.end = end;
+	public Clinic getClinic() {
+		return clinic;
 	}
+
+	public void setClinic(Clinic clinic) {
+		this.clinic = clinic;
+	}
+
+	public Doctor getDoctor() {
+		return doctor;
+	}
+
+	public void setDoctor(Doctor doctor) {
+		this.doctor = doctor;
+	}
+
 }

@@ -1,39 +1,148 @@
 package com.demshin.medpro.entities;
 
+import java.util.Date;
+
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.FetchType;
+import javax.persistence.GeneratedValue;
+import javax.persistence.GenerationType;
+import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
+import javax.persistence.Table;
+import javax.persistence.Temporal;
+import javax.persistence.TemporalType;
+
+@Entity
+@Table(name = "appointment")
 public class Appointment {
+	@Id
+	@Column(name = "appointment_id")
+	@GeneratedValue(strategy = GenerationType.AUTO)
 	private Long appointment_id;
-	private Clinic clinic;
-	private Doctor doctor;
-	private String patientEmail;
-	private String patientName;
-	private String patientPhone;
-	private String patientAddress;
-	private String insuranceNumber;
-	private InsuranceCompany insuranceCompany;
+
+	@Column(name = "created", columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP", insertable = false, updatable = false)
+	@Temporal(TemporalType.TIMESTAMP)
+	private Date created;
+	@Column(name = "starttime")
+	@Temporal(TemporalType.TIMESTAMP)
+	private Date startTime;
+	@Column(name = "endtime")
+	@Temporal(TemporalType.TIMESTAMP)
+	private Date endTime;
+
+	@Column(name = "processed")
 	private boolean processed;
+	@Column(name = "confirmed")
 	private boolean confirmed;
+	@Temporal(TemporalType.TIMESTAMP)
+	@Column(name = "canceltime")
+	private Date cancelTime;
+	@Column(name = "cancelledbypatient")
+	private boolean cancelledByPatient;
+
+	@Column(name = "occuredbyclinic")
 	private boolean occuredByClinic;
+
+	@Column(name = "occuredbypatient")
 	private boolean occuredByPatient;
+
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "clinic_id")
+	private Clinic clinic;
+
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "doctor_id")
+	private Doctor doctor;
+
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "patient_id")
+	private Patient patient;
 
 	public Appointment() {
 		super();
 		// TODO Auto-generated constructor stub
 	}
 
-	public String getPatientEmail() {
-		return patientEmail;
+	public Long getAppointment_id() {
+		return appointment_id;
 	}
 
-	public void setPatientEmail(String patientEmail) {
-		this.patientEmail = patientEmail;
+	public void setAppointment_id(Long appointment_id) {
+		this.appointment_id = appointment_id;
 	}
 
-	public String getPatientName() {
-		return patientName;
+	public Date getCreated() {
+		return created;
 	}
 
-	public void setPatientName(String patientName) {
-		this.patientName = patientName;
+	public void setCreated(Date created) {
+		this.created = created;
+	}
+
+	public Date getStartTime() {
+		return startTime;
+	}
+
+	public void setStartTime(Date startTime) {
+		this.startTime = startTime;
+	}
+
+	public Date getEndTime() {
+		return endTime;
+	}
+
+	public void setEndTime(Date endTime) {
+		this.endTime = endTime;
+	}
+
+	public boolean isProcessed() {
+		return processed;
+	}
+
+	public void setProcessed(boolean processed) {
+		this.processed = processed;
+	}
+
+	public boolean isConfirmed() {
+		return confirmed;
+	}
+
+	public void setConfirmed(boolean confirmed) {
+		this.confirmed = confirmed;
+	}
+
+	public Date getCancelTime() {
+		return cancelTime;
+	}
+
+	public void setCancelTime(Date cancelTime) {
+		this.cancelTime = cancelTime;
+	}
+
+	public boolean isCancelledByPatient() {
+		return cancelledByPatient;
+	}
+
+	public void setCancelledByPatient(boolean cancelledByPatient) {
+		this.cancelledByPatient = cancelledByPatient;
+	}
+
+	public boolean isOccuredByClinic() {
+		return occuredByClinic;
+	}
+
+	public void setOccuredByClinic(boolean occuredByClinic) {
+		this.occuredByClinic = occuredByClinic;
+	}
+
+	public boolean isOccuredByPatient() {
+		return occuredByPatient;
+	}
+
+	public void setOccuredByPatient(boolean occuredByPatient) {
+		this.occuredByPatient = occuredByPatient;
 	}
 
 	public Clinic getClinic() {
@@ -52,52 +161,12 @@ public class Appointment {
 		this.doctor = doctor;
 	}
 
-	public boolean isConfirmed() {
-		return confirmed;
+	public Patient getPatient() {
+		return patient;
 	}
 
-	public void setConfirmed(boolean confirmed) {
-		this.confirmed = confirmed;
-	}
-
-	public boolean isOccuredByClinic() {
-		return occuredByClinic;
-	}
-
-	public void setOccuredByClinic(boolean occured) {
-		this.occuredByClinic = occured;
-	}
-
-	public boolean isProcessed() {
-		return processed;
-	}
-
-	public void setProcessed(boolean processed) {
-		this.processed = processed;
-	}
-
-	public boolean isOccuredByPatient() {
-		return occuredByPatient;
-	}
-
-	public void setOccuredByPatient(boolean occuredByPatient) {
-		this.occuredByPatient = occuredByPatient;
-	}
-
-	public String getPatientPhone() {
-		return patientPhone;
-	}
-
-	public void setPatientPhone(String patientPhone) {
-		this.patientPhone = patientPhone;
-	}
-
-	public Long getAppointment_id() {
-		return appointment_id;
-	}
-
-	public void setAppointment_id(Long appointment_id) {
-		this.appointment_id = appointment_id;
+	public void setPatient(Patient patient) {
+		this.patient = patient;
 	}
 
 }
