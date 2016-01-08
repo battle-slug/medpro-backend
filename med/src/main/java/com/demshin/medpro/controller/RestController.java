@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import com.demshin.medpro.entities.Clinic;
 import com.demshin.medpro.entities.ClinicSimilar;
 import com.demshin.medpro.entities.Counters;
+import com.demshin.medpro.entities.Day;
 import com.demshin.medpro.entities.District;
 import com.demshin.medpro.entities.Doctor;
 import com.demshin.medpro.entities.DoctorSimilar;
@@ -159,16 +160,28 @@ public class RestController {
 		return docService.getListByClinicAndSpeciality(clinic_id, speciality_id);
 	}
 	
+//	@ResponseBody
+//	@RequestMapping(value = "/api/schedule", method = RequestMethod.GET, produces = {
+//			"application/json" })
+//	public List<Schedule> getScheduleByDoctorAndClinic(HttpServletRequest request, HttpServletResponse response,
+//			@RequestParam("clinic") String clinic_id,
+//			@RequestParam(value = "doctor") String doctor_id) {
+//		// return doctorPriceService.getByClinicAndSpeciality(clinic_id,
+//		// speciality_id);
+//		
+//		return scheduleService.getAllByDoctorAndClinic(doctor_id, clinic_id);
+//	}
+	
 	@ResponseBody
 	@RequestMapping(value = "/api/schedule", method = RequestMethod.GET, produces = {
 			"application/json" })
-	public List<Schedule> getScheduleByDoctorAndClinic(HttpServletRequest request, HttpServletResponse response,
-			@PathVariable("clinic_id") String clinic_id,
-			@RequestParam(value = "doctor_id") String doctor_id) {
+	public List<Day> getMonthSchedule(HttpServletRequest request, HttpServletResponse response,
+			@RequestParam("clinic") String clinic_id,
+			@RequestParam(value = "doctor") String doctor_id, @RequestParam(value = "month") int month) {
 		// return doctorPriceService.getByClinicAndSpeciality(clinic_id,
 		// speciality_id);
 		
-		return scheduleService.getAllByDoctorAndClinic(doctor_id, clinic_id);
+		return scheduleService.getMonthSchedule(doctor_id, clinic_id, month);
 	}
 
 }

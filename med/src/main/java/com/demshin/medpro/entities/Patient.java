@@ -31,14 +31,11 @@ public class Patient {
 	@Column(name = "insurancenumber")
 	private String insuranceNumber;
 
-	@OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL, mappedBy = "patient")
+	@OneToMany(fetch = FetchType.LAZY, mappedBy = "patient")
 	private List<Appointment> appointments;
 
-	@OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL, mappedBy = "patient")
+	@OneToMany(fetch = FetchType.LAZY, mappedBy = "patient")
 	private List<Review> reviews;
-
-	@OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL, mappedBy = "patient")
-	private List<Vacation> vacations;
 
 	public Patient() {
 		super();
@@ -107,14 +104,6 @@ public class Patient {
 
 	public void setReviews(List<Review> reviews) {
 		this.reviews = reviews;
-	}
-
-	public List<Vacation> getVacations() {
-		return vacations;
-	}
-
-	public void setVacations(List<Vacation> vacations) {
-		this.vacations = vacations;
 	}
 
 }

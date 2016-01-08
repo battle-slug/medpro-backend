@@ -13,6 +13,7 @@ import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
 import javax.persistence.OneToMany;
+import javax.persistence.OrderBy;
 import javax.persistence.Table;
 import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
@@ -38,11 +39,17 @@ public class Schedule {
 	@Temporal(TemporalType.DATE)
 	private Date created;
 
+	@Column(name = "startingfrom")
+	@Temporal(TemporalType.DATE)
+	private Date startingFrom;
+
 	@Column(name = "validity")
 	@Temporal(TemporalType.DATE)
 	private Date validity;
 
-	@OneToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL, mappedBy = "schedule")
+	@OneToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
+	@JoinColumn(name = "schedule_id")
+	@OrderBy("dayNumber ASC")
 	private List<Day> days;
 
 	public Schedule() {
@@ -96,6 +103,14 @@ public class Schedule {
 
 	public void setDoctor(Doctor doctor) {
 		this.doctor = doctor;
+	}
+
+	public Date getStartingFrom() {
+		return startingFrom;
+	}
+
+	public void setStartingFrom(Date startingFrom) {
+		this.startingFrom = startingFrom;
 	}
 
 }

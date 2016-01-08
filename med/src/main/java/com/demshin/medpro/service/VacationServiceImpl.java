@@ -27,4 +27,10 @@ public class VacationServiceImpl implements VacationService {
 		return new ArrayList<Vacation>();
 	}
 
+	@Override
+	public Vacation create(Vacation vacation) {
+		// TODO Auto-generated method stub
+		return dao.create(vacation);
+	}
+
 }

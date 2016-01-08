@@ -8,4 +8,6 @@ public interface ScheduleDao {
 	public List<Schedule> getAllByDoctorAndClinic(Long doctor_id, Long clinic_id);
 
 	public List<Schedule> getActiveByDoctorAndClinic(Long doctor_id, Long clinic_id);
+	
+	public Schedule create(Schedule schedule);
 }
