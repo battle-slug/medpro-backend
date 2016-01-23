@@ -35,11 +35,11 @@ public class AppointmentServiceImpl implements AppointmentService {
 	}
 
 	@Override
-	public List<Appointment> getByDoctorClinicMonth(String doctor_id, String clinic_id, int monthNumber) {
+	public List<Appointment> getByDoctorClinicMonth(String doctor_id, String clinic_id, int monthNumber, int year) {
 		if (clinic_id.matches("[0-9]+") && doctor_id.matches("[0-9]+")) {
 			Long clinic = Long.parseLong(clinic_id);
 			Long doctor = Long.parseLong(doctor_id);
-			return dao.getAllByDoctorAndClinic(doctor, clinic);
+			return dao.getByDoctorClinicMonthYear(doctor, clinic, monthNumber, year);
 		}
 		return new ArrayList<Appointment>();
 	}

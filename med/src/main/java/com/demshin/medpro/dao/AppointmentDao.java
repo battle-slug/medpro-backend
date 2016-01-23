@@ -9,5 +9,5 @@ public interface AppointmentDao {
 
 	public Appointment create(Appointment appointment);
 
-	public List<Appointment> getByDoctorClinicMonth(Long doctor_id, Long clinic_id, int month);
+	public List<Appointment> getByDoctorClinicMonthYear(Long doctor_id, Long clinic_id, int monthNumber, int year);
 }

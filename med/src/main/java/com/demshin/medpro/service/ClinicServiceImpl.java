@@ -10,8 +10,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.demshin.medpro.dao.ClinicDao;
 import com.demshin.medpro.dao.SpecialityDescriptionDao;
+import com.demshin.medpro.dto.Results;
 import com.demshin.medpro.entities.Clinic;
-import com.demshin.medpro.entities.Results;
 import com.demshin.medpro.entities.SpecialityDescription;
 import com.demshin.medpro.util.Constants;
 

@@ -1,6 +1,7 @@
 package com.demshin.medpro.service;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 import javax.transaction.Transactional;
@@ -19,11 +20,11 @@ public class VacationServiceImpl implements VacationService {
 
 	@Override
 	public List<Vacation> getAllByDoctorAndClinic(String doctor_id, String clinic_id) {
-		if (clinic_id.matches("[0-9]+") && doctor_id.matches("[0-9]+")) {
-			Long clinic = Long.parseLong(clinic_id);
-			Long doctor = Long.parseLong(doctor_id);
-			return dao.getAllByDoctorAndClinic(doctor, clinic);
-		}
+//		if (clinic_id.matches("[0-9]+") && doctor_id.matches("[0-9]+")) {
+//			Long clinic = Long.parseLong(clinic_id);
+//			Long doctor = Long.parseLong(doctor_id);
+//			return dao.getAllByDoctorAndClinic(doctor, clinic);
+//		}
 		return new ArrayList<Vacation>();
 	}
 
@@ -31,6 +32,17 @@ public class VacationServiceImpl implements VacationService {
 	public Vacation create(Vacation vacation) {
 		// TODO Auto-generated method stub
 		return dao.create(vacation);
+	}
+
+	@Override
+	public List<Vacation> getAllByDoctorAndClinic(String doctor_id, String clinic_id, Date startingDay,
+			Date endingDay) {
+		if (clinic_id.matches("[0-9]+") && doctor_id.matches("[0-9]+")) {
+			Long clinic = Long.parseLong(clinic_id);
+			Long doctor = Long.parseLong(doctor_id);
+			return dao.getAllByDoctorAndClinic(doctor, clinic, startingDay, endingDay);
+		}
+		return null;
 	}
 
 }

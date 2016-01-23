@@ -7,8 +7,6 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class Utils {
-
-	public static final String GOOGLE = "https://www.google.com/maps/embed/v1/place?key=AIzaSyDZfQSO6WYiBPXi2ouQ6cmzu7JY8P95hQM&q=";
 	
 	public Utils() {
 		super();

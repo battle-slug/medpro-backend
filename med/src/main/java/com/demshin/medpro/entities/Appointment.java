@@ -26,28 +26,31 @@ public class Appointment {
 	@Column(name = "created", columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP", insertable = false, updatable = false)
 	@Temporal(TemporalType.TIMESTAMP)
 	private Date created;
-	@Column(name = "starttime")
+	@Column(name = "starttime", nullable=false)
 	@Temporal(TemporalType.TIMESTAMP)
 	private Date startTime;
-	@Column(name = "endtime")
+	@Column(name = "endtime", nullable=false)
 	@Temporal(TemporalType.TIMESTAMP)
 	private Date endTime;
 
-	@Column(name = "processed")
-	private boolean processed;
-	@Column(name = "confirmed")
-	private boolean confirmed;
+	@Column(name = "firstconsultation", nullable=false, columnDefinition="boolean default true")
+	private Boolean firstConsultation;
+	
+	@Column(name = "processed", columnDefinition="boolean default false")
+	private Boolean processed;
+	@Column(name = "confirmed", columnDefinition="boolean default false")
+	private Boolean confirmed;
 	@Temporal(TemporalType.TIMESTAMP)
-	@Column(name = "canceltime")
+	@Column(name = "canceltime", nullable=true)
 	private Date cancelTime;
-	@Column(name = "cancelledbypatient")
-	private boolean cancelledByPatient;
+	@Column(name = "cancelledbypatient", nullable=true)
+	private Boolean cancelledByPatient;
 
-	@Column(name = "occuredbyclinic")
-	private boolean occuredByClinic;
+	@Column(name = "occuredbyclinic", nullable=true)
+	private Boolean occuredByClinic;
 
-	@Column(name = "occuredbypatient")
-	private boolean occuredByPatient;
+	@Column(name = "occuredbypatient", nullable=true)
+	private Boolean occuredByPatient;
 
 	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "clinic_id")
@@ -57,9 +60,11 @@ public class Appointment {
 	@JoinColumn(name = "doctor_id")
 	private Doctor doctor;
 
-	@ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+	@ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.PERSIST)
 	@JoinColumn(name = "patient_id")
 	private Patient patient;
+	
+	
 
 	public Appointment() {
 		super();

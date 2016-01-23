@@ -28,4 +28,7 @@ public class Constants {
 	public static final String PREVIOUS = "previous";
 	public static final String PAGE = "page";
 	public static final int SIMILARS_NUMBER = 2;
+	public static final int SIMILARS_SCHEDULES_NUMBER = 4;
+	public static final int SIMILARS_SCHEDULES_PERIOD = 30;
+	public static final String GOOGLE = "https://www.google.com/maps/embed/v1/place?key=AIzaSyDZfQSO6WYiBPXi2ouQ6cmzu7JY8P95hQM&q=";
 }

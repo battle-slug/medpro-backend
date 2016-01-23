@@ -37,8 +37,8 @@ public class AppointmentServicePersistenceIntegrationTest {
 	public final void create() {
 		Appointment appointment = new Appointment();
 		SimpleDateFormat sdf = new SimpleDateFormat("dd-M-yyyy hh:mm:ss");
-		String dateInStringStart = "11-01-2016 9:30:00";
-		String dateInStringStop = "11-01-2016 10:00:00";
+		String dateInStringStart = "19-01-2016 9:30:00";
+		String dateInStringStop = "19-01-2016 10:00:00";
 		Date start = null;
 		Date stop = null;
 		try {

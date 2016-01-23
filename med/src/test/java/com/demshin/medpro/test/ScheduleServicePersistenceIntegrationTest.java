@@ -87,7 +87,7 @@ public class ScheduleServicePersistenceIntegrationTest {
 		days.add(day1);
 		days.add(day8);
 		Doctor doctor = doctorService.get(1L);
-		Clinic clinic = clinicService.get(1L);
+		Clinic clinic = clinicService.get(67L);
 		schedule.setDays(days);
 		schedule.setStartingFrom(starting);
 		schedule.setValidity(validity);

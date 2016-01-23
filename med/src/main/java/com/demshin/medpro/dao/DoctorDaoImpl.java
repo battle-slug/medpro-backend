@@ -117,4 +117,11 @@ public class DoctorDaoImpl extends GenericDaoImpl<Doctor>implements DoctorDao {
 		return query.getResultList();
 	}
 
+	@Override
+	public List<Doctor> getListBySpecialityRegionClinic(Map params, Long speciality_id, Long region_id,
+			Integer pageSize, Integer pageNumber, String orderBy) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
 }

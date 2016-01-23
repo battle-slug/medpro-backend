@@ -1,6 +1,5 @@
 package com.demshin.medpro.dao;
 
-import java.util.Calendar;
 import java.util.List;
 
 import javax.persistence.EntityManager;
@@ -37,15 +36,11 @@ public class AppointmentDaoImpl implements AppointmentDao {
 	}
 
 	@Override
-	public List<Appointment> getByDoctorClinicMonth(Long doctor_id, Long clinic_id, int monthNumber) {
+	public List<Appointment> getByDoctorClinicMonthYear(Long doctor_id, Long clinic_id, int monthNumber, int year) {
 		TypedQuery<Appointment> query = em.createQuery(
 				"select v from Appointment v join v.clinic vc join v.doctor vd where vc.clinic_id=:clinic_id and vd.doctor_id=:doctor_id and v.startTime between :startDate and :endDate",
 				Appointment.class);
-		int year = Calendar.getInstance().get(Calendar.YEAR);
-		int currentMonth = Calendar.getInstance().get(Calendar.MONTH);
-		if (currentMonth > monthNumber) {
-			year++;
-		}
+
 		int daysOfMonth = daysOfMonth(year, monthNumber);
 		LocalDate startDate = new LocalDate(year, monthNumber, 1);
 		LocalDate endDate = new LocalDate(year, monthNumber, daysOfMonth);
@@ -57,7 +52,6 @@ public class AppointmentDaoImpl implements AppointmentDao {
 	}
 
 	private static int daysOfMonth(int year, int month) {
-
 		DateTime dateTime = new DateTime(year, month, 14, 12, 0, 0, 000);
 		return dateTime.dayOfMonth().getMaximumValue();
 	}

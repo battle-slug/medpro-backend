@@ -2,12 +2,14 @@ package com.demshin.medpro.service;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Calendar;
+import java.util.Date;
+import java.util.Iterator;
 import java.util.List;
 
 import javax.transaction.Transactional;
 
 import org.joda.time.DateTime;
+import org.joda.time.LocalTime;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -15,6 +17,7 @@ import com.demshin.medpro.dao.ScheduleDao;
 import com.demshin.medpro.entities.Appointment;
 import com.demshin.medpro.entities.Day;
 import com.demshin.medpro.entities.Schedule;
+import com.demshin.medpro.entities.Span;
 import com.demshin.medpro.entities.Vacation;
 
 @Service
@@ -46,25 +49,22 @@ public class ScheduleServiceImpl implements ScheduleService {
 	}
 
 	@Override
-	public List<Day> getMonthSchedule(String doctor_id, String clinic_id, int monthNumber) {
+	public List<Day> getMonthSchedule(String doctor_id, String clinic_id, int monthNumber, int year) {
 		List<Schedule> schedules = getAllByDoctorAndClinic(doctor_id, clinic_id);
 		Schedule scheduleActive = schedules.get(0);
-		List<Vacation> vacations = vacationService.getAllByDoctorAndClinic(doctor_id, clinic_id);
-		int year = Calendar.getInstance().get(Calendar.YEAR);
-		int currentMonth = Calendar.getInstance().get(Calendar.MONTH);
-		if (currentMonth > monthNumber) {
-			year++;
-		}
+		monthNumber++;
 		int daysOfMonth = daysOfMonth(year, monthNumber);
 		Day[] month = new Day[daysOfMonth];
 		for (int i = 0; i < daysOfMonth; i++) {
 			month[i] = new Day();
 		}
 		List<Day> days = scheduleActive.getDays();
-		DateTime dateTime = new DateTime(year, monthNumber, 1, 0, 0, 0, 000);
-		// get first day of month
-		int week = dateTime.getWeekOfWeekyear();
-		int dayOfWeek = dateTime.getDayOfWeek();
+		DateTime firstDateOfMonth = new DateTime(year, monthNumber, 1, 0, 0, 0, 000);
+		// get first and last days of month
+		DateTime lastDateOfMonth = new DateTime(year, monthNumber, daysOfMonth, 0, 0, 0, 000);
+		int week = firstDateOfMonth.getWeekOfWeekyear();
+		int dayOfWeek = firstDateOfMonth.getDayOfWeek();
+
 		// identify what day of week the first day of month is
 		if (week % 2 != 0) {
 			// differentiate odd week from even week
@@ -81,33 +81,49 @@ public class ScheduleServiceImpl implements ScheduleService {
 						day = dayOfWeekSchedule - dayOfWeek;
 						// day of the month the dayOfSchedule should be
 						// applied to for a first time
-						month[day] = dayOfSchedule;
+						month[day].setDayNumber(dayOfSchedule.getDayNumber());
+						ArrayList<Span> newSpans = new ArrayList<Span>();
+						newSpans.addAll(dayOfSchedule.getSpans());
+						month[day].setSpans(newSpans);
 					} else {
 						day = dayOfWeekSchedule - dayOfWeek + 14;
 						// else first occurence will be in two weeks (14 days)
 						// minus diff after first day of month
-						month[day] = dayOfSchedule;
+						month[day].setDayNumber(dayOfSchedule.getDayNumber());
+						ArrayList<Span> newSpans = new ArrayList<Span>();
+						newSpans.addAll(dayOfSchedule.getSpans());
+						month[day].setSpans(newSpans);
 					}
 					int i = day + 14;
 					while (i < daysOfMonth) {
-						month[i] = dayOfSchedule;
+						month[i].setDayNumber(dayOfSchedule.getDayNumber());
+						ArrayList<Span> newSpans = new ArrayList<Span>();
+						newSpans.addAll(dayOfSchedule.getSpans());
+						month[i].setSpans(newSpans);
 						i += 14;
 					}
 				}
 			}
 			for (Day dayOfSchedule : days) {
 				int dayOfWeekSchedule = dayOfSchedule.getDayNumber();
-				if (dayOfWeekSchedule < 7)
+				if (dayOfWeekSchedule <= 7)
 					continue;
 				// go to iterate over even week now
 				else {
 					// find beginning of first even week
-					int day = 8 - dayOfWeek;
+					int day = 7 - dayOfWeek;
 					// how many days to Monday
-					month[day] = dayOfSchedule;
+					day+=dayOfWeekSchedule-7;
+					month[day].setDayNumber(dayOfSchedule.getDayNumber());
+					ArrayList<Span> newSpans = new ArrayList<Span>();
+					newSpans.addAll(dayOfSchedule.getSpans());
+					month[day].setSpans(newSpans);
 					int i = day + 14;
 					while (i < daysOfMonth) {
-						month[i] = dayOfSchedule;
+						month[i].setDayNumber(dayOfSchedule.getDayNumber());
+						ArrayList<Span> newSpans1 = new ArrayList<Span>();
+						newSpans1.addAll(dayOfSchedule.getSpans());
+						month[i].setSpans(newSpans1);
 						i += 14;
 					}
 				}
@@ -115,20 +131,29 @@ public class ScheduleServiceImpl implements ScheduleService {
 		} else {
 			for (Day dayOfSchedule : days) {
 				int dayOfWeekSchedule = dayOfSchedule.getDayNumber();
-				if (dayOfWeekSchedule < 7)
+				if (dayOfWeekSchedule <= 7)
 					continue;
 				else {
 					int day = 0;
-					if (dayOfWeekSchedule >= dayOfWeek) {
-						day = dayOfWeekSchedule - dayOfWeek;
-						month[day] = dayOfSchedule;
+					if (dayOfWeekSchedule-7 >= dayOfWeek) {
+						day = dayOfWeekSchedule - 7 - dayOfWeek;
+						month[day].setDayNumber(dayOfSchedule.getDayNumber());
+						ArrayList<Span> newSpans = new ArrayList<Span>();
+						newSpans.addAll(dayOfSchedule.getSpans());
+						month[day].setSpans(newSpans);
 					} else {
-						day = dayOfWeekSchedule - dayOfWeek + 14;
-						month[day] = dayOfSchedule;
+						day = dayOfWeekSchedule - 7 - dayOfWeek + 14;
+						month[day].setDayNumber(dayOfSchedule.getDayNumber());
+						ArrayList<Span> newSpans = new ArrayList<Span>();
+						newSpans.addAll(dayOfSchedule.getSpans());
+						month[day].setSpans(newSpans);
 					}
 					int i = day + 14;
 					while (i < daysOfMonth) {
-						month[i] = dayOfSchedule;
+						month[i].setDayNumber(dayOfSchedule.getDayNumber());
+						ArrayList<Span> newSpans = new ArrayList<Span>();
+						newSpans.addAll(dayOfSchedule.getSpans());
+						month[i].setSpans(newSpans);
 						i += 14;
 					}
 				}
@@ -138,21 +163,83 @@ public class ScheduleServiceImpl implements ScheduleService {
 				if (dayOfWeekSchedule > 7)
 					continue;
 				else {
-					int day = 8 - dayOfWeek;
-					month[day] = dayOfSchedule;
+					int day = 7 - dayOfWeek;
+					// how many days to Monday
+					day+=dayOfWeekSchedule;
+					month[day].setDayNumber(dayOfSchedule.getDayNumber());
+					ArrayList<Span> newSpans = new ArrayList<Span>();
+					newSpans.addAll(dayOfSchedule.getSpans());
+					month[day].setSpans(newSpans);
 					int i = day + 14;
 					while (i < daysOfMonth) {
-						month[i] = dayOfSchedule;
+						month[i].setDayNumber(dayOfSchedule.getDayNumber());
+						ArrayList<Span> newSpans1 = new ArrayList<Span>();
+						newSpans1.addAll(dayOfSchedule.getSpans());
+						month[i].setSpans(newSpans1);
 						i += 14;
 					}
 				}
 			}
 		}
-		List<Appointment> appointments = appointmentService.getByDoctorClinicMonth(doctor_id, clinic_id, monthNumber);
-		for (Appointment appointment : appointments) {
-			
-		}
+		// removing already busy spans
+		removeBusy(month, doctor_id, clinic_id, monthNumber, year);
+		// adding vacations by deleting schedule for vacation days
+		addVacations(month, firstDateOfMonth, lastDateOfMonth, doctor_id, clinic_id);
 		return Arrays.asList(month);
+	}
+	
+	private void addWeek(Day[] month, List<Day> days, int day) {
+		
+	}
+
+	private void removeBusy(Day[] month, String doctor_id, String clinic_id, int monthNumber, int year) {
+		List<Appointment> appointments = appointmentService.getByDoctorClinicMonth(doctor_id, clinic_id, monthNumber, year);
+		for (Appointment appointment : appointments) {
+			Date appDate = appointment.getStartTime();
+			DateTime jappDate = new DateTime(appDate);
+			LocalTime appTime = jappDate.toLocalTime();
+			int day = jappDate.getDayOfMonth();
+			List<Span> spans = month[day - 1].getSpans();
+			Iterator<Span> spansI = spans.iterator();
+			while (spansI.hasNext()) {
+				Span span = spansI.next();
+				LocalTime startTime = new LocalTime(span.getStart());
+				if (startTime.equals(appTime)) {
+					span.setBusy(true);
+					break;
+				}
+			}
+		}
+	}
+
+	private void addVacations(Day[] month, DateTime firstDateOfMonth, DateTime lastDateOfMonth, String doctor_id,
+			String clinic_id) {
+		List<Vacation> vacations = vacationService.getAllByDoctorAndClinic(doctor_id, clinic_id,
+				firstDateOfMonth.toDate(), lastDateOfMonth.toDate());
+		for (Vacation vacation : vacations) {
+			DateTime start = new DateTime(vacation.getStartingdate());
+			DateTime end = new DateTime(vacation.getEndingdate());
+			if ((start.isBefore(firstDateOfMonth) || start.isEqual(firstDateOfMonth))
+					&& (end.isAfter(lastDateOfMonth) || end.isEqual(lastDateOfMonth))) {
+				for (int i = 0; i < month.length; i++) {
+					month[i] = new Day();
+				}
+			} else if ((start.isBefore(firstDateOfMonth) || start.isEqual(firstDateOfMonth))
+					&& end.isBefore(lastDateOfMonth)) {
+				for (int i = 0; i < end.getDayOfMonth(); i++) {
+					month[i] = new Day();
+				}
+			} else
+				if (start.isAfter(firstDateOfMonth) && (end.isAfter(lastDateOfMonth) || end.isEqual(lastDateOfMonth))) {
+				for (int i = start.getDayOfMonth() - 1; i < month.length; i++) {
+					month[i] = new Day();
+				}
+			} else if (start.isAfter(firstDateOfMonth) && end.isBefore(lastDateOfMonth)) {
+				for (int i = start.getDayOfMonth() - 1; i < end.getDayOfMonth(); i++) {
+					month[i] = new Day();
+				}
+			}
+		}
 	}
 
 	private static int daysOfMonth(int year, int month) {
@@ -160,5 +247,4 @@ public class ScheduleServiceImpl implements ScheduleService {
 		DateTime dateTime = new DateTime(year, month, 14, 12, 0, 0, 000);
 		return dateTime.dayOfMonth().getMaximumValue();
 	}
-
 }

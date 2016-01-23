@@ -1,0 +1,582 @@
+@charset "UTF-8";
+/**
+* SassFlexbox
+* Manage Flexbox in Sass easily.
+*
+* @author     Samuel Marchal (zessx)
+* @version    0.1
+*/
+/*
+    Display
+ */
+body, .selectbox, #footer-container, #footer-container > div, #search #search-container, #search #search-container .buttons, .rating-stars, #div_estatistica #menu, #div_estatistica #menu a, #div_estatistica #content, #div_estatistica #content #header .row1, #div_estatistica #content #stats, #div_estatistica #content #stats > div, #div_estatistica #content #stats > div .inline, #div_estatistica #content #stats > div .rating, #div_estatistica #content #stats > div .avaliaçoes, #div_estatistica #content #stats > div .marcacoes, #div_estatistica #content #stats > div .quantidade, #div_estatistica #content #stats > div .melhor, #div_estatistica #content #stats > div .por-dia, #div_estatistica #content #stats > div .demarcadas, #div_estatistica #content #stats > div .alteradas {
+  display: -webkit-box;
+  display: -moz-box;
+  display: -webkit-flexbox;
+  display: -ms-flexbox;
+  display: -webkit-flex;
+  display: flex; }
+
+/*
+    Flex direction
+ */
+.selectbox, #footer-container > div, #search #search-container .buttons, .rating-stars, #div_estatistica #menu, #div_estatistica #menu a, #div_estatistica #content #header .row1, #div_estatistica #content #stats > div, #div_estatistica #content #stats > div .inline, #div_estatistica #content #stats > div .rating, #div_estatistica #content #stats > div .avaliaçoes, #div_estatistica #content #stats > div .marcacoes, #div_estatistica #content #stats > div .quantidade, #div_estatistica #content #stats > div .melhor, #div_estatistica #content #stats > div .por-dia, #div_estatistica #content #stats > div .demarcadas, #div_estatistica #content #stats > div .alteradas {
+  -webkit-box-orient: horizontal;
+  -moz-box-orient: horizontal;
+  -webkit-flex-direction: row;
+  -moz-flex-direction: row;
+  -ms-flex-direction: row;
+  flex-direction: row; }
+
+body, #footer-container, #search #search-container, #div_estatistica #content, #div_estatistica #content #stats {
+  -webkit-box-orient: vertical;
+  -moz-box-orient: vertical;
+  -webkit-flex-direction: column;
+  -moz-flex-direction: column;
+  -ms-flex-direction: column;
+  flex-direction: column; }
+
+/*
+    Flex wrap
+ */
+.selectbox {
+  -webkit-flex-wrap: wrap;
+  -moz-flex-wrap: wrap;
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap; }
+
+/*
+    Flex flow
+ */
+/*
+    Order
+ */
+/*
+    Flex grow
+ */
+/*
+    Flex shrink
+ */
+/*
+    Flex basis
+ */
+/*
+    Flex
+ */
+/*
+    Justify content
+ */
+#footer-container, #search #search-container .buttons, #div_estatistica #menu, #div_estatistica #content, #div_estatistica #content #stats {
+  -webkit-box-pack: start;
+  -moz-box-pack: start;
+  -webkit-flex-pack: start;
+  -ms-flex-pack: start;
+  -moz-justify-content: flex-start;
+  -webkit-justify-content: flex-start;
+  justify-content: flex-start; }
+
+#div_estatistica #content #stats > div .inline, #div_estatistica #content #stats > div .rating, #div_estatistica #content #stats > div .avaliaçoes, #div_estatistica #content #stats > div .marcacoes, #div_estatistica #content #stats > div .quantidade, #div_estatistica #content #stats > div .melhor, #div_estatistica #content #stats > div .por-dia, #div_estatistica #content #stats > div .demarcadas, #div_estatistica #content #stats > div .alteradas {
+  -webkit-box-pack: end;
+  -moz-box-pack: end;
+  -webkit-flex-pack: end;
+  -ms-flex-pack: end;
+  -moz-justify-content: flex-end;
+  -webkit-justify-content: flex-end;
+  justify-content: flex-end; }
+
+#footer-container > div, #search #search-container, #div_estatistica #menu a {
+  -webkit-box-pack: center;
+  -moz-box-pack: center;
+  -webkit-flex-pack: center;
+  -ms-flex-pack: center;
+  -moz-justify-content: center;
+  -webkit-justify-content: center;
+  justify-content: center; }
+
+body, .rating-stars, #div_estatistica #content #header .row1, #div_estatistica #content #stats > div {
+  -webkit-box-pack: justify;
+  -moz-box-pack: justify;
+  -webkit-flex-pack: justify;
+  -ms-flex-pack: justify;
+  -moz-justify-content: space-between;
+  -webkit-justify-content: space-between;
+  justify-content: space-between; }
+
+/*
+    Align items
+ */
+#div_estatistica #content #stats > div, #div_estatistica #content #stats > div .inline, #div_estatistica #content #stats > div .rating, #div_estatistica #content #stats > div .avaliaçoes, #div_estatistica #content #stats > div .marcacoes, #div_estatistica #content #stats > div .quantidade, #div_estatistica #content #stats > div .melhor, #div_estatistica #content #stats > div .por-dia, #div_estatistica #content #stats > div .demarcadas, #div_estatistica #content #stats > div .alteradas {
+  -webkit-box-align: start;
+  -ms-flex-align: start;
+  -webkit-align-items: flex-start;
+  -moz-align-items: flex-start;
+  align-items: flex-start; }
+
+#footer-container > div, #div_estatistica #menu a, #div_estatistica #content #header .row1 {
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  -webkit-align-items: center;
+  -moz-align-items: center;
+  align-items: center; }
+
+/*
+    Align self
+ */
+/*
+    Align content
+ */
+.text-darkgreen {
+  color: #006838; }
+
+.text-green {
+  color: #6BB476; }
+
+.brd {
+  border: 1px solid #6BB476; }
+
+.brd-top {
+  border-top: 1px solid #6BB476; }
+
+.brd-bottom {
+  border-bottom: 1px solid #6BB476; }
+
+.brd-left {
+  border-left: 1px solid #6BB476; }
+
+.brd-right {
+  border-right: 1px solid #6BB476; }
+
+html {
+  min-height: 100vh; }
+
+body {
+  min-height: 100vh;
+  background-color: white;
+  background-image: url(../images/main_bg.png); }
+
+* {
+  font-family: "Korolev"; }
+
+.break {
+  height: 0;
+  clear: both; }
+
+.selectbox {
+  font: 300 14px "Korolev";
+  color: #6BB476;
+  line-height: 16px;
+  float: left;
+  position: relative; }
+  .selectbox .sb {
+    -webkit-flex-grow: 1;
+    -webkit-box-flex: 1;
+    -moz-flex-grow: 1;
+    -ms-flex-positive: 1;
+    flex-grow: 1; }
+    .selectbox .sb .sb-current {
+      line-height: 16px;
+      height: 14px;
+      border-bottom: 1px solid #6BB476;
+      padding-left: 5px;
+      background: url(../images/dropdown-icon.svg) no-repeat 98% center;
+      cursor: pointer; }
+    .selectbox .sb .sb-items {
+      background-color: white;
+      border-left: 1px solid #6BB476;
+      border-right: 1px solid #6BB476;
+      border-bottom: 1px solid #6BB476;
+      padding: 5px;
+      max-height: 200px;
+      overflow-y: auto;
+      position: absolute;
+      width: 100%; }
+      .selectbox .sb .sb-items .sb-item {
+        height: 16px;
+        line-height: 16px;
+        margin: 1px 0;
+        cursor: pointer;
+        padding-left: 5px; }
+      .selectbox .sb .sb-items .sb-item:hover {
+        background-color: #6BB476;
+        color: white; }
+      .selectbox .sb .sb-items .sb-submenu {
+        padding-left: 10px;
+        background-repeat: no-repeat;
+        background-position: left 3px;
+        cursor: pointer; }
+        .selectbox .sb .sb-items .sb-submenu .sb-submenu-items {
+          color: #006838; }
+          .selectbox .sb .sb-items .sb-submenu .sb-submenu-items .sb-submenu-item {
+            padding-left: 10px; }
+          .selectbox .sb .sb-items .sb-submenu .sb-submenu-items .sb-submenu-item:hover {
+            background-color: #6BB476;
+            color: white; }
+      .selectbox .sb .sb-items .sb-submenu.sb-close {
+        background-image: url(../images/submenu-close-icon.svg); }
+      .selectbox .sb .sb-items .sb-submenu.sb-close .sb-submenu-items {
+        display: none; }
+      .selectbox .sb .sb-items .sb-submenu.sb-open {
+        background-image: url(../images/dropdown-icon.svg); }
+    .selectbox .sb .sb-items.sb-close {
+      display: none; }
+
+.logo {
+  display: block;
+  width: 95px;
+  height: 21px;
+  background: url(../images/logo.svg) no-repeat center center; }
+
+.logo2 {
+  display: block;
+  width: 95px;
+  height: 21px;
+  background: url(../images/logo2.svg) no-repeat center center; }
+
+#footer-container {
+  width: 100%;
+  color: white; }
+  #footer-container .logo {
+    display: block;
+    width: 95px;
+    height: 21px;
+    margin: 20px auto; }
+  #footer-container > div {
+    background-color: #D8EBED;
+    height: 30px;
+    line-height: 30px; }
+    #footer-container > div.links {
+      font: 300 12px "Korolev";
+      color: green;
+      text-align: center; }
+      #footer-container > div.links a {
+        font: 300 12px "Korolev";
+        color: green;
+        text-decoration: none;
+        margin: 0 10px; }
+    #footer-container > div.socials {
+      text-align: center; }
+      #footer-container > div.socials a {
+        margin: 0 10px; }
+    #footer-container > div.copyright {
+      font: 300 12px "Korolev";
+      color: #FFFFFF;
+      text-align: center; }
+
+#search {
+  width: 100%;
+  height: 230px;
+  background-image: url(../images/main_bg.png); }
+  #search #search-container {
+    width: 850px;
+    height: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+    padding-top: 1px; }
+    #search #search-container .promocoes {
+      width: 120px;
+      height: 25px;
+      line-height: 25px;
+      text-align: center;
+      font: 700 20px "Korolev";
+      text-transform: uppercase;
+      text-decoration: none;
+      color: white;
+      background-color: #CE3D3B;
+      display: block;
+      position: absolute;
+      top: 0;
+      right: 0; }
+    #search #search-container .buttons a {
+      display: block;
+      height: 30px;
+      font: 300 12px "Korolev";
+      text-decoration: none;
+      line-height: 30px;
+      text-align: center; }
+    #search #search-container .buttons a.first {
+      width: 94px;
+      background: url(../images/search-button-first.svg);
+      color: #6BB476; }
+    #search #search-container .buttons a.other {
+      width: 111px;
+      background: url(../images/search-button-other.svg);
+      color: white;
+      margin-left: -19px; }
+    #search #search-container .buttons span {
+      font: 700 17px "Korolev";
+      color: #006838;
+      line-height: 30px;
+      margin: 0 20px; }
+    #search #search-container .buttons img {
+      margin-right: 3px;
+      margin-top: 12px;
+      width: 7px;
+      height: 8px; }
+    #search #search-container #search-bar {
+      height: 50px;
+      border: 1px solid #6BB476;
+      background-color: white; }
+      #search #search-container #search-bar .specs {
+        width: 345px;
+        margin-top: 18px;
+        margin-left: 10px; }
+      #search #search-container #search-bar .location {
+        width: 345px;
+        margin-top: 18px;
+        margin-left: 10px; }
+      #search #search-container #search-bar .pesquisar {
+        font: 500 14px "Korolev";
+        color: #6BB476;
+        height: 28px;
+        padding-right: 35px;
+        line-height: 28px;
+        text-transform: uppercase;
+        border: 0;
+        /*background: none;*/
+        background: url(../images/pesquisar-icon.svg) no-repeat right center;
+        margin-top: 11px; }
+
+input[type="checkbox"], input[type="radio"] {
+  display: none; }
+
+input[type="checkbox"] + label {
+  background: url(../images/checkbox-off.svg) no-repeat right center;
+  padding-right: 15px; }
+
+input[type="checkbox"]:checked + label {
+  background: url(../images/checkbox-on.svg) no-repeat right center; }
+
+input[type="radio"] + label {
+  background: url(../images/radio-off.svg) no-repeat right center;
+  padding-right: 15px; }
+
+input[type="radio"]:checked + label {
+  background: url(../images/radio-on.svg) no-repeat right center; }
+
+.rating-stars {
+  width: 400px; }
+  .rating-stars > input {
+    display: none; }
+  .rating-stars > label {
+    display: block;
+    width: 38px;
+    height: 38px;
+    background: url(../images/star-on.svg) no-repeat center center;
+    cursor: pointer; }
+  .rating-stars > input:checked ~ label {
+    background-image: url(../images/star-off.svg); }
+  .rating-stars > input:checked + label {
+    background-image: url(../images/star-on.svg); }
+
+button {
+  cursor: pointer; }
+
+input[type="text"],
+input[type="password"] {
+  height: 33px;
+  text-align: center;
+  font: 400 12px "Korolev"; }
+
+input[type="text"],
+input[type="password"],
+textarea {
+  border: 1px solid #6BB476; }
+
+textarea {
+  resize: none;
+  margin: 0;
+  padding: 5px; }
+
+#div_estatistica {
+  margin: 30px auto;
+  width: 850px;
+  -webkit-flex-grow: 1;
+  -webkit-box-flex: 1;
+  -moz-flex-grow: 1;
+  -ms-flex-positive: 1;
+  flex-grow: 1; }
+  #div_estatistica #menu {
+    width: 850px;
+    position: relative; }
+    #div_estatistica #menu a {
+      width: 179px;
+      height: 42px;
+      background: url(../images/menu-button.svg) no-repeat center center;
+      text-decoration: none;
+      font: 600 20px "Korolev";
+      color: #6BB476;
+      margin-left: -31px; }
+    #div_estatistica #menu a.current {
+      background-image: url(../images/menu-button-current.svg); }
+    #div_estatistica #menu a:first-child {
+      background-image: url(../images/menu-button-first.svg);
+      width: 253px;
+      margin: 0; }
+    #div_estatistica #menu a.current:first-child {
+      background-image: url(../images/menu-button-first-current.svg); }
+    #div_estatistica #menu .promocoes {
+      width: 120px;
+      height: 25px;
+      line-height: 25px;
+      text-align: center;
+      font: 700 20px "Korolev";
+      text-transform: uppercase;
+      text-decoration: none;
+      color: white;
+      background-color: #CE3D3B;
+      background-image: none;
+      display: block;
+      position: absolute;
+      bottom: 0;
+      right: 10px; }
+  #div_estatistica #content {
+    background: #D8EBED;
+    width: 808px;
+    margin: -1px auto 0 auto;
+    padding: 0 20px;
+    -webkit-flex-grow: 1;
+    -webkit-box-flex: 1;
+    -moz-flex-grow: 1;
+    -ms-flex-positive: 1;
+    flex-grow: 1; }
+    #div_estatistica #content #header .row1 {
+      margin-bottom: 20px; }
+      #div_estatistica #content #header .row1 .search {
+        font: normal 14px "Korolev";
+        color: #6BB476;
+        text-decoration: none;
+        background: url(../images/search-icon.svg) no-repeat right center;
+        display: block;
+        height: 28px;
+        line-height: 28px;
+        width: 120px; }
+    #div_estatistica #content #header .row2 #search-bar {
+      height: 50px;
+      background-color: white; }
+      #div_estatistica #content #header .row2 #search-bar .specs {
+        width: 320px;
+        margin-top: 18px;
+        margin-left: 10px; }
+      #div_estatistica #content #header .row2 #search-bar .location {
+        width: 320px;
+        margin-top: 18px;
+        margin-left: 10px; }
+      #div_estatistica #content #header .row2 #search-bar .pesquisar {
+        font: 500 14px "Korolev";
+        color: #6BB476;
+        height: 28px;
+        padding-right: 35px;
+        line-height: 28px;
+        text-transform: uppercase;
+        border: 0;
+        /*background: none;*/
+        background: url(../images/pesquisar-icon.svg) no-repeat right center;
+        margin-top: 11px; }
+    #div_estatistica #content #stats > div {
+      padding: 10px 0; }
+      #div_estatistica #content #stats > div h1 {
+        font: 500 22px "Korolev";
+        text-transform: uppercase;
+        margin-top: 10px; }
+      #div_estatistica #content #stats > div h2 {
+        font: 500 16px "Korolev";
+        color: #006838;
+        margin-top: 20px; }
+      #div_estatistica #content #stats > div h3 {
+        font: 300 10px "Korolev";
+        color: green; }
+      #div_estatistica #content #stats > div h2, #div_estatistica #content #stats > div h3 {
+        margin-left: 50px; }
+      #div_estatistica #content #stats > div h4 {
+        color: #6BB476;
+        font: 500 italic 45px "Korolev";
+        margin-top: 40px; }
+      #div_estatistica #content #stats > div .rating .prefix {
+        color: #CE3D3B;
+        font: 400 italic 18px "Korolev";
+        margin-top: 60px;
+        margin-right: 10px; }
+      #div_estatistica #content #stats > div .rating .value {
+        color: #CE3D3B;
+        font: 500 italic 112px "Korolev"; }
+      #div_estatistica #content #stats > div .rating .postfix {
+        color: #A7A9AC;
+        font: 300 italic 34px "Korolev";
+        margin-left: 5px;
+        margin-top: 20px; }
+      #div_estatistica #content #stats > div .avaliaçoes {
+        margin-left: 10px;
+        margin-top: 20px;
+        color: #A7A9AC; }
+        #div_estatistica #content #stats > div .avaliaçoes .prefix {
+          font: 300 italic 8px "Korolev";
+          margin-top: 13px;
+          margin-right: 5px; }
+        #div_estatistica #content #stats > div .avaliaçoes .value {
+          font: 500 italic 26px "Korolev"; }
+      #div_estatistica #content #stats > div .marcacoes {
+        color: #006838; }
+        #div_estatistica #content #stats > div .marcacoes .prefix {
+          font: 400 italic 18px "Korolev";
+          margin-top: 60px;
+          margin-right: 10px; }
+        #div_estatistica #content #stats > div .marcacoes .value {
+          font: 500 italic 112px "Korolev"; }
+        #div_estatistica #content #stats > div .marcacoes .postfix {
+          font: 300 italic 34px "Korolev";
+          margin-left: 5px;
+          margin-top: 20px; }
+      #div_estatistica #content #stats > div .quantidade {
+        color: #6BB476; }
+        #div_estatistica #content #stats > div .quantidade .value {
+          font: 500 italic 112px "Korolev"; }
+        #div_estatistica #content #stats > div .quantidade .postfix {
+          font: 300 italic 34px "Korolev";
+          margin-left: 5px;
+          margin-top: 20px; }
+      #div_estatistica #content #stats > div .melhor {
+        color: white; }
+        #div_estatistica #content #stats > div .melhor .value {
+          font: 500 italic 112px "Korolev"; }
+        #div_estatistica #content #stats > div .melhor .postfix {
+          font: 300 italic 34px "Korolev";
+          margin-left: 5px;
+          margin-top: 20px; }
+      #div_estatistica #content #stats > div .graph {
+        width: 645px;
+        height: 310px;
+        margin-left: 70px; }
+      #div_estatistica #content #stats > div .por-dia .prefix {
+        color: #006838;
+        font: 400 italic 18px "Korolev";
+        margin-top: 60px;
+        margin-right: 10px; }
+      #div_estatistica #content #stats > div .por-dia .value {
+        color: white;
+        font: 500 italic 112px "Korolev"; }
+      #div_estatistica #content #stats > div .por-dia .postfix {
+        color: white;
+        font: 300 italic 34px "Korolev";
+        margin-left: 5px;
+        margin-top: 20px; }
+      #div_estatistica #content #stats > div .demarcadas {
+        color: #6BB476; }
+        #div_estatistica #content #stats > div .demarcadas .value {
+          font: 500 italic 112px "Korolev"; }
+        #div_estatistica #content #stats > div .demarcadas .postfix {
+          font: 300 italic 34px "Korolev";
+          margin-left: 5px;
+          margin-top: 20px; }
+      #div_estatistica #content #stats > div .alteradas {
+        color: #A7A9AC; }
+        #div_estatistica #content #stats > div .alteradas .value {
+          font: 500 italic 112px "Korolev"; }
+        #div_estatistica #content #stats > div .alteradas .postfix {
+          font: 300 italic 34px "Korolev";
+          margin-left: 5px;
+          margin-top: 20px; }
+    #div_estatistica #content #stats .no-border {
+      border: none; }
+
+/*# sourceMappingURL=estatistica.css.map */

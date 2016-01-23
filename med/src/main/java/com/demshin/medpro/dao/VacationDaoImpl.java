@@ -8,6 +8,7 @@ import javax.persistence.PersistenceContext;
 import javax.persistence.TemporalType;
 import javax.persistence.TypedQuery;
 
+import org.joda.time.DateTime;
 import org.springframework.stereotype.Repository;
 
 import com.demshin.medpro.entities.Vacation;
@@ -18,11 +19,12 @@ public class VacationDaoImpl implements VacationDao {
 	private EntityManager em;
 	
 	@Override
-	public List<Vacation> getAllByDoctorAndClinic(Long doctor_id, Long clinic_id) {
-		TypedQuery<Vacation> query = em.createQuery("select v from Vacation v join v.clinic vc join v.doctor vd where vc.clinic_id=:clinic_id and vd.doctor_id=:doctor_id and v.endingdate>:today", Vacation.class);
+	public List<Vacation> getAllByDoctorAndClinic(Long doctor_id, Long clinic_id, Date startingDay, Date endingDay) {
+		TypedQuery<Vacation> query = em.createQuery("select v from Vacation v join v.clinic vc join v.doctor vd where vc.clinic_id=:clinic_id and vd.doctor_id=:doctor_id and v.endingdate>=:startingDay and v.startingdate<=:endingDay", Vacation.class);
 		query.setParameter("doctor_id", doctor_id);
 		query.setParameter("clinic_id", clinic_id);
-		query.setParameter("today", new Date(), TemporalType.TIMESTAMP);
+		query.setParameter("startingDay", startingDay, TemporalType.TIMESTAMP);
+		query.setParameter("endingDay", endingDay, TemporalType.TIMESTAMP);
 		return query.getResultList();
 	}
 

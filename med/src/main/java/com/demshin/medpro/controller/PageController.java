@@ -16,13 +16,13 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import com.demshin.medpro.dto.InitialState;
+import com.demshin.medpro.dto.Results;
 import com.demshin.medpro.entities.Clinic;
 import com.demshin.medpro.entities.Counters;
 import com.demshin.medpro.entities.District;
 import com.demshin.medpro.entities.Doctor;
 import com.demshin.medpro.entities.DoctorSimilar;
-import com.demshin.medpro.entities.InitialState;
-import com.demshin.medpro.entities.Results;
 import com.demshin.medpro.entities.Speciality;
 import com.demshin.medpro.service.ClinicService;
 import com.demshin.medpro.service.CountersService;
@@ -80,6 +80,7 @@ public class PageController {
 		InitialState initialState = new InitialState();
 		initialState.setDoctors(new Results());
 		initialState.setClinics(new Results());
+		initialState.setPromos(new Results());
 		initialState.setHome(Constants.ALL);
 		initialState.setKids(Constants.ALL);
 		initialState.setOrderBy("rating");
@@ -90,7 +91,7 @@ public class PageController {
 		initialState.setOptionsReg(new ArrayList());
 		initialState.setOptionsSpec(new ArrayList());
 		initialState.setDoctor(new Doctor(new HashSet(), new HashSet(), new HashSet()));
-		initialState.setClinic(new Clinic());
+		initialState.setClinic(new Clinic(new HashSet(), new HashSet(), new HashSet()));
 		initialState.setClindocs(new ArrayList<Doctor>());
 		String stringInitState = "";
 		try {

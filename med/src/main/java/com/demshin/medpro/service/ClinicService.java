@@ -2,8 +2,8 @@ package com.demshin.medpro.service;
 
 import java.util.List;
 
+import com.demshin.medpro.dto.Results;
 import com.demshin.medpro.entities.Clinic;
-import com.demshin.medpro.entities.Results;
 
 public interface ClinicService {
 	public Clinic create(final Clinic clinic);

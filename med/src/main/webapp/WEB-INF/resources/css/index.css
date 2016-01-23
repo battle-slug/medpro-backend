@@ -1,323 +1,404 @@
-.korolev-bold-italic {
-	font-family: Korolev !important;
-	font-weight: bold !important;
-	font-style: italic !important;
-}
+/**
+* SassFlexbox
+* Manage Flexbox in Sass easily.
+*
+* @author     Samuel Marchal (zessx)
+* @version    0.1
+*/
+/*
+    Display
+ */
+body, .selectbox, #footer-container, #footer-container > div, #search #search-container, #search #search-container .buttons, .rating-stars, #div_index {
+  display: -webkit-box;
+  display: -moz-box;
+  display: -webkit-flexbox;
+  display: -ms-flexbox;
+  display: -webkit-flex;
+  display: flex; }
 
-.korolev-bold {
-	font-family: Korolev !important;
-	font-weight: bold !important;
-	font-style: normal !important;
-}
+/*
+    Flex direction
+ */
+.selectbox, #footer-container > div, #search #search-container .buttons, .rating-stars {
+  -webkit-box-orient: horizontal;
+  -moz-box-orient: horizontal;
+  -webkit-flex-direction: row;
+  -moz-flex-direction: row;
+  -ms-flex-direction: row;
+  flex-direction: row; }
 
-.korolev-heavy-italic {
-	font-family: Korolev !important;
-	font-weight: bolder !important;
-	font-style: italic !important;
-}
+body, #footer-container, #search #search-container, #div_index {
+  -webkit-box-orient: vertical;
+  -moz-box-orient: vertical;
+  -webkit-flex-direction: column;
+  -moz-flex-direction: column;
+  -ms-flex-direction: column;
+  flex-direction: column; }
 
-.korolev-heavy {
-	font-family: Korolev !important;
-	font-weight: bolder !important;
-	font-style: normal !important;
-}
+/*
+    Flex wrap
+ */
+.selectbox {
+  -webkit-flex-wrap: wrap;
+  -moz-flex-wrap: wrap;
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap; }
 
-.korolev-light-italic {
-	font-family: Korolev !important;
-	font-weight: 300 !important;
-	font-style: italic !important;
-}
+/*
+    Flex flow
+ */
+/*
+    Order
+ */
+/*
+    Flex grow
+ */
+/*
+    Flex shrink
+ */
+/*
+    Flex basis
+ */
+/*
+    Flex
+ */
+/*
+    Justify content
+ */
+#footer-container, #search #search-container .buttons {
+  -webkit-box-pack: start;
+  -moz-box-pack: start;
+  -webkit-flex-pack: start;
+  -ms-flex-pack: start;
+  -moz-justify-content: flex-start;
+  -webkit-justify-content: flex-start;
+  justify-content: flex-start; }
 
-.korolev-light {
-	font-family: Korolev !important;
-	font-weight: 300 !important;
-	font-style: normal !important;
-}
+#footer-container > div, #search #search-container {
+  -webkit-box-pack: center;
+  -moz-box-pack: center;
+  -webkit-flex-pack: center;
+  -ms-flex-pack: center;
+  -moz-justify-content: center;
+  -webkit-justify-content: center;
+  justify-content: center; }
 
-.korolev-italic {
-	font-family: Korolev !important;
-	font-weight: normal !important;
-	font-style: italic !important;
-}
+body, .rating-stars, #div_index {
+  -webkit-box-pack: justify;
+  -moz-box-pack: justify;
+  -webkit-flex-pack: justify;
+  -ms-flex-pack: justify;
+  -moz-justify-content: space-between;
+  -webkit-justify-content: space-between;
+  justify-content: space-between; }
 
-.korolev {
-	font-family: Korolev !important;
-	font-weight: normal !important;
-	font-style: normal !important;
-}
+/*
+    Align items
+ */
+#footer-container > div {
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  -webkit-align-items: center;
+  -moz-align-items: center;
+  align-items: center; }
 
-.korolev-thin-italic {
-	font-family: Korolev !important;
-	font-weight: 100 !important;
-	font-style: italic !important;
-}
+/*
+    Align self
+ */
+/*
+    Align content
+ */
+.text-darkgreen {
+  color: #006838; }
 
-.korolev-thin {
-	font-family: Korolev !important;
-	font-weight: 100 !important;
-	font-style: normal !important;
-}
+.text-green {
+  color: #6BB476; }
+
+.brd {
+  border: 1px solid #6BB476; }
+
+.brd-top {
+  border-top: 1px solid #6BB476; }
+
+.brd-bottom {
+  border-bottom: 1px solid #6BB476; }
+
+.brd-left {
+  border-left: 1px solid #6BB476; }
+
+.brd-right {
+  border-right: 1px solid #6BB476; }
+
+html {
+  min-height: 100vh; }
 
 body {
-	background-color: white;
-}
+  min-height: 100vh;
+  background-color: white;
+  background-image: url(../images/main_bg.png); }
 
-#container {
-	width: 1090px;
-	margin-left: calc(50% - 545px);
-	min-height: 100vh;
-}
+* {
+  font-family: "Korolev"; }
 
-#top-counters {
-	height: 95px;
-	padding-top: 20px;
-}
+.break {
+  height: 0;
+  clear: both; }
 
-#top-counters .counter:first-child {
-	margin-left: 150px;
-}
+.selectbox {
+  font: 300 14px "Korolev";
+  color: #6BB476;
+  line-height: 16px;
+  float: left;
+  position: relative; }
+  .selectbox .sb {
+    -webkit-flex-grow: 1;
+    -webkit-box-flex: 1;
+    -moz-flex-grow: 1;
+    -ms-flex-positive: 1;
+    flex-grow: 1; }
+    .selectbox .sb .sb-current {
+      line-height: 16px;
+      height: 14px;
+      border-bottom: 1px solid #6BB476;
+      padding-left: 5px;
+      background: url(../images/dropdown-icon.svg) no-repeat 98% center;
+      cursor: pointer; }
+    .selectbox .sb .sb-items {
+      background-color: white;
+      border-left: 1px solid #6BB476;
+      border-right: 1px solid #6BB476;
+      border-bottom: 1px solid #6BB476;
+      padding: 5px;
+      max-height: 200px;
+      overflow-y: auto;
+      position: absolute;
+      width: 100%; }
+      .selectbox .sb .sb-items .sb-item {
+        height: 16px;
+        line-height: 16px;
+        margin: 1px 0;
+        cursor: pointer;
+        padding-left: 5px; }
+      .selectbox .sb .sb-items .sb-item:hover {
+        background-color: #6BB476;
+        color: white; }
+      .selectbox .sb .sb-items .sb-submenu {
+        padding-left: 10px;
+        background-repeat: no-repeat;
+        background-position: left 3px;
+        cursor: pointer; }
+        .selectbox .sb .sb-items .sb-submenu .sb-submenu-items {
+          color: #006838; }
+          .selectbox .sb .sb-items .sb-submenu .sb-submenu-items .sb-submenu-item {
+            padding-left: 10px; }
+          .selectbox .sb .sb-items .sb-submenu .sb-submenu-items .sb-submenu-item:hover {
+            background-color: #6BB476;
+            color: white; }
+      .selectbox .sb .sb-items .sb-submenu.sb-close {
+        background-image: url(../images/submenu-close-icon.svg); }
+      .selectbox .sb .sb-items .sb-submenu.sb-close .sb-submenu-items {
+        display: none; }
+      .selectbox .sb .sb-items .sb-submenu.sb-open {
+        background-image: url(../images/dropdown-icon.svg); }
+    .selectbox .sb .sb-items.sb-close {
+      display: none; }
 
-#top-counters .counter {
-	width: 180px;
-	float: left;
-	color: #d8ebed;
-}
+.logo {
+  display: block;
+  width: 95px;
+  height: 21px;
+  background: url(../images/logo.svg) no-repeat center center; }
 
-#top-counters .counter .count {
-	font: 300 57px "Korolev Compressed";
-	text-align: right;
-	line-height: 57px;
-	height: 50px;
-}
+.logo2 {
+  display: block;
+  width: 95px;
+  height: 21px;
+  background: url(../images/logo2.svg) no-repeat center center; }
 
-#top-counters .counter .title {
-	font: 100 14.28px "Korolev Condensed";
-	text-align: right;
-}
+#footer-container {
+  width: 100%;
+  color: white; }
+  #footer-container .logo {
+    display: block;
+    width: 95px;
+    height: 21px;
+    margin: 20px auto; }
+  #footer-container > div {
+    background-color: #D8EBED;
+    height: 30px;
+    line-height: 30px; }
+    #footer-container > div.links {
+      font: 300 12px "Korolev";
+      color: green;
+      text-align: center; }
+      #footer-container > div.links a {
+        font: 300 12px "Korolev";
+        color: green;
+        text-decoration: none;
+        margin: 0 10px; }
+    #footer-container > div.socials {
+      text-align: center; }
+      #footer-container > div.socials a {
+        margin: 0 10px; }
+    #footer-container > div.copyright {
+      font: 300 12px "Korolev";
+      color: #FFFFFF;
+      text-align: center; }
 
-#top-menu {
-	background-image: url(../images/top-menu-bg.png);
-	background-color: white;
-	height: 200px;
-	padding: 1px;
-}
+#search {
+  width: 100%;
+  height: 230px;
+  background-image: url(../images/main_bg.png); }
+  #search #search-container {
+    width: 850px;
+    height: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+    padding-top: 1px; }
+    #search #search-container .promocoes {
+      width: 120px;
+      height: 25px;
+      line-height: 25px;
+      text-align: center;
+      font: 700 20px "Korolev";
+      text-transform: uppercase;
+      text-decoration: none;
+      color: white;
+      background-color: #CE3D3B;
+      display: block;
+      position: absolute;
+      top: 0;
+      right: 0; }
+    #search #search-container .buttons a {
+      display: block;
+      height: 30px;
+      font: 300 12px "Korolev";
+      text-decoration: none;
+      line-height: 30px;
+      text-align: center; }
+    #search #search-container .buttons a.first {
+      width: 94px;
+      background: url(../images/search-button-first.svg);
+      color: #6BB476; }
+    #search #search-container .buttons a.other {
+      width: 111px;
+      background: url(../images/search-button-other.svg);
+      color: white;
+      margin-left: -19px; }
+    #search #search-container .buttons span {
+      font: 700 17px "Korolev";
+      color: #006838;
+      line-height: 30px;
+      margin: 0 20px; }
+    #search #search-container .buttons img {
+      margin-right: 3px;
+      margin-top: 12px;
+      width: 7px;
+      height: 8px; }
+    #search #search-container #search-bar {
+      height: 50px;
+      border: 1px solid #6BB476;
+      background-color: white; }
+      #search #search-container #search-bar .specs {
+        width: 345px;
+        margin-top: 18px;
+        margin-left: 10px; }
+      #search #search-container #search-bar .location {
+        width: 345px;
+        margin-top: 18px;
+        margin-left: 10px; }
+      #search #search-container #search-bar .pesquisar {
+        font: 500 14px "Korolev";
+        color: #6BB476;
+        height: 28px;
+        padding-right: 35px;
+        line-height: 28px;
+        text-transform: uppercase;
+        border: 0;
+        /*background: none;*/
+        background: url(../images/pesquisar-icon.svg) no-repeat right center;
+        margin-top: 11px; }
 
-#top-menu #search {
-	height: 50px;
-	width: 850px;
-	
-	margin-left: calc(50% - 425px);
-	background-color: white;
-	border: 2px solid #add2af;
-	color: #6bb476;
-	font: 300 14.28px Korolev;
-	vertical-align: middle;
-}
+input[type="checkbox"], input[type="radio"] {
+  display: none; }
 
-#top-menu #search-index {
-	height: 50px;
-	width: 850px;
-	margin-top: 74px;
-	margin-left: calc(50% - 425px);
-	background-color: white;
-	border: 2px solid #add2af;
-	color: #6bb476;
-	font: 300 14.28px Korolev;
-	vertical-align: middle;
-}
+input[type="checkbox"] + label {
+  background: url(../images/checkbox-off.svg) no-repeat right center;
+  padding-right: 15px; }
 
-#top-menu #search #especialidade-container {
-	height: 15px;
-	line-height: 15px;
-	margin-top: 15px;
-	margin-left: 16px;
-	width: 350px;
-	float: left;
-	vertical-align: middle;
-}
+input[type="checkbox"]:checked + label {
+  background: url(../images/checkbox-on.svg) no-repeat right center; }
 
-#top-menu #search #especialidade-container #especialidade {
-	color: #6bb476;
-	font: 300 14.28px Korolev !important;
-	width: 245px;
-	background: none;
-	border: none;
-	-webkit-appearance: none;
-	background-image: url(../images/dropdown-marker.png);
-	background-repeat: no-repeat;
-	background-position: 100% 80%;
-	padding: 0;
-	display: inline-block;
-	cursor: pointer;
-	vertical-align: middle;
-}
+input[type="radio"] + label {
+  background: url(../images/radio-off.svg) no-repeat right center;
+  padding-right: 15px; }
 
-#top-menu #search #location-container {
-	height: 15px;
-	line-height: 15px;
-	margin-top: 15px;
-	margin-left: 16px;
-	width: 350px;
-	float: left;
-	vertical-align: middle;
-}
+input[type="radio"]:checked + label {
+  background: url(../images/radio-on.svg) no-repeat right center; }
 
-#top-menu #search #location-container #location {
-	color: #6bb476;
-	font: 300 14.28px Korolev;
-	width: 245px;
-	background: none;
-	border: none;
-	-webkit-appearance: none;
-	    background-image: url(../images/dropdown-marker.png);
-	background-repeat: no-repeat;
-	background-position: 100% 80%;
-	display: inline-block;
-	cursor: pointer;
-	vertical-align: middle;
-}
+.rating-stars {
+  width: 400px; }
+  .rating-stars > input {
+    display: none; }
+  .rating-stars > label {
+    display: block;
+    width: 38px;
+    height: 38px;
+    background: url(../images/star-on.svg) no-repeat center center;
+    cursor: pointer; }
+  .rating-stars > input:checked ~ label {
+    background-image: url(../images/star-off.svg); }
+  .rating-stars > input:checked + label {
+    background-image: url(../images/star-on.svg); }
 
-.search-label {
-	vertical-align: middle;
-}
+button {
+  cursor: pointer; }
 
-#top-menu #search #pesquisar {
-	color: #6bb476;
-	font: 500 14.28px Korolev;
-	border: 0;
-	background-color: white;
-	margin-top: 10px;
-	background-image: url(images/top-menu-search-icon.png);
-	background-repeat: no-repeat;
-	background-position: center right;
-	height: 28px;
-	width: 100px;
-	line-height: 28px;
-	padding: 0;
-	text-align: left;
-	cursor: pointer;
-	vertical-align: middle;
-	display: inline-block;
-	text-decoration: none;
-}
-/*________________________  */
-#top-menu #search-index #especialidade-container {
-	height: 15px;
-	line-height: 15px;
-	margin-top: 15px;
-	margin-left: 16px;
-	width: 350px;
-	float: left;
-	vertical-align: middle;
-}
+input[type="text"],
+input[type="password"] {
+  height: 33px;
+  text-align: center;
+  font: 400 12px "Korolev"; }
 
-#top-menu #search-index #especialidade-container #especialidade {
-	color: #6bb476;
-	font: 300 14.28px Korolev !important;
-	width: 245px;
-	background: none;
-	border: none;
-	-webkit-appearance: none;
-	background-image: url(../images/dropdown-marker.png);
-	background-repeat: no-repeat;
-	background-position: 100% 80%;
-	padding: 0;
-	display: inline-block;
-	cursor: pointer;
-	vertical-align: middle;
-}
+input[type="text"],
+input[type="password"],
+textarea {
+  border: 1px solid #6BB476; }
 
-#top-menu #search-index #location-container {
-	height: 15px;
-	line-height: 15px;
-	margin-top: 15px;
-	margin-left: 16px;
-	width: 350px;
-	float: left;
-	vertical-align: middle;
-}
+textarea {
+  resize: none;
+  margin: 0;
+  padding: 5px; }
 
-#top-menu #search-index #location-container #location {
-	color: #6bb476;
-	font: 300 14.28px Korolev;
-	width: 245px;
-	background: none;
-	border: none;
-	-webkit-appearance: none;
-	    background-image: url(../images/dropdown-marker.png);
-	background-repeat: no-repeat;
-	background-position: 100% 80%;
-	display: inline-block;
-	cursor: pointer;
-	vertical-align: middle;
-}
+#div_index {
+  background-color: white;
+  -webkit-flex-grow: 1;
+  -webkit-box-flex: 1;
+  -moz-flex-grow: 1;
+  -ms-flex-positive: 1;
+  flex-grow: 1;
+  height: 100vh; }
+  #div_index #counters {
+    width: 800px;
+    height: 100px;
+    margin: 0 auto;
+    padding: 10px 0; }
+    #div_index #counters div {
+      width: 25%;
+      height: 100%;
+      display: block;
+      float: left;
+      text-align: right; }
+      #div_index #counters div h1 {
+        font: 300 57px "Korolev Compressed";
+        color: #D8EBED;
+        line-height: 57px; }
+      #div_index #counters div h2 {
+        font: 100 15px "Korolev Condensed";
+        color: #D8EBED;
+        line-height: 15px; }
+  #div_index #search {
+    height: 270px; }
 
-
-#top-menu #search-index #pesquisar {
-	color: #6bb476;
-	font: 500 14.28px Korolev;
-	border: 0;
-	background-color: white;
-	margin-top: 10px;
-	background-image: url(images/top-menu-search-icon.png);
-	background-repeat: no-repeat;
-	background-position: center right;
-	height: 28px;
-	width: 100px;
-	line-height: 28px;
-	padding: 0;
-	text-align: left;
-	cursor: pointer;
-	vertical-align: middle;
-	display: inline-block;
-	text-decoration: none;
-}
-
-/*_________________________  */
-#index-logo {
-	margin-left: calc(50% - 48px);
-	margin-top: calc(50% - 306px);
-}
-
-.circular {
-	width: 130px;
-	height: 130px;
-	border-radius: 50%;
-}
-
-.circular-parecidos {
-	width: 100px;
-	height: 100px;
-	border-radius: 50%;
-}
-
-.regular-parecidos {
-	width: 100px;
-	height: 100px;
-}
-
-.regular {
-	width: 130px;
-	height: 130px;
-}
-
-.collapse {
-	color: #6d6e71; 
-	font-size : 12px;
-	margin-top: 10px;
-	margin-bottom: 10px;
-	display: block !important;
-}
-
-.collapse+input {
-	display: none !important;
-}
-
-.collapse+input+* {
-	display: none !important;
-}
-
-.collapse+input:checked+* {
-	display: block !important;
-}
-
+/*# sourceMappingURL=index.css.map */

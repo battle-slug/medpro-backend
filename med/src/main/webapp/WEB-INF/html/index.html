@@ -16,96 +16,116 @@
 	th:href="@{/resources/css/fonts/Korolev_Compressed/stylesheet.css}" />
 
 <link rel="stylesheet" type="text/css"
-	th:href="@{/resources/css/specialistas.css}" />
-<link rel="stylesheet" type="text/css"
-	th:href="@{/resources/css/example.css}" />
-<link rel="stylesheet" type="text/css"
 	th:href="@{/resources/css/index.css}" />
 
 <link rel="stylesheet" type="text/css"
-	th:href="@{/resources/css/calendar.css}" />
+	th:href="@{/resources/css/example.css}" />
 
-<link rel="stylesheet" type="text/css"
-	th:href="@{/resources/css/marcar.css}" />
 
-<script src="http://code.jquery.com/jquery-1.10.2.js"></script>
+<!-- <link rel="stylesheet" type="text/css"
+	th:href="@{/resources/css/marcar_consulta.css}" /> -->
+
+<script th:src="@{/resources/js/jquery-1.11.3.min.js}"></script>
+
 <title th:text="#{home.title}">Test</title>
 
 </head>
 <body>
 	<div id="container">
-		<div id="top-counters">
-			<div class="counter">
-				<div class="count" th:text="${counters.quantityOfAppointments}">5342</div>
-				<div class="title" th:text="#{quantityappointments}">marcaçoes
-					por dia</div>
+		<div id="div_index">
+
+			<div id="counters">
+				<div>
+					<h1 th:text="${counters.quantityOfAppointments}">5342</h1>
+					<h2 th:text="#{quantityappointments}">marcaçoes por dia</h2>
+				</div>
+				<div>
+					<h1 th:text="${counters.quantityOfClinics}">4600</h1>
+					<h2 th:text="#{quantityclinics}">clinicas em base</h2>
+				</div>
+				<div>
+					<h1 th:text="${counters.quantityOfDoctors}">12863</h1>
+					<h2 th:text="#{quantitydoctors}">especialistas em base</h2>
+				</div>
+				<div>
+					<h1 th:text="${counters.quantityOfReviews}">50690</h1>
+					<h2 th:text="#{quantityreviews}">avaliaçoes</h2>
+				</div>
 			</div>
-			<div class="counter">
-				<div class="count" th:text="${counters.quantityOfClinics}">4600</div>
-				<div class="title" th:text="#{quantityclinics}">clinicas em
-					base</div>
+
+			<div id="baloon">
+				<div id="search">
+					<div id="search-container">
+						<a href="#" class="promocoes">Promoções</a>
+						<form method="get" action='/search/doctors'>
+							<div id="search-bar">
+
+								<div class="selectbox specs">
+									<label for="especialidade" th:text="#{speciality.label}">Especialidade:
+									</label> <select name="speciality" id="especialidade">
+										<option th:each="speciality: ${specialities}"
+											th:value="${speciality.speciality_id}"
+											th:text="${speciality.specName}"
+											th:unless="${#lists.isEmpty(specialities)}">DefSpec0</option>
+										<option th:remove="all">DefSpec1</option>
+										<option th:remove="all">DefSpec2</option>
+										<option th:remove="all">DefSpec3</option>
+										<option th:remove="all">DefSpec4</option>
+									</select>
+								</div>
+
+								<div class="selectbox location">
+									<label for="location" th:text="#{region.label}">Localização:
+									</label> <select name="region" id="location">
+										<optgroup th:each="district: ${districts}" label="testDist"
+											th:label="${district.distName}">
+											<option th:each="region: ${district.regions}"
+												th:value="${region.region_id}" th:text="${region.regName}">TestReg</option>
+										</optgroup>
+										<optgroup th:remove="all" label="BAdfa;f"></optgroup>
+										<optgroup th:remove="all" label="bEja"></optgroup>
+										<optgroup th:remove="all" label="Braga">
+											<option>Amares</option>
+											<option>Barcelos</option>
+											<option>Braga</option>
+											<option>Cabeceiras de Basto</option>
+											<option>Celorico de Basto</option>
+										</optgroup>
+									</select>
+								</div>
+								<button class="pesquisar" th:text="#{search.button}">Pesquisar</button>
+							</div>
+						</form>
+					</div>
+				</div>
 			</div>
-			<div class="counter">
-				<div class="count" th:text="${counters.quantityOfDoctors}">12863</div>
-				<div class="title" th:text="#{quantitydoctors}">especialistas
-					em base</div>
-			</div>
-			<div class="counter">
-				<div class="count" th:text="${counters.quantityOfReviews}">50690</div>
-				<div class="title" th:text="#{quantityreviews}">avaliaçoes</div>
+
+
+			<div id="footer-container">
+				<a href="/" class="logo"></a>
+
+				<div class="links">
+					<a href="#">Sobre nos</a> | <a href="#">FAQ</a> | <a href="#">Termos
+						e condições</a> | <a href="#">Programma dos parceiros</a> | <a
+						href="#">Contatos</a>
+				</div>
+
+				<div class="socials">
+					<a href="#"><img th:src="@{/resources/images/facebook31.svg}" /></a>
+					<a href="#"><img th:src="@{/resources/images/twitter21.svg}" /></a>
+					<a href="#"><img th:src="@{/resources/images/linkedin24.svg}" /></a>
+					<a href="#"><img th:src="@{/resources/images/google120.svg}" /></a>
+				</div>
+
+				<div class="copyright">All rights reserved. Copyright © 2016 -
+					MedPRO LDA.</div>
 			</div>
 		</div>
-
-		<div id="top-menu">
-			<div id="search-index">
-				<form method="get" action='/api'>
-					<div id="especialidade-container">
-						<label for="especialidade" th:text="#{speciality.label}">Especialidade:
-						</label> <select name="speciality" id="especialidade">
-							<option th:each="speciality: ${specialities}"
-								th:value="${speciality.speciality_id}"
-								th:text="${speciality.specName}"
-								th:unless="${#lists.isEmpty(specialities)}">DefSpec0</option>
-							<option th:remove="all">DefSpec1</option>
-							<option th:remove="all">DefSpec2</option>
-							<option th:remove="all">DefSpec3</option>
-							<option th:remove="all">DefSpec4</option>
-						</select>
-					</div>
-
-					<div id="location-container">
-						<label for="location" th:text="#{region.label}">Localização:
-						</label> <select name="region" id="location">
-							<optgroup th:each="district: ${districts}" label="testDist"
-								th:label="${district.distName}">
-								<option th:each="region: ${district.regions}"
-									th:value="${region.region_id}" th:text="${region.regName}">TestReg</option>
-							</optgroup>
-							<optgroup th:remove="all" label="BAdfa;f"></optgroup>
-							<optgroup th:remove="all" label="bEja"></optgroup>
-							<optgroup th:remove="all" label="Braga">
-								<option>Amares</option>
-								<option>Barcelos</option>
-								<option>Braga</option>
-								<option>Cabeceiras de Basto</option>
-								<option>Celorico de Basto</option>
-							</optgroup>
-						</select>
-					</div>
-					<button id="pesquisar" th:text="#{search.button}">Pesquisar</button>
-				</form>
-			</div>
-		</div>
-
-		<img id="index-logo" th:src="@{/resources/images/logo.png}"
-			src="../resources/images/logo.png" />
 	</div>
-
 	<script th:inline="javascript">
 		var jsonString = /*[[${stringInitState}]]*/
 		window.__INITIAL_STATE__ = JSON.parse(jsonString)
 	</script>
 	<script th:src="@{/resources/js/main.js}"></script>
-
 </body>
 </html>

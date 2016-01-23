@@ -9,5 +9,5 @@ public interface AppointmentService {
 
 	public Appointment create(Appointment appointment);
 
-	public List<Appointment> getByDoctorClinicMonth(String doctor_id, String clinic_id, int monthNumber);
+	public List<Appointment> getByDoctorClinicMonth(String doctor_id, String clinic_id, int monthNumber, int year);
 }

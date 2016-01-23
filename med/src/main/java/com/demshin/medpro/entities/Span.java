@@ -6,6 +6,10 @@ import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.Table;
+import javax.persistence.Transient;
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 
 @Entity
 @Table(name = "span")
@@ -20,6 +24,11 @@ public class Span {
 	private String start;
 	@Column(name = "end")
 	private String end;
+	
+	@Transient
+	@JsonSerialize
+	@JsonDeserialize
+	private boolean busy;
 
 	public Span() {
 		super();
@@ -63,5 +72,13 @@ public class Span {
 		this.text = text;
 		this.start = start;
 		this.end = end;
+	}
+
+	public boolean isBusy() {
+		return busy;
+	}
+
+	public void setBusy(boolean busy) {
+		this.busy = busy;
 	}
 }

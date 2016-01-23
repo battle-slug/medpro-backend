@@ -1,5 +1,6 @@
 package com.demshin.medpro.controller;
 
+import java.util.Date;
 import java.util.List;
 
 import javax.servlet.http.HttpServletRequest;
@@ -8,6 +9,7 @@ import javax.servlet.http.HttpServletResponse;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -15,6 +17,8 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 
+import com.demshin.medpro.dto.DoctorSchedule;
+import com.demshin.medpro.dto.Results;
 import com.demshin.medpro.entities.Clinic;
 import com.demshin.medpro.entities.ClinicSimilar;
 import com.demshin.medpro.entities.Counters;
@@ -22,8 +26,7 @@ import com.demshin.medpro.entities.Day;
 import com.demshin.medpro.entities.District;
 import com.demshin.medpro.entities.Doctor;
 import com.demshin.medpro.entities.DoctorSimilar;
-import com.demshin.medpro.entities.Results;
-import com.demshin.medpro.entities.Schedule;
+import com.demshin.medpro.entities.Promo;
 import com.demshin.medpro.entities.Speciality;
 import com.demshin.medpro.service.ClinicService;
 import com.demshin.medpro.service.ClinicSimilarService;
@@ -32,6 +35,7 @@ import com.demshin.medpro.service.DistrictService;
 import com.demshin.medpro.service.DoctorPriceService;
 import com.demshin.medpro.service.DoctorService;
 import com.demshin.medpro.service.DoctorSimilarService;
+import com.demshin.medpro.service.PromoService;
 import com.demshin.medpro.service.ScheduleService;
 import com.demshin.medpro.service.SpecialityService;
 import com.demshin.medpro.util.Constants;
@@ -54,7 +58,7 @@ public class RestController {
 
 	@Autowired
 	ScheduleService scheduleService;
-	
+
 	@Autowired
 	DistrictService distService;
 
@@ -75,6 +79,9 @@ public class RestController {
 
 	@Autowired
 	DoctorPriceService doctorPriceService;
+
+	@Autowired
+	PromoService promoService;
 
 	@ResponseBody
 	@RequestMapping(value = "/api/search/doctors", method = RequestMethod.GET, produces = { "application/json" })
@@ -159,29 +166,56 @@ public class RestController {
 		// speciality_id);
 		return docService.getListByClinicAndSpeciality(clinic_id, speciality_id);
 	}
-	
-//	@ResponseBody
-//	@RequestMapping(value = "/api/schedule", method = RequestMethod.GET, produces = {
-//			"application/json" })
-//	public List<Schedule> getScheduleByDoctorAndClinic(HttpServletRequest request, HttpServletResponse response,
-//			@RequestParam("clinic") String clinic_id,
-//			@RequestParam(value = "doctor") String doctor_id) {
-//		// return doctorPriceService.getByClinicAndSpeciality(clinic_id,
-//		// speciality_id);
-//		
-//		return scheduleService.getAllByDoctorAndClinic(doctor_id, clinic_id);
-//	}
-	
+
+	// @ResponseBody
+	// @RequestMapping(value = "/api/schedule", method = RequestMethod.GET,
+	// produces = {
+	// "application/json" })
+	// public List<Schedule> getScheduleByDoctorAndClinic(HttpServletRequest
+	// request, HttpServletResponse response,
+	// @RequestParam("clinic") String clinic_id,
+	// @RequestParam(value = "doctor") String doctor_id) {
+	// // return doctorPriceService.getByClinicAndSpeciality(clinic_id,
+	// // speciality_id);
+	//
+	// return scheduleService.getAllByDoctorAndClinic(doctor_id, clinic_id);
+	// }
+
 	@ResponseBody
-	@RequestMapping(value = "/api/schedule", method = RequestMethod.GET, produces = {
-			"application/json" })
+	@RequestMapping(value = "/api/schedule", method = RequestMethod.GET, produces = { "application/json" })
 	public List<Day> getMonthSchedule(HttpServletRequest request, HttpServletResponse response,
-			@RequestParam("clinic") String clinic_id,
-			@RequestParam(value = "doctor") String doctor_id, @RequestParam(value = "month") int month) {
+			@RequestParam("clinic") String clinic_id, @RequestParam(value = "doctor") String doctor_id,
+			@RequestParam(value = "month") int month, @RequestParam(value = "year") int year) {
 		// return doctorPriceService.getByClinicAndSpeciality(clinic_id,
 		// speciality_id);
-		
-		return scheduleService.getMonthSchedule(doctor_id, clinic_id, month);
+		List<Day> sch = scheduleService.getMonthSchedule(doctor_id, clinic_id, month, year);
+		return sch;
+	}
+
+	@ResponseBody
+	@RequestMapping(value = "/api/alike/schedule", method = RequestMethod.GET, produces = { "application/json" })
+	public List<DoctorSchedule> getAlikeSchedules(HttpServletRequest request, HttpServletResponse response,
+			@RequestParam("clinic") String clinic_id, @RequestParam(value = "doctor") String doctor_id,
+			@RequestParam(value = "speciality") String speciality_id,
+			@RequestParam(value = "date") @DateTimeFormat(pattern = "yyyy-MM-dd-hh:mm") Date date) {
+		// return doctorPriceService.getByClinicAndSpeciality(clinic_id,
+		// speciality_id);
+		List<DoctorSchedule> sch = doctorPriceService.getByClinicSpecialitySchedule(clinic_id, doctor_id, speciality_id,
+				date);
+		return sch;
+	}
+
+	@ResponseBody
+	@RequestMapping(value = "/api/promos", method = RequestMethod.GET, produces = { "application/json" })
+	public Results getAlikeSchedules(HttpServletRequest request, HttpServletResponse response,
+			@RequestParam(value = "clinic", defaultValue = "all") String clinic_id,
+			@RequestParam(value = "speciality", defaultValue = "all") String speciality_id,
+			@RequestParam(value = "region", defaultValue = "all") String region_id,
+			@RequestParam(value = "page", defaultValue = "0") int page) {
+		// return doctorPriceService.getByClinicAndSpeciality(clinic_id,
+		// speciality_id);
+		Results promos = promoService.getByClinicAndSpecialityAndRegion(clinic_id, speciality_id, region_id, Constants.PAGE_SIZE, page);
+		return promos;
 	}
 
 }

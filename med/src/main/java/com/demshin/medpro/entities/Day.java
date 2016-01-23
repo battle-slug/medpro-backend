@@ -1,5 +1,6 @@
 package com.demshin.medpro.entities;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import javax.persistence.CascadeType;
@@ -28,7 +29,7 @@ public class Day {
 	@OneToMany(fetch=FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval=true)
 	@JoinColumn(name="day_id")
 	@OrderBy("start ASC")
-	private List<Span> spans;
+	private List<Span> spans = new ArrayList<Span>();
 
 	public Day() {
 		super();

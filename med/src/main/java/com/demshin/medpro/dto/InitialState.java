@@ -1,6 +1,10 @@
-package com.demshin.medpro.entities;
+package com.demshin.medpro.dto;
 
 import java.util.AbstractMap.SimpleEntry;
+
+import com.demshin.medpro.entities.Clinic;
+import com.demshin.medpro.entities.Doctor;
+
 import java.util.List;
 
 public class InitialState {
@@ -8,6 +12,7 @@ public class InitialState {
 	private List<SimpleEntry<String, String>> optionsSpec;
 	private Results doctors;
 	private Results clinics;
+	private Results promos;
 	private Doctor doctor;
 	private Clinic clinic;
 	private String searchType;
@@ -156,6 +161,14 @@ public class InitialState {
 
 	public void setClindocs(List<Doctor> clindocs) {
 		this.clindocs = clindocs;
+	}
+
+	public Results getPromos() {
+		return promos;
+	}
+
+	public void setPromos(Results promos) {
+		this.promos = promos;
 	}
 
 }

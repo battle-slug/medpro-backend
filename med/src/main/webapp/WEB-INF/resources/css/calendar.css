@@ -205,7 +205,7 @@
 	left: 0;
 }
 
-#calendar .times .bred:before { background-color: #ed1c24 !important; }
+#calendar .times .bred:before { background-color: #ed1c24 !important; cursor: default !important;}
 
 #calendar .legend {
 	margin-top: 10px;

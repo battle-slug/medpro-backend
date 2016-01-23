@@ -22,11 +22,14 @@ import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
 import javax.persistence.Transient;
 
+import com.fasterxml.jackson.annotation.JsonIdentityInfo;
+import com.fasterxml.jackson.annotation.ObjectIdGenerators;
+
 
 @Entity
 @Table(name = "clinic")
-// @JsonIdentityInfo(generator = ObjectIdGenerators.PropertyGenerator.class,
-// property = "clinic_id")
+ @JsonIdentityInfo(generator = ObjectIdGenerators.PropertyGenerator.class,
+ property = "clinic_id")
 public class Clinic {
 
 	// TODO make parent class for Clinic and Doctor
@@ -108,7 +111,7 @@ public class Clinic {
 	private Set<Review> reviews = new HashSet<Review>();
 
 	@OneToMany(fetch = FetchType.LAZY, mappedBy = "clinic")
-	private Set<Deal> deals;
+	private Set<Promo> promos;
 
 	@JoinTable(name = "doctor_clinic", joinColumns = @JoinColumn(name = "clinic_id") , inverseJoinColumns = @JoinColumn(name = "doctor_id") )
 	@ManyToMany(fetch = FetchType.LAZY)
@@ -365,12 +368,24 @@ public class Clinic {
 		this.web = web;
 	}
 
-	public Set<Deal> getDeals() {
-		return deals;
+	public Clinic(Set<Review> reviews, Set<Doctor> doctors, Set<Speciality> specialities) {
+		super();
+		this.reviews = reviews;
+		this.doctors = doctors;
+		this.specialities = specialities;
 	}
 
-	public void setDeals(Set<Deal> deals) {
-		this.deals = deals;
+	public Clinic() {
+		super();
+		// TODO Auto-generated constructor stub
+	}
+
+	public Set<Promo> getPromos() {
+		return promos;
+	}
+
+	public void setPromos(Set<Promo> promos) {
+		this.promos = promos;
 	}
 
 }

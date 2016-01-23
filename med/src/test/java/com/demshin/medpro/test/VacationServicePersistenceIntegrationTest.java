@@ -37,8 +37,8 @@ public class VacationServicePersistenceIntegrationTest {
 	public final void create() {
 		Vacation vacation = new Vacation();
 		SimpleDateFormat sdf = new SimpleDateFormat("dd-M-yyyy hh:mm:ss");
-		String dateInStringStart = "20-01-2016 00:00:00";
-		String dateInStringStop = "25-01-2016 00:00:00";
+		String dateInStringStart = "20-02-2016 00:00:00";
+		String dateInStringStop = "25-02-2016 00:00:00";
 		Date start = null;
 		Date stop = null;
 		try {

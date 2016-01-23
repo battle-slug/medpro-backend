@@ -1,4 +1,4 @@
-package com.demshin.medpro.entities;
+package com.demshin.medpro.dto;
 
 import java.util.ArrayList;
 import java.util.Collection;
