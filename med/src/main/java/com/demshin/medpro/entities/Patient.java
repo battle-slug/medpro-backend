@@ -1,5 +1,6 @@
 package com.demshin.medpro.entities;
 
+import java.util.Date;
 import java.util.List;
 
 import javax.persistence.CascadeType;
@@ -11,6 +12,9 @@ import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.OneToMany;
 import javax.persistence.Table;
+
+import com.demshin.medpro.util.DateDeserializer;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 
 @Entity
 @Table(name = "patient")
@@ -30,6 +34,9 @@ public class Patient {
 	private String patientAddress;
 	@Column(name = "insurancenumber")
 	private String insuranceNumber;
+	@Column(name = "birthdate")
+	@JsonDeserialize(using = DateDeserializer.class)
+	private Date birthDate;
 
 	@OneToMany(fetch = FetchType.LAZY, mappedBy = "patient")
 	private List<Appointment> appointments;
@@ -104,6 +111,13 @@ public class Patient {
 
 	public void setReviews(List<Review> reviews) {
 		this.reviews = reviews;
+	}
+
+	@Override
+	public String toString() {
+		return "Patient [patient_id=" + patient_id + ", patientEmail=" + patientEmail + ", patientName=" + patientName
+				+ ", patientPhone=" + patientPhone + ", patientAddress=" + patientAddress + ", insuranceNumber="
+				+ insuranceNumber + ", birthDate=" + birthDate + "]";
 	}
 
 }

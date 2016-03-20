@@ -50,14 +50,18 @@ public class ScheduleServiceImpl implements ScheduleService {
 
 	@Override
 	public List<Day> getMonthSchedule(String doctor_id, String clinic_id, int monthNumber, int year) {
-		List<Schedule> schedules = getAllByDoctorAndClinic(doctor_id, clinic_id);
-		Schedule scheduleActive = schedules.get(0);
 		monthNumber++;
 		int daysOfMonth = daysOfMonth(year, monthNumber);
 		Day[] month = new Day[daysOfMonth];
 		for (int i = 0; i < daysOfMonth; i++) {
 			month[i] = new Day();
 		}
+		List<Schedule> schedules = getAllByDoctorAndClinic(doctor_id, clinic_id);
+		if (schedules.isEmpty()) {
+			return  Arrays.asList(month);
+		}
+		Schedule scheduleActive = schedules.get(0);
+
 		List<Day> days = scheduleActive.getDays();
 		DateTime firstDateOfMonth = new DateTime(year, monthNumber, 1, 0, 0, 0, 000);
 		// get first and last days of month

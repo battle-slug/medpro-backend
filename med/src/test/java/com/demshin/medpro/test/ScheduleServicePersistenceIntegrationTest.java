@@ -42,7 +42,7 @@ public class ScheduleServicePersistenceIntegrationTest {
 		Schedule schedule = new Schedule();
 		SimpleDateFormat sdf = new SimpleDateFormat("dd-M-yyyy hh:mm:ss");
 		String startingString = "01-01-2016 00:00:00";
-		String validityString = "30-01-2016 00:00:00";
+		String validityString = "30-03-2016 00:00:00";
 		Date starting = null;
 		Date validity = null;
 		Date stop = null;
@@ -86,8 +86,8 @@ public class ScheduleServicePersistenceIntegrationTest {
 		List<Day> days = new ArrayList<Day>();
 		days.add(day1);
 		days.add(day8);
-		Doctor doctor = doctorService.get(1L);
-		Clinic clinic = clinicService.get(67L);
+		Doctor doctor = doctorService.get(2L);
+		Clinic clinic = clinicService.get(1L);
 		schedule.setDays(days);
 		schedule.setStartingFrom(starting);
 		schedule.setValidity(validity);

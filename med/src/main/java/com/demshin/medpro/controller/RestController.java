@@ -10,24 +10,32 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 import com.demshin.medpro.dto.DoctorSchedule;
+import com.demshin.medpro.dto.RestResponse;
 import com.demshin.medpro.dto.Results;
+import com.demshin.medpro.entities.Appointment;
 import com.demshin.medpro.entities.Clinic;
 import com.demshin.medpro.entities.ClinicSimilar;
+import com.demshin.medpro.entities.ClinicUserRegistrationDTO;
 import com.demshin.medpro.entities.Counters;
 import com.demshin.medpro.entities.Day;
 import com.demshin.medpro.entities.District;
 import com.demshin.medpro.entities.Doctor;
 import com.demshin.medpro.entities.DoctorSimilar;
-import com.demshin.medpro.entities.Promo;
+import com.demshin.medpro.entities.InsuranceCompany;
 import com.demshin.medpro.entities.Speciality;
+import com.demshin.medpro.exception.IllegalDataException;
+import com.demshin.medpro.service.AppointmentService;
 import com.demshin.medpro.service.ClinicService;
 import com.demshin.medpro.service.ClinicSimilarService;
 import com.demshin.medpro.service.CountersService;
@@ -35,9 +43,11 @@ import com.demshin.medpro.service.DistrictService;
 import com.demshin.medpro.service.DoctorPriceService;
 import com.demshin.medpro.service.DoctorService;
 import com.demshin.medpro.service.DoctorSimilarService;
+import com.demshin.medpro.service.InsuranceCompanyService;
 import com.demshin.medpro.service.PromoService;
 import com.demshin.medpro.service.ScheduleService;
 import com.demshin.medpro.service.SpecialityService;
+import com.demshin.medpro.service.UserService;
 import com.demshin.medpro.util.Constants;
 
 /**
@@ -82,6 +92,15 @@ public class RestController {
 
 	@Autowired
 	PromoService promoService;
+
+	@Autowired
+	AppointmentService appointmentService;
+
+	@Autowired
+	InsuranceCompanyService insuranceCompanyService;
+
+	@Autowired
+	UserService userService;
 
 	@ResponseBody
 	@RequestMapping(value = "/api/search/doctors", method = RequestMethod.GET, produces = { "application/json" })
@@ -211,11 +230,59 @@ public class RestController {
 			@RequestParam(value = "clinic", defaultValue = "all") String clinic_id,
 			@RequestParam(value = "speciality", defaultValue = "all") String speciality_id,
 			@RequestParam(value = "region", defaultValue = "all") String region_id,
-			@RequestParam(value = "page", defaultValue = "0") int page) {
+			@RequestParam(value = "page", defaultValue = "1") int page) {
 		// return doctorPriceService.getByClinicAndSpeciality(clinic_id,
 		// speciality_id);
-		Results promos = promoService.getByClinicAndSpecialityAndRegion(clinic_id, speciality_id, region_id, Constants.PAGE_SIZE, page);
+		Results promos = promoService.getByClinicAndSpecialityAndRegion(clinic_id, speciality_id, region_id,
+				Constants.PAGE_SIZE, page);
 		return promos;
+	}
+
+	@ResponseBody
+	@RequestMapping(value = "/api/schedule_appointment", method = RequestMethod.POST, produces = {
+			"application/json" }, consumes = { "application/json" })
+	public RestResponse scheduleAppointment(HttpServletRequest request, HttpServletResponse response,
+			@RequestBody Appointment appointment) {
+		RestResponse restResponse = new RestResponse();
+		appointmentService.create(appointment);
+		restResponse.setMessage("OK");
+		return restResponse;
+	}
+
+	@ResponseBody
+	@RequestMapping(value = "/api/inscompanies", method = RequestMethod.GET, produces = { "application/json" })
+	public List<InsuranceCompany> getInsuranceCompanies(HttpServletRequest request, HttpServletResponse response) {
+		List<InsuranceCompany> ic = insuranceCompanyService.getAll();
+		return ic;
+	}
+
+	@ResponseBody
+	@RequestMapping(value = "/api/register", method = RequestMethod.POST, consumes = {
+			"application/json" }, produces = { "application/json" })
+	public ResponseEntity register(HttpServletRequest request, HttpServletResponse response,
+			@RequestBody ClinicUserRegistrationDTO clinicReg) {
+		if (clinicReg != null && clinicReg.getClinic() != null && clinicReg.getUser() != null) {
+			try {
+				logger.info("Creation of new clinic requested {} with login {}",
+						clinicReg.getClinic().getCommercial_name(), clinicReg.getUser().getUsername());
+				userService.create(clinicReg);
+			} catch (IllegalDataException e) {
+				logger.warn("Wrong data received: {}", e.getCauses().toArray());
+				return new ResponseEntity<>(e.getCauses(), HttpStatus.UNPROCESSABLE_ENTITY);
+			}
+			logger.info("Creation of new clinic {} and new user {} successful",
+					clinicReg.getClinic().getCommercial_name(), clinicReg.getUser().getUsername());
+			return new ResponseEntity<>(new int[0], HttpStatus.OK);
+		} else if (clinicReg.getClinic() == null) {
+			logger.warn("Clinic registration data cannot be null");
+			return new ResponseEntity<>(HttpStatus.UNPROCESSABLE_ENTITY);
+		} else if (clinicReg.getUser() == null) {
+			logger.warn("User registration data cannot be null");
+			return new ResponseEntity<>(HttpStatus.UNPROCESSABLE_ENTITY);
+		} else {
+			logger.warn("Registration data cannot be null");
+			return new ResponseEntity<>(HttpStatus.UNPROCESSABLE_ENTITY);
+		}
 	}
 
 }

@@ -1,0 +1,40 @@
+package com.demshin.medpro.dao;
+
+import javax.persistence.NoResultException;
+import javax.persistence.NonUniqueResultException;
+import javax.persistence.TypedQuery;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Repository;
+
+import com.demshin.medpro.entities.User;
+
+@Repository
+public class UserDaoImpl extends GenericDaoImpl<User>implements UserDao {
+	private static final Logger logger = LoggerFactory.getLogger(UserDao.class);
+
+	@Override
+	public User findByUsername(String username) {
+		logger.debug("Trying to find user by username: {}", username);
+		User user = null;
+		TypedQuery<User> query = em.createQuery("select u from User u where u.username=:username", User.class);
+		query.setParameter("username", username);
+		try {
+			user = query.getSingleResult();
+		} catch (NoResultException e) {
+			logger.debug("User {} doesn't exist", username);
+		} catch (NonUniqueResultException e) {
+			logger.debug("More than one user with username {} exist", username);
+		}
+		logger.debug("Returning user by username: {}", username);
+		return user;
+	}
+	
+	@Override
+	public Object create(Object t) {
+		this.em.merge(t);
+		return t;
+	}
+
+}

@@ -23,7 +23,6 @@ import com.fasterxml.jackson.datatype.hibernate4.Hibernate4Module;
 @EnableWebMvc
 @Configuration
 @ComponentScan("com.demshin.medpro")
-@Import(MySQLconfiguration.class)
 public class WebAppConfiguration extends WebMvcConfigurerAdapter {
 
 	@Bean

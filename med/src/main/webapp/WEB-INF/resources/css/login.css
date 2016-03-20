@@ -145,6 +145,21 @@ body, .rating-stars, #div_login .header {
 .brd-right {
   border-right: 1px solid #6BB476; }
 
+.brd-cyan {
+  border: 1px solid #D8EBED; }
+
+.brd-cyan-top {
+  border-top: 1px solid #D8EBED; }
+
+.brd-cyan-bottom {
+  border-bottom: 1px solid #D8EBED; }
+
+.brd-cyan-left {
+  border-left: 1px solid #D8EBED; }
+
+.brd-cyan-right {
+  border-right: 1px solid #D8EBED; }
+
 html {
   min-height: 100vh; }
 
@@ -292,16 +307,25 @@ body {
       font: 300 12px "Korolev";
       text-decoration: none;
       line-height: 30px;
-      text-align: center; }
+      text-align: center;
+      cursor: default; }
     #search #search-container .buttons a.first {
       width: 94px;
       background: url(../images/search-button-first.svg);
       color: #6BB476; }
+      #search #search-container .buttons a.first.current {
+        background: url(../images/search-button-first-current.svg);
+        color: white;
+        cursor: pointer; }
     #search #search-container .buttons a.other {
       width: 111px;
       background: url(../images/search-button-other.svg);
-      color: white;
-      margin-left: -19px; }
+      color: #6BB476;
+      margin-left: -21px; }
+      #search #search-container .buttons a.other.current {
+        background: url(../images/search-button-other-current.svg);
+        color: white;
+        cursor: pointer; }
     #search #search-container .buttons span {
       font: 700 17px "Korolev";
       color: #006838;
@@ -361,12 +385,13 @@ input[type="radio"]:checked + label {
     display: block;
     width: 38px;
     height: 38px;
-    background: url(../images/star-on.svg) no-repeat center center;
+    background-image: none;
+    background: url(../images/star-on.svg) no-repeat center center !important;
     cursor: pointer; }
   .rating-stars > input:checked ~ label {
-    background-image: url(../images/star-off.svg); }
+    background-image: url(../images/star-off.svg) !important; }
   .rating-stars > input:checked + label {
-    background-image: url(../images/star-on.svg); }
+    background-image: url(../images/star-on.svg) !important; }
 
 button {
   cursor: pointer; }
@@ -386,6 +411,21 @@ textarea {
   resize: none;
   margin: 0;
   padding: 5px; }
+
+img.photo_circular {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  -webkit-border-radius: 50%;
+  -moz-border-radius: 50%;
+  border: 1px solid #006838; }
+
+img.photo_small {
+  width: 70px;
+  height: 70px; }
+
+input, textarea {
+  display: block; }
 
 #div_login {
   background: white;

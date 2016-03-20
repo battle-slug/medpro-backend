@@ -42,7 +42,6 @@ public class DoctorServiceImpl implements DoctorService {
 
 	@Override
 	public Doctor get(Long id) {
-		System.out.println("Doctor service inv");
 		Doctor doctor = (Doctor) dao.find(id);
 		return doctor;
 	}

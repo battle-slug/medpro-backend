@@ -59,4 +59,39 @@ public class Day {
 	public void setSpans(List<Span> spans) {
 		this.spans = spans;
 	}
+
+	@Override
+	public int hashCode() {
+		final int prime = 31;
+		int result = 1;
+		result = prime * result + dayNumber;
+		result = prime * result + ((day_id == null) ? 0 : day_id.hashCode());
+		result = prime * result + ((spans == null) ? 0 : spans.hashCode());
+		return result;
+	}
+	
+
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj)
+			return true;
+		if (obj == null)
+			return false;
+		if (getClass() != obj.getClass())
+			return false;
+		Day other = (Day) obj;
+		if (dayNumber != other.dayNumber)
+			return false;
+		if (day_id == null) {
+			if (other.day_id != null)
+				return false;
+		} else if (!day_id.equals(other.day_id))
+			return false;
+		if (spans == null) {
+			if (other.spans != null)
+				return false;
+		} else if (!spans.equals(other.spans))
+			return false;
+		return true;
+	}
 }

@@ -103,6 +103,18 @@ public class PageController {
 		return "index";
 	}
 
+	@RequestMapping(value = "/login", method = { RequestMethod.GET, RequestMethod.POST })
+	public String showLogin(Locale locale, Model model) throws JsonProcessingException {
+		logger.info("Welcome to login! The client locale is {}.", locale);
+		return "login";
+	}
+
+	@RequestMapping(value = "/clinic_management/administration_panel", method = RequestMethod.GET)
+	public String showAdminPanel(Locale locale, Model model) throws JsonProcessingException {
+		logger.info("Welcome to admin_panel! The client locale is {}.", locale);
+		return "admin_panel";
+	}
+
 	@RequestMapping(value = "/schedule/{doctor_id}", method = RequestMethod.GET)
 	public String showDoctor(Locale locale, Model model, @PathVariable("doctor_id") String doctor_id)
 			throws JsonProcessingException {
@@ -117,6 +129,11 @@ public class PageController {
 		model.addAttribute("stringInitState", stringInitState);
 
 		return "schedule";
+	}
+
+	@RequestMapping(value = "/register", method = RequestMethod.GET)
+	public String register(Locale locale, Model model) throws JsonProcessingException {
+		return "register";
 	}
 
 	@RequestMapping(value = "/search/doctors", method = RequestMethod.GET)

@@ -26,9 +26,9 @@ public class InsuranceCompany {
 	@Column(name = "registration_id")
 	private String registrationId;
 
-	@ManyToMany(fetch = FetchType.LAZY)
-	@JoinColumn(name="clinic_id")
-	private List<Clinic> clinics;
+//	@ManyToMany(fetch = FetchType.LAZY)
+//	@JoinColumn(name="clinic_id")
+//	private List<Clinic> clinics;
 	
 	public InsuranceCompany() {
 		super();

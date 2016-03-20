@@ -133,7 +133,8 @@ public class Clinic {
 	// @JoinColumn(name = "clinic_id")
 	// private List<Schedule> schedules;
 
-	@ManyToMany(fetch = FetchType.LAZY, mappedBy = "clinics")
+	@JoinTable(name = "insurance_company_clinic", joinColumns = @JoinColumn(name = "clinic_id") , inverseJoinColumns = @JoinColumn(name = "company_id") )
+	@ManyToMany(fetch = FetchType.LAZY)
 	private List<InsuranceCompany> insuranceCompanies;
 
 	public Long getClinic_id() {

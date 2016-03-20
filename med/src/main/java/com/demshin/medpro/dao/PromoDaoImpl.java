@@ -38,11 +38,9 @@ public class PromoDaoImpl implements PromoDao {
 		} else if (region_id == null && speciality_id != null) {
 			query.setParameter("speciality_id", speciality_id);
 		}
-		if (pageNumber>0 && pageSize>0) {
-			int startRow = pageSize * (pageNumber - 1);
-			query.setFirstResult(startRow);
-			query.setMaxResults(pageSize);
-		}
+		int startRow = pageSize * (pageNumber - 1);
+		query.setFirstResult(startRow);
+		query.setMaxResults(pageSize);
 		return query.getResultList();
 	}
 

@@ -4,9 +4,11 @@ import java.util.List;
 
 import com.demshin.medpro.dto.Results;
 import com.demshin.medpro.entities.Clinic;
+import com.demshin.medpro.entities.ClinicRegistration;
+import com.demshin.medpro.exception.IllegalDataException;
 
 public interface ClinicService {
-	public Clinic create(final Clinic clinic);
+	public Clinic create(final Clinic clinic) throws IllegalDataException;
 
 	public Clinic get(Long id);
 
@@ -14,8 +16,9 @@ public interface ClinicService {
 
 	public Clinic edit(Clinic clinic);
 
-	public Results getClinicsByFilter(String speciality_id, String region_id, String network, int pageNumber, String order);
-	
+	public Results getClinicsByFilter(String speciality_id, String region_id, String network, int pageNumber,
+			String order);
+
 	public List<Clinic> getAlike(Clinic clinic);
-	
+
 }

@@ -4,6 +4,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -13,11 +15,18 @@ import com.demshin.medpro.dao.SpecialityDescriptionDao;
 import com.demshin.medpro.dto.Results;
 import com.demshin.medpro.entities.Clinic;
 import com.demshin.medpro.entities.SpecialityDescription;
+import com.demshin.medpro.exception.IllegalDataException;
 import com.demshin.medpro.util.Constants;
+import com.demshin.medpro.validators.ClinicValidationService;
 
 @Service
 @Transactional
 public class ClinicServiceImpl implements ClinicService {
+
+	private static final Logger logger = LoggerFactory.getLogger(ClinicServiceImpl.class);
+
+	@Autowired
+	ClinicValidationService validationService;
 
 	@Autowired
 	ClinicDao dao;
@@ -26,9 +35,20 @@ public class ClinicServiceImpl implements ClinicService {
 	SpecialityDescriptionDao specDescDao;
 
 	@Override
-	public Clinic create(Clinic clinic) {
-		// TODO Auto-generated method stub
-		return null;
+	public Clinic create(Clinic clinic) throws IllegalDataException {
+		logger.debug("Creating new clinic");
+		List<String> errors = validationService.validateCommercialName(clinic.getCommercial_name());
+		errors.addAll(validationService.validateEmail(clinic.getEmail()));
+		errors.addAll(validationService.validatePhone(clinic.getPhone()));
+		if (!errors.isEmpty()) {
+			logger.debug("Found errors during clinic validation: {}", errors.toArray());
+			IllegalDataException e = new IllegalDataException();
+			e.setCauses(errors);
+			throw e;
+		}
+		dao.create(clinic);
+		logger.debug("Created new clinic");
+		return clinic;
 	}
 
 	@Override

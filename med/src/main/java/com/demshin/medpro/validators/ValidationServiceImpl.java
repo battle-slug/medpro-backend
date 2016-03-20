@@ -1,0 +1,56 @@
+package com.demshin.medpro.validators;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import javax.annotation.Resource;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import com.demshin.medpro.rules.EmailRule;
+import com.demshin.medpro.rules.PasswordRule;
+import com.demshin.medpro.rules.PhoneRule;
+import com.demshin.medpro.rules.Rule;
+
+public abstract class ValidationServiceImpl implements ValidationService {
+
+	private static final Logger logger = LoggerFactory.getLogger(ValidationServiceImpl.class);
+
+	@Resource
+	List<EmailRule> emailRules;
+
+	@Resource
+	List<PasswordRule> passwordRules;
+
+	@Resource
+	List<PhoneRule> phoneRules;
+
+	protected <T extends Rule> List<String> validate(String toValidate, String name, List<T> rules) {
+		logger.debug("Validating {}", name);
+		List<String> errors = new ArrayList<String>();
+		for (Rule rule : rules) {
+			if (!rule.validate(toValidate)) {
+				errors.add(rule.getMessage());
+			}
+		}
+		logger.debug("{} validated with {} errors", name, errors.size());
+		return errors;
+	}
+
+	@Override
+	public List<String> validatePassword(String password) {
+		return validate(password, "password", passwordRules);
+	}
+
+	@Override
+	public List<String> validateEmail(String email) {
+		return validate(email, "email", emailRules);
+	}
+
+	@Override
+	public List<String> validatePhone(String phone) {
+		return validate(phone, "phone", phoneRules);
+	}
+
+}

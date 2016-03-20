@@ -32,13 +32,14 @@ public class AppointmentDaoImpl implements AppointmentDao {
 	@Override
 	public Appointment create(Appointment appointment) {
 		em.persist(appointment);
+		System.out.println("Appointment persisted");
 		return appointment;
 	}
 
 	@Override
 	public List<Appointment> getByDoctorClinicMonthYear(Long doctor_id, Long clinic_id, int monthNumber, int year) {
 		TypedQuery<Appointment> query = em.createQuery(
-				"select v from Appointment v join v.clinic vc join v.doctor vd where vc.clinic_id=:clinic_id and vd.doctor_id=:doctor_id and v.startTime between :startDate and :endDate",
+				"select v from Appointment v where v.clinic_id=:clinic_id and v.doctor_id=:doctor_id and v.startTime between :startDate and :endDate",
 				Appointment.class);
 
 		int daysOfMonth = daysOfMonth(year, monthNumber);

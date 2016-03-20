@@ -14,6 +14,8 @@ import org.springframework.stereotype.Service;
 
 import com.demshin.medpro.dao.DoctorPriceDao;
 import com.demshin.medpro.dto.DoctorSchedule;
+import com.demshin.medpro.dto.DoctorShort;
+import com.demshin.medpro.dto.Results;
 import com.demshin.medpro.entities.Clinic;
 import com.demshin.medpro.entities.ClinicPrice;
 import com.demshin.medpro.entities.Day;
@@ -63,12 +65,21 @@ public class DoctorPriceServiceImpl implements DoctorPriceService {
 			doctorParsed = Long.parseLong(doctor_id);
 			clinic = clinicService.get(Long.parseLong(clinic_id));
 			doctor = doctorService.get(Long.parseLong(doctor_id));
-		} else {
+		} else if (!speciality_id.matches("[0-9]+") && clinic_id.matches("[0-9]+") && doctor_id.matches("[0-9]+")) {
+			clinicParsed = Long.parseLong(clinic_id);
+			doctorParsed = Long.parseLong(doctor_id);
+			clinic = clinicService.get(Long.parseLong(clinic_id));
+			doctor = doctorService.get(Long.parseLong(doctor_id));
+			specialityParsed=doctor.getSpecialities().iterator().next().getSpeciality_id();
+		}
+		
+		else {
 			return new ArrayList<DoctorSchedule>();
 		}
 		Long region_id = clinic.getRegions().getRegion_id();
-		List<Doctor> doctors =  (List<Doctor>) doctorService.getDoctorsByFilter(speciality_id, region_id.toString(),
-				Boolean.toString(doctor.isKids()), Boolean.toString(doctor.isHome()), 1, 5, "rating").getResultList();
+		Results doctorsResults = doctorService.getDoctorsByFilter(speciality_id, region_id.toString(),
+				Boolean.toString(doctor.isKids()), Boolean.toString(doctor.isHome()), 5, 1, "rating");
+		List<Doctor> doctors = (List<Doctor>) doctorsResults.getResultList();
 		List<DoctorSchedule> schedules = new LinkedList<DoctorSchedule>();
 		int i = 0;
 		int month = appointmentDate.getMonthOfYear();
@@ -80,17 +91,23 @@ public class DoctorPriceServiceImpl implements DoctorPriceService {
 		LocalTime lower = time.minusMinutes(Constants.SIMILARS_SCHEDULES_PERIOD);
 		while (schedules.size() < Constants.SIMILARS_SCHEDULES_NUMBER && i < doctors.size()) {
 			Doctor d = doctors.get(i);
-			for (ClinicPrice c : doctor.getClinics()) {
+			if (d.getDoctor_id().equals(Long.parseLong(doctor_id))) {
+				i++;
+				continue;
+			}
+			for (ClinicPrice c : d.getClinics()) {
 				List<Day> monthSchedule = scheduleService.getMonthSchedule(d.getDoctor_id().toString(),
-						c.getId().getClinic_id().toString(), month, year);
+						c.getId().getClinic_id().toString(), month - 1, year);
 				List<Span> spans = monthSchedule.get(day - 1).getSpans();
 				for (Span span : spans) {
 					LocalTime startTime = new LocalTime(span.getStart());
 					if (startTime.isAfter(lower) && startTime.isBefore(upper)) {
-						DateTime newDate = new DateTime(year, month, day, startTime.getHourOfDay(),
+						LocalTime endTime = new LocalTime(span.getEnd());
+						DateTime startDate = new DateTime(year, month, day, startTime.getHourOfDay(),
 								startTime.getMinuteOfHour());
-						schedules.add(new DoctorSchedule(d.getDoctor_id(), d.getFirstName(), d.getLastName(),
-								d.getPrice(), c, newDate.toDate()));
+						DateTime endDate = new DateTime(year, month, day, endTime.getHourOfDay(), endTime.getMinuteOfHour());
+						DoctorShort ds = new DoctorShort(d.getDoctor_id(), d.getFirstName(), d.getLastName(), d.getImage());
+						schedules.add(new DoctorSchedule(ds, c, startDate.toDate(),endDate.toDate(), d.getSpecialities().iterator().next().getSpecName()));
 						break;
 					}
 
