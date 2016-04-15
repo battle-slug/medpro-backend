@@ -1,18 +1,16 @@
 package com.demshin.medpro.util;
 
 public enum UserProfileType {
-    USER("USER"),
-    DBA("DBA"),
-    ADMIN("ADMIN");
-     
-    String userProfileType;
-     
-    private UserProfileType(String userProfileType){
-        this.userProfileType = userProfileType;
-    }
-     
-    public String getUserProfileType(){
-        return userProfileType;
-    }
-     
+	CLINIC("CLINIC"), DBA("DBA"), ADMIN("ADMIN");
+
+	String userProfileType;
+
+	private UserProfileType(String userProfileType) {
+		this.userProfileType = userProfileType;
+	}
+
+	public String getUserProfileType() {
+		return userProfileType;
+	}
+
 }

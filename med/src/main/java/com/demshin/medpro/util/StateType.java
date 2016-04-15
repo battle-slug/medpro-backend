@@ -1,12 +1,12 @@
 package com.demshin.medpro.util;
 
-public enum State {
+public enum StateType {
 
-	ACTIVE("Active"), INACTIVE("Inactive"), DELETED("Deleted"), LOCKED("Locked"), ON_APPROVAL("On approval");
+	ACTIVE("Active"), INACTIVE("Inactive"), DELETED("Deleted"), LOCKED("Locked"), ON_APPROVAL("On approval"), CREATED("Created");
 
 	private String state;
 
-	private State(final String state) {
+	private StateType(final String state) {
 		this.state = state;
 	}
 

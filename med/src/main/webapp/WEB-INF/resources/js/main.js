@@ -213,8 +213,6 @@
 	    var state = arguments.length <= 0 || arguments[0] === undefined ? initialState : arguments[0];
 	    var action = arguments.length <= 1 || arguments[1] === undefined ? {} : arguments[1];
 
-	    console.log('itemsReducer was called with state', state, 'and action', action);
-
 	    switch (action.type) {
 
 	        case 'SCHEDULE':
@@ -44981,6 +44979,7 @@
 	var React = __webpack_require__(15);
 	var Select = __webpack_require__(175);
 	var connect = __webpack_require__(233).connect;
+	var Link = __webpack_require__(182).Link;
 
 	var RegisterContainer = React.createClass({
 	    displayName: 'RegisterContainer',

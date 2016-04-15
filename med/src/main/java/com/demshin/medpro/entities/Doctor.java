@@ -16,10 +16,13 @@ import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.JoinTable;
 import javax.persistence.ManyToMany;
+import javax.persistence.ManyToOne;
 import javax.persistence.OneToMany;
 import javax.persistence.Table;
 import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
+
+import com.demshin.medpro.util.StateType;
 
 @Entity
 @Table(name = "doctor")
@@ -84,6 +87,11 @@ public class Doctor {
 	@OneToMany(fetch = FetchType.EAGER)
 	@JoinColumn(name = "doctor_id")
 	private Set<ClinicPrice> clinics;
+
+	@ManyToOne(fetch = FetchType.EAGER)
+	@JoinTable(name = "doctor_state", joinColumns = { @JoinColumn(name = "doctor_id") }, inverseJoinColumns = {
+			@JoinColumn(name = "state_id") })
+	private String state = StateType.CREATED.getState();
 
 	@JoinTable(name = "doctor_region", joinColumns = @JoinColumn(name = "doctor_id") , inverseJoinColumns = @JoinColumn(name = "region_id") )
 	@ManyToMany(fetch = FetchType.LAZY)
@@ -240,9 +248,8 @@ public class Doctor {
 	public void setClinics(Set<ClinicPrice> clinics) {
 		this.clinics = clinics;
 	}
-	
-	public Doctor(Set<Review> reviews, Set<Speciality> specialities,
-			Set<ClinicPrice> clinics) {
+
+	public Doctor(Set<Review> reviews, Set<Speciality> specialities, Set<ClinicPrice> clinics) {
 		super();
 		this.reviews = reviews;
 		this.specialities = specialities;
@@ -252,6 +259,14 @@ public class Doctor {
 	public Doctor() {
 		super();
 		// TODO Auto-generated constructor stub
+	}
+
+	public String getState() {
+		return state;
+	}
+
+	public void setState(String state) {
+		this.state = state;
 	}
 
 }

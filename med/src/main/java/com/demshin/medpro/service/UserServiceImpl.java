@@ -18,7 +18,7 @@ import com.demshin.medpro.entities.ClinicUserRegistrationDTO;
 import com.demshin.medpro.entities.User;
 import com.demshin.medpro.entities.UserProfile;
 import com.demshin.medpro.exception.IllegalDataException;
-import com.demshin.medpro.util.State;
+import com.demshin.medpro.util.StateType;
 import com.demshin.medpro.util.UserProfileType;
 import com.demshin.medpro.validators.ClinicValidationService;
 import com.demshin.medpro.validators.UserValidationService;
@@ -108,9 +108,9 @@ public class UserServiceImpl implements UserService {
 
 		user.setClinic(clinic);
 		user.setPassword(hashPass(user.getPassword()));
-		user.setState(State.ON_APPROVAL.getState());
+		user.setState(StateType.ON_APPROVAL.getState());
 		Set<UserProfile> profiles = new HashSet<UserProfile>();
-		UserProfile profile = userProfileService.getByType(UserProfileType.USER.getUserProfileType());
+		UserProfile profile = userProfileService.getByType(UserProfileType.CLINIC.getUserProfileType());
 		profiles.add(profile);
 		user.setUserProfiles(profiles);
 		dao.create(user);

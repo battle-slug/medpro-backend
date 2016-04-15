@@ -18,7 +18,7 @@ public class UserProfile {
 	private int userprofile_id;
 
 	@Column(name = "TYPE", length = 15, unique = true, nullable = false)
-	private String type = UserProfileType.USER.getUserProfileType();
+	private String type = UserProfileType.CLINIC.getUserProfileType();
 
 	public UserProfile() {
 		super();

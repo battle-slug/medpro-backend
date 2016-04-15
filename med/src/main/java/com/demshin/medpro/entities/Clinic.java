@@ -22,14 +22,13 @@ import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
 import javax.persistence.Transient;
 
+import com.demshin.medpro.util.StateType;
 import com.fasterxml.jackson.annotation.JsonIdentityInfo;
 import com.fasterxml.jackson.annotation.ObjectIdGenerators;
 
-
 @Entity
 @Table(name = "clinic")
- @JsonIdentityInfo(generator = ObjectIdGenerators.PropertyGenerator.class,
- property = "clinic_id")
+@JsonIdentityInfo(generator = ObjectIdGenerators.PropertyGenerator.class, property = "clinic_id")
 public class Clinic {
 
 	// TODO make parent class for Clinic and Doctor
@@ -124,6 +123,11 @@ public class Clinic {
 	@JoinTable(name = "clinic_speciality", joinColumns = @JoinColumn(name = "clinic_id") , inverseJoinColumns = @JoinColumn(name = "speciality_id") )
 	@ManyToMany(fetch = FetchType.LAZY)
 	private Set<Speciality> specialities;
+
+	@ManyToOne(fetch = FetchType.EAGER)
+	@JoinTable(name = "clinic_state", joinColumns = { @JoinColumn(name = "clinic_id") }, inverseJoinColumns = {
+			@JoinColumn(name = "state_id") })
+	private String state = StateType.CREATED.getState();
 
 	@OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true, mappedBy = "clinic")
 	private List<Price> prices;
@@ -387,6 +391,14 @@ public class Clinic {
 
 	public void setPromos(Set<Promo> promos) {
 		this.promos = promos;
+	}
+
+	public String getState() {
+		return state;
+	}
+
+	public void setState(String state) {
+		this.state = state;
 	}
 
 }

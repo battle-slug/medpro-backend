@@ -14,12 +14,13 @@ import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.JoinTable;
 import javax.persistence.ManyToMany;
+import javax.persistence.ManyToOne;
 import javax.persistence.OneToOne;
 import javax.persistence.Table;
 import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
 
-import com.demshin.medpro.util.State;
+import com.demshin.medpro.util.StateType;
 
 @Entity
 @Table(name = "user")
@@ -37,8 +38,10 @@ public class User {
 	private String password;
 	@Column(name = "email")
 	private String email;
-	@Column(name = "STATE", nullable = false)
-	private String state = State.ACTIVE.getState();
+	@ManyToOne(fetch = FetchType.EAGER)
+	@JoinTable(name = "user_state", joinColumns = { @JoinColumn(name = "user_id") }, inverseJoinColumns = {
+			@JoinColumn(name = "state_id") })
+	private String state = StateType.ACTIVE.getState();
 	@Column(name = "clinic_id", insertable = false, updatable = false)
 	private Long clinic_id;
 	@OneToOne(fetch = FetchType.LAZY, cascade = CascadeType.MERGE)
