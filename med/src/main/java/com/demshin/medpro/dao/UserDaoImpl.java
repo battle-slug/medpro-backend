@@ -12,7 +12,7 @@ import com.demshin.medpro.entities.User;
 
 @Repository
 public class UserDaoImpl extends GenericDaoImpl<User>implements UserDao {
-	private static final Logger logger = LoggerFactory.getLogger(UserDao.class);
+	private static final Logger logger = LoggerFactory.getLogger(UserDaoImpl.class);
 
 	@Override
 	public User findByUsername(String username) {

@@ -15,6 +15,7 @@ import org.springframework.stereotype.Service;
 import com.demshin.medpro.dao.UserDao;
 import com.demshin.medpro.entities.Clinic;
 import com.demshin.medpro.entities.ClinicUserRegistrationDTO;
+import com.demshin.medpro.entities.State;
 import com.demshin.medpro.entities.User;
 import com.demshin.medpro.entities.UserProfile;
 import com.demshin.medpro.exception.IllegalDataException;
@@ -41,6 +42,9 @@ public class UserServiceImpl implements UserService {
 
 	@Autowired
 	private UserProfileService userProfileService;
+
+	@Autowired
+	private StateService stateService;
 
 	// @Autowired
 	// private UserProfileDao profileDao;
@@ -105,12 +109,23 @@ public class UserServiceImpl implements UserService {
 			e.setCauses(errors);
 			throw e;
 		}
-
+		State stateClinic = stateService.getByType(StateType.CREATED.getName());
+		if (stateClinic == null) {
+			stateClinic = new State();
+		}
+		State stateUser = stateService.getByType(StateType.ACTIVE.getName());
+		if (stateUser == null) {
+			stateUser = new State(StateType.ACTIVE.getName());
+		}
+		clinic.setState(stateClinic);
+		user.setState(stateUser);
 		user.setClinic(clinic);
 		user.setPassword(hashPass(user.getPassword()));
-		user.setState(StateType.ON_APPROVAL.getState());
 		Set<UserProfile> profiles = new HashSet<UserProfile>();
 		UserProfile profile = userProfileService.getByType(UserProfileType.CLINIC.getUserProfileType());
+		if (profile == null) {
+			profile = new UserProfile();
+		}
 		profiles.add(profile);
 		user.setUserProfiles(profiles);
 		dao.create(user);

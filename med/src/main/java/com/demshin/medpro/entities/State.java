@@ -10,12 +10,12 @@ import javax.persistence.Table;
 import com.demshin.medpro.util.StateType;
 
 @Entity
-@Table(name = "entitystate")
+@Table(name = "state")
 public class State {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	@Column(name = "entitystate_id")
-	private int entitystate_id;
+	@Column(name = "state_id")
+	private int state_id;
 
 	@Column(name = "TYPE", length = 15, unique = true, nullable = false)
 	private String type = StateType.CREATED.getState();
@@ -25,12 +25,17 @@ public class State {
 		// TODO Auto-generated constructor stub
 	}
 
-	public int getState_id() {
-		return entitystate_id;
+	public State(String type) {
+		super();
+		this.type = type;
 	}
 
-	public void setState_id(int entitystate_id) {
-		this.entitystate_id = entitystate_id;
+	public int getState_id() {
+		return state_id;
+	}
+
+	public void setState_id(int state_id) {
+		this.state_id = state_id;
 	}
 
 	public String getType() {

@@ -124,10 +124,10 @@ public class Clinic {
 	@ManyToMany(fetch = FetchType.LAZY)
 	private Set<Speciality> specialities;
 
-	@ManyToOne(fetch = FetchType.EAGER)
+	@ManyToOne(fetch = FetchType.EAGER, cascade=CascadeType.PERSIST)
 	@JoinTable(name = "clinic_state", joinColumns = { @JoinColumn(name = "clinic_id") }, inverseJoinColumns = {
 			@JoinColumn(name = "state_id") })
-	private String state = StateType.CREATED.getState();
+	private State state = new State();
 
 	@OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true, mappedBy = "clinic")
 	private List<Price> prices;
@@ -393,11 +393,11 @@ public class Clinic {
 		this.promos = promos;
 	}
 
-	public String getState() {
+	public State getState() {
 		return state;
 	}
 
-	public void setState(String state) {
+	public void setState(State state) {
 		this.state = state;
 	}
 

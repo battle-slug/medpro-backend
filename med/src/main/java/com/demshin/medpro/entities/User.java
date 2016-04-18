@@ -20,8 +20,6 @@ import javax.persistence.Table;
 import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
 
-import com.demshin.medpro.util.StateType;
-
 @Entity
 @Table(name = "user")
 public class User {
@@ -32,22 +30,22 @@ public class User {
 	@Column(name = "created", columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP", insertable = false, updatable = false)
 	@Temporal(TemporalType.TIMESTAMP)
 	private Date created;
-	@Column(name = "username")
+	@Column(name = "username", unique = true)
 	private String username;
 	@Column(name = "password")
 	private String password;
 	@Column(name = "email")
 	private String email;
-	@ManyToOne(fetch = FetchType.EAGER)
+	@ManyToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
 	@JoinTable(name = "user_state", joinColumns = { @JoinColumn(name = "user_id") }, inverseJoinColumns = {
 			@JoinColumn(name = "state_id") })
-	private String state = StateType.ACTIVE.getState();
+	private State state = new State();
 	@Column(name = "clinic_id", insertable = false, updatable = false)
 	private Long clinic_id;
 	@OneToOne(fetch = FetchType.LAZY, cascade = CascadeType.MERGE)
 	@JoinColumn(name = "clinic_id")
 	private Clinic clinic;
-	@ManyToMany(fetch = FetchType.EAGER)
+	@ManyToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
 	@JoinTable(name = "user_userprofile", joinColumns = { @JoinColumn(name = "user_id") }, inverseJoinColumns = {
 			@JoinColumn(name = "userprofile_id") })
 	private Set<UserProfile> userProfiles = new HashSet<UserProfile>();
@@ -149,14 +147,6 @@ public class User {
 		return true;
 	}
 
-	public String getState() {
-		return state;
-	}
-
-	public void setState(String state) {
-		this.state = state;
-	}
-
 	public Set<UserProfile> getUserProfiles() {
 		return userProfiles;
 	}
@@ -170,6 +160,14 @@ public class User {
 		return "User [user_id=" + user_id + ", created=" + created + ", username=" + username + ", password=" + password
 				+ ", email=" + email + ", state=" + state + ", clinic_id=" + clinic_id + ", clinic=" + clinic
 				+ ", userProfiles=" + userProfiles + "]";
+	}
+
+	public State getState() {
+		return state;
+	}
+
+	public void setState(State state) {
+		this.state = state;
 	}
 
 }

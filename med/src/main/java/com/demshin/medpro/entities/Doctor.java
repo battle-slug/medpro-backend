@@ -78,6 +78,7 @@ public class Doctor {
 
 	@Column(name = "created", columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP", insertable = false, updatable = false)
 	@Temporal(TemporalType.TIMESTAMP)
+	
 	private Date created;
 
 	@JoinTable(name = "doctor_speciality", joinColumns = @JoinColumn(name = "doctor_id") , inverseJoinColumns = @JoinColumn(name = "speciality_id") )
@@ -91,7 +92,7 @@ public class Doctor {
 	@ManyToOne(fetch = FetchType.EAGER)
 	@JoinTable(name = "doctor_state", joinColumns = { @JoinColumn(name = "doctor_id") }, inverseJoinColumns = {
 			@JoinColumn(name = "state_id") })
-	private String state = StateType.CREATED.getState();
+	private State state = new State();
 
 	@JoinTable(name = "doctor_region", joinColumns = @JoinColumn(name = "doctor_id") , inverseJoinColumns = @JoinColumn(name = "region_id") )
 	@ManyToMany(fetch = FetchType.LAZY)
@@ -261,11 +262,11 @@ public class Doctor {
 		// TODO Auto-generated constructor stub
 	}
 
-	public String getState() {
+	public State getState() {
 		return state;
 	}
 
-	public void setState(String state) {
+	public void setState(State state) {
 		this.state = state;
 	}
 
