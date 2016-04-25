@@ -12,6 +12,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -34,6 +36,7 @@ import com.demshin.medpro.entities.Doctor;
 import com.demshin.medpro.entities.DoctorSimilar;
 import com.demshin.medpro.entities.InsuranceCompany;
 import com.demshin.medpro.entities.Speciality;
+import com.demshin.medpro.entities.User;
 import com.demshin.medpro.exception.IllegalDataException;
 import com.demshin.medpro.service.AppointmentService;
 import com.demshin.medpro.service.ClinicService;
@@ -254,6 +257,22 @@ public class RestController {
 	public List<InsuranceCompany> getInsuranceCompanies(HttpServletRequest request, HttpServletResponse response) {
 		List<InsuranceCompany> ic = insuranceCompanyService.getAll();
 		return ic;
+	}
+
+	@ResponseBody
+	@RequestMapping(value = "/api/mydoctors", method = RequestMethod.GET, produces = { "application/json" })
+	public ResponseEntity getMyDoctors(HttpServletRequest request, HttpServletResponse response) {
+		Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+		if (principal instanceof UserDetails) {
+			String username = ((UserDetails) principal).getUsername();
+			logger.info("List of doctors requested by clinic admin panel with logged in user {}", username);
+			List<Doctor> doctors = docService.getListByClinicAndSpeciality(((User) principal).getClinic_id(), null);
+			logger.info("Returning doctors list of size {} requested by logged in user {}", doctors.size(), username);
+			return new ResponseEntity<>(doctors, HttpStatus.OK);
+		} else {
+			logger.info("Principal is anonimous, not autorized");
+			return new ResponseEntity<>(HttpStatus.FORBIDDEN);
+		}
 	}
 
 	@ResponseBody

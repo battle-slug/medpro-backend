@@ -1,5 +1,6 @@
 package com.demshin.medpro.entities;
 
+import java.io.Serializable;
 import java.util.Date;
 import java.util.HashSet;
 import java.util.List;
@@ -29,9 +30,14 @@ import com.fasterxml.jackson.annotation.ObjectIdGenerators;
 @Entity
 @Table(name = "clinic")
 @JsonIdentityInfo(generator = ObjectIdGenerators.PropertyGenerator.class, property = "clinic_id")
-public class Clinic {
+public class Clinic implements Serializable{
 
 	// TODO make parent class for Clinic and Doctor
+
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
 
 	@Id
 	@Column(name = "clinic_id")

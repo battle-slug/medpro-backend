@@ -1,0 +1,8 @@
+1. Change styles of page numbers
+2. Change styles of similar doctors, clinics
+3. Fix tabs on search line
+4. Add window blocker and spinning gif to ajax requests
+5. Make back-end password checking consistent with the front-end one
+6. Check whether email is used before
+7. Show only those entities in Active state
+8. Add payment information

@@ -18,7 +18,7 @@ public class UserDaoImpl extends GenericDaoImpl<User>implements UserDao {
 	public User findByUsername(String username) {
 		logger.debug("Trying to find user by username: {}", username);
 		User user = null;
-		TypedQuery<User> query = em.createQuery("select u from User u where u.username=:username", User.class);
+		TypedQuery<User> query = em.createQuery("select u from User u join fetch u.clinic where u.username=:username", User.class);
 		query.setParameter("username", username);
 		try {
 			user = query.getSingleResult();

@@ -9,6 +9,8 @@ import javax.transaction.Transactional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -66,10 +68,13 @@ public class UserServiceImpl implements UserService {
 	}
 
 	@Override
-	public User findByUsername(String username) {
+	public User loadUserByUsername(String username)  throws UsernameNotFoundException{
 		logger.debug("Trying to find user by username: {}", username);
 		User user = dao.findByUsername(username);
 		logger.debug("Returning user {} found by username {}", user, username);
+		if (user == null) {
+			throw new UsernameNotFoundException("Username not found: " + username);
+		}
 		return user;
 	}
 

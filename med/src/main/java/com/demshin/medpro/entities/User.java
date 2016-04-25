@@ -1,7 +1,10 @@
 package com.demshin.medpro.entities;
 
+import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Date;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 import javax.persistence.CascadeType;
@@ -20,9 +23,18 @@ import javax.persistence.Table;
 import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
 
+import org.springframework.security.core.CredentialsContainer;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
+
+import com.demshin.medpro.util.StateType;
+
+import ch.qos.logback.classic.Logger;
+
 @Entity
 @Table(name = "user")
-public class User {
+public class User implements UserDetails, CredentialsContainer {
 	@Id
 	@Column(name = "user_id")
 	@GeneratedValue(strategy = GenerationType.AUTO)
@@ -168,6 +180,59 @@ public class User {
 
 	public void setState(State state) {
 		this.state = state;
+	}
+
+	@Override
+	public Collection<? extends GrantedAuthority> getAuthorities() {
+		List<GrantedAuthority> authorities = new ArrayList<GrantedAuthority>();
+
+		for (UserProfile userProfile : getUserProfiles()) {
+
+			authorities.add(new SimpleGrantedAuthority("ROLE_" + userProfile.getType()));
+		}
+
+		return authorities;
+	}
+
+	@Override
+	public boolean isAccountNonExpired() {
+		if (StateType.ACTIVE.getName().equals(state.getType())) {
+			System.out.println("State is "+state.getType());
+			return true;
+		};
+		return false;
+	}
+
+	@Override
+	public boolean isAccountNonLocked() {
+		if (StateType.ACTIVE.getName().equals(state.getType())) {
+			System.out.println("State is "+state.getType());
+			return true;
+		};
+		return false;
+	}
+
+	@Override
+	public boolean isCredentialsNonExpired() {
+		if (StateType.ACTIVE.getName().equals(state.getType())) {
+			System.out.println("State is "+state.getType());
+			return true;
+		};
+		return false;
+	}
+
+	@Override
+	public boolean isEnabled() {
+		if (StateType.ACTIVE.getName().equals(state.getType())) {
+			System.out.println("State is "+state.getType());
+			return true;
+		};
+		return false;
+	}
+
+	@Override
+	public void eraseCredentials() {
+		password = null;
 	}
 
 }

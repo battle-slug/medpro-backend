@@ -164,14 +164,24 @@ public class DoctorServiceImpl implements DoctorService {
 	public List<Doctor> getListByClinicAndSpeciality(String clinic_id, String speciality_id) {
 		Long speciality = null;
 		Long clinic = null;
-		if (speciality_id.matches("[0-9]+") && clinic_id.matches("[0-9]+")) {
+		if (clinic_id != null && speciality_id != null && speciality_id.matches("[0-9]+")
+				&& clinic_id.matches("[0-9]+")) {
 			speciality = Long.parseLong(speciality_id);
 			clinic = Long.parseLong(clinic_id);
 			return dao.getListByClinicAndSpeciality(clinic, speciality);
-		}
-		else if (clinic_id.matches("[0-9]+")) {
+		} else if (clinic_id != null && clinic_id.matches("[0-9]+")) {
 			clinic = Long.parseLong(clinic_id);
 			return dao.getListByClinic(clinic);
+		}
+		return new ArrayList<Doctor>();
+	}
+
+	@Override
+	public List<Doctor> getListByClinicAndSpeciality(Long clinic_id, Long speciality_id) {
+		if (clinic_id != null && speciality_id != null) {
+			return getListByClinicAndSpeciality(clinic_id.toString(), speciality_id.toString());
+		} else if (clinic_id != null) {
+			return getListByClinicAndSpeciality(clinic_id.toString(), null);
 		}
 		return new ArrayList<Doctor>();
 	}

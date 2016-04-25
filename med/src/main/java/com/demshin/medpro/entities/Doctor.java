@@ -22,8 +22,6 @@ import javax.persistence.Table;
 import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
 
-import com.demshin.medpro.util.StateType;
-
 @Entity
 @Table(name = "doctor")
 public class Doctor {
@@ -89,9 +87,13 @@ public class Doctor {
 	@JoinColumn(name = "doctor_id")
 	private Set<ClinicPrice> clinics;
 
-	@ManyToOne(fetch = FetchType.EAGER)
-	@JoinTable(name = "doctor_state", joinColumns = { @JoinColumn(name = "doctor_id") }, inverseJoinColumns = {
-			@JoinColumn(name = "state_id") })
+//	@ManyToOne(fetch = FetchType.LAZY)
+//	@JoinTable(name = "doctor_state", joinColumns = { @JoinColumn(name = "doctor_id") }, inverseJoinColumns = {
+//			@JoinColumn(name = "state_id") })
+//	private State state = new State();
+	
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "state_id")
 	private State state = new State();
 
 	@JoinTable(name = "doctor_region", joinColumns = @JoinColumn(name = "doctor_id") , inverseJoinColumns = @JoinColumn(name = "region_id") )
