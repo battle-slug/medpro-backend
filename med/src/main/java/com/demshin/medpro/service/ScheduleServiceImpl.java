@@ -53,29 +53,78 @@ public class ScheduleServiceImpl implements ScheduleService {
 		return dao.save(schedule);
 	}
 
+	/**
+	 * Returns requested month prospect schedule from provided schedule
+	 * template.
+	 * 
+	 * @param scheduleTemplate
+	 * @param monthNumber
+	 *            0-11
+	 * @param year
+	 * @return List of days with computed spans
+	 */
+	@Override
+	public List<Day> getMonthSchedule(Schedule scheduleTemplate, int monthNumber, int year) {
+		monthNumber++;
+		Day[] month = computeMonthSchedule(scheduleTemplate, monthNumber, year);
+		return Arrays.asList(month);
+	}
+
+	/**
+	 * Returns month actual schedule based on the template stored in database,
+	 * takes into account vacation and existing appointments over all clinics.
+	 * 
+	 * @param doctor_id
+	 * @param clinic_id
+	 * @param monthNumber
+	 *            0-11
+	 * @param year
+	 * @return list of days with computed spans
+	 * 
+	 */
 	@Override
 	public List<Day> getMonthSchedule(String doctor_id, String clinic_id, int monthNumber, int year) {
 		monthNumber++;
+		List<Schedule> scheduleTemplates = getAllByDoctorAndClinic(doctor_id, clinic_id);
+		Schedule scheduleTemplateActive = scheduleTemplates.get(0);
+		Day[] month = computeMonthSchedule(scheduleTemplateActive, monthNumber, year);
+		DateTime firstDateOfMonth = new DateTime(year, monthNumber, 1, 0, 0, 0, 000);
+		// get first and last days of month
+		int daysOfMonth = daysOfMonth(year, monthNumber);
+		DateTime lastDateOfMonth = new DateTime(year, monthNumber, daysOfMonth, 0, 0, 0, 000);
+		// removing already busy spans
+		removeBusy(month, doctor_id, clinic_id, monthNumber, year);
+		// adding vacations by deleting schedule for vacation days
+		addVacations(month, firstDateOfMonth, lastDateOfMonth, doctor_id, clinic_id);
+		return Arrays.asList(month);
+	}
+
+	/**
+	 * Helping method computing schedule based on provided template, month
+	 * number (1-12) and year. Doesn't take into account vacations and
+	 * appointments.
+	 * 
+	 * @param scheduleTemplate
+	 * @param monthNumber
+	 * @param year
+	 * @return Day[]
+	 */
+	private Day[] computeMonthSchedule(Schedule scheduleTemplate, int monthNumber, int year) {
 		int daysOfMonth = daysOfMonth(year, monthNumber);
 		Day[] month = new Day[daysOfMonth];
 		for (int i = 0; i < daysOfMonth; i++) {
 			month[i] = new Day();
 		}
-		List<Schedule> schedules = getAllByDoctorAndClinic(doctor_id, clinic_id);
-		if (schedules.isEmpty()) {
-			return Arrays.asList(month);
-		}
-		Schedule scheduleActive = schedules.get(0);
-
-		List<Day> days = scheduleActive.getDays();
+		List<Day> days = scheduleTemplate.getDays();
 		DateTime firstDateOfMonth = new DateTime(year, monthNumber, 1, 0, 0, 0, 000);
 		// get first and last days of month
-		DateTime lastDateOfMonth = new DateTime(year, monthNumber, daysOfMonth, 0, 0, 0, 000);
 		int week = firstDateOfMonth.getWeekOfWeekyear();
 		int dayOfWeek = firstDateOfMonth.getDayOfWeek();
 
 		// identify what day of week the first day of month is
-		if (week % 2 != 0) {
+		if (week % 2 != 0)
+
+		{
 			// differentiate odd week from even week
 			for (Day dayOfSchedule : days) {
 				int dayOfWeekSchedule = dayOfSchedule.getDayNumber();
@@ -153,7 +202,9 @@ public class ScheduleServiceImpl implements ScheduleService {
 					}
 				}
 			}
-		} else {
+		} else
+
+		{
 			for (Day dayOfSchedule : days) {
 				int dayOfWeekSchedule = dayOfSchedule.getDayNumber();
 				if (dayOfWeekSchedule <= 7)
@@ -221,15 +272,7 @@ public class ScheduleServiceImpl implements ScheduleService {
 				}
 			}
 		}
-		// removing already busy spans
-		removeBusy(month, doctor_id, clinic_id, monthNumber, year);
-		// adding vacations by deleting schedule for vacation days
-		addVacations(month, firstDateOfMonth, lastDateOfMonth, doctor_id, clinic_id);
-		return Arrays.asList(month);
-	}
-
-	private void addWeek(Day[] month, List<Day> days, int day) {
-
+		return month;
 	}
 
 	private void removeBusy(Day[] month, String doctor_id, String clinic_id, int monthNumber, int year) {

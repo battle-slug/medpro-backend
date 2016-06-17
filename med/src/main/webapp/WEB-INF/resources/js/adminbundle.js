@@ -27705,7 +27705,6 @@
 	    },
 
 	    updateDoctorWithIntervals: function updateDoctorWithIntervals(newIntervals) {
-	        console.log("updateDoctorWithIntervals", newIntervals);
 	        var tempDay = { dayNumber: this.props.dayNumber, intervals: newIntervals };
 	        var tempDoctor;
 	        if (this.props.isEditModule) {
@@ -27946,7 +27945,7 @@
 	                React.createElement(DayList, _extends({ even: false }, this.props))
 	            ),
 	            React.createElement(_calendar2.default, { selectDate: this.selectDate, loadSimilars: this.loadSimilars,
-	                doctor_id: 1, clinic_id: 1,
+	                doctorData: this.props.data,
 	                selected: moment().startOf("day") })
 	        );
 	    }
@@ -28067,20 +28066,44 @@
 	        };
 	    },
 
-	    getData: function getData(clinic_id, doctor_id, month, year) {
+	    getData: function getData(month, year) {
+	        console.log(month, year);
+	        var el = document.getElementById("spinner");
+	        el.classList.remove("invisible");
+	        var tokenValue = $("meta[name='_csrf']").attr("content");
 	        $.ajax({
-	            url: "/api/schedule?doctor=" + doctor_id + "&clinic=" + clinic_id + "&month=" + month + "&year=" + year,
+	            url: "/api/getProspectSchedule?month=" + month + "&year=" + year,
 	            dataType: 'json',
+	            headers: {
+	                'Accept': 'application/json',
+	                'Content-Type': 'application/json',
+	                'X-CSRF-TOKEN': tokenValue
+	            },
+	            type: 'POST',
+	            data: JSON.stringify(this.props.doctorData.schedule),
 	            cache: false,
 	            success: (function (data) {
+	                el.classList.add("invisible");
+	                console.log(data);
 	                this.setState({ schedule: data });
 	            }).bind(this),
 	            error: (function (xhr, status, err) {
+	                el.classList.add("invisible");
+	                //for (var key in err) {
+	                var node = document.createElement("LI");
+	                var textnode = document.createTextNode("Error getting schedule");
+	                node.appendChild(textnode);
+	                document.getElementById("alert-fail-messages").appendChild(node);
+	                //}
+	                var alertElement = document.getElementById("alert-fail");
+	                alertElement.classList.remove("invisible");
 	                console.error(this.props.url, status, err.toString());
 	                this.setState({ schedule: [], hours: [] });
 	            }).bind(this)
 	        });
 	    },
+
+	    computeScheduleOnServer: function computeScheduleOnServer(month, year) {},
 
 	    componentWillReceiveProps: function componentWillReceiveProps(nextProps) {
 	        if (nextProps.clinic_id != null && nextProps.clinic_id != this.props.clinic_id) {

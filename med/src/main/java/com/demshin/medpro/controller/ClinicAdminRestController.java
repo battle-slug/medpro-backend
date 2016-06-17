@@ -185,7 +185,7 @@ public class ClinicAdminRestController {
 			return new ResponseEntity<>(HttpStatus.FORBIDDEN);
 		}
 	}
-	
+
 	@ResponseBody
 	@RequestMapping(value = "/api/createDoctor", method = RequestMethod.POST, consumes = {
 			"application/json" }, produces = { "application/json" })
@@ -205,6 +205,37 @@ public class ClinicAdminRestController {
 			}
 			logger.info("Successfully saved doctor by logged in user {}", username);
 			return new ResponseEntity<>(resultDoctor, HttpStatus.OK);
+		} else {
+			logger.warn("Principal is anonimous, not autorized");
+			return new ResponseEntity<>(HttpStatus.FORBIDDEN);
+		}
+	}
+
+	@ResponseBody
+	@RequestMapping(value = "/api/getProspectSchedule", method = RequestMethod.POST, consumes = {
+			"application/json" }, produces = { "application/json" })
+	public ResponseEntity getProspectSchedule(HttpServletRequest request, HttpServletResponse response,
+			@RequestBody Schedule scheduleTemplate, @RequestParam(value = "month", defaultValue = "") String month,
+			@RequestParam(value = "year", defaultValue = "") String year) {
+		Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+		if (principal instanceof UserDetails) {
+			logger.info("New prospect schedule requested for month {} year {}", month, year);
+			List<Day> monthSchedule = new ArrayList<Day>();
+//			try {
+				if (month.matches("[0-9]+") && year.matches("[0-9]+")) {
+					Integer monthNumber = Integer.parseInt(month);
+					Integer yearNumber = Integer.parseInt(year);
+					monthSchedule = scheduleService.getMonthSchedule(scheduleTemplate, monthNumber, yearNumber);
+					logger.info("Successfully computed schedule for month {} year {}", month, year);
+					return new ResponseEntity<>(monthSchedule, HttpStatus.OK);
+				}
+				else {
+					return new ResponseEntity<>(monthSchedule, HttpStatus.UNPROCESSABLE_ENTITY);
+				}
+//			} catch (IllegalDataException e) {
+//				logger.info("Unable to save Doctor by logged in user {}", username);
+//				return new ResponseEntity<>(e.getCauses(), HttpStatus.INTERNAL_SERVER_ERROR);
+//			}
 		} else {
 			logger.warn("Principal is anonimous, not autorized");
 			return new ResponseEntity<>(HttpStatus.FORBIDDEN);
@@ -270,8 +301,8 @@ public class ClinicAdminRestController {
 			logger.info("Doctor details for doctor with id {} requested by logged in user {}", doctorProfile_id,
 					username);
 			if (doctorProfile_id.equals(-1)) {
-				logger.info("Doctor profile id details {} requested by logged in user {} is wrong, returning", doctorProfile_id,
-						username);
+				logger.info("Doctor profile id details {} requested by logged in user {} is wrong, returning",
+						doctorProfile_id, username);
 				return new ResponseEntity<>(HttpStatus.UNPROCESSABLE_ENTITY);
 			}
 			DoctorProfileDTO doctorDetails = doctorProfileService.getDoctorProfileDetails(doctorProfile_id);
