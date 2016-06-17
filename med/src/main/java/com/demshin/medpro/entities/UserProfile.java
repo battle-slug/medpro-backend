@@ -1,5 +1,7 @@
 package com.demshin.medpro.entities;
 
+import java.io.Serializable;
+
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
@@ -11,7 +13,12 @@ import com.demshin.medpro.util.UserProfileType;
 
 @Entity
 @Table(name = "userprofile")
-public class UserProfile {
+public class UserProfile implements Serializable{
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
+
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	@Column(name = "userprofile_id")

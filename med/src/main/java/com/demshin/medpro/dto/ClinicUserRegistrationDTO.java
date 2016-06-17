@@ -1,4 +1,7 @@
-package com.demshin.medpro.entities;
+package com.demshin.medpro.dto;
+
+import com.demshin.medpro.entities.Clinic;
+import com.demshin.medpro.entities.User;
 
 public class ClinicUserRegistrationDTO {
 	Clinic clinic;

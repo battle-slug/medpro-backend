@@ -1,14 +1,57 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org"
-      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity4">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org" lang="en"
+	xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity4">
 <head>
-<meta charset="UTF-8"></meta>
-<title>Admin panel</title>
+
+<meta charset="UTF-8" />
+<meta name="_csrf" th:content="${_csrf.token}" />
+<meta name="_csrf_header" th:content="${_csrf.headerName}" />
+<link rel="icon" type="image/ico"
+	th:href="@{/resources/images/favicon.ico}" />
+
+<link rel="stylesheet" type="text/css"
+	th:href="@{/resources/css/fonts/Korolev/stylesheet.css}" />
+<link rel="stylesheet" type="text/css"
+	th:href="@{/resources/css/fonts/font-awesome/css/font-awesome.min.css}" />
+<link rel="stylesheet" type="text/css"
+	th:href="@{/resources/css/fonts/Korolev_Condensed/stylesheet.css}" />
+<link rel="stylesheet" type="text/css"
+	th:href="@{/resources/css/fonts/Korolev_Compressed/stylesheet.css}" />
+
+<script th:src="@{/resources/js/jquery-1.11.3.min.js}"></script>
+
+<title th:text="Panel">Test</title>
+
 </head>
 <body>
-	<h1 th:inline="text">Hello [[${#httpServletRequest.remoteUser}]]!</h1>
-	<form th:action="@{/logout}" method="post">
-		<input type="submit" value="Sign Out" />
-	</form>
+	<div class="shadow-layer invisible" id="spinner">
+		<i class="fa fa-spinner fa-pulse fa-3x fa-fw"></i>
+	</div>
+
+	<div id="container"></div>
+	<div class="alert invisible" id="alert-success">
+		<div class="alert-success">
+			<div id="alert-success-messages">
+				
+			</div>
+			<a class="alert__close" id="alert-success-close"> <i
+				class="fa fa-close" aria-hidden="true"></i>
+			</a>
+		</div>
+	</div>
+
+	<!-- Сообщение об ошибке -->
+	<div class="alert invisible" id="alert-fail">
+		<div class="alert-fail">
+			<div id="alert-fail-messages">
+				
+			</div>
+			<a class="alert__close" id="alert-fail-close"> <i
+				class="fa fa-close" aria-hidden="true"></i>
+			</a>
+		</div>
+	</div>
+	<script th:src="@{/resources/js/adminbundle.js}"></script>
 </body>
 </html>

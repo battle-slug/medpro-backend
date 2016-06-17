@@ -1,7 +1,10 @@
 package com.demshin.medpro.entities;
 
 import java.util.Date;
+import java.util.HashSet;
+import java.util.LinkedList;
 import java.util.List;
+import java.util.Set;
 
 import javax.persistence.CascadeType;
 import javax.persistence.Column;
@@ -33,7 +36,7 @@ public class Schedule {
 
 	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "doctor_id")
-	private Doctor doctor;
+	private DoctorBase doctor;
 
 	@Column(name = "created", columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP", insertable = false, updatable = false)
 	@Temporal(TemporalType.DATE)
@@ -47,10 +50,10 @@ public class Schedule {
 	@Temporal(TemporalType.DATE)
 	private Date validity;
 
-	@OneToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
+	@OneToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval=true)
 	@JoinColumn(name = "schedule_id")
 	@OrderBy("dayNumber ASC")
-	private List<Day> days;
+	private Set<Day> days = new HashSet<Day>();
 
 	public Schedule() {
 		super();
@@ -73,14 +76,6 @@ public class Schedule {
 		this.validity = validity;
 	}
 
-	public List<Day> getDays() {
-		return days;
-	}
-
-	public void setDays(List<Day> days) {
-		this.days = days;
-	}
-
 	public Long getSchedule_id() {
 		return schedule_id;
 	}
@@ -97,20 +92,30 @@ public class Schedule {
 		this.clinic = clinic;
 	}
 
-	public Doctor getDoctor() {
-		return doctor;
-	}
-
-	public void setDoctor(Doctor doctor) {
-		this.doctor = doctor;
-	}
-
 	public Date getStartingFrom() {
 		return startingFrom;
 	}
 
 	public void setStartingFrom(Date startingFrom) {
 		this.startingFrom = startingFrom;
+	}
+
+	public DoctorBase getDoctor() {
+		return doctor;
+	}
+
+	public void setDoctor(DoctorBase doctor) {
+		this.doctor = doctor;
+	}
+
+	public List<Day> getDays() {
+		List<Day> daysList = new LinkedList<Day>();
+		daysList.addAll(this.days);
+		return daysList;
+	}
+
+	public void setDays(List<Day> days) {
+		this.days = new HashSet<Day>(days);
 	}
 
 }

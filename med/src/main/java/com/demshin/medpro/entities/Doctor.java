@@ -23,7 +23,7 @@ import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
 
 @Entity
-@Table(name = "doctor")
+@Table(name = "doctorDummy")
 public class Doctor {
 
 	@Id
@@ -57,6 +57,9 @@ public class Doctor {
 
 	@Column(name = "description")
 	private String description;
+	
+	@Column(name = "education")
+	private String education;
 
 	@Column(name = "kids")
 	private boolean kids;
@@ -66,9 +69,10 @@ public class Doctor {
 
 	@Column(name = "price")
 	private BigDecimal price;
+	
 
-	@OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true, mappedBy = "doctor")
-	private List<Price> prices;
+	@Column(name = "doctorprofile_id")
+	private Long doctorprofile_id;
 
 	@OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
 	@JoinColumn(name = "doctor_id")
@@ -76,12 +80,14 @@ public class Doctor {
 
 	@Column(name = "created", columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP", insertable = false, updatable = false)
 	@Temporal(TemporalType.TIMESTAMP)
-	
 	private Date created;
 
 	@JoinTable(name = "doctor_speciality", joinColumns = @JoinColumn(name = "doctor_id") , inverseJoinColumns = @JoinColumn(name = "speciality_id") )
-	@ManyToMany(fetch = FetchType.EAGER)
+	@ManyToMany(fetch = FetchType.LAZY)
 	private Set<Speciality> specialities;
+	
+	@Column(name="specialitiesInString")
+	private String specialitiesInString;
 
 	@OneToMany(fetch = FetchType.EAGER)
 	@JoinColumn(name = "doctor_id")
@@ -92,9 +98,8 @@ public class Doctor {
 //			@JoinColumn(name = "state_id") })
 //	private State state = new State();
 	
-	@ManyToOne(fetch = FetchType.LAZY)
-	@JoinColumn(name = "state_id")
-	private State state = new State();
+	@Column(name = "state")
+	private String state;
 
 	@JoinTable(name = "doctor_region", joinColumns = @JoinColumn(name = "doctor_id") , inverseJoinColumns = @JoinColumn(name = "region_id") )
 	@ManyToMany(fetch = FetchType.LAZY)
@@ -264,11 +269,37 @@ public class Doctor {
 		// TODO Auto-generated constructor stub
 	}
 
-	public State getState() {
+
+
+	public String getSpecialitiesInString() {
+		return specialitiesInString;
+	}
+
+	public void setSpecialitiesInString(String specialitiesInString) {
+		this.specialitiesInString = specialitiesInString;
+	}
+
+	public Long getDoctorprofile_id() {
+		return doctorprofile_id;
+	}
+
+	public void setDoctorprofile_id(Long doctorprofile_id) {
+		this.doctorprofile_id = doctorprofile_id;
+	}
+
+	public String getEducation() {
+		return education;
+	}
+
+	public void setEducation(String education) {
+		this.education = education;
+	}
+
+	public String getState() {
 		return state;
 	}
 
-	public void setState(State state) {
+	public void setState(String state) {
 		this.state = state;
 	}
 

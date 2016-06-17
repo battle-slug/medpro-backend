@@ -11,6 +11,8 @@ import javax.persistence.PersistenceContext;
 import javax.persistence.Query;
 
 import com.demshin.medpro.entities.Doctor;
+import com.demshin.medpro.util.Constants;
+import com.demshin.medpro.util.SqlQueries;
 
 public class GenericDaoImpl<T> implements GenericDao {
 
@@ -29,7 +31,7 @@ public class GenericDaoImpl<T> implements GenericDao {
 	public long count(Map params) {
 		final StringBuilder queryString = new StringBuilder("SELECT count(d) from ");
 		queryString.append(type.getSimpleName()).append(" d ");
-		queryString.append(getQueryParams(params));
+		queryString.append(getQueryParams(params, "", SqlQueries.WHERE));
 		final Query query = this.em.createQuery(queryString.toString());
 		return (Long) query.getSingleResult();
 	}
@@ -135,7 +137,7 @@ public class GenericDaoImpl<T> implements GenericDao {
 	public List<T> getList(Map params, Integer pageSize, Integer pageNumber, String orderBy) {
 		final StringBuilder queryString = new StringBuilder("SELECT d from ");
 		queryString.append(type.getSimpleName()).append(" d ");
-		queryString.append(getQueryParams(params));
+		queryString.append(getQueryParams(params, "", SqlQueries.WHERE));
 		if (orderBy != null && !orderBy.equals("")) {
 			queryString.append(orderBy);
 		}
@@ -175,19 +177,19 @@ public class GenericDaoImpl<T> implements GenericDao {
 		return queryString.toString();
 	}
 
-	protected String getQueryParams(final Map<String, Object> params) {
+	protected String getQueryParams(final Map<String, Object> params, String alias, String clause) {
 		final StringBuilder queryString = new StringBuilder();
 		if ((params != null) && !params.isEmpty()) {
-			queryString.append(" where ");
+			queryString.append(clause);
 			for (final Iterator<Map.Entry<String, Object>> it = params.entrySet().iterator(); it.hasNext();) {
 				final Map.Entry<String, Object> entry = it.next();
 				if (entry.getValue() instanceof Boolean) {
-					queryString.append(entry.getKey()).append(" is ").append(entry.getValue()).append(" ");
+					queryString.append(alias).append(entry.getKey()).append(" is ").append(entry.getValue()).append(" ");
 				} else {
 					if (entry.getValue() instanceof Number) {
-						queryString.append(entry.getKey()).append(" = ").append(entry.getValue());
+						queryString.append(alias).append(entry.getKey()).append(" = ").append(entry.getValue());
 					} else {
-						queryString.append(entry.getKey()).append(" = '").append(entry.getValue()).append("'");
+						queryString.append(alias).append(entry.getKey()).append(" = '").append(entry.getValue()).append("'");
 					}
 				}
 				if (it.hasNext()) {

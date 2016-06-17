@@ -22,13 +22,13 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 
+import com.demshin.medpro.dto.ClinicUserRegistrationDTO;
 import com.demshin.medpro.dto.DoctorSchedule;
 import com.demshin.medpro.dto.RestResponse;
 import com.demshin.medpro.dto.Results;
 import com.demshin.medpro.entities.Appointment;
 import com.demshin.medpro.entities.Clinic;
 import com.demshin.medpro.entities.ClinicSimilar;
-import com.demshin.medpro.entities.ClinicUserRegistrationDTO;
 import com.demshin.medpro.entities.Counters;
 import com.demshin.medpro.entities.Day;
 import com.demshin.medpro.entities.District;
@@ -257,22 +257,6 @@ public class RestController {
 	public List<InsuranceCompany> getInsuranceCompanies(HttpServletRequest request, HttpServletResponse response) {
 		List<InsuranceCompany> ic = insuranceCompanyService.getAll();
 		return ic;
-	}
-
-	@ResponseBody
-	@RequestMapping(value = "/api/mydoctors", method = RequestMethod.GET, produces = { "application/json" })
-	public ResponseEntity getMyDoctors(HttpServletRequest request, HttpServletResponse response) {
-		Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
-		if (principal instanceof UserDetails) {
-			String username = ((UserDetails) principal).getUsername();
-			logger.info("List of doctors requested by clinic admin panel with logged in user {}", username);
-			List<Doctor> doctors = docService.getListByClinicAndSpeciality(((User) principal).getClinic_id(), null);
-			logger.info("Returning doctors list of size {} requested by logged in user {}", doctors.size(), username);
-			return new ResponseEntity<>(doctors, HttpStatus.OK);
-		} else {
-			logger.info("Principal is anonimous, not autorized");
-			return new ResponseEntity<>(HttpStatus.FORBIDDEN);
-		}
 	}
 
 	@ResponseBody

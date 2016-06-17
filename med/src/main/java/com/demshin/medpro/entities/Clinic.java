@@ -56,10 +56,10 @@ public class Clinic implements Serializable{
 	@Column(name = "image")
 	private String image;
 
-	@Column(name = "rating")
+	@Column(name = "rating", columnDefinition="INT(2) default '0'")
 	private int rating;
 
-	@Column(name = "reviewsnumber")
+	@Column(name = "reviewsnumber", columnDefinition="INT(12) default '0'")
 	private int reviewsNumber;
 
 	@Column(name = "map")

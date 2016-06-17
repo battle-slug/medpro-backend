@@ -15,8 +15,8 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.demshin.medpro.dao.UserDao;
+import com.demshin.medpro.dto.ClinicUserRegistrationDTO;
 import com.demshin.medpro.entities.Clinic;
-import com.demshin.medpro.entities.ClinicUserRegistrationDTO;
 import com.demshin.medpro.entities.State;
 import com.demshin.medpro.entities.User;
 import com.demshin.medpro.entities.UserProfile;

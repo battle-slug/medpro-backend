@@ -1,0 +1,287 @@
+package com.demshin.medpro.controller;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Set;
+
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
+
+import com.demshin.medpro.dto.DoctorProfileDTO;
+import com.demshin.medpro.entities.Day;
+import com.demshin.medpro.entities.Doctor;
+import com.demshin.medpro.entities.DoctorName;
+import com.demshin.medpro.entities.Schedule;
+import com.demshin.medpro.entities.Speciality;
+import com.demshin.medpro.entities.User;
+import com.demshin.medpro.exception.IllegalDataException;
+import com.demshin.medpro.service.DoctorProfileService;
+import com.demshin.medpro.service.DoctorService;
+import com.demshin.medpro.service.ScheduleService;
+import com.demshin.medpro.service.SpecialityService;
+import com.demshin.medpro.util.Constants;
+
+/**
+ * Handles requests for the application home page.
+ */
+
+@Controller
+public class ClinicAdminRestController {
+
+	private static final Logger logger = LoggerFactory.getLogger(ClinicAdminRestController.class);
+
+	/**
+	 * Simply selects the home view to render by returning its name.
+	 */
+
+	@Autowired
+	DoctorService docService;
+
+	@Autowired
+	DoctorProfileService doctorProfileService;
+
+	@Autowired
+	SpecialityService specService;
+
+	@Autowired
+	ScheduleService scheduleService;
+
+	/*
+	 * returns ordered list of clinic doctors filtered with parameters
+	 */
+
+	@ResponseBody
+	@RequestMapping(value = "/api/mydoctors", method = RequestMethod.GET, produces = { "application/json" })
+	public ResponseEntity getMyDoctors(HttpServletRequest request, HttpServletResponse response,
+			@RequestParam(value = "speciality", defaultValue = "all") String speciality_id,
+			@RequestParam(value = "state", defaultValue = "all") String state,
+			@RequestParam(value = "kids", defaultValue = "all") String kids,
+			@RequestParam(value = "home", defaultValue = "all") String home,
+			@RequestParam(value = "page", defaultValue = "1") int page,
+			@RequestParam(value = "doctor_id", defaultValue = "all") String doctor_id,
+			@RequestParam(value = "orderBy", defaultValue = "lastname") String orderBy) {
+		Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+		if (principal instanceof UserDetails) {
+			String username = ((UserDetails) principal).getUsername();
+			logger.info("List of doctors requested by clinic admin panel with logged in user {}", username);
+			List<Doctor> doctors = docService.getListForClinic(((User) principal).getClinic_id().toString(),
+					speciality_id, kids, home, Constants.PAGE_SIZE, page, state, orderBy, doctor_id);
+			logger.info("Returning doctors list of size {} requested by logged in user {}", doctors.size(), username);
+			return new ResponseEntity<>(doctors, HttpStatus.OK);
+		} else {
+			logger.info("Principal is anonimous, not autorized");
+			return new ResponseEntity<>(HttpStatus.FORBIDDEN);
+		}
+	}
+
+	/*
+	 * returns list of doctor specialities to show in the doctor edit form
+	 */
+
+	@ResponseBody
+	@RequestMapping(value = "/api/getDoctorSpecialitiesList", method = RequestMethod.GET, produces = {
+			"application/json" })
+	public ResponseEntity getDoctorSpecialitiesList(HttpServletRequest request, HttpServletResponse response,
+			@RequestParam(value = "doctorProfile_id", defaultValue = "-1") String doctorProfile_id) {
+		Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+		if (principal instanceof UserDetails) {
+			String username = ((UserDetails) principal).getUsername();
+			logger.info(
+					"List of doctor specialities for doctorProfile_id {} requested by clinic admin panel with logged in user {}",
+					doctorProfile_id, username);
+			Set<Speciality> specialities = specService.getByDoctorAndClinic(Long.parseLong(doctorProfile_id));
+			logger.info("Returning doctors specialities list of size {} requested by logged in user {}",
+					specialities.size(), username);
+			return new ResponseEntity<>(specialities, HttpStatus.OK);
+		} else {
+			logger.warn("Principal is anonimous, not autorized");
+			return new ResponseEntity<>(HttpStatus.FORBIDDEN);
+		}
+
+	}
+
+	/*
+	 * returns list of doctor names filtered with substring in the doctor's name
+	 * combined as the firstname+' '+lastname used for the creation of new
+	 * doctor profile for existing doctor
+	 */
+
+	@ResponseBody
+	@RequestMapping(value = "/api/findDoctorByName", method = RequestMethod.GET, produces = { "application/json" })
+	public ResponseEntity findDoctorByName(HttpServletRequest request, HttpServletResponse response,
+			@RequestParam(value = "input", defaultValue = "") String input) {
+		Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+		if (principal instanceof UserDetails) {
+			String username = ((UserDetails) principal).getUsername();
+			logger.info("Doctor names for input {} requested by logged in user {}", input, username);
+			List<DoctorName> names = new ArrayList<DoctorName>();
+			if (input.trim().length() > 0) {
+				names = docService.getNamesByInput(input);
+			}
+			logger.info("Returning Doctor names list of size {} requested by logged in user {}", names.size(),
+					username);
+			return new ResponseEntity<>(names, HttpStatus.OK);
+		} else {
+			logger.warn("Principal is anonimous, not autorized");
+			return new ResponseEntity<>(HttpStatus.FORBIDDEN);
+		}
+
+	}
+
+	@ResponseBody
+	@RequestMapping(value = "/api/getIntervalsByDoctorId", method = RequestMethod.GET, produces = {
+			"application/json" })
+	public ResponseEntity getIntervalsByDoctorId(HttpServletRequest request, HttpServletResponse response,
+			@RequestParam(value = "doctor_id", defaultValue = "") String doctor_id) {
+		Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+		if (principal instanceof UserDetails) {
+			String username = ((UserDetails) principal).getUsername();
+			logger.info("Doctor intervals for doctor with id {} requested by logged in user {}", doctor_id, username);
+			List<Day> days = scheduleService.getAllDoctorIntervals(doctor_id);
+			logger.info("Returning Doctor intervals for doctor with id {} requested by logged in user {}", doctor_id,
+					username);
+			return new ResponseEntity<>(days, HttpStatus.OK);
+		} else {
+			logger.warn("Principal is anonimous, not autorized");
+			return new ResponseEntity<>(HttpStatus.FORBIDDEN);
+		}
+	}
+
+	@ResponseBody
+	@RequestMapping(value = "/api/saveDoctor", method = RequestMethod.POST, consumes = {
+			"application/json" }, produces = { "application/json" })
+	public ResponseEntity saveDoctor(HttpServletRequest request, HttpServletResponse response,
+			@RequestBody DoctorProfileDTO doctorProfileSaveDTO) {
+		Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+		if (principal instanceof UserDetails) {
+			String username = ((UserDetails) principal).getUsername();
+			logger.info("Doctor saving requested by logged in user {}", username);
+			Long clinic_id = ((User) principal).getClinic_id();
+			try {
+				doctorProfileService.saveWithSchedule(doctorProfileSaveDTO, clinic_id.toString());
+			} catch (IllegalDataException e) {
+				logger.info("Unable to save Doctor by logged in user {}", username);
+				return new ResponseEntity<>(e.getCauses(), HttpStatus.INTERNAL_SERVER_ERROR);
+			}
+			logger.info("Successfully saved doctor by logged in user {}", username);
+			return new ResponseEntity<>(Arrays.asList("Saved successfully"), HttpStatus.OK);
+		} else {
+			logger.warn("Principal is anonimous, not autorized");
+			return new ResponseEntity<>(HttpStatus.FORBIDDEN);
+		}
+	}
+	
+	@ResponseBody
+	@RequestMapping(value = "/api/createDoctor", method = RequestMethod.POST, consumes = {
+			"application/json" }, produces = { "application/json" })
+	public ResponseEntity createDoctor(HttpServletRequest request, HttpServletResponse response,
+			@RequestBody DoctorProfileDTO doctorProfileDTO) {
+		Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+		if (principal instanceof UserDetails) {
+			String username = ((UserDetails) principal).getUsername();
+			logger.info("Doctor saving requested by logged in user {}", username);
+			Long clinic_id = ((User) principal).getClinic_id();
+			Doctor resultDoctor = new Doctor();
+			try {
+				resultDoctor = doctorProfileService.createWithSchedule(doctorProfileDTO, clinic_id.toString());
+			} catch (IllegalDataException e) {
+				logger.info("Unable to save Doctor by logged in user {}", username);
+				return new ResponseEntity<>(e.getCauses(), HttpStatus.INTERNAL_SERVER_ERROR);
+			}
+			logger.info("Successfully saved doctor by logged in user {}", username);
+			return new ResponseEntity<>(resultDoctor, HttpStatus.OK);
+		} else {
+			logger.warn("Principal is anonimous, not autorized");
+			return new ResponseEntity<>(HttpStatus.FORBIDDEN);
+		}
+	}
+
+	@ResponseBody
+	@RequestMapping(value = "/api/deleteDoctor", method = RequestMethod.DELETE, produces = { "application/json" })
+	public ResponseEntity deleteDoctor(HttpServletRequest request, HttpServletResponse response,
+			@RequestParam(value = "doctorProfile_id", defaultValue = "-1") String doctorProfile_id) {
+		Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+		if (principal instanceof UserDetails) {
+			String username = ((UserDetails) principal).getUsername();
+			logger.info("Doctor Profile with id {} deleting requested by logged in user {}", doctorProfile_id,
+					username);
+			if (doctorProfile_id.equals(-1)) {
+				logger.info("Doctor Profile id {} requested by logged in user {} is wrong, returning", doctorProfile_id,
+						username);
+				return new ResponseEntity<>("This profile doesn't exist", HttpStatus.UNPROCESSABLE_ENTITY);
+			} else {
+				Long clinic_id = ((User) principal).getClinic_id();
+				doctorProfileService.delete(doctorProfile_id, clinic_id.toString());
+				return new ResponseEntity<>(Arrays.asList("Deleted successfully"), HttpStatus.OK);
+			}
+		} else {
+			logger.warn("Principal is anonimous, not autorized");
+			return new ResponseEntity<>(HttpStatus.FORBIDDEN);
+		}
+	}
+
+	@ResponseBody
+	@RequestMapping(value = "/api/getProfileSchedule", method = RequestMethod.GET, produces = { "application/json" })
+	public ResponseEntity getProfileSchedule(HttpServletRequest request, HttpServletResponse response,
+			@RequestParam(value = "doctor_id", defaultValue = "-1") String doctor_id) {
+		Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+		if (principal instanceof UserDetails) {
+			String username = ((UserDetails) principal).getUsername();
+			logger.info("Doctor schedule for doctor with id {} requested by logged in user {}", doctor_id, username);
+			if (doctor_id.equals(-1)) {
+				logger.info("Doctor id {} requested by logged in user {} is wrong, returning", doctor_id, username);
+				return new ResponseEntity<>(HttpStatus.UNPROCESSABLE_ENTITY);
+			}
+			Long clinic_id = ((User) principal).getClinic_id();
+
+			List<Schedule> schedules = scheduleService.getAllByDoctorAndClinic(doctor_id, clinic_id.toString());
+			logger.info("Returning Doctor schedule for doctor with id {} requested by logged in user {}", doctor_id,
+					username);
+			return new ResponseEntity<>(schedules.size() == 0 ? "" : schedules.get(0), HttpStatus.OK);
+		} else {
+			logger.warn("Principal is anonimous, not autorized");
+			return new ResponseEntity<>(HttpStatus.FORBIDDEN);
+		}
+	}
+
+	@ResponseBody
+	@RequestMapping(value = "/api/getDoctorProfileDetails", method = RequestMethod.GET, produces = {
+			"application/json" })
+	public ResponseEntity getDoctorProfileDetails(HttpServletRequest request, HttpServletResponse response,
+			@RequestParam(value = "doctorProfile_id", defaultValue = "-1") String doctorProfile_id) {
+		Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+		if (principal instanceof UserDetails) {
+			String username = ((UserDetails) principal).getUsername();
+			logger.info("Doctor details for doctor with id {} requested by logged in user {}", doctorProfile_id,
+					username);
+			if (doctorProfile_id.equals(-1)) {
+				logger.info("Doctor profile id details {} requested by logged in user {} is wrong, returning", doctorProfile_id,
+						username);
+				return new ResponseEntity<>(HttpStatus.UNPROCESSABLE_ENTITY);
+			}
+			DoctorProfileDTO doctorDetails = doctorProfileService.getDoctorProfileDetails(doctorProfile_id);
+			logger.info("Returning Doctor details for doctor profile with id {} requested by logged in user {}",
+					doctorProfile_id, username);
+			return new ResponseEntity<>(doctorDetails, HttpStatus.OK);
+		} else {
+			logger.warn("Principal is anonimous, not autorized");
+			return new ResponseEntity<>(HttpStatus.FORBIDDEN);
+		}
+	}
+
+}

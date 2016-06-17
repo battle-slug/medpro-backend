@@ -4,18 +4,22 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.Iterator;
+import java.util.LinkedList;
 import java.util.List;
 
 import javax.transaction.Transactional;
 
 import org.joda.time.DateTime;
 import org.joda.time.LocalTime;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.demshin.medpro.dao.ScheduleDao;
 import com.demshin.medpro.entities.Appointment;
 import com.demshin.medpro.entities.Day;
+import com.demshin.medpro.entities.Interval;
 import com.demshin.medpro.entities.Schedule;
 import com.demshin.medpro.entities.Span;
 import com.demshin.medpro.entities.Vacation;
@@ -23,6 +27,7 @@ import com.demshin.medpro.entities.Vacation;
 @Service
 @Transactional
 public class ScheduleServiceImpl implements ScheduleService {
+	private static final Logger logger = LoggerFactory.getLogger(ScheduleServiceImpl.class);
 	@Autowired
 	ScheduleDao dao;
 
@@ -43,9 +48,9 @@ public class ScheduleServiceImpl implements ScheduleService {
 	}
 
 	@Override
-	public Schedule create(Schedule schedule) {
+	public Schedule save(Schedule schedule) {
 		// TODO Auto-generated method stub
-		return dao.create(schedule);
+		return dao.save(schedule);
 	}
 
 	@Override
@@ -58,7 +63,7 @@ public class ScheduleServiceImpl implements ScheduleService {
 		}
 		List<Schedule> schedules = getAllByDoctorAndClinic(doctor_id, clinic_id);
 		if (schedules.isEmpty()) {
-			return  Arrays.asList(month);
+			return Arrays.asList(month);
 		}
 		Schedule scheduleActive = schedules.get(0);
 
@@ -87,7 +92,11 @@ public class ScheduleServiceImpl implements ScheduleService {
 						// applied to for a first time
 						month[day].setDayNumber(dayOfSchedule.getDayNumber());
 						ArrayList<Span> newSpans = new ArrayList<Span>();
-						newSpans.addAll(dayOfSchedule.getSpans());
+						List<Interval> intervals = dayOfSchedule.getIntervals();
+						for (Interval interval : intervals) {
+							newSpans.addAll(interval.getSpans());
+						}
+
 						month[day].setSpans(newSpans);
 					} else {
 						day = dayOfWeekSchedule - dayOfWeek + 14;
@@ -95,14 +104,20 @@ public class ScheduleServiceImpl implements ScheduleService {
 						// minus diff after first day of month
 						month[day].setDayNumber(dayOfSchedule.getDayNumber());
 						ArrayList<Span> newSpans = new ArrayList<Span>();
-						newSpans.addAll(dayOfSchedule.getSpans());
+						List<Interval> intervals = dayOfSchedule.getIntervals();
+						for (Interval interval : intervals) {
+							newSpans.addAll(interval.getSpans());
+						}
 						month[day].setSpans(newSpans);
 					}
 					int i = day + 14;
 					while (i < daysOfMonth) {
 						month[i].setDayNumber(dayOfSchedule.getDayNumber());
 						ArrayList<Span> newSpans = new ArrayList<Span>();
-						newSpans.addAll(dayOfSchedule.getSpans());
+						List<Interval> intervals = dayOfSchedule.getIntervals();
+						for (Interval interval : intervals) {
+							newSpans.addAll(interval.getSpans());
+						}
 						month[i].setSpans(newSpans);
 						i += 14;
 					}
@@ -117,16 +132,22 @@ public class ScheduleServiceImpl implements ScheduleService {
 					// find beginning of first even week
 					int day = 7 - dayOfWeek;
 					// how many days to Monday
-					day+=dayOfWeekSchedule-7;
+					day += dayOfWeekSchedule - 7;
 					month[day].setDayNumber(dayOfSchedule.getDayNumber());
 					ArrayList<Span> newSpans = new ArrayList<Span>();
-					newSpans.addAll(dayOfSchedule.getSpans());
+					List<Interval> intervals = dayOfSchedule.getIntervals();
+					for (Interval interval : intervals) {
+						newSpans.addAll(interval.getSpans());
+					}
 					month[day].setSpans(newSpans);
 					int i = day + 14;
 					while (i < daysOfMonth) {
 						month[i].setDayNumber(dayOfSchedule.getDayNumber());
 						ArrayList<Span> newSpans1 = new ArrayList<Span>();
-						newSpans1.addAll(dayOfSchedule.getSpans());
+						List<Interval> intervals1 = dayOfSchedule.getIntervals();
+						for (Interval interval : intervals1) {
+							newSpans1.addAll(interval.getSpans());
+						}
 						month[i].setSpans(newSpans1);
 						i += 14;
 					}
@@ -139,24 +160,33 @@ public class ScheduleServiceImpl implements ScheduleService {
 					continue;
 				else {
 					int day = 0;
-					if (dayOfWeekSchedule-7 >= dayOfWeek) {
+					if (dayOfWeekSchedule - 7 >= dayOfWeek) {
 						day = dayOfWeekSchedule - 7 - dayOfWeek;
 						month[day].setDayNumber(dayOfSchedule.getDayNumber());
 						ArrayList<Span> newSpans = new ArrayList<Span>();
-						newSpans.addAll(dayOfSchedule.getSpans());
+						List<Interval> intervals = dayOfSchedule.getIntervals();
+						for (Interval interval : intervals) {
+							newSpans.addAll(interval.getSpans());
+						}
 						month[day].setSpans(newSpans);
 					} else {
 						day = dayOfWeekSchedule - 7 - dayOfWeek + 14;
 						month[day].setDayNumber(dayOfSchedule.getDayNumber());
 						ArrayList<Span> newSpans = new ArrayList<Span>();
-						newSpans.addAll(dayOfSchedule.getSpans());
+						List<Interval> intervals = dayOfSchedule.getIntervals();
+						for (Interval interval : intervals) {
+							newSpans.addAll(interval.getSpans());
+						}
 						month[day].setSpans(newSpans);
 					}
 					int i = day + 14;
 					while (i < daysOfMonth) {
 						month[i].setDayNumber(dayOfSchedule.getDayNumber());
 						ArrayList<Span> newSpans = new ArrayList<Span>();
-						newSpans.addAll(dayOfSchedule.getSpans());
+						List<Interval> intervals = dayOfSchedule.getIntervals();
+						for (Interval interval : intervals) {
+							newSpans.addAll(interval.getSpans());
+						}
 						month[i].setSpans(newSpans);
 						i += 14;
 					}
@@ -169,16 +199,22 @@ public class ScheduleServiceImpl implements ScheduleService {
 				else {
 					int day = 7 - dayOfWeek;
 					// how many days to Monday
-					day+=dayOfWeekSchedule;
+					day += dayOfWeekSchedule;
 					month[day].setDayNumber(dayOfSchedule.getDayNumber());
 					ArrayList<Span> newSpans = new ArrayList<Span>();
-					newSpans.addAll(dayOfSchedule.getSpans());
+					List<Interval> intervals = dayOfSchedule.getIntervals();
+					for (Interval interval : intervals) {
+						newSpans.addAll(interval.getSpans());
+					}
 					month[day].setSpans(newSpans);
 					int i = day + 14;
 					while (i < daysOfMonth) {
 						month[i].setDayNumber(dayOfSchedule.getDayNumber());
 						ArrayList<Span> newSpans1 = new ArrayList<Span>();
-						newSpans1.addAll(dayOfSchedule.getSpans());
+						List<Interval> intervals1 = dayOfSchedule.getIntervals();
+						for (Interval interval : intervals1) {
+							newSpans1.addAll(interval.getSpans());
+						}
 						month[i].setSpans(newSpans1);
 						i += 14;
 					}
@@ -191,13 +227,14 @@ public class ScheduleServiceImpl implements ScheduleService {
 		addVacations(month, firstDateOfMonth, lastDateOfMonth, doctor_id, clinic_id);
 		return Arrays.asList(month);
 	}
-	
+
 	private void addWeek(Day[] month, List<Day> days, int day) {
-		
+
 	}
 
 	private void removeBusy(Day[] month, String doctor_id, String clinic_id, int monthNumber, int year) {
-		List<Appointment> appointments = appointmentService.getByDoctorClinicMonth(doctor_id, clinic_id, monthNumber, year);
+		List<Appointment> appointments = appointmentService.getByDoctorClinicMonth(doctor_id, clinic_id, monthNumber,
+				year);
 		for (Appointment appointment : appointments) {
 			Date appDate = appointment.getStartTime();
 			DateTime jappDate = new DateTime(appDate);
@@ -233,8 +270,8 @@ public class ScheduleServiceImpl implements ScheduleService {
 				for (int i = 0; i < end.getDayOfMonth(); i++) {
 					month[i] = new Day();
 				}
-			} else
-				if (start.isAfter(firstDateOfMonth) && (end.isAfter(lastDateOfMonth) || end.isEqual(lastDateOfMonth))) {
+			} else if (start.isAfter(firstDateOfMonth)
+					&& (end.isAfter(lastDateOfMonth) || end.isEqual(lastDateOfMonth))) {
 				for (int i = start.getDayOfMonth() - 1; i < month.length; i++) {
 					month[i] = new Day();
 				}
@@ -250,5 +287,21 @@ public class ScheduleServiceImpl implements ScheduleService {
 
 		DateTime dateTime = new DateTime(year, month, 14, 12, 0, 0, 000);
 		return dateTime.dayOfMonth().getMaximumValue();
+	}
+
+	@Override
+	public List<Day> getAllDoctorIntervals(String doctor_id) {
+		logger.debug("Preparing list of days from schedule of doctor with id {}", doctor_id);
+		if (doctor_id == null || doctor_id == "")
+			return new ArrayList<Day>();
+		Long doctorIdParsed = Long.parseLong(doctor_id);
+		List<Schedule> schedules = dao.getAllDoctorSchedules(doctorIdParsed);
+		if (schedules.size() == 0)
+			return new ArrayList<Day>();
+		List<Day> days = new LinkedList<Day>();
+		for (Schedule schedule : schedules) {
+			days.addAll(schedule.getDays());
+		}
+		return days;
 	}
 }

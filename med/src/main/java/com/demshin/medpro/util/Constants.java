@@ -8,7 +8,7 @@ public class Constants {
 	public static final String FRIDAY = "Friday";
 	public static final String SATURDAY = "Saturday";
 	public static final String SUNDAY = "Sunday";
-	public static final int PAGE_SIZE = 2;
+	public static final int PAGE_SIZE = 5;
 	public static final String ORDER_BY_PRICE = " order by price asc ";
 	public static final String ORDER_BY_REVIEWS = " order by reviewsnumber desc ";
 	public static final String ORDER_BY_RATING = " order by rating desc ";
@@ -33,4 +33,15 @@ public class Constants {
 	public static final String GOOGLE = "https://www.google.com/maps/embed/v1/place?key=AIzaSyDZfQSO6WYiBPXi2ouQ6cmzu7JY8P95hQM&q=";
 	public static final String ENCODING = "UTF-16";
 	public static final String SHA256 = "SHA-256";
+	public static final int FIRST_PAGE = 1;
+	public static final String PARAM_SPECIALITY_ID = "speciality_id";
+	public static final String PARAM_CLINIC_ID = "clinic_id";
+	public static final String PARAM_STATE = "state";
+	public static final String PARAM_HOME = "home";
+	public static final String PARAM_KIDS = "kids";
+	public static final String PARAM_ORDER_BY = "orderBy";
+	public static final String PARAM_PAGE_NUMBER = "pageNumber";
+	public static final String PARAM_PAGE_SIZE = "pageSize";
+	public static final String PARAM_DOCTOR_ID = "doctor_id";
+	public static final Object PARAM_REGION_ID = "region_id";
 }

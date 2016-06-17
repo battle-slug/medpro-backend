@@ -1,6 +1,7 @@
 package com.demshin.medpro.controller;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
@@ -8,6 +9,11 @@ import java.util.Locale;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.ModelAttribute;
@@ -23,7 +29,9 @@ import com.demshin.medpro.entities.Counters;
 import com.demshin.medpro.entities.District;
 import com.demshin.medpro.entities.Doctor;
 import com.demshin.medpro.entities.DoctorSimilar;
+import com.demshin.medpro.entities.Schedule;
 import com.demshin.medpro.entities.Speciality;
+import com.demshin.medpro.entities.User;
 import com.demshin.medpro.service.ClinicService;
 import com.demshin.medpro.service.CountersService;
 import com.demshin.medpro.service.DistrictService;
@@ -72,6 +80,31 @@ public class PageController {
 	@ModelAttribute("counters")
 	public Counters prepareCounters() {
 		return countersService.get();
+	}
+
+	@RequestMapping(value = "/clinic_administration", method = RequestMethod.GET)
+	public String showClinicAdmin(Locale locale, Model model) throws JsonProcessingException {
+		Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+		if (principal instanceof UserDetails) {
+			Collection<? extends GrantedAuthority> authorities = ((UserDetails) principal).getAuthorities();
+			boolean isClinic = false;
+			for (GrantedAuthority grantedAuthority : authorities) {
+				if (grantedAuthority.getAuthority().equals("ROLE_CLINIC")) {
+					isClinic = true;
+					break;
+				}
+			}
+			if (isClinic) {
+				logger.info("Welcome to clinic admin panel!");
+				return "admin_panel";
+			} else {
+				logger.info("Not authorized to access clinic admin page!");
+				return "redirect:/login";
+			}
+		} else {
+			logger.warn("Principal is anonimous, not autorized to access clinic admin page");
+			return "redirect:/login";
+		}
 	}
 
 	@RequestMapping(value = "/", method = RequestMethod.GET)

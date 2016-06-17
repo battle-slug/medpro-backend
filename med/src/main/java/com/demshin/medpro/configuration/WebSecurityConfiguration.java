@@ -13,6 +13,7 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
 
 import com.demshin.medpro.service.UserService;
 
@@ -23,28 +24,45 @@ import com.demshin.medpro.service.UserService;
 public class WebSecurityConfiguration extends WebSecurityConfigurerAdapter {
 
 	@Autowired
-//	@Qualifier("customUserService")
+	// @Qualifier("customUserService")
 	UserService userDetailsService;
+	
+	@Autowired 
+	@Qualifier("customHandler")
+	AuthenticationSuccessHandler authenticationSuccessHandler;
 	
 	@Bean
 	public PasswordEncoder passwordEncoder() {
-	    return new BCryptPasswordEncoder();
+		return new BCryptPasswordEncoder();
 	}
-	
+
 	@Bean
 	public DaoAuthenticationProvider authenticationProvider() {
-	    DaoAuthenticationProvider authenticationProvider = new DaoAuthenticationProvider();
-	    authenticationProvider.setUserDetailsService(userDetailsService);
-	    authenticationProvider.setPasswordEncoder(passwordEncoder());
-	    return authenticationProvider;
+		DaoAuthenticationProvider authenticationProvider = new DaoAuthenticationProvider();
+		authenticationProvider.setUserDetailsService(userDetailsService);
+		authenticationProvider.setPasswordEncoder(passwordEncoder());
+		return authenticationProvider;
 	}
 
 	@Override
 	protected void configure(HttpSecurity http) throws Exception {
-		http.authorizeRequests().antMatchers("/", "/search", "/doctors", "/clinics", "/schedule", "/promos", "/register").permitAll()
-				.antMatchers("/resources/**").permitAll().antMatchers("/clinic_management/*").access("hasRole('USER')")
-				.and().formLogin().loginPage("/login").usernameParameter("username").passwordParameter("password")
-				.permitAll().and().logout().permitAll();
+		http.authorizeRequests()
+				.antMatchers("/", "/search", "/doctors", "/clinics", "/schedule", "/promos", "/register")
+				.permitAll()
+				.antMatchers("/resources/**")
+				.permitAll()
+				.antMatchers("/clinic_management/*")
+				.access("hasRole('CLINIC')")
+				.and()
+				.formLogin()
+				.loginPage("/login")
+				.usernameParameter("username")
+				.passwordParameter("password")
+				.successHandler(authenticationSuccessHandler)
+				.permitAll()
+				.and()
+				.logout()
+				.permitAll();
 	}
 
 	@Autowired

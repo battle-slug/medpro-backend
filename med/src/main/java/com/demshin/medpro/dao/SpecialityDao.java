@@ -14,4 +14,5 @@ public interface SpecialityDao {
 	public Speciality findSpeciality(Long id);
 
 	public List<Speciality> getAllSpecialities();
+
 }

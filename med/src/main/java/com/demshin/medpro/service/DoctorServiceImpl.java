@@ -13,6 +13,7 @@ import com.demshin.medpro.dao.DoctorDao;
 import com.demshin.medpro.dao.SpecialityDescriptionDao;
 import com.demshin.medpro.dto.Results;
 import com.demshin.medpro.entities.Doctor;
+import com.demshin.medpro.entities.DoctorName;
 import com.demshin.medpro.entities.SpecialityDescription;
 import com.demshin.medpro.util.Constants;
 
@@ -43,6 +44,12 @@ public class DoctorServiceImpl implements DoctorService {
 	@Override
 	public Doctor get(Long id) {
 		Doctor doctor = (Doctor) dao.find(id);
+		return doctor;
+	}
+	
+	@Override
+	public Doctor get(Long doctor_id, Long doctorprofile_id) {
+		Doctor doctor = dao.find(doctor_id, doctorprofile_id);
 		return doctor;
 	}
 
@@ -78,15 +85,22 @@ public class DoctorServiceImpl implements DoctorService {
 		}
 		if (speciality.matches("[0-9]+")) {
 			speciality_id = Long.parseLong(speciality);
+			params.put(Constants.PARAM_SPECIALITY_ID, speciality_id);
 			specialityDesc = specDescDao.getBySpecialityId(speciality_id);
 		}
 		if (region.matches("[0-9]+")) {
 			region_id = Long.parseLong(region);
+			params.put(Constants.PARAM_REGION_ID, region_id);
 		}
-		List<Doctor> doctors = dao.getListBySpecialityAndRegion(params, speciality_id, region_id, pageSize, pageNumber,
-				order);
+		
+		params.put(Constants.PARAM_PAGE_NUMBER, pageNumber);
+		params.put(Constants.PARAM_PAGE_SIZE, Constants.PAGE_SIZE);
+		params.put(Constants.PARAM_ORDER_BY, order);
+		Map paramsForCount = new HashMap<String, Object>(params);
+		
+		List<Doctor> doctors = dao.getListBySpecialityRegion(params);
 		long count = 0L;
-		count = dao.countBySpecialityAndRegion(params, speciality_id, region_id);
+		count = dao.countBySpecialityAndRegion(paramsForCount);
 
 		// if (order.equals("price")) {
 		// Comparator<Doctor> byPrice = (p, o) ->
@@ -175,6 +189,39 @@ public class DoctorServiceImpl implements DoctorService {
 		}
 		return new ArrayList<Doctor>();
 	}
+	
+	@Override
+	public List<Doctor> getListForClinic(String clinic, String speciality, String kids, String home, int pageSize,
+			int pageNumber, String state, String order, String doctor_id) {
+		Long speciality_id = null;
+		Long clinic_id = null;
+		Map params = new HashMap<String, Object>();
+		
+		if (!doctor_id.equals(Constants.ALL)) {
+			params.put(Constants.PARAM_DOCTOR_ID, Long.parseLong(doctor_id));
+		}
+		
+		if (!kids.equals(Constants.ALL)) {
+			params.put(Constants.PARAM_KIDS, Boolean.parseBoolean(kids));
+		}
+		if (!home.equals(Constants.ALL)) {
+			params.put(Constants.PARAM_HOME, Boolean.parseBoolean(home));
+		}
+		if (speciality.matches("[0-9]+")) {
+			speciality_id = Long.parseLong(speciality);
+			params.put(Constants.PARAM_SPECIALITY_ID, speciality_id);
+		}
+		if (clinic.matches("[0-9]+")) {
+			clinic_id = Long.parseLong(clinic);
+			params.put(Constants.PARAM_CLINIC_ID, clinic_id);
+		}
+		params.put(Constants.PARAM_PAGE_NUMBER, pageNumber);
+		params.put(Constants.PARAM_PAGE_SIZE, Constants.PAGE_SIZE);
+		params.put(Constants.PARAM_STATE, state);
+		params.put(Constants.PARAM_ORDER_BY, order);
+		
+		return dao.getListByClinic(params);
+	}
 
 	@Override
 	public List<Doctor> getListByClinicAndSpeciality(Long clinic_id, Long speciality_id) {
@@ -184,6 +231,11 @@ public class DoctorServiceImpl implements DoctorService {
 			return getListByClinicAndSpeciality(clinic_id.toString(), null);
 		}
 		return new ArrayList<Doctor>();
+	}
+
+	public List<DoctorName> getNamesByInput(String input) {
+		return dao.getNamesByInput(input);
+
 	}
 
 }

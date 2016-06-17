@@ -38,7 +38,19 @@ public class Review {
 
 	@Column(name = "author_email")
 	private String authorEmail;
-	
+
+	@ManyToOne
+	private DoctorProfile doctorProfile;
+
+	@ManyToOne
+	private Clinic clinic;
+
+	@Column(name = "doctorProfile_doctorprofile_id", insertable = false, updatable = false)
+	private Long doctorProfileId;
+
+	@Column(name = "clinic_clinic_id", insertable = false, updatable = false)
+	private Long clinicId;
+
 	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "patient_id")
 	private Patient patient;
@@ -118,6 +130,38 @@ public class Review {
 
 	public void setPatient(Patient patient) {
 		this.patient = patient;
+	}
+
+	public DoctorProfile getDoctorProfile() {
+		return doctorProfile;
+	}
+
+	public void setDoctorProfile(DoctorProfile doctorProfile) {
+		this.doctorProfile = doctorProfile;
+	}
+
+	public Clinic getClinic() {
+		return clinic;
+	}
+
+	public void setClinic(Clinic clinic) {
+		this.clinic = clinic;
+	}
+
+	public Long getDoctorProfileId() {
+		return doctorProfileId;
+	}
+
+	public void setDoctorProfileId(Long doctorProfileId) {
+		this.doctorProfileId = doctorProfileId;
+	}
+
+	public Long getClinicId() {
+		return clinicId;
+	}
+
+	public void setClinicId(Long clinicId) {
+		this.clinicId = clinicId;
 	}
 
 }

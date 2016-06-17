@@ -1,7 +1,10 @@
 package com.demshin.medpro.entities;
 
 import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.LinkedList;
 import java.util.List;
+import java.util.Set;
 
 import javax.persistence.CascadeType;
 import javax.persistence.Column;
@@ -14,10 +17,14 @@ import javax.persistence.JoinColumn;
 import javax.persistence.OneToMany;
 import javax.persistence.OrderBy;
 import javax.persistence.Table;
+import javax.persistence.Transient;
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 
 @Entity
 @Table(name = "day")
-public class Day {
+public class Day implements Comparable<Day> {
 	@Id
 	@Column(name = "day_id")
 	@GeneratedValue(strategy = GenerationType.AUTO)
@@ -26,9 +33,14 @@ public class Day {
 	@Column(name = "daynumber")
 	private int dayNumber;
 
-	@OneToMany(fetch=FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval=true)
-	@JoinColumn(name="day_id")
+	@OneToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval = true)
+	@JoinColumn(name = "day_id")
 	@OrderBy("start ASC")
+	private Set<Interval> intervals = new HashSet<Interval>();
+
+	@Transient
+	@JsonSerialize
+	@JsonDeserialize
 	private List<Span> spans = new ArrayList<Span>();
 
 	public Day() {
@@ -52,13 +64,7 @@ public class Day {
 		this.dayNumber = dayNumber;
 	}
 
-	public List<Span> getSpans() {
-		return spans;
-	}
 
-	public void setSpans(List<Span> spans) {
-		this.spans = spans;
-	}
 
 	@Override
 	public int hashCode() {
@@ -66,10 +72,9 @@ public class Day {
 		int result = 1;
 		result = prime * result + dayNumber;
 		result = prime * result + ((day_id == null) ? 0 : day_id.hashCode());
-		result = prime * result + ((spans == null) ? 0 : spans.hashCode());
+		result = prime * result + ((intervals == null) ? 0 : intervals.hashCode());
 		return result;
 	}
-	
 
 	@Override
 	public boolean equals(Object obj) {
@@ -87,11 +92,41 @@ public class Day {
 				return false;
 		} else if (!day_id.equals(other.day_id))
 			return false;
-		if (spans == null) {
-			if (other.spans != null)
+		if (intervals == null) {
+			if (other.intervals != null)
 				return false;
-		} else if (!spans.equals(other.spans))
+		} else if (!intervals.equals(other.intervals))
 			return false;
 		return true;
 	}
+
+	public List<Span> getSpans() {
+		return spans;
+	}
+
+	public void setSpans(List<Span> spans) {
+		this.spans = spans;
+	}
+
+	@Override
+	public int compareTo(Day other) {
+		if (dayNumber < other.getDayNumber()) {
+			return -1;
+		} else if (dayNumber > other.getDayNumber()) {
+			return 1;
+		} else {
+			return 0;
+		}
+	}
+
+	public List<Interval> getIntervals() {
+		List<Interval> intervalsList = new LinkedList<Interval>();
+		intervalsList.addAll(this.intervals);
+		return intervalsList;
+	}
+
+	public void setIntervals(List<Interval> intervals) {
+		this.intervals = new HashSet<Interval>(intervals);
+	}
+
 }
