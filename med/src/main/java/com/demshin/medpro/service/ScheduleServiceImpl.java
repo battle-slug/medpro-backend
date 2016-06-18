@@ -272,7 +272,14 @@ public class ScheduleServiceImpl implements ScheduleService {
 				}
 			}
 		}
+		sortSpans(month);
 		return month;
+	}
+	
+	private void sortSpans(Day[] month) {
+		for (int i = 0; i< month.length; i++) {
+			month[i].getSpans().sort(null);
+		}
 	}
 
 	private void removeBusy(Day[] month, String doctor_id, String clinic_id, int monthNumber, int year) {

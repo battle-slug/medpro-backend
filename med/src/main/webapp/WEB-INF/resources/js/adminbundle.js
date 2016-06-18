@@ -274,6 +274,15 @@
 	        courses: "",
 	        education: "",
 	        services: "",
+	        "schedule": {
+	            "schedule_id": null,
+	            "clinic": null,
+	            "doctor": null,
+	            "created": null,
+	            "startingFrom": null,
+	            "validity": null,
+	            "days": []
+	        },
 	        startedWorking: "",
 	        description: "",
 	        price: "",
@@ -27759,14 +27768,15 @@
 
 	    fillSpans: function fillSpans(start, end) {
 	        var spans = [];
-	        var start = moment(start, 'hh:mm');
-	        var end = moment(end, 'hh:mm');
+	        var start = moment(start, 'HH:mm');
+	        var end = moment(end, 'HH:mm');
 	        while (!start.isAfter(end)) {
 	            var spanEnd = moment(start).add(this.state.interval, 'minutes');
 	            if (!spanEnd.isAfter(end)) {
 	                var span = {
-	                    start: start.format('hh:mm'),
-	                    end: spanEnd.format('hh:mm')
+	                    start: start.format('HH:mm'),
+	                    end: spanEnd.format('HH:mm'),
+	                    text: start.format('HH:mm') + '-' + spanEnd.format('HH:mm')
 	                };
 	                spans.push(span);
 	            }
@@ -28066,10 +28076,10 @@
 	        };
 	    },
 
-	    getData: function getData(month, year) {
+	    getData: function getData(schedule, month, year) {
 	        console.log(month, year);
-	        var el = document.getElementById("spinner");
-	        el.classList.remove("invisible");
+	        //var el = document.getElementById("spinner");
+	        //el.classList.remove("invisible");
 	        var tokenValue = $("meta[name='_csrf']").attr("content");
 	        $.ajax({
 	            url: "/api/getProspectSchedule?month=" + month + "&year=" + year,
@@ -28080,15 +28090,15 @@
 	                'X-CSRF-TOKEN': tokenValue
 	            },
 	            type: 'POST',
-	            data: JSON.stringify(this.props.doctorData.schedule),
+	            data: JSON.stringify(schedule),
 	            cache: false,
 	            success: (function (data) {
-	                el.classList.add("invisible");
-	                console.log(data);
+	                //el.classList.add("invisible");
+	                console.log("Received new schedule from the server", data);
 	                this.setState({ schedule: data });
 	            }).bind(this),
 	            error: (function (xhr, status, err) {
-	                el.classList.add("invisible");
+	                //el.classList.add("invisible");
 	                //for (var key in err) {
 	                var node = document.createElement("LI");
 	                var textnode = document.createTextNode("Error getting schedule");
@@ -28106,36 +28116,42 @@
 	    computeScheduleOnServer: function computeScheduleOnServer(month, year) {},
 
 	    componentWillReceiveProps: function componentWillReceiveProps(nextProps) {
-	        if (nextProps.clinic_id != null && nextProps.clinic_id != this.props.clinic_id) {
-	            this.getData(nextProps.clinic_id, nextProps.doctor_id, this.state.month.month(), this.state.month.year());
-	        }
-	        if (nextProps.clinic_id != this.props.clinic_id) {
-	            this.setState({
-	                hours: []
-	            });
+	        console.log("componentWillReceiveProps");
+	        var prevSchedule = JSON.parse(JSON.stringify(this.props.doctorData.schedule));
+	        console.log("prevSchedule", prevSchedule);
+	        var nextSchedule = JSON.parse(JSON.stringify(nextProps.doctorData.schedule));
+	        console.log("nextSchedule", nextSchedule);
+	        if (prevSchedule != nextSchedule) {
+	            console.log("prevSchedule != nextSchedule");
+	            this.getData(nextProps.doctorData.schedule, this.state.month.month(), this.state.month.year());
 	        }
 	    },
 
 	    previous: function previous() {
 	        var month = this.state.month.add(-1, "M");
-	        this.getData(this.props.clinic_id, this.props.doctor_id, month.month(), month.year());
+	        this.getData(this.props.doctorData.schedule, month.month(), month.year());
 	        this.setState({ month: month, hours: [] });
 	    },
 
 	    next: function next() {
 	        var month = this.state.month.add(1, "M");
-	        this.getData(this.props.clinic_id, this.props.doctor_id, month.month(), month.year());
+	        this.getData(this.props.doctorData.schedule, month.month(), month.year());
 	        this.setState({ month: month, hours: [] });
 	    },
 
 	    select: function select(day) {
+	        console.log("select day ", day);
 	        this.setState({ month: day.date, selected: day.date, hours: day.hours });
+	    },
+
+	    selectDate: function selectDate(dateTime, endTime) {
+	        this.setState({ dateTime: dateTime, endTime: endTime });
 	    },
 
 	    selectHours: function selectHours(hour) {
 	        var selectedDate = moment(this.state.selected.format("YYYY-MM-DD") + '-' + hour.start, "YYYY-MM-DD-hh:mm");
 	        var endDate = moment(this.state.selected.format("YYYY-MM-DD") + '-' + hour.end, "YYYY-MM-DD-hh:mm");
-	        this.props.selectDate(selectedDate, endDate);
+	        this.selectDate(selectedDate, endDate);
 	        this.setState({ selectedHour: hour.start });
 	    },
 
@@ -28180,7 +28196,7 @@
 	                'Horário'
 	            ),
 	            React.createElement(Times, { selectHours: this.selectHours, day: this.state.selected, hours: this.state.hours,
-	                selectDate: this.props.selectDate,
+	                selectDate: this.selectDate,
 	                selectBusyHours: this.selectBusyHours, selected: this.state.selectedHour }),
 	            React.createElement(
 	                'div',
@@ -28282,18 +28298,17 @@
 
 	    render: function render() {
 	        var handleClick = this.props.selectHours;
-	        var handleBusy = this.props.selectBusyHours;
 	        var selected = this.props.selected;
 	        var hourNodes = this.props.hours.map(function (hour) {
 	            return React.createElement(
 	                'div',
 	                { key: hour.text, className: 'calendar-times__time' },
-	                React.createElement('div', { className: hour.busy ? "status busy" : hour.start === selected ? "status greenyellow" : "status",
-	                    onClick: hour.busy ? handleBusy.bind(null, hour) : handleClick.bind(null, hour) }),
+	                React.createElement('div', { className: hour.start === selected ? "status busy" : "status",
+	                    onClick: handleClick.bind(null, hour) }),
 	                React.createElement(
 	                    'div',
 	                    { className: 'period' },
-	                    '8.00-9.00'
+	                    hour.text
 	                )
 	            );
 	        });
@@ -28301,11 +28316,7 @@
 	        return React.createElement(
 	            'div',
 	            { className: 'calendar-times' },
-	            React.createElement(
-	                'div',
-	                { className: 'calendar-times block-1' },
-	                hourNodes
-	            )
+	            hourNodes
 	        );
 	    }
 	});

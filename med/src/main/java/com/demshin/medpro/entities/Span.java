@@ -13,7 +13,7 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 
 @Entity
 @Table(name = "span")
-public class Span {
+public class Span implements Comparable<Span> {
 	@Id
 	@GeneratedValue(strategy = GenerationType.AUTO)
 	@Column(name = "span_id")
@@ -80,5 +80,10 @@ public class Span {
 
 	public void setBusy(boolean busy) {
 		this.busy = busy;
+	}
+
+	@Override
+	public int compareTo(Span o) {
+		return this.start.compareTo(o.start);
 	}
 }
