@@ -106,11 +106,11 @@ public class DoctorProfileServiceImpl implements DoctorProfileService {
 			DoctorProfile doctorProfile = new DoctorProfile(doctorProfileDTO);
 			dao.save(doctorProfile);
 			Schedule schedule = doctorProfileDTO.getSchedule();
-			if (schedule != null && schedule.getDays().size() != 0) {
-				schedule.setClinic(clinic);
-				schedule.setDoctor(doctorBase);
-				scheduleService.save(schedule);
-			}
+
+			schedule.setClinic(clinic);
+			schedule.setDoctor(doctorBase);
+			scheduleService.save(schedule);
+
 			logger.info("Saving DoctorProfile with id {} successful", doctorProfile.getDoctorprofile_id());
 		} catch (Exception e) {
 			logger.error("Saving DoctorProfile with id {} failed because of exception {}",
@@ -150,6 +150,7 @@ public class DoctorProfileServiceImpl implements DoctorProfileService {
 		dto.setServices(doctorProfile.getServices());
 		dto.setStateName(doctorProfile.getState().getType());
 		dto.setClinic_id(clinic.getClinic_id());
+		dto.setVacations(doctorProfile.getVacations());
 		List<Schedule> schedules = scheduleService.getAllByDoctorAndClinic(
 				doctorProfile.getDoctorBase().getDoctor_id().toString(), clinic.getClinic_id().toString());
 		if (schedules.size() > 0) {
@@ -212,13 +213,12 @@ public class DoctorProfileServiceImpl implements DoctorProfileService {
 			doctorProfileDTO.setSpecialitiesInString(getSpecialitiesString(doctorProfileDTO.getSpecialities()));
 			DoctorProfile doctorProfile = new DoctorProfile(doctorProfileDTO);
 			doctorProfile = dao.save(doctorProfile);
-			Doctor result = doctorService.get(doctorBase.getDoctor_id(), doctorProfile.getDoctorprofile_id());
 			Schedule schedule = doctorProfileDTO.getSchedule();
-			if (schedule != null && schedule.getDays().size() != 0) {
-				schedule.setClinic(clinic);
-				schedule.setDoctor(doctorBase);
-				scheduleService.save(schedule);
-			}
+			schedule.setClinic(clinic);
+			schedule.setDoctor(doctorBase);
+			scheduleService.save(schedule);
+			Doctor result = doctorService.get(doctorBase.getDoctor_id(), doctorProfile.getDoctorprofile_id());
+
 			logger.info("Saving DoctorProfile with id {} successful", doctorProfile.getDoctorprofile_id());
 			return result;
 		} catch (Exception e) {

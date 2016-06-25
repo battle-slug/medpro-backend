@@ -17,7 +17,7 @@ import javax.persistence.Table;
 
 @Entity
 @Table(name = "dayinterval")
-public class Interval {
+public class Interval implements Comparable<Interval> {
 	@Id
 	@GeneratedValue(strategy = GenerationType.AUTO)
 	@Column(name = "dayinterval_id")
@@ -109,5 +109,10 @@ public class Interval {
 
 	public void setDoctorprofile_id(Long doctorprofile_id) {
 		this.doctorprofile_id = doctorprofile_id;
+	}
+
+	@Override
+	public int compareTo(Interval o) {
+		return this.start.compareTo(o.start);
 	}
 }

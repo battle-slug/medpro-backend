@@ -15,7 +15,7 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.demshin.medpro.dao.UserDao;
-import com.demshin.medpro.dto.ClinicUserRegistrationDTO;
+import com.demshin.medpro.dto.ClinicUserDTO;
 import com.demshin.medpro.entities.Clinic;
 import com.demshin.medpro.entities.State;
 import com.demshin.medpro.entities.User;
@@ -93,7 +93,7 @@ public class UserServiceImpl implements UserService {
 	}
 
 	@Override
-	public void create(ClinicUserRegistrationDTO clinReg) throws IllegalDataException {
+	public void create(ClinicUserDTO clinReg) throws IllegalDataException {
 		logger.debug("Creating new user");
 		Clinic clinic = clinReg.getClinic();
 		User user = clinReg.getUser();
@@ -134,6 +134,12 @@ public class UserServiceImpl implements UserService {
 		profiles.add(profile);
 		user.setUserProfiles(profiles);
 		dao.create(user);
+	}
+
+	@Override
+	public User findByClinicId(Long clinic_id) {
+		User user = dao.getByClinicId(clinic_id);
+		return user;
 	}
 
 }

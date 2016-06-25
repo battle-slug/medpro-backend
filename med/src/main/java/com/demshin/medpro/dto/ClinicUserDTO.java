@@ -3,7 +3,7 @@ package com.demshin.medpro.dto;
 import com.demshin.medpro.entities.Clinic;
 import com.demshin.medpro.entities.User;
 
-public class ClinicUserRegistrationDTO {
+public class ClinicUserDTO {
 	Clinic clinic;
 	User user;
 	String obcervacoes;
@@ -41,7 +41,7 @@ public class ClinicUserRegistrationDTO {
 		this.recaptchaResponse = recaptchaResponse;
 	}
 
-	public ClinicUserRegistrationDTO() {
+	public ClinicUserDTO() {
 		super();
 		// TODO Auto-generated constructor stub
 	}

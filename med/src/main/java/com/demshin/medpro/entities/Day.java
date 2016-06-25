@@ -36,12 +36,12 @@ public class Day implements Comparable<Day> {
 	@OneToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval = true)
 	@JoinColumn(name = "day_id")
 	@OrderBy("start ASC")
-	private Set<Interval> intervals = new HashSet<Interval>();
+	private Set<Interval> intervals = new HashSet<>();
 
 	@Transient
 	@JsonSerialize
 	@JsonDeserialize
-	private List<Span> spans = new ArrayList<Span>();
+	private List<Span> spans = new ArrayList<>();
 
 	public Day() {
 		super();

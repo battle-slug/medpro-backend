@@ -2,6 +2,7 @@ package com.demshin.medpro.service;
 
 import java.util.List;
 
+import com.demshin.medpro.dto.ClinicUserDTO;
 import com.demshin.medpro.dto.Results;
 import com.demshin.medpro.entities.Clinic;
 import com.demshin.medpro.entities.ClinicRegistration;
@@ -20,5 +21,7 @@ public interface ClinicService {
 			String order);
 
 	public List<Clinic> getAlike(Clinic clinic);
+
+	public ClinicUserDTO getClinicUser(Long clinic_id);
 
 }

@@ -17,6 +17,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.demshin.medpro.dao.ScheduleDao;
+import com.demshin.medpro.dto.ScheduleVacationsDTO;
 import com.demshin.medpro.entities.Appointment;
 import com.demshin.medpro.entities.Day;
 import com.demshin.medpro.entities.Interval;
@@ -64,9 +65,10 @@ public class ScheduleServiceImpl implements ScheduleService {
 	 * @return List of days with computed spans
 	 */
 	@Override
-	public List<Day> getMonthSchedule(Schedule scheduleTemplate, int monthNumber, int year) {
+	public List<Day> getMonthSchedule(ScheduleVacationsDTO dto, int monthNumber, int year) {
 		monthNumber++;
-		Day[] month = computeMonthSchedule(scheduleTemplate, monthNumber, year);
+		Day[] month = computeMonthSchedule(dto.getSchedule(), monthNumber, year);
+		addVacations(month, monthNumber, year, dto.getVacations());
 		return Arrays.asList(month);
 	}
 
@@ -95,7 +97,9 @@ public class ScheduleServiceImpl implements ScheduleService {
 		// removing already busy spans
 		removeBusy(month, doctor_id, clinic_id, monthNumber, year);
 		// adding vacations by deleting schedule for vacation days
-		addVacations(month, firstDateOfMonth, lastDateOfMonth, doctor_id, clinic_id);
+		List<Vacation> vacations = vacationService.getAllByDoctorAndClinic(doctor_id, clinic_id,
+				firstDateOfMonth.toDate(), lastDateOfMonth.toDate());
+		addVacations(month, monthNumber, year, vacations);
 		return Arrays.asList(month);
 	}
 
@@ -275,9 +279,9 @@ public class ScheduleServiceImpl implements ScheduleService {
 		sortSpans(month);
 		return month;
 	}
-	
+
 	private void sortSpans(Day[] month) {
-		for (int i = 0; i< month.length; i++) {
+		for (int i = 0; i < month.length; i++) {
 			month[i].getSpans().sort(null);
 		}
 	}
@@ -303,10 +307,11 @@ public class ScheduleServiceImpl implements ScheduleService {
 		}
 	}
 
-	private void addVacations(Day[] month, DateTime firstDateOfMonth, DateTime lastDateOfMonth, String doctor_id,
-			String clinic_id) {
-		List<Vacation> vacations = vacationService.getAllByDoctorAndClinic(doctor_id, clinic_id,
-				firstDateOfMonth.toDate(), lastDateOfMonth.toDate());
+	private void addVacations(Day[] month, int monthNumber, int year, List<Vacation> vacations) {
+		DateTime firstDateOfMonth = new DateTime(year, monthNumber, 1, 0, 0, 0, 000);
+		// get first and last days of month
+		int daysOfMonth = daysOfMonth(year, monthNumber);
+		DateTime lastDateOfMonth = new DateTime(year, monthNumber, daysOfMonth, 0, 0, 0, 000);
 		for (Vacation vacation : vacations) {
 			DateTime start = new DateTime(vacation.getStartingdate());
 			DateTime end = new DateTime(vacation.getEndingdate());

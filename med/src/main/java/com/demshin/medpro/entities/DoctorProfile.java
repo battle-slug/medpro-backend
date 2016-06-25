@@ -1,8 +1,10 @@
 package com.demshin.medpro.entities;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 import javax.persistence.CascadeType;
@@ -18,6 +20,7 @@ import javax.persistence.ManyToMany;
 import javax.persistence.ManyToOne;
 import javax.persistence.OneToMany;
 import javax.persistence.OneToOne;
+import javax.persistence.OrderBy;
 import javax.persistence.Table;
 import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
@@ -53,7 +56,7 @@ public class DoctorProfile {
 
 	@Column(name = "description")
 	private String description;
-	
+
 	@Column(name = "education")
 	private String education;
 
@@ -80,6 +83,11 @@ public class DoctorProfile {
 	@Column(name = "created", columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP", insertable = false, updatable = false)
 	@Temporal(TemporalType.TIMESTAMP)
 	private Date created;
+
+	@OneToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval=true)
+	@JoinColumn(name = "doctorprofile_id")
+	@OrderBy("startingdate ASC")
+	private List<Vacation> vacations = new ArrayList<>();
 
 	@ManyToOne
 	private DoctorBase doctorBase;
@@ -270,25 +278,33 @@ public class DoctorProfile {
 	public DoctorProfile(DoctorProfileDTO doctorProfileDTO) {
 		this.clinic = doctorProfileDTO.getClinic();
 		this.doctorBase = doctorProfileDTO.getDoctorBase();
-		this.courses=doctorProfileDTO.getCourses();
+		this.courses = doctorProfileDTO.getCourses();
 		this.created = doctorProfileDTO.getCreated();
 		this.description = doctorProfileDTO.getDescription();
 		this.doctorprofile_id = doctorProfileDTO.getDoctorprofile_id();
 		this.education = doctorProfileDTO.getEducation();
-		this.home=doctorProfileDTO.isHome();
-		this.image=doctorProfileDTO.getImage();
-		this.kids=doctorProfileDTO.isKids();
-		this.price=doctorProfileDTO.getPrice();
-		this.rating=doctorProfileDTO.getRating();
-		this.reviewsNumber=doctorProfileDTO.getReviewsNumber();
-		this.services=doctorProfileDTO.getServices();
-		this.startedWorking=doctorProfileDTO.getStartedWorking();
-		this.specialities=doctorProfileDTO.getSpecialities();
-		this.specialitiesInString=doctorProfileDTO.getSpecialitiesInString();
-		this.region=clinic.getRegions();
-		this.reviews=doctorProfileDTO.getReviews();
-		this.state=doctorProfileDTO.getState();
+		this.home = doctorProfileDTO.isHome();
+		this.image = doctorProfileDTO.getImage();
+		this.kids = doctorProfileDTO.isKids();
+		this.price = doctorProfileDTO.getPrice();
+		this.rating = doctorProfileDTO.getRating();
+		this.reviewsNumber = doctorProfileDTO.getReviewsNumber();
+		this.services = doctorProfileDTO.getServices();
+		this.startedWorking = doctorProfileDTO.getStartedWorking();
+		this.specialities = doctorProfileDTO.getSpecialities();
+		this.specialitiesInString = doctorProfileDTO.getSpecialitiesInString();
+		this.region = clinic.getRegions();
+		this.reviews = doctorProfileDTO.getReviews();
+		this.state = doctorProfileDTO.getState();
+		this.vacations=doctorProfileDTO.getVacations();
 	}
 
+	public List<Vacation> getVacations() {
+		return vacations;
+	}
+
+	public void setVacations(List<Vacation> vacations) {
+		this.vacations = vacations;
+	}
 
 }

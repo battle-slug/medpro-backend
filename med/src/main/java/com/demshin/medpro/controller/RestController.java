@@ -22,7 +22,7 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 
-import com.demshin.medpro.dto.ClinicUserRegistrationDTO;
+import com.demshin.medpro.dto.ClinicUserDTO;
 import com.demshin.medpro.dto.DoctorSchedule;
 import com.demshin.medpro.dto.RestResponse;
 import com.demshin.medpro.dto.Results;
@@ -263,7 +263,7 @@ public class RestController {
 	@RequestMapping(value = "/api/register", method = RequestMethod.POST, consumes = {
 			"application/json" }, produces = { "application/json" })
 	public ResponseEntity register(HttpServletRequest request, HttpServletResponse response,
-			@RequestBody ClinicUserRegistrationDTO clinicReg) {
+			@RequestBody ClinicUserDTO clinicReg) {
 		if (clinicReg != null && clinicReg.getClinic() != null && clinicReg.getUser() != null) {
 			try {
 				logger.info("Creation of new clinic requested {} with login {}",

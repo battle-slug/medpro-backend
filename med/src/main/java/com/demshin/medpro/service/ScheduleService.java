@@ -2,6 +2,7 @@ package com.demshin.medpro.service;
 
 import java.util.List;
 
+import com.demshin.medpro.dto.ScheduleVacationsDTO;
 import com.demshin.medpro.entities.Day;
 import com.demshin.medpro.entities.Schedule;
 
@@ -14,6 +15,6 @@ public interface ScheduleService {
 
 	List<Day> getAllDoctorIntervals(String doctor_id);
 
-	List<Day> getMonthSchedule(Schedule scheduleActive, int monthNumber, int year);
+	List<Day> getMonthSchedule(ScheduleVacationsDTO dto, int monthNumber, int year);
 
 }

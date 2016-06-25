@@ -13,4 +13,6 @@ public interface ScheduleDao {
 	Schedule save(Schedule schedule);
 
 	List<Schedule> getAllDoctorSchedules(Long doctor_id);
+
+	Schedule update(Schedule schedule);
 }

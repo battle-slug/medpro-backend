@@ -51,8 +51,13 @@ public class ScheduleDaoImpl implements ScheduleDao {
 
 	@Override
 	public Schedule save(Schedule schedule) {
-		em.merge(schedule);
-		em.flush();
+		schedule = em.merge(schedule);
+		return schedule;
+	}
+	
+	@Override
+	public Schedule update(Schedule schedule) {
+		schedule = em.merge(schedule);
 		return schedule;
 	}
 

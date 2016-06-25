@@ -12,9 +12,11 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.demshin.medpro.dao.ClinicDao;
 import com.demshin.medpro.dao.SpecialityDescriptionDao;
+import com.demshin.medpro.dto.ClinicUserDTO;
 import com.demshin.medpro.dto.Results;
 import com.demshin.medpro.entities.Clinic;
 import com.demshin.medpro.entities.SpecialityDescription;
+import com.demshin.medpro.entities.User;
 import com.demshin.medpro.exception.IllegalDataException;
 import com.demshin.medpro.util.Constants;
 import com.demshin.medpro.validators.ClinicValidationService;
@@ -34,25 +36,29 @@ public class ClinicServiceImpl implements ClinicService {
 	@Autowired
 	SpecialityDescriptionDao specDescDao;
 
+	@Autowired
+	UserService userService;
+
 	@Override
 	public Clinic create(Clinic clinic) throws IllegalDataException {
-		logger.debug("Creating new clinic");
+		logger.info("Creating new clinic");
 		List<String> errors = validationService.validateCommercialName(clinic.getCommercial_name());
 		errors.addAll(validationService.validateEmail(clinic.getEmail()));
 		errors.addAll(validationService.validatePhone(clinic.getPhone()));
 		if (!errors.isEmpty()) {
-			logger.debug("Found errors during clinic validation: {}", errors.toArray());
+			logger.warn("Found errors during clinic validation: {}", errors.toArray());
 			IllegalDataException e = new IllegalDataException();
 			e.setCauses(errors);
 			throw e;
 		}
 		dao.create(clinic);
-		logger.debug("Created new clinic");
+		logger.info("Created new clinic with id {}", clinic.getClinic_id());
 		return clinic;
 	}
 
 	@Override
 	public Clinic get(Long id) {
+		logger.info("Fetching clinic with id {}", id);
 		return (Clinic) dao.find(id);
 	}
 
@@ -133,6 +139,22 @@ public class ClinicServiceImpl implements ClinicService {
 		Long region_id = clinic.getRegions().getRegion_id();
 		return (List<Clinic>) dao.getListBySpecialityAndRegion(params, speciality_id, region_id, 2, 1,
 				Constants.ORDER_BY_RATING);
+	}
+
+	@Override
+	public ClinicUserDTO getClinicUser(Long clinic_id) {
+		ClinicUserDTO clinicUser = new ClinicUserDTO();
+		logger.info("Fetching user for clinic_id {}", clinic_id);
+		User user = userService.findByClinicId(clinic_id);
+		logger.info("Fetching clinic for clinic_id {}", clinic_id);
+		Clinic clinic = (Clinic) dao.find(clinic_id);
+		User tempUser = new User();
+		tempUser.setEmail(user.getEmail());
+		tempUser.setUser_id(user.getUser_id());
+		clinicUser.setClinic(clinic);
+		clinicUser.setUser(tempUser);
+		logger.info("Returning ClinicUserDTO for clinic_id {}", clinic_id);
+		return clinicUser;
 	}
 
 }

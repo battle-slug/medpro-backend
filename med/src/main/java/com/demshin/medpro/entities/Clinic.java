@@ -145,7 +145,7 @@ public class Clinic implements Serializable{
 
 	@JoinTable(name = "insurance_company_clinic", joinColumns = @JoinColumn(name = "clinic_id") , inverseJoinColumns = @JoinColumn(name = "company_id") )
 	@ManyToMany(fetch = FetchType.LAZY)
-	private List<InsuranceCompany> insuranceCompanies;
+	private Set<InsuranceCompany> insuranceCompanies;
 
 	public Long getClinic_id() {
 		return clinic_id;
@@ -299,13 +299,7 @@ public class Clinic implements Serializable{
 		this.specialities = specialities;
 	}
 
-	public List<InsuranceCompany> getInsuranceCompanies() {
-		return insuranceCompanies;
-	}
 
-	public void setInsuranceCompanies(List<InsuranceCompany> insuranceCompanies) {
-		this.insuranceCompanies = insuranceCompanies;
-	}
 
 	public String getOfficial_name() {
 		return official_name;
@@ -405,6 +399,14 @@ public class Clinic implements Serializable{
 
 	public void setState(State state) {
 		this.state = state;
+	}
+
+	public Set<InsuranceCompany> getInsuranceCompanies() {
+		return insuranceCompanies;
+	}
+
+	public void setInsuranceCompanies(Set<InsuranceCompany> insuranceCompanies) {
+		this.insuranceCompanies = insuranceCompanies;
 	}
 
 }

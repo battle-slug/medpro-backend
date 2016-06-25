@@ -22,7 +22,9 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 
+import com.demshin.medpro.dto.ClinicUserDTO;
 import com.demshin.medpro.dto.DoctorProfileDTO;
+import com.demshin.medpro.dto.ScheduleVacationsDTO;
 import com.demshin.medpro.entities.Day;
 import com.demshin.medpro.entities.Doctor;
 import com.demshin.medpro.entities.DoctorName;
@@ -30,6 +32,7 @@ import com.demshin.medpro.entities.Schedule;
 import com.demshin.medpro.entities.Speciality;
 import com.demshin.medpro.entities.User;
 import com.demshin.medpro.exception.IllegalDataException;
+import com.demshin.medpro.service.ClinicService;
 import com.demshin.medpro.service.DoctorProfileService;
 import com.demshin.medpro.service.DoctorService;
 import com.demshin.medpro.service.ScheduleService;
@@ -60,6 +63,9 @@ public class ClinicAdminRestController {
 
 	@Autowired
 	ScheduleService scheduleService;
+
+	@Autowired
+	ClinicService clinicService;
 
 	/*
 	 * returns ordered list of clinic doctors filtered with parameters
@@ -215,27 +221,28 @@ public class ClinicAdminRestController {
 	@RequestMapping(value = "/api/getProspectSchedule", method = RequestMethod.POST, consumes = {
 			"application/json" }, produces = { "application/json" })
 	public ResponseEntity getProspectSchedule(HttpServletRequest request, HttpServletResponse response,
-			@RequestBody Schedule scheduleTemplate, @RequestParam(value = "month", defaultValue = "") String month,
+			@RequestBody ScheduleVacationsDTO scheduleVacationsDTO, @RequestParam(value = "month", defaultValue = "") String month,
 			@RequestParam(value = "year", defaultValue = "") String year) {
 		Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
 		if (principal instanceof UserDetails) {
 			logger.info("New prospect schedule requested for month {} year {}", month, year);
 			List<Day> monthSchedule = new ArrayList<Day>();
-//			try {
-				if (month.matches("[0-9]+") && year.matches("[0-9]+")) {
-					Integer monthNumber = Integer.parseInt(month);
-					Integer yearNumber = Integer.parseInt(year);
-					monthSchedule = scheduleService.getMonthSchedule(scheduleTemplate, monthNumber, yearNumber);
-					logger.info("Successfully computed schedule for month {} year {}", month, year);
-					return new ResponseEntity<>(monthSchedule, HttpStatus.OK);
-				}
-				else {
-					return new ResponseEntity<>(monthSchedule, HttpStatus.UNPROCESSABLE_ENTITY);
-				}
-//			} catch (IllegalDataException e) {
-//				logger.info("Unable to save Doctor by logged in user {}", username);
-//				return new ResponseEntity<>(e.getCauses(), HttpStatus.INTERNAL_SERVER_ERROR);
-//			}
+			// try {
+			if (month.matches("[0-9]+") && year.matches("[0-9]+")) {
+				Integer monthNumber = Integer.parseInt(month);
+				Integer yearNumber = Integer.parseInt(year);
+				monthSchedule = scheduleService.getMonthSchedule(scheduleVacationsDTO, monthNumber, yearNumber);
+				logger.info("Successfully computed schedule for month {} year {}", month, year);
+				return new ResponseEntity<>(monthSchedule, HttpStatus.OK);
+			} else {
+				return new ResponseEntity<>(monthSchedule, HttpStatus.UNPROCESSABLE_ENTITY);
+			}
+			// } catch (IllegalDataException e) {
+			// logger.info("Unable to save Doctor by logged in user {}",
+			// username);
+			// return new ResponseEntity<>(e.getCauses(),
+			// HttpStatus.INTERNAL_SERVER_ERROR);
+			// }
 		} else {
 			logger.warn("Principal is anonimous, not autorized");
 			return new ResponseEntity<>(HttpStatus.FORBIDDEN);
@@ -309,6 +316,23 @@ public class ClinicAdminRestController {
 			logger.info("Returning Doctor details for doctor profile with id {} requested by logged in user {}",
 					doctorProfile_id, username);
 			return new ResponseEntity<>(doctorDetails, HttpStatus.OK);
+		} else {
+			logger.warn("Principal is anonimous, not autorized");
+			return new ResponseEntity<>(HttpStatus.FORBIDDEN);
+		}
+	}
+
+	@ResponseBody
+	@RequestMapping(value = "/api/getMyInfo", method = RequestMethod.GET, produces = { "application/json" })
+	public ResponseEntity getMyInfo(HttpServletRequest request, HttpServletResponse response) {
+		Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+		if (principal instanceof UserDetails) {
+			String username = ((UserDetails) principal).getUsername();
+			Long clinic_id = ((User) principal).getClinic_id();
+			logger.info("Clinic id {} info details by logged in user {}", clinic_id, username);
+			ClinicUserDTO clinic = clinicService.getClinicUser(clinic_id);
+			logger.info("Returning clinic id {} info details by logged in user {}", clinic_id, username);
+			return new ResponseEntity<>(clinic, HttpStatus.OK);
 		} else {
 			logger.warn("Principal is anonimous, not autorized");
 			return new ResponseEntity<>(HttpStatus.FORBIDDEN);
