@@ -1,10 +1,10 @@
-package com.demshin.medpro.rules;
+package com.demshin.medpro.validation.rules;
 
 import org.apache.commons.validator.routines.EmailValidator;
 import org.springframework.stereotype.Component;
 
 @Component
-public class EmailFormatRule implements EmailRule {
+public class EmailRuleImpl implements EmailRule {
 
 	private final String MESSAGE = "Email should look like 'name@domain.zone' ";
 	private static final String EMAIL_REGEX = "^(.+)@(.+)$";

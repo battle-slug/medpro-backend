@@ -1,4 +1,4 @@
-package com.demshin.medpro.rules;
+package com.demshin.medpro.validation.rules;
 
 import org.springframework.stereotype.Component;
 

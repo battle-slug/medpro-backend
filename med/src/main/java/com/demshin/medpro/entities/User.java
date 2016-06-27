@@ -22,6 +22,7 @@ import javax.persistence.OneToOne;
 import javax.persistence.Table;
 import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
+import javax.persistence.Transient;
 
 import org.springframework.security.core.CredentialsContainer;
 import org.springframework.security.core.GrantedAuthority;
@@ -29,6 +30,8 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
 import com.demshin.medpro.util.StateType;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 
 import ch.qos.logback.classic.Logger;
 
@@ -48,6 +51,18 @@ public class User implements UserDetails, CredentialsContainer {
 	private String password;
 	@Column(name = "email")
 	private String email;
+	
+	@Transient
+	@JsonSerialize
+	@JsonDeserialize
+	private String currentPassword;
+	
+	@Transient
+	@JsonSerialize
+	@JsonDeserialize
+	private String newPassword;
+	
+	
 	@ManyToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
 	@JoinTable(name = "user_state", joinColumns = { @JoinColumn(name = "user_id") }, inverseJoinColumns = {
 			@JoinColumn(name = "state_id") })
@@ -233,6 +248,22 @@ public class User implements UserDetails, CredentialsContainer {
 	@Override
 	public void eraseCredentials() {
 		password = null;
+	}
+
+	public String getCurrentPassword() {
+		return currentPassword;
+	}
+
+	public void setCurrentPassword(String currentPassword) {
+		this.currentPassword = currentPassword;
+	}
+
+	public String getNewPassword() {
+		return newPassword;
+	}
+
+	public void setNewPassword(String newPassword) {
+		this.newPassword = newPassword;
 	}
 
 }

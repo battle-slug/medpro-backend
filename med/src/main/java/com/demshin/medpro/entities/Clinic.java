@@ -3,7 +3,6 @@ package com.demshin.medpro.entities;
 import java.io.Serializable;
 import java.util.Date;
 import java.util.HashSet;
-import java.util.List;
 import java.util.Set;
 
 import javax.persistence.CascadeType;
@@ -23,14 +22,13 @@ import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
 import javax.persistence.Transient;
 
-import com.demshin.medpro.util.StateType;
 import com.fasterxml.jackson.annotation.JsonIdentityInfo;
 import com.fasterxml.jackson.annotation.ObjectIdGenerators;
 
 @Entity
 @Table(name = "clinic")
 @JsonIdentityInfo(generator = ObjectIdGenerators.PropertyGenerator.class, property = "clinic_id")
-public class Clinic implements Serializable{
+public class Clinic implements Serializable {
 
 	// TODO make parent class for Clinic and Doctor
 
@@ -56,10 +54,10 @@ public class Clinic implements Serializable{
 	@Column(name = "image")
 	private String image;
 
-	@Column(name = "rating", columnDefinition="INT(2) default '0'")
+	@Column(name = "rating", columnDefinition = "INT(2) default '0'")
 	private int rating;
 
-	@Column(name = "reviewsnumber", columnDefinition="INT(12) default '0'")
+	@Column(name = "reviewsnumber", columnDefinition = "INT(12) default '0'")
 	private int reviewsNumber;
 
 	@Column(name = "map")
@@ -130,18 +128,10 @@ public class Clinic implements Serializable{
 	@ManyToMany(fetch = FetchType.LAZY)
 	private Set<Speciality> specialities;
 
-	@ManyToOne(fetch = FetchType.EAGER, cascade=CascadeType.PERSIST)
+	@ManyToOne(fetch = FetchType.EAGER, cascade = CascadeType.PERSIST)
 	@JoinTable(name = "clinic_state", joinColumns = { @JoinColumn(name = "clinic_id") }, inverseJoinColumns = {
 			@JoinColumn(name = "state_id") })
 	private State state = new State();
-
-	@OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true, mappedBy = "clinic")
-	private List<Price> prices;
-
-	// @OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL,
-	// orphanRemoval=true)
-	// @JoinColumn(name = "clinic_id")
-	// private List<Schedule> schedules;
 
 	@JoinTable(name = "insurance_company_clinic", joinColumns = @JoinColumn(name = "clinic_id") , inverseJoinColumns = @JoinColumn(name = "company_id") )
 	@ManyToMany(fetch = FetchType.LAZY)
@@ -235,14 +225,6 @@ public class Clinic implements Serializable{
 		this.network = network;
 	}
 
-	// public ClinicProfile getClinicProfile() {
-	// return clinicProfile;
-	// }
-	//
-	// public void setClinicProfile(ClinicProfile clinicProfile) {
-	// this.clinicProfile = clinicProfile;
-	// }
-
 	public Date getCreated() {
 		return created;
 	}
@@ -298,8 +280,6 @@ public class Clinic implements Serializable{
 	public void setSpecialities(Set<Speciality> specialities) {
 		this.specialities = specialities;
 	}
-
-
 
 	public String getOfficial_name() {
 		return official_name;

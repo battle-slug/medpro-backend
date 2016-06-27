@@ -24,4 +24,6 @@ public interface ClinicService {
 
 	public ClinicUserDTO getClinicUser(Long clinic_id);
 
+	Clinic saveClinicUser(ClinicUserDTO dto) throws IllegalDataException;
+
 }

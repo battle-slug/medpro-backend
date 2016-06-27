@@ -338,5 +338,28 @@ public class ClinicAdminRestController {
 			return new ResponseEntity<>(HttpStatus.FORBIDDEN);
 		}
 	}
+	
+	@ResponseBody
+	@RequestMapping(value = "/api/saveMyInfo", method = RequestMethod.POST, consumes = {
+			"application/json" }, produces = { "application/json" })
+	public ResponseEntity saveClinicUser(HttpServletRequest request, HttpServletResponse response,
+			@RequestBody ClinicUserDTO clinicUserDTO) {
+		Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+		if (principal instanceof UserDetails) {
+			String username = ((UserDetails) principal).getUsername();
+			logger.info("Clinic saving requested by logged in user {}", username);
+			try {
+				clinicService.saveClinicUser(clinicUserDTO);
+			} catch (IllegalDataException e) {
+				logger.info("Unable to save Clinic by logged in user {}", username);
+				return new ResponseEntity<>(e.getCauses(), HttpStatus.UNPROCESSABLE_ENTITY);
+			}
+			logger.info("Successfully saved Clinic by logged in user {}", username);
+			return new ResponseEntity<>(Arrays.asList("Saved successfully"), HttpStatus.OK);
+		} else {
+			logger.warn("Principal is anonimous, not autorized");
+			return new ResponseEntity<>(HttpStatus.FORBIDDEN);
+		}
+	}
 
 }

@@ -1,5 +1,6 @@
 package com.demshin.medpro.service;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -7,6 +8,7 @@ import java.util.Map;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -14,12 +16,13 @@ import com.demshin.medpro.dao.ClinicDao;
 import com.demshin.medpro.dao.SpecialityDescriptionDao;
 import com.demshin.medpro.dto.ClinicUserDTO;
 import com.demshin.medpro.dto.Results;
+import com.demshin.medpro.dto.UserDTO;
 import com.demshin.medpro.entities.Clinic;
 import com.demshin.medpro.entities.SpecialityDescription;
 import com.demshin.medpro.entities.User;
 import com.demshin.medpro.exception.IllegalDataException;
 import com.demshin.medpro.util.Constants;
-import com.demshin.medpro.validators.ClinicValidationService;
+import com.demshin.medpro.validation.ValidationService;
 
 @Service
 @Transactional
@@ -28,7 +31,7 @@ public class ClinicServiceImpl implements ClinicService {
 	private static final Logger logger = LoggerFactory.getLogger(ClinicServiceImpl.class);
 
 	@Autowired
-	ClinicValidationService validationService;
+	ValidationService validationService;
 
 	@Autowired
 	ClinicDao dao;
@@ -39,12 +42,12 @@ public class ClinicServiceImpl implements ClinicService {
 	@Autowired
 	UserService userService;
 
+	private BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
+	
 	@Override
 	public Clinic create(Clinic clinic) throws IllegalDataException {
 		logger.info("Creating new clinic");
-		List<String> errors = validationService.validateCommercialName(clinic.getCommercial_name());
-		errors.addAll(validationService.validateEmail(clinic.getEmail()));
-		errors.addAll(validationService.validatePhone(clinic.getPhone()));
+		List<String> errors = validateClinicFields(clinic);
 		if (!errors.isEmpty()) {
 			logger.warn("Found errors during clinic validation: {}", errors.toArray());
 			IllegalDataException e = new IllegalDataException();
@@ -148,13 +151,91 @@ public class ClinicServiceImpl implements ClinicService {
 		User user = userService.findByClinicId(clinic_id);
 		logger.info("Fetching clinic for clinic_id {}", clinic_id);
 		Clinic clinic = (Clinic) dao.find(clinic_id);
-		User tempUser = new User();
+		UserDTO tempUser = new UserDTO();
 		tempUser.setEmail(user.getEmail());
 		tempUser.setUser_id(user.getUser_id());
 		clinicUser.setClinic(clinic);
 		clinicUser.setUser(tempUser);
 		logger.info("Returning ClinicUserDTO for clinic_id {}", clinic_id);
 		return clinicUser;
+	}
+
+	private List<String> validateClinicFields(Clinic clinic) {
+		logger.info("Validating clinic with the id {}", clinic.getClinic_id());
+		List<String> errors = new ArrayList<>();
+		errors.addAll(validationService.validateNotEmptyField(clinic.getCommercial_name()));
+		errors.addAll(validationService.validateNotEmptyField(clinic.getAddress()));
+		errors.addAll(validationService.validateNif(clinic.getNif()));
+		errors.addAll(validationService.validateNotEmptyField(clinic.getSchedule()));
+		errors.addAll(validationService.validateEmail(clinic.getEmail()));
+		errors.addAll(validationService.validatePhone(clinic.getPhone()));
+		logger.info("Returning errors list size {} after validating clinic with the id {}", errors.size(),
+				clinic.getClinic_id());
+		return errors;
+	}
+
+	private List<String> validateUserFields(UserDTO userDTO, User currentUser) {
+		List<String> errors = new ArrayList<>();
+		Long user_id = userDTO.getUser_id();
+		boolean userChanged = false;
+		if (user_id == null) {
+			logger.info("Validating new user");
+			errors.addAll(validationService.validateEmail(userDTO.getEmail()));
+			errors.addAll(validationService.validatePassword(userDTO.getPasswordNew()));
+			logger.info("Returning errors list size {} after validating new user", errors.size());
+		} else {
+			logger.info("Validating user with the id {}", user_id);
+			if (!currentUser.getEmail().equals(userDTO.getEmail())) {
+				userChanged = true;
+				errors.addAll(validationService.validateEmail(userDTO.getEmail()));
+			}
+			if (userDTO.getPasswordNew() != null && !"".equals(userDTO.getPasswordNew())) {
+				userChanged = true;
+				errors.addAll(validationService.validatePassword(userDTO.getPasswordNew()));
+			}
+			if (userChanged) {
+				String enteredPassword = userDTO.getCurrentPassword();
+				if (enteredPassword == null || "".equals(enteredPassword)) {
+					errors.add("Please enter current password to change current login information");
+				} else {
+					if (!passwordEncoder.matches(enteredPassword, currentUser.getPassword())) {
+						errors.add("Entered current password doesn't match current user's password");
+					}
+				}
+			}
+			logger.info("Returning errors list size {} after validating user with id", errors.size(), user_id);
+		}
+		return errors;
+
+	}
+
+	@Override
+	public Clinic saveClinicUser(ClinicUserDTO dto) throws IllegalDataException {
+		Clinic clinic = dto.getClinic();
+		UserDTO userDTO = dto.getUser();
+		User user = null;
+		logger.info("Saving existing clinic with the id {}", clinic.getClinic_id());
+		List<String> errors = validateClinicFields(clinic);
+		if (userDTO == null) {
+			errors.add("User is null");
+		} else {
+			user = userService.findById(userDTO.getUser_id());
+			errors.addAll(validateUserFields(userDTO, user));
+		}
+		if (!errors.isEmpty()) {
+			logger.warn("Found errors during ClinicUserDTO validation: {}", errors.toArray());
+			IllegalDataException e = new IllegalDataException();
+			e.setCauses(errors);
+			throw e;
+		}
+		dao.update(clinic);
+		user.setEmail(userDTO.getEmail());
+		if (userDTO.getPasswordNew() != null && !"".equals(userDTO.getPasswordNew())) {
+			user.setPassword(passwordEncoder.encode(userDTO.getPasswordNew()));
+		}
+		 userService.update(user);
+		logger.info("Clinic and user updated, clinic id {}, user id {}", clinic.getClinic_id(), userDTO.getUser_id());
+		return clinic;
 	}
 
 }

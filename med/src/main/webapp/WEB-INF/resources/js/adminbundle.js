@@ -348,6 +348,7 @@
 	        "insuranceCompanies": []
 	    },
 	    wrongFieldsInMyClinicInfo: {},
+	    wrongFieldsInMyUserInfo: {},
 	    optionsIns: [{ "value": 1, "label": "Insurance1" }, { "value": 2, "label": "Insurance 22" }]
 	};
 
@@ -657,7 +658,9 @@
 	exports.setMyUserInfo = setMyUserInfo;
 	exports.setMyInfoEditFlag = setMyInfoEditFlag;
 	exports.setWrongFieldsInMyClinicInfo = setWrongFieldsInMyClinicInfo;
+	exports.setWrongFieldsInMyUserInfo = setWrongFieldsInMyUserInfo;
 	exports.setOptionsIns = setOptionsIns;
+	exports.setOptionsRegions = setOptionsRegions;
 	function tabCreator(tab) {
 	    return {
 	        type: 'TAB',
@@ -812,10 +815,24 @@
 	    };
 	};
 
+	function setWrongFieldsInMyUserInfo(fields) {
+	    return {
+	        type: 'WRONG_FIELDS_IN_MY_USER_INFO',
+	        data: fields
+	    };
+	};
+
 	function setOptionsIns(optionsIns) {
 	    return {
 	        type: 'OPTIONS_INSURANCE',
 	        data: optionsIns
+	    };
+	};
+
+	function setOptionsRegions(optionsRegions) {
+	    return {
+	        type: 'OPTIONS_REGIONS',
+	        data: optionsRegions
 	    };
 	};
 
@@ -27170,9 +27187,7 @@
 	        };
 
 	        var redBorder = {
-	            color: 'red',
-	            border: '1px solid red'
-
+	            boxShadow: 'inset 0 0 0 1px red'
 	        };
 
 	        return React.createElement(
@@ -41380,6 +41395,10 @@
 	            });
 	        }
 
+	        if (smthWrong) {
+	            return false;
+	        }
+
 	        var startingdate = this.state.startingdate;
 	        var endingdate = this.state.endingdate;
 	        if (!startingdate.isBefore(endingdate)) {
@@ -42932,11 +42951,13 @@
 	        doctorsState: state.doctorsState,
 	        wrongFieldsInEditDoctor: state.wrongFieldsInEditDoctor,
 	        wrongFieldsInNewDoctor: state.wrongFieldsInNewDoctor,
-	        clinicInfo: state.clinicInfo,
-	        userInfo: state.userInfo,
+	        ClinicInfo: state.clinicInfo,
+	        UserInfo: state.userInfo,
 	        myInfoEditFlag: state.myInfoEditFlag,
 	        wrongFieldsInMyClinicInfo: state.wrongFieldsInMyClinicInfo,
-	        optionsIns: state.optionsIns
+	        wrongFieldsInMyUserInfo: state.wrongFieldsInMyUserInfo,
+	        optionsIns: state.optionsIns,
+	        optionsRegions: state.optionsRegions
 	    };
 	};
 
@@ -44210,6 +44231,41 @@
 	        });
 	    },
 
+	    getRegions: function getRegions(callback) {
+
+	        function option(value, label, color) {
+	            this.value = value;
+	            this.label = label;
+	            this.color = color;
+	        }
+
+	        $.ajax({
+	            url: "/api/regions/",
+	            dataType: 'json',
+	            cache: false,
+	            success: (function (data) {
+	                var optionsReg = [];
+	                for (var i = 0; i < data.length; i++) {
+	                    var opt = new option(data[i].district_id + data[i].distName, data[i].distName + ":", '#666666');
+	                    opt.disabled = true;
+	                    optionsReg.push(opt);
+	                    var regs = data[i].regions;
+	                    for (var j = 0; j < regs.length; j++) {
+	                        var opt = new option(regs[j].region_id, "-" + regs[j].regName, '#6BB476');
+
+	                        optionsReg.push(opt);
+	                    }
+	                    ;
+	                }
+	                ;
+	                callback((0, _actions.setOptionsRegions)(optionsReg));
+	            }).bind(this),
+	            error: (function (xhr, status, err) {
+	                console.error(this.props.url, status, err.toString());
+	            }).bind(this)
+	        });
+	    },
+
 	    getMyInfo: function getMyInfo() {
 	        var el = document.getElementById("spinner");
 	        el.classList.remove("invisible");
@@ -44223,6 +44279,7 @@
 	            type: 'GET',
 	            cache: false,
 	            success: (function (data) {
+	                console.log("Got data", data);
 	                el.classList.add("invisible");
 	                this.props.dispatch((0, _actions.setMyClinicInfo)(data.clinic));
 	                this.props.dispatch((0, _actions.setMyUserInfo)(data.user));
@@ -44241,10 +44298,11 @@
 	        });
 	    },
 
-	    //componentDidMount: function () {
-	    //    this.getMyInfo();
-	    //    this.getInsuranceCompanies(this.props.dispatch);
-	    //},
+	    componentDidMount: function componentDidMount() {
+	        this.getMyInfo();
+	        this.getInsuranceCompanies(this.props.dispatch);
+	        this.getRegions(this.props.dispatch);
+	    },
 
 	    handleEditClick: function handleEditClick(event) {
 	        event.preventDefault();
@@ -44293,7 +44351,7 @@
 	                    React.createElement(
 	                        'span',
 	                        { className: 'info-clinic__value' },
-	                        this.props.clinicInfo.commercial_name
+	                        this.props.ClinicInfo.commercial_name
 	                    )
 	                ),
 	                React.createElement(
@@ -44307,7 +44365,7 @@
 	                    React.createElement(
 	                        'span',
 	                        { className: 'info-clinic__value' },
-	                        this.props.clinicInfo.address
+	                        this.props.ClinicInfo.address
 	                    )
 	                ),
 	                React.createElement(
@@ -44324,7 +44382,7 @@
 	                        React.createElement(
 	                            'span',
 	                            { className: 'info-clinic__value' },
-	                            this.props.clinicInfo.email
+	                            this.props.ClinicInfo.email
 	                        )
 	                    ),
 	                    React.createElement(
@@ -44338,7 +44396,7 @@
 	                        React.createElement(
 	                            'span',
 	                            { className: 'info-clinic__value' },
-	                            this.props.clinicInfo.nif
+	                            this.props.ClinicInfo.nif
 	                        )
 	                    ),
 	                    React.createElement(
@@ -44352,7 +44410,7 @@
 	                        React.createElement(
 	                            'span',
 	                            { className: 'info-clinic__value' },
-	                            this.props.clinicInfo.phone
+	                            this.props.ClinicInfo.phone
 	                        )
 	                    )
 	                ),
@@ -44364,7 +44422,7 @@
 	                        { className: 'info-clinic__label' },
 	                        'Logotipo'
 	                    ),
-	                    React.createElement('img', { src: '/resources/pics/' + this.props.clinicInfo.image + '.png', alt: 'Imagem', width: '70',
+	                    React.createElement('img', { src: '/resources/pics/' + this.props.ClinicInfo.image + '.png', alt: 'Imagem', width: '70',
 	                        height: '70' })
 	                ),
 	                React.createElement(
@@ -44378,7 +44436,7 @@
 	                    React.createElement(
 	                        'p',
 	                        { className: 'info-clinic__value info-clinic__value--info' },
-	                        this.props.clinicInfo.description
+	                        this.props.ClinicInfo.description
 	                    )
 	                ),
 	                React.createElement(
@@ -44392,14 +44450,14 @@
 	                    React.createElement(
 	                        'span',
 	                        { className: 'info-clinic__value' },
-	                        this.props.clinicInfo.schedule
+	                        this.props.ClinicInfo.schedule
 	                    )
 	                ),
 	                React.createElement('iframe', {
 	                    width: '100%',
 	                    height: '265',
 	                    frameBorder: '1', style: { border: '1px solid #2BB673', color: '#2BB673' },
-	                    src: "https://www.google.com/maps/embed/v1/place?key=AIzaSyDZfQSO6WYiBPXi2ouQ6cmzu7JY8P95hQM&q=" + encodeURIComponent(this.props.clinicInfo.address),
+	                    src: "https://www.google.com/maps/embed/v1/place?key=AIzaSyDZfQSO6WYiBPXi2ouQ6cmzu7JY8P95hQM&q=" + encodeURIComponent(this.props.ClinicInfo.address),
 	                    allowFullScreen: true })
 	            ),
 	            React.createElement(
@@ -44417,7 +44475,7 @@
 	                        'span',
 	                        {
 	                            className: 'info-clinic__value' },
-	                        this.renderArrayToString(this.props.clinicInfo.specialities, "specName")
+	                        this.renderArrayToString(this.props.ClinicInfo.specialities, "specName")
 	                    )
 	                ),
 	                React.createElement(
@@ -44432,7 +44490,7 @@
 	                        'span',
 	                        {
 	                            className: 'info-clinic__value' },
-	                        this.renderArrayToString(this.props.clinicInfo.insuranceCompanies, "name")
+	                        this.renderArrayToString(this.props.ClinicInfo.insuranceCompanies, "name")
 	                    )
 	                )
 	            ),
@@ -44465,7 +44523,7 @@
 
 	    updateSpecValue: function updateSpecValue(fieldName, newValue) {
 	        var tempValue = newValue == "" ? 'all' : newValue;
-	        if (tempValue === 'all' || this.valueExists(this.props.clinicInfo[fieldName], tempValue, fieldName)) {
+	        if (tempValue === 'all' || this.valueExists(this.props.ClinicInfo[fieldName], tempValue, fieldName)) {
 	            this.setState(this.state);
 	        } else {
 	            var optionName = this.getOptionName(tempValue, fieldName);
@@ -44474,7 +44532,7 @@
 	                specName: optionName
 	            } : { company_id: tempValue, name: optionName };
 
-	            var tempMyInfo = JSON.parse(JSON.stringify(this.props.clinicInfo));
+	            var tempMyInfo = JSON.parse(JSON.stringify(this.props.ClinicInfo));
 	            var tempFieldsState = JSON.parse(JSON.stringify(this.props.wrongFieldsInMyClinicInfo));
 
 	            tempFieldsState[fieldName + "Wrong"] = false;
@@ -44485,28 +44543,44 @@
 	        }
 	    },
 
+	    updateRegion: function updateRegion(value) {
+	        var tempMyInfo = JSON.parse(JSON.stringify(this.props.ClinicInfo));
+	        var regName = this.getOptionName(value, 'regions');
+	        tempMyInfo.regions = { region_id: value, regName: regName };
+	        this.props.dispatch((0, _actions.setMyClinicInfo)(tempMyInfo));
+	    },
+
 	    getOptionName: function getOptionName(id, mode) {
-	        if (mode === "specialities") {
-	            for (var i = 0; i < this.props.optionsSpec.length; i++) {
-	                if (this.props.optionsSpec[i].value === id) {
-	                    return this.props.optionsSpec[i].label;
+
+	        switch (mode) {
+
+	            case 'specialities':
+	                for (var i = 0; i < this.props.optionsSpec.length; i++) {
+	                    if (this.props.optionsSpec[i].value === id) {
+	                        return this.props.optionsSpec[i].label;
+	                    }
 	                }
-	            }
-	        } else {
-	            for (var i = 0; i < this.props.optionsIns.length; i++) {
-	                if (this.props.optionsIns[i].value === id) {
-	                    return this.props.optionsIns[i].label;
+	            case 'insuranceCompanies':
+	                for (var i = 0; i < this.props.optionsIns.length; i++) {
+	                    if (this.props.optionsIns[i].value === id) {
+	                        return this.props.optionsIns[i].label;
+	                    }
 	                }
-	            }
+	            case 'regions':
+	                for (var i = 0; i < this.props.optionsRegions.length; i++) {
+	                    if (this.props.optionsRegions[i].value === id) {
+	                        return this.props.optionsRegions[i].label;
+	                    }
+	                }
 	        }
 	    },
 
 	    deleteSelectedOption: function deleteSelectedOption(id, mode) {
 
-	        var toDelete = mode === "specialities" ? JSON.parse(JSON.stringify(this.props.clinicInfo.specialities)) : JSON.parse(JSON.stringify(this.props.clinicInfo.insuranceCompanies));
+	        var toDelete = mode === "specialities" ? JSON.parse(JSON.stringify(this.props.ClinicInfo.specialities)) : JSON.parse(JSON.stringify(this.props.ClinicInfo.insuranceCompanies));
 	        var selectedOptions = this.deleteFromArrayById(toDelete, id, mode);
 
-	        var tempData = JSON.parse(JSON.stringify(this.props.clinicInfo));
+	        var tempData = JSON.parse(JSON.stringify(this.props.ClinicInfo));
 	        tempData[mode] = selectedOptions;
 	        this.props.dispatch((0, _actions.setMyClinicInfo)(tempData));
 	        if (selectedOptions.length === 0) {
@@ -44571,53 +44645,210 @@
 	        });
 	    },
 
-	    addFieldToMyInfo: function addFieldToMyInfo(fieldName, event) {
-	        console.log(fieldName, event.target.value);
-	        if (fieldName === 'kids' || fieldName === 'home') {
-	            var value = event.target.checked;
-	        } else if (fieldName === 'stateName') {
-	            var value;
-	            event.target.checked ? value = 'ACTIVE' : 'inactive';
-	        } else {
-	            console.log("else", fieldName, event.target.value);
-	            var value = event.target.value;
-	            this.checkValue(fieldName, event.target.value.trim());
+	    validatePassword: function validatePassword(value) {
+	        var errors = [];
+
+	        if (value.length < 8) {
+	            errors.push("Your password must be at least 8 characters");
 	        }
+	        if (value.search(/[a-z]/i) < 0) {
+	            errors.push("Your password must contain at least one letter.");
+	        }
+	        if (value.search(/[0-9]/) < 0) {
+	            errors.push("Your password must contain at least one digit.");
+	        }
+	        if (errors.length > 0) {
+	            return false;
+	        }
+	        return true;
+	    },
 
-	        if (this.props.data.doctorprofile_id == undefined) {
-	            var tempNewDoctor = JSON.parse(JSON.stringify(this.props.newDoctor));
-	            tempNewDoctor[fieldName] = value;
-	            this.props.dispatch(setNewDoctor(tempNewDoctor));
-	        } else {
-	            var tempEditDoctor = JSON.parse(JSON.stringify(this.props.doctorEdit));
-	            tempEditDoctor[fieldName] = value;
-
-	            this.props.dispatch(setDoctorEdit(tempEditDoctor));
+	    dispatchFields: function dispatchFields(fieldName, wrong, value, infoType) {
+	        var tempWrongFields = JSON.parse(JSON.stringify(this.props['wrongFieldsInMy' + infoType]));
+	        tempWrongFields[fieldName + 'Wrong'] = wrong;
+	        var tempInfoFields = JSON.parse(JSON.stringify(this.props[infoType]));
+	        tempInfoFields[fieldName] = value;
+	        switch (infoType) {
+	            case 'UserInfo':
+	                this.props.dispatch((0, _actions.setWrongFieldsInMyUserInfo)(tempWrongFields));
+	                this.props.dispatch((0, _actions.setMyUserInfo)(tempInfoFields));
+	                break;
+	            case 'ClinicInfo':
+	                this.props.dispatch((0, _actions.setWrongFieldsInMyClinicInfo)(tempWrongFields));
+	                this.props.dispatch((0, _actions.setMyClinicInfo)(tempInfoFields));
+	                break;
 	        }
 	    },
-	    addFieldToMyUser: function addFieldToMyUser(fieldName, event) {
-	        console.log(fieldName, event.target.value);
-	        if (fieldName === 'kids' || fieldName === 'home') {
-	            var value = event.target.checked;
-	        } else if (fieldName === 'stateName') {
-	            var value;
-	            event.target.checked ? value = 'ACTIVE' : 'inactive';
-	        } else {
-	            console.log("else", fieldName, event.target.value);
-	            var value = event.target.value;
-	            this.checkValue(fieldName, event.target.value.trim());
+
+	    addFieldToInfo: function addFieldToInfo(fieldName, infoType, event) {
+	        var value = event.target.value;
+
+	        switch (fieldName) {
+
+	            case 'schedule':
+	                if (value.length < 5) {
+	                    this.dispatchFields(fieldName, true, value, infoType);
+	                } else {
+	                    this.dispatchFields(fieldName, false, value, infoType);
+	                }
+	                break;
+
+	            case 'address':
+	                if (value.length < 1) {
+	                    this.dispatchFields(fieldName, true, value, infoType);
+	                } else {
+	                    this.dispatchFields(fieldName, false, value, infoType);
+	                }
+	                break;
+
+	            case 'commercial_name':
+
+	                if (value.length < 1) {
+	                    this.dispatchFields(fieldName, true, value, infoType);
+	                } else {
+	                    this.dispatchFields(fieldName, false, value, infoType);
+	                }
+	                break;
+
+	            case 'nif':
+
+	                if (!/^[0-9]{9,9}$/.test(value)) {
+	                    this.dispatchFields(fieldName, true, value, infoType);
+	                } else {
+	                    this.dispatchFields(fieldName, false, value, infoType);
+	                }
+	                break;
+
+	            case 'phone':
+
+	                if (!/^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/.test(value)) {
+	                    this.dispatchFields(fieldName, true, value, infoType);
+	                } else {
+	                    this.dispatchFields(fieldName, false, value, infoType);
+	                }
+	                break;
+
+	            case 'email':
+
+	                if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+	                    this.dispatchFields(fieldName, true, value, infoType);
+	                } else {
+	                    this.dispatchFields(fieldName, false, value, infoType);
+	                }
+	                break;
+	            case 'emailRepeat':
+
+	                if (value != this.props.UserInfo.email) {
+	                    this.dispatchFields(fieldName, true, value, infoType);
+	                } else {
+	                    this.dispatchFields(fieldName, false, value, infoType);
+	                }
+	                break;
+
+	            case 'currentPassword':
+	                this.dispatchFields(fieldName, false, value, infoType);
+	                break;
+	            case 'passwordNew':
+
+	                if (value != undefined && value.length > 0 && !this.validatePassword(value)) {
+	                    this.dispatchFields(fieldName, true, value, infoType);
+	                } else {
+	                    this.dispatchFields(fieldName, false, value, infoType);
+	                }
+	                break;
+	            case 'passwordNewRepeat':
+
+	                if (value != this.props.UserInfo.passwordNew) {
+	                    this.dispatchFields(fieldName, true, value, infoType);
+	                } else {
+	                    this.dispatchFields(fieldName, false, value, infoType);
+	                }
+	                break;
+	            default:
+	                this.dispatchFields(fieldName, false, value, infoType);
+	                break;
+	        }
+	    },
+
+	    checkBeforeSave: function checkBeforeSave() {
+	        var tempClinicWrongFields = JSON.parse(JSON.stringify(this.props.wrongFieldsInMyClinicInfo));
+	        var tempUserWrongFields = JSON.parse(JSON.stringify(this.props.wrongFieldsInMyUserInfo));
+
+	        for (var key in tempClinicWrongFields) {
+	            if (tempClinicWrongFields[key]) {
+	                return false;
+	            }
+	        }
+	        for (var key in tempUserWrongFields) {
+	            if (tempUserWrongFields[key]) {
+	                return false;
+	            }
+	        }
+	        return true;
+	    },
+
+	    handleSaveButtonClick: function handleSaveButtonClick(event) {
+	        console.log("handleSaveButtonClick", event);
+	        event.preventDefault();
+	        if (!this.checkBeforeSave()) {
+	            var node = document.createElement("LI");
+	            var textnode = document.createTextNode("Error, please check entered data");
+	            node.appendChild(textnode);
+	            document.getElementById("alert-fail-messages").appendChild(node);
+
+	            var alertElement = document.getElementById("alert-fail");
+	            alertElement.classList.remove("invisible");
+	            this.setState({
+	                saveError: true,
+	                justSaved: true,
+	                saveMessages: ["Error, please check entered data"]
+	            });
+	            return;
 	        }
 
-	        if (this.props.data.doctorprofile_id == undefined) {
-	            var tempNewDoctor = JSON.parse(JSON.stringify(this.props.newDoctor));
-	            tempNewDoctor[fieldName] = value;
-	            this.props.dispatch(setNewDoctor(tempNewDoctor));
-	        } else {
-	            var tempEditDoctor = JSON.parse(JSON.stringify(this.props.doctorEdit));
-	            tempEditDoctor[fieldName] = value;
+	        var el = document.getElementById("spinner");
+	        el.classList.remove("invisible");
+	        var tokenValue = $("meta[name='_csrf']").attr("content");
 
-	            this.props.dispatch(setDoctorEdit(tempEditDoctor));
-	        }
+	        $.ajax({
+	            url: "/api/saveMyInfo",
+	            dataType: 'json',
+	            headers: {
+	                'Accept': 'application/json',
+	                'Content-Type': 'application/json',
+	                'X-CSRF-TOKEN': tokenValue
+	            },
+	            type: 'POST',
+	            data: JSON.stringify({
+	                clinic: this.props.ClinicInfo,
+	                user: this.props.UserInfo,
+	                obcervacoes: '',
+	                recaptchaResponse: ''
+	            }),
+	            cache: false,
+	            success: (function (data) {
+	                el.classList.add("invisible");
+	                console.log(data);
+	                var node = document.createElement("LI");
+	                var textnode = document.createTextNode("Clinic information saved successfully");
+	                node.appendChild(textnode);
+	                document.getElementById("alert-success-messages").appendChild(node);
+	                var alertElement = document.getElementById("alert-success");
+	                alertElement.classList.remove("invisible");
+	            }).bind(this),
+	            error: (function (xhr, status, err) {
+	                console.log("Error", xhr, status, err);
+	                el.classList.add("invisible");
+	                for (var key in xhr.responseJSON) {
+	                    var node = document.createElement("LI");
+	                    var textnode = document.createTextNode(xhr.responseJSON[key]);
+	                    node.appendChild(textnode);
+	                    document.getElementById("alert-fail-messages").appendChild(node);
+	                }
+	                var alertElement = document.getElementById("alert-fail");
+	                alertElement.classList.remove("invisible");
+	            }).bind(this)
+	        });
 	    },
 
 	    render: function render() {
@@ -44626,9 +44857,7 @@
 	        };
 
 	        var redBorder = {
-	            color: 'red',
-	            border: '1px solid red'
-
+	            boxShadow: 'inset 0 0 0 1px red'
 	        };
 	        return React.createElement(
 	            'section',
@@ -44659,53 +44888,81 @@
 	                        { className: 'modal-form__item full-width' },
 	                        React.createElement(
 	                            'label',
-	                            { htmlFor: '1' },
+	                            { htmlFor: '1',
+	                                style: this.props.wrongFieldsInMyClinicInfo.commercial_nameWrong ? redText : {} },
 	                            'Escreve o nome'
 	                        ),
-	                        React.createElement('input', { type: 'text', id: '1', placeholder: 'Nome', value: this.props.clinicInfo.commercial_name })
+	                        React.createElement('input', { style: this.props.wrongFieldsInMyClinicInfo.commercial_nameWrong ? redBorder : {},
+	                            type: 'text', id: '1', placeholder: 'Nome', value: this.props.ClinicInfo.commercial_name,
+	                            onChange: this.addFieldToInfo.bind(this, 'commercial_name', 'ClinicInfo') })
 	                    ),
 	                    React.createElement(
 	                        'div',
 	                        { className: 'modal-form__item full-width' },
 	                        React.createElement(
 	                            'label',
-	                            { htmlFor: '2' },
+	                            { htmlFor: '2', style: this.props.wrongFieldsInMyClinicInfo.addressWrong ? redText : {} },
 	                            'Endereço'
 	                        ),
-	                        React.createElement('input', { type: 'text', id: '2', placeholder: 'Escreve a morada',
-	                            value: this.props.clinicInfo.address })
+	                        React.createElement('input', { style: this.props.wrongFieldsInMyClinicInfo.addressWrong ? redBorder : {}, type: 'text',
+	                            id: '2', placeholder: 'Escreve a morada',
+	                            value: this.props.ClinicInfo.address,
+	                            onChange: this.addFieldToInfo.bind(this, 'address', 'ClinicInfo') })
 	                    ),
 	                    React.createElement(
 	                        'div',
 	                        { className: 'modal-form__item' },
 	                        React.createElement(
 	                            'label',
-	                            { htmlFor: '3' },
+	                            { htmlFor: '3', style: this.props.wrongFieldsInMyClinicInfo.phoneWrong ? redText : {} },
 	                            'Telefone'
 	                        ),
-	                        React.createElement('input', { type: 'text', id: '3', placeholder: 'Escreve o telefone',
-	                            value: this.props.clinicInfo.phone })
+	                        React.createElement('input', { style: this.props.wrongFieldsInMyClinicInfo.phoneWrong ? redBorder : {}, type: 'text',
+	                            id: '3', placeholder: 'Escreve o telefone',
+	                            value: this.props.ClinicInfo.phone,
+	                            onChange: this.addFieldToInfo.bind(this, 'phone', 'ClinicInfo') })
 	                    ),
 	                    React.createElement(
 	                        'div',
 	                        { className: 'modal-form__item' },
 	                        React.createElement(
 	                            'label',
-	                            { htmlFor: '4' },
+	                            { htmlFor: '4',
+	                                style: this.props.wrongFieldsInMyClinicInfo.nifWrong ? redText : {} },
 	                            'NIF'
 	                        ),
-	                        React.createElement('input', { type: 'text', id: '4', placeholder: 'Escreve o NIF', value: this.props.clinicInfo.nif })
+	                        React.createElement('input', { style: this.props.wrongFieldsInMyClinicInfo.nifWrong ? redBorder : {},
+	                            type: 'text', id: '4', placeholder: 'Escreve o NIF', value: this.props.ClinicInfo.nif,
+	                            onChange: this.addFieldToInfo.bind(this, 'nif', 'ClinicInfo') })
 	                    ),
 	                    React.createElement(
 	                        'div',
 	                        { className: 'modal-form__item' },
 	                        React.createElement(
 	                            'label',
-	                            { htmlFor: '5' },
+	                            { htmlFor: '5', style: this.props.wrongFieldsInMyClinicInfo.emailWrong ? redText : {} },
 	                            'Contacto email'
 	                        ),
-	                        React.createElement('input', { type: 'text', id: '5', placeholder: 'Escreve o email principal',
-	                            value: this.props.clinicInfo.email })
+	                        React.createElement('input', { style: this.props.wrongFieldsInMyClinicInfo.emailWrong ? redBorder : {}, type: 'text',
+	                            id: '5', placeholder: 'Escreve o email principal',
+	                            value: this.props.ClinicInfo.email,
+	                            onChange: this.addFieldToInfo.bind(this, 'email', 'ClinicInfo') })
+	                    ),
+	                    React.createElement(
+	                        'div',
+	                        { className: 'modal-form__item' },
+	                        React.createElement(
+	                            'label',
+	                            null,
+	                            'Region'
+	                        ),
+	                        React.createElement(Select, { ref: 'stateSelect',
+	                            value: this.props.ClinicInfo.regions.region_id,
+	                            options: this.props.optionsRegions,
+	                            onChange: this.updateRegion,
+	                            searchable: true,
+	                            clearable: false,
+	                            placeholder: 'enter region' })
 	                    ),
 	                    React.createElement(
 	                        'div',
@@ -44715,7 +44972,7 @@
 	                            null,
 	                            'Logotipo'
 	                        ),
-	                        React.createElement('img', { src: '/resources/pics/' + this.props.clinicInfo.image + '.png', alt: 'Imagem', width: '70',
+	                        React.createElement('img', { src: '/resources/pics/' + this.props.ClinicInfo.image + '.png', alt: 'Imagem', width: '70',
 	                            height: '70' }),
 	                        React.createElement(
 	                            'div',
@@ -44744,14 +45001,12 @@
 	                            options: this.props.optionsSpec,
 	                            onChange: this.updateSpecValue.bind(this, "specialities"),
 	                            searchable: true,
-	                            placeholder: 'enter speciality'
-
-	                        }),
-	                        this.props.clinicInfo.specialities === undefined || this.props.clinicInfo.specialities === null || this.props.clinicInfo.specialities.length === 0 ? React.createElement(
+	                            placeholder: 'enter speciality' }),
+	                        this.props.ClinicInfo.specialities === undefined || this.props.ClinicInfo.specialities === null || this.props.ClinicInfo.specialities.length === 0 ? React.createElement(
 	                            'div',
 	                            { className: 'chosen-specs', style: redText },
 	                            'No specialities chosen'
-	                        ) : this.renderSelectedOptions("specialities", this.props.clinicInfo.specialities)
+	                        ) : this.renderSelectedOptions("specialities", this.props.ClinicInfo.specialities)
 	                    ),
 	                    React.createElement(
 	                        'div',
@@ -44766,14 +45021,12 @@
 	                            options: this.props.optionsIns,
 	                            onChange: this.updateSpecValue.bind(this, "insuranceCompanies"),
 	                            searchable: true,
-	                            placeholder: 'enter insurance company'
-
-	                        }),
-	                        this.props.clinicInfo.insuranceCompanies === undefined || this.props.clinicInfo.insuranceCompanies === null || this.props.clinicInfo.insuranceCompanies.length === 0 ? React.createElement(
+	                            placeholder: 'enter insurance company' }),
+	                        this.props.ClinicInfo.insuranceCompanies === undefined || this.props.ClinicInfo.insuranceCompanies === null || this.props.ClinicInfo.insuranceCompanies.length === 0 ? React.createElement(
 	                            'div',
 	                            { className: 'chosen-specs', style: redText },
 	                            'No insurance companies chosen'
-	                        ) : this.renderSelectedOptions("insuranceCompanies", this.props.clinicInfo.insuranceCompanies)
+	                        ) : this.renderSelectedOptions("insuranceCompanies", this.props.ClinicInfo.insuranceCompanies)
 	                    ),
 	                    React.createElement(
 	                        'div',
@@ -44783,18 +45036,22 @@
 	                            { htmlFor: '7' },
 	                            'Informação'
 	                        ),
-	                        React.createElement('textarea', { id: '7', value: this.props.clinicInfo.description })
+	                        React.createElement('textarea', { id: '7', value: this.props.ClinicInfo.description,
+	                            onChange: this.addFieldToInfo.bind(this, 'description', 'ClinicInfo') })
 	                    ),
 	                    React.createElement(
 	                        'div',
 	                        { className: 'modal-form__item full-width' },
 	                        React.createElement(
 	                            'label',
-	                            { htmlFor: '8' },
+	                            { htmlFor: '8',
+	                                style: this.props.wrongFieldsInMyClinicInfo.scheduleWrong ? redText : {} },
 	                            'Hórario'
 	                        ),
-	                        React.createElement('input', { type: 'text', id: '8', placeholder: 'Escreve o hórario da clinica',
-	                            value: this.props.clinicInfo.schedule })
+	                        React.createElement('input', { style: this.props.wrongFieldsInMyClinicInfo.scheduleWrong ? redBorder : {},
+	                            type: 'text', id: '8', placeholder: 'Escreve o hórario da clinica',
+	                            value: this.props.ClinicInfo.schedule,
+	                            onChange: this.addFieldToInfo.bind(this, 'schedule', 'ClinicInfo') })
 	                    )
 	                ),
 	                React.createElement(
@@ -44810,7 +45067,7 @@
 	                        { className: 'modal-form__item' },
 	                        React.createElement(
 	                            'label',
-	                            { htmlFor: '10' },
+	                            { style: this.props.wrongFieldsInMyUserInfo.emailWrong ? redText : {}, htmlFor: '10' },
 	                            'Mudar o email',
 	                            React.createElement(
 	                                'sup',
@@ -44818,14 +45075,17 @@
 	                                '*'
 	                            )
 	                        ),
-	                        React.createElement('input', { type: 'text', id: '10', placeholder: 'Do something', value: this.props.userInfo.email })
+	                        React.createElement('input', { style: this.props.wrongFieldsInMyUserInfo.emailWrong ? redBorder : {}, type: 'text',
+	                            id: '10', placeholder: 'Do something', value: this.props.UserInfo.email,
+	                            onChange: this.addFieldToInfo.bind(this, 'email', 'UserInfo') })
 	                    ),
 	                    React.createElement(
 	                        'div',
 	                        { className: 'modal-form__item' },
 	                        React.createElement(
 	                            'label',
-	                            { htmlFor: '11' },
+	                            { style: this.props.wrongFieldsInMyUserInfo.emailRepeatWrong ? redText : {},
+	                                htmlFor: '11' },
 	                            'Confirme o email',
 	                            React.createElement(
 	                                'sup',
@@ -44833,7 +45093,10 @@
 	                                '*'
 	                            )
 	                        ),
-	                        React.createElement('input', { type: 'text', id: '11', placeholder: 'Do something', value: this.props.userInfo.email })
+	                        React.createElement('input', { style: this.props.wrongFieldsInMyUserInfo.emailRepeatWrong ? redBorder : {},
+	                            type: 'text', id: '11', placeholder: 'Do something',
+	                            value: this.props.UserInfo.emailRepeat,
+	                            onChange: this.addFieldToInfo.bind(this, 'emailRepeat', 'UserInfo') })
 	                    ),
 	                    React.createElement(
 	                        'div',
@@ -44843,14 +45106,16 @@
 	                            { htmlFor: '12' },
 	                            'Password'
 	                        ),
-	                        React.createElement('input', { type: 'text', id: '12', placeholder: 'Do something' })
+	                        React.createElement('input', { type: 'password', id: '12', placeholder: 'Do something',
+	                            onChange: this.addFieldToInfo.bind(this, 'currentPassword', 'UserInfo') })
 	                    ),
 	                    React.createElement(
 	                        'div',
 	                        { className: 'modal-form__item' },
 	                        React.createElement(
 	                            'label',
-	                            { htmlFor: '13' },
+	                            { style: this.props.wrongFieldsInMyUserInfo.passwordNewWrong ? redText : {},
+	                                htmlFor: '13' },
 	                            'Mudar o password',
 	                            React.createElement(
 	                                'sup',
@@ -44858,14 +45123,17 @@
 	                                '*'
 	                            )
 	                        ),
-	                        React.createElement('input', { type: 'text', id: '13', placeholder: 'Do something' })
+	                        React.createElement('input', { style: this.props.wrongFieldsInMyUserInfo.passwordNewWrong ? redBorder : {},
+	                            type: 'password', id: '13', placeholder: 'Do something',
+	                            onChange: this.addFieldToInfo.bind(this, 'passwordNew', 'UserInfo') })
 	                    ),
 	                    React.createElement(
 	                        'div',
 	                        { className: 'modal-form__item' },
 	                        React.createElement(
 	                            'label',
-	                            { htmlFor: '14' },
+	                            { style: this.props.wrongFieldsInMyUserInfo.passwordNewRepeatWrong ? redText : {},
+	                                htmlFor: '14' },
 	                            'Confirme o password',
 	                            React.createElement(
 	                                'sup',
@@ -44873,12 +45141,14 @@
 	                                '*'
 	                            )
 	                        ),
-	                        React.createElement('input', { type: 'text', id: '14', placeholder: 'Do something' })
+	                        React.createElement('input', { style: this.props.wrongFieldsInMyUserInfo.passwordNewRepeatWrong ? redBorder : {},
+	                            type: 'password', id: '14', placeholder: 'Do something',
+	                            onChange: this.addFieldToInfo.bind(this, 'passwordNewRepeat', 'UserInfo') })
 	                    )
 	                ),
 	                React.createElement(
 	                    'button',
-	                    { className: 'btn info-clinic__btn' },
+	                    { className: 'btn info-clinic__btn', onClick: this.handleSaveButtonClick },
 	                    React.createElement(
 	                        'span',
 	                        null,
@@ -45058,10 +45328,19 @@
 	            return _extends({}, state, {
 	                wrongFieldsInMyClinicInfo: action.data
 	            });
+	        case 'WRONG_FIELDS_IN_MY_USER_INFO':
+	            return _extends({}, state, {
+	                wrongFieldsInMyUserInfo: action.data
+	            });
 
 	        case 'OPTIONS_INSURANCE':
 	            return _extends({}, state, {
 	                optionsIns: action.data
+	            });
+
+	        case 'OPTIONS_REGIONS':
+	            return _extends({}, state, {
+	                optionsRegions: action.data
 	            });
 
 	        default:

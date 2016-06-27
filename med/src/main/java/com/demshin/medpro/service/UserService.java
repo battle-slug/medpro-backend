@@ -7,11 +7,13 @@ import com.demshin.medpro.entities.User;
 import com.demshin.medpro.exception.IllegalDataException;
 
 public interface UserService extends UserDetailsService {
-	User findById(int id);
-	
+	User findById(Long id);
+
 	User create(User user);
-	
+
+	User update(User user);
+
 	void create(ClinicUserDTO clinReg) throws IllegalDataException;
-	
+
 	User findByClinicId(Long clinic_id);
 }

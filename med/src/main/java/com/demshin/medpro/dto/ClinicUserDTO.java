@@ -5,24 +5,12 @@ import com.demshin.medpro.entities.User;
 
 public class ClinicUserDTO {
 	Clinic clinic;
-	User user;
+	UserDTO user;
 	String obcervacoes;
 	String recaptchaResponse;
 
 	public Clinic getClinic() {
 		return clinic;
-	}
-
-	public void setClinic(Clinic clinic) {
-		this.clinic = clinic;
-	}
-
-	public User getUser() {
-		return user;
-	}
-
-	public void setUser(User user) {
-		this.user = user;
 	}
 
 	public String getObcervacoes() {
@@ -44,5 +32,17 @@ public class ClinicUserDTO {
 	public ClinicUserDTO() {
 		super();
 		// TODO Auto-generated constructor stub
+	}
+
+	public UserDTO getUser() {
+		return user;
+	}
+
+	public void setUser(UserDTO user) {
+		this.user = user;
+	}
+
+	public void setClinic(Clinic clinic) {
+		this.clinic = clinic;
 	}
 }

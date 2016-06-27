@@ -82,7 +82,7 @@ public class PageController {
 		return countersService.get();
 	}
 
-	@RequestMapping(value = "/clinic_administration", method = RequestMethod.GET)
+	@RequestMapping(value = "/clinic_administration/*", method = RequestMethod.GET)
 	public String showClinicAdmin(Locale locale, Model model) throws JsonProcessingException {
 		Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
 		if (principal instanceof UserDetails) {

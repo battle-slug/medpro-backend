@@ -9,7 +9,6 @@ import javax.transaction.Transactional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -23,8 +22,7 @@ import com.demshin.medpro.entities.UserProfile;
 import com.demshin.medpro.exception.IllegalDataException;
 import com.demshin.medpro.util.StateType;
 import com.demshin.medpro.util.UserProfileType;
-import com.demshin.medpro.validators.ClinicValidationService;
-import com.demshin.medpro.validators.UserValidationService;
+import com.demshin.medpro.validation.ValidationService;
 
 @Service
 @Transactional
@@ -34,10 +32,7 @@ public class UserServiceImpl implements UserService {
 	private static final String USERNAME_EXISTS_MESSAGE = "Login is already in use";
 
 	@Autowired
-	private UserValidationService userValidationService;
-
-	@Autowired
-	private ClinicValidationService clinicValidationService;
+	private ValidationService validationService;
 
 	@Autowired
 	private UserDao dao;
@@ -51,11 +46,8 @@ public class UserServiceImpl implements UserService {
 	// @Autowired
 	// private UserProfileDao profileDao;
 
-	@Autowired
-	private ClinicService clinicService;
-
 	@Override
-	public User findById(int id) {
+	public User findById(Long id) {
 		logger.debug("Trying to find user by id {}", id);
 		User user = null;
 		try {
@@ -68,7 +60,7 @@ public class UserServiceImpl implements UserService {
 	}
 
 	@Override
-	public User loadUserByUsername(String username)  throws UsernameNotFoundException{
+	public User loadUserByUsername(String username) throws UsernameNotFoundException {
 		logger.debug("Trying to find user by username: {}", username);
 		User user = dao.findByUsername(username);
 		logger.debug("Returning user {} found by username {}", user, username);
@@ -94,52 +86,56 @@ public class UserServiceImpl implements UserService {
 
 	@Override
 	public void create(ClinicUserDTO clinReg) throws IllegalDataException {
-		logger.debug("Creating new user");
-		Clinic clinic = clinReg.getClinic();
-		User user = clinReg.getUser();
-		List<String> errors = userValidationService.validateEmail(user.getEmail());
-		errors.addAll(userValidationService.validateLogin(user.getUsername()));
-		errors.addAll(userValidationService.validatePassword(user.getPassword()));
-
-		errors.addAll(clinicValidationService.validateCommercialName(clinic.getCommercial_name()));
-		errors.addAll(clinicValidationService.validateEmail(clinic.getEmail()));
-		errors.addAll(clinicValidationService.validatePhone(clinic.getPhone()));
-
-		if (dao.findByUsername(user.getUsername()) != null) {
-			errors.add(UserServiceImpl.USERNAME_EXISTS_MESSAGE);
-		}
-		if (!errors.isEmpty()) {
-			logger.debug("Found errors during validation: {}", errors.toArray());
-			IllegalDataException e = new IllegalDataException();
-			e.setCauses(errors);
-			throw e;
-		}
-		State stateClinic = stateService.getByType(StateType.CREATED.getName());
-		if (stateClinic == null) {
-			stateClinic = new State();
-		}
-		State stateUser = stateService.getByType(StateType.ACTIVE.getName());
-		if (stateUser == null) {
-			stateUser = new State(StateType.ACTIVE.getName());
-		}
-		clinic.setState(stateClinic);
-		user.setState(stateUser);
-		user.setClinic(clinic);
-		user.setPassword(hashPass(user.getPassword()));
-		Set<UserProfile> profiles = new HashSet<UserProfile>();
-		UserProfile profile = userProfileService.getByType(UserProfileType.CLINIC.getUserProfileType());
-		if (profile == null) {
-			profile = new UserProfile();
-		}
-		profiles.add(profile);
-		user.setUserProfiles(profiles);
-		dao.create(user);
+//		logger.debug("Creating new user");
+//		Clinic clinic = clinReg.getClinic();
+//		UserDTO user = clinReg.getUser();
+//		List<String> errors = validationService.validateEmail(user.getEmail());
+//		errors.addAll(validationService.validatePassword(user.getPassword()));
+//
+//		errors.addAll(validationService.validateNotEmptyField(clinic.getCommercial_name()));
+//		errors.addAll(validationService.validateEmail(clinic.getEmail()));
+//		errors.addAll(validationService.validatePhone(clinic.getPhone()));
+//
+//		if (dao.findByUsername(user.getUsername()) != null) {
+//			errors.add(UserServiceImpl.USERNAME_EXISTS_MESSAGE);
+//		}
+//		if (!errors.isEmpty()) {
+//			logger.debug("Found errors during validation: {}", errors.toArray());
+//			IllegalDataException e = new IllegalDataException();
+//			e.setCauses(errors);
+//			throw e;
+//		}
+//		State stateClinic = stateService.getByType(StateType.CREATED.getName());
+//		if (stateClinic == null) {
+//			stateClinic = new State();
+//		}
+//		State stateUser = stateService.getByType(StateType.ACTIVE.getName());
+//		if (stateUser == null) {
+//			stateUser = new State(StateType.ACTIVE.getName());
+//		}
+//		clinic.setState(stateClinic);
+//		user.setState(stateUser);
+//		user.setClinic(clinic);
+//		user.setPassword(hashPass(user.getPassword()));
+//		Set<UserProfile> profiles = new HashSet<UserProfile>();
+//		UserProfile profile = userProfileService.getByType(UserProfileType.CLINIC.getUserProfileType());
+//		if (profile == null) {
+//			profile = new UserProfile();
+//		}
+//		profiles.add(profile);
+//		user.setUserProfiles(profiles);
+//		dao.create(user);
 	}
 
 	@Override
 	public User findByClinicId(Long clinic_id) {
 		User user = dao.getByClinicId(clinic_id);
 		return user;
+	}
+
+	@Override
+	public User update(User user) {
+		return (User) dao.update(user);
 	}
 
 }

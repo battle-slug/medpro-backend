@@ -1,10 +1,10 @@
-package com.demshin.medpro.rules;
+package com.demshin.medpro.validation.rules;
 
 import java.util.regex.Pattern;
 
 import org.springframework.stereotype.Component;
 
-@Component
+//@Component
 public class PasswordRepeatingSequenceRule implements PasswordRule {
 	private final String MESSAGE = "Password must not contain any sequence of characters immediately followed by the same sequence";
 	private static final String NO_REPEATING_SEQUENCE = "(.+)\\1+";

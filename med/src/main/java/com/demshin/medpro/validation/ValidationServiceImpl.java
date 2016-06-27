@@ -1,4 +1,4 @@
-package com.demshin.medpro.validators;
+package com.demshin.medpro.validation;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -7,13 +7,17 @@ import javax.annotation.Resource;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Component;
 
-import com.demshin.medpro.rules.EmailRule;
-import com.demshin.medpro.rules.PasswordRule;
-import com.demshin.medpro.rules.PhoneRule;
-import com.demshin.medpro.rules.Rule;
+import com.demshin.medpro.validation.rules.EmailRule;
+import com.demshin.medpro.validation.rules.GeneralRule;
+import com.demshin.medpro.validation.rules.NifRule;
+import com.demshin.medpro.validation.rules.PasswordRule;
+import com.demshin.medpro.validation.rules.PhoneRule;
+import com.demshin.medpro.validation.rules.Rule;
 
-public abstract class ValidationServiceImpl implements ValidationService {
+@Component
+public class ValidationServiceImpl implements ValidationService {
 
 	private static final Logger logger = LoggerFactory.getLogger(ValidationServiceImpl.class);
 
@@ -25,6 +29,12 @@ public abstract class ValidationServiceImpl implements ValidationService {
 
 	@Resource
 	List<PhoneRule> phoneRules;
+
+	@Resource
+	List<NifRule> nifRules;
+
+	@Resource
+	List<GeneralRule> generalRules;
 
 	protected <T extends Rule> List<String> validate(String toValidate, String name, List<T> rules) {
 		logger.debug("Validating {}", name);
@@ -51,6 +61,16 @@ public abstract class ValidationServiceImpl implements ValidationService {
 	@Override
 	public List<String> validatePhone(String phone) {
 		return validate(phone, "phone", phoneRules);
+	}
+
+	@Override
+	public List<String> validateNotEmptyField(String fieldValue) {
+		return validate(fieldValue, "field", generalRules);
+	}
+
+	@Override
+	public List<String> validateNif(String nif) {
+		return validate(nif, "NIF", nifRules);
 	}
 
 }

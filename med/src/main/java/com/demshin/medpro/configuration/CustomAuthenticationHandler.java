@@ -57,7 +57,7 @@ public class CustomAuthenticationHandler implements AuthenticationSuccessHandler
 		}
 
 		if (isClinic) {
-			return "/clinic_administration";
+			return "/clinic_administration/";
 		} else {
 			throw new IllegalStateException();
 		}

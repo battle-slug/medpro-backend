@@ -267,14 +267,14 @@ public class RestController {
 		if (clinicReg != null && clinicReg.getClinic() != null && clinicReg.getUser() != null) {
 			try {
 				logger.info("Creation of new clinic requested {} with login {}",
-						clinicReg.getClinic().getCommercial_name(), clinicReg.getUser().getUsername());
+						clinicReg.getClinic().getCommercial_name(), clinicReg.getUser().getEmail());
 				userService.create(clinicReg);
 			} catch (IllegalDataException e) {
 				logger.warn("Wrong data received: {}", e.getCauses().toArray());
 				return new ResponseEntity<>(e.getCauses(), HttpStatus.UNPROCESSABLE_ENTITY);
 			}
 			logger.info("Creation of new clinic {} and new user {} successful",
-					clinicReg.getClinic().getCommercial_name(), clinicReg.getUser().getUsername());
+					clinicReg.getClinic().getCommercial_name(), clinicReg.getUser().getEmail());
 			return new ResponseEntity<>(new int[0], HttpStatus.OK);
 		} else if (clinicReg.getClinic() == null) {
 			logger.warn("Clinic registration data cannot be null");
