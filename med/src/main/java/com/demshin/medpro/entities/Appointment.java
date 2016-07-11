@@ -41,8 +41,8 @@ public class Appointment {
 
 	@Column(name = "firstconsultation", nullable = false, columnDefinition = "boolean default true")
 	private Boolean firstConsultation;
-	@Column(name = "obcervacoes")
-	private String obcervacoes;
+	@Column(name = "comments")
+	private String comments;
 	@Column(name = "processed", columnDefinition = "boolean default false")
 	private Boolean processed;
 	@Column(name = "confirmed", columnDefinition = "boolean default false")
@@ -61,18 +61,11 @@ public class Appointment {
 	private Boolean occuredByPatient;
 
 	@ManyToOne(fetch = FetchType.LAZY)
-	@JoinColumn(name = "clinic_id")
-	private Clinic clinic;
+	@JoinColumn(name = "doctorprofile_id")
+	private DoctorProfile doctorProfile;
 
-	@ManyToOne(fetch = FetchType.LAZY)
-	@JoinColumn(name = "doctor_id")
-	private Doctor doctor;
-
-	@Column(name = "clinic_id", insertable = false, updatable = false)
-	private Long clinic_id;
-
-	@Column(name = "doctor_id", insertable = false, updatable = false)
-	private Long doctor_id;
+	@Column(name = "doctorprofile_id", insertable = false, updatable = false)
+	private Long doctorprofile_id;
 
 	@ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.PERSIST)
 	@JoinColumn(name = "patient_id")
@@ -171,22 +164,6 @@ public class Appointment {
 		this.occuredByPatient = occuredByPatient;
 	}
 
-	public Clinic getClinic() {
-		return clinic;
-	}
-
-	public void setClinic(Clinic clinic) {
-		this.clinic = clinic;
-	}
-
-	public Doctor getDoctor() {
-		return doctor;
-	}
-
-	public void setDoctor(Doctor doctor) {
-		this.doctor = doctor;
-	}
-
 	public Patient getPatient() {
 		return patient;
 	}
@@ -195,38 +172,31 @@ public class Appointment {
 		this.patient = patient;
 	}
 
-	public String getObcervacoes() {
-		return obcervacoes;
+
+
+	public DoctorProfile getDoctorProfile() {
+		return doctorProfile;
 	}
 
-	public void setObcervacoes(String obcervacoes) {
-		this.obcervacoes = obcervacoes;
+	public void setDoctorProfile(DoctorProfile doctorProfile) {
+		this.doctorProfile = doctorProfile;
 	}
 
-	public Long getClinic_id() {
-		return clinic_id;
+	public Long getDoctorprofile_id() {
+		return doctorprofile_id;
 	}
 
-	public void setClinic_id(Long clinic_id) {
-		this.clinic_id = clinic_id;
+	public void setDoctorprofile_id(Long doctorprofile_id) {
+		this.doctorprofile_id = doctorprofile_id;
 	}
 
-	public Long getDoctor_id() {
-		return doctor_id;
+	public String getComments() {
+		return comments;
 	}
 
-	public void setDoctor_id(Long doctor_id) {
-		this.doctor_id = doctor_id;
+	public void setComments(String comments) {
+		this.comments = comments;
 	}
 
-	@Override
-	public String toString() {
-		return "Appointment [appointment_id=" + appointment_id + ", created=" + created + ", startTime=" + startTime
-				+ ", endTime=" + endTime + ", firstConsultation=" + firstConsultation + ", obcervacoes=" + obcervacoes
-				+ ", processed=" + processed + ", confirmed=" + confirmed + ", cancelTime=" + cancelTime
-				+ ", cancelledByPatient=" + cancelledByPatient + ", occuredByClinic=" + occuredByClinic
-				+ ", occuredByPatient=" + occuredByPatient + ", clinic=" + clinic + ", doctor=" + doctor
-				+ ", clinic_id=" + clinic_id + ", doctor_id=" + doctor_id + ", patient=" + patient + "]";
-	}
 
 }

@@ -17,7 +17,7 @@ import com.demshin.medpro.dto.RestResponse;
 import com.demshin.medpro.entities.Appointment;
 import com.demshin.medpro.entities.Clinic;
 import com.demshin.medpro.entities.Day;
-import com.demshin.medpro.entities.Doctor;
+import com.demshin.medpro.entities.DoctorProfile;
 import com.demshin.medpro.entities.Span;
 
 @Service
@@ -32,13 +32,14 @@ public class AppointmentServiceImpl implements AppointmentService {
 	ClinicService clinicService;
 	@Autowired
 	ScheduleService scheduleService;
+	@Autowired
+	DoctorProfileService doctorProfileService;
 
 	@Override
-	public List<Appointment> getAllByDoctorAndClinic(String doctor_id, String clinic_id) {
-		if (clinic_id.matches("[0-9]+") && doctor_id.matches("[0-9]+")) {
-			Long clinic = Long.parseLong(clinic_id);
-			Long doctor = Long.parseLong(doctor_id);
-			return dao.getAllByDoctorAndClinic(doctor, clinic);
+	public List<Appointment> getAllByDoctorProfileId(String doctorProfileId) {
+		if (doctorProfileId.matches("[0-9]+")) {
+			Long doctor = Long.parseLong(doctorProfileId);
+			return dao.getAllByDoctorProfileId(doctor);
 		}
 		return new ArrayList<Appointment>();
 	}
@@ -46,35 +47,33 @@ public class AppointmentServiceImpl implements AppointmentService {
 	@Override
 	public RestResponse create(Appointment appointment) {
 		StringBuilder error = new StringBuilder();
-		Long doctor_id = appointment.getDoctor_id();
-		Long clinic_id = appointment.getClinic_id();
-		Doctor doctor = doctorService.get(doctor_id);
-		if (doctor == null)
-			error.append("Doctor not found with id: ").append(doctor_id);
-		Clinic clinic = clinicService.get(clinic_id);
-		if (clinic == null)
-			error.append(" Clinic not found with id: ").append(clinic_id);
-		if (!isDateTimeFree(doctor_id, clinic_id, appointment.getStartTime(), appointment.getEndTime()))
+		Long doctorProfile_id = appointment.getDoctorprofile_id();
+
+		DoctorProfile doctorProfile = doctorProfileService.get(doctorProfile_id);
+		if (doctorProfile == null)
+			error.append("Doctor Profile not found with id: ").append(doctorProfile);
+		
+		if (!isDateTimeFree(doctorProfile_id, appointment.getStartTime(), appointment.getEndTime()))
 			error.append(" Time is busy");
 		RestResponse restResponse = new RestResponse();
 		String errorString = error.toString();
-		
-			appointment.setClinic(clinic);
-			appointment.setDoctor(doctor);
-			System.out.println("Appointment service invoked, proceeding to dao");
-			dao.create(appointment);
-		
+
+
+		appointment.setDoctorProfile(doctorProfile);
+		System.out.println("Appointment service invoked, proceeding to dao");
+		dao.create(appointment);
+
 		restResponse.setMessage("OK");
 
 		return restResponse;
 	}
 
-	private boolean isDateTimeFree(Long doctor_id, Long clinic_id, Date startDate, Date endDate) {
+	private boolean isDateTimeFree(Long doctorProfile_id, Date startDate, Date endDate) {
 		DateTime dt = new DateTime(startDate);
 		DateTime dtend = new DateTime(endDate);
 		LocalTime appTime = dt.toLocalTime();
 		LocalTime appEndTime = dtend.toLocalTime();
-		List<Day> schedule = scheduleService.getMonthSchedule(doctor_id.toString(), clinic_id.toString(),
+		List<Day> schedule = scheduleService.getMonthSchedule(doctorProfile_id.toString(),
 				dt.getMonthOfYear(), dt.getYear());
 		List<Span> spans = schedule.get(dt.getDayOfMonth() - 1).getSpans();
 		Iterator<Span> spansI = spans.iterator();
@@ -91,11 +90,10 @@ public class AppointmentServiceImpl implements AppointmentService {
 	}
 
 	@Override
-	public List<Appointment> getByDoctorClinicMonth(String doctor_id, String clinic_id, int monthNumber, int year) {
-		if (clinic_id.matches("[0-9]+") && doctor_id.matches("[0-9]+")) {
-			Long clinic = Long.parseLong(clinic_id);
-			Long doctor = Long.parseLong(doctor_id);
-			return dao.getByDoctorClinicMonthYear(doctor, clinic, monthNumber, year);
+	public List<Appointment> getByDoctorProfileMonth(String doctorProfileId,int monthNumber, int year) {
+		if (doctorProfileId.matches("[0-9]+")) {
+			Long doctor = Long.parseLong(doctorProfileId);
+			return dao.getByDoctorProfileIdMonthYear(doctor, monthNumber, year);
 		}
 		return new ArrayList<Appointment>();
 	}

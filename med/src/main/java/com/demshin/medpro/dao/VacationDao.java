@@ -9,5 +9,7 @@ public interface VacationDao {
 
 	public Vacation create(Vacation vacation);
 
-	public List<Vacation> getAllByDoctorAndClinic(Long doctor_id, Long clinic_id, Date startingDay, Date endingDay);
+	public List<Vacation> getAllByDoctorProfileIdAndDates(Long doctorProfileId, Date startingDay, Date endingDay);
+	
+	public List<Vacation> getAllByDoctorProfileId(Long doctorProfileId);
 }

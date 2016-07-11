@@ -42,6 +42,6 @@ public class Constants {
 	public static final String PARAM_ORDER_BY = "orderBy";
 	public static final String PARAM_PAGE_NUMBER = "pageNumber";
 	public static final String PARAM_PAGE_SIZE = "pageSize";
-	public static final String PARAM_DOCTOR_ID = "doctor_id";
+	public static final String PARAM_DOCTOR_ID = "doctorprofile_id";
 	public static final Object PARAM_REGION_ID = "region_id";
 }

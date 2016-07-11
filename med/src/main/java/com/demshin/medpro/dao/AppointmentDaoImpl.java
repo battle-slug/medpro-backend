@@ -20,12 +20,11 @@ public class AppointmentDaoImpl implements AppointmentDao {
 	EntityManager em;
 
 	@Override
-	public List<Appointment> getAllByDoctorAndClinic(Long doctor_id, Long clinic_id) {
+	public List<Appointment> getAllByDoctorProfileId(Long doctorProfileId) {
 		TypedQuery<Appointment> query = em.createQuery(
-				"select v from Appointment v join v.clinic vc join v.doctor vd where vc.clinic_id=:clinic_id and vd.doctor_id=:doctor_id",
+				"select v from Appointment v where v.doctorprofile_id=:doctorprofile_id",
 				Appointment.class);
-		query.setParameter("doctor_id", doctor_id);
-		query.setParameter("clinic_id", clinic_id);
+		query.setParameter("doctorprofile_id", doctorProfileId);
 		return query.getResultList();
 	}
 
@@ -37,16 +36,15 @@ public class AppointmentDaoImpl implements AppointmentDao {
 	}
 
 	@Override
-	public List<Appointment> getByDoctorClinicMonthYear(Long doctor_id, Long clinic_id, int monthNumber, int year) {
+	public List<Appointment> getByDoctorProfileIdMonthYear(Long doctorProfileId, int monthNumber, int year) {
 		TypedQuery<Appointment> query = em.createQuery(
-				"select v from Appointment v where v.clinic_id=:clinic_id and v.doctor_id=:doctor_id and v.startTime between :startDate and :endDate",
+				"select v from Appointment v where v.doctorprofile_id=:doctorProfileId and v.startTime between :startDate and :endDate",
 				Appointment.class);
 
 		int daysOfMonth = daysOfMonth(year, monthNumber);
 		LocalDate startDate = new LocalDate(year, monthNumber, 1);
 		LocalDate endDate = new LocalDate(year, monthNumber, daysOfMonth);
-		query.setParameter("doctor_id", doctor_id);
-		query.setParameter("clinic_id", clinic_id);
+		query.setParameter("doctorProfileId", doctorProfileId);
 		query.setParameter("startDate", startDate.toDate(), TemporalType.DATE);
 		query.setParameter("endDate", endDate.toDate(), TemporalType.DATE);
 		return query.getResultList();

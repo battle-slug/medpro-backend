@@ -23,12 +23,14 @@ public interface DoctorService {
 	List<Doctor> getAlike(Doctor doctor);
 
 	List<Doctor> getListForClinic(String clinic_id, String speciality_id, String kids, String home, int pageSize,
-			int pageNumber, String state, String order, String doctor_id);
+			int pageNumber, String state, String order, String doctorprofile_id);
 	
 	List<Doctor> getListByClinicAndSpeciality(Long clinic_id, Long speciality_id);
 	
 	List<DoctorName> getNamesByInput(String input);
 
 	Doctor get(Long doctor_id, Long doctorprofile_id);
+
+	List<DoctorName> getNamesByInput(String input, Long clinicId);
 	
 }

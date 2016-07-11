@@ -95,23 +95,24 @@ public class DoctorPriceServiceImpl implements DoctorPriceService {
 				i++;
 				continue;
 			}
+//			TODO What is this and what does it do?
 			for (ClinicPrice c : d.getClinics()) {
-				List<Day> monthSchedule = scheduleService.getMonthSchedule(d.getDoctor_id().toString(),
-						c.getId().getClinic_id().toString(), month - 1, year);
-				List<Span> spans = monthSchedule.get(day - 1).getSpans();
-				for (Span span : spans) {
-					LocalTime startTime = new LocalTime(span.getStart());
-					if (startTime.isAfter(lower) && startTime.isBefore(upper)) {
-						LocalTime endTime = new LocalTime(span.getEnd());
-						DateTime startDate = new DateTime(year, month, day, startTime.getHourOfDay(),
-								startTime.getMinuteOfHour());
-						DateTime endDate = new DateTime(year, month, day, endTime.getHourOfDay(), endTime.getMinuteOfHour());
-						DoctorShort ds = new DoctorShort(d.getDoctor_id(), d.getFirstName(), d.getLastName(), d.getImage());
-						schedules.add(new DoctorSchedule(ds, c, startDate.toDate(),endDate.toDate(), d.getSpecialities().iterator().next().getSpecName()));
-						break;
-					}
-
-				}
+//				List<Day> monthSchedule = scheduleService.getMonthSchedule(d.getDoctor_id().toString(),
+//						c.getId().getClinic_id().toString(), month - 1, year);
+//				List<Span> spans = monthSchedule.get(day - 1).getSpans();
+//				for (Span span : spans) {
+//					LocalTime startTime = new LocalTime(span.getStart());
+//					if (startTime.isAfter(lower) && startTime.isBefore(upper)) {
+//						LocalTime endTime = new LocalTime(span.getEnd());
+//						DateTime startDate = new DateTime(year, month, day, startTime.getHourOfDay(),
+//								startTime.getMinuteOfHour());
+//						DateTime endDate = new DateTime(year, month, day, endTime.getHourOfDay(), endTime.getMinuteOfHour());
+//						DoctorShort ds = new DoctorShort(d.getDoctor_id(), d.getFirstName(), d.getLastName(), d.getImage());
+//						schedules.add(new DoctorSchedule(ds, c, startDate.toDate(),endDate.toDate(), d.getSpecialities().iterator().next().getSpecName()));
+//						break;
+//					}
+//
+//				}
 			}
 			i++;
 		}

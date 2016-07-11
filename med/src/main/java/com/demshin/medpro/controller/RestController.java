@@ -206,11 +206,9 @@ public class RestController {
 	@ResponseBody
 	@RequestMapping(value = "/api/schedule", method = RequestMethod.GET, produces = { "application/json" })
 	public List<Day> getMonthSchedule(HttpServletRequest request, HttpServletResponse response,
-			@RequestParam("clinic") String clinic_id, @RequestParam(value = "doctor") String doctor_id,
+			 @RequestParam(value = "doctorprofile_id") String doctorProfileId,
 			@RequestParam(value = "month") int month, @RequestParam(value = "year") int year) {
-		// return doctorPriceService.getByClinicAndSpeciality(clinic_id,
-		// speciality_id);
-		List<Day> sch = scheduleService.getMonthSchedule(doctor_id, clinic_id, month, year);
+		List<Day> sch = scheduleService.getMonthSchedule(doctorProfileId, month, year);
 		return sch;
 	}
 

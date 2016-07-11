@@ -107,8 +107,8 @@ public class DoctorProfileServiceImpl implements DoctorProfileService {
 			dao.save(doctorProfile);
 			Schedule schedule = doctorProfileDTO.getSchedule();
 
-			schedule.setClinic(clinic);
-			schedule.setDoctor(doctorBase);
+
+			schedule.setDoctorProfile(doctorProfile);
 			scheduleService.save(schedule);
 
 			logger.info("Saving DoctorProfile with id {} successful", doctorProfile.getDoctorprofile_id());
@@ -151,8 +151,7 @@ public class DoctorProfileServiceImpl implements DoctorProfileService {
 		dto.setStateName(doctorProfile.getState().getType());
 		dto.setClinic_id(clinic.getClinic_id());
 		dto.setVacations(doctorProfile.getVacations());
-		List<Schedule> schedules = scheduleService.getAllByDoctorAndClinic(
-				doctorProfile.getDoctorBase().getDoctor_id().toString(), clinic.getClinic_id().toString());
+		List<Schedule> schedules = scheduleService.getAllByDoctorProfileId(doctorProfile_id);
 		if (schedules.size() > 0) {
 			dto.setSchedule(schedules.get(0));
 		} else {
@@ -214,8 +213,7 @@ public class DoctorProfileServiceImpl implements DoctorProfileService {
 			DoctorProfile doctorProfile = new DoctorProfile(doctorProfileDTO);
 			doctorProfile = dao.save(doctorProfile);
 			Schedule schedule = doctorProfileDTO.getSchedule();
-			schedule.setClinic(clinic);
-			schedule.setDoctor(doctorBase);
+			schedule.setDoctorProfile(doctorProfile);
 			scheduleService.save(schedule);
 			Doctor result = doctorService.get(doctorBase.getDoctor_id(), doctorProfile.getDoctorprofile_id());
 
@@ -234,5 +232,11 @@ public class DoctorProfileServiceImpl implements DoctorProfileService {
 			throw illegalDataException;
 		}
 
+	}
+
+	@Override
+	public DoctorProfile get(Long doctorProfile_id) {
+		dao.findById(doctorProfile_id);
+		return null;
 	}
 }

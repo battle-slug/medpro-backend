@@ -31,12 +31,8 @@ public class Schedule {
 	private Long schedule_id;
 
 	@ManyToOne(fetch = FetchType.LAZY)
-	@JoinColumn(name = "clinic_id")
-	private Clinic clinic;
-
-	@ManyToOne(fetch = FetchType.LAZY)
-	@JoinColumn(name = "doctor_id")
-	private DoctorBase doctor;
+	@JoinColumn(name = "doctorProfile_id")
+	private DoctorProfile doctorProfile;
 
 	@Column(name = "created", columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP", insertable = false, updatable = false)
 	@Temporal(TemporalType.DATE)
@@ -84,28 +80,12 @@ public class Schedule {
 		this.schedule_id = schedule_id;
 	}
 
-	public Clinic getClinic() {
-		return clinic;
-	}
-
-	public void setClinic(Clinic clinic) {
-		this.clinic = clinic;
-	}
-
 	public Date getStartingFrom() {
 		return startingFrom;
 	}
 
 	public void setStartingFrom(Date startingFrom) {
 		this.startingFrom = startingFrom;
-	}
-
-	public DoctorBase getDoctor() {
-		return doctor;
-	}
-
-	public void setDoctor(DoctorBase doctor) {
-		this.doctor = doctor;
 	}
 
 	public List<Day> getDays() {
@@ -116,6 +96,14 @@ public class Schedule {
 
 	public void setDays(List<Day> days) {
 		this.days = new HashSet<Day>(days);
+	}
+
+	public DoctorProfile getDoctorProfile() {
+		return doctorProfile;
+	}
+
+	public void setDoctorProfile(DoctorProfile doctorProfile) {
+		this.doctorProfile = doctorProfile;
 	}
 
 }

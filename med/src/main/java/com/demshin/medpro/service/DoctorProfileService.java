@@ -2,6 +2,7 @@ package com.demshin.medpro.service;
 
 import com.demshin.medpro.dto.DoctorProfileDTO;
 import com.demshin.medpro.entities.Doctor;
+import com.demshin.medpro.entities.DoctorProfile;
 import com.demshin.medpro.exception.IllegalDataException;
 
 public interface DoctorProfileService {
@@ -13,4 +14,6 @@ public interface DoctorProfileService {
 	Doctor createWithSchedule(DoctorProfileDTO doctorProfileDTO, String currentClinicId) throws IllegalDataException;
 	
 	DoctorProfileDTO getDoctorProfileDetails(String doctorProfile_id);
+
+	DoctorProfile get(Long doctorProfile_id);
 }

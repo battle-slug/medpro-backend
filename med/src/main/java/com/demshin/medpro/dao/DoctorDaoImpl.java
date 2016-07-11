@@ -182,6 +182,14 @@ public class DoctorDaoImpl extends GenericDaoImpl<Doctor> implements DoctorDao {
 		query.setParameter("input", input);
 		return query.getResultList();
 	}
+	
+	@Override
+	public List<DoctorName> getNamesByInput(String input, Long clinicId) {
+		TypedQuery<DoctorName> query = em.createQuery(
+				"select d from DoctorName d where d.label like concat('%', :input, '%')", DoctorName.class);
+		query.setParameter("input", input);
+		return query.getResultList();
+	}
 
 	@Override
 	public List<Doctor> getListByClinic(Map<String, Object> params) {

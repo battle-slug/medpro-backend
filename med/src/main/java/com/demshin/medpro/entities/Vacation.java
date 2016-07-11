@@ -27,6 +27,9 @@ public class Vacation implements Comparable<Vacation> {
 	@Column(name = "endingdate")
 	@Temporal(TemporalType.TIMESTAMP)
 	private Date endingdate;
+	
+	@Column(name = "doctorprofile_id", insertable = false, updatable = false)
+	private Long doctorprofile_id;
 
 	public Vacation() {
 		super();
@@ -60,6 +63,14 @@ public class Vacation implements Comparable<Vacation> {
 	@Override
 	public int compareTo(Vacation o) {
 		return this.startingdate.compareTo(o.startingdate);
+	}
+
+	public Long getDoctorprofile_id() {
+		return doctorprofile_id;
+	}
+
+	public void setDoctorprofile_id(Long doctorprofile_id) {
+		this.doctorprofile_id = doctorprofile_id;
 	}
 
 }

@@ -79,14 +79,14 @@ public class ClinicAdminRestController {
 			@RequestParam(value = "kids", defaultValue = "all") String kids,
 			@RequestParam(value = "home", defaultValue = "all") String home,
 			@RequestParam(value = "page", defaultValue = "1") int page,
-			@RequestParam(value = "doctor_id", defaultValue = "all") String doctor_id,
+			@RequestParam(value = "doctorprofile_id", defaultValue = "all") String doctorprofile_id,
 			@RequestParam(value = "orderBy", defaultValue = "lastname") String orderBy) {
 		Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
 		if (principal instanceof UserDetails) {
 			String username = ((UserDetails) principal).getUsername();
 			logger.info("List of doctors requested by clinic admin panel with logged in user {}", username);
 			List<Doctor> doctors = docService.getListForClinic(((User) principal).getClinic_id().toString(),
-					speciality_id, kids, home, Constants.PAGE_SIZE, page, state, orderBy, doctor_id);
+					speciality_id, kids, home, Constants.PAGE_SIZE, page, state, orderBy, doctorprofile_id);
 			logger.info("Returning doctors list of size {} requested by logged in user {}", doctors.size(), username);
 			return new ResponseEntity<>(doctors, HttpStatus.OK);
 		} else {
@@ -129,7 +129,7 @@ public class ClinicAdminRestController {
 
 	@ResponseBody
 	@RequestMapping(value = "/api/findDoctorByName", method = RequestMethod.GET, produces = { "application/json" })
-	public ResponseEntity findDoctorByName(HttpServletRequest request, HttpServletResponse response,
+	public ResponseEntity findDoctorBaseByName(HttpServletRequest request, HttpServletResponse response,
 			@RequestParam(value = "input", defaultValue = "") String input) {
 		Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
 		if (principal instanceof UserDetails) {
@@ -221,7 +221,8 @@ public class ClinicAdminRestController {
 	@RequestMapping(value = "/api/getProspectSchedule", method = RequestMethod.POST, consumes = {
 			"application/json" }, produces = { "application/json" })
 	public ResponseEntity getProspectSchedule(HttpServletRequest request, HttpServletResponse response,
-			@RequestBody ScheduleVacationsDTO scheduleVacationsDTO, @RequestParam(value = "month", defaultValue = "") String month,
+			@RequestBody ScheduleVacationsDTO scheduleVacationsDTO,
+			@RequestParam(value = "month", defaultValue = "") String month,
 			@RequestParam(value = "year", defaultValue = "") String year) {
 		Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
 		if (principal instanceof UserDetails) {
@@ -237,12 +238,36 @@ public class ClinicAdminRestController {
 			} else {
 				return new ResponseEntity<>(monthSchedule, HttpStatus.UNPROCESSABLE_ENTITY);
 			}
-			// } catch (IllegalDataException e) {
-			// logger.info("Unable to save Doctor by logged in user {}",
-			// username);
-			// return new ResponseEntity<>(e.getCauses(),
-			// HttpStatus.INTERNAL_SERVER_ERROR);
-			// }
+		} else {
+			logger.warn("Principal is anonimous, not autorized");
+			return new ResponseEntity<>(HttpStatus.FORBIDDEN);
+		}
+	}
+
+	@ResponseBody
+	@RequestMapping(value = "/api/getSchedule", method = RequestMethod.GET, consumes = {
+			"application/json" }, produces = { "application/json" })
+	public ResponseEntity getDoctorProfileSchedule(HttpServletRequest request, HttpServletResponse response,
+			@RequestParam(value = "doctorprofile_id", defaultValue = "-1") String doctorProfileId,
+			@RequestParam(value = "month", defaultValue = "") String month,
+			@RequestParam(value = "year", defaultValue = "") String year) {
+		Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+		if (principal instanceof UserDetails) {
+			logger.info("Schedule requested for month {} year {} doctorProfileId {}",
+					Arrays.asList(month, year, doctorProfileId));
+			List<Day> monthSchedule = new ArrayList<Day>();
+			// try {
+			if (month.matches("[0-9]+") && year.matches("[0-9]+") && doctorProfileId.matches("[0-9]+")) {
+				Integer monthNumber = Integer.parseInt(month);
+				Integer yearNumber = Integer.parseInt(year);
+				Long doctorProfileIdParsed = Long.parseLong(doctorProfileId);
+				monthSchedule = scheduleService.getMonthSchedule(doctorProfileId, monthNumber, yearNumber);
+				logger.info("Successfully computed schedule for month {} year {} doctorProfileId {}",
+						Arrays.asList(month, year, doctorProfileId));
+				return new ResponseEntity<>(monthSchedule, HttpStatus.OK);
+			} else {
+				return new ResponseEntity<>(monthSchedule, HttpStatus.UNPROCESSABLE_ENTITY);
+			}
 		} else {
 			logger.warn("Principal is anonimous, not autorized");
 			return new ResponseEntity<>(HttpStatus.FORBIDDEN);
@@ -276,20 +301,21 @@ public class ClinicAdminRestController {
 	@ResponseBody
 	@RequestMapping(value = "/api/getProfileSchedule", method = RequestMethod.GET, produces = { "application/json" })
 	public ResponseEntity getProfileSchedule(HttpServletRequest request, HttpServletResponse response,
-			@RequestParam(value = "doctor_id", defaultValue = "-1") String doctor_id) {
+			@RequestParam(value = "doctorProfileId", defaultValue = "-1") String doctorProfileId) {
 		Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
 		if (principal instanceof UserDetails) {
 			String username = ((UserDetails) principal).getUsername();
-			logger.info("Doctor schedule for doctor with id {} requested by logged in user {}", doctor_id, username);
-			if (doctor_id.equals(-1)) {
-				logger.info("Doctor id {} requested by logged in user {} is wrong, returning", doctor_id, username);
+			logger.info("Doctor schedule for doctor with id {} requested by logged in user {}", doctorProfileId,
+					username);
+			if (doctorProfileId.equals(-1)) {
+				logger.info("Doctor id {} requested by logged in user {} is wrong, returning", doctorProfileId,
+						username);
 				return new ResponseEntity<>(HttpStatus.UNPROCESSABLE_ENTITY);
 			}
-			Long clinic_id = ((User) principal).getClinic_id();
 
-			List<Schedule> schedules = scheduleService.getAllByDoctorAndClinic(doctor_id, clinic_id.toString());
-			logger.info("Returning Doctor schedule for doctor with id {} requested by logged in user {}", doctor_id,
-					username);
+			List<Schedule> schedules = scheduleService.getAllByDoctorProfileId(doctorProfileId);
+			logger.info("Returning Doctor schedule for doctor with id {} requested by logged in user {}",
+					doctorProfileId, username);
 			return new ResponseEntity<>(schedules.size() == 0 ? "" : schedules.get(0), HttpStatus.OK);
 		} else {
 			logger.warn("Principal is anonimous, not autorized");
@@ -338,7 +364,7 @@ public class ClinicAdminRestController {
 			return new ResponseEntity<>(HttpStatus.FORBIDDEN);
 		}
 	}
-	
+
 	@ResponseBody
 	@RequestMapping(value = "/api/saveMyInfo", method = RequestMethod.POST, consumes = {
 			"application/json" }, produces = { "application/json" })

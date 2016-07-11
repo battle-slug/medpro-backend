@@ -39,11 +39,10 @@ public class ScheduleServiceImpl implements ScheduleService {
 	AppointmentService appointmentService;
 
 	@Override
-	public List<Schedule> getAllByDoctorAndClinic(String doctor_id, String clinic_id) {
-		if (clinic_id.matches("[0-9]+") && doctor_id.matches("[0-9]+")) {
-			Long clinic = Long.parseLong(clinic_id);
-			Long doctor = Long.parseLong(doctor_id);
-			return dao.getAllByDoctorAndClinic(doctor, clinic);
+	public List<Schedule> getAllByDoctorProfileId(String doctorProfileId) {
+		if (doctorProfileId.matches("[0-9]+")) {
+			Long doctorProfileIdLong = Long.parseLong(doctorProfileId);
+			return dao.getAllByDoctorProfileId(doctorProfileIdLong);
 		}
 		return new ArrayList<Schedule>();
 	}
@@ -85,9 +84,9 @@ public class ScheduleServiceImpl implements ScheduleService {
 	 * 
 	 */
 	@Override
-	public List<Day> getMonthSchedule(String doctor_id, String clinic_id, int monthNumber, int year) {
+	public List<Day> getMonthSchedule(String doctorProfile_id, int monthNumber, int year) {
 		monthNumber++;
-		List<Schedule> scheduleTemplates = getAllByDoctorAndClinic(doctor_id, clinic_id);
+		List<Schedule> scheduleTemplates = getAllByDoctorProfileId(doctorProfile_id);
 		Schedule scheduleTemplateActive = scheduleTemplates.get(0);
 		Day[] month = computeMonthSchedule(scheduleTemplateActive, monthNumber, year);
 		DateTime firstDateOfMonth = new DateTime(year, monthNumber, 1, 0, 0, 0, 000);
@@ -95,10 +94,10 @@ public class ScheduleServiceImpl implements ScheduleService {
 		int daysOfMonth = daysOfMonth(year, monthNumber);
 		DateTime lastDateOfMonth = new DateTime(year, monthNumber, daysOfMonth, 0, 0, 0, 000);
 		// removing already busy spans
-		removeBusy(month, doctor_id, clinic_id, monthNumber, year);
+		removeBusy(month, doctorProfile_id, monthNumber, year);
 		// adding vacations by deleting schedule for vacation days
-		List<Vacation> vacations = vacationService.getAllByDoctorAndClinic(doctor_id, clinic_id,
-				firstDateOfMonth.toDate(), lastDateOfMonth.toDate());
+		List<Vacation> vacations = vacationService.getAllByDoctorProfileId(doctorProfile_id, firstDateOfMonth.toDate(),
+				lastDateOfMonth.toDate());
 		addVacations(month, monthNumber, year, vacations);
 		return Arrays.asList(month);
 	}
@@ -286,9 +285,8 @@ public class ScheduleServiceImpl implements ScheduleService {
 		}
 	}
 
-	private void removeBusy(Day[] month, String doctor_id, String clinic_id, int monthNumber, int year) {
-		List<Appointment> appointments = appointmentService.getByDoctorClinicMonth(doctor_id, clinic_id, monthNumber,
-				year);
+	private void removeBusy(Day[] month, String doctorProfileId, int monthNumber, int year) {
+		List<Appointment> appointments = appointmentService.getByDoctorProfileMonth(doctorProfileId, monthNumber, year);
 		for (Appointment appointment : appointments) {
 			Date appDate = appointment.getStartTime();
 			DateTime jappDate = new DateTime(appDate);
@@ -315,18 +313,16 @@ public class ScheduleServiceImpl implements ScheduleService {
 		for (Vacation vacation : vacations) {
 			DateTime start = new DateTime(vacation.getStartingdate());
 			DateTime end = new DateTime(vacation.getEndingdate());
-			if ((start.isBefore(firstDateOfMonth) || start.isEqual(firstDateOfMonth))
-					&& (end.isAfter(lastDateOfMonth) || end.isEqual(lastDateOfMonth))) {
+			if (!start.isAfter(firstDateOfMonth) && !end.isBefore(lastDateOfMonth)) {
 				for (int i = 0; i < month.length; i++) {
 					month[i] = new Day();
 				}
-			} else if ((start.isBefore(firstDateOfMonth) || start.isEqual(firstDateOfMonth))
-					&& end.isBefore(lastDateOfMonth)) {
+			} else if (!start.isAfter(firstDateOfMonth)
+					&& (!end.isBefore(firstDateOfMonth) && !end.isAfter(lastDateOfMonth))) {
 				for (int i = 0; i < end.getDayOfMonth(); i++) {
 					month[i] = new Day();
 				}
-			} else if (start.isAfter(firstDateOfMonth)
-					&& (end.isAfter(lastDateOfMonth) || end.isEqual(lastDateOfMonth))) {
+			} else if (start.isAfter(firstDateOfMonth) && !end.isBefore(lastDateOfMonth)) {
 				for (int i = start.getDayOfMonth() - 1; i < month.length; i++) {
 					month[i] = new Day();
 				}
@@ -359,4 +355,5 @@ public class ScheduleServiceImpl implements ScheduleService {
 		}
 		return days;
 	}
+
 }

@@ -6,9 +6,9 @@ import com.demshin.medpro.dto.RestResponse;
 import com.demshin.medpro.entities.Appointment;
 
 public interface AppointmentService {
-	public List<Appointment> getAllByDoctorAndClinic(String doctor_id, String clinic_id);
+	public List<Appointment> getAllByDoctorProfileId(String doctorProfileId);
 
 	public RestResponse create(Appointment appointment);
 
-	public List<Appointment> getByDoctorClinicMonth(String doctor_id, String clinic_id, int monthNumber, int year);
+	public List<Appointment> getByDoctorProfileMonth(String doctorProfileId, int monthNumber, int year);
 }

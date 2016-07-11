@@ -192,13 +192,13 @@ public class DoctorServiceImpl implements DoctorService {
 	
 	@Override
 	public List<Doctor> getListForClinic(String clinic, String speciality, String kids, String home, int pageSize,
-			int pageNumber, String state, String order, String doctor_id) {
+			int pageNumber, String state, String order, String doctorprofile_id) {
 		Long speciality_id = null;
 		Long clinic_id = null;
 		Map params = new HashMap<String, Object>();
 		
-		if (!doctor_id.equals(Constants.ALL)) {
-			params.put(Constants.PARAM_DOCTOR_ID, Long.parseLong(doctor_id));
+		if (!doctorprofile_id.equals(Constants.ALL)) {
+			params.put(Constants.PARAM_DOCTOR_ID, Long.parseLong(doctorprofile_id));
 		}
 		
 		if (!kids.equals(Constants.ALL)) {
@@ -236,6 +236,11 @@ public class DoctorServiceImpl implements DoctorService {
 	public List<DoctorName> getNamesByInput(String input) {
 		return dao.getNamesByInput(input);
 
+	}
+
+	@Override
+	public List<DoctorName> getNamesByInput(String input, Long clinicId) {
+		return dao.getNamesByInput(input, clinicId);
 	}
 
 }

@@ -19,30 +19,19 @@ public class VacationServiceImpl implements VacationService {
 	VacationDao dao;
 
 	@Override
-	public List<Vacation> getAllByDoctorAndClinic(String doctor_id, String clinic_id) {
-//		if (clinic_id.matches("[0-9]+") && doctor_id.matches("[0-9]+")) {
-//			Long clinic = Long.parseLong(clinic_id);
-//			Long doctor = Long.parseLong(doctor_id);
-//			return dao.getAllByDoctorAndClinic(doctor, clinic);
-//		}
-		return new ArrayList<Vacation>();
-	}
-
-	@Override
 	public Vacation create(Vacation vacation) {
 		// TODO Auto-generated method stub
 		return dao.create(vacation);
 	}
 
 	@Override
-	public List<Vacation> getAllByDoctorAndClinic(String doctor_id, String clinic_id, Date startingDay,
-			Date endingDay) {
-		if (clinic_id.matches("[0-9]+") && doctor_id.matches("[0-9]+")) {
-			Long clinic = Long.parseLong(clinic_id);
-			Long doctor = Long.parseLong(doctor_id);
-			return dao.getAllByDoctorAndClinic(doctor, clinic, startingDay, endingDay);
-		}
-		return null;
+	public List<Vacation> getAllByDoctorProfileId(String doctorProfileId) {
+		return dao.getAllByDoctorProfileId(Long.parseLong(doctorProfileId));
+	}
+
+	@Override
+	public List<Vacation> getAllByDoctorProfileId(String doctorProfileId, Date startingDay, Date endingDay) {
+		return dao.getAllByDoctorProfileIdAndDates(Long.parseLong(doctorProfileId), startingDay, endingDay);
 	}
 
 }
