@@ -198,7 +198,7 @@ public class DoctorServiceImpl implements DoctorService {
 		Map params = new HashMap<String, Object>();
 		
 		if (!doctorprofile_id.equals(Constants.ALL)) {
-			params.put(Constants.PARAM_DOCTOR_ID, Long.parseLong(doctorprofile_id));
+			params.put(Constants.PARAM_DOCTOR_PROFILE_ID, Long.parseLong(doctorprofile_id));
 		}
 		
 		if (!kids.equals(Constants.ALL)) {

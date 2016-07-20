@@ -16,15 +16,16 @@ import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
 
 import com.demshin.medpro.util.DateDeserializer;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 
 @Entity
 @Table(name = "appointment")
 public class Appointment {
 	@Id
-	@Column(name = "appointment_id")
+	@Column(name = "id")
 	@GeneratedValue(strategy = GenerationType.AUTO)
-	private Long appointment_id;
+	private Long id;
 
 	@Column(name = "created", columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP", insertable = false, updatable = false)
 	@Temporal(TemporalType.TIMESTAMP)
@@ -39,7 +40,7 @@ public class Appointment {
 	@JsonDeserialize(using = DateDeserializer.class)
 	private Date endTime;
 
-	@Column(name = "firstconsultation", nullable = false, columnDefinition = "boolean default true")
+	@Column(name = "firstconsultation", columnDefinition = "boolean default true")
 	private Boolean firstConsultation;
 	@Column(name = "comments")
 	private String comments;
@@ -59,29 +60,26 @@ public class Appointment {
 
 	@Column(name = "occuredbypatient", nullable = true)
 	private Boolean occuredByPatient;
-
+	@JsonIgnore
 	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "doctorprofile_id")
 	private DoctorProfile doctorProfile;
+	@JsonIgnore
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "insurancecompany_id")
+	private InsuranceCompany insuranceCompany;
+
+	@Column(name = "insurancecompany_id", insertable = false, updatable = false)
+	private Long insuranceCompanyId;
 
 	@Column(name = "doctorprofile_id", insertable = false, updatable = false)
-	private Long doctorprofile_id;
+	private Long doctorProfileId;
 
-	@ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.PERSIST)
+	@ManyToOne(fetch = FetchType.EAGER, cascade = CascadeType.PERSIST)
 	@JoinColumn(name = "patient_id")
 	private Patient patient;
 
 	public Appointment() {
-		super();
-		// TODO Auto-generated constructor stub
-	}
-
-	public Long getAppointment_id() {
-		return appointment_id;
-	}
-
-	public void setAppointment_id(Long appointment_id) {
-		this.appointment_id = appointment_id;
 	}
 
 	public Date getCreated() {
@@ -172,22 +170,12 @@ public class Appointment {
 		this.patient = patient;
 	}
 
-
-
 	public DoctorProfile getDoctorProfile() {
 		return doctorProfile;
 	}
 
 	public void setDoctorProfile(DoctorProfile doctorProfile) {
 		this.doctorProfile = doctorProfile;
-	}
-
-	public Long getDoctorprofile_id() {
-		return doctorprofile_id;
-	}
-
-	public void setDoctorprofile_id(Long doctorprofile_id) {
-		this.doctorprofile_id = doctorprofile_id;
 	}
 
 	public String getComments() {
@@ -198,5 +186,46 @@ public class Appointment {
 		this.comments = comments;
 	}
 
+	public InsuranceCompany getInsuranceCompany() {
+		return insuranceCompany;
+	}
+
+	public void setInsuranceCompany(InsuranceCompany insuranceCompany) {
+		this.insuranceCompany = insuranceCompany;
+	}
+
+	public Long getId() {
+		return id;
+	}
+
+	public void setId(Long id) {
+		this.id = id;
+	}
+
+	public Long getInsuranceCompanyId() {
+		return insuranceCompanyId;
+	}
+
+	public void setInsuranceCompanyId(Long insuranceCompanyId) {
+		this.insuranceCompanyId = insuranceCompanyId;
+	}
+
+	public Long getDoctorProfileId() {
+		return doctorProfileId;
+	}
+
+	public void setDoctorProfileId(Long doctorProfileId) {
+		this.doctorProfileId = doctorProfileId;
+	}
+
+	@Override
+	public String toString() {
+		return "Appointment [id=" + id + ", created=" + created + ", startTime=" + startTime + ", endTime=" + endTime
+				+ ", firstConsultation=" + firstConsultation + ", comments=" + comments + ", processed=" + processed
+				+ ", confirmed=" + confirmed + ", cancelTime=" + cancelTime + ", cancelledByPatient="
+				+ cancelledByPatient + ", occuredByClinic=" + occuredByClinic + ", occuredByPatient=" + occuredByPatient
+				+ "insuranceCompanyId=" + insuranceCompanyId + ", doctorProfileId=" + doctorProfileId + ", patient="
+				+ patient + "]";
+	}
 
 }

@@ -9,7 +9,7 @@ public class GeneralRuleImpl implements GeneralRule {
 	
 	@Override
 	public boolean validate(String value) {
-		return (value != null && value.length() >1);
+		return (value != null && value.length() >0);
 	}
 
 	@Override

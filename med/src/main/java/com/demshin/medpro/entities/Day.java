@@ -129,4 +129,10 @@ public class Day implements Comparable<Day> {
 		this.intervals = new HashSet<Interval>(intervals);
 	}
 
+	@Override
+	public String toString() {
+		return "Day [day_id=" + day_id + ", dayNumber=" + dayNumber + ", intervals=" + intervals + ", spans=" + spans
+				+ "]";
+	}
+
 }

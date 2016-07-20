@@ -163,10 +163,10 @@ public class ClinicServiceImpl implements ClinicService {
 	private List<String> validateClinicFields(Clinic clinic) {
 		logger.info("Validating clinic with the id {}", clinic.getClinic_id());
 		List<String> errors = new ArrayList<>();
-		errors.addAll(validationService.validateNotEmptyField(clinic.getCommercial_name()));
-		errors.addAll(validationService.validateNotEmptyField(clinic.getAddress()));
+		errors.addAll(validationService.validateNotEmptyField(clinic.getCommercial_name(), "Commercial name"));
+		errors.addAll(validationService.validateNotEmptyField(clinic.getAddress(), "Address"));
 		errors.addAll(validationService.validateNif(clinic.getNif()));
-		errors.addAll(validationService.validateNotEmptyField(clinic.getSchedule()));
+		errors.addAll(validationService.validateNotEmptyField(clinic.getSchedule(), "Schedule"));
 		errors.addAll(validationService.validateEmail(clinic.getEmail()));
 		errors.addAll(validationService.validatePhone(clinic.getPhone()));
 		logger.info("Returning errors list size {} after validating clinic with the id {}", errors.size(),

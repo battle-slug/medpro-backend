@@ -13,6 +13,7 @@ import javax.persistence.OneToMany;
 import javax.persistence.Table;
 
 import com.demshin.medpro.util.DateDeserializer;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 
 @Entity
@@ -20,26 +21,26 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 public class Patient {
 
 	@Id
-	@Column(name = "patient_id")
-	@GeneratedValue(strategy = GenerationType.AUTO)
-	private Long patient_id;
-	@Column(name = "patientemail")
-	private String patientEmail;
-	@Column(name = "patientname")
-	private String patientName;
-	@Column(name = "patientphone")
-	private String patientPhone;
-	@Column(name = "patientaddress")
-	private String patientAddress;
+	@Column(name = "id")
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private Long id;
+	@Column(name = "email")
+	private String email;
+	@Column(name = "name")
+	private String name;
+	@Column(name = "phone")
+	private String phone;
+	@Column(name = "address")
+	private String address;
 	@Column(name = "insurancenumber")
 	private String insuranceNumber;
 	@Column(name = "birthdate")
 	@JsonDeserialize(using = DateDeserializer.class)
 	private Date birthDate;
-
+	@JsonIgnore
 	@OneToMany(fetch = FetchType.LAZY, mappedBy = "patient")
 	private List<Appointment> appointments;
-
+	@JsonIgnore
 	@OneToMany(fetch = FetchType.LAZY, mappedBy = "patient")
 	private List<Review> reviews;
 
@@ -48,44 +49,44 @@ public class Patient {
 		// TODO Auto-generated constructor stub
 	}
 
-	public Long getPatient_id() {
-		return patient_id;
+	public Long getId() {
+		return id;
 	}
 
-	public void setPatient_id(Long patient_id) {
-		this.patient_id = patient_id;
+	public void setId(Long id) {
+		this.id = id;
 	}
 
-	public String getPatientEmail() {
-		return patientEmail;
+	public String getEmail() {
+		return email;
 	}
 
-	public void setPatientEmail(String patientEmail) {
-		this.patientEmail = patientEmail;
+	public void setEmail(String email) {
+		this.email = email;
 	}
 
-	public String getPatientName() {
-		return patientName;
+	public String getName() {
+		return name;
 	}
 
-	public void setPatientName(String patientName) {
-		this.patientName = patientName;
+	public void setName(String name) {
+		this.name = name;
 	}
 
-	public String getPatientPhone() {
-		return patientPhone;
+	public String getPhone() {
+		return phone;
 	}
 
-	public void setPatientPhone(String patientPhone) {
-		this.patientPhone = patientPhone;
+	public void setPhone(String phone) {
+		this.phone = phone;
 	}
 
-	public String getPatientAddress() {
-		return patientAddress;
+	public String getAddress() {
+		return address;
 	}
 
-	public void setPatientAddress(String patientAddress) {
-		this.patientAddress = patientAddress;
+	public void setAddress(String address) {
+		this.address = address;
 	}
 
 	public String getInsuranceNumber() {
@@ -94,6 +95,14 @@ public class Patient {
 
 	public void setInsuranceNumber(String insuranceNumber) {
 		this.insuranceNumber = insuranceNumber;
+	}
+
+	public Date getBirthDate() {
+		return birthDate;
+	}
+
+	public void setBirthDate(Date birthDate) {
+		this.birthDate = birthDate;
 	}
 
 	public List<Appointment> getAppointments() {
@@ -114,9 +123,8 @@ public class Patient {
 
 	@Override
 	public String toString() {
-		return "Patient [patient_id=" + patient_id + ", patientEmail=" + patientEmail + ", patientName=" + patientName
-				+ ", patientPhone=" + patientPhone + ", patientAddress=" + patientAddress + ", insuranceNumber="
-				+ insuranceNumber + ", birthDate=" + birthDate + "]";
+		return "Patient [id=" + id + ", email=" + email + ", name=" + name + ", phone=" + phone + ", address=" + address
+				+ ", insuranceNumber=" + insuranceNumber + ", birthDate=" + birthDate + "]";
 	}
 
 }

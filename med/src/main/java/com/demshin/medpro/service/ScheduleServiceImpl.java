@@ -65,7 +65,6 @@ public class ScheduleServiceImpl implements ScheduleService {
 	 */
 	@Override
 	public List<Day> getMonthSchedule(ScheduleVacationsDTO dto, int monthNumber, int year) {
-		monthNumber++;
 		Day[] month = computeMonthSchedule(dto.getSchedule(), monthNumber, year);
 		addVacations(month, monthNumber, year, dto.getVacations());
 		return Arrays.asList(month);
@@ -78,28 +77,49 @@ public class ScheduleServiceImpl implements ScheduleService {
 	 * @param doctor_id
 	 * @param clinic_id
 	 * @param monthNumber
-	 *            0-11
+	 *            1-12
 	 * @param year
 	 * @return list of days with computed spans
 	 * 
 	 */
 	@Override
-	public List<Day> getMonthSchedule(String doctorProfile_id, int monthNumber, int year) {
-		monthNumber++;
-		List<Schedule> scheduleTemplates = getAllByDoctorProfileId(doctorProfile_id);
+	public List<Day> getMonthSchedule(String doctorProfileId, int monthNumber, int year) {
+		int daysOfMonth = daysOfMonth(year, monthNumber);
+		List<Schedule> scheduleTemplates = getAllByDoctorProfileId(doctorProfileId);
+		if (scheduleTemplates.isEmpty()) {
+			Day[] month = new Day[daysOfMonth];
+			for (int i = 0; i < daysOfMonth; i++) {
+				month[i] = new Day();
+			}
+			return Arrays.asList(month);
+		}
 		Schedule scheduleTemplateActive = scheduleTemplates.get(0);
 		Day[] month = computeMonthSchedule(scheduleTemplateActive, monthNumber, year);
 		DateTime firstDateOfMonth = new DateTime(year, monthNumber, 1, 0, 0, 0, 000);
 		// get first and last days of month
-		int daysOfMonth = daysOfMonth(year, monthNumber);
+
 		DateTime lastDateOfMonth = new DateTime(year, monthNumber, daysOfMonth, 0, 0, 0, 000);
 		// removing already busy spans
-		removeBusy(month, doctorProfile_id, monthNumber, year);
+		removeBusy(month, doctorProfileId, monthNumber, year);
 		// adding vacations by deleting schedule for vacation days
-		List<Vacation> vacations = vacationService.getAllByDoctorProfileId(doctorProfile_id, firstDateOfMonth.toDate(),
+		List<Vacation> vacations = vacationService.getAllByDoctorProfileId(doctorProfileId, firstDateOfMonth.toDate(),
 				lastDateOfMonth.toDate());
 		addVacations(month, monthNumber, year, vacations);
 		return Arrays.asList(month);
+	}
+	
+	private void addCopiesOfAllSpans(List<Interval> intervals, List<Span> spans) {
+		for (Interval interval : intervals) {
+			for (Span span : interval.getSpans()) {
+				Span newSpan = new Span();
+				newSpan.setSpan_id(span.getSpan_id());
+				newSpan.setBusy(span.isBusy());
+				newSpan.setText(span.getText());
+				newSpan.setStart(span.getStart());
+				newSpan.setEnd(span.getEnd());
+				spans.add(newSpan);
+			}
+		}
 	}
 
 	/**
@@ -145,9 +165,10 @@ public class ScheduleServiceImpl implements ScheduleService {
 						month[day].setDayNumber(dayOfSchedule.getDayNumber());
 						ArrayList<Span> newSpans = new ArrayList<Span>();
 						List<Interval> intervals = dayOfSchedule.getIntervals();
-						for (Interval interval : intervals) {
-							newSpans.addAll(interval.getSpans());
-						}
+						addCopiesOfAllSpans(intervals, newSpans);
+//						for (Interval interval : intervals) {
+//							newSpans.addAll(interval.getSpans());
+//						}
 
 						month[day].setSpans(newSpans);
 					} else {
@@ -157,9 +178,10 @@ public class ScheduleServiceImpl implements ScheduleService {
 						month[day].setDayNumber(dayOfSchedule.getDayNumber());
 						ArrayList<Span> newSpans = new ArrayList<Span>();
 						List<Interval> intervals = dayOfSchedule.getIntervals();
-						for (Interval interval : intervals) {
-							newSpans.addAll(interval.getSpans());
-						}
+						addCopiesOfAllSpans(intervals, newSpans);
+//						for (Interval interval : intervals) {
+//							newSpans.addAll(interval.getSpans());
+//						}
 						month[day].setSpans(newSpans);
 					}
 					int i = day + 14;
@@ -167,9 +189,10 @@ public class ScheduleServiceImpl implements ScheduleService {
 						month[i].setDayNumber(dayOfSchedule.getDayNumber());
 						ArrayList<Span> newSpans = new ArrayList<Span>();
 						List<Interval> intervals = dayOfSchedule.getIntervals();
-						for (Interval interval : intervals) {
-							newSpans.addAll(interval.getSpans());
-						}
+						addCopiesOfAllSpans(intervals, newSpans);
+//						for (Interval interval : intervals) {
+//							newSpans.addAll(interval.getSpans());
+//						}
 						month[i].setSpans(newSpans);
 						i += 14;
 					}
@@ -188,18 +211,20 @@ public class ScheduleServiceImpl implements ScheduleService {
 					month[day].setDayNumber(dayOfSchedule.getDayNumber());
 					ArrayList<Span> newSpans = new ArrayList<Span>();
 					List<Interval> intervals = dayOfSchedule.getIntervals();
-					for (Interval interval : intervals) {
-						newSpans.addAll(interval.getSpans());
-					}
+					addCopiesOfAllSpans(intervals, newSpans);
+//					for (Interval interval : intervals) {
+//						newSpans.addAll(interval.getSpans());
+//					}
 					month[day].setSpans(newSpans);
 					int i = day + 14;
 					while (i < daysOfMonth) {
 						month[i].setDayNumber(dayOfSchedule.getDayNumber());
 						ArrayList<Span> newSpans1 = new ArrayList<Span>();
 						List<Interval> intervals1 = dayOfSchedule.getIntervals();
-						for (Interval interval : intervals1) {
-							newSpans1.addAll(interval.getSpans());
-						}
+						addCopiesOfAllSpans(intervals1, newSpans1);
+//						for (Interval interval : intervals1) {
+//							newSpans1.addAll(interval.getSpans());
+//						}
 						month[i].setSpans(newSpans1);
 						i += 14;
 					}
@@ -219,18 +244,20 @@ public class ScheduleServiceImpl implements ScheduleService {
 						month[day].setDayNumber(dayOfSchedule.getDayNumber());
 						ArrayList<Span> newSpans = new ArrayList<Span>();
 						List<Interval> intervals = dayOfSchedule.getIntervals();
-						for (Interval interval : intervals) {
-							newSpans.addAll(interval.getSpans());
-						}
+						addCopiesOfAllSpans(intervals, newSpans);
+//						for (Interval interval : intervals) {
+//							newSpans.addAll(interval.getSpans());
+//						}
 						month[day].setSpans(newSpans);
 					} else {
 						day = dayOfWeekSchedule - 7 - dayOfWeek + 14;
 						month[day].setDayNumber(dayOfSchedule.getDayNumber());
 						ArrayList<Span> newSpans = new ArrayList<Span>();
 						List<Interval> intervals = dayOfSchedule.getIntervals();
-						for (Interval interval : intervals) {
-							newSpans.addAll(interval.getSpans());
-						}
+						addCopiesOfAllSpans(intervals, newSpans);
+//						for (Interval interval : intervals) {
+//							newSpans.addAll(interval.getSpans());
+//						}
 						month[day].setSpans(newSpans);
 					}
 					int i = day + 14;
@@ -238,9 +265,10 @@ public class ScheduleServiceImpl implements ScheduleService {
 						month[i].setDayNumber(dayOfSchedule.getDayNumber());
 						ArrayList<Span> newSpans = new ArrayList<Span>();
 						List<Interval> intervals = dayOfSchedule.getIntervals();
-						for (Interval interval : intervals) {
-							newSpans.addAll(interval.getSpans());
-						}
+						addCopiesOfAllSpans(intervals, newSpans);
+//						for (Interval interval : intervals) {
+//							newSpans.addAll(interval.getSpans());
+//						}
 						month[i].setSpans(newSpans);
 						i += 14;
 					}
@@ -257,18 +285,20 @@ public class ScheduleServiceImpl implements ScheduleService {
 					month[day].setDayNumber(dayOfSchedule.getDayNumber());
 					ArrayList<Span> newSpans = new ArrayList<Span>();
 					List<Interval> intervals = dayOfSchedule.getIntervals();
-					for (Interval interval : intervals) {
-						newSpans.addAll(interval.getSpans());
-					}
+					addCopiesOfAllSpans(intervals, newSpans);
+//					for (Interval interval : intervals) {
+//						newSpans.addAll(interval.getSpans());
+//					}
 					month[day].setSpans(newSpans);
 					int i = day + 14;
 					while (i < daysOfMonth) {
 						month[i].setDayNumber(dayOfSchedule.getDayNumber());
 						ArrayList<Span> newSpans1 = new ArrayList<Span>();
 						List<Interval> intervals1 = dayOfSchedule.getIntervals();
-						for (Interval interval : intervals1) {
-							newSpans1.addAll(interval.getSpans());
-						}
+						addCopiesOfAllSpans(intervals1, newSpans1);
+//						for (Interval interval : intervals1) {
+//							newSpans1.addAll(interval.getSpans());
+//						}
 						month[i].setSpans(newSpans1);
 						i += 14;
 					}

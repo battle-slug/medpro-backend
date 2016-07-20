@@ -25,6 +25,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import com.demshin.medpro.dto.ClinicUserDTO;
 import com.demshin.medpro.dto.DoctorProfileDTO;
 import com.demshin.medpro.dto.ScheduleVacationsDTO;
+import com.demshin.medpro.entities.Appointment;
 import com.demshin.medpro.entities.Day;
 import com.demshin.medpro.entities.Doctor;
 import com.demshin.medpro.entities.DoctorName;
@@ -32,6 +33,7 @@ import com.demshin.medpro.entities.Schedule;
 import com.demshin.medpro.entities.Speciality;
 import com.demshin.medpro.entities.User;
 import com.demshin.medpro.exception.IllegalDataException;
+import com.demshin.medpro.service.AppointmentService;
 import com.demshin.medpro.service.ClinicService;
 import com.demshin.medpro.service.DoctorProfileService;
 import com.demshin.medpro.service.DoctorService;
@@ -67,6 +69,9 @@ public class ClinicAdminRestController {
 	@Autowired
 	ClinicService clinicService;
 
+	@Autowired
+	AppointmentService appointmentService;
+
 	/*
 	 * returns ordered list of clinic doctors filtered with parameters
 	 */
@@ -89,6 +94,30 @@ public class ClinicAdminRestController {
 					speciality_id, kids, home, Constants.PAGE_SIZE, page, state, orderBy, doctorprofile_id);
 			logger.info("Returning doctors list of size {} requested by logged in user {}", doctors.size(), username);
 			return new ResponseEntity<>(doctors, HttpStatus.OK);
+		} else {
+			logger.info("Principal is anonimous, not autorized");
+			return new ResponseEntity<>(HttpStatus.FORBIDDEN);
+		}
+	}
+
+	@ResponseBody
+	@RequestMapping(value = "/api/myappointments", method = RequestMethod.GET, produces = { "application/json" })
+	public ResponseEntity getMyAppointments(HttpServletRequest request, HttpServletResponse response,
+			@RequestParam(value = "speciality", defaultValue = "all") String speciality_id,
+			@RequestParam(value = "state", defaultValue = "all") String state,
+			@RequestParam(value = "kids", defaultValue = "all") String kids,
+			@RequestParam(value = "home", defaultValue = "all") String home,
+			@RequestParam(value = "page", defaultValue = "1") int page,
+			@RequestParam(value = "doctorprofile_id", defaultValue = "all") String doctorprofile_id,
+			@RequestParam(value = "orderBy", defaultValue = "lastname") String orderBy) {
+		Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+		if (principal instanceof UserDetails) {
+			String username = ((UserDetails) principal).getUsername();
+			logger.info("List of appointments requested by clinic admin panel with logged in user {}", username);
+			List<Appointment> appointments = appointmentService.getByFilter(((User) principal).getClinic_id());
+			logger.info("Returning doctors list of size {} requested by logged in user {}", appointments.size(),
+					username);
+			return new ResponseEntity<>(appointments, HttpStatus.OK);
 		} else {
 			logger.info("Principal is anonimous, not autorized");
 			return new ResponseEntity<>(HttpStatus.FORBIDDEN);
@@ -231,6 +260,10 @@ public class ClinicAdminRestController {
 			// try {
 			if (month.matches("[0-9]+") && year.matches("[0-9]+")) {
 				Integer monthNumber = Integer.parseInt(month);
+				// We need this because momentjs in the frontend uses 0-11 as
+				// month
+				// numbers.
+				monthNumber++;
 				Integer yearNumber = Integer.parseInt(year);
 				monthSchedule = scheduleService.getMonthSchedule(scheduleVacationsDTO, monthNumber, yearNumber);
 				logger.info("Successfully computed schedule for month {} year {}", month, year);
@@ -248,7 +281,7 @@ public class ClinicAdminRestController {
 	@RequestMapping(value = "/api/getSchedule", method = RequestMethod.GET, consumes = {
 			"application/json" }, produces = { "application/json" })
 	public ResponseEntity getDoctorProfileSchedule(HttpServletRequest request, HttpServletResponse response,
-			@RequestParam(value = "doctorprofile_id", defaultValue = "-1") String doctorProfileId,
+			@RequestParam(value = "doctorProfileId", defaultValue = "-1") String doctorProfileId,
 			@RequestParam(value = "month", defaultValue = "") String month,
 			@RequestParam(value = "year", defaultValue = "") String year) {
 		Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
@@ -260,6 +293,10 @@ public class ClinicAdminRestController {
 			if (month.matches("[0-9]+") && year.matches("[0-9]+") && doctorProfileId.matches("[0-9]+")) {
 				Integer monthNumber = Integer.parseInt(month);
 				Integer yearNumber = Integer.parseInt(year);
+				// We need this because momentjs in the frontend uses 0-11 as
+				// month
+				// numbers.
+				monthNumber++;
 				Long doctorProfileIdParsed = Long.parseLong(doctorProfileId);
 				monthSchedule = scheduleService.getMonthSchedule(doctorProfileId, monthNumber, yearNumber);
 				logger.info("Successfully computed schedule for month {} year {} doctorProfileId {}",
@@ -317,6 +354,31 @@ public class ClinicAdminRestController {
 			logger.info("Returning Doctor schedule for doctor with id {} requested by logged in user {}",
 					doctorProfileId, username);
 			return new ResponseEntity<>(schedules.size() == 0 ? "" : schedules.get(0), HttpStatus.OK);
+		} else {
+			logger.warn("Principal is anonimous, not autorized");
+			return new ResponseEntity<>(HttpStatus.FORBIDDEN);
+		}
+	}
+	
+	@ResponseBody
+	@RequestMapping(value = "/api/getAppointmentDetails", method = RequestMethod.GET, produces = {
+			"application/json" })
+	public ResponseEntity getAppointmentDetails(HttpServletRequest request, HttpServletResponse response,
+			@RequestParam(value = "id", defaultValue = "-1") Long id) {
+		Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+		if (principal instanceof UserDetails) {
+			String username = ((UserDetails) principal).getUsername();
+			logger.info("Appointment details for Appointment with id {} requested by logged in user {}", id,
+					username);
+			if (id.equals(-1)) {
+				logger.info("Appointment id details {} requested by logged in user {} is wrong, returning",
+						id, username);
+				return new ResponseEntity<>(HttpStatus.UNPROCESSABLE_ENTITY);
+			}
+			Appointment appointment = appointmentService.get(id);
+			logger.info("Returning Appointment details for Appointment with id {} requested by logged in user {}",
+					id, username);
+			return new ResponseEntity<>(appointment, HttpStatus.OK);
 		} else {
 			logger.warn("Principal is anonimous, not autorized");
 			return new ResponseEntity<>(HttpStatus.FORBIDDEN);

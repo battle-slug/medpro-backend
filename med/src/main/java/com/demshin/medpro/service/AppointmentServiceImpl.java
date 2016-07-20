@@ -9,21 +9,24 @@ import javax.transaction.Transactional;
 
 import org.joda.time.DateTime;
 import org.joda.time.LocalTime;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.demshin.medpro.dao.AppointmentDao;
-import com.demshin.medpro.dto.RestResponse;
 import com.demshin.medpro.entities.Appointment;
-import com.demshin.medpro.entities.Clinic;
 import com.demshin.medpro.entities.Day;
 import com.demshin.medpro.entities.DoctorProfile;
+import com.demshin.medpro.entities.InsuranceCompany;
 import com.demshin.medpro.entities.Span;
+import com.demshin.medpro.exception.IllegalDataException;
+import com.demshin.medpro.validation.ValidationService;
 
 @Service
 @Transactional
 public class AppointmentServiceImpl implements AppointmentService {
-
+	private static final Logger logger = LoggerFactory.getLogger(AppointmentServiceImpl.class);
 	@Autowired
 	AppointmentDao dao;
 	@Autowired
@@ -34,47 +37,18 @@ public class AppointmentServiceImpl implements AppointmentService {
 	ScheduleService scheduleService;
 	@Autowired
 	DoctorProfileService doctorProfileService;
+	@Autowired
+	InsuranceCompanyService insuranceCompanyService;
+	@Autowired
+	ValidationService validationService;
 
-	@Override
-	public List<Appointment> getAllByDoctorProfileId(String doctorProfileId) {
-		if (doctorProfileId.matches("[0-9]+")) {
-			Long doctor = Long.parseLong(doctorProfileId);
-			return dao.getAllByDoctorProfileId(doctor);
-		}
-		return new ArrayList<Appointment>();
-	}
-
-	@Override
-	public RestResponse create(Appointment appointment) {
-		StringBuilder error = new StringBuilder();
-		Long doctorProfile_id = appointment.getDoctorprofile_id();
-
-		DoctorProfile doctorProfile = doctorProfileService.get(doctorProfile_id);
-		if (doctorProfile == null)
-			error.append("Doctor Profile not found with id: ").append(doctorProfile);
-		
-		if (!isDateTimeFree(doctorProfile_id, appointment.getStartTime(), appointment.getEndTime()))
-			error.append(" Time is busy");
-		RestResponse restResponse = new RestResponse();
-		String errorString = error.toString();
-
-
-		appointment.setDoctorProfile(doctorProfile);
-		System.out.println("Appointment service invoked, proceeding to dao");
-		dao.create(appointment);
-
-		restResponse.setMessage("OK");
-
-		return restResponse;
-	}
-
-	private boolean isDateTimeFree(Long doctorProfile_id, Date startDate, Date endDate) {
+	private boolean isDateTimeInScheduleAndFree(Long doctorProfileId, Date startDate, Date endDate) {
 		DateTime dt = new DateTime(startDate);
 		DateTime dtend = new DateTime(endDate);
 		LocalTime appTime = dt.toLocalTime();
 		LocalTime appEndTime = dtend.toLocalTime();
-		List<Day> schedule = scheduleService.getMonthSchedule(doctorProfile_id.toString(),
-				dt.getMonthOfYear(), dt.getYear());
+		List<Day> schedule = scheduleService.getMonthSchedule(doctorProfileId.toString(), dt.getMonthOfYear(),
+				dt.getYear());
 		List<Span> spans = schedule.get(dt.getDayOfMonth() - 1).getSpans();
 		Iterator<Span> spansI = spans.iterator();
 		while (spansI.hasNext()) {
@@ -83,19 +57,78 @@ public class AppointmentServiceImpl implements AppointmentService {
 			if (startTime.equals(appTime)) {
 				LocalTime endTime = new LocalTime(span.getEnd());
 				if (endTime.equals(appEndTime))
-					return true;
+					if (span.isBusy()) {
+						return false;
+					} else {
+						return true;
+					}
 			}
 		}
 		return false;
 	}
 
 	@Override
-	public List<Appointment> getByDoctorProfileMonth(String doctorProfileId,int monthNumber, int year) {
+	public List<Appointment> getByDoctorProfileMonth(String doctorProfileId, int monthNumber, int year) {
 		if (doctorProfileId.matches("[0-9]+")) {
 			Long doctor = Long.parseLong(doctorProfileId);
 			return dao.getByDoctorProfileIdMonthYear(doctor, monthNumber, year);
 		}
 		return new ArrayList<Appointment>();
+	}
+
+	private List<String> validateAppointmentFields(Appointment appointment) {
+		logger.info("Validating Appointment");
+		List<String> errors = new ArrayList<>();
+		errors.addAll(validationService.validateNotEmptyField(appointment.getDoctorProfileId(), "Doctor"));
+		errors.addAll(validationService.validateNotEmptyField(appointment.getStartTime(), "Appointment time"));
+		errors.addAll(validationService.validateNotEmptyField(appointment.getPatient().getBirthDate(), "Birth Date"));
+		errors.addAll(validationService.validateNotEmptyField(appointment.getPatient().getAddress(), "Address"));
+		errors.addAll(validationService.validateNotEmptyField(appointment.getPatient().getInsuranceNumber(),
+				"Insurance number"));
+		errors.addAll(validationService.validateEmail(appointment.getPatient().getEmail()));
+		errors.addAll(validationService.validatePhone(appointment.getPatient().getPhone()));
+		logger.info("Returning errors list size {} after validating Appointment}", errors.size());
+		return errors;
+	}
+
+	@Override
+	public Appointment create(Appointment appointment) throws IllegalDataException {
+		Long doctorProfileId = appointment.getDoctorProfileId();
+		DoctorProfile doctorProfile = doctorProfileService.get(doctorProfileId);
+		List<String> errors = new ArrayList<>();
+		if (doctorProfile == null) {
+			errors.add(String.format("Doctor Profile not found with id: %s", doctorProfileId));
+		}
+		InsuranceCompany insuranceCompany = insuranceCompanyService.get(appointment.getInsuranceCompanyId());
+		if (insuranceCompany == null) {
+			errors.add(String.format("Insurance company not found with id: %s", appointment.getInsuranceCompanyId()));
+		}
+		if (!isDateTimeInScheduleAndFree(doctorProfileId, appointment.getStartTime(), appointment.getEndTime())) {
+			errors.add("Chosen time is busy");
+		}
+		errors.addAll(validateAppointmentFields(appointment));
+		if (!errors.isEmpty()) {
+			logger.info("Found {} errors while validating appointmet {}", errors.size(), errors);
+			IllegalDataException e = new IllegalDataException();
+			e.addCauses(errors);
+			throw e;
+		}
+		appointment.setDoctorProfile(doctorProfile);
+		appointment.setInsuranceCompany(insuranceCompany);
+		dao.save(appointment);
+		logger.info("Created new appointmet, new id: {}", appointment.getId());
+		return appointment;
+	}
+
+	@Override
+	public List<Appointment> getByFilter(Long clinicId) {
+		
+		return dao.getByFilter(clinicId);
+	}
+
+	@Override
+	public Appointment get(Long id) {
+		return dao.get(id);
 	}
 
 }

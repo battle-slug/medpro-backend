@@ -93,7 +93,7 @@ public class ScheduleServicePersistenceIntegrationTest {
 		schedule.setValidity(validity);
 		schedule.setClinic(clinic);
 		schedule.setDoctor(doctor);
-		service.create(schedule);
+		service.save(schedule);
 	}
 
 }

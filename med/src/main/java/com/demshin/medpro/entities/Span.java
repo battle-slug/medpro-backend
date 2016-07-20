@@ -86,4 +86,10 @@ public class Span implements Comparable<Span> {
 	public int compareTo(Span o) {
 		return this.start.compareTo(o.start);
 	}
+
+	@Override
+	public String toString() {
+		return "Span [span_id=" + span_id + ", text=" + text + ", start=" + start + ", end=" + end + ", busy=" + busy
+				+ "]";
+	}
 }

@@ -1,5 +1,6 @@
 package com.demshin.medpro.controller;
 
+import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 
@@ -24,7 +25,6 @@ import org.springframework.web.bind.annotation.ResponseBody;
 
 import com.demshin.medpro.dto.ClinicUserDTO;
 import com.demshin.medpro.dto.DoctorSchedule;
-import com.demshin.medpro.dto.RestResponse;
 import com.demshin.medpro.dto.Results;
 import com.demshin.medpro.entities.Appointment;
 import com.demshin.medpro.entities.Clinic;
@@ -36,7 +36,6 @@ import com.demshin.medpro.entities.Doctor;
 import com.demshin.medpro.entities.DoctorSimilar;
 import com.demshin.medpro.entities.InsuranceCompany;
 import com.demshin.medpro.entities.Speciality;
-import com.demshin.medpro.entities.User;
 import com.demshin.medpro.exception.IllegalDataException;
 import com.demshin.medpro.service.AppointmentService;
 import com.demshin.medpro.service.ClinicService;
@@ -206,8 +205,13 @@ public class RestController {
 	@ResponseBody
 	@RequestMapping(value = "/api/schedule", method = RequestMethod.GET, produces = { "application/json" })
 	public List<Day> getMonthSchedule(HttpServletRequest request, HttpServletResponse response,
-			 @RequestParam(value = "doctorprofile_id") String doctorProfileId,
-			@RequestParam(value = "month") int month, @RequestParam(value = "year") int year) {
+			@RequestParam(value = "doctorprofile_id") String doctorProfileId, @RequestParam(value = "month") int month,
+			@RequestParam(value = "year") int year) {
+		// We need this because momentjs in the frontend uses 0-11 as month
+		// numbers,
+		// and it's better to encapsulate it here to avoid confusing for a
+		// frontend developer
+		month++;
 		List<Day> sch = scheduleService.getMonthSchedule(doctorProfileId, month, year);
 		return sch;
 	}
@@ -242,12 +246,33 @@ public class RestController {
 	@ResponseBody
 	@RequestMapping(value = "/api/schedule_appointment", method = RequestMethod.POST, produces = {
 			"application/json" }, consumes = { "application/json" })
-	public RestResponse scheduleAppointment(HttpServletRequest request, HttpServletResponse response,
+	public ResponseEntity createAppointment(HttpServletRequest request, HttpServletResponse response,
 			@RequestBody Appointment appointment) {
-		RestResponse restResponse = new RestResponse();
-		appointmentService.create(appointment);
-		restResponse.setMessage("OK");
-		return restResponse;
+		Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+		if (principal instanceof UserDetails) {
+			String username = ((UserDetails) principal).getUsername();
+			logger.info("Creating new appointment {} requested by logged in user {}", appointment.toString(), username);
+			try {
+				Appointment appointmentCreated = appointmentService.create(appointment);
+				logger.info("Successfully saved new appointment by logged in user {}", username);
+				return new ResponseEntity<>(appointmentCreated, HttpStatus.OK);
+			} catch (IllegalDataException e) {
+				logger.info("Unable to create new appointment by logged in user {}, errors: {}", username,
+						e.getCauses());
+				return new ResponseEntity<>(e.getCauses(), HttpStatus.UNPROCESSABLE_ENTITY);
+			}
+			
+		} else {
+			logger.info("Creating new appointment {} requested by anonimous user", appointment.toString());
+			try {
+				appointmentService.create(appointment);
+			} catch (IllegalDataException e) {
+				logger.info("Unable to create new appointment by anonimous user, errors: {}", e.getCauses());
+				return new ResponseEntity<>(e.getCauses(), HttpStatus.UNPROCESSABLE_ENTITY);
+			}
+			logger.info("Successfully saved new appointment by anonimous user");
+			return new ResponseEntity<>(Arrays.asList("Saved successfully"), HttpStatus.OK);
+		}
 	}
 
 	@ResponseBody

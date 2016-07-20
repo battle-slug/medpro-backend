@@ -133,7 +133,7 @@ public class Clinic implements Serializable {
 			@JoinColumn(name = "state_id") })
 	private State state = new State();
 
-	@JoinTable(name = "insurance_company_clinic", joinColumns = @JoinColumn(name = "clinic_id") , inverseJoinColumns = @JoinColumn(name = "company_id") )
+	@JoinTable(name = "insurance_company_clinic", joinColumns = @JoinColumn(name = "clinic_id") , inverseJoinColumns = @JoinColumn(name = "insurancecompany_id") )
 	@ManyToMany(fetch = FetchType.LAZY)
 	private Set<InsuranceCompany> insuranceCompanies;
 

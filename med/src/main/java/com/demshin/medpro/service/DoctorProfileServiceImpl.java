@@ -235,8 +235,8 @@ public class DoctorProfileServiceImpl implements DoctorProfileService {
 	}
 
 	@Override
-	public DoctorProfile get(Long doctorProfile_id) {
-		dao.findById(doctorProfile_id);
-		return null;
+	public DoctorProfile get(Long doctorProfileId) {
+		
+		return dao.findById(doctorProfileId);
 	}
 }

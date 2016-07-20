@@ -1,6 +1,7 @@
 package com.demshin.medpro.validation;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import javax.annotation.Resource;
@@ -37,14 +38,14 @@ public class ValidationServiceImpl implements ValidationService {
 	List<GeneralRule> generalRules;
 
 	protected <T extends Rule> List<String> validate(String toValidate, String name, List<T> rules) {
-		logger.debug("Validating {}", name);
+		logger.info("Validating {}", name);
 		List<String> errors = new ArrayList<String>();
 		for (Rule rule : rules) {
 			if (!rule.validate(toValidate)) {
 				errors.add(rule.getMessage());
 			}
 		}
-		logger.debug("{} validated with {} errors", name, errors.size());
+		logger.info("{} validated with {} errors", name, errors.size());
 		return errors;
 	}
 
@@ -63,9 +64,14 @@ public class ValidationServiceImpl implements ValidationService {
 		return validate(phone, "phone", phoneRules);
 	}
 
-	@Override
-	public List<String> validateNotEmptyField(String fieldValue) {
-		return validate(fieldValue, "field", generalRules);
+	public List<String> validateNotEmptyField(Object fieldValue, String fieldName) {
+		if (fieldValue instanceof String) {
+			return validate((String) fieldValue, fieldName, generalRules);
+		}
+		if (fieldValue == null) {
+			return Arrays.asList(String.format("Field %s should not be empty", fieldName));
+		}
+		return validate(fieldValue.toString(), fieldName, generalRules);
 	}
 
 	@Override

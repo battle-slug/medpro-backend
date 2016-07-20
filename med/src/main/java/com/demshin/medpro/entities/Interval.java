@@ -115,4 +115,11 @@ public class Interval implements Comparable<Interval> {
 	public int compareTo(Interval o) {
 		return this.start.compareTo(o.start);
 	}
+
+	@Override
+	public String toString() {
+		return "Interval [dayinterval_id=" + dayinterval_id + ", start=" + start + ", end=" + end + ", length=" + length
+				+ ", startBreak=" + startBreak + ", endBreak=" + endBreak + ", doctorprofile_id=" + doctorprofile_id
+				+ ", spans=" + spans + "]";
+	}
 }
