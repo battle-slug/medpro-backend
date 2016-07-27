@@ -6,7 +6,7 @@ import javax.persistence.Id;
 import javax.persistence.Table;
 
 @Entity
-@Table(name = "doctorname")
+@Table(name = "doctornames")
 public class DoctorName {
 	@Id
 	@Column(name = "doctor_id")

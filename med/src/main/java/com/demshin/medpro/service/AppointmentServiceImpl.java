@@ -8,6 +8,7 @@ import java.util.List;
 import javax.transaction.Transactional;
 
 import org.joda.time.DateTime;
+import org.joda.time.DateTimeZone;
 import org.joda.time.LocalTime;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -43,8 +44,8 @@ public class AppointmentServiceImpl implements AppointmentService {
 	ValidationService validationService;
 
 	private boolean isDateTimeInScheduleAndFree(Long doctorProfileId, Date startDate, Date endDate) {
-		DateTime dt = new DateTime(startDate);
-		DateTime dtend = new DateTime(endDate);
+		DateTime dt = new DateTime(startDate, DateTimeZone.UTC);
+		DateTime dtend = new DateTime(endDate, DateTimeZone.UTC);
 		LocalTime appTime = dt.toLocalTime();
 		LocalTime appEndTime = dtend.toLocalTime();
 		List<Day> schedule = scheduleService.getMonthSchedule(doctorProfileId.toString(), dt.getMonthOfYear(),
@@ -115,7 +116,7 @@ public class AppointmentServiceImpl implements AppointmentService {
 		}
 		appointment.setDoctorProfile(doctorProfile);
 		appointment.setInsuranceCompany(insuranceCompany);
-		dao.save(appointment);
+		appointment = dao.save(appointment);
 		logger.info("Created new appointmet, new id: {}", appointment.getId());
 		return appointment;
 	}

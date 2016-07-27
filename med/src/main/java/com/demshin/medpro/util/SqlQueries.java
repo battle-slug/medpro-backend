@@ -27,4 +27,5 @@ public class SqlQueries {
 	public static final String DOCTORS_BY_CLINIC_SEARCH_STATE_CONDITION_EQUALS_2 = "=:state) as dpr join doctor on doctor.doctor_id=dpr.doctor_id ";
 	public static final String DOCTORS_BY_CLINIC_SEARCH_STATE_NO_CONDITION_2 = "!=:state) as dpr join doctor on doctor.doctor_id=dpr.doctor_id ";
 	public static final String DOCTORS_BY_CLINIC_SEARCH_SPECIALITY_CONDITION_3 = "join (select * from doctorprofile_speciality where speciality_id=:speciality_id) as dsp on dpr.doctorprofile_id = dsp.doctorprofile_id ";
+	public static final String INTERVALS_BY_DOCTOR_ID = "select concat(day_id,'doc',schedule1.doctorprofile_id) as day_id, dayNumber, schedule1.doctorprofile_id from day join (select schedule.schedule_id, schedule.doctorprofile_id from schedule join doctorprofile on schedule.doctorprofile_id=doctorprofile.doctorprofile_id where doctorbase_doctor_id=:doctor_id) as schedule1 on day.schedule_id = schedule1.schedule_id";
 }

@@ -79,7 +79,7 @@ public class ClinicAdminRestController {
 	@ResponseBody
 	@RequestMapping(value = "/api/mydoctors", method = RequestMethod.GET, produces = { "application/json" })
 	public ResponseEntity getMyDoctors(HttpServletRequest request, HttpServletResponse response,
-			@RequestParam(value = "speciality", defaultValue = "all") String speciality_id,
+			@RequestParam(value = "speciality_id", defaultValue = "all") String speciality_id,
 			@RequestParam(value = "state", defaultValue = "all") String state,
 			@RequestParam(value = "kids", defaultValue = "all") String kids,
 			@RequestParam(value = "home", defaultValue = "all") String home,

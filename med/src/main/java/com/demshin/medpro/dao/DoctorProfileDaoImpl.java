@@ -76,7 +76,7 @@ public class DoctorProfileDaoImpl implements DoctorProfileDao {
 		}
 		try {
 			TypedQuery<DoctorProfile> query = entityManager.createQuery(
-					"select d from DoctorProfile d join d.state ds join d.docorBase ddb join d.clinic dc where ds.type!=:stateType and ddb.doctor_id=:doctor_id and dc.clinic_id=:clinic_id",
+					"select d from DoctorProfile d join d.state ds join d.doctorBase ddb join d.clinic dc where ds.type!=:stateType and ddb.doctor_id=:doctor_id and dc.clinic_id=:clinic_id",
 					DoctorProfile.class);
 			query.setParameter("doctor_id", doctor_id);
 			query.setParameter("clinic_id", clinic_id);

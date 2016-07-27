@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.TimeZone;
 
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -18,6 +19,8 @@ public class DateDeserializer extends JsonDeserializer<Date> {
 	public Date deserialize(JsonParser jp, DeserializationContext ctxt) throws IOException, JsonProcessingException {
 		String date = jp.getText();
 		try {
+			formatter.setTimeZone(TimeZone.getTimeZone("GMT"));
+			Date date1 = formatter.parse(date);
 			return formatter.parse(date);
 		} catch (ParseException e) {
 			throw new RuntimeException(e);

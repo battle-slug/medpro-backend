@@ -75,7 +75,7 @@ public class Appointment {
 	@Column(name = "doctorprofile_id", insertable = false, updatable = false)
 	private Long doctorProfileId;
 
-	@ManyToOne(fetch = FetchType.EAGER, cascade = CascadeType.PERSIST)
+	@ManyToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
 	@JoinColumn(name = "patient_id")
 	private Patient patient;
 

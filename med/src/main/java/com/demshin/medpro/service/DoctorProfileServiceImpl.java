@@ -11,10 +11,11 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.demshin.medpro.dao.DayDao;
 import com.demshin.medpro.dao.DoctorProfileDao;
 import com.demshin.medpro.dto.DoctorProfileDTO;
 import com.demshin.medpro.entities.Clinic;
-import com.demshin.medpro.entities.Day;
+import com.demshin.medpro.entities.DayEnriched;
 import com.demshin.medpro.entities.Doctor;
 import com.demshin.medpro.entities.DoctorBase;
 import com.demshin.medpro.entities.DoctorProfile;
@@ -43,6 +44,8 @@ public class DoctorProfileServiceImpl implements DoctorProfileService {
 	StateService stateService;
 	@Autowired
 	DoctorService doctorService;
+	@Autowired
+	DayDao dayDao;
 
 	@Override
 	public void delete(String doctorProfile_id, String currentClinicId) {
@@ -107,7 +110,6 @@ public class DoctorProfileServiceImpl implements DoctorProfileService {
 			dao.save(doctorProfile);
 			Schedule schedule = doctorProfileDTO.getSchedule();
 
-
 			schedule.setDoctorProfile(doctorProfile);
 			scheduleService.save(schedule);
 
@@ -157,7 +159,7 @@ public class DoctorProfileServiceImpl implements DoctorProfileService {
 		} else {
 			dto.setSchedule(new Schedule());
 		}
-		List<Day> allIntervals = scheduleService.getAllDoctorIntervals(dto.getDoctor_id().toString());
+		List<DayEnriched> allIntervals = dayDao.getAllDayByDoctorId(dto.getDoctor_id());
 		dto.setAllIntervals(allIntervals);
 		return dto;
 	}
@@ -236,7 +238,7 @@ public class DoctorProfileServiceImpl implements DoctorProfileService {
 
 	@Override
 	public DoctorProfile get(Long doctorProfileId) {
-		
+
 		return dao.findById(doctorProfileId);
 	}
 }

@@ -32,7 +32,7 @@ public class Interval implements Comparable<Interval> {
 	private String startBreak;
 	@Column(name = "endBreak")
 	private String endBreak;
-	@Column(name = "doctorprofile_id")
+	@Column(name = "doctorprofile_id", insertable = false, updatable = false)
 	private Long doctorprofile_id;
 	
 	@OneToMany(fetch=FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval=true)

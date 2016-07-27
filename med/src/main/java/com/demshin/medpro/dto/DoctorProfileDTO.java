@@ -3,6 +3,7 @@ package com.demshin.medpro.dto;
 import java.util.List;
 
 import com.demshin.medpro.entities.Day;
+import com.demshin.medpro.entities.DayEnriched;
 import com.demshin.medpro.entities.DoctorProfile;
 import com.demshin.medpro.entities.Schedule;
 
@@ -13,20 +14,20 @@ public class DoctorProfileDTO extends DoctorProfile {
 	private Long clinic_id;
 
 	private Long doctor_id;
-	
+
 	private String firstName;
-	
+
 	private String lastName;
-	
+
 	private String nif;
 
 	private String stateName;
-	
+
 	private String name;
-	
+
 	private Long region_id;
-	
-	private List<Day> allIntervals;
+
+	private List<DayEnriched> allIntervals;
 
 	public DoctorProfileDTO() {
 		super();
@@ -97,13 +98,7 @@ public class DoctorProfileDTO extends DoctorProfile {
 		this.lastName = lastName;
 	}
 
-	public List<Day> getAllIntervals() {
-		return allIntervals;
-	}
 
-	public void setAllIntervals(List<Day> allIntervals) {
-		this.allIntervals = allIntervals;
-	}
 
 	public String getNif() {
 		return nif;
@@ -111,6 +106,14 @@ public class DoctorProfileDTO extends DoctorProfile {
 
 	public void setNif(String nif) {
 		this.nif = nif;
+	}
+
+	public List<DayEnriched> getAllIntervals() {
+		return allIntervals;
+	}
+
+	public void setAllIntervals(List<DayEnriched> allIntervals) {
+		this.allIntervals = allIntervals;
 	}
 
 }

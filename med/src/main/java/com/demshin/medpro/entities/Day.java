@@ -64,8 +64,6 @@ public class Day implements Comparable<Day> {
 		this.dayNumber = dayNumber;
 	}
 
-
-
 	@Override
 	public int hashCode() {
 		final int prime = 31;
