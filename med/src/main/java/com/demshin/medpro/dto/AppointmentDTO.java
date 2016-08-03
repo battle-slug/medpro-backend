@@ -1,7 +1,9 @@
 package com.demshin.medpro.dto;
 
 import java.util.Date;
+import java.util.List;
 
+import com.demshin.medpro.entities.Day;
 import com.demshin.medpro.util.DateDeserializer;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 
@@ -26,7 +28,8 @@ public class AppointmentDTO {
 	private Date created;
 	private Boolean processed;
 	private Boolean confirmed;
-
+	private List<Day> currentCalendar;
+	
 	public AppointmentDTO() {
 		super();
 		// TODO Auto-generated constructor stub
@@ -177,6 +180,14 @@ public class AppointmentDTO {
 
 	public void setConfirmed(Boolean confirmed) {
 		this.confirmed = confirmed;
+	}
+
+	public List<Day> getCurrentCalendar() {
+		return currentCalendar;
+	}
+
+	public void setCurrentCalendar(List<Day> currentCalendar) {
+		this.currentCalendar = currentCalendar;
 	}
 
 }

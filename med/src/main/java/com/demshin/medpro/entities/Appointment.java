@@ -1,6 +1,7 @@
 package com.demshin.medpro.entities;
 
 import java.util.Date;
+import java.util.List;
 
 import javax.persistence.CascadeType;
 import javax.persistence.Column;
@@ -14,10 +15,12 @@ import javax.persistence.ManyToOne;
 import javax.persistence.Table;
 import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
+import javax.persistence.Transient;
 
 import com.demshin.medpro.util.DateDeserializer;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 
 @Entity
 @Table(name = "appointment")
@@ -68,6 +71,11 @@ public class Appointment {
 	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "insurancecompany_id")
 	private InsuranceCompany insuranceCompany;
+	
+	@JsonSerialize
+	@JsonDeserialize
+	@Transient
+	private List<Day> currentCalendar;
 
 	@Column(name = "insurancecompany_id", insertable = false, updatable = false)
 	private Long insuranceCompanyId;
@@ -226,6 +234,51 @@ public class Appointment {
 				+ cancelledByPatient + ", occuredByClinic=" + occuredByClinic + ", occuredByPatient=" + occuredByPatient
 				+ "insuranceCompanyId=" + insuranceCompanyId + ", doctorProfileId=" + doctorProfileId + ", patient="
 				+ patient + "]";
+	}
+
+	@Override
+	public int hashCode() {
+		final int prime = 31;
+		int result = 1;
+		result = prime * result + ((doctorProfileId == null) ? 0 : doctorProfileId.hashCode());
+		result = prime * result + ((id == null) ? 0 : id.hashCode());
+		result = prime * result + ((startTime == null) ? 0 : startTime.hashCode());
+		return result;
+	}
+
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj)
+			return true;
+		if (obj == null)
+			return false;
+		if (getClass() != obj.getClass())
+			return false;
+		Appointment other = (Appointment) obj;
+		if (doctorProfileId == null) {
+			if (other.doctorProfileId != null)
+				return false;
+		} else if (!doctorProfileId.equals(other.doctorProfileId))
+			return false;
+		if (id == null) {
+			if (other.id != null)
+				return false;
+		} else if (!id.equals(other.id))
+			return false;
+		if (startTime == null) {
+			if (other.startTime != null)
+				return false;
+		} else if (!startTime.equals(other.startTime))
+			return false;
+		return true;
+	}
+
+	public List<Day> getCurrentCalendar() {
+		return currentCalendar;
+	}
+
+	public void setCurrentCalendar(List<Day> currentCalendar) {
+		this.currentCalendar = currentCalendar;
 	}
 
 }

@@ -34,6 +34,8 @@ public class Patient {
 	private String address;
 	@Column(name = "insurancenumber")
 	private String insuranceNumber;
+	@Column(name="nif")
+	private String nif;
 	@Column(name = "birthdate")
 	@JsonDeserialize(using = DateDeserializer.class)
 	private Date birthDate;
@@ -121,10 +123,20 @@ public class Patient {
 		this.reviews = reviews;
 	}
 
+	
+
+	public String getNif() {
+		return nif;
+	}
+
+	public void setNif(String nif) {
+		this.nif = nif;
+	}
+
 	@Override
 	public String toString() {
 		return "Patient [id=" + id + ", email=" + email + ", name=" + name + ", phone=" + phone + ", address=" + address
-				+ ", insuranceNumber=" + insuranceNumber + ", birthDate=" + birthDate + "]";
+				+ ", insuranceNumber=" + insuranceNumber + ", nif=" + nif + ", birthDate=" + birthDate + "]";
 	}
 
 }

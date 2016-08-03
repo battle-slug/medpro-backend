@@ -9,6 +9,7 @@ import javax.transaction.Transactional;
 
 import org.joda.time.DateTime;
 import org.joda.time.DateTimeZone;
+import org.joda.time.LocalDate;
 import org.joda.time.LocalTime;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -43,13 +44,13 @@ public class AppointmentServiceImpl implements AppointmentService {
 	@Autowired
 	ValidationService validationService;
 
-	private boolean isDateTimeInScheduleAndFree(Long doctorProfileId, Date startDate, Date endDate) {
+	private boolean isDateTimeInScheduleAndFree(Long doctorProfileId, Date startDate, Date endDate, Long currentAppointmentId) {
 		DateTime dt = new DateTime(startDate, DateTimeZone.UTC);
 		DateTime dtend = new DateTime(endDate, DateTimeZone.UTC);
 		LocalTime appTime = dt.toLocalTime();
 		LocalTime appEndTime = dtend.toLocalTime();
 		List<Day> schedule = scheduleService.getMonthSchedule(doctorProfileId.toString(), dt.getMonthOfYear(),
-				dt.getYear());
+				dt.getYear(), currentAppointmentId);
 		List<Span> spans = schedule.get(dt.getDayOfMonth() - 1).getSpans();
 		Iterator<Span> spansI = spans.iterator();
 		while (spansI.hasNext()) {
@@ -104,7 +105,7 @@ public class AppointmentServiceImpl implements AppointmentService {
 		if (insuranceCompany == null) {
 			errors.add(String.format("Insurance company not found with id: %s", appointment.getInsuranceCompanyId()));
 		}
-		if (!isDateTimeInScheduleAndFree(doctorProfileId, appointment.getStartTime(), appointment.getEndTime())) {
+		if (!isDateTimeInScheduleAndFree(doctorProfileId, appointment.getStartTime(), appointment.getEndTime(), appointment.getId())) {
 			errors.add("Chosen time is busy");
 		}
 		errors.addAll(validateAppointmentFields(appointment));
@@ -123,13 +124,35 @@ public class AppointmentServiceImpl implements AppointmentService {
 
 	@Override
 	public List<Appointment> getByFilter(Long clinicId) {
-		
+
 		return dao.getByFilter(clinicId);
+	}
+
+	private List<Day> removeCurrentAppointmentTimeFromBusy(List<Day> calendar, DateTime startDateTime) {
+		List<Span> spans = calendar.get(startDateTime.getDayOfMonth()-1).getSpans();
+		LocalTime appTime = startDateTime.toLocalTime();
+		for (Span span : spans) {
+			LocalTime startTime = new LocalTime(span.getStart());
+			if (startTime.equals(appTime)) {
+				span.setBusy(false);
+				break;
+			}
+		}
+
+		return calendar;
 	}
 
 	@Override
 	public Appointment get(Long id) {
-		return dao.get(id);
+		Appointment appointment = dao.get(id);
+		if (appointment == null) {
+			return appointment;
+		}
+		List<Day> currentCalendar = scheduleService.getMonthSchedule(
+				appointment.getDoctorProfileId().toString(), new DateTime(appointment.getStartTime()).withZone(DateTimeZone.UTC).getMonthOfYear(),
+				new DateTime(appointment.getStartTime()).withZone(DateTimeZone.UTC).getYear(), id);
+		appointment.setCurrentCalendar(currentCalendar);
+		return appointment;
 	}
 
 }

@@ -292,13 +292,14 @@ public class ClinicAdminRestController {
 			// try {
 			if (month.matches("[0-9]+") && year.matches("[0-9]+") && doctorProfileId.matches("[0-9]+")) {
 				Integer monthNumber = Integer.parseInt(month);
+				
 				Integer yearNumber = Integer.parseInt(year);
 				// We need this because momentjs in the frontend uses 0-11 as
 				// month
 				// numbers.
 				monthNumber++;
 				Long doctorProfileIdParsed = Long.parseLong(doctorProfileId);
-				monthSchedule = scheduleService.getMonthSchedule(doctorProfileId, monthNumber, yearNumber);
+				monthSchedule = scheduleService.getMonthSchedule(doctorProfileId, monthNumber, yearNumber, null);
 				logger.info("Successfully computed schedule for month {} year {} doctorProfileId {}",
 						Arrays.asList(month, year, doctorProfileId));
 				return new ResponseEntity<>(monthSchedule, HttpStatus.OK);

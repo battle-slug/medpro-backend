@@ -10,7 +10,7 @@ public interface ScheduleService {
 
 	Schedule save(Schedule schedule);
 
-	List<Day> getMonthSchedule(String doctorProfile_id, int month, int year);
+	List<Day> getMonthSchedule(String doctorProfile_id, int month, int year, Long currentAppointmentId);
 
 	List<Day> getAllDoctorIntervals(String doctor_id);
 

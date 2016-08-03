@@ -10,6 +10,7 @@ import java.util.List;
 import javax.transaction.Transactional;
 
 import org.joda.time.DateTime;
+import org.joda.time.DateTimeZone;
 import org.joda.time.LocalTime;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -83,7 +84,7 @@ public class ScheduleServiceImpl implements ScheduleService {
 	 * 
 	 */
 	@Override
-	public List<Day> getMonthSchedule(String doctorProfileId, int monthNumber, int year) {
+	public List<Day> getMonthSchedule(String doctorProfileId, int monthNumber, int year, Long currentAppointmentId) {
 		int daysOfMonth = daysOfMonth(year, monthNumber);
 		List<Schedule> scheduleTemplates = getAllByDoctorProfileId(doctorProfileId);
 		if (scheduleTemplates.isEmpty()) {
@@ -100,7 +101,7 @@ public class ScheduleServiceImpl implements ScheduleService {
 
 		DateTime lastDateOfMonth = new DateTime(year, monthNumber, daysOfMonth, 0, 0, 0, 000);
 		// removing already busy spans
-		removeBusy(month, doctorProfileId, monthNumber, year);
+		removeBusy(month, doctorProfileId, monthNumber, year, currentAppointmentId);
 		// adding vacations by deleting schedule for vacation days
 		List<Vacation> vacations = vacationService.getAllByDoctorProfileId(doctorProfileId, firstDateOfMonth.toDate(),
 				lastDateOfMonth.toDate());
@@ -139,7 +140,7 @@ public class ScheduleServiceImpl implements ScheduleService {
 			month[i] = new Day();
 		}
 		List<Day> days = scheduleTemplate.getDays();
-		DateTime firstDateOfMonth = new DateTime(year, monthNumber, 1, 0, 0, 0, 000);
+		DateTime firstDateOfMonth = new DateTime(year, monthNumber, 1, 0, 0, 0, 000).withZone(DateTimeZone.UTC);
 		// get first and last days of month
 		int week = firstDateOfMonth.getWeekOfWeekyear();
 		int dayOfWeek = firstDateOfMonth.getDayOfWeek();
@@ -315,11 +316,14 @@ public class ScheduleServiceImpl implements ScheduleService {
 		}
 	}
 
-	private void removeBusy(Day[] month, String doctorProfileId, int monthNumber, int year) {
+	private void removeBusy(Day[] month, String doctorProfileId, int monthNumber, int year, Long currentAppointmentId) {
 		List<Appointment> appointments = appointmentService.getByDoctorProfileMonth(doctorProfileId, monthNumber, year);
 		for (Appointment appointment : appointments) {
+			if (appointment.getId().equals(currentAppointmentId)) {
+				continue;
+			}
 			Date appDate = appointment.getStartTime();
-			DateTime jappDate = new DateTime(appDate);
+			DateTime jappDate = new DateTime(appDate).withZone(DateTimeZone.UTC);
 			LocalTime appTime = jappDate.toLocalTime();
 			int day = jappDate.getDayOfMonth();
 			List<Span> spans = month[day - 1].getSpans();

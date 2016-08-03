@@ -212,7 +212,7 @@ public class RestController {
 		// and it's better to encapsulate it here to avoid confusing for a
 		// frontend developer
 		month++;
-		List<Day> sch = scheduleService.getMonthSchedule(doctorProfileId, month, year);
+		List<Day> sch = scheduleService.getMonthSchedule(doctorProfileId, month, year, null);
 		return sch;
 	}
 
@@ -251,19 +251,23 @@ public class RestController {
 		Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
 		if (principal instanceof UserDetails) {
 			String username = ((UserDetails) principal).getUsername();
-			logger.info("Creating new appointment {} requested by logged in user {}", appointment.toString(), username);
+			logger.info("Saving appointment {} requested by logged in user {}", appointment.toString(), username);
 			try {
 				Appointment appointmentCreated = appointmentService.create(appointment);
-				logger.info("Successfully saved new appointment by logged in user {}", username);
+				logger.info("Successfully saved appointment with id {} by logged in user {}",
+						appointmentCreated.getId(), username);
 				return new ResponseEntity<>(appointmentCreated, HttpStatus.OK);
 			} catch (IllegalDataException e) {
-				logger.info("Unable to create new appointment by logged in user {}, errors: {}", username,
-						e.getCauses());
+				logger.info("Unable to save appointment by logged in user {}, errors: {}", username, e.getCauses());
 				return new ResponseEntity<>(e.getCauses(), HttpStatus.UNPROCESSABLE_ENTITY);
 			}
-			
+
 		} else {
 			logger.info("Creating new appointment {} requested by anonimous user", appointment.toString());
+			if (appointment.getId() != null) {
+				logger.info("User not authorized to alter existing appointment with id {}", appointment.getId());
+				return new ResponseEntity<>(Arrays.asList("Error saving existing appointment"), HttpStatus.FORBIDDEN);
+			}
 			try {
 				appointmentService.create(appointment);
 			} catch (IllegalDataException e) {

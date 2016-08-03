@@ -58,9 +58,9 @@
 
 	var _myAppointmentsPage2 = _interopRequireDefault(_myAppointmentsPage);
 
-	var _dispatchers = __webpack_require__(366);
+	var _dispatchers = __webpack_require__(365);
 
-	var _reducers = __webpack_require__(367);
+	var _reducers = __webpack_require__(366);
 
 	var _constants = __webpack_require__(4);
 
@@ -71,10 +71,10 @@
 	var Router = __webpack_require__(169).Router;
 	var Route = __webpack_require__(169).Route;
 	var Provider = __webpack_require__(339).Provider;
-	var createBrowserHistory = __webpack_require__(368);
-	var moment = __webpack_require__(224);
-	__webpack_require__(299);
-	__webpack_require__(369);
+	var createBrowserHistory = __webpack_require__(367);
+	var moment = __webpack_require__(220);
+	__webpack_require__(295);
+	__webpack_require__(368);
 
 	var createStore = __webpack_require__(346).createStore;
 	//import {tabCreator, setSpecCreator} from './components/clinicadmin/actions.js'
@@ -381,7 +381,8 @@
 	    wrongFieldsInMyUserInfo: {},
 	    optionsIns: [{ "value": '1', "label": "Insurance1111" }, { "value": '2', "label": "Insurance 222" }],
 	    appointmentsFilter: {},
-	    appointments: [{ id: 1, patient: {} }]
+	    appointments: [{ id: 1, patient: {} }],
+	    editAppointmentFlag: -1
 	};
 
 	function loadSpecialitiesFromServer(callback) {
@@ -548,7 +549,7 @@
 
 	var _searchDoctorLine2 = _interopRequireDefault(_searchDoctorLine);
 
-	var _myDoctorContainer = __webpack_require__(220);
+	var _myDoctorContainer = __webpack_require__(324);
 
 	var _myDoctorContainer2 = _interopRequireDefault(_myDoctorContainer);
 
@@ -26657,11 +26658,13 @@
 	exports.renderValue = renderValue;
 	exports.loadDataFromServer = loadDataFromServer;
 	exports.removeBusyFromChosenDate = removeBusyFromChosenDate;
+	exports.showError = showError;
+	exports.showSuccess = showSuccess;
 
 	function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
 	var React = __webpack_require__(5);
-	var moment = __webpack_require__(224);
+	var moment = __webpack_require__(220);
 
 	function formUrl(pathname, parameters) {
 	    console.log('FormUrl parameters are ', parameters);
@@ -26713,2052 +26716,38 @@
 	}
 
 	function removeBusyFromChosenDate(data, appDate) {
-	    var hours = data[appDate.format('DD') - 1].spans;
-	    for (var i = 0; i < hours.length; i++) {
-	        if (hours[i].start === appDate.utc().format('HH:mm')) {
-	            console.log('removeBusyFromChosenDate', appDate.utc().format('HH:mm'));
-	            hours[i].busy = false;
-	            break;
-	        }
-	    }
-	    data[appDate.format('DD') - 1].spans = hours;
+	    //var hours = data[appDate.format('DD') - 1].spans;
+	    //for (var i = 0; i < hours.length; i++) {
+	    //    if (hours[i].start === appDate.utc().format('HH:mm')) {
+	    //        console.log('removeBusyFromChosenDate', appDate.utc().format('HH:mm'));
+	    //        hours[i].busy = false;
+	    //        break;
+	    //    }
+	    //}
+	    //data[appDate.format('DD') - 1].spans = hours;
 	    return data;
+	}
+
+	function showError(text) {
+	    var node = document.createElement("LI");
+	    var textNode = document.createTextNode(text);
+	    node.appendChild(textNode);
+	    document.getElementById("alert-fail-messages").appendChild(node);
+	    var alertElement = document.getElementById("alert-fail");
+	    alertElement.classList.remove("invisible");
+	}
+
+	function showSuccess(text) {
+	    var node = document.createElement("LI");
+	    var textNode = document.createTextNode(text);
+	    node.appendChild(textNode);
+	    document.getElementById("alert-success-messages").appendChild(node);
+	    var alertElement = document.getElementById("alert-success");
+	    alertElement.classList.remove("invisible");
 	}
 
 /***/ },
 /* 220 */
-/***/ function(module, exports, __webpack_require__) {
-
-	'use strict';
-
-	var _extends = Object.assign || function (target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i]; for (var key in source) { if (Object.prototype.hasOwnProperty.call(source, key)) { target[key] = source[key]; } } } return target; };
-
-	var _MyDoctorEditSharedComponent = __webpack_require__(221);
-
-	var _MyDoctorEditSharedComponent2 = _interopRequireDefault(_MyDoctorEditSharedComponent);
-
-	var _actions = __webpack_require__(3);
-
-	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
-
-	/**
-	 * Created by fps on 20/04/16.
-	 */
-	var React = __webpack_require__(5);
-	var ReactDOM = __webpack_require__(163);
-	var Router = __webpack_require__(169).Router;
-	var Select = __webpack_require__(162);
-
-	var MyDoctor = React.createClass({
-	    displayName: 'MyDoctor',
-
-	    render: function render() {
-	        return React.createElement(
-	            'article',
-	            { className: 'doctor' },
-	            React.createElement(
-	                'div',
-	                { className: 'doctor__image' },
-	                React.createElement('img', { src: '/resources/pics/' + this.props.data.image + '.png', alt: 'Doctor\'s name',
-	                    title: 'Doctor\'s name', width: '90',
-	                    height: '90' })
-	            ),
-	            React.createElement(
-	                'div',
-	                { className: 'doctor-block' },
-	                React.createElement(
-	                    'div',
-	                    { className: 'doctor-title' },
-	                    React.createElement(
-	                        'h2',
-	                        { className: 'doctor__name' },
-	                        React.createElement(
-	                            'span',
-	                            null,
-	                            this.props.data.firstName,
-	                            ' ',
-	                            this.props.data.lastName
-	                        )
-	                    ),
-	                    React.createElement(
-	                        'div',
-	                        { className: 'rating' },
-	                        React.createElement(
-	                            'div',
-	                            { className: 'rating-block' },
-	                            React.createElement(
-	                                'span',
-	                                { className: 'rating__name' },
-	                                'Rating'
-	                            ),
-	                            React.createElement(
-	                                'span',
-	                                { className: 'rating__value' },
-	                                this.props.data.rating
-	                            ),
-	                            React.createElement(
-	                                'span',
-	                                { className: 'rating__overall' },
-	                                '/10'
-	                            )
-	                        ),
-	                        React.createElement(
-	                            'div',
-	                            { className: 'rating-block' },
-	                            React.createElement(
-	                                'span',
-	                                { className: 'rating__name' },
-	                                'Avaliações'
-	                            ),
-	                            React.createElement(
-	                                'span',
-	                                { className: 'rating__value' },
-	                                this.props.data.reviewsNumber
-	                            )
-	                        )
-	                    )
-	                ),
-	                React.createElement(
-	                    'div',
-	                    { className: 'doctor__specs' },
-	                    this.props.data.specialitiesInString
-	                ),
-	                React.createElement(
-	                    'div',
-	                    { className: 'doctor__describe' },
-	                    ' ',
-	                    this.props.data.description
-	                ),
-	                React.createElement(
-	                    'div',
-	                    { className: 'doctor__experience' },
-	                    'esperiência ',
-	                    new Date().getFullYear() - this.props.data.startedWorking,
-	                    ' anos'
-	                ),
-	                React.createElement(
-	                    'div',
-	                    { className: 'doctor__price' },
-	                    'Preço:',
-	                    React.createElement(
-	                        'span',
-	                        null,
-	                        this.props.data.price.toFixed(2),
-	                        ' €'
-	                    )
-	                ),
-	                React.createElement(
-	                    'a',
-	                    { className: 'edit', onClick: this.props.handleEditClick },
-	                    React.createElement('i', { className: 'fa fa-pencil',
-	                        'aria-hidden': 'true' }),
-	                    'Editar'
-	                )
-	            )
-	        );
-	    }
-	});
-
-	var DeleteResultMessage = React.createClass({
-	    displayName: 'DeleteResultMessage',
-
-	    render: function render() {
-	        return !this.props.justDeleted ? React.createElement('div', null) : !this.props.deletedError ? React.createElement(
-	            'div',
-	            { className: 'medicos-form__item' },
-	            React.createElement(
-	                'label',
-	                null,
-	                'deleted successfully'
-	            )
-	        ) : React.createElement(DeleteResultMessages, { deletedMessages: this.props.deletedMessages });
-	    }
-	});
-
-	var DeleteResultMessages = React.createClass({
-	    displayName: 'DeleteResultMessages',
-
-	    render: function render() {
-	        var errorNodes = this.props.deletedMessages.map(function (message) {
-	            return React.createElement(
-	                'div',
-	                { key: message, className: 'medicos-form__item', style: 'color: red' },
-	                React.createElement(
-	                    'label',
-	                    null,
-	                    message
-	                )
-	            );
-	        });
-
-	        return React.createElement(
-	            'div',
-	            null,
-	            errorNodes
-	        );
-	    }
-	});
-
-	var MyDoctorContainer = React.createClass({
-	    displayName: 'MyDoctorContainer',
-
-	    getInitialState: function getInitialState() {
-	        return {
-	            edit: false,
-	            justDeleted: false,
-	            deletedError: false,
-	            deletedMessages: []
-	        };
-	    },
-
-	    markWhichIntervalsAreOfThisDoctorProfile: function markWhichIntervalsAreOfThisDoctorProfile(data) {
-	        for (var i = 0; i < data.allIntervals.length; i++) {
-	            if (data.allIntervals[i].doctorprofile_id = data.doctorprofile_id) {
-	                for (var j = 0; j < data.allIntervals[i].intervals.length; j++) {
-	                    data.allIntervals[i].intervals[j].doctorprofile_id = data.doctorprofile_id;
-	                }
-	            }
-	        }
-	        return data;
-	    },
-
-	    getDoctorProfileDetails: function getDoctorProfileDetails() {
-	        $.ajax({
-	            url: "/api/getDoctorProfileDetails?doctorProfile_id=" + this.props.data.doctorprofile_id,
-	            dataType: 'json',
-	            cache: false,
-	            success: (function (data) {
-	                var dataWithIntervals = this.markWhichIntervalsAreOfThisDoctorProfile(data);
-	                this.props.dispatch((0, _actions.setDoctorEdit)(dataWithIntervals));
-	                var el = document.getElementById("spinner");
-	                el.classList.add("invisible");
-	            }).bind(this),
-	            error: (function (xhr, status, err) {
-	                console.error(this.props.url, status, err.toString());
-	            }).bind(this)
-	        });
-	    },
-
-	    handleEditClick: function handleEditClick() {
-	        if (this.props.doctorEditFlag === this.props.data.doctorprofile_id) {
-	            this.props.dispatch((0, _actions.setEditDoctorFlag)(-1));
-	            this.props.dispatch((0, _actions.setDoctorEdit)({
-	                specialities: [],
-	                doctorprofile_id: "",
-	                firstName: "",
-	                lastName: "",
-	                courses: "",
-	                education: "",
-	                services: "",
-	                "schedule": {
-	                    "schedule_id": null,
-	                    "clinic": null,
-	                    "doctor": null,
-	                    "created": null,
-	                    "startingFrom": null,
-	                    "validity": null,
-	                    "days": []
-	                },
-	                vacations: [],
-	                startedWorking: "",
-	                description: "",
-	                price: "",
-	                stateName: ""
-	            }));
-	        } else {
-	            this.props.dispatch((0, _actions.setEditDoctorFlag)(this.props.data.doctorprofile_id));
-	            this.getDoctorProfileDetails();
-	        }
-	    },
-
-	    removeDeletedFromList: function removeDeletedFromList(doctor_id) {
-	        var tempDocOptions = JSON.parse(JSON.stringify(this.props.optionsDoctors));
-	        var tempDoctors = JSON.parse(JSON.stringify(this.props.myDoctors));
-	        console.log("tempDocOptions", tempDocOptions);
-	        console.log("tempDoctors", tempDoctors);
-	        for (var i = tempDoctors.length - 1; i >= 0; i--) {
-	            console.log("tempDoctors[i] ", i, " ", tempDoctors[i]);
-	            if (tempDoctors[i].doctor_id == doctor_id) {
-	                tempDoctors.splice(i, 1);
-	                break;
-	            }
-	        }
-	        for (var i = tempDocOptions.length - 1; i >= 0; i--) {
-	            console.log("tempDocOptions[i] ", i, " ", tempDocOptions[i]);
-	            if (tempDocOptions[i].value == doctor_id) {
-	                tempDocOptions.splice(i, 1);
-	                break;
-	            }
-	        }
-	        this.props.dispatch((0, _actions.setDocOptionsCreator)(tempDocOptions));
-	        this.props.dispatch((0, _actions.setMyDocsCreator)(tempDoctors));
-	    },
-
-	    handleDeleteClick: function handleDeleteClick() {
-	        var el = document.getElementById("spinner");
-	        el.classList.remove("invisible");
-	        var tokenValue = $("meta[name='_csrf']").attr("content");
-	        $.ajax({
-	            url: "/api/deleteDoctor?doctorProfile_id=" + this.props.data.doctorprofile_id,
-	            dataType: 'json',
-	            headers: {
-	                'Accept': 'application/json',
-	                'X-CSRF-TOKEN': tokenValue
-	            },
-	            type: 'DELETE',
-	            cache: false,
-	            success: (function (data) {
-	                el.classList.add("invisible");
-	                for (var key in data) {
-	                    var node = document.createElement("LI");
-	                    var textnode = document.createTextNode(data[key]);
-	                    node.appendChild(textnode);
-	                    document.getElementById("alert-success-messages").appendChild(node);
-	                }
-	                var alertElement = document.getElementById("alert-success");
-	                alertElement.classList.remove("invisible");
-	                this.setState({
-	                    saveError: false,
-	                    justSaved: true,
-	                    saveMessages: data
-	                });
-	                this.setState({
-	                    deletedError: false,
-	                    justDeleted: true,
-	                    deletedMessages: data
-	                });
-	                this.removeDeletedFromList(this.props.data.doctor_id);
-	            }).bind(this),
-	            error: (function (xhr, status, err) {
-	                el.classList.add("invisible");
-	                for (var key in err) {
-	                    var node = document.createElement("LI");
-	                    var textnode = document.createTextNode(err[key]);
-	                    node.appendChild(textnode);
-	                    document.getElementById("alert-fail-messages").appendChild(node);
-	                }
-	                var alertElement = document.getElementById("alert-fail");
-	                alertElement.classList.remove("invisible");
-	                console.log(xhr, status, err);
-	                this.setState({
-	                    deletedError: true,
-	                    justDeleted: true,
-	                    deletedMessages: err
-	                });
-	                console.error(this.props.url, status, err.toString());
-	            }).bind(this)
-	        });
-	    },
-
-	    render: function render() {
-	        var isEditModule = true;
-	        return this.props.doctorEditFlag === this.props.data.doctorprofile_id ? React.createElement(
-	            _MyDoctorEditSharedComponent2.default,
-	            { handleShowClick: this.handleEditClick, data: this.props.doctorEdit,
-	                dispatch: this.props.dispatch, doctorEditFlag: this.props.doctorEditFlag,
-	                optionsSpec: this.props.optionsSpec, doctorEdit: this.props.doctorEdit,
-	                newDoctor: this.props.newDoctor,
-	                saveButtonName: 'Guardar', hideFormSign: 'Hide form and reset changes',
-	                isEditModule: isEditModule,
-	                wrongFieldsInEditDoctor: this.props.wrongFieldsInEditDoctor,
-	                wrongFieldsInNewDoctor: this.props.wrongFieldsInNewDoctor },
-	            React.createElement(
-	                'div',
-	                { className: 'doctor-form__item doctor-form__name' },
-	                React.createElement(
-	                    'label',
-	                    null,
-	                    this.props.data.firstName,
-	                    ' ',
-	                    this.props.data.lastName
-	                ),
-	                React.createElement(
-	                    'a',
-	                    { className: 'edit', onClick: this.handleDeleteClick },
-	                    React.createElement('i', { className: 'fa fa-trash',
-	                        'aria-hidden': 'true' }),
-	                    'Tirar médico'
-	                ),
-	                React.createElement(
-	                    'div',
-	                    { className: 'rating' },
-	                    React.createElement(
-	                        'div',
-	                        { className: 'rating-block' },
-	                        React.createElement(
-	                            'span',
-	                            { className: 'rating__name' },
-	                            'Rating'
-	                        ),
-	                        React.createElement(
-	                            'span',
-	                            { className: 'rating__value' },
-	                            this.props.data.rating
-	                        ),
-	                        React.createElement(
-	                            'span',
-	                            { className: 'rating__overall' },
-	                            '/10'
-	                        )
-	                    ),
-	                    React.createElement(
-	                        'div',
-	                        { className: 'rating-block' },
-	                        React.createElement(
-	                            'span',
-	                            { className: 'rating__name' },
-	                            'Avaliações'
-	                        ),
-	                        React.createElement(
-	                            'span',
-	                            { className: 'rating__value' },
-	                            this.props.data.reviewsNumber
-	                        )
-	                    )
-	                )
-	            )
-	        ) : React.createElement(MyDoctor, _extends({ handleEditClick: this.handleEditClick }, this.props));
-	    }
-	});
-
-	module.exports = MyDoctorContainer;
-
-/***/ },
-/* 221 */
-/***/ function(module, exports, __webpack_require__) {
-
-	'use strict';
-
-	var _horario = __webpack_require__(222);
-
-	var _horario2 = _interopRequireDefault(_horario);
-
-	var _vacationsComponent = __webpack_require__(328);
-
-	var _vacationsComponent2 = _interopRequireDefault(_vacationsComponent);
-
-	var _actions = __webpack_require__(3);
-
-	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
-
-	/**
-	 * Created by fps on 20/04/16.
-	 */
-	var React = __webpack_require__(5);
-	var ReactDOM = __webpack_require__(163);
-	var Router = __webpack_require__(169).Router;
-	var Select = __webpack_require__(162);
-
-	var ImageName = React.createClass({
-	    displayName: 'ImageName',
-
-	    render: function render() {
-	        return React.createElement(
-	            'span',
-	            { className: 'upload-image__file-name' },
-	            React.createElement('i', { className: 'fa fa-picture-o',
-	                'aria-hidden': 'true' }),
-	            this.props.logoName
-	        );
-	    }
-
-	});
-
-	var MyDoctorEditSharedComponent = React.createClass({
-	    displayName: 'MyDoctorEditSharedComponent',
-
-	    getInitialState: function getInitialState() {
-	        return {
-	            searchable: true,
-	            selectSpecValue: undefined,
-	            multi: true,
-	            selectedSpecs: [],
-	            insCompList: [],
-	            selectedIns: [],
-	            priceWrong: true,
-	            firstNameWrong: true,
-	            lastNameWrong: true,
-	            nifWrong: true,
-	            saveMessages: []
-	        };
-	    },
-
-	    updateSpecValue: function updateSpecValue(newValue) {
-	        var tempValue = newValue == "" ? 'all' : newValue;
-	        if (tempValue === 'all' || this.valueExists(this.props.data.specialities, tempValue)) {
-	            this.setState(this.state);
-	        } else {
-	            var specName = this.getSpecName(tempValue);
-	            var newSpec = { speciality_id: tempValue, specName: specName };
-	            if (this.props.data.doctorprofile_id == undefined) {
-	                var tempNewDoctor = JSON.parse(JSON.stringify(this.props.newDoctor));
-	                var tempFieldsState = JSON.parse(JSON.stringify(this.props.wrongFieldsInNewDoctor));
-	            } else {
-	                var tempNewDoctor = JSON.parse(JSON.stringify(this.props.doctorEdit));
-	                var tempFieldsState = JSON.parse(JSON.stringify(this.props.wrongFieldsInEditDoctor));
-	            }
-	            tempFieldsState.specialitiesWrong = false;
-	            tempNewDoctor.specialities.push(newSpec);
-	            if (this.props.data.doctorprofile_id == undefined) {
-	                this.props.dispatch((0, _actions.setWrongFieldsInNewDoctor)(tempFieldsState));
-	                this.props.dispatch((0, _actions.setNewDoctor)(tempNewDoctor));
-	            } else {
-	                this.props.dispatch((0, _actions.setWrongFieldsInEditDoctor)(tempFieldsState));
-	                this.props.dispatch((0, _actions.setDoctorEdit)(tempNewDoctor));
-	            }
-	        }
-	    },
-
-	    getSpecName: function getSpecName(specId) {
-	        for (var i = 0; i < this.props.optionsSpec.length; i++) {
-	            if (this.props.optionsSpec[i].value === specId) {
-	                return this.props.optionsSpec[i].label;
-	            }
-	        }
-	    },
-
-	    deleteSelectedSpec: function deleteSelectedSpec(id) {
-	        var toDelete = JSON.parse(JSON.stringify(this.props.data.specialities));
-	        var selectedSpecs = this.deleteFromSpecsArrayById(toDelete, id);
-	        selectedSpecs.length == 0 ? this.setState({ selectedSpecsEmpty: true }) : this.setState({ selectedSpecsEmpty: false });
-	        var tempData = JSON.parse(JSON.stringify(this.props.data));
-	        tempData.specialities = selectedSpecs;
-	        this.props.data.doctorprofile_id == undefined ? this.props.dispatch((0, _actions.setNewDoctor)(tempData)) : this.props.dispatch((0, _actions.setDoctorEdit)(tempData));
-	        if (selectedSpecs.length === 0) {
-	            if (this.props.data.doctorprofile_id == undefined) {
-	                var tempFieldsState = JSON.parse(JSON.stringify(this.props.wrongFieldsInNewDoctor));
-	            } else {
-	                var tempFieldsState = JSON.parse(JSON.stringify(this.props.wrongFieldsInEditDoctor));
-	            }
-	            tempFieldsState.specialitiesWrong = true;
-	            if (this.props.data.doctorprofile_id == undefined) {
-	                this.props.dispatch((0, _actions.setWrongFieldsInNewDoctor)(tempFieldsState));
-	            } else {
-	                this.props.dispatch((0, _actions.setWrongFieldsInEditDoctor)(tempFieldsState));
-	            }
-	        }
-	    },
-
-	    deleteFromSpecsArrayById: function deleteFromSpecsArrayById(array, id) {
-	        var i = 0;
-	        while (i < array.length) {
-	            if (array[i].speciality_id === id) {
-	                array.splice(i, 1);
-	                break;
-	            }
-	            i++;
-	        }
-	        return array;
-	    },
-
-	    valueExists: function valueExists(array, id) {
-	        for (var i = 0; i < array.length; i++) {
-	            if (array[i].speciality_id === id) return true;
-	        }
-	        return false;
-	    },
-
-	    renderSelectedSpecs: function renderSelectedSpecs(specs) {
-	        if (specs === undefined || specs === null) return;
-	        var deleteSelectedSpec = this.deleteSelectedSpec;
-	        var specNodes = specs.map(function (spec) {
-	            return React.createElement(
-	                'div',
-	                { className: 'chosen-specs__item', key: spec.speciality_id },
-	                React.createElement(
-	                    'span',
-	                    null,
-	                    spec.specName
-	                ),
-	                React.createElement('span', { className: 'Select-clear-zone',
-	                    onClick: deleteSelectedSpec.bind(null, spec.speciality_id) })
-	            );
-	        });
-	        return React.createElement(
-	            'div',
-	            { className: 'chosen-specs' },
-	            specNodes
-	        );
-	    },
-
-	    onFileChange: function onFileChange(e) {
-	        e.target.files[0].size > 200000 ? this.setState({
-	            logoName: "Sorry, file size should not exceed 200 kb"
-	        }) : this.setState({
-	            logoName: e.target.files[0].name,
-	            logoFile: e.target.files[0]
-	        });
-	    },
-
-	    getBase64Image: function getBase64Image(imgElem) {
-	        var canvas = document.createElement("canvas");
-	        canvas.width = imgElem.clientWidth;
-	        canvas.height = imgElem.clientHeight;
-	        var ctx = canvas.getContext("2d");
-	        ctx.drawImage(imgElem, 0, 0);
-	        var dataURL = canvas.toDataURL("image/png");
-	        return dataURL.replace(/^data:image\/(png|jpg);base64,/, "");
-	    },
-
-	    addFieldToNewDoctor: function addFieldToNewDoctor(fieldName, event) {
-	        console.log(fieldName, event.target.value);
-	        if (fieldName === 'kids' || fieldName === 'home') {
-	            var value = event.target.checked;
-	        } else if (fieldName === 'stateName') {
-	            var value;
-	            event.target.checked ? value = 'ACTIVE' : 'inactive';
-	        } else {
-	            console.log("else", fieldName, event.target.value);
-	            var value = event.target.value;
-	            this.checkValue(fieldName, event.target.value.trim());
-	        }
-
-	        if (this.props.data.doctorprofile_id == undefined) {
-	            var tempNewDoctor = JSON.parse(JSON.stringify(this.props.newDoctor));
-	            tempNewDoctor[fieldName] = value;
-	            this.props.dispatch((0, _actions.setNewDoctor)(tempNewDoctor));
-	        } else {
-	            var tempEditDoctor = JSON.parse(JSON.stringify(this.props.doctorEdit));
-	            tempEditDoctor[fieldName] = value;
-
-	            this.props.dispatch((0, _actions.setDoctorEdit)(tempEditDoctor));
-	        }
-	    },
-
-	    checkValue: function checkValue(fieldName, value) {
-	        if (this.props.data.doctorprofile_id == undefined) {
-	            var tempFieldsState = JSON.parse(JSON.stringify(this.props.wrongFieldsInNewDoctor));
-	        } else {
-	            var tempFieldsState = JSON.parse(JSON.stringify(this.props.wrongFieldsInEditDoctor));
-	        }
-	        if ((fieldName === "firstName" || fieldName === "lastName") && this.props.data.doctor_id == -1 || fieldName === "description" || fieldName === "services" || fieldName === "startedWorking" || fieldName === "education") {
-	            if (value == undefined || value.length === 0) {
-
-	                tempFieldsState[fieldName + 'Wrong'] = true;
-	                //this.setState({
-	                //    [fieldName + 'Wrong']: true
-	                //})
-	            } else {
-	                    tempFieldsState[fieldName + 'Wrong'] = false;
-	                    //this.setState({
-	                    //    [fieldName + 'Wrong']: false
-	                    //})
-	                }
-	        } else if (fieldName === 'price') {
-	                if (!/^(\d{1,3})?(,?\d{3})*(\.\d{2})?$/.test(value) || value.toString().length === 0) {
-	                    tempFieldsState[fieldName + 'Wrong'] = true;
-	                    //this.setState({
-	                    //    [fieldName + 'Wrong']: true
-	                    //})
-	                } else {
-	                        tempFieldsState[fieldName + 'Wrong'] = false;
-	                        //this.setState({
-	                        //    [fieldName + 'Wrong']: false
-	                        //})
-	                    }
-	            }
-	        if (this.props.data.doctorprofile_id == undefined) {
-	            this.props.dispatch((0, _actions.setWrongFieldsInNewDoctor)(tempFieldsState));
-	        } else {
-	            this.props.dispatch((0, _actions.setWrongFieldsInEditDoctor)(tempFieldsState));
-	        }
-	    },
-
-	    updateMyDoctorsAfterSavingNew: function updateMyDoctorsAfterSavingNew(data) {
-	        var tempMyDoctor = JSON.parse(JSON.stringify(this.props.myDoctors));
-	        tempMyDoctor.unshift(data);
-	        this.props.dispatch((0, _actions.setMyDocsCreator)(tempMyDoctor));
-
-	        var tempDocOptions = JSON.parse(JSON.stringify(this.props.optionsDoctors));
-	        tempDocOptions.push({
-	            value: data.doctor_id,
-	            label: data.firstName + ' ' + data.lastName
-	        });
-	        this.props.dispatch((0, _actions.setWrongFieldsInNewDoctor)({
-	            firstNameWrong: true,
-	            lastNameWrong: true,
-	            nifWrong: true,
-	            priceWrong: true,
-	            descriptionWrong: true,
-	            startedWorkingWrong: true,
-	            servicesWrong: true,
-	            educationWrong: true
-	        }));
-	        this.props.dispatch((0, _actions.setDocOptionsCreator)(tempDocOptions));
-	        this.props.dispatch((0, _actions.setNewDoctor)({
-	            "firstName": "",
-	            "lastName": "",
-	            "doctorprofile_id": null,
-	            "startedWorking": "",
-	            "image": null,
-	            "rating": null,
-	            "services": "",
-	            "courses": "",
-	            "nif": "",
-	            "reviewsNumber": null,
-	            "description": "",
-	            "education": "",
-	            "kids": false,
-	            "home": false,
-	            "price": "",
-	            "specialitiesInString": "",
-	            "reviews": [],
-	            "clinic": null,
-	            "created": null,
-	            "doctorBase": null,
-	            "specialities": [],
-	            "state": null,
-	            "region": null,
-	            "schedule": {
-	                "schedule_id": null,
-	                "clinic": null,
-	                "doctor": null,
-	                "created": null,
-	                "startingFrom": null,
-	                "validity": null,
-	                "days": []
-	            },
-	            "clinic_id": null,
-	            "doctor_id": -1,
-	            "firstName": "",
-	            "lastName": "",
-	            "stateName": null,
-	            "name": "",
-	            "region_id": null,
-	            "allIntervals": []
-	        }));
-	    },
-
-	    checkBeforeSave: function checkBeforeSave() {
-	        if (this.props.data.doctorprofile_id == undefined) {
-	            var tempFieldsState = JSON.parse(JSON.stringify(this.props.wrongFieldsInNewDoctor));
-	        } else {
-	            var tempFieldsState = JSON.parse(JSON.stringify(this.props.wrongFieldsInEditDoctor));
-	        }
-	        for (var key in tempFieldsState) {
-	            console.log("Current key ", key, tempFieldsState[key]);
-	            if (tempFieldsState[key]) {
-	                console.log("Found wrong key", key, tempFieldsState[key]);
-	                return false;
-	            }
-	        }
-	        return true;
-	    },
-
-	    handleSaveButtonClick: function handleSaveButtonClick(event) {
-	        console.log("handleSaveButtonClick", event);
-	        event.preventDefault();
-	        if (!this.checkBeforeSave()) {
-	            var node = document.createElement("LI");
-	            var textnode = document.createTextNode("Error, please check entered data");
-	            node.appendChild(textnode);
-	            document.getElementById("alert-fail-messages").appendChild(node);
-
-	            var alertElement = document.getElementById("alert-fail");
-	            alertElement.classList.remove("invisible");
-	            this.setState({
-	                saveError: true,
-	                justSaved: true,
-	                saveMessages: ["Error, please check entered data"]
-	            });
-	            return;
-	        }
-
-	        var el = document.getElementById("spinner");
-	        el.classList.remove("invisible");
-	        var tokenValue = $("meta[name='_csrf']").attr("content");
-
-	        $.ajax({
-	            url: this.props.data.doctorprofile_id == undefined ? "/api/createDoctor" : "/api/saveDoctor",
-	            dataType: 'json',
-	            headers: {
-	                'Accept': 'application/json',
-	                'Content-Type': 'application/json',
-	                'X-CSRF-TOKEN': tokenValue
-	            },
-	            type: 'POST',
-	            data: JSON.stringify(this.props.data),
-	            cache: false,
-	            success: (function (data) {
-	                el.classList.add("invisible");
-	                console.log(data);
-	                var node = document.createElement("LI");
-	                var textnode = document.createTextNode("New doctor saved successfully");
-	                node.appendChild(textnode);
-	                document.getElementById("alert-success-messages").appendChild(node);
-	                var alertElement = document.getElementById("alert-success");
-	                alertElement.classList.remove("invisible");
-	                if (this.props.data.doctorprofile_id == undefined) {
-	                    this.updateMyDoctorsAfterSavingNew(data);
-	                }
-	            }).bind(this),
-	            error: (function (xhr, status, err) {
-	                el.classList.add("invisible");
-	                for (var key in err) {
-	                    var node = document.createElement("LI");
-	                    var textnode = document.createTextNode(err[key]);
-	                    node.appendChild(textnode);
-	                    document.getElementById("alert-fail-messages").appendChild(node);
-	                }
-	                var alertElement = document.getElementById("alert-fail");
-	                alertElement.classList.remove("invisible");
-	            }).bind(this)
-	        });
-	    },
-
-	    render: function render() {
-	        var redText = {
-	            color: 'red'
-	        };
-	        console.log("this.props.data.kids", this.props.data.kids);
-	        return React.createElement(
-	            'form',
-	            { className: 'doctor-form' },
-	            React.createElement(
-	                'fieldset',
-	                null,
-	                React.createElement(
-	                    'a',
-	                    { className: 'cancel' },
-	                    React.createElement('i', { className: 'fa fa-pencil', 'aria-hidden': 'true' }),
-	                    React.createElement(
-	                        'span',
-	                        { onClick: this.props.handleShowClick },
-	                        this.props.hideFormSign
-	                    )
-	                ),
-	                React.createElement(
-	                    'legend',
-	                    { className: 'doctor-form__title header-form' },
-	                    'Doctor information'
-	                ),
-	                this.props.children,
-	                React.createElement(
-	                    'div',
-	                    { className: 'doctor-form__item doctor-form__image' },
-	                    React.createElement(
-	                        'label',
-	                        null,
-	                        'Imagem'
-	                    ),
-	                    React.createElement('img', { src: '/resources/pics/' + this.props.data.image + '.png', alt: 'Imagem', width: '70',
-	                        height: '70' }),
-	                    React.createElement(
-	                        'div',
-	                        { className: 'upload-image' },
-	                        React.createElement('input', { type: 'file', id: '2', accept: 'image/gif, image/jpeg, image/png',
-	                            onChange: this.onFileChange }),
-	                        React.createElement(
-	                            'label',
-	                            { htmlFor: '2' },
-	                            React.createElement('i', { className: 'fa fa-pencil', 'aria-hidden': 'true' }),
-	                            'Escolher imagem'
-	                        ),
-	                        this.state.logoName === undefined ? "" : React.createElement(ImageName, { logoName: this.state.logoName })
-	                    )
-	                ),
-	                React.createElement(
-	                    'div',
-	                    { className: 'doctor-form-options' },
-	                    React.createElement(
-	                        'div',
-	                        { className: 'doctor-form__item doctor-form-options__item' },
-	                        React.createElement('input', { type: 'checkbox', id: "check1" + this.props.data.doctorprofile_id,
-	                            name: 'doctor-form-checkbox',
-	                            checked: this.props.data.home,
-	                            onChange: this.addFieldToNewDoctor.bind(this, 'home') }),
-	                        React.createElement(
-	                            'label',
-	                            { htmlFor: "check1" + this.props.data.doctorprofile_id },
-	                            'Atendimento ao domicilio'
-	                        )
-	                    ),
-	                    React.createElement(
-	                        'div',
-	                        { className: 'doctor-form__item doctor-form-options__item' },
-	                        React.createElement('input', { type: 'checkbox', id: "check22" + this.props.data.doctorprofile_id,
-	                            name: 'doctor-form-checkbox',
-	                            checked: this.props.data.kids,
-	                            onChange: this.addFieldToNewDoctor.bind(this, 'kids') }),
-	                        React.createElement(
-	                            'label',
-	                            { htmlFor: "check22" + this.props.data.doctorprofile_id },
-	                            'Para criancas'
-	                        )
-	                    ),
-	                    React.createElement(
-	                        'div',
-	                        { className: 'doctor-form__item doctor-form-options__item' },
-	                        React.createElement('input', { type: 'checkbox', id: "check3" + this.props.data.doctorprofile_id,
-	                            name: 'doctor-form-checkbox',
-	                            checked: this.props.data.stateName === 'ACTIVE',
-	                            onChange: this.addFieldToNewDoctor.bind(this, 'stateName') }),
-	                        React.createElement(
-	                            'label',
-	                            { htmlFor: "check3" + this.props.data.doctorprofile_id },
-	                            'Mostrar na perquisa'
-	                        )
-	                    )
-	                ),
-	                React.createElement(
-	                    'div',
-	                    { className: 'doctor-form__item' },
-	                    React.createElement(
-	                        'label',
-	                        {
-	                            style: this.props.data.specialities === undefined || this.props.data.specialities === null || this.props.data.specialities.length == 0 ? redText : {} },
-	                        'Especialidade'
-	                    ),
-	                    React.createElement(Select, { ref: 'stateSelect',
-	                        value: undefined,
-	                        options: this.props.optionsSpec,
-	                        onChange: this.updateSpecValue,
-	                        searchable: this.state.searchable,
-	                        placeholder: 'enter speciality'
-
-	                    }),
-	                    this.props.data.specialities === undefined || this.props.data.specialities === null || this.props.data.specialities.length === 0 ? React.createElement(
-	                        'div',
-	                        { className: 'comment', style: redText },
-	                        'No specialities chosen'
-	                    ) : this.renderSelectedSpecs(this.props.data.specialities)
-	                ),
-	                React.createElement(
-	                    'div',
-	                    { className: 'doctor-form__item' },
-	                    React.createElement(
-	                        'label',
-	                        { htmlFor: '3',
-	                            style: this.props.data.description.length > 0 ? {} : redText },
-	                        'Informação'
-	                    ),
-	                    React.createElement('textarea', { id: '3',
-	                        value: this.props.data.description,
-	                        onChange: this.addFieldToNewDoctor.bind(this, 'description') })
-	                ),
-	                React.createElement(
-	                    'div',
-	                    { className: 'doctor-form__item' },
-	                    React.createElement(
-	                        'label',
-	                        {
-	                            style: this.props.data.startedWorking.toString().length > 0 ? {} : redText },
-	                        'Esperiência'
-	                    ),
-	                    React.createElement('input', { type: 'text',
-	                        value: this.props.data.startedWorking,
-	                        onChange: this.addFieldToNewDoctor.bind(this, 'startedWorking') })
-	                ),
-	                React.createElement(
-	                    'div',
-	                    { className: 'doctor-form__item' },
-	                    React.createElement(
-	                        'label',
-	                        { style: this.props.data.services.length > 0 ? {} : redText },
-	                        'Servicos'
-	                    ),
-	                    React.createElement('input', { type: 'text',
-	                        value: this.props.data.services,
-	                        onChange: this.addFieldToNewDoctor.bind(this, 'services') })
-	                ),
-	                React.createElement(
-	                    'div',
-	                    { className: 'doctor-form__item' },
-	                    React.createElement(
-	                        'label',
-	                        { style: this.props.data.education.length > 0 ? {} : redText },
-	                        'Formação'
-	                    ),
-	                    React.createElement('input', { type: 'text',
-	                        value: this.props.data.education,
-	                        onChange: this.addFieldToNewDoctor.bind(this, 'education') })
-	                ),
-	                React.createElement(
-	                    'div',
-	                    { className: 'doctor-form__item' },
-	                    React.createElement(
-	                        'label',
-	                        null,
-	                        'Cursos'
-	                    ),
-	                    React.createElement('input', { type: 'text',
-	                        value: this.props.data.courses,
-	                        onChange: this.addFieldToNewDoctor.bind(this, 'courses') })
-	                ),
-	                React.createElement(
-	                    'div',
-	                    { className: 'doctor-form__item' },
-	                    React.createElement(
-	                        'label',
-	                        {
-	                            style: !/^(\d{1,3})?(,?\d{3})*(\.\d{2})?$/.test(this.props.data.price) || this.props.data.price.length == 0 ? redText : {} },
-	                        'Preço'
-	                    ),
-	                    React.createElement('input', { type: 'text',
-	                        value: this.props.data.price,
-	                        onChange: this.addFieldToNewDoctor.bind(this, 'price') })
-	                )
-	            ),
-	            React.createElement('input', { type: 'checkbox', id: 'show-edit-vacation-1-' + this.props.data.doctorprofile_id,
-	                className: 'show-input show-input--vacation' }),
-	            React.createElement('label', { htmlFor: 'show-edit-vacation-1-' + this.props.data.doctorprofile_id,
-	                className: 'show-label show-label--vacation' }),
-	            React.createElement(_vacationsComponent2.default, this.props),
-	            React.createElement('input', { type: 'checkbox', id: 'show-edit-schedule-1-' + this.props.data.doctorprofile_id,
-	                className: 'show-input show-input--schedule' }),
-	            React.createElement('label', { htmlFor: 'show-edit-schedule-1-' + this.props.data.doctorprofile_id,
-	                className: 'show-label show-label--schedule' }),
-	            React.createElement(_horario2.default, this.props),
-	            React.createElement(
-	                'button',
-	                { className: 'btn doctor-form__btn',
-	                    onClick: this.handleSaveButtonClick },
-	                React.createElement(
-	                    'div',
-	                    null,
-	                    this.props.saveButtonName
-	                )
-	            )
-	        );
-	    }
-	});
-
-	module.exports = MyDoctorEditSharedComponent;
-
-/***/ },
-/* 222 */
-/***/ function(module, exports, __webpack_require__) {
-
-	'use strict';
-
-	var _extends = Object.assign || function (target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i]; for (var key in source) { if (Object.prototype.hasOwnProperty.call(source, key)) { target[key] = source[key]; } } } return target; };
-
-	var _calendar = __webpack_require__(223);
-
-	var _calendar2 = _interopRequireDefault(_calendar);
-
-	var _actions = __webpack_require__(3);
-
-	var _constants = __webpack_require__(4);
-
-	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
-
-	function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
-
-	/**
-	 * Created by fps on 20/04/16.
-	 */
-	var React = __webpack_require__(5);
-	var ReactDOM = __webpack_require__(163);
-	var Router = __webpack_require__(169).Router;
-	var Select = __webpack_require__(162);
-	var moment = __webpack_require__(224);
-	__webpack_require__(299);
-
-	var AddedDaySchedule = React.createClass({
-	    displayName: 'AddedDaySchedule',
-
-	    render: function render() {
-	        return React.createElement(
-	            'div',
-	            {
-	                className: this.props.data.doctorprofile_id === this.props.doctorEdit.doctorprofile_id ? "schedule-block-time__line" : "schedule-block-time__line disabled" },
-	            React.createElement('div', { className: 'schedule-block-day__title' }),
-	            React.createElement(
-	                'div',
-	                { className: 'schedule-block__item' },
-	                this.props.data.start
-	            ),
-	            React.createElement(
-	                'div',
-	                { className: 'schedule-block__item' },
-	                this.props.data.end
-	            ),
-	            React.createElement(
-	                'div',
-	                { className: 'schedule-block__item schedule-block__item-interval' },
-	                this.props.data.length,
-	                ' min'
-	            ),
-	            React.createElement(
-	                'div',
-	                { className: 'schedule-block__item' },
-	                this.props.data.startBreak
-	            ),
-	            React.createElement(
-	                'div',
-	                { className: 'schedule-block__item' },
-	                this.props.data.endBreak
-	            ),
-	            this.props.data.doctorprofile_id === this.props.doctorEdit.doctorprofile_id ? React.createElement(
-	                'a',
-	                { onClick: this.props.deleteDay.bind(null, this.props.data.start + this.props.data.end),
-	                    className: 'schedule-block__btn' },
-	                React.createElement('i', {
-	                    className: 'fa fa-trash',
-	                    'aria-hidden': 'true' })
-	            ) : React.createElement(
-	                'a',
-	                { className: 'schedule-block__btn' },
-	                React.createElement('i', {
-	                    className: 'fa fa-trash',
-	                    'aria-hidden': 'true' })
-	            )
-	        );
-	    }
-	});
-
-	var AddedDayScheduleList = React.createClass({
-	    displayName: 'AddedDayScheduleList',
-
-	    render: function render() {
-	        var dispatch = this.props.dispatch;
-	        var deleteDay = this.props.deleteDay;
-	        var doctorEdit = this.props.doctorEdit;
-	        var newDoctor = this.props.newDoctor;
-	        var dayScheduleNodes = this.props.data.map(function (daySchedule) {
-	            return React.createElement(AddedDaySchedule, { key: daySchedule.start + daySchedule.end, data: daySchedule, dispatch: dispatch,
-	                doctorEdit: doctorEdit, newDoctor: newDoctor,
-	                deleteDay: deleteDay });
-	        });
-
-	        return React.createElement(
-	            'div',
-	            { className: 'schedule-block-time' },
-	            dayScheduleNodes
-	        );
-	    }
-	});
-
-	var IntervalLabels = React.createClass({
-	    displayName: 'IntervalLabels',
-
-	    render: function render() {
-	        return React.createElement(
-	            'div',
-	            { className: 'schedule-block-labels' },
-	            React.createElement('div', { className: 'schedule-block-day__title' }),
-	            React.createElement(
-	                'div',
-	                { className: 'schedule-block__item' },
-	                React.createElement(
-	                    'div',
-	                    null,
-	                    'Inicio, e.g. 09:00'
-	                )
-	            ),
-	            React.createElement(
-	                'div',
-	                { className: 'schedule-block__item' },
-	                React.createElement(
-	                    'div',
-	                    null,
-	                    'Fim, e.g. 20:00'
-	                )
-	            ),
-	            React.createElement(
-	                'div',
-	                { className: 'schedule-block__item schedule-block__item-interval' },
-	                React.createElement(
-	                    'div',
-	                    null,
-	                    'Intervalo, minutes, e.g. 60'
-	                )
-	            ),
-	            React.createElement(
-	                'div',
-	                { className: 'schedule-block__item' },
-	                React.createElement(
-	                    'div',
-	                    null,
-	                    'Inicio do intervalo, , e.g. 13:30'
-	                )
-	            ),
-	            React.createElement(
-	                'div',
-	                { className: 'schedule-block__item' },
-	                React.createElement(
-	                    'div',
-	                    null,
-	                    'Fim do intervalo, e.g. 14:30'
-	                )
-	            ),
-	            React.createElement('div', { className: 'schedule-block__btn' })
-	        );
-	    }
-	});
-
-	var DayList = React.createClass({
-	    displayName: 'DayList',
-
-	    render: function render() {
-	        var dayNames = ['DOM', 'SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SAB'];
-	        var dayNodes = [];
-	        var dispatch = this.props.dispatch;
-	        var isEditModule = this.props.isEditModule;
-	        var newDoctor = this.props.newDoctor;
-	        var doctorEdit = this.props.doctorEdit;
-	        var doctorData = this.props.data;
-	        if (!this.props.even) {
-	            for (var i = 1; i < 8; i++) {
-	                dayNodes.push(React.createElement(Day, { key: i, dayNumber: i, dayName: dayNames[i % 7], dispatch: dispatch,
-	                    isEditModule: isEditModule,
-	                    newDoctor: newDoctor, doctorEdit: doctorEdit, doctorData: doctorData }));
-	            }
-	        } else {
-	            for (i = 8; i < 15; i++) {
-	                dayNodes.push(React.createElement(Day, { key: i, dayNumber: i, dayName: dayNames[i % 7], dispatch: dispatch,
-	                    isEditModule: isEditModule,
-	                    newDoctor: newDoctor, doctorEdit: doctorEdit, doctorData: doctorData }));
-	            }
-	        }
-	        return React.createElement(
-	            'div',
-	            null,
-	            dayNodes
-	        );
-	    }
-	});
-
-	var Day = React.createClass({
-	    displayName: 'Day',
-
-	    getInitialState: function getInitialState() {
-
-	        return {
-	            addedIntervals: []
-	        };
-	    },
-
-	    componentWillReceiveProps: function componentWillReceiveProps(nextProps) {
-	        if (nextProps.doctorData.allIntervals != undefined && this.state.addedIntervals != undefined && this.state.addedIntervals.length === 0) {
-	            var days = nextProps.doctorData.allIntervals;
-	            var addedIntervals = [];
-	            for (var i = 0; i < days.length; i++) {
-	                if (days[i].dayNumber === this.props.dayNumber) {
-
-	                    addedIntervals = addedIntervals.concat(days[i].intervals);
-	                }
-	            }
-	            this.setState({ addedIntervals: addedIntervals });
-	        }
-	    },
-
-	    areAllParamsSet: function areAllParamsSet() {
-	        var smthWrong = false;
-	        if (this.state.inicio === undefined || this.state.inicio == '') {
-	            this.setState({
-	                inicioWrong: true
-	            });
-	            smthWrong = true;
-	        } else {
-	            this.setState({
-	                inicioWrong: false
-	            });
-	        }
-	        if (this.state.fim === undefined || this.state.fim == '') {
-	            this.setState({
-	                fimWrong: true
-	            });
-	            smthWrong = true;
-	        } else {
-	            this.setState({
-	                fimWrong: false
-	            });
-	        }
-	        if (this.state.interval === undefined || this.state.interval == '') {
-	            this.setState({
-	                intervalWrong: true
-	            });
-	            smthWrong = true;
-	        } else {
-	            this.setState({
-	                intervalWrong: false
-	            });
-	        }
-	        if (smthWrong) return false;
-
-	        var inicio = moment(this.state.inicio, 'hh:mm');
-	        var fim = moment(this.state.fim, 'hh:mm');
-	        if (!inicio.isBefore(fim)) {
-	            this.setState({
-	                fimWrong: true,
-	                inicioWrong: true
-	            });
-
-	            return false;
-	        } else {
-	            this.setState({
-	                fimWrong: false,
-	                inicioWrong: false
-	            });
-	        }
-	        var interval = fim.diff(inicio, 'minutes');
-	        if (interval < this.state.interval) {
-	            this.setState({
-	                intervalWrong: true
-	            });
-	            return false;
-	        } else {
-	            this.setState({
-	                intervalWrong: false
-	            });
-	        }
-	        if ((this.state.iniciointerval === undefined || this.state.iniciointerval == '') && this.state.fiminterval != undefined && this.state.fiminterval != '') {
-	            this.setState({
-	                iniciointervalWrong: true
-	            });
-	            smthWrong = true;
-	        } else {
-	            this.setState({
-	                iniciointervalWrong: false
-	            });
-	        }
-	        if (this.state.iniciointerval != undefined && this.state.iniciointerval != '' && (this.state.fiminterval === undefined || this.state.fiminterval == '')) {
-	            this.setState({
-	                fimintervalWrong: true
-	            });
-	            smthWrong = true;
-	        } else {
-	            this.setState({
-	                fimintervalWrong: false
-	            });
-	        }
-
-	        if (this.state.iniciointerval != undefined && this.state.iniciointerval != '' && this.state.fiminterval != undefined && this.state.fiminterval != '') {
-	            var iniciointerval = moment(this.state.iniciointerval, 'hh:mm');
-	            var fiminterval = moment(this.state.fiminterval, 'hh:mm');
-	            if (!iniciointerval.isBefore(fiminterval) || !inicio.isBefore(iniciointerval) || iniciointerval.isAfter(fim)) {
-	                this.setState({
-	                    iniciointervalWrong: true
-	                });
-	                smthWrong = true;
-	            } else {
-	                this.setState({
-	                    iniciointervalWrong: false
-	                });
-	            }
-	            if (!fiminterval.isBefore(fim) || !inicio.isBefore(fiminterval)) {
-	                this.setState({
-	                    fimintervalWrong: true
-	                });
-	                smthWrong = true;
-	            } else {
-	                this.setState({
-	                    fimintervalWrong: false
-	                });
-	            }
-	        }
-	        if (smthWrong) {
-	            return false;
-	        } else {
-	            return true;
-	        }
-	    },
-
-	    overlapping: function overlapping() {
-	        var start = moment(this.state.inicio, 'hh:mm');
-	        var end = moment(this.state.fim, 'hh:mm');
-	        for (var i = 0; i < this.state.addedIntervals.length; i++) {
-	            var startOther = moment(this.state.addedIntervals[i].start, 'hh:mm');
-	            var endOther = moment(this.state.addedIntervals[i].end, 'hh:mm');
-	            if (!start.isBefore(startOther) && start.isBefore(endOther) || end.isAfter(startOther) && !end.isAfter(endOther) || start.isBefore(startOther) && end.isAfter(endOther)) {
-	                return true;
-	            }
-	        }
-	        return false;
-	    },
-
-	    addDay: function addDay() {
-	        var allParamsSet = this.areAllParamsSet();
-	        if (allParamsSet) {
-	            var overlapping = this.overlapping();
-	            if (!overlapping) {
-
-	                var spans = this.getSpans();
-	                var newInterval = {
-	                    start: this.state.inicio,
-	                    end: this.state.fim,
-	                    length: this.state.interval,
-	                    startBreak: this.state.iniciointerval === undefined || this.state.iniciointerval == '' ? null : this.state.iniciointerval,
-	                    endBreak: this.state.fiminterval === undefined || this.state.fiminterval == '' ? null : this.state.fiminterval,
-	                    spans: spans,
-	                    doctorprofile_id: this.props.doctorEdit.doctorprofile_id
-	                };
-	                var addedIntervals = JSON.parse(JSON.stringify(this.state.addedIntervals));
-	                addedIntervals.push(newInterval);
-	                this.setState({
-	                    inicio: undefined,
-	                    fim: undefined,
-	                    interval: undefined,
-	                    iniciointerval: undefined,
-	                    fiminterval: undefined
-	                });
-	                ReactDOM.findDOMNode(this.refs.inicio).value = "";
-	                ReactDOM.findDOMNode(this.refs.fim).value = "";
-	                ReactDOM.findDOMNode(this.refs.interval).value = "";
-	                ReactDOM.findDOMNode(this.refs.iniciointerval).value = "";
-	                ReactDOM.findDOMNode(this.refs.fiminterval).value = "";
-	                this.updateDoctorWithIntervals(addedIntervals);
-	            } else {
-	                this.setState({
-	                    inicioWrong: true,
-	                    fimWrong: true,
-	                    intervalWrong: true,
-	                    iniciointervalWrong: true,
-	                    fimintervalWrong: true
-	                });
-	            }
-	        }
-	    },
-
-	    deleteDay: function deleteDay(key) {
-	        var addedIntervals = JSON.parse(JSON.stringify(this.state.addedIntervals));
-	        for (var i = 0; i < addedIntervals.length; i++) {
-	            var day = addedIntervals[i];
-	            if (day.start + day.end === key) {
-	                addedIntervals.splice(i, 1);
-	                break;
-	            }
-	        }
-	        this.updateDoctorWithIntervals(addedIntervals);
-	    },
-
-	    updateDoctorWithIntervals: function updateDoctorWithIntervals(newIntervals) {
-	        var tempDay = { dayNumber: this.props.dayNumber, intervals: newIntervals };
-	        var tempDoctor;
-	        if (this.props.isEditModule) {
-	            tempDoctor = JSON.parse(JSON.stringify(this.props.doctorEdit));
-	        } else {
-	            tempDoctor = JSON.parse(JSON.stringify(this.props.newDoctor));
-	        }
-	        if (tempDoctor.schedule === "" || tempDoctor.schedule === undefined || tempDoctor.schedule === null) {
-	            console.log("schedule is emptly, creating new");
-	            var schedule = { days: [] };
-	            schedule.days.push(tempDay);
-	            tempDoctor.schedule = schedule;
-	        } else {
-	            var days = tempDoctor.schedule.days;
-	            var changed = false;
-	            for (var j = 0; j < days.length; j++) {
-	                if (days[j].dayNumber === this.props.dayNumber) {
-	                    tempDay.intervals.length == 0 ? days.splice(j, 1) : days.splice(j, 1, tempDay);
-	                    changed = true;
-	                    break;
-	                }
-	            }
-	            if (!changed) {
-	                days.push(tempDay);
-	            }
-	            console.log("schedule is not empty, putting new intervals to the current day");
-	        }
-	        for (var i = tempDoctor.allIntervals.length - 1; i >= 0; i--) {
-	            console.log("tempDoctor.allIntervals[i]", i, tempDoctor.allIntervals[i]);
-	            if (tempDoctor.allIntervals[i].dayNumber == this.props.dayNumber) {
-	                tempDoctor.allIntervals.splice(i, 1);
-	            }
-	        }
-	        tempDoctor.allIntervals.push(tempDay);
-
-	        if (this.props.isEditModule) {
-	            this.props.dispatch((0, _actions.setDoctorEdit)(tempDoctor));
-	        } else {
-	            this.props.dispatch((0, _actions.setNewDoctor)(tempDoctor));
-	        }
-	        this.setState({ addedIntervals: newIntervals });
-	    },
-
-	    getSpans: function getSpans() {
-
-	        var spans = this.fillSpans(this.state.inicio, this.state.iniciointerval === undefined || this.state.iniciointerval == '' ? this.state.fim : this.state.iniciointerval);
-	        if (this.state.iniciointerval != undefined && this.state.iniciointerval != '' && this.state.fiminterval != undefined && this.state.fiminterval != '') {
-	            spans = spans.concat(this.fillSpans(this.state.fiminterval, this.state.fim));
-	        }
-	        return spans;
-	    },
-
-	    fillSpans: function fillSpans(start, end) {
-	        var spans = [];
-	        var start = moment(start, 'HH:mm');
-	        var end = moment(end, 'HH:mm');
-	        while (!start.isAfter(end)) {
-	            var spanEnd = moment(start).add(this.state.interval, 'minutes');
-	            if (!spanEnd.isAfter(end)) {
-	                var span = {
-	                    start: start.format('HH:mm'),
-	                    end: spanEnd.format('HH:mm'),
-	                    text: start.format('HH:mm') + '-' + spanEnd.format('HH:mm')
-	                };
-	                spans.push(span);
-	            }
-	            start = spanEnd;
-	        }
-	        return spans;
-	    },
-
-	    checkTimeFormat: function checkTimeFormat(fieldName, event) {
-	        var tempVal = event.target.value.trim();
-	        tempVal = tempVal.trim();
-	        if (fieldName != 'interval' && !/^([01]?[0-9]|2[0-3]):[0-5][0-9]$/.test(tempVal) && tempVal != '') {
-	            this.setState(_defineProperty({}, fieldName + 'Wrong', true));
-	        } else if (fieldName != 'interval') {
-	            var _setState2;
-
-	            this.setState((_setState2 = {}, _defineProperty(_setState2, fieldName + 'Wrong', false), _defineProperty(_setState2, fieldName, tempVal), _setState2));
-	        } else if (!/^[1-9][0-9]$/.test(tempVal) && tempVal != '') {
-	            this.setState(_defineProperty({}, fieldName + 'Wrong', true));
-	        } else {
-	            var _setState4;
-
-	            this.setState((_setState4 = {}, _defineProperty(_setState4, fieldName + 'Wrong', false), _defineProperty(_setState4, fieldName, tempVal), _setState4));
-	        }
-	    },
-
-	    render: function render() {
-
-	        var redBorder = {
-	            boxShadow: 'inset 0 0 0 1px red'
-	        };
-	        return React.createElement(
-	            'div',
-	            null,
-	            React.createElement(
-	                'div',
-	                { className: 'schedule-block-day' },
-	                React.createElement(
-	                    'label',
-	                    { className: 'schedule-block-day__title', htmlFor: 'seg-inicio-left' },
-	                    this.props.dayName
-	                ),
-	                React.createElement(
-	                    'div',
-	                    { className: 'schedule-block__item' },
-	                    React.createElement('input', { type: 'text', name: 'inicio', id: 'seg-inicio-left',
-	                        style: this.state.inicioWrong ? redBorder : {},
-	                        onChange: this.checkTimeFormat.bind(this, 'inicio'), placeholder: '00:00', ref: 'inicio' })
-	                ),
-	                React.createElement(
-	                    'div',
-	                    { className: 'schedule-block__item' },
-	                    React.createElement('input', { type: 'text', name: 'fim', id: 'seg-fim-left', style: this.state.fimWrong ? redBorder : {},
-	                        onChange: this.checkTimeFormat.bind(this, 'fim'), placeholder: '00:00', ref: 'fim' })
-	                ),
-	                React.createElement(
-	                    'div',
-	                    { className: 'schedule-block__item schedule-block__item-interval' },
-	                    React.createElement('input', { type: 'text', name: 'interval', id: 'seg-interval-left',
-	                        style: this.state.intervalWrong ? redBorder : {},
-	                        onChange: this.checkTimeFormat.bind(this, 'interval'), placeholder: '00', ref: 'interval' })
-	                ),
-	                React.createElement(
-	                    'div',
-	                    { className: 'schedule-block__item' },
-	                    React.createElement('input', { type: 'text', name: 'inicio-interval', id: 'seg-inicio-interval-left',
-	                        style: this.state.iniciointervalWrong ? redBorder : {},
-	                        onChange: this.checkTimeFormat.bind(this, 'iniciointerval'), placeholder: '00:00',
-	                        ref: 'iniciointerval' })
-	                ),
-	                React.createElement(
-	                    'div',
-	                    { className: 'schedule-block__item' },
-	                    React.createElement('input', { type: 'text', name: 'fim-interval', id: 'seg-fim-interval-left',
-	                        style: this.state.fimintervalWrong ? redBorder : {},
-	                        onChange: this.checkTimeFormat.bind(this, 'fiminterval'), placeholder: '00:00',
-	                        ref: 'fiminterval' })
-	                ),
-	                React.createElement(
-	                    'a',
-	                    { onClick: this.addDay, className: 'schedule-block__btn' },
-	                    'Adicionar'
-	                )
-	            ),
-	            React.createElement(AddedDayScheduleList, _extends({ data: this.state.addedIntervals }, this.props, { deleteDay: this.deleteDay }))
-	        );
-	    }
-	});
-
-	var Horario = React.createClass({
-	    displayName: 'Horario',
-
-	    getInitialState: function getInitialState() {
-
-	        return {
-	            wrongFields: {
-	                //doctorProfileId: this.props.data.doctorProfileId ? false : true,
-	                //'patient.name': true,
-	                //'patient.address': true,
-	                //'patient.insuranceNumber': true,
-	                //'patient.birthDate': true,
-	                //'patient.phone': true,
-	                //'patient.email': true,
-	                //'time': true
-	            },
-	            //month: moment(),
-	            //selectedDate: moment().startOf("day"),
-	            //hours: [],
-	            schedule: _constants.EMPTY_SCHEDULE,
-	            month: moment(),
-	            selectedDate: moment().startOf("day"),
-	            hours: []
-
-	        };
-	    },
-
-	    componentWillReceiveProps: function componentWillReceiveProps(nextProps) {
-	        console.log("componentWillReceiveProps");
-	        var prevSchedule = JSON.parse(JSON.stringify(this.props.data.schedule));
-	        console.log("prevSchedule", prevSchedule);
-	        var nextSchedule = JSON.parse(JSON.stringify(nextProps.data.schedule));
-	        console.log("nextSchedule", nextSchedule);
-	        if (prevSchedule != nextSchedule && nextSchedule.days.length > 0) {
-	            console.log("prevSchedule != nextSchedule");
-	            this.getCalendarData(nextProps.data.schedule, nextProps.data.vacations, this.state.month.month(), this.state.month.year());
-	        }
-	    },
-
-	    previousMonth: function previousMonth() {
-	        var month = this.state.month.add(-1, "M");
-	        this.getCalendarData(this.props.data.schedule, this.props.data.vacations, month.month(), month.year());
-	        this.setState({ month: month, hours: [] });
-	    },
-
-	    nextMonth: function nextMonth() {
-	        var month = this.state.month.add(1, "M");
-	        this.getCalendarData(this.props.data.schedule, this.props.data.vacations, month.month(), month.year());
-	        this.setState({ month: month, hours: [] });
-	    },
-
-	    selectDate: function selectDate(day) {
-	        this.setState({ month: day.date, selectedDate: day.date, hours: day.hours });
-	        var tempData = JSON.parse(JSON.stringify(this.props.data));
-	        tempData.startTime = null;
-	        tempData.endTime = null;
-	        this.props.data.id === undefined || this.props.data.id === null ? this.props.dispatch(setNewAppointment(tempData)) : this.props.dispatch(setEditAppointment(tempData));
-	    },
-
-	    selectTime: function selectTime(hour) {
-	        var startDate = moment(this.state.selectedDate.format("YYYY-MM-DD") + '-' + hour.start + '+0000', "YYYY-MM-DD-HH:mm Z");
-
-	        var endDate = moment(this.state.selectedDate.format("YYYY-MM-DD") + '-' + hour.end + '+0000', "YYYY-MM-DD-HH:mm Z");
-
-	        var tempData = JSON.parse(JSON.stringify(this.props.data));
-	        tempData.startTime = startDate.toDate();
-	        tempData.endTime = endDate.toDate();
-	        var tempWrongFields = JSON.parse(JSON.stringify(this.state.wrongFields));
-	        tempWrongFields.time = false;
-	        this.props.data.id === undefined || this.props.data.id === null ? this.props.dispatch(setNewAppointment(tempData)) : this.props.dispatch(setEditAppointment(tempData));
-	        this.setState({ selectedTime: hour.start, wrongFields: tempWrongFields });
-	    },
-
-	    getCalendarData: function getCalendarData(schedule, vacations, month, year) {
-	        console.log(month, year);
-	        //var el = document.getElementById("spinner");
-	        //el.classList.remove("invisible");
-	        var tokenValue = $("meta[name='_csrf']").attr("content");
-	        $.ajax({
-	            url: "/api/getProspectSchedule?month=" + month + "&year=" + year,
-	            dataType: 'json',
-	            headers: {
-	                'Accept': 'application/json',
-	                'Content-Type': 'application/json',
-	                'X-CSRF-TOKEN': tokenValue
-	            },
-	            type: 'POST',
-	            data: JSON.stringify({ schedule: schedule, vacations: vacations }),
-	            cache: false,
-	            success: (function (data) {
-	                //el.classList.add("invisible");
-	                console.log("Received new schedule from the server", data);
-
-	                this.setState({
-	                    schedule: data,
-	                    hours: this.state.selected == undefined ? [] : data[this.state.selected.date() - 1].spans
-	                });
-	            }).bind(this),
-	            error: (function (xhr, status, err) {
-	                //el.classList.add("invisible");
-	                //for (var key in err) {
-	                var node = document.createElement("LI");
-	                var textnode = document.createTextNode("Error getting schedule");
-	                node.appendChild(textnode);
-	                document.getElementById("alert-fail-messages").appendChild(node);
-	                //}
-	                var alertElement = document.getElementById("alert-fail");
-	                alertElement.classList.remove("invisible");
-	                console.error(this.props.url, status, err.toString());
-	                this.setState({ schedule: [], hours: [] });
-	            }).bind(this)
-	        });
-	    },
-
-	    render: function render() {
-
-	        return React.createElement(
-	            'section',
-	            { className: 'schedule' },
-	            React.createElement(
-	                'div',
-	                { className: 'schedule-info' },
-	                React.createElement(
-	                    'div',
-	                    { className: 'schedule-info__title' },
-	                    'Hórario'
-	                ),
-	                React.createElement(
-	                    'div',
-	                    { className: 'schedule-info__text' },
-	                    'Hoje está ',
-	                    moment().format("dddd, Do MMMM YYYY"),
-	                    '. Esta semama é SEMANA ',
-	                    moment().isoWeeksInYear() % 2 == 0 ? 'PAR' : 'IMPAR'
-	                )
-	            ),
-	            React.createElement(
-	                'div',
-	                { className: 'schedule-block schedule-block-left' },
-	                React.createElement(
-	                    'div',
-	                    { className: 'schedule-block-title' },
-	                    React.createElement(
-	                        'span',
-	                        null,
-	                        'Semana par'
-	                    ),
-	                    React.createElement(
-	                        'a',
-	                        { className: 'tip',
-	                            tabIndex: '0' },
-	                        React.createElement('i', { className: 'fa fa-question-circle', 'aria-hidden': 'true' }),
-	                        React.createElement(
-	                            'span',
-	                            { className: 'tip__text' },
-	                            'A semana é um período de tempo correspondente a um grupo de sete dias, que é o tempo de duração aproximadode uma fase lunar (¼ de ciclo lunar). Porém, a origem da expressão é mais recente e vem do latim septimana, que significava sete manhãs.'
-	                        )
-	                    )
-	                ),
-	                React.createElement(IntervalLabels, null),
-	                React.createElement(DayList, _extends({ even: true }, this.props))
-	            ),
-	            React.createElement(
-	                'div',
-	                { className: 'schedule-block schedule-block-right' },
-	                React.createElement(
-	                    'div',
-	                    { className: 'schedule-block-title' },
-	                    React.createElement(
-	                        'span',
-	                        null,
-	                        'Semana impar'
-	                    ),
-	                    React.createElement(
-	                        'a',
-	                        { className: 'tip',
-	                            tabIndex: '0' },
-	                        React.createElement('i', { className: 'fa fa-question-circle', 'aria-hidden': 'true' }),
-	                        React.createElement(
-	                            'span',
-	                            { className: 'tip__text' },
-	                            'A semana é um período de tempo correspondente a um grupo de sete dias, que é o tempo de duração aproximadode uma fase lunar (¼ de ciclo lunar). Porém, a origem da expressão é mais recente e vem do latim septimana, que significava sete manhãs.'
-	                        )
-	                    )
-	                ),
-	                React.createElement(IntervalLabels, null),
-	                React.createElement(DayList, _extends({ even: false }, this.props))
-	            ),
-	            React.createElement(_calendar2.default, { selectDate: this.selectDate,
-	                nextMonth: this.nextMonth,
-	                previousMonth: this.previousMonth,
-	                selectTime: this.selectTime,
-	                selectedTime: this.state.selectedTime,
-	                schedule: this.state.schedule,
-	                hours: this.state.hours,
-	                month: this.state.month,
-	                selectedDate: this.state.selectedDate,
-	                invalidInput: this.state.wrongFields.time,
-	                forEdit: true })
-	        );
-	    }
-	});
-
-	module.exports = Horario;
-
-/***/ },
-/* 223 */
-/***/ function(module, exports, __webpack_require__) {
-
-	'use strict';
-
-	var React = __webpack_require__(5);
-	var moment = __webpack_require__(224);
-	__webpack_require__(299);
-	var LeftArrow = React.createClass({
-	    displayName: 'LeftArrow',
-
-	    render: function render() {
-
-	        return React.createElement('span', { className: 'calendar-month__arrow-left', onClick: this.props.previousMonth });
-	    }
-	});
-
-	var LeftArrowEmpty = React.createClass({
-	    displayName: 'LeftArrowEmpty',
-
-	    render: function render() {
-	        return React.createElement('span', { className: 'calendar-month__arrow-left invisible' });
-	    }
-	});
-
-	var Calendar = React.createClass({
-	    displayName: 'Calendar',
-
-	    getInitialState: function getInitialState() {
-	        return {};
-	    },
-
-	    render: function render() {
-	        var leftArr;
-	        if (this.props.month.isAfter(moment(), 'month')) {
-	            leftArr = React.createElement(LeftArrow, { previousMonth: this.props.previousMonth });
-	        } else {
-	            leftArr = React.createElement(LeftArrowEmpty, null);
-	        }
-
-	        return React.createElement(
-	            'div',
-	            { className: this.props.invalidInput ? 'calendar invalid-input' : 'calendar' },
-	            React.createElement(
-	                'div',
-	                { className: 'calendar__title' },
-	                'o seu calendário terá este aspeto'
-	            ),
-	            React.createElement(
-	                'div',
-	                { className: 'calendar-month' },
-	                leftArr,
-	                React.createElement(
-	                    'span',
-	                    { className: 'calendar-month__value' },
-	                    this.renderMonthLabel()
-	                ),
-	                React.createElement('span', { className: 'calendar-month__arrow-right', onClick: this.props.nextMonth })
-	            ),
-	            React.createElement(DayNames, null),
-	            this.props.clinic_id == null ? this.renderWeeks() : this.renderWeeks(),
-	            React.createElement(
-	                'div',
-	                { className: 'calendar__caption' },
-	                'Horário'
-	            ),
-	            React.createElement(Times, { selectTime: this.props.selectTime, day: this.props.selectedDate, hours: this.props.hours,
-	                selectedTime: this.props.selectedTime }),
-	            React.createElement(
-	                'div',
-	                { className: 'calendar-legend' },
-	                React.createElement(
-	                    'span',
-	                    { className: 'calendar-legend__chosen' },
-	                    'A sua marcação'
-	                ),
-	                React.createElement(
-	                    'span',
-	                    { className: 'calendar-legend__busy' },
-	                    'Ocupado'
-	                ),
-	                React.createElement(
-	                    'span',
-	                    { className: 'calendar-legend__empty' },
-	                    'Vasio'
-	                )
-	            )
-	        );
-	    },
-
-	    renderWeeks: function renderWeeks() {
-
-	        var weeks = [],
-	            done = false,
-	            date = this.props.month.clone().startOf("month").add("w" - 1).startOf('isoWeek'),
-	            monthIndex = date.month(),
-	            count = 0;
-	        while (!done) {
-	            weeks.push(React.createElement(Week, { key: date.toString(), date: date.clone(), month: this.props.month,
-	                selectDate: this.props.selectDate,
-	                selectedDate: this.props.selectedDate, schedule: this.props.schedule }));
-	            date.add(1, "w");
-	            done = count++ > 2 && monthIndex !== date.month();
-	            monthIndex = date.month();
-	        }
-
-	        return weeks;
-	    },
-
-	    renderMonthLabel: function renderMonthLabel() {
-	        return React.createElement(
-	            'span',
-	            null,
-	            this.props.month.format("MMMM, YYYY")
-	        );
-	    }
-	});
-
-	var DayNames = React.createClass({
-	    displayName: 'DayNames',
-
-	    render: function render() {
-	        return React.createElement(
-	            'div',
-	            { className: 'calendar-week' },
-	            React.createElement(
-	                'div',
-	                { className: 'calendar-week__day' },
-	                moment.weekdaysShort()[1]
-	            ),
-	            React.createElement(
-	                'div',
-	                { className: 'calendar-week__day' },
-	                moment.weekdaysShort()[2]
-	            ),
-	            React.createElement(
-	                'div',
-	                { className: 'calendar-week__day' },
-	                moment.weekdaysShort()[3]
-	            ),
-	            React.createElement(
-	                'div',
-	                { className: 'calendar-week__day' },
-	                moment.weekdaysShort()[4]
-	            ),
-	            React.createElement(
-	                'div',
-	                { className: 'calendar-week__day' },
-	                moment.weekdaysShort()[5]
-	            ),
-	            React.createElement(
-	                'div',
-	                { className: 'calendar-week__day' },
-	                moment.weekdaysShort()[6]
-	            ),
-	            React.createElement(
-	                'div',
-	                { className: 'calendar-week__day' },
-	                moment.weekdaysShort()[0]
-	            )
-	        );
-	    }
-	});
-
-	var Times = React.createClass({
-	    displayName: 'Times',
-
-	    render: function render() {
-	        var selectTime = this.props.selectTime;
-	        var selectedTime = this.props.selectedTime;
-	        var hourNodes = this.props.hours.map(function (hour) {
-	            return hour.busy ? React.createElement(
-	                'div',
-	                { key: hour.text, className: 'calendar-times__time' },
-	                React.createElement('div', { className: 'status busy' }),
-	                React.createElement(
-	                    'div',
-	                    { className: 'period' },
-	                    hour.text
-	                )
-	            ) : React.createElement(
-	                'div',
-	                { key: hour.text,
-	                    className: 'calendar-times__time',
-	                    onClick: selectTime.bind(null, hour) },
-	                React.createElement('div', { className: selectedTime == hour.start ? 'status chosen' : 'status' }),
-	                React.createElement(
-	                    'div',
-	                    { className: 'period' },
-	                    hour.text
-	                )
-	            );
-	        });
-
-	        return React.createElement(
-	            'div',
-	            { className: 'calendar-times' },
-	            hourNodes
-	        );
-	    }
-	});
-
-	var Week = React.createClass({
-	    displayName: 'Week',
-
-	    render: function render() {
-	        var days = [],
-	            date = this.props.date,
-	            month = this.props.month;
-
-	        for (var i = 0; i < 7; i++) {
-	            var day = {
-	                name: date.format("dd").substring(0, 1),
-	                number: date.date(),
-	                isPast: date.isBefore(new Date(), "day"),
-	                isCurrentMonth: date.month() === month.month(),
-	                isToday: date.isSame(new Date(), "day"),
-	                date: date
-	            };
-
-	            if (this.props.schedule.length === 0) {
-	                days.push(React.createElement(
-	                    'div',
-	                    { key: day.date.toString(),
-	                        className: 'calendar-week__day busy' },
-	                    day.number
-	                ));
-	            } else if (day.isCurrentMonth && day.isPast) {
-
-	                days.push(React.createElement(
-	                    'div',
-	                    { key: day.date.toString(),
-	                        className: 'calendar-week__day another-month' },
-	                    day.number
-	                ));
-	            } else if (day.isCurrentMonth && this.props.schedule.length < day.number) {} else if (day.isCurrentMonth && this.props.schedule[day.number - 1].spans.length === 0) {
-	                days.push(React.createElement(
-	                    'div',
-	                    { key: day.date.toString(),
-	                        className: "calendar-week__day busy" + (day.isToday ? " today" : "") },
-	                    day.number
-	                ));
-	            } else if (!day.isCurrentMonth) {
-	                days.push(React.createElement(
-	                    'div',
-	                    { key: day.date.toString(),
-	                        className: 'calendar-week__day another-month' },
-	                    day.number
-	                ));
-	            } else {
-	                day.hours = this.props.schedule[day.number - 1].spans;
-	                days.push(React.createElement(
-	                    'div',
-	                    { key: day.date.toString(),
-	                        className: "calendar-week__day" + (day.date.isSame(this.props.selectedDate) ? " chosen" : "") + (day.isToday ? " today" : "") + (day.isCurrentMonth ? "" : " another-month"),
-	                        onClick: this.props.selectDate.bind(null, day) },
-	                    day.number
-	                ));
-	            }
-
-	            date = date.clone();
-	            date.add(1, "d");
-	        }
-
-	        return React.createElement(
-	            'div',
-	            { className: 'calendar-week', key: days[0].toString() },
-	            days
-	        );
-	    }
-	});
-
-	module.exports = Calendar;
-
-/***/ },
-/* 224 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(module) {//! moment.js
@@ -30524,7 +28513,7 @@
 	                module && module.exports) {
 	            try {
 	                oldLocale = globalLocale._abbr;
-	                __webpack_require__(226)("./" + name);
+	                __webpack_require__(222)("./" + name);
 	                // because defineLocale currently also sets the global locale, we
 	                // want to undo that for lazy loaded locales
 	                locale_locales__getSetGlobalLocale(oldLocale);
@@ -32956,10 +30945,10 @@
 	    return _moment;
 
 	}));
-	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(225)(module)))
+	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(221)(module)))
 
 /***/ },
-/* 225 */
+/* 221 */
 /***/ function(module, exports) {
 
 	module.exports = function(module) {
@@ -32975,212 +30964,212 @@
 
 
 /***/ },
-/* 226 */
+/* 222 */
 /***/ function(module, exports, __webpack_require__) {
 
 	var map = {
-		"./af": 227,
-		"./af.js": 227,
-		"./ar": 228,
-		"./ar-ma": 229,
-		"./ar-ma.js": 229,
-		"./ar-sa": 230,
-		"./ar-sa.js": 230,
-		"./ar-tn": 231,
-		"./ar-tn.js": 231,
-		"./ar.js": 228,
-		"./az": 232,
-		"./az.js": 232,
-		"./be": 233,
-		"./be.js": 233,
-		"./bg": 234,
-		"./bg.js": 234,
-		"./bn": 235,
-		"./bn.js": 235,
-		"./bo": 236,
-		"./bo.js": 236,
-		"./br": 237,
-		"./br.js": 237,
-		"./bs": 238,
-		"./bs.js": 238,
-		"./ca": 239,
-		"./ca.js": 239,
-		"./cs": 240,
-		"./cs.js": 240,
-		"./cv": 241,
-		"./cv.js": 241,
-		"./cy": 242,
-		"./cy.js": 242,
-		"./da": 243,
-		"./da.js": 243,
-		"./de": 244,
-		"./de-at": 245,
-		"./de-at.js": 245,
-		"./de.js": 244,
-		"./dv": 246,
-		"./dv.js": 246,
-		"./el": 247,
-		"./el.js": 247,
-		"./en-au": 248,
-		"./en-au.js": 248,
-		"./en-ca": 249,
-		"./en-ca.js": 249,
-		"./en-gb": 250,
-		"./en-gb.js": 250,
-		"./en-ie": 251,
-		"./en-ie.js": 251,
-		"./en-nz": 252,
-		"./en-nz.js": 252,
-		"./eo": 253,
-		"./eo.js": 253,
-		"./es": 254,
-		"./es-do": 255,
-		"./es-do.js": 255,
-		"./es.js": 254,
-		"./et": 256,
-		"./et.js": 256,
-		"./eu": 257,
-		"./eu.js": 257,
-		"./fa": 258,
-		"./fa.js": 258,
-		"./fi": 259,
-		"./fi.js": 259,
-		"./fo": 260,
-		"./fo.js": 260,
-		"./fr": 261,
-		"./fr-ca": 262,
-		"./fr-ca.js": 262,
-		"./fr-ch": 263,
-		"./fr-ch.js": 263,
-		"./fr.js": 261,
-		"./fy": 264,
-		"./fy.js": 264,
-		"./gd": 265,
-		"./gd.js": 265,
-		"./gl": 266,
-		"./gl.js": 266,
-		"./he": 267,
-		"./he.js": 267,
-		"./hi": 268,
-		"./hi.js": 268,
-		"./hr": 269,
-		"./hr.js": 269,
-		"./hu": 270,
-		"./hu.js": 270,
-		"./hy-am": 271,
-		"./hy-am.js": 271,
-		"./id": 272,
-		"./id.js": 272,
-		"./is": 273,
-		"./is.js": 273,
-		"./it": 274,
-		"./it.js": 274,
-		"./ja": 275,
-		"./ja.js": 275,
-		"./jv": 276,
-		"./jv.js": 276,
-		"./ka": 277,
-		"./ka.js": 277,
-		"./kk": 278,
-		"./kk.js": 278,
-		"./km": 279,
-		"./km.js": 279,
-		"./ko": 280,
-		"./ko.js": 280,
-		"./ky": 281,
-		"./ky.js": 281,
-		"./lb": 282,
-		"./lb.js": 282,
-		"./lo": 283,
-		"./lo.js": 283,
-		"./lt": 284,
-		"./lt.js": 284,
-		"./lv": 285,
-		"./lv.js": 285,
-		"./me": 286,
-		"./me.js": 286,
-		"./mk": 287,
-		"./mk.js": 287,
-		"./ml": 288,
-		"./ml.js": 288,
-		"./mr": 289,
-		"./mr.js": 289,
-		"./ms": 290,
-		"./ms-my": 291,
-		"./ms-my.js": 291,
-		"./ms.js": 290,
-		"./my": 292,
-		"./my.js": 292,
-		"./nb": 293,
-		"./nb.js": 293,
-		"./ne": 294,
-		"./ne.js": 294,
-		"./nl": 295,
-		"./nl.js": 295,
-		"./nn": 296,
-		"./nn.js": 296,
-		"./pa-in": 297,
-		"./pa-in.js": 297,
-		"./pl": 298,
-		"./pl.js": 298,
-		"./pt": 299,
-		"./pt-br": 300,
-		"./pt-br.js": 300,
-		"./pt.js": 299,
-		"./ro": 301,
-		"./ro.js": 301,
-		"./ru": 302,
-		"./ru.js": 302,
-		"./se": 303,
-		"./se.js": 303,
-		"./si": 304,
-		"./si.js": 304,
-		"./sk": 305,
-		"./sk.js": 305,
-		"./sl": 306,
-		"./sl.js": 306,
-		"./sq": 307,
-		"./sq.js": 307,
-		"./sr": 308,
-		"./sr-cyrl": 309,
-		"./sr-cyrl.js": 309,
-		"./sr.js": 308,
-		"./ss": 310,
-		"./ss.js": 310,
-		"./sv": 311,
-		"./sv.js": 311,
-		"./sw": 312,
-		"./sw.js": 312,
-		"./ta": 313,
-		"./ta.js": 313,
-		"./te": 314,
-		"./te.js": 314,
-		"./th": 315,
-		"./th.js": 315,
-		"./tl-ph": 316,
-		"./tl-ph.js": 316,
-		"./tlh": 317,
-		"./tlh.js": 317,
-		"./tr": 318,
-		"./tr.js": 318,
-		"./tzl": 319,
-		"./tzl.js": 319,
-		"./tzm": 320,
-		"./tzm-latn": 321,
-		"./tzm-latn.js": 321,
-		"./tzm.js": 320,
-		"./uk": 322,
-		"./uk.js": 322,
-		"./uz": 323,
-		"./uz.js": 323,
-		"./vi": 324,
-		"./vi.js": 324,
-		"./x-pseudo": 325,
-		"./x-pseudo.js": 325,
-		"./zh-cn": 326,
-		"./zh-cn.js": 326,
-		"./zh-tw": 327,
-		"./zh-tw.js": 327
+		"./af": 223,
+		"./af.js": 223,
+		"./ar": 224,
+		"./ar-ma": 225,
+		"./ar-ma.js": 225,
+		"./ar-sa": 226,
+		"./ar-sa.js": 226,
+		"./ar-tn": 227,
+		"./ar-tn.js": 227,
+		"./ar.js": 224,
+		"./az": 228,
+		"./az.js": 228,
+		"./be": 229,
+		"./be.js": 229,
+		"./bg": 230,
+		"./bg.js": 230,
+		"./bn": 231,
+		"./bn.js": 231,
+		"./bo": 232,
+		"./bo.js": 232,
+		"./br": 233,
+		"./br.js": 233,
+		"./bs": 234,
+		"./bs.js": 234,
+		"./ca": 235,
+		"./ca.js": 235,
+		"./cs": 236,
+		"./cs.js": 236,
+		"./cv": 237,
+		"./cv.js": 237,
+		"./cy": 238,
+		"./cy.js": 238,
+		"./da": 239,
+		"./da.js": 239,
+		"./de": 240,
+		"./de-at": 241,
+		"./de-at.js": 241,
+		"./de.js": 240,
+		"./dv": 242,
+		"./dv.js": 242,
+		"./el": 243,
+		"./el.js": 243,
+		"./en-au": 244,
+		"./en-au.js": 244,
+		"./en-ca": 245,
+		"./en-ca.js": 245,
+		"./en-gb": 246,
+		"./en-gb.js": 246,
+		"./en-ie": 247,
+		"./en-ie.js": 247,
+		"./en-nz": 248,
+		"./en-nz.js": 248,
+		"./eo": 249,
+		"./eo.js": 249,
+		"./es": 250,
+		"./es-do": 251,
+		"./es-do.js": 251,
+		"./es.js": 250,
+		"./et": 252,
+		"./et.js": 252,
+		"./eu": 253,
+		"./eu.js": 253,
+		"./fa": 254,
+		"./fa.js": 254,
+		"./fi": 255,
+		"./fi.js": 255,
+		"./fo": 256,
+		"./fo.js": 256,
+		"./fr": 257,
+		"./fr-ca": 258,
+		"./fr-ca.js": 258,
+		"./fr-ch": 259,
+		"./fr-ch.js": 259,
+		"./fr.js": 257,
+		"./fy": 260,
+		"./fy.js": 260,
+		"./gd": 261,
+		"./gd.js": 261,
+		"./gl": 262,
+		"./gl.js": 262,
+		"./he": 263,
+		"./he.js": 263,
+		"./hi": 264,
+		"./hi.js": 264,
+		"./hr": 265,
+		"./hr.js": 265,
+		"./hu": 266,
+		"./hu.js": 266,
+		"./hy-am": 267,
+		"./hy-am.js": 267,
+		"./id": 268,
+		"./id.js": 268,
+		"./is": 269,
+		"./is.js": 269,
+		"./it": 270,
+		"./it.js": 270,
+		"./ja": 271,
+		"./ja.js": 271,
+		"./jv": 272,
+		"./jv.js": 272,
+		"./ka": 273,
+		"./ka.js": 273,
+		"./kk": 274,
+		"./kk.js": 274,
+		"./km": 275,
+		"./km.js": 275,
+		"./ko": 276,
+		"./ko.js": 276,
+		"./ky": 277,
+		"./ky.js": 277,
+		"./lb": 278,
+		"./lb.js": 278,
+		"./lo": 279,
+		"./lo.js": 279,
+		"./lt": 280,
+		"./lt.js": 280,
+		"./lv": 281,
+		"./lv.js": 281,
+		"./me": 282,
+		"./me.js": 282,
+		"./mk": 283,
+		"./mk.js": 283,
+		"./ml": 284,
+		"./ml.js": 284,
+		"./mr": 285,
+		"./mr.js": 285,
+		"./ms": 286,
+		"./ms-my": 287,
+		"./ms-my.js": 287,
+		"./ms.js": 286,
+		"./my": 288,
+		"./my.js": 288,
+		"./nb": 289,
+		"./nb.js": 289,
+		"./ne": 290,
+		"./ne.js": 290,
+		"./nl": 291,
+		"./nl.js": 291,
+		"./nn": 292,
+		"./nn.js": 292,
+		"./pa-in": 293,
+		"./pa-in.js": 293,
+		"./pl": 294,
+		"./pl.js": 294,
+		"./pt": 295,
+		"./pt-br": 296,
+		"./pt-br.js": 296,
+		"./pt.js": 295,
+		"./ro": 297,
+		"./ro.js": 297,
+		"./ru": 298,
+		"./ru.js": 298,
+		"./se": 299,
+		"./se.js": 299,
+		"./si": 300,
+		"./si.js": 300,
+		"./sk": 301,
+		"./sk.js": 301,
+		"./sl": 302,
+		"./sl.js": 302,
+		"./sq": 303,
+		"./sq.js": 303,
+		"./sr": 304,
+		"./sr-cyrl": 305,
+		"./sr-cyrl.js": 305,
+		"./sr.js": 304,
+		"./ss": 306,
+		"./ss.js": 306,
+		"./sv": 307,
+		"./sv.js": 307,
+		"./sw": 308,
+		"./sw.js": 308,
+		"./ta": 309,
+		"./ta.js": 309,
+		"./te": 310,
+		"./te.js": 310,
+		"./th": 311,
+		"./th.js": 311,
+		"./tl-ph": 312,
+		"./tl-ph.js": 312,
+		"./tlh": 313,
+		"./tlh.js": 313,
+		"./tr": 314,
+		"./tr.js": 314,
+		"./tzl": 315,
+		"./tzl.js": 315,
+		"./tzm": 316,
+		"./tzm-latn": 317,
+		"./tzm-latn.js": 317,
+		"./tzm.js": 316,
+		"./uk": 318,
+		"./uk.js": 318,
+		"./uz": 319,
+		"./uz.js": 319,
+		"./vi": 320,
+		"./vi.js": 320,
+		"./x-pseudo": 321,
+		"./x-pseudo.js": 321,
+		"./zh-cn": 322,
+		"./zh-cn.js": 322,
+		"./zh-tw": 323,
+		"./zh-tw.js": 323
 	};
 	function webpackContext(req) {
 		return __webpack_require__(webpackContextResolve(req));
@@ -33193,11 +31182,11 @@
 	};
 	webpackContext.resolve = webpackContextResolve;
 	module.exports = webpackContext;
-	webpackContext.id = 226;
+	webpackContext.id = 222;
 
 
 /***/ },
-/* 227 */
+/* 223 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -33205,7 +31194,7 @@
 	//! author : Werner Mollentze : https://github.com/wernerm
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -33274,7 +31263,7 @@
 	}));
 
 /***/ },
-/* 228 */
+/* 224 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -33284,7 +31273,7 @@
 	//! Native plural forms: forabi https://github.com/forabi
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -33415,7 +31404,7 @@
 	}));
 
 /***/ },
-/* 229 */
+/* 225 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -33424,7 +31413,7 @@
 	//! author : Abdel Said : https://github.com/abdelsaid
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -33479,7 +31468,7 @@
 	}));
 
 /***/ },
-/* 230 */
+/* 226 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -33487,7 +31476,7 @@
 	//! author : Suhail Alkowaileet : https://github.com/xsoh
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -33587,14 +31576,14 @@
 	}));
 
 /***/ },
-/* 231 */
+/* 227 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
 	//! locale  :  Arabic (Tunisia) [ar-tn]
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -33649,7 +31638,7 @@
 	}));
 
 /***/ },
-/* 232 */
+/* 228 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -33657,7 +31646,7 @@
 	//! author : topchiyev : https://github.com/topchiyev
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -33758,7 +31747,7 @@
 	}));
 
 /***/ },
-/* 233 */
+/* 229 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -33768,7 +31757,7 @@
 	//! Author : Menelion Elensúle : https://github.com/Oire
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -33896,7 +31885,7 @@
 	}));
 
 /***/ },
-/* 234 */
+/* 230 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -33904,7 +31893,7 @@
 	//! author : Krasen Borisov : https://github.com/kraz
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -33990,7 +31979,7 @@
 	}));
 
 /***/ },
-/* 235 */
+/* 231 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -33998,7 +31987,7 @@
 	//! author : Kaushik Gandhi : https://github.com/kaushikgandhi
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -34113,7 +32102,7 @@
 	}));
 
 /***/ },
-/* 236 */
+/* 232 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -34121,7 +32110,7 @@
 	//! author : Thupten N. Chakrishar : https://github.com/vajradog
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -34236,7 +32225,7 @@
 	}));
 
 /***/ },
-/* 237 */
+/* 233 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -34244,7 +32233,7 @@
 	//! author : Jean-Baptiste Le Duigou : https://github.com/jbleduigou
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -34348,7 +32337,7 @@
 	}));
 
 /***/ },
-/* 238 */
+/* 234 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -34357,7 +32346,7 @@
 	//! based on (hr) translation by Bojan Marković
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -34495,7 +32484,7 @@
 	}));
 
 /***/ },
-/* 239 */
+/* 235 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -34503,7 +32492,7 @@
 	//! author : Juan G. Hurtado : https://github.com/juanghurtado
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -34580,7 +32569,7 @@
 	}));
 
 /***/ },
-/* 240 */
+/* 236 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -34588,7 +32577,7 @@
 	//! author : petrbela : https://github.com/petrbela
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -34756,7 +32745,7 @@
 	}));
 
 /***/ },
-/* 241 */
+/* 237 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -34764,7 +32753,7 @@
 	//! author : Anatoly Mironov : https://github.com/mirontoli
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -34823,7 +32812,7 @@
 	}));
 
 /***/ },
-/* 242 */
+/* 238 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -34831,7 +32820,7 @@
 	//! author : Robert Allen
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -34907,7 +32896,7 @@
 	}));
 
 /***/ },
-/* 243 */
+/* 239 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -34915,7 +32904,7 @@
 	//! author : Ulrik Nielsen : https://github.com/mrbase
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -34971,7 +32960,7 @@
 	}));
 
 /***/ },
-/* 244 */
+/* 240 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -34981,7 +32970,7 @@
 	//! author : Mikolaj Dadela : https://github.com/mik01aj
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -35053,7 +33042,7 @@
 	}));
 
 /***/ },
-/* 245 */
+/* 241 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -35064,7 +33053,7 @@
 	//! author : Mikolaj Dadela : https://github.com/mik01aj
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -35136,7 +33125,7 @@
 	}));
 
 /***/ },
-/* 246 */
+/* 242 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -35144,7 +33133,7 @@
 	//! author : Jawish Hameed : https://github.com/jawish
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -35239,7 +33228,7 @@
 	}));
 
 /***/ },
-/* 247 */
+/* 243 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -35247,7 +33236,7 @@
 	//! author : Aggelos Karalias : https://github.com/mehiel
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -35341,14 +33330,14 @@
 	}));
 
 /***/ },
-/* 248 */
+/* 244 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
 	//! locale : English (Australia) [en-au]
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -35411,7 +33400,7 @@
 	}));
 
 /***/ },
-/* 249 */
+/* 245 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -35419,7 +33408,7 @@
 	//! author : Jonathan Abourbih : https://github.com/jonbca
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -35478,7 +33467,7 @@
 	}));
 
 /***/ },
-/* 250 */
+/* 246 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -35486,7 +33475,7 @@
 	//! author : Chris Gedrim : https://github.com/chrisgedrim
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -35549,7 +33538,7 @@
 	}));
 
 /***/ },
-/* 251 */
+/* 247 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -35557,7 +33546,7 @@
 	//! author : Chris Cartlidge : https://github.com/chriscartlidge
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -35620,14 +33609,14 @@
 	}));
 
 /***/ },
-/* 252 */
+/* 248 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
 	//! locale : English (New Zealand) [en-nz]
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -35690,7 +33679,7 @@
 	}));
 
 /***/ },
-/* 253 */
+/* 249 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -35700,7 +33689,7 @@
 	//!          Se ne, bonvolu korekti kaj avizi min por ke mi povas lerni!
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -35767,7 +33756,7 @@
 	}));
 
 /***/ },
-/* 254 */
+/* 250 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -35775,7 +33764,7 @@
 	//! author : Julio Napurí : https://github.com/julionc
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -35852,14 +33841,14 @@
 	}));
 
 /***/ },
-/* 255 */
+/* 251 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
 	//! locale : Spanish (Dominican Republic) [es-do]
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -35936,7 +33925,7 @@
 	}));
 
 /***/ },
-/* 256 */
+/* 252 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -35945,7 +33934,7 @@
 	//! improvements : Illimar Tambek : https://github.com/ragulka
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -36020,7 +34009,7 @@
 	}));
 
 /***/ },
-/* 257 */
+/* 253 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -36028,7 +34017,7 @@
 	//! author : Eneko Illarramendi : https://github.com/eillarra
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -36090,7 +34079,7 @@
 	}));
 
 /***/ },
-/* 258 */
+/* 254 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -36098,7 +34087,7 @@
 	//! author : Ebrahim Byagowi : https://github.com/ebraminio
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -36200,7 +34189,7 @@
 	}));
 
 /***/ },
-/* 259 */
+/* 255 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -36208,7 +34197,7 @@
 	//! author : Tarmo Aidantausta : https://github.com/bleadof
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -36311,7 +34300,7 @@
 	}));
 
 /***/ },
-/* 260 */
+/* 256 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -36319,7 +34308,7 @@
 	//! author : Ragnar Johannesen : https://github.com/ragnar123
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -36375,7 +34364,7 @@
 	}));
 
 /***/ },
-/* 261 */
+/* 257 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -36383,7 +34372,7 @@
 	//! author : John Fischer : https://github.com/jfroffice
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -36443,7 +34432,7 @@
 	}));
 
 /***/ },
-/* 262 */
+/* 258 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -36451,7 +34440,7 @@
 	//! author : Jonathan Abourbih : https://github.com/jonbca
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -36507,7 +34496,7 @@
 	}));
 
 /***/ },
-/* 263 */
+/* 259 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -36515,7 +34504,7 @@
 	//! author : Gaspard Bucher : https://github.com/gaspard
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -36575,7 +34564,7 @@
 	}));
 
 /***/ },
-/* 264 */
+/* 260 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -36583,7 +34572,7 @@
 	//! author : Robin van der Vliet : https://github.com/robin0van0der0v
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -36652,7 +34641,7 @@
 	}));
 
 /***/ },
-/* 265 */
+/* 261 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -36660,7 +34649,7 @@
 	//! author : Jon Ashdown : https://github.com/jonashdown
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -36732,7 +34721,7 @@
 	}));
 
 /***/ },
-/* 266 */
+/* 262 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -36740,7 +34729,7 @@
 	//! author : Juan G. Hurtado : https://github.com/juanghurtado
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -36813,7 +34802,7 @@
 	}));
 
 /***/ },
-/* 267 */
+/* 263 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -36823,7 +34812,7 @@
 	//! author : Tal Ater : https://github.com/TalAter
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -36916,7 +34905,7 @@
 	}));
 
 /***/ },
-/* 268 */
+/* 264 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -36924,7 +34913,7 @@
 	//! author : Mayank Singhal : https://github.com/mayanksinghal
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -37044,7 +35033,7 @@
 	}));
 
 /***/ },
-/* 269 */
+/* 265 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -37052,7 +35041,7 @@
 	//! author : Bojan Marković : https://github.com/bmarkovic
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -37193,7 +35182,7 @@
 	}));
 
 /***/ },
-/* 270 */
+/* 266 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -37201,7 +35190,7 @@
 	//! author : Adam Brunner : https://github.com/adambrunner
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -37306,7 +35295,7 @@
 	}));
 
 /***/ },
-/* 271 */
+/* 267 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -37314,7 +35303,7 @@
 	//! author : Armendarabyan : https://github.com/armendarabyan
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -37405,7 +35394,7 @@
 	}));
 
 /***/ },
-/* 272 */
+/* 268 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -37414,7 +35403,7 @@
 	//! reference: http://id.wikisource.org/wiki/Pedoman_Umum_Ejaan_Bahasa_Indonesia_yang_Disempurnakan
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -37492,7 +35481,7 @@
 	}));
 
 /***/ },
-/* 273 */
+/* 269 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -37500,7 +35489,7 @@
 	//! author : Hinrik Örn Sigurðsson : https://github.com/hinrik
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -37623,7 +35612,7 @@
 	}));
 
 /***/ },
-/* 274 */
+/* 270 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -37632,7 +35621,7 @@
 	//! author: Mattia Larentis: https://github.com/nostalgiaz
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -37697,7 +35686,7 @@
 	}));
 
 /***/ },
-/* 275 */
+/* 271 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -37705,7 +35694,7 @@
 	//! author : LI Long : https://github.com/baryon
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -37777,7 +35766,7 @@
 	}));
 
 /***/ },
-/* 276 */
+/* 272 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -37786,7 +35775,7 @@
 	//! reference: http://jv.wikipedia.org/wiki/Basa_Jawa
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -37864,7 +35853,7 @@
 	}));
 
 /***/ },
-/* 277 */
+/* 273 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -37872,7 +35861,7 @@
 	//! author : Irakli Janiashvili : https://github.com/irakli-janiashvili
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -37957,7 +35946,7 @@
 	}));
 
 /***/ },
-/* 278 */
+/* 274 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -37965,7 +35954,7 @@
 	//! authors : Nurlan Rakhimzhanov : https://github.com/nurlan
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -38048,7 +36037,7 @@
 	}));
 
 /***/ },
-/* 279 */
+/* 275 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -38056,7 +36045,7 @@
 	//! author : Kruy Vanna : https://github.com/kruyvanna
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -38110,7 +36099,7 @@
 	}));
 
 /***/ },
-/* 280 */
+/* 276 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -38122,7 +36111,7 @@
 	//! - Jeeeyul Lee <jeeeyul@gmail.com>
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -38182,7 +36171,7 @@
 	}));
 
 /***/ },
-/* 281 */
+/* 277 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -38190,7 +36179,7 @@
 	//! author : Chyngyz Arystan uulu : https://github.com/chyngyz
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -38274,7 +36263,7 @@
 	}));
 
 /***/ },
-/* 282 */
+/* 278 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -38282,7 +36271,7 @@
 	//! author : mweimerskirch : https://github.com/mweimerskirch, David Raison : https://github.com/kwisatz
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -38414,7 +36403,7 @@
 	}));
 
 /***/ },
-/* 283 */
+/* 279 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -38422,7 +36411,7 @@
 	//! author : Ryan Hart : https://github.com/ryanhart2
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -38488,7 +36477,7 @@
 	}));
 
 /***/ },
-/* 284 */
+/* 280 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -38496,7 +36485,7 @@
 	//! author : Mindaugas Mozūras : https://github.com/mmozuras
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -38609,7 +36598,7 @@
 	}));
 
 /***/ },
-/* 285 */
+/* 281 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -38618,7 +36607,7 @@
 	//! author : Jānis Elmeris : https://github.com/JanisE
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -38710,7 +36699,7 @@
 	}));
 
 /***/ },
-/* 286 */
+/* 282 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -38718,7 +36707,7 @@
 	//! author : Miodrag Nikač <miodrag@restartit.me> : https://github.com/miodragnikac
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -38825,7 +36814,7 @@
 	}));
 
 /***/ },
-/* 287 */
+/* 283 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -38833,7 +36822,7 @@
 	//! author : Borislav Mickov : https://github.com/B0k0
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -38919,7 +36908,7 @@
 	}));
 
 /***/ },
-/* 288 */
+/* 284 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -38927,7 +36916,7 @@
 	//! author : Floyd Pink : https://github.com/floydpink
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -39004,7 +36993,7 @@
 	}));
 
 /***/ },
-/* 289 */
+/* 285 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -39013,7 +37002,7 @@
 	//! author : Vivek Athalye : https://github.com/vnathalye
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -39167,7 +37156,7 @@
 	}));
 
 /***/ },
-/* 290 */
+/* 286 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -39175,7 +37164,7 @@
 	//! author : Weldan Jamili : https://github.com/weldan
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -39253,7 +37242,7 @@
 	}));
 
 /***/ },
-/* 291 */
+/* 287 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -39262,7 +37251,7 @@
 	//! author : Weldan Jamili : https://github.com/weldan
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -39340,7 +37329,7 @@
 	}));
 
 /***/ },
-/* 292 */
+/* 288 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -39348,7 +37337,7 @@
 	//! author : Squar team, mysquar.com
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -39437,7 +37426,7 @@
 	}));
 
 /***/ },
-/* 293 */
+/* 289 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -39446,7 +37435,7 @@
 	//!           Sigurd Gartmann : https://github.com/sigurdga
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -39504,7 +37493,7 @@
 	}));
 
 /***/ },
-/* 294 */
+/* 290 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -39512,7 +37501,7 @@
 	//! author : suvash : https://github.com/suvash
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -39631,7 +37620,7 @@
 	}));
 
 /***/ },
-/* 295 */
+/* 291 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -39639,7 +37628,7 @@
 	//! author : Joris Röling : https://github.com/jjupiter
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -39708,7 +37697,7 @@
 	}));
 
 /***/ },
-/* 296 */
+/* 292 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -39716,7 +37705,7 @@
 	//! author : https://github.com/mechuwind
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -39772,7 +37761,7 @@
 	}));
 
 /***/ },
-/* 297 */
+/* 293 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -39780,7 +37769,7 @@
 	//! author : Harpreet Singh : https://github.com/harpreetkhalsagtbit
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -39900,7 +37889,7 @@
 	}));
 
 /***/ },
-/* 298 */
+/* 294 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -39908,7 +37897,7 @@
 	//! author : Rafal Hirsz : https://github.com/evoL
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -40009,7 +37998,7 @@
 	}));
 
 /***/ },
-/* 299 */
+/* 295 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -40017,7 +38006,7 @@
 	//! author : Jefferson : https://github.com/jalex79
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -40078,7 +38067,7 @@
 	}));
 
 /***/ },
-/* 300 */
+/* 296 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -40086,7 +38075,7 @@
 	//! author : Caio Ribeiro Pereira : https://github.com/caio-ribeiro-pereira
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -40143,7 +38132,7 @@
 	}));
 
 /***/ },
-/* 301 */
+/* 297 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -40152,7 +38141,7 @@
 	//! author : Valentin Agachi : https://github.com/avaly
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -40222,7 +38211,7 @@
 	}));
 
 /***/ },
-/* 302 */
+/* 298 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -40232,7 +38221,7 @@
 	//! author : Коренберг Марк : https://github.com/socketpair
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -40409,7 +38398,7 @@
 	}));
 
 /***/ },
-/* 303 */
+/* 299 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -40417,7 +38406,7 @@
 	//! authors : Bård Rolstad Henriksen : https://github.com/karamell
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -40474,7 +38463,7 @@
 	}));
 
 /***/ },
-/* 304 */
+/* 300 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -40482,7 +38471,7 @@
 	//! author : Sampath Sitinamaluwa : https://github.com/sampathsris
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -40549,7 +38538,7 @@
 	}));
 
 /***/ },
-/* 305 */
+/* 301 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -40558,7 +38547,7 @@
 	//! based on work of petrbela : https://github.com/petrbela
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -40703,7 +38692,7 @@
 	}));
 
 /***/ },
-/* 306 */
+/* 302 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -40711,7 +38700,7 @@
 	//! author : Robert Sedovšek : https://github.com/sedovsek
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -40869,7 +38858,7 @@
 	}));
 
 /***/ },
-/* 307 */
+/* 303 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -40879,7 +38868,7 @@
 	//! author : Oerd Cukalla : https://github.com/oerd (fixes)
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -40943,7 +38932,7 @@
 	}));
 
 /***/ },
-/* 308 */
+/* 304 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -40951,7 +38940,7 @@
 	//! author : Milan Janačković<milanjanackovic@gmail.com> : https://github.com/milan-j
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -41057,7 +39046,7 @@
 	}));
 
 /***/ },
-/* 309 */
+/* 305 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -41065,7 +39054,7 @@
 	//! author : Milan Janačković<milanjanackovic@gmail.com> : https://github.com/milan-j
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -41171,7 +39160,7 @@
 	}));
 
 /***/ },
-/* 310 */
+/* 306 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -41179,7 +39168,7 @@
 	//! author : Nicolai Davies<mail@nicolai.io> : https://github.com/nicolaidavies
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -41264,7 +39253,7 @@
 	}));
 
 /***/ },
-/* 311 */
+/* 307 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -41272,7 +39261,7 @@
 	//! author : Jens Alm : https://github.com/ulmus
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -41337,7 +39326,7 @@
 	}));
 
 /***/ },
-/* 312 */
+/* 308 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -41345,7 +39334,7 @@
 	//! author : Fahad Kassim : https://github.com/fadsel
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -41400,7 +39389,7 @@
 	}));
 
 /***/ },
-/* 313 */
+/* 309 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -41408,7 +39397,7 @@
 	//! author : Arjunkumar Krishnamoorthy : https://github.com/tk120404
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -41533,7 +39522,7 @@
 	}));
 
 /***/ },
-/* 314 */
+/* 310 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -41541,7 +39530,7 @@
 	//! author : Krishna Chaitanya Thota : https://github.com/kcthota
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -41626,7 +39615,7 @@
 	}));
 
 /***/ },
-/* 315 */
+/* 311 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -41634,7 +39623,7 @@
 	//! author : Kridsada Thanabulpong : https://github.com/sirn
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -41697,7 +39686,7 @@
 	}));
 
 /***/ },
-/* 316 */
+/* 312 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -41705,7 +39694,7 @@
 	//! author : Dan Hagman
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -41763,7 +39752,7 @@
 	}));
 
 /***/ },
-/* 317 */
+/* 313 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -41771,7 +39760,7 @@
 	//! author : Dominika Kruk : https://github.com/amaranthrose
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -41887,7 +39876,7 @@
 	}));
 
 /***/ },
-/* 318 */
+/* 314 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -41896,7 +39885,7 @@
 	//!           Burak Yiğit Kaya: https://github.com/BYK
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -41981,7 +39970,7 @@
 	}));
 
 /***/ },
-/* 319 */
+/* 315 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -41989,7 +39978,7 @@
 	//! author : Robin van der Vliet : https://github.com/robin0van0der0v with the help of Iustì Canun
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -42076,7 +40065,7 @@
 	}));
 
 /***/ },
-/* 320 */
+/* 316 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -42084,7 +40073,7 @@
 	//! author : Abdel Said : https://github.com/abdelsaid
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -42138,7 +40127,7 @@
 	}));
 
 /***/ },
-/* 321 */
+/* 317 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -42146,7 +40135,7 @@
 	//! author : Abdel Said : https://github.com/abdelsaid
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -42200,7 +40189,7 @@
 	}));
 
 /***/ },
-/* 322 */
+/* 318 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -42209,7 +40198,7 @@
 	//! Author : Menelion Elensúle : https://github.com/Oire
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -42350,7 +40339,7 @@
 	}));
 
 /***/ },
-/* 323 */
+/* 319 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -42358,7 +40347,7 @@
 	//! author : Sardor Muminov : https://github.com/muminoff
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -42412,7 +40401,7 @@
 	}));
 
 /***/ },
-/* 324 */
+/* 320 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -42420,7 +40409,7 @@
 	//! author : Bang Nguyen : https://github.com/bangnk
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -42495,7 +40484,7 @@
 	}));
 
 /***/ },
-/* 325 */
+/* 321 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -42503,7 +40492,7 @@
 	//! author : Andrew Hood : https://github.com/andrewhood125
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -42567,7 +40556,7 @@
 	}));
 
 /***/ },
-/* 326 */
+/* 322 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -42576,7 +40565,7 @@
 	//! author : Zeno Zeng : https://github.com/zenozeng
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -42698,7 +40687,7 @@
 	}));
 
 /***/ },
-/* 327 */
+/* 323 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -42707,7 +40696,7 @@
 	//! author : Chris Lam : https://github.com/hehachris
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(224)) :
+	    true ? factory(__webpack_require__(220)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, function (moment) { 'use strict';
@@ -42806,6 +40795,2038 @@
 	}));
 
 /***/ },
+/* 324 */
+/***/ function(module, exports, __webpack_require__) {
+
+	'use strict';
+
+	var _extends = Object.assign || function (target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i]; for (var key in source) { if (Object.prototype.hasOwnProperty.call(source, key)) { target[key] = source[key]; } } } return target; };
+
+	var _MyDoctorEditSharedComponent = __webpack_require__(325);
+
+	var _MyDoctorEditSharedComponent2 = _interopRequireDefault(_MyDoctorEditSharedComponent);
+
+	var _actions = __webpack_require__(3);
+
+	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
+
+	/**
+	 * Created by fps on 20/04/16.
+	 */
+	var React = __webpack_require__(5);
+	var ReactDOM = __webpack_require__(163);
+	var Router = __webpack_require__(169).Router;
+	var Select = __webpack_require__(162);
+
+	var MyDoctor = React.createClass({
+	    displayName: 'MyDoctor',
+
+	    render: function render() {
+	        return React.createElement(
+	            'article',
+	            { className: 'doctor' },
+	            React.createElement(
+	                'div',
+	                { className: 'doctor__image' },
+	                React.createElement('img', { src: '/resources/pics/' + this.props.data.image + '.png', alt: 'Doctor\'s name',
+	                    title: 'Doctor\'s name', width: '90',
+	                    height: '90' })
+	            ),
+	            React.createElement(
+	                'div',
+	                { className: 'doctor-block' },
+	                React.createElement(
+	                    'div',
+	                    { className: 'doctor-title' },
+	                    React.createElement(
+	                        'h2',
+	                        { className: 'doctor__name' },
+	                        React.createElement(
+	                            'span',
+	                            null,
+	                            this.props.data.firstName,
+	                            ' ',
+	                            this.props.data.lastName
+	                        )
+	                    ),
+	                    React.createElement(
+	                        'div',
+	                        { className: 'rating' },
+	                        React.createElement(
+	                            'div',
+	                            { className: 'rating-block' },
+	                            React.createElement(
+	                                'span',
+	                                { className: 'rating__name' },
+	                                'Rating'
+	                            ),
+	                            React.createElement(
+	                                'span',
+	                                { className: 'rating__value' },
+	                                this.props.data.rating
+	                            ),
+	                            React.createElement(
+	                                'span',
+	                                { className: 'rating__overall' },
+	                                '/10'
+	                            )
+	                        ),
+	                        React.createElement(
+	                            'div',
+	                            { className: 'rating-block' },
+	                            React.createElement(
+	                                'span',
+	                                { className: 'rating__name' },
+	                                'Avaliações'
+	                            ),
+	                            React.createElement(
+	                                'span',
+	                                { className: 'rating__value' },
+	                                this.props.data.reviewsNumber
+	                            )
+	                        )
+	                    )
+	                ),
+	                React.createElement(
+	                    'div',
+	                    { className: 'doctor__specs' },
+	                    this.props.data.specialitiesInString
+	                ),
+	                React.createElement(
+	                    'div',
+	                    { className: 'doctor__describe' },
+	                    ' ',
+	                    this.props.data.description
+	                ),
+	                React.createElement(
+	                    'div',
+	                    { className: 'doctor__experience' },
+	                    'esperiência ',
+	                    new Date().getFullYear() - this.props.data.startedWorking,
+	                    ' anos'
+	                ),
+	                React.createElement(
+	                    'div',
+	                    { className: 'doctor__price' },
+	                    'Preço:',
+	                    React.createElement(
+	                        'span',
+	                        null,
+	                        this.props.data.price.toFixed(2),
+	                        ' €'
+	                    )
+	                ),
+	                React.createElement(
+	                    'a',
+	                    { className: 'edit', onClick: this.props.handleEditClick },
+	                    React.createElement('i', { className: 'fa fa-pencil',
+	                        'aria-hidden': 'true' }),
+	                    'Editar'
+	                )
+	            )
+	        );
+	    }
+	});
+
+	var DeleteResultMessage = React.createClass({
+	    displayName: 'DeleteResultMessage',
+
+	    render: function render() {
+	        return !this.props.justDeleted ? React.createElement('div', null) : !this.props.deletedError ? React.createElement(
+	            'div',
+	            { className: 'medicos-form__item' },
+	            React.createElement(
+	                'label',
+	                null,
+	                'deleted successfully'
+	            )
+	        ) : React.createElement(DeleteResultMessages, { deletedMessages: this.props.deletedMessages });
+	    }
+	});
+
+	var DeleteResultMessages = React.createClass({
+	    displayName: 'DeleteResultMessages',
+
+	    render: function render() {
+	        var errorNodes = this.props.deletedMessages.map(function (message) {
+	            return React.createElement(
+	                'div',
+	                { key: message, className: 'medicos-form__item', style: 'color: red' },
+	                React.createElement(
+	                    'label',
+	                    null,
+	                    message
+	                )
+	            );
+	        });
+
+	        return React.createElement(
+	            'div',
+	            null,
+	            errorNodes
+	        );
+	    }
+	});
+
+	var MyDoctorContainer = React.createClass({
+	    displayName: 'MyDoctorContainer',
+
+	    getInitialState: function getInitialState() {
+	        return {
+	            edit: false,
+	            justDeleted: false,
+	            deletedError: false,
+	            deletedMessages: []
+	        };
+	    },
+
+	    markWhichIntervalsAreOfThisDoctorProfile: function markWhichIntervalsAreOfThisDoctorProfile(data) {
+	        for (var i = 0; i < data.allIntervals.length; i++) {
+	            if (data.allIntervals[i].doctorprofile_id = data.doctorprofile_id) {
+	                for (var j = 0; j < data.allIntervals[i].intervals.length; j++) {
+	                    data.allIntervals[i].intervals[j].doctorprofile_id = data.doctorprofile_id;
+	                }
+	            }
+	        }
+	        return data;
+	    },
+
+	    getDoctorProfileDetails: function getDoctorProfileDetails() {
+	        $.ajax({
+	            url: "/api/getDoctorProfileDetails?doctorProfile_id=" + this.props.data.doctorprofile_id,
+	            dataType: 'json',
+	            cache: false,
+	            success: (function (data) {
+	                var dataWithIntervals = this.markWhichIntervalsAreOfThisDoctorProfile(data);
+	                this.props.dispatch((0, _actions.setDoctorEdit)(dataWithIntervals));
+	                var el = document.getElementById("spinner");
+	                el.classList.add("invisible");
+	            }).bind(this),
+	            error: (function (xhr, status, err) {
+	                console.error(this.props.url, status, err.toString());
+	            }).bind(this)
+	        });
+	    },
+
+	    handleEditClick: function handleEditClick() {
+	        if (this.props.doctorEditFlag === this.props.data.doctorprofile_id) {
+	            this.props.dispatch((0, _actions.setEditDoctorFlag)(-1));
+	            this.props.dispatch((0, _actions.setDoctorEdit)({
+	                specialities: [],
+	                doctorprofile_id: "",
+	                firstName: "",
+	                lastName: "",
+	                courses: "",
+	                education: "",
+	                services: "",
+	                "schedule": {
+	                    "schedule_id": null,
+	                    "clinic": null,
+	                    "doctor": null,
+	                    "created": null,
+	                    "startingFrom": null,
+	                    "validity": null,
+	                    "days": []
+	                },
+	                vacations: [],
+	                startedWorking: "",
+	                description: "",
+	                price: "",
+	                stateName: ""
+	            }));
+	        } else {
+	            this.props.dispatch((0, _actions.setEditDoctorFlag)(this.props.data.doctorprofile_id));
+	            this.getDoctorProfileDetails();
+	        }
+	    },
+
+	    removeDeletedFromList: function removeDeletedFromList(doctor_id) {
+	        var tempDocOptions = JSON.parse(JSON.stringify(this.props.optionsDoctors));
+	        var tempDoctors = JSON.parse(JSON.stringify(this.props.myDoctors));
+	        console.log("tempDocOptions", tempDocOptions);
+	        console.log("tempDoctors", tempDoctors);
+	        for (var i = tempDoctors.length - 1; i >= 0; i--) {
+	            console.log("tempDoctors[i] ", i, " ", tempDoctors[i]);
+	            if (tempDoctors[i].doctor_id == doctor_id) {
+	                tempDoctors.splice(i, 1);
+	                break;
+	            }
+	        }
+	        for (var i = tempDocOptions.length - 1; i >= 0; i--) {
+	            console.log("tempDocOptions[i] ", i, " ", tempDocOptions[i]);
+	            if (tempDocOptions[i].value == doctor_id) {
+	                tempDocOptions.splice(i, 1);
+	                break;
+	            }
+	        }
+	        this.props.dispatch((0, _actions.setDocOptionsCreator)(tempDocOptions));
+	        this.props.dispatch((0, _actions.setMyDocsCreator)(tempDoctors));
+	    },
+
+	    handleDeleteClick: function handleDeleteClick() {
+	        var el = document.getElementById("spinner");
+	        el.classList.remove("invisible");
+	        var tokenValue = $("meta[name='_csrf']").attr("content");
+	        $.ajax({
+	            url: "/api/deleteDoctor?doctorProfile_id=" + this.props.data.doctorprofile_id,
+	            dataType: 'json',
+	            headers: {
+	                'Accept': 'application/json',
+	                'X-CSRF-TOKEN': tokenValue
+	            },
+	            type: 'DELETE',
+	            cache: false,
+	            success: (function (data) {
+	                el.classList.add("invisible");
+	                for (var key in data) {
+	                    var node = document.createElement("LI");
+	                    var textnode = document.createTextNode(data[key]);
+	                    node.appendChild(textnode);
+	                    document.getElementById("alert-success-messages").appendChild(node);
+	                }
+	                var alertElement = document.getElementById("alert-success");
+	                alertElement.classList.remove("invisible");
+	                this.setState({
+	                    saveError: false,
+	                    justSaved: true,
+	                    saveMessages: data
+	                });
+	                this.setState({
+	                    deletedError: false,
+	                    justDeleted: true,
+	                    deletedMessages: data
+	                });
+	                this.removeDeletedFromList(this.props.data.doctor_id);
+	            }).bind(this),
+	            error: (function (xhr, status, err) {
+	                el.classList.add("invisible");
+	                for (var key in err) {
+	                    var node = document.createElement("LI");
+	                    var textnode = document.createTextNode(err[key]);
+	                    node.appendChild(textnode);
+	                    document.getElementById("alert-fail-messages").appendChild(node);
+	                }
+	                var alertElement = document.getElementById("alert-fail");
+	                alertElement.classList.remove("invisible");
+	                console.log(xhr, status, err);
+	                this.setState({
+	                    deletedError: true,
+	                    justDeleted: true,
+	                    deletedMessages: err
+	                });
+	                console.error(this.props.url, status, err.toString());
+	            }).bind(this)
+	        });
+	    },
+
+	    render: function render() {
+	        var isEditModule = true;
+	        return this.props.doctorEditFlag === this.props.data.doctorprofile_id ? React.createElement(
+	            _MyDoctorEditSharedComponent2.default,
+	            { handleShowClick: this.handleEditClick, data: this.props.doctorEdit,
+	                dispatch: this.props.dispatch, doctorEditFlag: this.props.doctorEditFlag,
+	                optionsSpec: this.props.optionsSpec, doctorEdit: this.props.doctorEdit,
+	                newDoctor: this.props.newDoctor,
+	                saveButtonName: 'Guardar', hideFormSign: 'Hide form and reset changes',
+	                isEditModule: isEditModule,
+	                wrongFieldsInEditDoctor: this.props.wrongFieldsInEditDoctor,
+	                wrongFieldsInNewDoctor: this.props.wrongFieldsInNewDoctor },
+	            React.createElement(
+	                'div',
+	                { className: 'doctor-form__item doctor-form__name' },
+	                React.createElement(
+	                    'label',
+	                    null,
+	                    this.props.data.firstName,
+	                    ' ',
+	                    this.props.data.lastName
+	                ),
+	                React.createElement(
+	                    'a',
+	                    { className: 'edit', onClick: this.handleDeleteClick },
+	                    React.createElement('i', { className: 'fa fa-trash',
+	                        'aria-hidden': 'true' }),
+	                    'Tirar médico'
+	                ),
+	                React.createElement(
+	                    'div',
+	                    { className: 'rating' },
+	                    React.createElement(
+	                        'div',
+	                        { className: 'rating-block' },
+	                        React.createElement(
+	                            'span',
+	                            { className: 'rating__name' },
+	                            'Rating'
+	                        ),
+	                        React.createElement(
+	                            'span',
+	                            { className: 'rating__value' },
+	                            this.props.data.rating
+	                        ),
+	                        React.createElement(
+	                            'span',
+	                            { className: 'rating__overall' },
+	                            '/10'
+	                        )
+	                    ),
+	                    React.createElement(
+	                        'div',
+	                        { className: 'rating-block' },
+	                        React.createElement(
+	                            'span',
+	                            { className: 'rating__name' },
+	                            'Avaliações'
+	                        ),
+	                        React.createElement(
+	                            'span',
+	                            { className: 'rating__value' },
+	                            this.props.data.reviewsNumber
+	                        )
+	                    )
+	                )
+	            )
+	        ) : React.createElement(MyDoctor, _extends({ handleEditClick: this.handleEditClick }, this.props));
+	    }
+	});
+
+	module.exports = MyDoctorContainer;
+
+/***/ },
+/* 325 */
+/***/ function(module, exports, __webpack_require__) {
+
+	'use strict';
+
+	var _horario = __webpack_require__(326);
+
+	var _horario2 = _interopRequireDefault(_horario);
+
+	var _vacationsComponent = __webpack_require__(328);
+
+	var _vacationsComponent2 = _interopRequireDefault(_vacationsComponent);
+
+	var _actions = __webpack_require__(3);
+
+	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
+
+	/**
+	 * Created by fps on 20/04/16.
+	 */
+	var React = __webpack_require__(5);
+	var ReactDOM = __webpack_require__(163);
+	var Router = __webpack_require__(169).Router;
+	var Select = __webpack_require__(162);
+
+	var ImageName = React.createClass({
+	    displayName: 'ImageName',
+
+	    render: function render() {
+	        return React.createElement(
+	            'span',
+	            { className: 'upload-image__file-name' },
+	            React.createElement('i', { className: 'fa fa-picture-o',
+	                'aria-hidden': 'true' }),
+	            this.props.logoName
+	        );
+	    }
+
+	});
+
+	var MyDoctorEditSharedComponent = React.createClass({
+	    displayName: 'MyDoctorEditSharedComponent',
+
+	    getInitialState: function getInitialState() {
+	        return {
+	            searchable: true,
+	            selectSpecValue: undefined,
+	            multi: true,
+	            selectedSpecs: [],
+	            insCompList: [],
+	            selectedIns: [],
+	            priceWrong: true,
+	            firstNameWrong: true,
+	            lastNameWrong: true,
+	            nifWrong: true,
+	            saveMessages: []
+	        };
+	    },
+
+	    updateSpecValue: function updateSpecValue(newValue) {
+	        var tempValue = newValue == "" ? 'all' : newValue;
+	        if (tempValue === 'all' || this.valueExists(this.props.data.specialities, tempValue)) {
+	            this.setState(this.state);
+	        } else {
+	            var specName = this.getSpecName(tempValue);
+	            var newSpec = { speciality_id: tempValue, specName: specName };
+	            if (this.props.data.doctorprofile_id == undefined) {
+	                var tempNewDoctor = JSON.parse(JSON.stringify(this.props.newDoctor));
+	                var tempFieldsState = JSON.parse(JSON.stringify(this.props.wrongFieldsInNewDoctor));
+	            } else {
+	                var tempNewDoctor = JSON.parse(JSON.stringify(this.props.doctorEdit));
+	                var tempFieldsState = JSON.parse(JSON.stringify(this.props.wrongFieldsInEditDoctor));
+	            }
+	            tempFieldsState.specialitiesWrong = false;
+	            tempNewDoctor.specialities.push(newSpec);
+	            if (this.props.data.doctorprofile_id == undefined) {
+	                this.props.dispatch((0, _actions.setWrongFieldsInNewDoctor)(tempFieldsState));
+	                this.props.dispatch((0, _actions.setNewDoctor)(tempNewDoctor));
+	            } else {
+	                this.props.dispatch((0, _actions.setWrongFieldsInEditDoctor)(tempFieldsState));
+	                this.props.dispatch((0, _actions.setDoctorEdit)(tempNewDoctor));
+	            }
+	        }
+	    },
+
+	    getSpecName: function getSpecName(specId) {
+	        for (var i = 0; i < this.props.optionsSpec.length; i++) {
+	            if (this.props.optionsSpec[i].value === specId) {
+	                return this.props.optionsSpec[i].label;
+	            }
+	        }
+	    },
+
+	    deleteSelectedSpec: function deleteSelectedSpec(id) {
+	        var toDelete = JSON.parse(JSON.stringify(this.props.data.specialities));
+	        var selectedSpecs = this.deleteFromSpecsArrayById(toDelete, id);
+	        selectedSpecs.length == 0 ? this.setState({ selectedSpecsEmpty: true }) : this.setState({ selectedSpecsEmpty: false });
+	        var tempData = JSON.parse(JSON.stringify(this.props.data));
+	        tempData.specialities = selectedSpecs;
+	        this.props.data.doctorprofile_id == undefined ? this.props.dispatch((0, _actions.setNewDoctor)(tempData)) : this.props.dispatch((0, _actions.setDoctorEdit)(tempData));
+	        if (selectedSpecs.length === 0) {
+	            if (this.props.data.doctorprofile_id == undefined) {
+	                var tempFieldsState = JSON.parse(JSON.stringify(this.props.wrongFieldsInNewDoctor));
+	            } else {
+	                var tempFieldsState = JSON.parse(JSON.stringify(this.props.wrongFieldsInEditDoctor));
+	            }
+	            tempFieldsState.specialitiesWrong = true;
+	            if (this.props.data.doctorprofile_id == undefined) {
+	                this.props.dispatch((0, _actions.setWrongFieldsInNewDoctor)(tempFieldsState));
+	            } else {
+	                this.props.dispatch((0, _actions.setWrongFieldsInEditDoctor)(tempFieldsState));
+	            }
+	        }
+	    },
+
+	    deleteFromSpecsArrayById: function deleteFromSpecsArrayById(array, id) {
+	        var i = 0;
+	        while (i < array.length) {
+	            if (array[i].speciality_id === id) {
+	                array.splice(i, 1);
+	                break;
+	            }
+	            i++;
+	        }
+	        return array;
+	    },
+
+	    valueExists: function valueExists(array, id) {
+	        for (var i = 0; i < array.length; i++) {
+	            if (array[i].speciality_id === id) return true;
+	        }
+	        return false;
+	    },
+
+	    renderSelectedSpecs: function renderSelectedSpecs(specs) {
+	        if (specs === undefined || specs === null) return;
+	        var deleteSelectedSpec = this.deleteSelectedSpec;
+	        var specNodes = specs.map(function (spec) {
+	            return React.createElement(
+	                'div',
+	                { className: 'chosen-specs__item', key: spec.speciality_id },
+	                React.createElement(
+	                    'span',
+	                    null,
+	                    spec.specName
+	                ),
+	                React.createElement('span', { className: 'Select-clear-zone',
+	                    onClick: deleteSelectedSpec.bind(null, spec.speciality_id) })
+	            );
+	        });
+	        return React.createElement(
+	            'div',
+	            { className: 'chosen-specs' },
+	            specNodes
+	        );
+	    },
+
+	    onFileChange: function onFileChange(e) {
+	        e.target.files[0].size > 200000 ? this.setState({
+	            logoName: "Sorry, file size should not exceed 200 kb"
+	        }) : this.setState({
+	            logoName: e.target.files[0].name,
+	            logoFile: e.target.files[0]
+	        });
+	    },
+
+	    getBase64Image: function getBase64Image(imgElem) {
+	        var canvas = document.createElement("canvas");
+	        canvas.width = imgElem.clientWidth;
+	        canvas.height = imgElem.clientHeight;
+	        var ctx = canvas.getContext("2d");
+	        ctx.drawImage(imgElem, 0, 0);
+	        var dataURL = canvas.toDataURL("image/png");
+	        return dataURL.replace(/^data:image\/(png|jpg);base64,/, "");
+	    },
+
+	    addFieldToNewDoctor: function addFieldToNewDoctor(fieldName, event) {
+	        console.log(fieldName, event.target.value);
+	        if (fieldName === 'kids' || fieldName === 'home') {
+	            var value = event.target.checked;
+	        } else if (fieldName === 'stateName') {
+	            var value;
+	            event.target.checked ? value = 'ACTIVE' : 'inactive';
+	        } else {
+	            console.log("else", fieldName, event.target.value);
+	            var value = event.target.value;
+	            this.checkValue(fieldName, event.target.value.trim());
+	        }
+
+	        if (this.props.data.doctorprofile_id == undefined) {
+	            var tempNewDoctor = JSON.parse(JSON.stringify(this.props.newDoctor));
+	            tempNewDoctor[fieldName] = value;
+	            this.props.dispatch((0, _actions.setNewDoctor)(tempNewDoctor));
+	        } else {
+	            var tempEditDoctor = JSON.parse(JSON.stringify(this.props.doctorEdit));
+	            tempEditDoctor[fieldName] = value;
+
+	            this.props.dispatch((0, _actions.setDoctorEdit)(tempEditDoctor));
+	        }
+	    },
+
+	    checkValue: function checkValue(fieldName, value) {
+	        if (this.props.data.doctorprofile_id == undefined) {
+	            var tempFieldsState = JSON.parse(JSON.stringify(this.props.wrongFieldsInNewDoctor));
+	        } else {
+	            var tempFieldsState = JSON.parse(JSON.stringify(this.props.wrongFieldsInEditDoctor));
+	        }
+	        if ((fieldName === "firstName" || fieldName === "lastName") && this.props.data.doctor_id == -1 || fieldName === "description" || fieldName === "services" || fieldName === "startedWorking" || fieldName === "education") {
+	            if (value == undefined || value.length === 0) {
+
+	                tempFieldsState[fieldName + 'Wrong'] = true;
+	                //this.setState({
+	                //    [fieldName + 'Wrong']: true
+	                //})
+	            } else {
+	                    tempFieldsState[fieldName + 'Wrong'] = false;
+	                    //this.setState({
+	                    //    [fieldName + 'Wrong']: false
+	                    //})
+	                }
+	        } else if (fieldName === 'price') {
+	                if (!/^(\d{1,3})?(,?\d{3})*(\.\d{2})?$/.test(value) || value.toString().length === 0) {
+	                    tempFieldsState[fieldName + 'Wrong'] = true;
+	                    //this.setState({
+	                    //    [fieldName + 'Wrong']: true
+	                    //})
+	                } else {
+	                        tempFieldsState[fieldName + 'Wrong'] = false;
+	                        //this.setState({
+	                        //    [fieldName + 'Wrong']: false
+	                        //})
+	                    }
+	            }
+	        if (this.props.data.doctorprofile_id == undefined) {
+	            this.props.dispatch((0, _actions.setWrongFieldsInNewDoctor)(tempFieldsState));
+	        } else {
+	            this.props.dispatch((0, _actions.setWrongFieldsInEditDoctor)(tempFieldsState));
+	        }
+	    },
+
+	    updateMyDoctorsAfterSavingNew: function updateMyDoctorsAfterSavingNew(data) {
+	        var tempMyDoctor = JSON.parse(JSON.stringify(this.props.myDoctors));
+	        tempMyDoctor.unshift(data);
+	        this.props.dispatch((0, _actions.setMyDocsCreator)(tempMyDoctor));
+
+	        var tempDocOptions = JSON.parse(JSON.stringify(this.props.optionsDoctors));
+	        tempDocOptions.push({
+	            value: data.doctor_id,
+	            label: data.firstName + ' ' + data.lastName
+	        });
+	        this.props.dispatch((0, _actions.setWrongFieldsInNewDoctor)({
+	            firstNameWrong: true,
+	            lastNameWrong: true,
+	            nifWrong: true,
+	            priceWrong: true,
+	            descriptionWrong: true,
+	            startedWorkingWrong: true,
+	            servicesWrong: true,
+	            educationWrong: true
+	        }));
+	        this.props.dispatch((0, _actions.setDocOptionsCreator)(tempDocOptions));
+	        this.props.dispatch((0, _actions.setNewDoctor)({
+	            "firstName": "",
+	            "lastName": "",
+	            "doctorprofile_id": null,
+	            "startedWorking": "",
+	            "image": null,
+	            "rating": null,
+	            "services": "",
+	            "courses": "",
+	            "nif": "",
+	            "reviewsNumber": null,
+	            "description": "",
+	            "education": "",
+	            "kids": false,
+	            "home": false,
+	            "price": "",
+	            "specialitiesInString": "",
+	            "reviews": [],
+	            "clinic": null,
+	            "created": null,
+	            "doctorBase": null,
+	            "specialities": [],
+	            "state": null,
+	            "region": null,
+	            "schedule": {
+	                "schedule_id": null,
+	                "clinic": null,
+	                "doctor": null,
+	                "created": null,
+	                "startingFrom": null,
+	                "validity": null,
+	                "days": []
+	            },
+	            "clinic_id": null,
+	            "doctor_id": -1,
+	            "firstName": "",
+	            "lastName": "",
+	            "stateName": null,
+	            "name": "",
+	            "region_id": null,
+	            "allIntervals": []
+	        }));
+	    },
+
+	    checkBeforeSave: function checkBeforeSave() {
+	        if (this.props.data.doctorprofile_id == undefined) {
+	            var tempFieldsState = JSON.parse(JSON.stringify(this.props.wrongFieldsInNewDoctor));
+	        } else {
+	            var tempFieldsState = JSON.parse(JSON.stringify(this.props.wrongFieldsInEditDoctor));
+	        }
+	        for (var key in tempFieldsState) {
+	            console.log("Current key ", key, tempFieldsState[key]);
+	            if (tempFieldsState[key]) {
+	                console.log("Found wrong key", key, tempFieldsState[key]);
+	                return false;
+	            }
+	        }
+	        return true;
+	    },
+
+	    handleSaveButtonClick: function handleSaveButtonClick(event) {
+	        console.log("handleSaveButtonClick", event);
+	        event.preventDefault();
+	        if (!this.checkBeforeSave()) {
+	            var node = document.createElement("LI");
+	            var textnode = document.createTextNode("Error, please check entered data");
+	            node.appendChild(textnode);
+	            document.getElementById("alert-fail-messages").appendChild(node);
+
+	            var alertElement = document.getElementById("alert-fail");
+	            alertElement.classList.remove("invisible");
+	            this.setState({
+	                saveError: true,
+	                justSaved: true,
+	                saveMessages: ["Error, please check entered data"]
+	            });
+	            return;
+	        }
+
+	        var el = document.getElementById("spinner");
+	        el.classList.remove("invisible");
+	        var tokenValue = $("meta[name='_csrf']").attr("content");
+
+	        $.ajax({
+	            url: this.props.data.doctorprofile_id == undefined ? "/api/createDoctor" : "/api/saveDoctor",
+	            dataType: 'json',
+	            headers: {
+	                'Accept': 'application/json',
+	                'Content-Type': 'application/json',
+	                'X-CSRF-TOKEN': tokenValue
+	            },
+	            type: 'POST',
+	            data: JSON.stringify(this.props.data),
+	            cache: false,
+	            success: (function (data) {
+	                el.classList.add("invisible");
+	                console.log(data);
+	                var node = document.createElement("LI");
+	                var textnode = document.createTextNode("New doctor saved successfully");
+	                node.appendChild(textnode);
+	                document.getElementById("alert-success-messages").appendChild(node);
+	                var alertElement = document.getElementById("alert-success");
+	                alertElement.classList.remove("invisible");
+	                if (this.props.data.doctorprofile_id == undefined) {
+	                    this.updateMyDoctorsAfterSavingNew(data);
+	                }
+	            }).bind(this),
+	            error: (function (xhr, status, err) {
+	                el.classList.add("invisible");
+	                for (var key in err) {
+	                    var node = document.createElement("LI");
+	                    var textnode = document.createTextNode(err[key]);
+	                    node.appendChild(textnode);
+	                    document.getElementById("alert-fail-messages").appendChild(node);
+	                }
+	                var alertElement = document.getElementById("alert-fail");
+	                alertElement.classList.remove("invisible");
+	            }).bind(this)
+	        });
+	    },
+
+	    render: function render() {
+	        var redText = {
+	            color: 'red'
+	        };
+	        console.log("this.props.data.kids", this.props.data.kids);
+	        return React.createElement(
+	            'form',
+	            { className: 'doctor-form' },
+	            React.createElement(
+	                'fieldset',
+	                null,
+	                React.createElement(
+	                    'a',
+	                    { className: 'cancel' },
+	                    React.createElement('i', { className: 'fa fa-pencil', 'aria-hidden': 'true' }),
+	                    React.createElement(
+	                        'span',
+	                        { onClick: this.props.handleShowClick },
+	                        this.props.hideFormSign
+	                    )
+	                ),
+	                React.createElement(
+	                    'legend',
+	                    { className: 'doctor-form__title header-form' },
+	                    'Doctor information'
+	                ),
+	                this.props.children,
+	                React.createElement(
+	                    'div',
+	                    { className: 'doctor-form__item doctor-form__image' },
+	                    React.createElement(
+	                        'label',
+	                        null,
+	                        'Imagem'
+	                    ),
+	                    React.createElement('img', { src: '/resources/pics/' + this.props.data.image + '.png', alt: 'Imagem', width: '70',
+	                        height: '70' }),
+	                    React.createElement(
+	                        'div',
+	                        { className: 'upload-image' },
+	                        React.createElement('input', { type: 'file', id: '2', accept: 'image/gif, image/jpeg, image/png',
+	                            onChange: this.onFileChange }),
+	                        React.createElement(
+	                            'label',
+	                            { htmlFor: '2' },
+	                            React.createElement('i', { className: 'fa fa-pencil', 'aria-hidden': 'true' }),
+	                            'Escolher imagem'
+	                        ),
+	                        this.state.logoName === undefined ? "" : React.createElement(ImageName, { logoName: this.state.logoName })
+	                    )
+	                ),
+	                React.createElement(
+	                    'div',
+	                    { className: 'doctor-form-options' },
+	                    React.createElement(
+	                        'div',
+	                        { className: 'doctor-form__item doctor-form-options__item' },
+	                        React.createElement('input', { type: 'checkbox', id: "check1" + this.props.data.doctorprofile_id,
+	                            name: 'doctor-form-checkbox',
+	                            checked: this.props.data.home,
+	                            onChange: this.addFieldToNewDoctor.bind(this, 'home') }),
+	                        React.createElement(
+	                            'label',
+	                            { htmlFor: "check1" + this.props.data.doctorprofile_id },
+	                            'Atendimento ao domicilio'
+	                        )
+	                    ),
+	                    React.createElement(
+	                        'div',
+	                        { className: 'doctor-form__item doctor-form-options__item' },
+	                        React.createElement('input', { type: 'checkbox', id: "check22" + this.props.data.doctorprofile_id,
+	                            name: 'doctor-form-checkbox',
+	                            checked: this.props.data.kids,
+	                            onChange: this.addFieldToNewDoctor.bind(this, 'kids') }),
+	                        React.createElement(
+	                            'label',
+	                            { htmlFor: "check22" + this.props.data.doctorprofile_id },
+	                            'Para criancas'
+	                        )
+	                    ),
+	                    React.createElement(
+	                        'div',
+	                        { className: 'doctor-form__item doctor-form-options__item' },
+	                        React.createElement('input', { type: 'checkbox', id: "check3" + this.props.data.doctorprofile_id,
+	                            name: 'doctor-form-checkbox',
+	                            checked: this.props.data.stateName === 'ACTIVE',
+	                            onChange: this.addFieldToNewDoctor.bind(this, 'stateName') }),
+	                        React.createElement(
+	                            'label',
+	                            { htmlFor: "check3" + this.props.data.doctorprofile_id },
+	                            'Mostrar na perquisa'
+	                        )
+	                    )
+	                ),
+	                React.createElement(
+	                    'div',
+	                    { className: 'doctor-form__item' },
+	                    React.createElement(
+	                        'label',
+	                        {
+	                            style: this.props.data.specialities === undefined || this.props.data.specialities === null || this.props.data.specialities.length == 0 ? redText : {} },
+	                        'Especialidade'
+	                    ),
+	                    React.createElement(Select, { ref: 'stateSelect',
+	                        value: undefined,
+	                        options: this.props.optionsSpec,
+	                        onChange: this.updateSpecValue,
+	                        searchable: this.state.searchable,
+	                        placeholder: 'enter speciality'
+
+	                    }),
+	                    this.props.data.specialities === undefined || this.props.data.specialities === null || this.props.data.specialities.length === 0 ? React.createElement(
+	                        'div',
+	                        { className: 'comment', style: redText },
+	                        'No specialities chosen'
+	                    ) : this.renderSelectedSpecs(this.props.data.specialities)
+	                ),
+	                React.createElement(
+	                    'div',
+	                    { className: 'doctor-form__item' },
+	                    React.createElement(
+	                        'label',
+	                        { htmlFor: '3',
+	                            style: this.props.data.description.length > 0 ? {} : redText },
+	                        'Informação'
+	                    ),
+	                    React.createElement('textarea', { id: '3',
+	                        value: this.props.data.description,
+	                        onChange: this.addFieldToNewDoctor.bind(this, 'description') })
+	                ),
+	                React.createElement(
+	                    'div',
+	                    { className: 'doctor-form__item' },
+	                    React.createElement(
+	                        'label',
+	                        {
+	                            style: this.props.data.startedWorking.toString().length > 0 ? {} : redText },
+	                        'Esperiência'
+	                    ),
+	                    React.createElement('input', { type: 'text',
+	                        value: this.props.data.startedWorking,
+	                        onChange: this.addFieldToNewDoctor.bind(this, 'startedWorking') })
+	                ),
+	                React.createElement(
+	                    'div',
+	                    { className: 'doctor-form__item' },
+	                    React.createElement(
+	                        'label',
+	                        { style: this.props.data.services.length > 0 ? {} : redText },
+	                        'Servicos'
+	                    ),
+	                    React.createElement('input', { type: 'text',
+	                        value: this.props.data.services,
+	                        onChange: this.addFieldToNewDoctor.bind(this, 'services') })
+	                ),
+	                React.createElement(
+	                    'div',
+	                    { className: 'doctor-form__item' },
+	                    React.createElement(
+	                        'label',
+	                        { style: this.props.data.education.length > 0 ? {} : redText },
+	                        'Formação'
+	                    ),
+	                    React.createElement('input', { type: 'text',
+	                        value: this.props.data.education,
+	                        onChange: this.addFieldToNewDoctor.bind(this, 'education') })
+	                ),
+	                React.createElement(
+	                    'div',
+	                    { className: 'doctor-form__item' },
+	                    React.createElement(
+	                        'label',
+	                        null,
+	                        'Cursos'
+	                    ),
+	                    React.createElement('input', { type: 'text',
+	                        value: this.props.data.courses,
+	                        onChange: this.addFieldToNewDoctor.bind(this, 'courses') })
+	                ),
+	                React.createElement(
+	                    'div',
+	                    { className: 'doctor-form__item' },
+	                    React.createElement(
+	                        'label',
+	                        {
+	                            style: !/^(\d{1,3})?(,?\d{3})*(\.\d{2})?$/.test(this.props.data.price) || this.props.data.price.length == 0 ? redText : {} },
+	                        'Preço'
+	                    ),
+	                    React.createElement('input', { type: 'text',
+	                        value: this.props.data.price,
+	                        onChange: this.addFieldToNewDoctor.bind(this, 'price') })
+	                )
+	            ),
+	            React.createElement('input', { type: 'checkbox', id: 'show-edit-vacation-1-' + this.props.data.doctorprofile_id,
+	                className: 'show-input show-input--vacation' }),
+	            React.createElement('label', { htmlFor: 'show-edit-vacation-1-' + this.props.data.doctorprofile_id,
+	                className: 'show-label show-label--vacation' }),
+	            React.createElement(_vacationsComponent2.default, this.props),
+	            React.createElement('input', { type: 'checkbox', id: 'show-edit-schedule-1-' + this.props.data.doctorprofile_id,
+	                className: 'show-input show-input--schedule' }),
+	            React.createElement('label', { htmlFor: 'show-edit-schedule-1-' + this.props.data.doctorprofile_id,
+	                className: 'show-label show-label--schedule' }),
+	            React.createElement(_horario2.default, this.props),
+	            React.createElement(
+	                'button',
+	                { className: 'btn doctor-form__btn',
+	                    onClick: this.handleSaveButtonClick },
+	                React.createElement(
+	                    'div',
+	                    null,
+	                    this.props.saveButtonName
+	                )
+	            )
+	        );
+	    }
+	});
+
+	module.exports = MyDoctorEditSharedComponent;
+
+/***/ },
+/* 326 */
+/***/ function(module, exports, __webpack_require__) {
+
+	'use strict';
+
+	var _extends = Object.assign || function (target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i]; for (var key in source) { if (Object.prototype.hasOwnProperty.call(source, key)) { target[key] = source[key]; } } } return target; };
+
+	var _calendar = __webpack_require__(327);
+
+	var _calendar2 = _interopRequireDefault(_calendar);
+
+	var _actions = __webpack_require__(3);
+
+	var _constants = __webpack_require__(4);
+
+	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
+
+	function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+
+	/**
+	 * Created by fps on 20/04/16.
+	 */
+	var React = __webpack_require__(5);
+	var ReactDOM = __webpack_require__(163);
+	var Router = __webpack_require__(169).Router;
+	var Select = __webpack_require__(162);
+	var moment = __webpack_require__(220);
+	__webpack_require__(295);
+
+	var AddedDaySchedule = React.createClass({
+	    displayName: 'AddedDaySchedule',
+
+	    render: function render() {
+	        return React.createElement(
+	            'div',
+	            {
+	                className: this.props.data.doctorprofile_id === this.props.doctorEdit.doctorprofile_id ? "schedule-block-time__line" : "schedule-block-time__line disabled" },
+	            React.createElement('div', { className: 'schedule-block-day__title' }),
+	            React.createElement(
+	                'div',
+	                { className: 'schedule-block__item' },
+	                this.props.data.start
+	            ),
+	            React.createElement(
+	                'div',
+	                { className: 'schedule-block__item' },
+	                this.props.data.end
+	            ),
+	            React.createElement(
+	                'div',
+	                { className: 'schedule-block__item schedule-block__item-interval' },
+	                this.props.data.length,
+	                ' min'
+	            ),
+	            React.createElement(
+	                'div',
+	                { className: 'schedule-block__item' },
+	                this.props.data.startBreak
+	            ),
+	            React.createElement(
+	                'div',
+	                { className: 'schedule-block__item' },
+	                this.props.data.endBreak
+	            ),
+	            this.props.data.doctorprofile_id === this.props.doctorEdit.doctorprofile_id ? React.createElement(
+	                'a',
+	                { onClick: this.props.deleteDay.bind(null, this.props.data.start + this.props.data.end),
+	                    className: 'schedule-block__btn' },
+	                React.createElement('i', {
+	                    className: 'fa fa-trash',
+	                    'aria-hidden': 'true' })
+	            ) : React.createElement(
+	                'a',
+	                { className: 'schedule-block__btn' },
+	                React.createElement('i', {
+	                    className: 'fa fa-trash',
+	                    'aria-hidden': 'true' })
+	            )
+	        );
+	    }
+	});
+
+	var AddedDayScheduleList = React.createClass({
+	    displayName: 'AddedDayScheduleList',
+
+	    render: function render() {
+	        var dispatch = this.props.dispatch;
+	        var deleteDay = this.props.deleteDay;
+	        var doctorEdit = this.props.doctorEdit;
+	        var newDoctor = this.props.newDoctor;
+	        var dayScheduleNodes = this.props.data.map(function (daySchedule) {
+	            return React.createElement(AddedDaySchedule, { key: daySchedule.start + daySchedule.end, data: daySchedule, dispatch: dispatch,
+	                doctorEdit: doctorEdit, newDoctor: newDoctor,
+	                deleteDay: deleteDay });
+	        });
+
+	        return React.createElement(
+	            'div',
+	            { className: 'schedule-block-time' },
+	            dayScheduleNodes
+	        );
+	    }
+	});
+
+	var IntervalLabels = React.createClass({
+	    displayName: 'IntervalLabels',
+
+	    render: function render() {
+	        return React.createElement(
+	            'div',
+	            { className: 'schedule-block-labels' },
+	            React.createElement('div', { className: 'schedule-block-day__title' }),
+	            React.createElement(
+	                'div',
+	                { className: 'schedule-block__item' },
+	                React.createElement(
+	                    'div',
+	                    null,
+	                    'Inicio, e.g. 09:00'
+	                )
+	            ),
+	            React.createElement(
+	                'div',
+	                { className: 'schedule-block__item' },
+	                React.createElement(
+	                    'div',
+	                    null,
+	                    'Fim, e.g. 20:00'
+	                )
+	            ),
+	            React.createElement(
+	                'div',
+	                { className: 'schedule-block__item schedule-block__item-interval' },
+	                React.createElement(
+	                    'div',
+	                    null,
+	                    'Intervalo, minutes, e.g. 60'
+	                )
+	            ),
+	            React.createElement(
+	                'div',
+	                { className: 'schedule-block__item' },
+	                React.createElement(
+	                    'div',
+	                    null,
+	                    'Inicio do intervalo, , e.g. 13:30'
+	                )
+	            ),
+	            React.createElement(
+	                'div',
+	                { className: 'schedule-block__item' },
+	                React.createElement(
+	                    'div',
+	                    null,
+	                    'Fim do intervalo, e.g. 14:30'
+	                )
+	            ),
+	            React.createElement('div', { className: 'schedule-block__btn' })
+	        );
+	    }
+	});
+
+	var DayList = React.createClass({
+	    displayName: 'DayList',
+
+	    render: function render() {
+	        var dayNames = ['DOM', 'SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SAB'];
+	        var dayNodes = [];
+	        var dispatch = this.props.dispatch;
+	        var isEditModule = this.props.isEditModule;
+	        var newDoctor = this.props.newDoctor;
+	        var doctorEdit = this.props.doctorEdit;
+	        var doctorData = this.props.data;
+	        if (!this.props.even) {
+	            for (var i = 1; i < 8; i++) {
+	                dayNodes.push(React.createElement(Day, { key: i, dayNumber: i, dayName: dayNames[i % 7], dispatch: dispatch,
+	                    isEditModule: isEditModule,
+	                    newDoctor: newDoctor, doctorEdit: doctorEdit, doctorData: doctorData }));
+	            }
+	        } else {
+	            for (i = 8; i < 15; i++) {
+	                dayNodes.push(React.createElement(Day, { key: i, dayNumber: i, dayName: dayNames[i % 7], dispatch: dispatch,
+	                    isEditModule: isEditModule,
+	                    newDoctor: newDoctor, doctorEdit: doctorEdit, doctorData: doctorData }));
+	            }
+	        }
+	        return React.createElement(
+	            'div',
+	            null,
+	            dayNodes
+	        );
+	    }
+	});
+
+	var Day = React.createClass({
+	    displayName: 'Day',
+
+	    getInitialState: function getInitialState() {
+
+	        return {
+	            addedIntervals: []
+	        };
+	    },
+
+	    componentWillReceiveProps: function componentWillReceiveProps(nextProps) {
+	        if (nextProps.doctorData.allIntervals != undefined && this.state.addedIntervals != undefined && this.state.addedIntervals.length === 0) {
+	            var days = nextProps.doctorData.allIntervals;
+	            var addedIntervals = [];
+	            for (var i = 0; i < days.length; i++) {
+	                if (days[i].dayNumber === this.props.dayNumber) {
+
+	                    addedIntervals = addedIntervals.concat(days[i].intervals);
+	                }
+	            }
+	            this.setState({ addedIntervals: addedIntervals });
+	        }
+	    },
+
+	    areAllParamsSet: function areAllParamsSet() {
+	        var smthWrong = false;
+	        if (this.state.inicio === undefined || this.state.inicio == '') {
+	            this.setState({
+	                inicioWrong: true
+	            });
+	            smthWrong = true;
+	        } else {
+	            this.setState({
+	                inicioWrong: false
+	            });
+	        }
+	        if (this.state.fim === undefined || this.state.fim == '') {
+	            this.setState({
+	                fimWrong: true
+	            });
+	            smthWrong = true;
+	        } else {
+	            this.setState({
+	                fimWrong: false
+	            });
+	        }
+	        if (this.state.interval === undefined || this.state.interval == '') {
+	            this.setState({
+	                intervalWrong: true
+	            });
+	            smthWrong = true;
+	        } else {
+	            this.setState({
+	                intervalWrong: false
+	            });
+	        }
+	        if (smthWrong) return false;
+
+	        var inicio = moment(this.state.inicio, 'hh:mm');
+	        var fim = moment(this.state.fim, 'hh:mm');
+	        if (!inicio.isBefore(fim)) {
+	            this.setState({
+	                fimWrong: true,
+	                inicioWrong: true
+	            });
+
+	            return false;
+	        } else {
+	            this.setState({
+	                fimWrong: false,
+	                inicioWrong: false
+	            });
+	        }
+	        var interval = fim.diff(inicio, 'minutes');
+	        if (interval < this.state.interval) {
+	            this.setState({
+	                intervalWrong: true
+	            });
+	            return false;
+	        } else {
+	            this.setState({
+	                intervalWrong: false
+	            });
+	        }
+	        if ((this.state.iniciointerval === undefined || this.state.iniciointerval == '') && this.state.fiminterval != undefined && this.state.fiminterval != '') {
+	            this.setState({
+	                iniciointervalWrong: true
+	            });
+	            smthWrong = true;
+	        } else {
+	            this.setState({
+	                iniciointervalWrong: false
+	            });
+	        }
+	        if (this.state.iniciointerval != undefined && this.state.iniciointerval != '' && (this.state.fiminterval === undefined || this.state.fiminterval == '')) {
+	            this.setState({
+	                fimintervalWrong: true
+	            });
+	            smthWrong = true;
+	        } else {
+	            this.setState({
+	                fimintervalWrong: false
+	            });
+	        }
+
+	        if (this.state.iniciointerval != undefined && this.state.iniciointerval != '' && this.state.fiminterval != undefined && this.state.fiminterval != '') {
+	            var iniciointerval = moment(this.state.iniciointerval, 'hh:mm');
+	            var fiminterval = moment(this.state.fiminterval, 'hh:mm');
+	            if (!iniciointerval.isBefore(fiminterval) || !inicio.isBefore(iniciointerval) || iniciointerval.isAfter(fim)) {
+	                this.setState({
+	                    iniciointervalWrong: true
+	                });
+	                smthWrong = true;
+	            } else {
+	                this.setState({
+	                    iniciointervalWrong: false
+	                });
+	            }
+	            if (!fiminterval.isBefore(fim) || !inicio.isBefore(fiminterval)) {
+	                this.setState({
+	                    fimintervalWrong: true
+	                });
+	                smthWrong = true;
+	            } else {
+	                this.setState({
+	                    fimintervalWrong: false
+	                });
+	            }
+	        }
+	        if (smthWrong) {
+	            return false;
+	        } else {
+	            return true;
+	        }
+	    },
+
+	    overlapping: function overlapping() {
+	        var start = moment(this.state.inicio, 'hh:mm');
+	        var end = moment(this.state.fim, 'hh:mm');
+	        for (var i = 0; i < this.state.addedIntervals.length; i++) {
+	            var startOther = moment(this.state.addedIntervals[i].start, 'hh:mm');
+	            var endOther = moment(this.state.addedIntervals[i].end, 'hh:mm');
+	            if (!start.isBefore(startOther) && start.isBefore(endOther) || end.isAfter(startOther) && !end.isAfter(endOther) || start.isBefore(startOther) && end.isAfter(endOther)) {
+	                return true;
+	            }
+	        }
+	        return false;
+	    },
+
+	    addDay: function addDay() {
+	        var allParamsSet = this.areAllParamsSet();
+	        if (allParamsSet) {
+	            var overlapping = this.overlapping();
+	            if (!overlapping) {
+
+	                var spans = this.getSpans();
+	                var newInterval = {
+	                    start: this.state.inicio,
+	                    end: this.state.fim,
+	                    length: this.state.interval,
+	                    startBreak: this.state.iniciointerval === undefined || this.state.iniciointerval == '' ? null : this.state.iniciointerval,
+	                    endBreak: this.state.fiminterval === undefined || this.state.fiminterval == '' ? null : this.state.fiminterval,
+	                    spans: spans,
+	                    doctorprofile_id: this.props.doctorEdit.doctorprofile_id
+	                };
+	                var addedIntervals = JSON.parse(JSON.stringify(this.state.addedIntervals));
+	                addedIntervals.push(newInterval);
+	                this.setState({
+	                    inicio: undefined,
+	                    fim: undefined,
+	                    interval: undefined,
+	                    iniciointerval: undefined,
+	                    fiminterval: undefined
+	                });
+	                ReactDOM.findDOMNode(this.refs.inicio).value = "";
+	                ReactDOM.findDOMNode(this.refs.fim).value = "";
+	                ReactDOM.findDOMNode(this.refs.interval).value = "";
+	                ReactDOM.findDOMNode(this.refs.iniciointerval).value = "";
+	                ReactDOM.findDOMNode(this.refs.fiminterval).value = "";
+	                this.updateDoctorWithIntervals(addedIntervals);
+	            } else {
+	                this.setState({
+	                    inicioWrong: true,
+	                    fimWrong: true,
+	                    intervalWrong: true,
+	                    iniciointervalWrong: true,
+	                    fimintervalWrong: true
+	                });
+	            }
+	        }
+	    },
+
+	    deleteDay: function deleteDay(key) {
+	        var addedIntervals = JSON.parse(JSON.stringify(this.state.addedIntervals));
+	        for (var i = 0; i < addedIntervals.length; i++) {
+	            var day = addedIntervals[i];
+	            if (day.start + day.end === key) {
+	                addedIntervals.splice(i, 1);
+	                break;
+	            }
+	        }
+	        this.updateDoctorWithIntervals(addedIntervals);
+	    },
+
+	    updateDoctorWithIntervals: function updateDoctorWithIntervals(newIntervals) {
+	        var tempDay = { dayNumber: this.props.dayNumber, intervals: newIntervals };
+	        var tempDoctor;
+	        if (this.props.isEditModule) {
+	            tempDoctor = JSON.parse(JSON.stringify(this.props.doctorEdit));
+	        } else {
+	            tempDoctor = JSON.parse(JSON.stringify(this.props.newDoctor));
+	        }
+	        if (tempDoctor.schedule === "" || tempDoctor.schedule === undefined || tempDoctor.schedule === null) {
+	            console.log("schedule is emptly, creating new");
+	            var schedule = { days: [] };
+	            schedule.days.push(tempDay);
+	            tempDoctor.schedule = schedule;
+	        } else {
+	            var days = tempDoctor.schedule.days;
+	            var changed = false;
+	            for (var j = 0; j < days.length; j++) {
+	                if (days[j].dayNumber === this.props.dayNumber) {
+	                    tempDay.intervals.length == 0 ? days.splice(j, 1) : days.splice(j, 1, tempDay);
+	                    changed = true;
+	                    break;
+	                }
+	            }
+	            if (!changed) {
+	                days.push(tempDay);
+	            }
+	            console.log("schedule is not empty, putting new intervals to the current day");
+	        }
+	        for (var i = tempDoctor.allIntervals.length - 1; i >= 0; i--) {
+	            console.log("tempDoctor.allIntervals[i]", i, tempDoctor.allIntervals[i]);
+	            if (tempDoctor.allIntervals[i].dayNumber == this.props.dayNumber) {
+	                tempDoctor.allIntervals.splice(i, 1);
+	            }
+	        }
+	        tempDoctor.allIntervals.push(tempDay);
+
+	        if (this.props.isEditModule) {
+	            this.props.dispatch((0, _actions.setDoctorEdit)(tempDoctor));
+	        } else {
+	            this.props.dispatch((0, _actions.setNewDoctor)(tempDoctor));
+	        }
+	        this.setState({ addedIntervals: newIntervals });
+	    },
+
+	    getSpans: function getSpans() {
+
+	        var spans = this.fillSpans(this.state.inicio, this.state.iniciointerval === undefined || this.state.iniciointerval == '' ? this.state.fim : this.state.iniciointerval);
+	        if (this.state.iniciointerval != undefined && this.state.iniciointerval != '' && this.state.fiminterval != undefined && this.state.fiminterval != '') {
+	            spans = spans.concat(this.fillSpans(this.state.fiminterval, this.state.fim));
+	        }
+	        return spans;
+	    },
+
+	    fillSpans: function fillSpans(start, end) {
+	        var spans = [];
+	        var start = moment(start, 'HH:mm');
+	        var end = moment(end, 'HH:mm');
+	        while (!start.isAfter(end)) {
+	            var spanEnd = moment(start).add(this.state.interval, 'minutes');
+	            if (!spanEnd.isAfter(end)) {
+	                var span = {
+	                    start: start.format('HH:mm'),
+	                    end: spanEnd.format('HH:mm'),
+	                    text: start.format('HH:mm') + '-' + spanEnd.format('HH:mm')
+	                };
+	                spans.push(span);
+	            }
+	            start = spanEnd;
+	        }
+	        return spans;
+	    },
+
+	    checkTimeFormat: function checkTimeFormat(fieldName, event) {
+	        var tempVal = event.target.value.trim();
+	        tempVal = tempVal.trim();
+	        if (fieldName != 'interval' && !/^([01]?[0-9]|2[0-3]):[0-5][0-9]$/.test(tempVal) && tempVal != '') {
+	            this.setState(_defineProperty({}, fieldName + 'Wrong', true));
+	        } else if (fieldName != 'interval') {
+	            var _setState2;
+
+	            this.setState((_setState2 = {}, _defineProperty(_setState2, fieldName + 'Wrong', false), _defineProperty(_setState2, fieldName, tempVal), _setState2));
+	        } else if (!/^[1-9][0-9]$/.test(tempVal) && tempVal != '') {
+	            this.setState(_defineProperty({}, fieldName + 'Wrong', true));
+	        } else {
+	            var _setState4;
+
+	            this.setState((_setState4 = {}, _defineProperty(_setState4, fieldName + 'Wrong', false), _defineProperty(_setState4, fieldName, tempVal), _setState4));
+	        }
+	    },
+
+	    render: function render() {
+
+	        var redBorder = {
+	            boxShadow: 'inset 0 0 0 1px red'
+	        };
+	        return React.createElement(
+	            'div',
+	            null,
+	            React.createElement(
+	                'div',
+	                { className: 'schedule-block-day' },
+	                React.createElement(
+	                    'label',
+	                    { className: 'schedule-block-day__title', htmlFor: 'seg-inicio-left' },
+	                    this.props.dayName
+	                ),
+	                React.createElement(
+	                    'div',
+	                    { className: 'schedule-block__item' },
+	                    React.createElement('input', { type: 'text', name: 'inicio', id: 'seg-inicio-left',
+	                        style: this.state.inicioWrong ? redBorder : {},
+	                        onChange: this.checkTimeFormat.bind(this, 'inicio'), placeholder: '00:00', ref: 'inicio' })
+	                ),
+	                React.createElement(
+	                    'div',
+	                    { className: 'schedule-block__item' },
+	                    React.createElement('input', { type: 'text', name: 'fim', id: 'seg-fim-left', style: this.state.fimWrong ? redBorder : {},
+	                        onChange: this.checkTimeFormat.bind(this, 'fim'), placeholder: '00:00', ref: 'fim' })
+	                ),
+	                React.createElement(
+	                    'div',
+	                    { className: 'schedule-block__item schedule-block__item-interval' },
+	                    React.createElement('input', { type: 'text', name: 'interval', id: 'seg-interval-left',
+	                        style: this.state.intervalWrong ? redBorder : {},
+	                        onChange: this.checkTimeFormat.bind(this, 'interval'), placeholder: '00', ref: 'interval' })
+	                ),
+	                React.createElement(
+	                    'div',
+	                    { className: 'schedule-block__item' },
+	                    React.createElement('input', { type: 'text', name: 'inicio-interval', id: 'seg-inicio-interval-left',
+	                        style: this.state.iniciointervalWrong ? redBorder : {},
+	                        onChange: this.checkTimeFormat.bind(this, 'iniciointerval'), placeholder: '00:00',
+	                        ref: 'iniciointerval' })
+	                ),
+	                React.createElement(
+	                    'div',
+	                    { className: 'schedule-block__item' },
+	                    React.createElement('input', { type: 'text', name: 'fim-interval', id: 'seg-fim-interval-left',
+	                        style: this.state.fimintervalWrong ? redBorder : {},
+	                        onChange: this.checkTimeFormat.bind(this, 'fiminterval'), placeholder: '00:00',
+	                        ref: 'fiminterval' })
+	                ),
+	                React.createElement(
+	                    'a',
+	                    { onClick: this.addDay, className: 'schedule-block__btn' },
+	                    'Adicionar'
+	                )
+	            ),
+	            React.createElement(AddedDayScheduleList, _extends({ data: this.state.addedIntervals }, this.props, { deleteDay: this.deleteDay }))
+	        );
+	    }
+	});
+
+	var Horario = React.createClass({
+	    displayName: 'Horario',
+
+	    getInitialState: function getInitialState() {
+
+	        return {
+	            wrongFields: {
+	                //doctorProfileId: this.props.data.doctorProfileId ? false : true,
+	                //'patient.name': true,
+	                //'patient.address': true,
+	                //'patient.insuranceNumber': true,
+	                //'patient.birthDate': true,
+	                //'patient.phone': true,
+	                //'patient.email': true,
+	                //'time': true
+	            },
+	            //month: moment(),
+	            //selectedDate: moment().startOf("day"),
+	            //hours: [],
+	            schedule: _constants.EMPTY_SCHEDULE,
+	            month: moment(),
+	            selectedDate: moment().startOf("day"),
+	            hours: []
+
+	        };
+	    },
+
+	    componentWillReceiveProps: function componentWillReceiveProps(nextProps) {
+	        console.log("componentWillReceiveProps");
+	        var prevSchedule = JSON.parse(JSON.stringify(this.props.data.schedule));
+	        console.log("prevSchedule", prevSchedule);
+	        var nextSchedule = JSON.parse(JSON.stringify(nextProps.data.schedule));
+	        console.log("nextSchedule", nextSchedule);
+	        if (prevSchedule != nextSchedule && nextSchedule.days.length > 0) {
+	            console.log("prevSchedule != nextSchedule");
+	            this.getCalendarData(nextProps.data.schedule, nextProps.data.vacations, this.state.month.month(), this.state.month.year());
+	        }
+	    },
+
+	    previousMonth: function previousMonth() {
+	        var month = this.state.month.add(-1, "M");
+	        this.getCalendarData(this.props.data.schedule, this.props.data.vacations, month.month(), month.year());
+	        this.setState({ month: month, hours: [] });
+	    },
+
+	    nextMonth: function nextMonth() {
+	        var month = this.state.month.add(1, "M");
+	        this.getCalendarData(this.props.data.schedule, this.props.data.vacations, month.month(), month.year());
+	        this.setState({ month: month, hours: [] });
+	    },
+
+	    selectDate: function selectDate(day) {
+	        this.setState({ month: day.date, selectedDate: day.date, hours: day.hours });
+	        var tempData = JSON.parse(JSON.stringify(this.props.data));
+	        tempData.startTime = null;
+	        tempData.endTime = null;
+	        this.props.data.id === undefined || this.props.data.id === null ? this.props.dispatch(setNewAppointment(tempData)) : this.props.dispatch(setEditAppointment(tempData));
+	    },
+
+	    selectTime: function selectTime(hour) {
+	        var startDate = moment(this.state.selectedDate.format("YYYY-MM-DD") + '-' + hour.start + '+0000', "YYYY-MM-DD-HH:mm Z");
+
+	        var endDate = moment(this.state.selectedDate.format("YYYY-MM-DD") + '-' + hour.end + '+0000', "YYYY-MM-DD-HH:mm Z");
+
+	        var tempData = JSON.parse(JSON.stringify(this.props.data));
+	        tempData.startTime = startDate.toDate();
+	        tempData.endTime = endDate.toDate();
+	        var tempWrongFields = JSON.parse(JSON.stringify(this.state.wrongFields));
+	        tempWrongFields.time = false;
+	        this.props.data.id === undefined || this.props.data.id === null ? this.props.dispatch(setNewAppointment(tempData)) : this.props.dispatch(setEditAppointment(tempData));
+	        this.setState({ selectedTime: hour.start, wrongFields: tempWrongFields });
+	    },
+
+	    getCalendarData: function getCalendarData(schedule, vacations, month, year) {
+	        console.log(month, year);
+	        //var el = document.getElementById("spinner");
+	        //el.classList.remove("invisible");
+	        var tokenValue = $("meta[name='_csrf']").attr("content");
+	        $.ajax({
+	            url: "/api/getProspectSchedule?month=" + month + "&year=" + year,
+	            dataType: 'json',
+	            headers: {
+	                'Accept': 'application/json',
+	                'Content-Type': 'application/json',
+	                'X-CSRF-TOKEN': tokenValue
+	            },
+	            type: 'POST',
+	            data: JSON.stringify({ schedule: schedule, vacations: vacations }),
+	            cache: false,
+	            success: (function (data) {
+	                //el.classList.add("invisible");
+	                console.log("Received new schedule from the server", data);
+
+	                this.setState({
+	                    schedule: data,
+	                    hours: this.state.selected == undefined ? [] : data[this.state.selected.date() - 1].spans
+	                });
+	            }).bind(this),
+	            error: (function (xhr, status, err) {
+	                //el.classList.add("invisible");
+	                //for (var key in err) {
+	                var node = document.createElement("LI");
+	                var textnode = document.createTextNode("Error getting schedule");
+	                node.appendChild(textnode);
+	                document.getElementById("alert-fail-messages").appendChild(node);
+	                //}
+	                var alertElement = document.getElementById("alert-fail");
+	                alertElement.classList.remove("invisible");
+	                console.error(this.props.url, status, err.toString());
+	                this.setState({ schedule: [], hours: [] });
+	            }).bind(this)
+	        });
+	    },
+
+	    render: function render() {
+
+	        return React.createElement(
+	            'section',
+	            { className: 'schedule' },
+	            React.createElement(
+	                'div',
+	                { className: 'schedule-info' },
+	                React.createElement(
+	                    'div',
+	                    { className: 'schedule-info__title' },
+	                    'Hórario'
+	                ),
+	                React.createElement(
+	                    'div',
+	                    { className: 'schedule-info__text' },
+	                    'Hoje está ',
+	                    moment().format("dddd, Do MMMM YYYY"),
+	                    '. Esta semama é SEMANA ',
+	                    moment().isoWeeksInYear() % 2 == 0 ? 'PAR' : 'IMPAR'
+	                )
+	            ),
+	            React.createElement(
+	                'div',
+	                { className: 'schedule-block schedule-block-left' },
+	                React.createElement(
+	                    'div',
+	                    { className: 'schedule-block-title' },
+	                    React.createElement(
+	                        'span',
+	                        null,
+	                        'Semana par'
+	                    ),
+	                    React.createElement(
+	                        'a',
+	                        { className: 'tip',
+	                            tabIndex: '0' },
+	                        React.createElement('i', { className: 'fa fa-question-circle', 'aria-hidden': 'true' }),
+	                        React.createElement(
+	                            'span',
+	                            { className: 'tip__text' },
+	                            'A semana é um período de tempo correspondente a um grupo de sete dias, que é o tempo de duração aproximadode uma fase lunar (¼ de ciclo lunar). Porém, a origem da expressão é mais recente e vem do latim septimana, que significava sete manhãs.'
+	                        )
+	                    )
+	                ),
+	                React.createElement(IntervalLabels, null),
+	                React.createElement(DayList, _extends({ even: true }, this.props))
+	            ),
+	            React.createElement(
+	                'div',
+	                { className: 'schedule-block schedule-block-right' },
+	                React.createElement(
+	                    'div',
+	                    { className: 'schedule-block-title' },
+	                    React.createElement(
+	                        'span',
+	                        null,
+	                        'Semana impar'
+	                    ),
+	                    React.createElement(
+	                        'a',
+	                        { className: 'tip',
+	                            tabIndex: '0' },
+	                        React.createElement('i', { className: 'fa fa-question-circle', 'aria-hidden': 'true' }),
+	                        React.createElement(
+	                            'span',
+	                            { className: 'tip__text' },
+	                            'A semana é um período de tempo correspondente a um grupo de sete dias, que é o tempo de duração aproximadode uma fase lunar (¼ de ciclo lunar). Porém, a origem da expressão é mais recente e vem do latim septimana, que significava sete manhãs.'
+	                        )
+	                    )
+	                ),
+	                React.createElement(IntervalLabels, null),
+	                React.createElement(DayList, _extends({ even: false }, this.props))
+	            ),
+	            React.createElement(_calendar2.default, { selectDate: this.selectDate,
+	                nextMonth: this.nextMonth,
+	                previousMonth: this.previousMonth,
+	                selectTime: this.selectTime,
+	                selectedTime: this.state.selectedTime,
+	                schedule: this.state.schedule,
+	                hours: this.state.hours,
+	                month: this.state.month,
+	                selectedDate: this.state.selectedDate,
+	                invalidInput: this.state.wrongFields.time,
+	                forEdit: true })
+	        );
+	    }
+	});
+
+	module.exports = Horario;
+
+/***/ },
+/* 327 */
+/***/ function(module, exports, __webpack_require__) {
+
+	'use strict';
+
+	var React = __webpack_require__(5);
+	var moment = __webpack_require__(220);
+	__webpack_require__(295);
+	var LeftArrow = React.createClass({
+	    displayName: 'LeftArrow',
+
+	    render: function render() {
+
+	        return React.createElement('span', { className: 'calendar-month__arrow-left', onClick: this.props.previousMonth });
+	    }
+	});
+
+	var LeftArrowEmpty = React.createClass({
+	    displayName: 'LeftArrowEmpty',
+
+	    render: function render() {
+	        return React.createElement('span', { className: 'calendar-month__arrow-left invisible' });
+	    }
+	});
+
+	var Calendar = React.createClass({
+	    displayName: 'Calendar',
+
+	    getInitialState: function getInitialState() {
+	        return {};
+	    },
+
+	    render: function render() {
+	        var leftArr;
+	        if (this.props.month.isAfter(moment(), 'month')) {
+	            leftArr = React.createElement(LeftArrow, { previousMonth: this.props.previousMonth });
+	        } else {
+	            leftArr = React.createElement(LeftArrowEmpty, null);
+	        }
+
+	        return React.createElement(
+	            'div',
+	            { className: this.props.invalidInput ? 'calendar invalid-input' : 'calendar' },
+	            React.createElement(
+	                'div',
+	                { className: 'calendar__title' },
+	                'o seu calendário terá este aspeto'
+	            ),
+	            React.createElement(
+	                'div',
+	                { className: 'calendar-month' },
+	                leftArr,
+	                React.createElement(
+	                    'span',
+	                    { className: 'calendar-month__value' },
+	                    this.renderMonthLabel()
+	                ),
+	                React.createElement('span', { className: 'calendar-month__arrow-right', onClick: this.props.nextMonth })
+	            ),
+	            React.createElement(DayNames, null),
+	            this.props.clinic_id == null ? this.renderWeeks() : this.renderWeeks(),
+	            React.createElement(
+	                'div',
+	                { className: 'calendar__caption' },
+	                'Horário'
+	            ),
+	            React.createElement(Times, { selectTime: this.props.selectTime, day: this.props.selectedDate, hours: this.props.hours,
+	                selectedTime: this.props.selectedTime }),
+	            React.createElement(
+	                'div',
+	                { className: 'calendar-legend' },
+	                React.createElement(
+	                    'span',
+	                    { className: 'calendar-legend__chosen' },
+	                    'A sua marcação'
+	                ),
+	                React.createElement(
+	                    'span',
+	                    { className: 'calendar-legend__busy' },
+	                    'Ocupado'
+	                ),
+	                React.createElement(
+	                    'span',
+	                    { className: 'calendar-legend__empty' },
+	                    'Vasio'
+	                )
+	            )
+	        );
+	    },
+
+	    renderWeeks: function renderWeeks() {
+
+	        var weeks = [],
+	            done = false,
+	            date = this.props.month.clone().startOf("month").add("w" - 1).startOf('isoWeek'),
+	            monthIndex = date.month(),
+	            count = 0;
+	        while (!done) {
+	            weeks.push(React.createElement(Week, { key: date.toString(), date: date.clone(), month: this.props.month,
+	                selectDate: this.props.selectDate,
+	                selectedDate: this.props.selectedDate, schedule: this.props.schedule }));
+	            date.add(1, "w");
+	            done = count++ > 2 && monthIndex !== date.month();
+	            monthIndex = date.month();
+	        }
+
+	        return weeks;
+	    },
+
+	    renderMonthLabel: function renderMonthLabel() {
+	        return React.createElement(
+	            'span',
+	            null,
+	            this.props.month.format("MMMM, YYYY")
+	        );
+	    }
+	});
+
+	var DayNames = React.createClass({
+	    displayName: 'DayNames',
+
+	    render: function render() {
+	        return React.createElement(
+	            'div',
+	            { className: 'calendar-week' },
+	            React.createElement(
+	                'div',
+	                { className: 'calendar-week__day' },
+	                moment.weekdaysShort()[1]
+	            ),
+	            React.createElement(
+	                'div',
+	                { className: 'calendar-week__day' },
+	                moment.weekdaysShort()[2]
+	            ),
+	            React.createElement(
+	                'div',
+	                { className: 'calendar-week__day' },
+	                moment.weekdaysShort()[3]
+	            ),
+	            React.createElement(
+	                'div',
+	                { className: 'calendar-week__day' },
+	                moment.weekdaysShort()[4]
+	            ),
+	            React.createElement(
+	                'div',
+	                { className: 'calendar-week__day' },
+	                moment.weekdaysShort()[5]
+	            ),
+	            React.createElement(
+	                'div',
+	                { className: 'calendar-week__day' },
+	                moment.weekdaysShort()[6]
+	            ),
+	            React.createElement(
+	                'div',
+	                { className: 'calendar-week__day' },
+	                moment.weekdaysShort()[0]
+	            )
+	        );
+	    }
+	});
+
+	var Times = React.createClass({
+	    displayName: 'Times',
+
+	    render: function render() {
+	        var selectTime = this.props.selectTime;
+	        var selectedTime = this.props.selectedTime;
+	        var hourNodes = this.props.hours.map(function (hour) {
+	            return hour.busy ? React.createElement(
+	                'div',
+	                { key: hour.text, className: 'calendar-times__time' },
+	                React.createElement('div', { className: 'status busy' }),
+	                React.createElement(
+	                    'div',
+	                    { className: 'period' },
+	                    hour.text
+	                )
+	            ) : React.createElement(
+	                'div',
+	                { key: hour.text,
+	                    className: 'calendar-times__time',
+	                    onClick: selectTime.bind(null, hour) },
+	                React.createElement('div', { className: selectedTime == hour.start ? 'status chosen' : 'status' }),
+	                React.createElement(
+	                    'div',
+	                    { className: 'period' },
+	                    hour.text
+	                )
+	            );
+	        });
+
+	        return React.createElement(
+	            'div',
+	            { className: 'calendar-times' },
+	            hourNodes
+	        );
+	    }
+	});
+
+	var Week = React.createClass({
+	    displayName: 'Week',
+
+	    render: function render() {
+	        var days = [],
+	            date = this.props.date,
+	            month = this.props.month;
+
+	        for (var i = 0; i < 7; i++) {
+	            var day = {
+	                name: date.format("dd").substring(0, 1),
+	                number: date.date(),
+	                isPast: date.isBefore(new Date(), "day"),
+	                isCurrentMonth: date.month() === month.month(),
+	                isToday: date.isSame(new Date(), "day"),
+	                date: date
+	            };
+
+	            if (this.props.schedule.length === 0) {
+	                days.push(React.createElement(
+	                    'div',
+	                    { key: day.date.toString(),
+	                        className: 'calendar-week__day busy' },
+	                    day.number
+	                ));
+	            } else if (day.isCurrentMonth && day.isPast) {
+
+	                days.push(React.createElement(
+	                    'div',
+	                    { key: day.date.toString(),
+	                        className: 'calendar-week__day another-month' },
+	                    day.number
+	                ));
+	            } else if (day.isCurrentMonth && this.props.schedule.length < day.number) {} else if (day.isCurrentMonth && this.props.schedule[day.number - 1].spans.length === 0) {
+	                days.push(React.createElement(
+	                    'div',
+	                    { key: day.date.toString(),
+	                        className: "calendar-week__day busy" + (day.isToday ? " today" : "") },
+	                    day.number
+	                ));
+	            } else if (!day.isCurrentMonth) {
+	                days.push(React.createElement(
+	                    'div',
+	                    { key: day.date.toString(),
+	                        className: 'calendar-week__day another-month' },
+	                    day.number
+	                ));
+	            } else {
+	                day.hours = this.props.schedule[day.number - 1].spans;
+	                days.push(React.createElement(
+	                    'div',
+	                    { key: day.date.toString(),
+	                        className: "calendar-week__day" + (day.date.isSame(this.props.selectedDate) ? " chosen" : "") + (day.isToday ? " today" : "") + (day.isCurrentMonth ? "" : " another-month"),
+	                        onClick: this.props.selectDate.bind(null, day) },
+	                    day.number
+	                ));
+	            }
+
+	            date = date.clone();
+	            date.add(1, "d");
+	        }
+
+	        return React.createElement(
+	            'div',
+	            { className: 'calendar-week', key: days[0].toString() },
+	            days
+	        );
+	    }
+	});
+
+	module.exports = Calendar;
+
+/***/ },
 /* 328 */
 /***/ function(module, exports, __webpack_require__) {
 
@@ -42817,8 +42838,8 @@
 	var ReactDOM = __webpack_require__(163);
 	var Router = __webpack_require__(169).Router;
 	var Select = __webpack_require__(162);
-	var moment = __webpack_require__(224);
-	__webpack_require__(299);
+	var moment = __webpack_require__(220);
+	__webpack_require__(295);
 	var Datetime = __webpack_require__(329);
 
 	var AddedVacation = React.createClass({
@@ -43147,7 +43168,7 @@
 		MonthsView = __webpack_require__(332),
 		YearsView = __webpack_require__(333),
 		TimeView = __webpack_require__(334),
-		moment = __webpack_require__(224)
+		moment = __webpack_require__(220)
 	;
 
 	var TYPES = React.PropTypes;
@@ -43582,7 +43603,7 @@
 /***/ function(module, exports, __webpack_require__) {
 
 	var React = __webpack_require__(5),
-		moment = __webpack_require__(224)
+		moment = __webpack_require__(220)
 	;
 
 	var DOM = React.DOM;
@@ -43724,7 +43745,7 @@
 	'use strict';
 
 	var React = __webpack_require__(5),
-	moment = __webpack_require__(224)
+	moment = __webpack_require__(220)
 	;
 
 	var DOM = React.DOM;
@@ -44149,7 +44170,7 @@
 
 	'use strict';
 
-	var _myDoctorContainer = __webpack_require__(220);
+	var _myDoctorContainer = __webpack_require__(324);
 
 	var _myDoctorContainer2 = _interopRequireDefault(_myDoctorContainer);
 
@@ -44200,7 +44221,7 @@
 
 	var _extends = Object.assign || function (target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i]; for (var key in source) { if (Object.prototype.hasOwnProperty.call(source, key)) { target[key] = source[key]; } } } return target; };
 
-	var _MyDoctorEditSharedComponent = __webpack_require__(221);
+	var _MyDoctorEditSharedComponent = __webpack_require__(325);
 
 	var _MyDoctorEditSharedComponent2 = _interopRequireDefault(_MyDoctorEditSharedComponent);
 
@@ -46766,7 +46787,7 @@
 
 	var _addNewAppointment2 = _interopRequireDefault(_addNewAppointment);
 
-	var _appointmentsList = __webpack_require__(364);
+	var _appointmentsList = __webpack_require__(363);
 
 	var _appointmentsList2 = _interopRequireDefault(_appointmentsList);
 
@@ -46822,8 +46843,8 @@
 	var ReactDOM = __webpack_require__(163);
 	var Select = __webpack_require__(162);
 
-	var moment = __webpack_require__(224);
-	__webpack_require__(299);
+	var moment = __webpack_require__(220);
+	__webpack_require__(295);
 	var Datetime = __webpack_require__(329);
 
 	var HeaderWithSearchAppointmentsLine = React.createClass({
@@ -47041,7 +47062,7 @@
 
 	'use strict';
 
-	var _calendar = __webpack_require__(223);
+	var _calendar = __webpack_require__(327);
 
 	var _calendar2 = _interopRequireDefault(_calendar);
 
@@ -47056,8 +47077,8 @@
 	var React = __webpack_require__(5);
 	var ReactDOM = __webpack_require__(163);
 	var Select = __webpack_require__(162);
-	var moment = __webpack_require__(224);
-	__webpack_require__(299);
+	var moment = __webpack_require__(220);
+	__webpack_require__(295);
 
 	var AppointmentEditSharedComponent = React.createClass({
 	    displayName: 'AppointmentEditSharedComponent',
@@ -47080,6 +47101,8 @@
 	    // Get appointment details by appointment id, get computed schedule for calendar rendering.
 	    getAppointmentDetails: function getAppointmentDetails() {
 	        console.log('getAppointmentDetails');
+	        var el = document.getElementById("spinner");
+	        el.classList.remove("invisible");
 	        $.ajax({
 	            url: "/api/getAppointmentDetails?id=" + this.props.currentAppointmentId,
 	            dataType: 'json',
@@ -47087,51 +47110,27 @@
 	            success: (function (data) {
 	                this.props.dispatch((0, _actions.setEditAppointment)(this.addBirthDateOnFirstRender(data)));
 	                this.props.dispatch((0, _actions.setEditAppointmentTempFields)(data));
-	                this.getInitialCalendarData(data.doctorProfileId, data.startTime);
+	                this.setState({
+	                    month: moment.utc(data.startTime),
+	                    schedule: data.currentCalendar,
+	                    hours: data.currentCalendar[moment.utc(data.startTime).format('DD') - 1].spans,
+	                    selectedDate: moment.utc(data.startTime).startOf('day'),
+	                    selectedTime: moment.utc(data.startTime).format('HH:mm')
+	                });
 	                var el = document.getElementById("spinner");
 	                el.classList.add("invisible");
 	            }).bind(this),
 	            error: (function (xhr, status, err) {
-	                console.error(this.props.url, status, err.toString());
-	            }).bind(this)
-	        });
-	    },
+	                el.classList.add("invisible");
 
-	    getInitialCalendarData: function getInitialCalendarData(doctorProfileId, startTime) {
-
-	        var appDate = moment.utc(startTime);
-	        console.log('getInitialCalendarData', appDate);
-	        $.ajax({
-	            url: "/api/getSchedule?doctorProfileId=" + doctorProfileId + "&month=" + appDate.month() + "&year=" + appDate.year(),
-	            dataType: 'json',
-	            headers: {
-	                'Accept': 'application/json',
-	                'Content-Type': 'application/json'
-	            },
-	            type: 'GET',
-	            cache: false,
-	            success: (function (data) {
-	                // We need to set busy = true for the appointment time in the schedule to be able mark it chosen and
-	                // make it available for re-choose in the Calendar.
-	                var dataWithCorrectedBusy = (0, _utils.removeBusyFromChosenDate)(data, appDate);
-	                var selectedTime = appDate.utc().format('HH:mm');
-	                this.setState({
-	                    month: appDate,
-	                    schedule: dataWithCorrectedBusy,
-	                    hours: data[appDate.utc().format('DD') - 1].spans,
-	                    selectedDate: appDate.utc().startOf('day'),
-	                    selectedTime: selectedTime
-	                });
-	            }).bind(this),
-	            error: (function (xhr, status, err) {
-	                var node = document.createElement("LI");
-	                var textnode = document.createTextNode("Error getting schedule");
-	                node.appendChild(textnode);
-	                document.getElementById("alert-fail-messages").appendChild(node);
-	                var alertElement = document.getElementById("alert-fail");
-	                alertElement.classList.remove("invisible");
 	                console.error(this.props.url, status, err.toString());
-	                this.setState({ schedule: _constants.EMPTY_SCHEDULE, hours: [], selectedTime: undefined, selectedDate: undefined });
+	                switch (err.toString) {
+	                    case 'Forbidden':
+	                        (0, _utils.showError)("Please login first");
+	                        break;
+	                    default:
+	                        (0, _utils.showError)("Error getting appointment details");
+	                }
 	            }).bind(this)
 	        });
 	    },
@@ -47139,6 +47138,7 @@
 	    getInitialState: function getInitialState() {
 
 	        return {
+	            firstRender: this.props.data.id,
 	            wrongFields: {},
 	            schedule: _constants.EMPTY_SCHEDULE,
 	            month: moment(),
@@ -47151,23 +47151,26 @@
 	    // stored for this appointment, the calendar should be restored to show current appointment date. Otherwise
 	    // information about chosen data should be cleared.
 	    componentWillReceiveProps: function componentWillReceiveProps(nextProps) {
+	        var appDate = moment.utc(this.props.editAppointmentTempFields.startTime);
 	        if (this.props.data.doctorProfileId != nextProps.data.doctorProfileId && nextProps.data.doctorProfileId != undefined && nextProps.data.doctorProfileId != '' && nextProps.data.doctorProfileId > -1) {
-	            if (nextProps.data.doctorProfileId == this.props.editAppointmentTempFields.doctorProfileId) {
-	                var appDate = moment.utc(this.props.editAppointmentTempFields.startTime);
+	            console.log('componentWillReceiveProps', this.props.data.doctorProfileId, nextProps.data.doctorProfileId);
+	            if (nextProps.data.doctorProfileId == this.props.editAppointmentTempFields.doctorProfileId && this.state.month.month() == appDate.month() && this.state.month.year() == appDate.year()) {
 
 	                var selectedTime = appDate.utc().format('HH:mm');
-	                console.log('componentWillReceiveProps date:', appDate, selectedTime);
+	                console.log('componentWillReceiveProps second if:', appDate, selectedTime);
 	                this.setState({
+	                    schedule: this.props.editAppointmentTempFields.currentCalendar,
 	                    selectedDate: appDate.utc().startOf("day"),
-	                    selectedTime: selectedTime
+	                    selectedTime: selectedTime,
+	                    hours: this.props.editAppointmentTempFields.currentCalendar[appDate.utc().format('DD') - 1].spans
 	                });
 	            } else {
+	                this.getCalendarData(nextProps.data.doctorProfileId, this.state.month.month(), this.state.month.year());
 	                this.setState({
 	                    selectedDate: undefined,
 	                    selectedTime: undefined
 	                });
 	            }
-	            this.getCalendarData(nextProps.data.doctorProfileId, this.state.month.month(), this.state.month.year());
 	        }
 	    },
 
@@ -47206,49 +47209,76 @@
 	    },
 
 	    getCalendarData: function getCalendarData(doctorProfileId, monthNumber, yearNumber) {
-	        console.log('getCalendarData', doctorProfileId, this.props.editAppointmentTempFields);
-	        $.ajax({
-	            url: "/api/getSchedule?doctorProfileId=" + doctorProfileId + "&month=" + monthNumber + "&year=" + yearNumber,
-	            dataType: 'json',
-	            headers: {
-	                'Accept': 'application/json',
-	                'Content-Type': 'application/json'
-	            },
-	            type: 'GET',
-	            cache: false,
-	            success: (function (data) {
-	                var tempWrongFields = JSON.parse(JSON.stringify(this.state.wrongFields));
-	                //tempWrongFields.time = true;
-	                if (doctorProfileId == this.props.editAppointmentTempFields.doctorProfileId && monthNumber == moment.utc(this.props.editAppointmentTempFields.startTime).month()) {
-	                    var dataWithCorrectedBusy = (0, _utils.removeBusyFromChosenDate)(data, moment(this.props.editAppointmentTempFields.startTime));
-	                    tempWrongFields.time = false;
-	                } else {
-	                    var dataWithCorrectedBusy = data;
-	                }
+	        if (this.state.firstRender) {
+	            console.log('getCalendarData returning as this is the first render');
+	            this.setState({
+	                firstRender: false
+	            });
+	            return;
+	        }
+	        if (doctorProfileId === '' || doctorProfileId === undefined || doctorProfileId === null) {
+	            this.setState({
+	                schedule: _constants.EMPTY_SCHEDULE,
+	                hours: [],
+	                selectedTime: undefined,
+	                selectedDate: undefined
+	            });
+	            (0, _utils.showError)('Please choose doctor first');
+	        } else {
+	            console.log('getCalendarData', doctorProfileId, this.props.editAppointmentTempFields);
+	            $.ajax({
+	                url: "/api/getSchedule?doctorProfileId=" + doctorProfileId + "&month=" + monthNumber + "&year=" + yearNumber,
+	                dataType: 'json',
+	                headers: {
+	                    'Accept': 'application/json',
+	                    'Content-Type': 'application/json'
+	                },
+	                type: 'GET',
+	                cache: false,
+	                success: (function (data) {
+	                    var tempWrongFields = JSON.parse(JSON.stringify(this.state.wrongFields));
+	                    var appDate = moment.utc(this.props.editAppointmentTempFields.startTime);
 
-	                this.setState({
-	                    schedule: dataWithCorrectedBusy,
-	                    hours: this.state.selectedDate == undefined ? [] : data[this.state.selectedDate.date() - 1].spans,
-	                    wrongFields: tempWrongFields
-	                    //selectedTime: undefined
-	                });
+	                    if (doctorProfileId != this.props.editAppointmentTempFields.doctorProfileId || monthNumber != appDate.month()) {
+	                        console.log('getCalendarData using received calendarData');
+	                        this.setState({
+	                            schedule: data,
+	                            hours: this.state.selectedDate == undefined ? [] : data[this.state.selectedDate.date() - 1].spans,
+	                            wrongFields: tempWrongFields,
+	                            selectedDate: undefined,
+	                            selectedTime: undefined
+	                        });
+	                    } else {
+	                        console.log('getCalendarData using stored calendarData');
+	                        var selectedTime = appDate.utc().format('HH:mm');
 
-	                //var tempData = JSON.parse(JSON.stringify(this.props.data));
-	                //tempData.startTime = undefined;
-	                //tempData.endTime = undefined;
-	                //this.props.data.id === undefined || this.props.data.id === null ? this.props.dispatch(setNewAppointment(tempData)) : this.props.dispatch(setEditAppointment(tempData));
-	            }).bind(this),
-	            error: (function (xhr, status, err) {
-	                var node = document.createElement("LI");
-	                var textnode = document.createTextNode("Error getting schedule");
-	                node.appendChild(textnode);
-	                document.getElementById("alert-fail-messages").appendChild(node);
-	                var alertElement = document.getElementById("alert-fail");
-	                alertElement.classList.remove("invisible");
-	                console.error(this.props.url, status, err.toString());
-	                this.setState({ schedule: _constants.EMPTY_SCHEDULE, hours: [], selectedTime: undefined, selectedDate: undefined });
-	            }).bind(this)
-	        });
+	                        this.setState({
+	                            schedule: this.props.editAppointmentTempFields.currentCalendar,
+	                            selectedDate: appDate.startOf("day"),
+	                            selectedTime: selectedTime,
+	                            hours: this.props.editAppointmentTempFields.currentCalendar[appDate.format('DD') - 1].spans
+	                        });
+	                    }
+	                }).bind(this),
+	                error: (function (xhr, status, err) {
+
+	                    console.error(this.props.url, status, err.toString());
+	                    switch (err.toString) {
+	                        case 'Forbidden':
+	                            (0, _utils.showError)("Please login first");
+	                            break;
+	                        default:
+	                            (0, _utils.showError)("Error getting schedule");
+	                    }
+	                    this.setState({
+	                        schedule: _constants.EMPTY_SCHEDULE,
+	                        hours: [],
+	                        selectedTime: undefined,
+	                        selectedDate: undefined
+	                    });
+	                }).bind(this)
+	            });
+	        }
 	    },
 
 	    //componentWillUnmount: function () {
@@ -47260,22 +47290,38 @@
 	        var tempData = JSON.parse(JSON.stringify(this.props.data));
 	        var tempWrongFields = JSON.parse(JSON.stringify(this.state.wrongFields));
 	        tempData[fieldName] = value;
-	        tempWrongFields[fieldName] = value === '' || value == undefined;
-	        tempWrongFields.time = fieldName === 'doctorProfileId' && value === '' ? true : tempWrongFields.time;
-	        fieldName === 'doctorProfileId' ? this.setState({
-	            wrongFields: tempWrongFields,
-	            //schedule: EMPTY_SCHEDULE,
-	            hours: []
-	        }) : this.setState({
-	            wrongFields: tempWrongFields
-	        });
+	        console.log('onChangeSelect', '|' + value + '|', fieldName);
+	        if (value === undefined || value === null || value === '' || value.length === 0) {
+
+	            console.log('onChangeSelect value empty');
+	            tempWrongFields[fieldName] = true;
+	            if (fieldName === 'doctorProfileId') {
+	                tempWrongFields.time = true;
+	                this.setState({
+	                    schedule: _constants.EMPTY_SCHEDULE,
+	                    wrongFields: tempWrongFields,
+	                    selectedDate: undefined,
+	                    selectedTime: undefined,
+	                    hours: []
+	                });
+	            } else {
+	                this.setState({
+	                    wrongFields: tempWrongFields
+	                });
+	            }
+	        } else {
+	            console.log('onChangeSelect value not empty');
+	            tempWrongFields[fieldName] = false;
+	            this.setState({
+	                wrongFields: tempWrongFields
+	            });
+	        }
+
 	        switch (this.props.data.id) {
 	            case undefined || null:
-
 	                this.props.dispatch((0, _actions.setNewAppointment)(tempData));
 	                break;
 	            default:
-
 	                this.props.dispatch((0, _actions.setEditAppointment)(tempData));
 	                break;
 	        }
@@ -47397,42 +47443,43 @@
 	    },
 
 	    /*
-	    Converting pure text date to the full date format suitable for deserialization on backend.
+	     Converting pure text date to the full date format suitable for deserialization on backend.
 	     */
 	    addBirthDateOnSave: function addBirthDateOnSave(birthDate) {
 	        return moment.utc(birthDate, "DD/MM/YYYY", true).toDate();
 	    },
 
 	    prepareForSaving: function prepareForSaving(data) {
+	        console.log('prepareForSaving', data);
 	        data.patient.birthDate = this.addBirthDateOnSave(data.patient.birthDate);
 	        if (this.props.currentAppointmentId === this.props.editAppointmentFlag) {
 	            data.created = undefined;
-	            data.startTime = moment.utc(data.startTime, "YYYY-MM-DD-HH:mm").toDate();
-	            data.endTime = moment.utc(data.endTime, "YYYY-MM-DD-HH:mm Z").toDate();
+	            if (data.startTime == this.props.editAppointmentTempFields.startTime) {
+	                data.startTime = moment.utc(data.startTime).toDate();
+	                data.endTime = moment.utc(data.endTime).toDate();
+	            } else {
+	                data.startTime = moment.utc(data.startTime, "YYYY-MM-DD-HH:mm Z").toDate();
+	                data.endTime = moment.utc(data.endTime, "YYYY-MM-DD-HH:mm Z").toDate();
+	            }
 	        }
+	        console.log('dates: ', data.patient.birthDate, data.startTime, data.endTime);
+	        return data;
 	    },
 
 	    handleSaveButtonClick: function handleSaveButtonClick(event) {
-
+	        console.log('handleSaveButtonClick', this.props.data);
 	        event.preventDefault();
 
 	        if (!this.checkBeforeSave()) {
-	            var node = document.createElement("LI");
-	            var textnode = document.createTextNode("Error, please check entered data");
-	            node.appendChild(textnode);
-	            document.getElementById("alert-fail-messages").appendChild(node);
-
-	            var alertElement = document.getElementById("alert-fail");
-	            alertElement.classList.remove("invisible");
+	            (0, _utils.showError)('Please check entered data');
 	            this.setState({
 	                saveError: true,
 	                justSaved: true,
 	                saveMessages: ["Error, please check entered data"]
 	            });
 	            return;
-	        } else {
-	            this.prepareForSaving();
 	        }
+
 	        var el = document.getElementById("spinner");
 	        el.classList.remove("invisible");
 	        var tokenValue = $("meta[name='_csrf']").attr("content");
@@ -47450,30 +47497,37 @@
 	            cache: false,
 	            success: (function (data) {
 	                el.classList.add("invisible");
-	                console.log(data);
-	                var node = document.createElement("LI");
-	                var textnode = document.createTextNode("New appointment saved successfully");
-	                node.appendChild(textnode);
-	                document.getElementById("alert-success-messages").appendChild(node);
-	                var alertElement = document.getElementById("alert-success");
-	                alertElement.classList.remove("invisible");
-	                this.updateAllAfterSaving(data);
+	                (0, _utils.showSuccess)('Appointment saved successfully');
+	                this.props.data.id == this.props.editAppointmentFlag ? this.updateExistingAppointmentAfterSaving(data) : this.addNewToListAfterSaving(data);
 	            }).bind(this),
 	            error: (function (xhr, status, err) {
 	                el.classList.add("invisible");
-	                for (var key in err) {
-	                    var node = document.createElement("LI");
-	                    var textnode = document.createTextNode(err[key]);
-	                    node.appendChild(textnode);
-	                    document.getElementById("alert-fail-messages").appendChild(node);
+	                switch (err.toString) {
+	                    case 'Forbidden':
+	                        (0, _utils.showError)("Please login first");
+	                        break;
+	                    default:
+	                        (0, _utils.showError)("Error saving appointment");
 	                }
-	                var alertElement = document.getElementById("alert-fail");
-	                alertElement.classList.remove("invisible");
 	            }).bind(this)
 	        });
 	    },
 
-	    updateAllAfterSaving: function updateAllAfterSaving(data) {
+	    updateExistingAppointmentAfterSaving: function updateExistingAppointmentAfterSaving(data) {
+
+	        console.log('updateExistingAppointmentAfterSaving 1', this.props.appointments);
+	        var tempAppointments = JSON.parse(JSON.stringify(this.props.appointments));
+	        console.log('updateExistingAppointmentAfterSaving 2');
+	        for (var i = 0; i < tempAppointments.length; i++) {
+	            if (tempAppointments[i].id == data.id) {
+	                tempAppointments[i] = data;
+	                break;
+	            }
+	        }
+	        this.props.dispatch((0, _actions.setAppointments)(tempAppointments));
+	    },
+
+	    addNewToListAfterSaving: function addNewToListAfterSaving(data) {
 	        var tempAppointments = JSON.parse(JSON.stringify(this.props.appointments));
 	        tempAppointments.unshift(data);
 	        this.props.dispatch((0, _actions.setAppointments)(tempAppointments));
@@ -47584,6 +47638,23 @@
 	                            ),
 	                            React.createElement('input', { type: 'text', id: '2', value: this.props.data.patient.address,
 	                                onChange: this.addFieldToComponentState.bind(null, 'patient.address', 'notNull') })
+	                        ),
+	                        React.createElement(
+	                            'div',
+	                            {
+	                                className: this.state.wrongFields['patient.nif'] ? 'appointment-form__item invalid-input' : 'appointment-form__item' },
+	                            React.createElement(
+	                                'label',
+	                                { htmlFor: '31' },
+	                                'NIF',
+	                                React.createElement(
+	                                    'sup',
+	                                    null,
+	                                    '*'
+	                                )
+	                            ),
+	                            React.createElement('input', { type: 'text', id: '31', value: this.props.data.patient.nif,
+	                                onChange: this.addFieldToComponentState.bind(null, 'patient.nif', 'nif') })
 	                        ),
 	                        React.createElement(
 	                            'div',
@@ -47847,7 +47918,7 @@
 	                            hours: this.state.hours,
 	                            month: this.state.month,
 	                            selectedDate: this.state.selectedDate,
-	                            invalidInput: this.state.wrongFields.time,
+	                            invalidInput: this.state.selectedTime == undefined,
 	                            forEdit: true,
 	                            editAppointmentTempFields: this.props.editAppointmentTempFields,
 	                            editAppointmentTemp: this.props.editAppointment })
@@ -47870,15 +47941,14 @@
 	module.exports = AppointmentEditSharedComponent;
 
 /***/ },
-/* 363 */,
-/* 364 */
+/* 363 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
 
 	var _actions = __webpack_require__(3);
 
-	var _existingAppointment = __webpack_require__(365);
+	var _existingAppointment = __webpack_require__(364);
 
 	var _existingAppointment2 = _interopRequireDefault(_existingAppointment);
 
@@ -47898,6 +47968,7 @@
 	        var editAppointmentFlag = this.props.editAppointmentFlag;
 	        var optionsDoctors = this.props.optionsDoctors;
 	        var optionsIns = this.props.optionsIns;
+	        var appointments = this.props.appointments;
 	        var editAppointmentTempFields = this.props.editAppointmentTempFields;
 	        var appointmentsNodes = this.props.appointments.map(function (appointment) {
 	            return React.createElement(_existingAppointment2.default, { key: appointment.id,
@@ -47907,7 +47978,8 @@
 	                dispatch: dispatch,
 	                editAppointmentFlag: editAppointmentFlag,
 	                editAppointment: editAppointment,
-	                editAppointmentTempFields: editAppointmentTempFields });
+	                editAppointmentTempFields: editAppointmentTempFields,
+	                appointments: appointments });
 	        });
 	        return React.createElement(
 	            'div',
@@ -47956,7 +48028,7 @@
 	module.exports = AppointmentsList;
 
 /***/ },
-/* 365 */
+/* 364 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -47979,7 +48051,7 @@
 
 	var React = __webpack_require__(5);
 	var ReactDOM = __webpack_require__(163);
-	var moment = __webpack_require__(224);
+	var moment = __webpack_require__(220);
 
 	var ExistingAppointment = React.createClass({
 	    displayName: 'ExistingAppointment',
@@ -48069,7 +48141,7 @@
 	    },
 
 	    handleEditClick: function handleEditClick() {
-	        //console.log('handleEditClick, this.props.data.id ', this.props.data.id);
+	        console.log('handleEditClick, this.props.data.id ', this.props.data.id);
 	        if (this.props.editAppointmentFlag === this.props.data.id) {
 	            this.props.dispatch((0, _actions.setEditAppointmentFlag)(-1));
 	            this.props.dispatch((0, _actions.setEditAppointment)(_constants.EMPTY_EDIT_APPOINTMENT));
@@ -48091,7 +48163,7 @@
 	module.exports = ExistingAppointmentContainer;
 
 /***/ },
-/* 366 */
+/* 365 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -48107,7 +48179,7 @@
 
 	var _actions = __webpack_require__(3);
 
-	var _reducers = __webpack_require__(367);
+	var _reducers = __webpack_require__(366);
 
 	var _reducers2 = _interopRequireDefault(_reducers);
 
@@ -48135,7 +48207,7 @@
 	};
 
 /***/ },
-/* 367 */
+/* 366 */
 /***/ function(module, exports) {
 
 	'use strict';
@@ -48324,7 +48396,7 @@
 	}
 
 /***/ },
-/* 368 */
+/* 367 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {'use strict';
@@ -48508,16 +48580,16 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(8)))
 
 /***/ },
-/* 369 */
+/* 368 */
 /***/ function(module, exports, __webpack_require__) {
 
 	// style-loader: Adds some css to the DOM by adding a <style> tag
 
 	// load the styles
-	var content = __webpack_require__(370);
+	var content = __webpack_require__(369);
 	if(typeof content === 'string') content = [[module.id, content, '']];
 	// add the styles to the DOM
-	var update = __webpack_require__(396)(content, {});
+	var update = __webpack_require__(395)(content, {});
 	if(content.locals) module.exports = content.locals;
 	// Hot Module Replacement
 	if(false) {
@@ -48534,21 +48606,21 @@
 	}
 
 /***/ },
-/* 370 */
+/* 369 */
 /***/ function(module, exports, __webpack_require__) {
 
-	exports = module.exports = __webpack_require__(371)();
+	exports = module.exports = __webpack_require__(370)();
 	// imports
 
 
 	// module
-	exports.push([module.id, "@charset \"UTF-8\";\n/**\n* SassFlexbox\n* Manage Flexbox in Sass easily.\n*\n* @author     Samuel Marchal (zessx)\n* @version    0.1\n*/\n/*\n    Display\n */\n.main-header .select-search, .form__item, .modal-form__item, .doctor-form__item, .info-clinic__item, .appointment-form__item, #footer-container, #footer-container > div, #search #search-container, #search #search-container .buttons, .rating-stars, .Select-control, .header-nav, .header-nav-list, .calendar, .calendar-week, .calendar-times, .calendar-legend, .chosen-specs, .show-input--vacation:checked ~ .vacation, .show-input--schedule:checked ~ .schedule, .page-nav, #div_marcar_consulta, #div_marcar_consulta .header, #div_marcar_consulta .header .logo-container, #div_marcar_consulta .identificacao .container, #div_marcar_consulta .pedido .container, #div_marcar_consulta .identificacao .container .column1 > div, #div_marcar_consulta .identificacao .container .column2 > div, #div_marcar_consulta .pedido .container .column1 > div, #div_marcar_consulta .pedido .container .column2 > div, #div_marcar_consulta .identificacao .container .column1 > div > div, #div_marcar_consulta .pedido .container .column1 > div > div, #div_marcar_consulta .identificacao .container .column2 > div > div, #div_marcar_consulta .pedido .container .column2 > div > div, #div_marcar_consulta .identificacao .clinica-container, #div_marcar_consulta .pedido .clinica-container, #div_marcar_consulta .identificacao .clinica-container .row, #div_marcar_consulta .pedido .clinica-container .row, #div_marcar_consulta .confirmacao .person, #div_marcar_consulta .confirmacao .person > div, #div_marcar_consulta .confirmacao .person .additional, #div_marcar_consulta .confirmacao .person .additional > div, #div_marcar_consulta .agree, #div_login, #div_login .header, #div_login .header .logo-container, #div_login .inputs, #div_login .agree, #div_especialistas #header, #div_especialistas #main, #div_especialistas #main .info, #div_especialistas #main .info .head, #div_especialistas #main .info .person, #div_especialistas #main .info .person .photo_container, #div_especialistas #main .info .person .info_container, #div_especialistas #main .info .person .info_container .ratings, #div_especialistas #main .info .person .info_container .ratings .rating, #div_especialistas #main .info .person .info_container .ratings .aval, #div_especialistas #main .info .person .info_container .buttons, #div_especialistas #main .info .person .info_container .buttons .price, #div_especialistas #main .info .person .info_container .list .row, #div_especialistas #main .info .main-footer, #div_especialistas #main .info .main-footer .pagination, .stats, .stats-graph .stats-rating, #div_classificacao, #div_classificacao .header, #div_classificacao .header .logo-container, #div_classificacao .identificacao > div, #div_classificacao .comment, #div_classificacao .agree, #div_index, #div_especialistas_completo #header, #div_especialistas_completo #main, #div_especialistas_completo #main .info, #div_especialistas_completo #main .info .person, #div_especialistas_completo #main .info .person .photo_container, #div_especialistas_completo #main .info .person .info_container, #div_especialistas_completo #main .info .person .info_container .ratings, #div_especialistas_completo #main .info .person .info_container .ratings .rating, #div_especialistas_completo #main .info .person .info_container .ratings .aval, #div_especialistas_completo #main .info .person .info_container .buttons, #div_especialistas_completo #main .info .person .info_container .buttons .price, #div_especialistas_completo #main .info .person .info_container .list .row, #div_especialistas_completo #main .info .especialidades, #div_especialistas_completo #main .info .especialidades > div, #div_especialistas_completo #main .info .avaliacoes, #div_especialistas_completo #main .info .avaliacoes > div, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2), #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) > div:nth-child(n+2), #div_especialistas_completo #main .info .similars, #div_especialistas_completo #main .info .similars > div, #div_especialistas_completo #main .info .similars > div > div:first-child, #div_especialistas_completo #main .info .similars > div > div:last-child, #div_especialistas_completo #main .info .similars > div > div:last-child .rating, #div_especialistas_completo #main .info .similars > div > div:last-child .aval, #div_especialistas_completo #main .info .main-footer, #div_clinicas #header, #div_clinicas #main, #div_clinicas #main .info, #div_clinicas #main .info .head, #div_clinicas #main .info .clinica, #div_clinicas #main .info .clinica .photo_container, #div_clinicas #main .info .clinica .info_container, #div_clinicas #main .info .clinica .info_container .ratings, #div_clinicas #main .info .clinica .info_container .ratings .rating, #div_clinicas #main .info .clinica .info_container .ratings .aval, #div_clinicas #main .info .clinica .info_container .buttons, #div_clinicas #main .info .clinica .info_container .list .row, #div_clinicas #main .info .completa, #div_clinicas #main .info .completa .buttons, #div_clinicas #main .info .completa .buttons a, #div_clinicas #main .info .persons .person, #div_clinicas #main .info .persons .person .photo_container, #div_clinicas #main .info .persons .person .info_container, #div_clinicas #main .info .persons .person .info_container .ratings, #div_clinicas #main .info .persons .person .info_container .ratings .rating, #div_clinicas #main .info .persons .person .info_container .ratings .aval, #div_clinicas #main .info .persons .person .info_container .buttons, #div_clinicas #main .info .persons .person .info_container .buttons .price, #div_clinicas #main .info .similars, #div_clinicas #main .info .similars > div, #div_clinicas #main .info .promo, #div_clinicas #main .info .promo .info, #div_clinicas #main .info .promo .info .short, #div_clinicas #main .info .main-footer, #div_clinicas #main .info .main-footer .pagination, #div_rating, #div_rating > div.row, #div_rating > div.row .column2, #div_rating .header, #div_rating .header .logo-container, #div_rating .identificacao, #div_rating .identificacao > div, #div_rating .person, #div_rating .person > div, #div_rating .person .additional, #div_rating .person .additional > div, #div_rating .clinica, #div_rating .clinica > div, #div_rating .clinica > div > div, #div_rating .agree, #div_promo_pagina #header, #div_promo_pagina #main, #div_promo_pagina #main .info, #div_promo_pagina #main .info .head, #div_promo_pagina #main .info .promo, #div_promo_pagina #main .info .promo .info, #div_promo_pagina #main .info .promo .info .short, #div_promo_pagina #main .info .main-footer, #div_promo_pagina #main .info .main-footer .pagination, #div_promocoes #menu, #div_promocoes #menu a, #div_promocoes #content, #div_promocoes #content #header .row1, #div_promocoes #content .add-promo, #div_promocoes #content .add-promo .col2, #div_promocoes #content .add-promo .col2 .date, #div_promocoes #content .add-promo .col1, #div_promocoes #content .promos .promo, #div_promocoes #content .promos .promo .info, #div_promocoes #content .promos .promo .info .short, #div_promocoes #content .main-footer, #div_promocoes #content .main-footer .pagination, .doctor-form-options, .schedule, .schedule-info, .schedule-block-day, .schedule-block-labels, .schedule-block-time__line, .doctor, .doctor-title, .doctor__name, .info-clinic-contacts, .info-clinic-contacts > *, #div_registration_clinica, #div_registration_clinica .header, #div_registration_clinica .header .logo-container, #div_registration_clinica .main > div, #div_registration_clinica .modal-info-clinic > div, #div_registration_clinica .main > div .col, #div_registration_clinica .modal-info-clinic > div .col, #div_registration_clinica .main > div .col > div, #div_registration_clinica .modal-info-clinic > div .col > div, #div_registration_clinica .agree, .select-period, .appointment-form-container, .appointment-form__item .date-block, .appointment-form-options, .consult {\n  display: -webkit-box;\n  display: -moz-box;\n  display: -webkit-flexbox;\n  display: -ms-flexbox;\n  display: -webkit-flex;\n  display: flex; }\n\n/*\n    Flex direction\n */\n#footer-container > div, #search #search-container .buttons, .rating-stars, #div_marcar_consulta .header, #div_marcar_consulta .header .logo-container, #div_marcar_consulta .identificacao .container, #div_marcar_consulta .pedido .container, #div_marcar_consulta .identificacao .container .column1 > div, #div_marcar_consulta .identificacao .container .column2 > div, #div_marcar_consulta .pedido .container .column1 > div, #div_marcar_consulta .pedido .container .column2 > div, #div_marcar_consulta .identificacao .container .column1 > div > div, #div_marcar_consulta .pedido .container .column1 > div > div, #div_marcar_consulta .identificacao .container .column2 > div > div, #div_marcar_consulta .pedido .container .column2 > div > div, #div_marcar_consulta .identificacao .clinica-container .row, #div_marcar_consulta .pedido .clinica-container .row, #div_marcar_consulta .confirmacao .person, #div_marcar_consulta .confirmacao .person .additional > div, #div_login .header, #div_login .header .logo-container, #div_login .inputs, #div_especialistas #header, #div_especialistas #main, #div_especialistas #main .info .head, #div_especialistas #main .info .person, #div_especialistas #main .info .person .info_container .ratings, #div_especialistas #main .info .person .info_container .ratings .rating, #div_especialistas #main .info .person .info_container .ratings .aval, #div_especialistas #main .info .person .info_container .buttons, #div_especialistas #main .info .person .info_container .buttons .price, #div_especialistas #main .info .main-footer .pagination, #div_classificacao .header, #div_classificacao .header .logo-container, #div_classificacao .identificacao > div, #div_classificacao .comment, #div_especialistas_completo #header, #div_especialistas_completo #main, #div_especialistas_completo #main .info .person, #div_especialistas_completo #main .info .person .info_container .ratings, #div_especialistas_completo #main .info .person .info_container .ratings .rating, #div_especialistas_completo #main .info .person .info_container .ratings .aval, #div_especialistas_completo #main .info .person .info_container .buttons, #div_especialistas_completo #main .info .person .info_container .buttons .price, #div_especialistas_completo #main .info .especialidades > div, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2), #div_especialistas_completo #main .info .similars, #div_especialistas_completo #main .info .similars > div > div:first-child, #div_especialistas_completo #main .info .similars > div > div:last-child, #div_especialistas_completo #main .info .similars > div > div:last-child .rating, #div_especialistas_completo #main .info .similars > div > div:last-child .aval, #div_clinicas #header, #div_clinicas #main, #div_clinicas #main .info .head, #div_clinicas #main .info .clinica, #div_clinicas #main .info .clinica .info_container .ratings, #div_clinicas #main .info .clinica .info_container .ratings .rating, #div_clinicas #main .info .clinica .info_container .ratings .aval, #div_clinicas #main .info .clinica .info_container .buttons, #div_clinicas #main .info .completa .buttons, #div_clinicas #main .info .completa .buttons a, #div_clinicas #main .info .persons .person, #div_clinicas #main .info .persons .person .info_container .ratings, #div_clinicas #main .info .persons .person .info_container .ratings .rating, #div_clinicas #main .info .persons .person .info_container .ratings .aval, #div_clinicas #main .info .persons .person .info_container .buttons, #div_clinicas #main .info .persons .person .info_container .buttons .price, #div_clinicas #main .info .similars, #div_clinicas #main .info .similars > div, #div_clinicas #main .info .promo .info, #div_clinicas #main .info .main-footer .pagination, #div_rating > div.row, #div_rating > div.row .column2, #div_rating .header, #div_rating .header .logo-container, #div_rating .identificacao > div, #div_rating .person, #div_rating .person .additional > div, #div_rating .clinica, #div_rating .clinica > div > div, #div_promo_pagina #header, #div_promo_pagina #main, #div_promo_pagina #main .info .head, #div_promo_pagina #main .info .promo .info, #div_promo_pagina #main .info .main-footer .pagination, #div_promocoes #menu, #div_promocoes #menu a, #div_promocoes #content #header .row1, #div_promocoes #content .add-promo .col2, #div_promocoes #content .add-promo .col2 .date, #div_promocoes #content .add-promo .col1, #div_promocoes #content .promos .promo .info, #div_promocoes #content .main-footer .pagination, .schedule, #div_registration_clinica .header, #div_registration_clinica .header .logo-container, #div_registration_clinica .main > div, #div_registration_clinica .modal-info-clinic > div, #div_registration_clinica .main > div .col > div, #div_registration_clinica .modal-info-clinic > div .col > div {\n  -webkit-box-orient: horizontal;\n  -moz-box-orient: horizontal;\n  -webkit-flex-direction: row;\n  -moz-flex-direction: row;\n  -ms-flex-direction: row;\n  flex-direction: row; }\n\n#footer-container, #search #search-container, .calendar, #div_marcar_consulta, #div_marcar_consulta .identificacao .clinica-container, #div_marcar_consulta .pedido .clinica-container, #div_marcar_consulta .confirmacao .person > div, #div_marcar_consulta .confirmacao .person .additional, #div_marcar_consulta .agree, #div_login, #div_login .agree, #div_especialistas #main .info, #div_especialistas #main .info .person .photo_container, #div_especialistas #main .info .person .info_container, #div_especialistas #main .info .person .info_container .list .row, #div_especialistas #main .info .main-footer, #div_classificacao, #div_classificacao .agree, #div_index, #div_especialistas_completo #main .info, #div_especialistas_completo #main .info .person .photo_container, #div_especialistas_completo #main .info .person .info_container, #div_especialistas_completo #main .info .person .info_container .list .row, #div_especialistas_completo #main .info .especialidades, #div_especialistas_completo #main .info .avaliacoes, #div_especialistas_completo #main .info .avaliacoes > div, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) > div:nth-child(n+2), #div_especialistas_completo #main .info .similars > div, #div_especialistas_completo #main .info .main-footer, #div_clinicas #main .info, #div_clinicas #main .info .clinica .photo_container, #div_clinicas #main .info .clinica .info_container, #div_clinicas #main .info .clinica .info_container .list .row, #div_clinicas #main .info .completa, #div_clinicas #main .info .persons .person .photo_container, #div_clinicas #main .info .persons .person .info_container, #div_clinicas #main .info .promo, #div_clinicas #main .info .promo .info .short, #div_clinicas #main .info .main-footer, #div_rating, #div_rating .identificacao, #div_rating .person > div, #div_rating .person .additional, #div_rating .clinica > div, #div_rating .agree, #div_promo_pagina #main .info, #div_promo_pagina #main .info .promo, #div_promo_pagina #main .info .promo .info .short, #div_promo_pagina #main .info .main-footer, #div_promocoes #content, #div_promocoes #content .add-promo, #div_promocoes #content .promos .promo, #div_promocoes #content .promos .promo .info .short, #div_promocoes #content .main-footer, #div_registration_clinica, #div_registration_clinica .main > div .col, #div_registration_clinica .modal-info-clinic > div .col, #div_registration_clinica .agree {\n  -webkit-box-orient: vertical;\n  -moz-box-orient: vertical;\n  -webkit-flex-direction: column;\n  -moz-flex-direction: column;\n  -ms-flex-direction: column;\n  flex-direction: column; }\n\n/*\n    Flex wrap\n */\n.calendar-week, .calendar-times, .chosen-specs, #div_classificacao .identificacao > div, .schedule {\n  -webkit-flex-wrap: wrap;\n  -moz-flex-wrap: wrap;\n  -ms-flex-wrap: wrap;\n  flex-wrap: wrap; }\n\n/*\n    Flex flow\n */\n/*\n    Order\n */\n/*\n    Flex grow\n */\n/*\n    Flex shrink\n */\n/*\n    Flex basis\n */\n/*\n    Flex\n */\n/*\n    Justify content\n */\n#footer-container, #search #search-container .buttons, #div_marcar_consulta, #div_marcar_consulta .identificacao .clinica-container, #div_marcar_consulta .pedido .clinica-container, #div_marcar_consulta .confirmacao .person, #div_marcar_consulta .confirmacao .person .additional, #div_marcar_consulta .confirmacao .person .additional > div, #div_marcar_consulta .agree, #div_login, #div_login .inputs, #div_login .agree, #div_especialistas #main .info .person, #div_especialistas #main .info .person .photo_container, #div_especialistas #main .info .person .info_container, #div_especialistas #main .info .person .info_container .buttons, #div_especialistas #main .info .person .info_container .buttons .price, #div_classificacao, #div_classificacao .agree, #div_especialistas_completo #main .info .person, #div_especialistas_completo #main .info .person .photo_container, #div_especialistas_completo #main .info .person .info_container, #div_especialistas_completo #main .info .person .info_container .buttons, #div_especialistas_completo #main .info .person .info_container .buttons .price, #div_especialistas_completo #main .info .especialidades, #div_especialistas_completo #main .info .especialidades > div, #div_especialistas_completo #main .info .avaliacoes, #div_especialistas_completo #main .info .avaliacoes > div, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2), #div_especialistas_completo #main .info .similars, #div_clinicas #main .info .clinica, #div_clinicas #main .info .clinica .photo_container, #div_clinicas #main .info .clinica .info_container, #div_clinicas #main .info .clinica .info_container .buttons, #div_clinicas #main .info .completa, #div_clinicas #main .info .completa .buttons, #div_clinicas #main .info .persons .person, #div_clinicas #main .info .persons .person .photo_container, #div_clinicas #main .info .persons .person .info_container, #div_clinicas #main .info .persons .person .info_container .buttons, #div_clinicas #main .info .persons .person .info_container .buttons .price, #div_clinicas #main .info .similars, #div_clinicas #main .info .similars > div, #div_clinicas #main .info .promo, #div_rating, #div_rating > div.row, #div_rating > div.row .column2, #div_rating .identificacao, #div_rating .person, #div_rating .person .additional, #div_rating .person .additional > div, #div_rating .clinica, #div_rating .clinica > div, #div_rating .agree, #div_promo_pagina #main .info .promo, #div_promocoes #menu, #div_promocoes #content, #div_promocoes #content .add-promo, #div_promocoes #content .promos .promo, #div_promocoes #content .promos .promo .info, #div_registration_clinica, #div_registration_clinica .main > div, #div_registration_clinica .modal-info-clinic > div, #div_registration_clinica .main > div .col, #div_registration_clinica .modal-info-clinic > div .col, #div_registration_clinica .main > div .col > div, #div_registration_clinica .modal-info-clinic > div .col > div, #div_registration_clinica .agree {\n  -webkit-box-pack: start;\n  -moz-box-pack: start;\n  -webkit-flex-pack: start;\n  -ms-flex-pack: start;\n  -moz-justify-content: flex-start;\n  -webkit-justify-content: flex-start;\n  justify-content: flex-start; }\n\n.calendar-legend, .chosen-specs, #div_marcar_consulta .header .logo-container, #div_login .header .logo-container, #div_especialistas #main .info .person .info_container .ratings .rating, #div_especialistas #main .info .person .info_container .ratings .aval, #div_especialistas #main .info .main-footer, #div_classificacao .header .logo-container, #div_especialistas_completo #main .info .person .info_container .ratings, #div_especialistas_completo #main .info .person .info_container .ratings .rating, #div_especialistas_completo #main .info .person .info_container .ratings .aval, #div_especialistas_completo #main .info .similars > div > div:last-child .rating, #div_especialistas_completo #main .info .similars > div > div:last-child .aval, #div_especialistas_completo #main .info .main-footer, #div_clinicas #main .info .clinica .info_container .ratings .rating, #div_clinicas #main .info .clinica .info_container .ratings .aval, #div_clinicas #main .info .persons .person .info_container .ratings .rating, #div_clinicas #main .info .persons .person .info_container .ratings .aval, #div_clinicas #main .info .main-footer, #div_rating .header .logo-container, #div_promo_pagina #main .info .main-footer, #div_promocoes #content .main-footer, #div_registration_clinica .header .logo-container, .select-period {\n  -webkit-box-pack: end;\n  -moz-box-pack: end;\n  -webkit-flex-pack: end;\n  -ms-flex-pack: end;\n  -moz-justify-content: flex-end;\n  -webkit-justify-content: flex-end;\n  justify-content: flex-end; }\n\n#footer-container > div, #search #search-container, .calendar-times, .page-nav, #div_marcar_consulta .confirmacao .person > div, #div_especialistas #main .info .main-footer .pagination, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) > div:nth-child(n+2), #div_especialistas_completo #main .info .similars > div > div:first-child, #div_especialistas_completo #main .info .similars > div > div:last-child, #div_clinicas #main .info .completa .buttons a, #div_clinicas #main .info .promo .info .short, #div_clinicas #main .info .main-footer .pagination, #div_rating .person > div, #div_promo_pagina #main .info .promo .info .short, #div_promo_pagina #main .info .main-footer .pagination, #div_promocoes #menu a, #div_promocoes #content .promos .promo .info .short, #div_promocoes #content .main-footer .pagination {\n  -webkit-box-pack: center;\n  -moz-box-pack: center;\n  -webkit-flex-pack: center;\n  -ms-flex-pack: center;\n  -moz-justify-content: center;\n  -webkit-justify-content: center;\n  justify-content: center; }\n\n.main-header .select-search, .rating-stars, .calendar, .calendar-week, #div_marcar_consulta .header, #div_marcar_consulta .identificacao .container .column1 > div, #div_marcar_consulta .identificacao .container .column2 > div, #div_marcar_consulta .pedido .container .column1 > div, #div_marcar_consulta .pedido .container .column2 > div, #div_marcar_consulta .identificacao .container .column1 > div > div, #div_marcar_consulta .pedido .container .column1 > div > div, #div_marcar_consulta .identificacao .container .column2 > div > div, #div_marcar_consulta .pedido .container .column2 > div > div, #div_marcar_consulta .identificacao .clinica-container .row, #div_marcar_consulta .pedido .clinica-container .row, #div_login .header, #div_especialistas #header, #div_especialistas #main, #div_especialistas #main .info, #div_especialistas #main .info .head, #div_especialistas #main .info .person .info_container .ratings, #div_especialistas #main .info .person .info_container .list .row, .stats, #div_classificacao .header, #div_classificacao .identificacao > div, #div_classificacao .comment, #div_index, #div_especialistas_completo #header, #div_especialistas_completo #main, #div_especialistas_completo #main .info, #div_especialistas_completo #main .info .person .info_container .list .row, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child, #div_especialistas_completo #main .info .similars > div, #div_clinicas #header, #div_clinicas #main, #div_clinicas #main .info, #div_clinicas #main .info .head, #div_clinicas #main .info .clinica .info_container .ratings, #div_clinicas #main .info .clinica .info_container .list .row, #div_clinicas #main .info .persons .person .info_container .ratings, #div_clinicas #main .info .promo .info, #div_rating .header, #div_rating .identificacao > div, #div_rating .clinica > div > div, #div_promo_pagina #header, #div_promo_pagina #main, #div_promo_pagina #main .info, #div_promo_pagina #main .info .head, #div_promo_pagina #main .info .promo .info, #div_promocoes #content #header .row1, #div_promocoes #content .add-promo .col2, #div_promocoes #content .add-promo .col2 .date, #div_promocoes #content .add-promo .col1, .doctor-form-options, .schedule-info, .doctor-title, .doctor__name, .info-clinic-contacts > *, #div_registration_clinica .header, .appointment-form-container, .appointment-form__item, .appointment-form__item .date-block {\n  -webkit-box-pack: justify;\n  -moz-box-pack: justify;\n  -webkit-flex-pack: justify;\n  -ms-flex-pack: justify;\n  -moz-justify-content: space-between;\n  -webkit-justify-content: space-between;\n  justify-content: space-between; }\n\n.info-clinic-contacts > *:not(:first-child) {\n  -moz-justify-content: space-around;\n  -webkit-justify-content: space-around;\n  justify-content: space-around; }\n\n/*\n    Align items\n */\n#div_login .inputs, #div_especialistas #main .info .person, #div_especialistas #main .info .person .info_container .ratings .rating, #div_especialistas #main .info .person .info_container .ratings .aval, #div_especialistas #main .info .person .info_container .buttons .price, #div_especialistas #main .info .person .info_container .list .row, #div_classificacao .comment, #div_especialistas_completo #main .info .person, #div_especialistas_completo #main .info .person .info_container .ratings .rating, #div_especialistas_completo #main .info .person .info_container .ratings .aval, #div_especialistas_completo #main .info .person .info_container .buttons .price, #div_especialistas_completo #main .info .person .info_container .list .row, #div_especialistas_completo #main .info .especialidades, #div_especialistas_completo #main .info .especialidades > div, #div_especialistas_completo #main .info .avaliacoes, #div_especialistas_completo #main .info .avaliacoes > div, #div_especialistas_completo #main .info .similars, #div_especialistas_completo #main .info .similars > div, #div_especialistas_completo #main .info .similars > div > div:last-child, #div_especialistas_completo #main .info .similars > div > div:last-child .rating, #div_especialistas_completo #main .info .similars > div > div:last-child .aval, #div_clinicas #main .info .clinica, #div_clinicas #main .info .clinica .info_container .ratings .rating, #div_clinicas #main .info .clinica .info_container .ratings .aval, #div_clinicas #main .info .clinica .info_container .list .row, #div_clinicas #main .info .completa, #div_clinicas #main .info .persons .person, #div_clinicas #main .info .persons .person .info_container .ratings .rating, #div_clinicas #main .info .persons .person .info_container .ratings .aval, #div_clinicas #main .info .persons .person .info_container .buttons .price, #div_rating > div.row, .schedule-block-labels, #div_registration_clinica .main > div, #div_registration_clinica .modal-info-clinic > div, #div_registration_clinica .main > div .col, #div_registration_clinica .modal-info-clinic > div .col, #div_registration_clinica .main > div .col > div, #div_registration_clinica .modal-info-clinic > div .col > div {\n  -webkit-box-align: start;\n  -ms-flex-align: start;\n  -webkit-align-items: flex-start;\n  -moz-align-items: flex-start;\n  align-items: flex-start; }\n\n.header-nav {\n  -webkit-box-align: end;\n  -ms-flex-align: end;\n  -webkit-align-items: flex-end;\n  -moz-align-items: flex-end;\n  align-items: flex-end; }\n\n#footer-container > div, .modal-form__image, .page-nav, #div_marcar_consulta .identificacao .container .column1 > div, #div_marcar_consulta .identificacao .container .column2 > div, #div_marcar_consulta .pedido .container .column1 > div, #div_marcar_consulta .pedido .container .column2 > div, #div_marcar_consulta .identificacao .container .column1 > div > div, #div_marcar_consulta .pedido .container .column1 > div > div, #div_marcar_consulta .identificacao .container .column2 > div > div, #div_marcar_consulta .pedido .container .column2 > div > div, #div_marcar_consulta .identificacao .clinica-container .row, #div_marcar_consulta .pedido .clinica-container .row, #div_marcar_consulta .confirmacao .person, #div_marcar_consulta .confirmacao .person .additional, #div_marcar_consulta .agree, #div_login .agree, #div_especialistas #header, #div_especialistas #main .info .head, #div_especialistas #main .info .person .photo_container, #div_especialistas #main .info .person .info_container .buttons, #div_especialistas #main .info .main-footer, #div_especialistas #main .info .main-footer .pagination, #div_classificacao .identificacao > div, #div_classificacao .agree, #div_especialistas_completo #header, #div_especialistas_completo #main .info .person .photo_container, #div_especialistas_completo #main .info .person .info_container .buttons, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2), #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) > div:nth-child(n+2), #div_especialistas_completo #main .info .similars > div > div:first-child, #div_especialistas_completo #main .info .main-footer, #div_clinicas #header, #div_clinicas #main .info .head, #div_clinicas #main .info .clinica .photo_container, #div_clinicas #main .info .clinica .info_container .ratings, #div_clinicas #main .info .clinica .info_container .buttons, #div_clinicas #main .info .completa .buttons a, #div_clinicas #main .info .persons .person .photo_container, #div_clinicas #main .info .persons .person .info_container .buttons, #div_clinicas #main .info .similars, #div_clinicas #main .info .similars > div, #div_clinicas #main .info .promo .info, #div_clinicas #main .info .promo .info .short, #div_clinicas #main .info .main-footer, #div_clinicas #main .info .main-footer .pagination, #div_rating .identificacao > div, #div_rating .person, #div_rating .person .additional, #div_rating .clinica, #div_rating .clinica > div > div, #div_rating .agree, #div_promo_pagina #header, #div_promo_pagina #main .info .head, #div_promo_pagina #main .info .promo .info, #div_promo_pagina #main .info .promo .info .short, #div_promo_pagina #main .info .main-footer, #div_promo_pagina #main .info .main-footer .pagination, #div_promocoes #menu a, #div_promocoes #content #header .row1, #div_promocoes #content .add-promo .col2, #div_promocoes #content .add-promo .col2 .date, #div_promocoes #content .add-promo .col1, #div_promocoes #content .promos .promo .info, #div_promocoes #content .promos .promo .info .short, #div_promocoes #content .main-footer, #div_promocoes #content .main-footer .pagination, .doctor-form__image, .schedule-block-day, .schedule-block-labels, .schedule-block-time__line, .doctor, .doctor__name, #div_registration_clinica .agree, .consult {\n  -webkit-box-align: center;\n  -ms-flex-align: center;\n  -webkit-align-items: center;\n  -moz-align-items: center;\n  align-items: center; }\n\n/*\n    Align self\n */\n.consult-block:first-of-type {\n  -ms-flex-item-align: start;\n  -webkit-align-self: flex-start;\n  -moz-align-self: flex-start;\n  align-self: flex-start; }\n\n#div_classificacao {\n  -ms-flex-item-align: center;\n  -webkit-align-self: center;\n  -moz-align-self: center;\n  align-self: center; }\n\n/*\n    Align content\n */\n/*Normalize*/\n/**\n * 1. Set default font family to sans-serif.\n * 2. Prevent iOS text size adjust after orientation change, without disabling\n *    user zoom.\n */\nhtml {\n  font-family: sans-serif;\n  /* 1 */\n  -ms-text-size-adjust: 100%;\n  /* 2 */\n  -webkit-text-size-adjust: 100%;\n  /* 2 */\n  box-sizing: border-box; }\n\n*, *:before, *:after {\n  box-sizing: border-box; }\n\n/**\n * Remove default margin.\n */\nbody {\n  margin: 0;\n  padding: 0; }\n\n/* HTML5 display definitions\n   ========================================================================== */\n/**\n * Correct `block` display not defined for any HTML5 element in IE 8/9.\n * Correct `block` display not defined for `details` or `summary` in IE 10/11\n * and Firefox.\n * Correct `block` display not defined for `main` in IE 11.\n */\narticle,\naside,\ndetails,\nfigcaption,\nfigure,\nfooter,\nheader,\nhgroup,\nmain,\nmenu,\nnav,\nsection,\nsummary {\n  display: block; }\n\n/**\n * 1. Correct `inline-block` display not defined in IE 8/9.\n * 2. Normalize vertical alignment of `progress` in Chrome, Firefox, and Opera.\n */\naudio,\ncanvas,\nprogress,\nvideo {\n  display: inline-block;\n  /* 1 */\n  vertical-align: baseline;\n  /* 2 */ }\n\n/**\n * Prevent modern browsers from displaying `audio` without controls.\n * Remove excess height in iOS 5 devices.\n */\naudio:not([controls]) {\n  display: none;\n  height: 0; }\n\n/**\n * Address `[hidden]` styling not present in IE 8/9/10.\n * Hide the `template` element in IE 8/9/11, Safari, and Firefox < 22.\n */\n[hidden],\ntemplate {\n  display: none; }\n\n/* Links\n   ========================================================================== */\n/**\n * Remove the gray background color from active links in IE 10.\n */\na {\n  text-decoration: underline;\n  cursor: pointer;\n  background-color: transparent; }\n\n/**\n * Improve readability when focused and also mouse hovered in all browsers.\n */\na:active,\na:hover {\n  outline: 0; }\n\n/* Text-level semantics\n   ========================================================================== */\n/**\n * Address styling not present in IE 8/9/10/11, Safari, and Chrome.\n */\nabbr[title] {\n  border-bottom: 1px dotted; }\n\n/**\n * Address style set to `bolder` in Firefox 4+, Safari, and Chrome.\n */\nb,\nstrong {\n  font-weight: bold; }\n\n/**\n * Address styling not present in Safari and Chrome.\n */\ndfn {\n  font-style: italic; }\n\n/**\n * Address variable `h1` font-size and margin within `section` and `article`\n * contexts in Firefox 4+, Safari, and Chrome.\n */\nh1 {\n  /*font-size: 2em;\n  margin: 0.67em 0;*/ }\n\nh1, h2, h3, h4, p, ul {\n  padding: 0;\n  margin: 0;\n  font-weight: normal; }\n\nul {\n  list-style: none; }\n\n/**\n * Address styling not present in IE 8/9.\n */\nmark {\n  background: #ff0;\n  color: #000; }\n\n/**\n * Address inconsistent and variable font size in all browsers.\n */\nsmall {\n  font-size: 80%; }\n\n/**\n * Prevent `sub` and `sup` affecting `line-height` in all browsers.\n */\nsub,\nsup {\n  font-size: 75%;\n  line-height: 0;\n  position: relative;\n  vertical-align: baseline; }\n\nsub {\n  bottom: -0.25em; }\n\n/* Embedded content\n   ========================================================================== */\n/**\n * Remove border when inside `a` element in IE 8/9/10.\n */\nimg {\n  max-width: 100%;\n  height: auto;\n  border: 0; }\n\n/**\n * Correct overflow not hidden in IE 9/10/11.\n */\nsvg:not(:root) {\n  overflow: hidden; }\n\n/* Grouping content\n   ========================================================================== */\n/**\n * Address margin not present in IE 8/9 and Safari.\n */\n/**\n * Address differences between Firefox and other browsers.\n */\nhr {\n  box-sizing: content-box;\n  height: 0; }\n\n/**\n * Contain overflow in all browsers.\n */\npre {\n  overflow: auto; }\n\n/**\n * Address odd `em`-unit font size rendering in all browsers.\n */\ncode,\nkbd,\npre,\nsamp {\n  font-family: monospace, monospace;\n  font-size: 1em; }\n\n/* Forms\n   ========================================================================== */\n/**\n * Known limitation: by default, Chrome and Safari on OS X allow very limited\n * styling of `select`, unless a `border` property is set.\n */\n/**\n * 1. Correct color not being inherited.\n *    Known issue: affects color of disabled elements.\n * 2. Correct font properties not being inherited.\n * 3. Address margins set differently in Firefox 4+, Safari, and Chrome.\n */\nbutton,\ninput,\noptgroup,\nselect,\ntextarea {\n  color: inherit;\n  /* 1 */\n  font: inherit;\n  /* 2 */\n  margin: 0;\n  /* 3 */\n  padding: 0;\n  outline: none; }\n\n/**\n * Address `overflow` set to `hidden` in IE 8/9/10/11.\n */\nbutton {\n  overflow: visible; }\n\n/**\n * Address inconsistent `text-transform` inheritance for `button` and `select`.\n * All other form control elements do not inherit `text-transform` values.\n * Correct `button` style inheritance in Firefox, IE 8/9/10/11, and Opera.\n * Correct `select` style inheritance in Firefox.\n */\nbutton,\nselect {\n  text-transform: none; }\n\n/**\n * 1. Avoid the WebKit bug in Android 4.0.* where (2) destroys native `audio`\n *    and `video` controls.\n * 2. Correct inability to style clickable `input` types in iOS.\n * 3. Improve usability and consistency of cursor style between image-type\n *    `input` and others.\n */\nbutton,\nhtml input[type=\"button\"],\ninput[type=\"reset\"],\ninput[type=\"submit\"] {\n  -webkit-appearance: button;\n  /* 2 */\n  cursor: pointer;\n  /* 3 */ }\n\n/**\n * Re-set default cursor for disabled elements.\n */\nbutton[disabled],\nhtml input[disabled] {\n  cursor: default; }\n\n/**\n * Remove inner padding and border in Firefox 4+.\n */\nbutton::-moz-focus-inner,\ninput::-moz-focus-inner {\n  border: 0;\n  padding: 0;\n  outline: none; }\n\n/**\n * Address Firefox 4+ setting `line-height` on `input` using `!important` in\n * the UA stylesheet.\n */\ninput {\n  line-height: normal; }\n\n/**\n * It's recommended that you don't attempt to style these elements.\n * Firefox's implementation doesn't respect box-sizing, padding, or width.\n *\n * 1. Address box sizing set to `content-box` in IE 8/9/10.\n * 2. Remove excess padding in IE 8/9/10.\n */\ninput[type=\"checkbox\"],\ninput[type=\"radio\"] {\n  box-sizing: border-box;\n  /* 1 */\n  padding: 0;\n  /* 2 */ }\n\n/**\n * Fix the cursor style for Chrome's increment/decrement buttons. For certain\n * `font-size` values of the `input`, it causes the cursor style of the\n * decrement button to change from `default` to `text`.\n */\ninput[type=\"number\"]::-webkit-inner-spin-button,\ninput[type=\"number\"]::-webkit-outer-spin-button {\n  height: auto; }\n\n/**\n * 1. Address `appearance` set to `searchfield` in Safari and Chrome.\n * 2. Address `box-sizing` set to `border-box` in Safari and Chrome\n *    (include `-moz` to future-proof).\n */\ninput[type=\"search\"] {\n  -webkit-appearance: textfield;\n  /* 1 */\n  /* 2 */\n  box-sizing: border-box; }\n\n/**\n * Remove inner padding and search cancel button in Safari and Chrome on OS X.\n * Safari (but not Chrome) clips the cancel button when the search input has\n * padding (and `textfield` appearance).\n */\ninput[type=\"search\"]::-webkit-search-cancel-button,\ninput[type=\"search\"]::-webkit-search-decoration {\n  -webkit-appearance: none; }\n\n/**\n * Define consistent border, margin, and padding.\n */\nfieldset {\n  margin: 0;\n  padding: 0;\n  border: 0; }\n\n/**\n * 1. Correct `color` not being inherited in IE 8/9/10/11.\n * 2. Remove padding so people aren't caught out if they zero out fieldsets.\n */\nlegend {\n  border: 0;\n  /* 1 */\n  padding: 0;\n  /* 2 */ }\n\n/**\n * Remove default vertical scrollbar in IE 8/9/10/11.\n */\ntextarea {\n  overflow: auto; }\n\n/**\n * Don't inherit the `font-weight` (applied by a rule above).\n * NOTE: the default cannot safely be changed in Chrome and Safari on OS X.\n */\noptgroup {\n  font-weight: bold; }\n\n/* Tables\n   ========================================================================== */\n/**\n * Remove most spacing between table cells.\n */\ntable {\n  border-collapse: collapse;\n  border-spacing: 0; }\n\ntd,\nth {\n  padding: 0; }\n\n.mixin-pseudo, .form__item input[type=\"checkbox\"] + label:before, .modal-form__item input[type=\"checkbox\"] + label:before, .doctor-form__item input[type=\"checkbox\"] + label:before, .info-clinic__item input[type=\"checkbox\"] + label:before, .appointment-form__item input[type=\"checkbox\"] + label:before, .form__item input[type=\"radio\"] + label:before, .modal-form__item input[type=\"radio\"] + label:before, .doctor-form__item input[type=\"radio\"] + label:before, .info-clinic__item input[type=\"radio\"] + label:before, .appointment-form__item input[type=\"radio\"] + label:before, .form__item input[type=\"checkbox\"]:checked + label:after, .modal-form__item input[type=\"checkbox\"]:checked + label:after, .doctor-form__item input[type=\"checkbox\"]:checked + label:after, .info-clinic__item input[type=\"checkbox\"]:checked + label:after, .appointment-form__item input[type=\"checkbox\"]:checked + label:after, .form__item input[type=\"radio\"]:checked + label:after, .modal-form__item input[type=\"radio\"]:checked + label:after, .doctor-form__item input[type=\"radio\"]:checked + label:after, .info-clinic__item input[type=\"radio\"]:checked + label:after, .appointment-form__item input[type=\"radio\"]:checked + label:after, .calendar-legend span:after, .schedule:before, .schedule-block-left:before, .schedule-block-left:after {\n  content: \"\";\n  display: block;\n  position: absolute; }\n\n.mixin-inline-block, .cancel, .form__item input[type=\"checkbox\"] + label, .modal-form__item input[type=\"checkbox\"] + label, .doctor-form__item input[type=\"checkbox\"] + label, .info-clinic__item input[type=\"checkbox\"] + label, .appointment-form__item input[type=\"checkbox\"] + label, .form__item input[type=\"radio\"] + label, .modal-form__item input[type=\"radio\"] + label, .doctor-form__item input[type=\"radio\"] + label, .info-clinic__item input[type=\"radio\"] + label, .appointment-form__item input[type=\"radio\"] + label {\n  display: inline-block;\n  vertical-align: baseline; }\n\nbody {\n  position: relative;\n  background-color: white;\n  background-image: url(" + __webpack_require__(372) + "); }\n\n* {\n  font-family: \"Korolev\", Tahoma, Arial, sans-serif; }\n\n.container {\n  margin: 30px auto;\n  width: 900px;\n  -webkit-flex-grow: 1;\n  -webkit-box-flex: 1;\n  -moz-flex-grow: 1;\n  -ms-flex-positive: 1;\n  flex-grow: 1; }\n\n.main, .modal-info-clinic {\n  padding: 20px 25px;\n  background: #D1ECEE; }\n  .main-header {\n    margin-bottom: 10px; }\n    .main-header .select-search {\n      background: #FFF;\n      box-shadow: 0 0 0 1px #2BB673;\n      padding: 15px 10px; }\n      .main-header .select-search .Select {\n        min-width: 110px;\n        line-height: 1.5;\n        margin-right: 10px; }\n        .main-header .select-search .Select:first-child, .main-header .select-search .Select:nth-child(2) {\n          -webkit-flex-grow: 1;\n          -webkit-box-flex: 1;\n          -moz-flex-grow: 1;\n          -ms-flex-positive: 1;\n          flex-grow: 1; }\n        .main-header .select-search .Select:last-child {\n          margin-right: 0; }\n          .main-header .select-search .Select:last-child .Select-menu-outer {\n            width: 100%; }\n        .main-header .select-search .Select-control {\n          box-shadow: 0 1px 0 0 #D1ECEE; }\n          .main-header .select-search .Select-control:hover {\n            box-shadow: 0 1px 0 0 #2BB673; }\n        .main-header .select-search .Select-placeholder, .main-header .select-search .Select-value {\n          max-width: 140px;\n          overflow: hidden;\n          text-overflow: ellipsis;\n          white-space: nowrap; }\n        .main-header .select-search .Select-arrow-zone {\n          padding-top: 2px; }\n        .main-header .select-search .Select-clear-zone:before {\n          top: 0; }\n        .main-header .select-search .Select-menu-outer {\n          width: 150%; }\n\n.brd, .main, .modal-info-clinic, input[type=\"password\"],\ninput[type=\"text\"],\ntextarea, form .Select, .chosen-specs__item, .page-nav__item, .stats__graph, .info-clinic__map {\n  box-shadow: inset 0 0 0 1px #2BB673; }\n  .brd-top, .modal-form-auth-block, .doctor-form, .doctor {\n    box-shadow: inset 0 1px 0 0 #2BB673; }\n  .brd-bottom, .modal-form fieldset:first-of-type, .modal-form-list__item span, .vacation .schedule-block-time__line div, .stats, .schedule-block-time__line div:not(:first-child), .info-clinic-general-block {\n    box-shadow: inset 0 -1px 0 0 #2BB673; }\n  .brd-left {\n    box-shadow: inset 1px 0 0 0 #2BB673; }\n  .brd-right {\n    box-shadow: inset -1px 0 0 0 #2BB673; }\n\n.brd-cyan {\n  box-shadow: inset 0 0 0 1px #D1ECEE; }\n  .brd-cyan-top {\n    box-shadow: inset 0 1px 0 0 #D1ECEE; }\n  .brd-cyan-bottom {\n    box-shadow: inset 0 -1px 0 0 #D1ECEE; }\n  .brd-cyan-left {\n    box-shadow: inset 1px 0 0 0 #D1ECEE; }\n  .brd-cyan-right {\n    box-shadow: inset -1px 0 0 0 #D1ECEE; }\n\n.text-darkgreen {\n  color: #006737; }\n\n.text-green {\n  color: #2BB673; }\n\n.bg-lightgreen {\n  background-color: #C6E5CF; }\n\n.smooth-hover, input[type=\"password\"],\ninput[type=\"text\"],\ntextarea, .Select-clear-zone:before, form .Select, form .Select-input > input, .header-nav__promo, .chosen-specs__item {\n  transition: all 0.5s ease; }\n\n.add-edit {\n  display: block;\n  font-weight: 500;\n  font-size: 24px;\n  color: #FFF;\n  background: #2BB673;\n  line-height: 40px;\n  text-align: center;\n  text-transform: uppercase;\n  text-decoration: none; }\n  .add-edit:hover {\n    background: #006737; }\n  .add-edit:active {\n    background: #acdde0; }\n\n.add-new-line, .schedule-block__btn {\n  font-weight: 300;\n  font-size: 14px;\n  color: #2BB673;\n  text-align: center; }\n  .add-new-line:hover, .schedule-block__btn:hover {\n    color: #006737; }\n  .add-new-line:active, .schedule-block__btn:active {\n    color: #acdde0; }\n  .add-new-line i:hover, .schedule-block__btn i:hover {\n    color: #EE1D24; }\n  .add-new-line i:active, .schedule-block__btn i:active {\n    color: #acdde0; }\n\n.cancel {\n  margin-bottom: 10px;\n  padding: 5px 10px;\n  border-radius: 3px;\n  background: #EE1D24;\n  font-weight: 500;\n  font-size: 16px;\n  color: #FFF;\n  text-decoration: none; }\n  .cancel i {\n    margin-right: 3px; }\n  .cancel:hover, .cancel:active {\n    background: #c90f15; }\n\n.break {\n  height: 0;\n  clear: both; }\n\n.invisible, input[type=\"checkbox\"],\ninput[type=\"radio\"] {\n  display: none; }\n\n.disabled {\n  opacity: 0.5; }\n  .disabled * {\n    cursor: default; }\n  .disabled a {\n    visibility: hidden; }\n\n.edit, .upload-image input[type=\"file\"] + label {\n  font-weight: 300;\n  font-size: 14px;\n  color: #2BB673;\n  cursor: pointer; }\n  .edit:hover, .upload-image input[type=\"file\"] + label:hover {\n    color: #006737; }\n  .edit:active, .upload-image input[type=\"file\"] + label:active {\n    color: #acdde0; }\n  .edit i, .upload-image input[type=\"file\"] + label i {\n    margin-right: 2px; }\n  .edit--cancel {\n    color: #EE1D24; }\n    .edit--cancel:hover {\n      color: #c90f15; }\n    .edit--cancel:active {\n      color: #acdde0; }\n\n.logo {\n  display: block;\n  width: 95px;\n  height: 21px;\n  background: url(" + __webpack_require__(373) + ") no-repeat center center; }\n\n.logo-admin {\n  display: block;\n  margin-left: auto;\n  margin-bottom: 10px;\n  width: 95px;\n  height: 21px;\n  background: url(" + __webpack_require__(374) + ") no-repeat center center; }\n\n.form, .modal-form, .doctor-form, .appointment-form {\n  padding: 10px 0; }\n  .form__item, .modal-form__item, .doctor-form__item, .info-clinic__item, .appointment-form__item {\n    line-height: 33px;\n    margin-bottom: 10px; }\n    .form__item label, .modal-form__item label, .doctor-form__item label, .info-clinic__item label, .appointment-form__item label {\n      min-width: 20%;\n      font-weight: 500;\n      font-size: 16px;\n      color: #006737; }\n    .form__item input[type=\"text\"], .modal-form__item input[type=\"text\"], .doctor-form__item input[type=\"text\"], .info-clinic__item input[type=\"text\"], .appointment-form__item input[type=\"text\"], .form__item input[type=\"password\"], .modal-form__item input[type=\"password\"], .doctor-form__item input[type=\"password\"], .info-clinic__item input[type=\"password\"], .appointment-form__item input[type=\"password\"] {\n      width: 315px;\n      max-height: 33px; }\n    .form__item textarea, .modal-form__item textarea, .doctor-form__item textarea, .info-clinic__item textarea, .appointment-form__item textarea {\n      -webkit-flex-grow: 1;\n      -webkit-box-flex: 1;\n      -moz-flex-grow: 1;\n      -ms-flex-positive: 1;\n      flex-grow: 1;\n      width: 100%;\n      min-height: 100px; }\n    .form__item sup, .modal-form__item sup, .doctor-form__item sup, .info-clinic__item sup, .appointment-form__item sup {\n      top: -5px;\n      color: #EE1D24; }\n    .form__item input[type=\"checkbox\"] + label, .modal-form__item input[type=\"checkbox\"] + label, .doctor-form__item input[type=\"checkbox\"] + label, .info-clinic__item input[type=\"checkbox\"] + label, .appointment-form__item input[type=\"checkbox\"] + label, .form__item input[type=\"radio\"] + label, .modal-form__item input[type=\"radio\"] + label, .doctor-form__item input[type=\"radio\"] + label, .info-clinic__item input[type=\"radio\"] + label, .appointment-form__item input[type=\"radio\"] + label {\n      position: relative;\n      padding-right: 25px;\n      cursor: pointer; }\n      .form__item input[type=\"checkbox\"] + label:before, .modal-form__item input[type=\"checkbox\"] + label:before, .doctor-form__item input[type=\"checkbox\"] + label:before, .info-clinic__item input[type=\"checkbox\"] + label:before, .appointment-form__item input[type=\"checkbox\"] + label:before, .form__item input[type=\"radio\"] + label:before, .modal-form__item input[type=\"radio\"] + label:before, .doctor-form__item input[type=\"radio\"] + label:before, .info-clinic__item input[type=\"radio\"] + label:before, .appointment-form__item input[type=\"radio\"] + label:before {\n        top: 9px;\n        right: 0;\n        width: 15px;\n        height: 15px;\n        box-shadow: inset 0 0 0 1px #2BB673; }\n    .form__item input[type=\"checkbox\"]:checked + label:after, .modal-form__item input[type=\"checkbox\"]:checked + label:after, .doctor-form__item input[type=\"checkbox\"]:checked + label:after, .info-clinic__item input[type=\"checkbox\"]:checked + label:after, .appointment-form__item input[type=\"checkbox\"]:checked + label:after, .form__item input[type=\"radio\"]:checked + label:after, .modal-form__item input[type=\"radio\"]:checked + label:after, .doctor-form__item input[type=\"radio\"]:checked + label:after, .info-clinic__item input[type=\"radio\"]:checked + label:after, .appointment-form__item input[type=\"radio\"]:checked + label:after {\n      top: 13px;\n      right: 4px;\n      width: 7px;\n      height: 7px;\n      background: #2BB673; }\n    .form__item input[type=\"radio\"] + label:before, .modal-form__item input[type=\"radio\"] + label:before, .doctor-form__item input[type=\"radio\"] + label:before, .info-clinic__item input[type=\"radio\"] + label:before, .appointment-form__item input[type=\"radio\"] + label:before {\n      border-radius: 50%; }\n    .form__item input[type=\"radio\"]:checked + label:after, .modal-form__item input[type=\"radio\"]:checked + label:after, .doctor-form__item input[type=\"radio\"]:checked + label:after, .info-clinic__item input[type=\"radio\"]:checked + label:after, .appointment-form__item input[type=\"radio\"]:checked + label:after {\n      border-radius: 50%; }\n    .form__item .tip:hover, .modal-form__item .tip:hover, .doctor-form__item .tip:hover, .info-clinic__item .tip:hover, .appointment-form__item .tip:hover {\n      outline: none; }\n      .form__item .tip:hover i, .modal-form__item .tip:hover i, .doctor-form__item .tip:hover i, .info-clinic__item .tip:hover i, .appointment-form__item .tip:hover i {\n        color: #2BB673; }\n      .form__item .tip:hover .tip__text, .modal-form__item .tip:hover .tip__text, .doctor-form__item .tip:hover .tip__text, .info-clinic__item .tip:hover .tip__text, .appointment-form__item .tip:hover .tip__text {\n        display: block; }\n\n.invalid-input input[type=\"text\"], .invalid-input input[type=\"password\"], .invalid-input .Select {\n  color: #EE1D24;\n  box-shadow: inset 0 0 0 1px #EE1D24; }\n  .invalid-input input[type=\"text\"]:hover, .invalid-input input[type=\"password\"]:hover, .invalid-input .Select:hover {\n    color: #EE1D24; }\n  .invalid-input input[type=\"text\"]:active, .invalid-input input[type=\"password\"]:active, .invalid-input .Select:active {\n    color: #acdde0; }\n  .invalid-input input[type=\"text\"]:hover, .invalid-input input[type=\"password\"]:hover, .invalid-input .Select:hover {\n    box-shadow: inset 0 0 0 2px #EE1D24; }\n  .invalid-input input[type=\"text\"]:focus, .invalid-input input[type=\"password\"]:focus, .invalid-input .Select:focus {\n    color: #EE1D24;\n    box-shadow: inset 0 0 0 2px #EE1D24; }\n\n.invalid-input .Select input {\n  box-shadow: inset 0 1px 0 0 #EE1D24, inset 0 -1px 0 0 #EE1D24; }\n\n.invalid-input .Select:hover .Select-input > input {\n  box-shadow: inset 0 2px 0 0 #EE1D24, inset 0 -2px 0 0 #EE1D24; }\n\n.invalid-input.calendar {\n  box-shadow: inset 0 0 0 1px #EE1D24; }\n\n.upload-image i {\n  margin-right: 2px; }\n\n.upload-image input[type=\"file\"] {\n  display: none; }\n\n.upload-image label {\n  text-decoration: underline;\n  margin-right: 65px; }\n\n.upload-image__file-name {\n  font-weight: 300;\n  font-size: 14px;\n  color: #2BB673;\n  cursor: default; }\n\n.tip {\n  position: relative; }\n  .tip i {\n    position: relative;\n    z-index: 110;\n    color: #D1ECEE;\n    cursor: pointer;\n    margin-left: 5px; }\n    .tip i:hover {\n      color: #2BB673; }\n  .tip__text {\n    display: none;\n    position: absolute;\n    z-index: 100;\n    width: 250px;\n    padding: 20px 12px 15px;\n    top: 0;\n    left: 0;\n    background: #D1ECEE;\n    border-radius: 5px;\n    line-height: 1.5;\n    font-weight: 300;\n    font-size: 13px;\n    color: #6D6E71; }\n  .tip:focus {\n    outline: none; }\n    .tip:focus i {\n      color: #2BB673; }\n    .tip:focus .tip__text {\n      display: block; }\n\n.full-width input,\n.full-width textarea {\n  -webkit-flex-grow: 1;\n  -webkit-box-flex: 1;\n  -moz-flex-grow: 1;\n  -ms-flex-positive: 1;\n  flex-grow: 1;\n  width: 100%; }\n\n.header-form {\n  font-weight: 500;\n  font-size: 20px;\n  color: #A6A9AB;\n  text-transform: uppercase;\n  margin-bottom: 10px; }\n  .header-form--lower {\n    text-transform: lowercase; }\n\n.terms {\n  position: absolute;\n  bottom: 0;\n  font-weight: 300;\n  font-size: 12px;\n  color: #006737;\n  font-style: italic; }\n  .terms:hover {\n    color: #2BB673; }\n  .terms:active {\n    color: #acdde0; }\n\n#footer-container {\n  width: 100%;\n  color: white; }\n  #footer-container .logo {\n    display: block;\n    width: 95px;\n    height: 21px;\n    margin: 20px auto; }\n  #footer-container > div {\n    background-color: #D1ECEE;\n    height: 30px;\n    line-height: 30px; }\n    #footer-container > div.links {\n      font-weight: 300;\n      font-size: 12px;\n      color: #2BB673;\n      text-align: center; }\n      #footer-container > div.links a {\n        font-weight: 300;\n        font-size: 12px;\n        color: #2BB673;\n        text-decoration: none;\n        margin: 0 10px; }\n    #footer-container > div.socials {\n      text-align: center; }\n      #footer-container > div.socials a {\n        margin: 0 10px; }\n    #footer-container > div.copyright {\n      font-weight: 300;\n      font-size: 12px;\n      color: #FFF;\n      text-align: center; }\n\n#search {\n  width: 100%;\n  height: 230px;\n  background-image: url(" + __webpack_require__(372) + "); }\n  #search #search-container {\n    width: 850px;\n    height: 100%;\n    margin-left: auto;\n    margin-right: auto;\n    position: relative;\n    padding-top: 1px; }\n    #search #search-container .promocoes {\n      width: 120px;\n      height: 25px;\n      line-height: 25px;\n      text-align: center;\n      font: 700 20px \"Korolev\", Tahoma, Arial, sans-serif;\n      text-transform: uppercase;\n      text-decoration: none;\n      color: white;\n      background-color: #EE1D24;\n      display: block;\n      position: absolute;\n      top: 0;\n      right: 0; }\n    #search #search-container .buttons a {\n      display: block;\n      height: 30px;\n      font: 300 12px \"Korolev\", Tahoma, Arial, sans-serif;\n      text-decoration: none;\n      line-height: 30px;\n      text-align: center;\n      cursor: default; }\n    #search #search-container .buttons a.first {\n      width: 94px;\n      background: url(" + __webpack_require__(375) + ");\n      color: #2BB673; }\n      #search #search-container .buttons a.first.current {\n        background: url(" + __webpack_require__(376) + ");\n        color: white;\n        cursor: pointer; }\n    #search #search-container .buttons a.other {\n      width: 111px;\n      background: url(" + __webpack_require__(377) + ");\n      color: #2BB673;\n      margin-left: -21px; }\n      #search #search-container .buttons a.other.current {\n        background: url(" + __webpack_require__(378) + ");\n        color: white;\n        cursor: pointer; }\n    #search #search-container .buttons span {\n      font: 700 17px \"Korolev\", Tahoma, Arial, sans-serif;\n      color: #006737;\n      line-height: 30px;\n      margin: 0 20px; }\n    #search #search-container .buttons img {\n      margin-right: 3px;\n      margin-top: 12px;\n      width: 7px;\n      height: 8px; }\n    #search #search-container #search-bar {\n      height: 50px;\n      border: 1px solid #2BB673;\n      background-color: white; }\n      #search #search-container #search-bar .specs {\n        width: 345px;\n        margin-top: 18px;\n        margin-left: 10px; }\n      #search #search-container #search-bar .location {\n        width: 345px;\n        margin-top: 18px;\n        margin-left: 10px; }\n      #search #search-container #search-bar .pesquisar {\n        font-weight: 500;\n        font-size: 14px;\n        color: #2BB673;\n        height: 28px;\n        padding-right: 35px;\n        line-height: 28px;\n        text-transform: uppercase;\n        border: 0;\n        /*background: none;*/\n        background: url(" + __webpack_require__(379) + ") no-repeat right center;\n        margin-top: 11px; }\n\n.rating-stars {\n  width: 400px; }\n  .rating-stars > input {\n    display: none; }\n  .rating-stars > label {\n    display: block;\n    width: 38px;\n    height: 38px;\n    background-image: none;\n    background: url(" + __webpack_require__(380) + ") no-repeat center center !important;\n    cursor: pointer; }\n  .rating-stars > input:checked ~ label {\n    background-image: url(" + __webpack_require__(381) + ") !important; }\n  .rating-stars > input:checked + label {\n    background-image: url(" + __webpack_require__(380) + ") !important; }\n\nbutton {\n  cursor: pointer; }\n\ninput,\ntextarea {\n  display: block; }\n\ninput[type=\"password\"],\ninput[type=\"text\"],\ntextarea {\n  background: #FFF;\n  border: 0;\n  font-weight: 300;\n  font-size: 13px;\n  color: #6D6E71; }\n  input[type=\"password\"]:hover,\n  input[type=\"text\"]:hover,\n  textarea:hover {\n    box-shadow: inset 0 0 0 2px #2BB673; }\n  input[type=\"password\"]:focus,\n  input[type=\"text\"]:focus,\n  textarea:focus {\n    box-shadow: inset 0 0 0 2px #2BB673; }\n\ninput[type=\"password\"],\ninput[type=\"text\"] {\n  line-height: 33px;\n  text-align: center; }\n\ntextarea {\n  resize: vertical;\n  margin: 0;\n  padding: 10px;\n  line-height: 1.5; }\n\nimg.photo_circular {\n  width: 130px;\n  height: 130px;\n  border-radius: 50%;\n  border: 1px solid #006737; }\n\nimg.photo_small {\n  width: 70px;\n  height: 70px; }\n\n.Select {\n  position: relative;\n  background: #FFF;\n  font-weight: 600;\n  font-size: 13px;\n  color: #2BB673;\n  cursor: pointer; }\n  .Select-control {\n    position: relative; }\n  .Select > .Select-control .Select-value, .Select-placeholder {\n    position: absolute;\n    bottom: 0;\n    left: 0;\n    right: 0; }\n  .Select-placeholder {\n    color: #939598; }\n  .Select-input {\n    width: 100%;\n    outline: none; }\n    .Select-input > input {\n      border: 0;\n      box-shadow: none; }\n  .Select-arrow-zone, .Select-clear-zone {\n    position: relative;\n    text-align: center; }\n  .Select-clear-zone {\n    width: 15px; }\n    .Select-clear-zone:hover:before {\n      color: #EE1D24; }\n    .Select-clear-zone:before {\n      font-family: \"FontAwesome\";\n      content: \"\\F00D\";\n      display: block;\n      position: absolute;\n      font-weight: 300;\n      font-size: 12px;\n      line-height: 1;\n      color: #939598;\n      top: 10px;\n      left: 0; }\n  .Select-clear {\n    display: none; }\n  .Select-arrow {\n    display: block;\n    width: 0;\n    height: 0;\n    border-top: 8px solid #2BB673;\n    border-left: 4px solid transparent;\n    border-right: 4px solid transparent; }\n  .Select-menu-outer {\n    position: absolute;\n    margin-top: -1px;\n    top: 100%;\n    width: 100%;\n    z-index: 100;\n    border: 1px solid #2BB673;\n    border-top: 1px solid #D1ECEE;\n    background: #FFF; }\n  .Select-menu {\n    max-height: 300px;\n    overflow-y: auto; }\n  .Select-noresults, .Select-option, form .Select-search-prompt {\n    color: #6D6E71;\n    line-height: 33px;\n    padding-left: 10px; }\n  .Select-option, form .Select-search-prompt {\n    cursor: pointer; }\n    .Select-option.is-selected, form .is-selected.Select-search-prompt {\n      color: #2BB673; }\n    .Select-option.is-focused, form .is-focused.Select-search-prompt {\n      background-color: #2BB673;\n      color: #FFF; }\n  .Select-noresults {\n    color: #adafb1;\n    cursor: default; }\n\n.has-value.is-pseudo-focused .Select-input {\n  opacity: 0; }\n\nform .Select {\n  min-width: 315px;\n  height: 33px;\n  line-height: 33px;\n  padding: 0 10px; }\n  form .Select-placeholder {\n    font-weight: 300;\n    font-size: 13px;\n    color: #6D6E71; }\n  form .Select-input > input {\n    line-height: inherit;\n    box-shadow: inset 0 1px 0 0 #2BB673, inset 0 -1px 0 0 #2BB673; }\n  form .Select-arrow-zone {\n    padding-top: 12.5px; }\n  form .Select-menu-outer {\n    left: 0;\n    margin-top: -2px; }\n  form .Select:hover {\n    box-shadow: inset 0 0 0 2px #2BB673; }\n    form .Select:hover .Select-input > input {\n      box-shadow: inset 0 2px 0 0 #2BB673, inset 0 -2px 0 0 #2BB673; }\n\n.shadow-layer {\n  position: fixed;\n  z-index: 99999;\n  top: 0;\n  width: 100%;\n  height: 100%;\n  background: rgba(255, 255, 255, 0.8); }\n  .shadow-layer i {\n    margin: 30% 50%;\n    color: #2BB673;\n    font-size: 100px; }\n\n.alert {\n  position: fixed;\n  top: 0;\n  width: 100%;\n  height: 100%;\n  background: rgba(0, 0, 0, 0.4);\n  z-index: 100; }\n  .alert > * {\n    position: relative;\n    top: 50%;\n    width: 30%;\n    padding: 20px 10px;\n    margin: 0 auto;\n    font-weight: 500;\n    font-size: 16px;\n    color: #221E1F;\n    line-height: 1.5;\n    text-align: center;\n    background: #FFF; }\n  .alert-success {\n    box-shadow: inset 0 0 0 2px #2BB673; }\n  .alert-fail {\n    box-shadow: inset 0 0 0 2px #EE1D24; }\n  .alert__close {\n    position: absolute;\n    line-height: 1;\n    top: 5px;\n    right: 5px; }\n    .alert__close:hover {\n      color: #EE1D24; }\n    .alert__close:active {\n      color: #acdde0; }\n\n.header-nav-list {\n  -webkit-flex-grow: 1;\n  -webkit-box-flex: 1;\n  -moz-flex-grow: 1;\n  -ms-flex-positive: 1;\n  flex-grow: 1; }\n  .header-nav-list__item {\n    display: block;\n    width: 100%;\n    padding: 0 15px;\n    line-height: 40px;\n    background: #FFF;\n    box-shadow: inset -1px 0 0 0 #2BB673, inset 0 1px 0 0 #2BB673;\n    font-weight: 600;\n    font-size: 20px;\n    color: #2BB673;\n    text-decoration: none;\n    transform: skewX(30deg); }\n    .header-nav-list__item > * {\n      display: block;\n      transform: skewX(-30deg);\n      max-width: 100%;\n      overflow: hidden;\n      text-overflow: ellipsis;\n      white-space: nowrap;\n      text-overflow: clip; }\n    .header-nav-list__item:hover {\n      color: #FFF;\n      background: #006737; }\n    .header-nav-list__item:active {\n      color: #2BB673;\n      background: #D1ECEE; }\n  .header-nav-list li {\n    max-width: 130px; }\n    .header-nav-list li.active .header-nav-list__item {\n      background: #D1ECEE;\n      box-shadow: inset -1px 0 0 0 #2BB673, inset 0 1px 0 0 #2BB673, 0 1px 0 0 #D1ECEE; }\n      .header-nav-list li.active .header-nav-list__item:hover {\n        background: #006737;\n        box-shadow: inset -1px 0 0 0 #2BB673, inset 0 1px 0 0 #2BB673, 0 1px 0 0 #006737; }\n      .header-nav-list li.active .header-nav-list__item:active {\n        background: #D1ECEE;\n        box-shadow: inset -1px 0 0 0 #2BB673, inset 0 1px 0 0 #2BB673, 0 1px 0 0 #2BB673; }\n    .header-nav-list li:first-of-type {\n      padding-left: 12px;\n      background: #FFF;\n      box-shadow: inset 1px 0 0 0 #2BB673;\n      max-width: 220px; }\n      .header-nav-list li:first-of-type.active {\n        background: #D1ECEE;\n        box-shadow: inset 1px 0 0 0 #2BB673, 1px 1px 0 0 #D1ECEE; }\n      .header-nav-list li:first-of-type:hover {\n        color: #FFF;\n        background: #006737;\n        cursor: pointer;\n        box-shadow: inset 1px 0 0 0 #2BB673, 1px 1px 0 0 #006737; }\n        .header-nav-list li:first-of-type:hover .header-nav-list__item {\n          color: inherit;\n          background: inherit;\n          box-shadow: inset -1px 0 0 0 #2BB673, inset 0 1px 0 0 #2BB673, 0 1px 0 0 #006737; }\n      .header-nav-list li:first-of-type:active {\n        color: #2BB673;\n        background: #D1ECEE;\n        cursor: pointer;\n        box-shadow: inset 1px 0 0 0 #2BB673, 1px 1px 0 0 #2BB673; }\n        .header-nav-list li:first-of-type:active .header-nav-list__item {\n          color: inherit;\n          background: inherit;\n          box-shadow: inset -1px 0 0 0 #2BB673, inset 0 1px 0 0 #2BB673, 0 1px 0 0 #2BB673; }\n\n.header-nav__promo {\n  width: 120px;\n  margin-right: 20px;\n  background: #EE1D24;\n  font-weight: 600;\n  font-size: 20px;\n  color: #FFF;\n  text-align: center;\n  text-transform: uppercase;\n  text-decoration: none; }\n  .header-nav__promo:hover {\n    background: #2BB673; }\n  .header-nav__promo:active {\n    background: #D1ECEE; }\n\n.btn {\n  display: block;\n  max-width: 30%;\n  line-height: 44px;\n  padding: 0 30px;\n  background: #2BB673;\n  transform: skewX(30deg);\n  font-weight: 600;\n  font-size: 19px;\n  color: #FFF;\n  border: 0;\n  transition: all 0.5s ease; }\n  .btn > * {\n    display: block;\n    transform: skewX(-30deg);\n    max-width: 100%;\n    overflow: hidden;\n    text-overflow: ellipsis;\n    white-space: nowrap;\n    text-overflow: clip; }\n  .btn:hover {\n    background: #006737; }\n  .btn:active {\n    background: #acdde0; }\n\n.calendar {\n  width: 360px;\n  padding: 10px;\n  font-weight: 600;\n  font-size: 14px;\n  box-shadow: 0 0 0 1px #acdde0; }\n  .calendar .today {\n    box-shadow: inset 0 0 0 2px #727679; }\n  .calendar .busy, .calendar .calendar-times__time .status.busy, .calendar-times__time .calendar .status.busy {\n    background-color: #EE1D24;\n    cursor: default; }\n    .calendar .busy.today {\n      box-shadow: inset 0 0 0 2px #990c10; }\n  .calendar .chosen, .calendar .calendar-times__time .status.chosen, .calendar-times__time .calendar .status.chosen {\n    background-color: #006737; }\n    .calendar .chosen.today {\n      box-shadow: inset 0 0 0 2px #00341c; }\n  .calendar .another-month {\n    opacity: 0.5;\n    cursor: default; }\n  .calendar__title {\n    font-weight: 500;\n    font-size: 16px;\n    color: #006737;\n    text-transform: uppercase;\n    text-align: center; }\n    .calendar__title .tip {\n      text-transform: none;\n      text-align: left; }\n  .calendar-legend > span, .calendar-month, .calendar__caption {\n    color: #2BB673; }\n  .calendar-legend > span, .calendar__caption {\n    font-weight: 300;\n    font-size: 12px; }\n  .calendar-month {\n    position: relative;\n    min-width: 40%;\n    margin: 0 auto;\n    text-align: center;\n    line-height: 3;\n    cursor: pointer; }\n    .calendar-month__arrow-left, .calendar-month__arrow-right {\n      position: absolute;\n      width: 0;\n      height: 0;\n      top: 15px;\n      border-top: 6px solid transparent;\n      border-bottom: 6px solid transparent;\n      cursor: pointer; }\n    .calendar-month__arrow-left {\n      left: 0;\n      border-right: 7px solid #2BB673; }\n    .calendar-month__arrow-right {\n      right: 0;\n      border-left: 7px solid #2BB673; }\n  .calendar-week__day {\n    width: 47px;\n    height: 40px;\n    margin-bottom: 1.83333px;\n    padding-right: 5px;\n    padding-top: 21px;\n    text-align: right;\n    color: #FFF;\n    background: #A6A9AB;\n    cursor: pointer; }\n  .calendar__caption {\n    text-align: center;\n    line-height: 3; }\n  .calendar-times__time {\n    margin-bottom: 5px;\n    margin-right: 1.83333px; }\n    .calendar-times__time .status {\n      width: 47px;\n      height: 15px;\n      background: #A6A9AB; }\n    .calendar-times__time .period {\n      font-weight: 300;\n      font-size: 8px;\n      color: #221E1F;\n      line-height: 2; }\n  .calendar-legend {\n    margin-top: 10px;\n    text-align: right; }\n    .calendar-legend span {\n      margin-left: 25px;\n      position: relative;\n      padding-right: 15px; }\n    .calendar-legend__chosen {\n      color: #006737; }\n    .calendar-legend__busy {\n      color: #EE1D24; }\n    .calendar-legend__empty {\n      color: #A6A9AB; }\n    .calendar-legend span:after {\n      right: 0;\n      width: 7px;\n      height: 7px;\n      top: 5px; }\n    .calendar-legend__chosen:after {\n      background-color: #006737; }\n    .calendar-legend__busy:after {\n      background-color: #EE1D24; }\n    .calendar-legend__empty:after {\n      background-color: #A6A9AB; }\n\n.chosen-specs {\n  font-weight: 300;\n  font-size: 12px;\n  color: #2BB673;\n  -webkit-flex-grow: 1;\n  -webkit-box-flex: 1;\n  -moz-flex-grow: 1;\n  -ms-flex-positive: 1;\n  flex-grow: 1; }\n  .chosen-specs__item {\n    line-height: 33px;\n    padding-left: 8px;\n    padding-right: 15px;\n    margin-left: 10px;\n    margin-bottom: 10px;\n    cursor: pointer; }\n    .chosen-specs__item:last-child {\n      margin-right: 0; }\n    .chosen-specs__item:hover {\n      box-shadow: inset 0 0 0 1px #EE1D24;\n      color: #EE1D24; }\n      .chosen-specs__item:hover .Select-clear-zone:before {\n        color: #EE1D24; }\n    .chosen-specs__item span:not(.Select-clear-zone) {\n      padding-right: 5px; }\n    .chosen-specs__item .Select-clear-zone:before {\n      color: #2BB673;\n      top: 2px; }\n\n.modal-info-clinic {\n  margin: 0 auto;\n  background: #FFF; }\n\n.modal-form {\n  padding-top: 0;\n  position: relative; }\n  .modal-form .add-edit {\n    margin-bottom: 10px; }\n  .modal-form fieldset:first-of-type {\n    margin-bottom: 10px; }\n  .modal-form-list {\n    margin-top: -10px; }\n    .modal-form-list .modal-form__item {\n      margin-bottom: 0; }\n    .modal-form-list__item span {\n      width: 315px;\n      font-weight: 300;\n      font-size: 13px;\n      color: #6D6E71;\n      text-align: center; }\n    .modal-form-list__item:last-of-type span {\n      box-shadow: none; }\n  .modal-form__item .add-new-line, .modal-form__item .schedule-block__btn {\n    width: 60px;\n    margin-left: 10px; }\n  .modal-form__image img {\n    margin-right: 20px; }\n  .modal-form-auth-block {\n    margin-top: 15px;\n    margin-bottom: 30px;\n    padding-top: 25px; }\n\n.rdt {\n  position: relative;\n  color: #006737; }\n\n.rdtPicker {\n  display: none;\n  position: absolute;\n  width: 250px;\n  padding: 4px;\n  margin-top: 1px;\n  z-index: 99999 !important;\n  background: #fff;\n  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);\n  border: 1px solid #f9f9f9; }\n\n.rdtOpen .rdtPicker {\n  display: block; }\n\n.rdtStatic .rdtPicker {\n  box-shadow: none;\n  position: static; }\n\n.rdtPicker .rdtTimeToggle {\n  text-align: center;\n  display: none; }\n\n.rdtPicker table {\n  width: 100%;\n  margin: 0; }\n\n.rdtPicker td, .rdtPicker th {\n  text-align: center;\n  height: 28px; }\n\n.rdtPicker td {\n  cursor: pointer; }\n  .rdtPicker td.rdtDay:hover, .rdtPicker td.rdtToday:hover, .rdtPicker td.rdtHour:hover, .rdtPicker td.rdtMinute:hover, .rdtPicker td.rdtSecond:hover {\n    background: #eeeeee;\n    cursor: pointer; }\n\n.rdtPicker .rdtTimeToggle:hover {\n  background: #eeeeee;\n  cursor: pointer; }\n\n.rdtPicker td.rdtOld, .rdtPicker td.rdtNew {\n  color: #999999; }\n\n.rdtPicker td.rdtToday {\n  position: relative; }\n  .rdtPicker td.rdtToday:before {\n    content: '';\n    display: inline-block;\n    border-left: 8px solid transparent;\n    border-bottom: 8px solid #2BB673;\n    border-top-color: rgba(0, 0, 0, 0.2);\n    position: absolute;\n    bottom: 4px;\n    right: 4px; }\n\n.rdtPicker td.rdtActive {\n  background-color: #2BB673;\n  color: #fff;\n  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.25); }\n  .rdtPicker td.rdtActive:hover {\n    background-color: #2BB673;\n    color: #fff;\n    text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.25); }\n  .rdtPicker td.rdtActive.rdtToday:before {\n    border-bottom-color: #fff; }\n\n.rdtPicker td.rdtDisabled {\n  background: none;\n  color: #999999;\n  cursor: not-allowed; }\n  .rdtPicker td.rdtDisabled:hover {\n    background: none;\n    color: #999999;\n    cursor: not-allowed; }\n\n.rdtPicker td span.rdtOld {\n  color: #999999; }\n\n.rdtPicker td span.rdtDisabled {\n  background: none;\n  color: #999999;\n  cursor: not-allowed; }\n  .rdtPicker td span.rdtDisabled:hover {\n    background: none;\n    color: #999999;\n    cursor: not-allowed; }\n\n.rdtPicker th {\n  border-bottom: 1px solid #f9f9f9; }\n\n.rdtPicker .dow {\n  width: 14.2857%;\n  border-bottom: none; }\n\n.rdtPicker th.rdtSwitch {\n  width: 100px; }\n\n.rdtPicker th.rdtNext, .rdtPicker th.rdtPrev {\n  font-size: 21px;\n  vertical-align: top; }\n\n.rdtPrev span, .rdtNext span {\n  display: block; }\n\n.rdtPicker th.rdtDisabled {\n  background: none;\n  color: #999999;\n  cursor: not-allowed; }\n  .rdtPicker th.rdtDisabled:hover {\n    background: none;\n    color: #999999;\n    cursor: not-allowed; }\n\n.rdtPicker thead tr:first-child th {\n  cursor: pointer; }\n  .rdtPicker thead tr:first-child th:hover {\n    background: #eeeeee; }\n\n.rdtPicker tfoot {\n  border-top: 1px solid #f9f9f9; }\n\n.rdtPicker button {\n  border: none;\n  background: none;\n  cursor: pointer; }\n  .rdtPicker button:hover {\n    background-color: #eee; }\n\n.rdtPicker thead button {\n  width: 100%;\n  height: 100%; }\n\ntd.rdtMonth, td.rdtYear {\n  height: 50px;\n  width: 25%;\n  cursor: pointer; }\n\ntd.rdtMonth:hover, td.rdtYear:hover {\n  background: #eee; }\n\n.rdtCounters {\n  display: inline-block; }\n  .rdtCounters > div {\n    float: left; }\n\n.rdtCounter {\n  height: 100px;\n  width: 40px; }\n\n.rdtCounterSeparator {\n  line-height: 100px; }\n\n.rdtCounter .rdtBtn {\n  height: 40%;\n  line-height: 40px;\n  cursor: pointer;\n  display: block;\n  -webkit-touch-callout: none;\n  /* iOS Safari */ }\n  .rdtCounter .rdtBtn:hover {\n    background: #eee; }\n\n.rdtCounter .rdtCount {\n  height: 20%;\n  font-size: 1.2em; }\n\n.rdtMilli {\n  vertical-align: middle;\n  padding-left: 8px;\n  width: 48px; }\n  .rdtMilli input {\n    width: 100%;\n    font-size: 1.2em;\n    margin-top: 37px; }\n\n.rdtDayPart {\n  margin-top: 43px; }\n\n.vacation {\n  width: 50%;\n  padding-bottom: 10px; }\n  .vacation.schedule:before {\n    width: 95%; }\n  .vacation .schedule-block {\n    width: 100%; }\n    .vacation .schedule-block-day div:after {\n      display: none; }\n    .vacation .schedule-block__item {\n      width: 150px; }\n      .vacation .schedule-block__item input[type=\"text\"] {\n        width: inherit; }\n    .vacation .schedule-block-time__line:last-of-type div {\n      box-shadow: none; }\n  .vacation .rdtPicker {\n    width: 250px; }\n  .vacation .rdtDays {\n    width: auto; }\n\n.show-label {\n  display: block;\n  min-width: 20%;\n  width: 0;\n  margin-bottom: 10px;\n  font-weight: 500;\n  font-size: 16px;\n  color: #006737; }\n  .show-label--vacation:after, .show-label--schedule:after {\n    border-bottom: 1px dashed #006737;\n    cursor: pointer; }\n  .show-label--vacation:after {\n    content: \"Choose vacation\"; }\n  .show-label--schedule:after {\n    content: \"Mostrar h\\F3rario\"; }\n  .show-label:hover {\n    color: #2BB673; }\n\n.show-input {\n  display: none; }\n  .show-input:not(checked) ~ .schedule, .show-input:not(checked) ~ .vacation {\n    display: none; }\n  .show-input--vacation:checked ~ .show-label--vacation:after {\n    content: \"Hide vacation\"; }\n  .show-input--schedule:checked ~ .show-label--schedule:after {\n    content: \"Fechar h\\F3rario\"; }\n\n.page-nav {\n  margin-top: 75px; }\n  .page-nav__item {\n    min-width: 30px;\n    height: 30px;\n    background: #FFF;\n    font-weight: 600;\n    font-size: 14px;\n    color: #2BB673;\n    margin: 0 2.5px; }\n    .page-nav__item > * {\n      display: block;\n      width: 100%;\n      text-align: center;\n      line-height: 30px;\n      text-decoration: none; }\n    .page-nav__item--active {\n      background: #2BB673;\n      color: #FFF; }\n    .page-nav__item:hover {\n      background: #006737;\n      box-shadow: inset 0 0 0 1px #006737;\n      color: #FFF; }\n    .page-nav__item:active {\n      background: none;\n      box-shadow: inset 0 0 0 1px #acdde0;\n      color: #acdde0; }\n    .page-nav__item--skip {\n      font-size: 20px;\n      box-shadow: none;\n      background: none; }\n      .page-nav__item--skip:hover, .page-nav__item--skip:active {\n        box-shadow: none;\n        background: none;\n        color: #2BB673; }\n  .page-nav__switch-page {\n    margin: 0 5px;\n    font-weight: 300;\n    font-size: 12px;\n    color: #2BB673; }\n    .page-nav__switch-page:hover {\n      color: #006737; }\n    .page-nav__switch-page:active {\n      color: #acdde0; }\n    .page-nav__switch-page > a {\n      text-decoration: none; }\n      .page-nav__switch-page > a i {\n        font-weight: 600;\n        font-size: 14px; }\n      .page-nav__switch-page > a span {\n        text-decoration: underline; }\n    .page-nav__switch-page--prev-next {\n      font-size: 14px; }\n      .page-nav__switch-page--prev-next i {\n        font-size: 16px; }\n\n#div_marcar_consulta {\n  background: white;\n  width: 850px;\n  margin: 30px auto; }\n  #div_marcar_consulta > div {\n    margin: 20px; }\n    #div_marcar_consulta > div h2 {\n      color: #A6A9AB;\n      font: 500 18px \"Korolev\", Tahoma, Arial, sans-serif; }\n      #div_marcar_consulta > div h2 b {\n        font: 900 18px \"Korolev\", Tahoma, Arial, sans-serif;\n        text-transform: uppercase; }\n  #div_marcar_consulta h3 {\n    color: #A6A9AB;\n    font: 300 14px \"Korolev\", Tahoma, Arial, sans-serif; }\n    #div_marcar_consulta h3 b {\n      color: #006737;\n      font-weight: 600; }\n  #div_marcar_consulta .header div {\n    width: 150px; }\n  #div_marcar_consulta .header .comment {\n    color: #006737;\n    font: 400 italic 9px \"Korolev\", Tahoma, Arial, sans-serif; }\n  #div_marcar_consulta .header .title {\n    color: #2BB673;\n    font: 900 20px \"Korolev\", Tahoma, Arial, sans-serif; }\n  #div_marcar_consulta .identificacao, #div_marcar_consulta .pedido {\n    border-bottom: 1px solid #D1ECEE;\n    padding-bottom: 15px; }\n    #div_marcar_consulta .identificacao .container .column1 > div, #div_marcar_consulta .identificacao .container .column2 > div, #div_marcar_consulta .pedido .container .column1 > div, #div_marcar_consulta .pedido .container .column2 > div {\n      margin-top: 5px; }\n      #div_marcar_consulta .identificacao .container .column1 > div label, #div_marcar_consulta .identificacao .container .column2 > div label, #div_marcar_consulta .pedido .container .column1 > div label, #div_marcar_consulta .pedido .container .column2 > div label {\n        color: #2BB673;\n        font: 400 12px \"Korolev\", Tahoma, Arial, sans-serif; }\n    #div_marcar_consulta .identificacao .container .column1, #div_marcar_consulta .pedido .container .column1 {\n      width: 465px;\n      padding-right: 10px; }\n      #div_marcar_consulta .identificacao .container .column1 > div > div, #div_marcar_consulta .pedido .container .column1 > div > div {\n        width: 302px;\n        margin: 0;\n        padding: 0;\n        color: #2BB673;\n        font: 400 12px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_marcar_consulta .identificacao .container .column1 > div > div .clinica, #div_marcar_consulta .pedido .container .column1 > div > div .clinica {\n          width: 100%; }\n          #div_marcar_consulta .identificacao .container .column1 > div > div .clinica .sb-current, #div_marcar_consulta .pedido .container .column1 > div > div .clinica .sb-current {\n            height: 30px; }\n          #div_marcar_consulta .identificacao .container .column1 > div > div .clinica .sb-items, #div_marcar_consulta .pedido .container .column1 > div > div .clinica .sb-items {\n            position: absolute;\n            width: calc(100% - 12px); }\n      #div_marcar_consulta .identificacao .container .column1 > div .especialidade, #div_marcar_consulta .pedido .container .column1 > div .especialidade {\n        color: #006737;\n        font: 500 23px \"Korolev\", Tahoma, Arial, sans-serif; }\n      #div_marcar_consulta .identificacao .container .column1 > div .price, #div_marcar_consulta .pedido .container .column1 > div .price {\n        color: #A6A9AB;\n        font: 500 23px \"Korolev\", Tahoma, Arial, sans-serif; }\n      #div_marcar_consulta .identificacao .container .column1 > div input, #div_marcar_consulta .pedido .container .column1 > div input {\n        width: 300px; }\n      #div_marcar_consulta .identificacao .container .column1 > div textarea, #div_marcar_consulta .pedido .container .column1 > div textarea {\n        padding: 1px;\n        width: 300px;\n        height: 60px; }\n      #div_marcar_consulta .identificacao .container .column1 > div input[type=\"checkbox\"] + label, #div_marcar_consulta .pedido .container .column1 > div input[type=\"checkbox\"] + label {\n        background: url(" + __webpack_require__(382) + ") no-repeat left center;\n        padding-left: 15px; }\n      #div_marcar_consulta .identificacao .container .column1 > div input[type=\"checkbox\"]:checked + label, #div_marcar_consulta .pedido .container .column1 > div input[type=\"checkbox\"]:checked + label {\n        background: url(" + __webpack_require__(383) + ") no-repeat left center; }\n    #div_marcar_consulta .identificacao .container .column2, #div_marcar_consulta .pedido .container .column2 {\n      -webkit-flex-grow: 1;\n      -webkit-box-flex: 1;\n      -moz-flex-grow: 1;\n      -ms-flex-positive: 1;\n      flex-grow: 1;\n      -webkit-flex-shrink: 1;\n      -webkit-box-flex: 1;\n      -moz-flex-shrink: 1;\n      -ms-flex-negative: 1;\n      flex-shrink: 1;\n      -webkit-flex-basis: auto;\n      -moz-flex-basis: auto;\n      -ms-flex-preferred-size: auto;\n      flex-basis: auto; }\n      #div_marcar_consulta .identificacao .container .column2 > div > div, #div_marcar_consulta .pedido .container .column2 > div > div {\n        width: 204px;\n        box-sizing: content-box;\n        margin: 0;\n        color: #2BB673;\n        font: 400 12px \"Korolev\", Tahoma, Arial, sans-serif; }\n      #div_marcar_consulta .identificacao .container .column2 > div input, #div_marcar_consulta .pedido .container .column2 > div input {\n        width: 200px; }\n      #div_marcar_consulta .identificacao .container .column2 > div input[name=\"day\"], #div_marcar_consulta .identificacao .container .column2 > div input[name=\"month\"], #div_marcar_consulta .pedido .container .column2 > div input[name=\"day\"], #div_marcar_consulta .pedido .container .column2 > div input[name=\"month\"] {\n        width: 48px; }\n      #div_marcar_consulta .identificacao .container .column2 > div input[name=\"year\"], #div_marcar_consulta .pedido .container .column2 > div input[name=\"year\"] {\n        width: 78px; }\n    #div_marcar_consulta .identificacao .clinica-container, #div_marcar_consulta .pedido .clinica-container {\n      color: #2BB673;\n      font: 400 12px \"Korolev\", Tahoma, Arial, sans-serif;\n      height: 70px; }\n      #div_marcar_consulta .identificacao .clinica-container .row > div input[type=\"checkbox\"] + label, #div_marcar_consulta .pedido .clinica-container .row > div input[type=\"checkbox\"] + label {\n        background-position: left center;\n        padding-left: 15px; }\n      #div_marcar_consulta .identificacao .clinica-container .row > div input[type=\"radio\"] + label, #div_marcar_consulta .pedido .clinica-container .row > div input[type=\"radio\"] + label {\n        background-position: left center;\n        padding-left: 15px; }\n      #div_marcar_consulta .identificacao .clinica-container .row > div:nth-child(even), #div_marcar_consulta .pedido .clinica-container .row > div:nth-child(even) {\n        text-align: right; }\n  #div_marcar_consulta .confirmacao {\n    -webkit-flex-grow: 1;\n    -webkit-box-flex: 1;\n    -moz-flex-grow: 1;\n    -ms-flex-positive: 1;\n    flex-grow: 1;\n    -webkit-flex-shrink: 1;\n    -webkit-box-flex: 1;\n    -moz-flex-shrink: 1;\n    -ms-flex-negative: 1;\n    flex-shrink: 1;\n    -webkit-flex-basis: auto;\n    -moz-flex-basis: auto;\n    -ms-flex-preferred-size: auto;\n    flex-basis: auto; }\n    #div_marcar_consulta .confirmacao .person {\n      background-color: #D1ECEE;\n      margin: 10px -20px;\n      padding: 5px 20px; }\n      #div_marcar_consulta .confirmacao .person img {\n        width: 113px;\n        height: 113px; }\n      #div_marcar_consulta .confirmacao .person > div {\n        width: 150px;\n        margin-left: 30px; }\n        #div_marcar_consulta .confirmacao .person > div > div {\n          margin: 5px 0; }\n        #div_marcar_consulta .confirmacao .person > div .name {\n          color: #006737;\n          font: 600 20px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_marcar_consulta .confirmacao .person > div .specs {\n          color: #2BB673;\n          font: 300 12px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_marcar_consulta .confirmacao .person > div .price {\n          color: #2BB673;\n          font: 300 12px \"Korolev\", Tahoma, Arial, sans-serif; }\n          #div_marcar_consulta .confirmacao .person > div .price span {\n            color: #A6A9AB;\n            font: 600 23px \"Korolev\", Tahoma, Arial, sans-serif; }\n      #div_marcar_consulta .confirmacao .person .additional {\n        -webkit-flex-grow: 1;\n        -webkit-box-flex: 1;\n        -moz-flex-grow: 1;\n        -ms-flex-positive: 1;\n        flex-grow: 1;\n        -webkit-flex-shrink: 1;\n        -webkit-box-flex: 1;\n        -moz-flex-shrink: 1;\n        -ms-flex-negative: 1;\n        flex-shrink: 1;\n        -webkit-flex-basis: auto;\n        -moz-flex-basis: auto;\n        -ms-flex-preferred-size: auto;\n        flex-basis: auto; }\n        #div_marcar_consulta .confirmacao .person .additional > div {\n          width: 100%; }\n          #div_marcar_consulta .confirmacao .person .additional > div div {\n            height: 20px;\n            font: 400 12px \"Korolev\", Tahoma, Arial, sans-serif;\n            margin: 0; }\n            #div_marcar_consulta .confirmacao .person .additional > div div:nth-child(odd) {\n              color: #2BB673;\n              width: 100px;\n              text-align: right;\n              padding-right: 10px; }\n            #div_marcar_consulta .confirmacao .person .additional > div div:nth-child(even) {\n              color: #6D6E71; }\n  #div_marcar_consulta .agree div {\n    margin-bottom: 15px; }\n    #div_marcar_consulta .agree div label {\n      font: 400 italic 9px \"Korolev\", Tahoma, Arial, sans-serif;\n      color: #006737; }\n      #div_marcar_consulta .agree div label a {\n        color: #A6A9AB; }\n    #div_marcar_consulta .agree div input[type=\"checkbox\"] + label {\n      background-position: left center;\n      padding-left: 15px; }\n  #div_marcar_consulta .agree button {\n    border: none;\n    background: url(" + __webpack_require__(384) + ") no-repeat center center;\n    width: 294px;\n    height: 43px;\n    color: white;\n    font: 700 19px \"Korolev\", Tahoma, Arial, sans-serif; }\n\n#div_login {\n  background: white;\n  width: 650px;\n  margin: 50px auto;\n  padding: 20px; }\n  #div_login .header {\n    border: none;\n    padding: 0; }\n    #div_login .header div {\n      width: 150px; }\n    #div_login .header .comment {\n      color: #006737;\n      font: 400 italic 9px \"Korolev\", Tahoma, Arial, sans-serif; }\n    #div_login .header .title {\n      color: #2BB673;\n      font: 900 20px \"Korolev\", Tahoma, Arial, sans-serif; }\n  #div_login > div {\n    padding: 20px 0; }\n    #div_login > div h2 {\n      color: #A6A9AB;\n      font: 500 18px \"Korolev\", Tahoma, Arial, sans-serif;\n      width: 100%;\n      margin-bottom: 20px; }\n      #div_login > div h2 b {\n        font: 900 18px \"Korolev\", Tahoma, Arial, sans-serif;\n        text-transform: uppercase; }\n  #div_login .inputs {\n    margin-bottom: 10px; }\n    #div_login .inputs label {\n      width: 200px;\n      color: #2BB673;\n      font: 400 12px \"Korolev\", Tahoma, Arial, sans-serif;\n      margin-top: 8px; }\n    #div_login .inputs input {\n      width: 310px; }\n    #div_login .inputs .comment {\n      text-align: center;\n      text-decoration: underline;\n      color: #006737;\n      font: 300 italic 9px \"Korolev\", Tahoma, Arial, sans-serif;\n      margin: 0 auto; }\n    #div_login .inputs .captcha {\n      width: 180px;\n      height: 72px;\n      margin: 10px auto 0 auto; }\n  #div_login .agree {\n    padding: 0; }\n    #div_login .agree button {\n      border: none;\n      background: url(" + __webpack_require__(384) + ") no-repeat center center;\n      width: 294px;\n      height: 43px;\n      color: white;\n      font: 700 19px \"Korolev\", Tahoma, Arial, sans-serif;\n      margin: 0 auto; }\n\n#div_especialistas {\n  background-color: white; }\n  #div_especialistas #header {\n    width: 850px;\n    margin: 0 auto;\n    height: 100px;\n    -webkit-flex-shrink: 0;\n    -webkit-box-flex: 0;\n    -moz-flex-shrink: 0;\n    -ms-flex-negative: 0;\n    flex-shrink: 0; }\n    #div_especialistas #header .search {\n      font: normal 14px \"Korolev\", Tahoma, Arial, sans-serif;\n      color: #2BB673;\n      text-decoration: none;\n      background: url(" + __webpack_require__(385) + ") no-repeat right center;\n      display: block;\n      height: 28px;\n      line-height: 28px;\n      width: 120px; }\n    #div_especialistas #header .lang {\n      width: 120px;\n      text-align: right;\n      font: lighter 14px \"Korolev\", Tahoma, Arial, sans-serif;\n      color: #D1ECEE; }\n      #div_especialistas #header .lang a {\n        color: #2BB673;\n        text-decoration: none; }\n  #div_especialistas #main {\n    width: 850px;\n    margin: 0 auto;\n    -webkit-flex-grow: 1;\n    -webkit-box-flex: 1;\n    -moz-flex-grow: 1;\n    -ms-flex-positive: 1;\n    flex-grow: 1;\n    -webkit-flex-shrink: 1;\n    -webkit-box-flex: 1;\n    -moz-flex-shrink: 1;\n    -ms-flex-negative: 1;\n    flex-shrink: 1;\n    -webkit-flex-basis: auto;\n    -moz-flex-basis: auto;\n    -ms-flex-preferred-size: auto;\n    flex-basis: auto; }\n    #div_especialistas #main .info {\n      -webkit-flex-grow: 1;\n      -webkit-box-flex: 1;\n      -moz-flex-grow: 1;\n      -ms-flex-positive: 1;\n      flex-grow: 1;\n      -webkit-flex-shrink: 1;\n      -webkit-box-flex: 1;\n      -moz-flex-shrink: 1;\n      -ms-flex-negative: 1;\n      flex-shrink: 1;\n      -webkit-flex-basis: auto;\n      -moz-flex-basis: auto;\n      -ms-flex-preferred-size: auto;\n      flex-basis: auto;\n      padding-right: 10px; }\n      #div_especialistas #main .info .breadcrumbs {\n        margin: 10px 0;\n        color: #A6A9AB;\n        font: normal 9px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_especialistas #main .info .breadcrumbs a {\n          text-decoration: none;\n          color: #2BB673; }\n      #div_especialistas #main .info .note {\n        font: normal 9px \"Korolev\", Tahoma, Arial, sans-serif;\n        color: #6D6E71; }\n        #div_especialistas #main .info .note h1 {\n          font: normal 16px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: #006737; }\n      #div_especialistas #main .info .head {\n        border-top: 1px solid #D1ECEE;\n        border-bottom: 1px solid #D1ECEE;\n        height: 37px;\n        margin: 5px 0; }\n        #div_especialistas #main .info .head .medicos h1 {\n          font: normal 16px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: white;\n          background-color: #2BB673;\n          padding: 2px 6px;\n          text-align: center;\n          display: inline-block; }\n        #div_especialistas #main .info .head .medicos h2 {\n          font: normal 10px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: #006737;\n          display: inline-block; }\n        #div_especialistas #main .info .head .order {\n          font: 500 italic 9px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: #6D6E71; }\n          #div_especialistas #main .info .head .order a {\n            color: #A6A9AB;\n            margin-left: 10px; }\n        #div_especialistas #main .info .head .checks {\n          font: 500 italic 9px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: #A6A9AB;\n          line-height: 9px; }\n          #div_especialistas #main .info .head .checks label {\n            margin-left: 10px; }\n      #div_especialistas #main .info .person .photo_container > div {\n        color: #006737;\n        font: 600 10px \"Korolev\", Tahoma, Arial, sans-serif; }\n      #div_especialistas #main .info .person .info_container {\n        margin-left: 20px;\n        -webkit-flex-grow: 1;\n        -webkit-box-flex: 1;\n        -moz-flex-grow: 1;\n        -ms-flex-positive: 1;\n        flex-grow: 1;\n        -webkit-flex-shrink: 1;\n        -webkit-box-flex: 1;\n        -moz-flex-shrink: 1;\n        -ms-flex-negative: 1;\n        flex-shrink: 1;\n        -webkit-flex-basis: auto;\n        -moz-flex-basis: auto;\n        -ms-flex-preferred-size: auto;\n        flex-basis: auto; }\n        #div_especialistas #main .info .person .info_container > div {\n          margin-bottom: 10px; }\n        #div_especialistas #main .info .person .info_container .ratings .name {\n          -webkit-flex-grow: 1;\n          -webkit-box-flex: 1;\n          -moz-flex-grow: 1;\n          -ms-flex-positive: 1;\n          flex-grow: 1;\n          -webkit-flex-shrink: 1;\n          -webkit-box-flex: 1;\n          -moz-flex-shrink: 1;\n          -ms-flex-negative: 1;\n          flex-shrink: 1;\n          -webkit-flex-basis: auto;\n          -moz-flex-basis: auto;\n          -ms-flex-preferred-size: auto;\n          flex-basis: auto; }\n          #div_especialistas #main .info .person .info_container .ratings .name h1 {\n            color: #006737;\n            font: 500 16px \"Korolev\", Tahoma, Arial, sans-serif; }\n          #div_especialistas #main .info .person .info_container .ratings .name h2 {\n            color: #2BB673;\n            font: 300 10px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_especialistas #main .info .person .info_container .ratings .rating {\n          width: 100px; }\n          #div_especialistas #main .info .person .info_container .ratings .rating .title {\n            font: 300 italic 8px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #6D6E71;\n            margin-top: 10px;\n            margin-right: 5px; }\n          #div_especialistas #main .info .person .info_container .ratings .rating .value {\n            font: 500 italic 26px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #6D6E71;\n            right: 100px;\n            margin-right: 2px; }\n          #div_especialistas #main .info .person .info_container .ratings .rating .total {\n            font: 500 14px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #6D6E71;\n            margin-top: 3px; }\n        #div_especialistas #main .info .person .info_container .ratings .aval {\n          margin-left: 10px; }\n          #div_especialistas #main .info .person .info_container .ratings .aval .title {\n            font: 300 italic 8px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #6D6E71;\n            margin-top: 10px;\n            margin-right: 5px; }\n          #div_especialistas #main .info .person .info_container .ratings .aval .value {\n            font: 500 italic 26px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #6D6E71; }\n        #div_especialistas #main .info .person .info_container .descr {\n          width: 480px;\n          text-align: justify;\n          color: #6D6E71;\n          font: 300 9px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_especialistas #main .info .person .info_container .buttons .button {\n          display: inline-block;\n          width: 149px;\n          height: 30px;\n          text-align: center;\n          font: 600 14px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: white;\n          background: url(" + __webpack_require__(386) + ") no-repeat center center;\n          text-decoration: none;\n          line-height: 30px;\n          margin: 10px 0; }\n        #div_especialistas #main .info .person .info_container .buttons .price {\n          margin-left: 30px; }\n          #div_especialistas #main .info .person .info_container .buttons .price .title {\n            font: 300 9px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #A6A9AB;\n            margin-top: 3px;\n            margin-right: 5px; }\n          #div_especialistas #main .info .person .info_container .buttons .price .value {\n            font: 400 14px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #A6A9AB; }\n        #div_especialistas #main .info .person .info_container .list .row {\n          border-bottom: 1px solid #D1ECEE;\n          font: 300 12px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: #6D6E71;\n          white-space: nowrap;\n          padding: 5px 0; }\n          #div_especialistas #main .info .person .info_container .list .row a {\n            font: 300 12px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #2BB673;\n            text-decoration: none; }\n          #div_especialistas #main .info .person .info_container .list .row .price {\n            color: #2BB673; }\n          #div_especialistas #main .info .person .info_container .list .row label {\n            font: 300 10px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #6D6E71;\n            white-space: nowrap;\n            background: none;\n            cursor: pointer; }\n          #div_especialistas #main .info .person .info_container .list .row input[type=\"checkbox\"]:checked ~ div.map {\n            display: block; }\n          #div_especialistas #main .info .person .info_container .list .row .map {\n            display: none; }\n          #div_especialistas #main .info .person .info_container .list .row:last-child {\n            border-bottom: none; }\n      #div_especialistas #main .info .main-footer {\n        -webkit-flex-grow: 10;\n        -webkit-box-flex: 10;\n        -moz-flex-grow: 10;\n        -ms-flex-positive: 10;\n        flex-grow: 10;\n        -webkit-flex-shrink: 1;\n        -webkit-box-flex: 1;\n        -moz-flex-shrink: 1;\n        -ms-flex-negative: 1;\n        flex-shrink: 1;\n        -webkit-flex-basis: auto;\n        -moz-flex-basis: auto;\n        -ms-flex-preferred-size: auto;\n        flex-basis: auto; }\n        #div_especialistas #main .info .main-footer .pagination {\n          font: 700 14px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: #2BB673; }\n          #div_especialistas #main .info .main-footer .pagination .first, #div_especialistas #main .info .main-footer .pagination .prev, #div_especialistas #main .info .main-footer .pagination .next, #div_especialistas #main .info .main-footer .pagination .last {\n            margin-left: 10px;\n            margin-right: 10px;\n            font: 500 9px \"Korolev\", Tahoma, Arial, sans-serif; }\n          #div_especialistas #main .info .main-footer .pagination .page {\n            border: 2px solid #2BB673;\n            margin: 0 3px;\n            font: 700 14px \"Korolev\", Tahoma, Arial, sans-serif;\n            text-align: center;\n            height: 20px;\n            width: 20px;\n            line-height: 20px;\n            display: block;\n            cursor: pointer; }\n          #div_especialistas #main .info .main-footer .pagination .current {\n            background-color: #2BB673;\n            color: white; }\n        #div_especialistas #main .info .main-footer .bottom-text {\n          margin-top: 20px;\n          color: #2BB673;\n          text-align: center;\n          font: 500 12px \"Korolev\", Tahoma, Arial, sans-serif; }\n    #div_especialistas #main .specs {\n      border-left: 2px solid #2BB673;\n      margin: 10px 0;\n      width: 185px;\n      padding-left: 15px; }\n      #div_especialistas #main .specs h1 {\n        font: normal 10px \"Korolev\", Tahoma, Arial, sans-serif;\n        color: #006737;\n        margin-bottom: 5px; }\n      #div_especialistas #main .specs a {\n        text-decoration: none;\n        color: #2BB673;\n        font: normal 10px \"Korolev\", Tahoma, Arial, sans-serif;\n        display: block; }\n\n.stats {\n  padding: 20px 0;\n  padding-right: 20px;\n  line-height: 1; }\n  .stats:last-of-type {\n    box-shadow: none; }\n  .stats-block-name {\n    margin-left: 60px;\n    line-height: 1.2; }\n  .stats__title {\n    margin-bottom: 50px;\n    font-weight: 500;\n    font-size: 22px;\n    color: #2BB673;\n    text-transform: uppercase; }\n    .stats__title .usual-font {\n      color: #221E1F; }\n  .stats__name {\n    font-weight: 500;\n    font-size: 16px;\n    color: #006737; }\n  .stats__spec {\n    font-weight: 300;\n    font-size: 12px;\n    color: #2BB673; }\n  .stats__current-month {\n    font-weight: 500;\n    font-size: 45px;\n    color: #2BB673; }\n  .stats__graph {\n    height: 360px;\n    line-height: 360px;\n    margin-right: -20px;\n    text-align: center;\n    font-weight: 500;\n    font-size: 50px;\n    color: #006737; }\n  .stats-rating {\n    font-style: italic; }\n    .stats-rating > * {\n      position: relative; }\n    .stats-rating__title, .stats-rating__value, .stats-rating__overall, .stats-rating__period {\n      color: #006737; }\n    .stats-rating__title {\n      font-weight: 300;\n      font-size: 18px;\n      bottom: 20px; }\n    .stats-rating__value {\n      font-weight: 500;\n      font-size: 110px; }\n    .stats-rating__overall, .stats-rating__period {\n      font-weight: 300;\n      font-size: 34px;\n      bottom: 50px; }\n    .stats-rating__reviews-title {\n      font-weight: 300;\n      font-size: 8px;\n      color: #939598;\n      bottom: 70px;\n      margin-left: 15px; }\n    .stats-rating__reviews-number {\n      font-weight: 500;\n      font-size: 26px;\n      color: #939598;\n      bottom: 60px; }\n  .stats-graph {\n    display: block; }\n    .stats-graph .stats__title {\n      margin-bottom: 10px; }\n    .stats-graph .stats-rating {\n      align-items: baseline; }\n    .stats-graph .stats__current-month {\n      flex-grow: 1; }\n\n#div_classificacao {\n  background: white;\n  width: 850px;\n  padding: 20px;\n  margin: auto; }\n  #div_classificacao .header {\n    border: none;\n    padding: 0; }\n    #div_classificacao .header .comment {\n      color: #006737;\n      font: 400 italic 9px \"Korolev\", Tahoma, Arial, sans-serif; }\n    #div_classificacao .header .title {\n      color: #2BB673;\n      font: 900 20px \"Korolev\", Tahoma, Arial, sans-serif; }\n  #div_classificacao > div {\n    border-bottom: 1px solid #D1ECEE;\n    padding: 20px 0; }\n    #div_classificacao > div h2 {\n      color: #A6A9AB;\n      font: 500 18px \"Korolev\", Tahoma, Arial, sans-serif;\n      width: 100%;\n      margin-bottom: 20px; }\n      #div_classificacao > div h2 b {\n        font: 900 18px \"Korolev\", Tahoma, Arial, sans-serif;\n        text-transform: uppercase; }\n    #div_classificacao > div:last-child {\n      border: none; }\n  #div_classificacao .identificacao > div label {\n    color: #2BB673;\n    font: 400 12px \"Korolev\", Tahoma, Arial, sans-serif; }\n  #div_classificacao .identificacao > div input[name=\"name\"] {\n    width: 310px; }\n  #div_classificacao .identificacao > div input[name=\"email\"] {\n    width: 205px; }\n  #div_classificacao .rating-stars {\n    margin: 0 auto; }\n  #div_classificacao .comment {\n    margin-top: 20px; }\n    #div_classificacao .comment label {\n      margin-top: 10px;\n      color: #2BB673;\n      font: 400 12px \"Korolev\", Tahoma, Arial, sans-serif;\n      margin-right: 20px; }\n    #div_classificacao .comment textarea {\n      -webkit-flex-grow: 1;\n      -webkit-box-flex: 1;\n      -moz-flex-grow: 1;\n      -ms-flex-positive: 1;\n      flex-grow: 1;\n      -webkit-flex-shrink: 1;\n      -webkit-box-flex: 1;\n      -moz-flex-shrink: 1;\n      -ms-flex-negative: 1;\n      flex-shrink: 1;\n      -webkit-flex-basis: auto;\n      -moz-flex-basis: auto;\n      -ms-flex-preferred-size: auto;\n      flex-basis: auto;\n      height: 95px;\n      padding: 10px; }\n  #div_classificacao .agree button {\n    border: none;\n    background: url(" + __webpack_require__(384) + ") no-repeat center center;\n    width: 294px;\n    height: 43px;\n    color: white;\n    font: 700 19px \"Korolev\", Tahoma, Arial, sans-serif; }\n  #div_classificacao .agree h1 {\n    margin-top: 10px;\n    color: #2BB673;\n    font: 700 29px \"Korolev\", Tahoma, Arial, sans-serif; }\n\n#div_index {\n  background-color: white;\n  -webkit-flex-grow: 1;\n  -webkit-box-flex: 1;\n  -moz-flex-grow: 1;\n  -ms-flex-positive: 1;\n  flex-grow: 1;\n  height: 100vh; }\n  #div_index #counters {\n    width: 800px;\n    height: 100px;\n    margin: 0 auto;\n    padding: 10px 0; }\n    #div_index #counters div {\n      width: 25%;\n      height: 100%;\n      display: block;\n      float: left;\n      text-align: right; }\n      #div_index #counters div h1 {\n        font: 300 57px \"Korolev Compressed\", Tahoma, Arial, sans-serif;\n        color: #D1ECEE;\n        line-height: 57px; }\n      #div_index #counters div h2 {\n        font: 100 15px \"Korolev Condensed\", Tahoma, Arial, sans-serif;\n        color: #D1ECEE;\n        line-height: 15px; }\n  #div_index #search {\n    height: 270px; }\n\n#div_especialistas_completo {\n  background-color: white; }\n  #div_especialistas_completo #header {\n    width: 850px;\n    margin: 0 auto;\n    height: 100px;\n    -webkit-flex-grow: 0;\n    -webkit-box-flex: 0;\n    -moz-flex-grow: 0;\n    -ms-flex-positive: 0;\n    flex-grow: 0;\n    -webkit-flex-shrink: 0;\n    -webkit-box-flex: 0;\n    -moz-flex-shrink: 0;\n    -ms-flex-negative: 0;\n    flex-shrink: 0;\n    -webkit-flex-basis: auto;\n    -moz-flex-basis: auto;\n    -ms-flex-preferred-size: auto;\n    flex-basis: auto; }\n    #div_especialistas_completo #header .search {\n      font: normal 14px \"Korolev\", Tahoma, Arial, sans-serif;\n      color: #2BB673;\n      text-decoration: none;\n      background: url(" + __webpack_require__(385) + ") no-repeat right center;\n      display: block;\n      height: 28px;\n      line-height: 28px;\n      width: 120px; }\n    #div_especialistas_completo #header .lang {\n      width: 120px;\n      text-align: right;\n      font: lighter 14px \"Korolev\", Tahoma, Arial, sans-serif;\n      color: #D1ECEE; }\n      #div_especialistas_completo #header .lang a {\n        color: #2BB673;\n        text-decoration: none; }\n  #div_especialistas_completo #main {\n    width: 850px;\n    margin: 0 auto; }\n    #div_especialistas_completo #main .info {\n      -webkit-flex-grow: 1;\n      -webkit-box-flex: 1;\n      -moz-flex-grow: 1;\n      -ms-flex-positive: 1;\n      flex-grow: 1;\n      -webkit-flex-shrink: 1;\n      -webkit-box-flex: 1;\n      -moz-flex-shrink: 1;\n      -ms-flex-negative: 1;\n      flex-shrink: 1;\n      -webkit-flex-basis: auto;\n      -moz-flex-basis: auto;\n      -ms-flex-preferred-size: auto;\n      flex-basis: auto;\n      padding-right: 10px; }\n      #div_especialistas_completo #main .info .breadcrumbs {\n        margin: 10px 0;\n        color: #A6A9AB;\n        font: normal 9px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_especialistas_completo #main .info .breadcrumbs a {\n          text-decoration: none;\n          color: #2BB673; }\n      #div_especialistas_completo #main .info h1 {\n        color: #006737;\n        font: 500 16px \"Korolev\", Tahoma, Arial, sans-serif; }\n      #div_especialistas_completo #main .info h2 {\n        color: #2BB673;\n        font: 300 10px \"Korolev\", Tahoma, Arial, sans-serif; }\n      #div_especialistas_completo #main .info .person, #div_especialistas_completo #main .info .especialidades, #div_especialistas_completo #main .info .avaliacoes, #div_especialistas_completo #main .info .similars {\n        margin-top: 10px;\n        padding: 10px 0; }\n      #div_especialistas_completo #main .info .person .photo_container > div {\n        color: #006737;\n        font: 600 10px \"Korolev\", Tahoma, Arial, sans-serif; }\n      #div_especialistas_completo #main .info .person .info_container {\n        margin-left: 20px;\n        -webkit-flex-grow: 1;\n        -webkit-box-flex: 1;\n        -moz-flex-grow: 1;\n        -ms-flex-positive: 1;\n        flex-grow: 1;\n        -webkit-flex-shrink: 1;\n        -webkit-box-flex: 1;\n        -moz-flex-shrink: 1;\n        -ms-flex-negative: 1;\n        flex-shrink: 1;\n        -webkit-flex-basis: auto;\n        -moz-flex-basis: auto;\n        -ms-flex-preferred-size: auto;\n        flex-basis: auto; }\n        #div_especialistas_completo #main .info .person .info_container > div {\n          margin-bottom: 10px; }\n        #div_especialistas_completo #main .info .person .info_container .ratings .rating {\n          width: 100px; }\n          #div_especialistas_completo #main .info .person .info_container .ratings .rating .title {\n            font: 300 italic 8px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #6D6E71;\n            margin-top: 10px;\n            margin-right: 5px; }\n          #div_especialistas_completo #main .info .person .info_container .ratings .rating .value {\n            font: 500 italic 26px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #6D6E71;\n            right: 100px;\n            margin-right: 2px; }\n          #div_especialistas_completo #main .info .person .info_container .ratings .rating .total {\n            font: 500 14px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #6D6E71;\n            margin-top: 3px; }\n        #div_especialistas_completo #main .info .person .info_container .ratings .aval {\n          margin-left: 10px; }\n          #div_especialistas_completo #main .info .person .info_container .ratings .aval .title {\n            font: 300 italic 8px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #6D6E71;\n            margin-top: 10px;\n            margin-right: 5px; }\n          #div_especialistas_completo #main .info .person .info_container .ratings .aval .value {\n            font: 500 italic 26px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #6D6E71; }\n        #div_especialistas_completo #main .info .person .info_container .descr {\n          width: 480px;\n          text-align: justify;\n          color: #6D6E71;\n          font: 300 9px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_especialistas_completo #main .info .person .info_container .buttons .button {\n          display: inline-block;\n          width: 149px;\n          height: 30px;\n          text-align: center;\n          font: 600 14px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: white;\n          background: url(" + __webpack_require__(386) + ") no-repeat center center;\n          text-decoration: none;\n          line-height: 30px;\n          margin: 10px 0; }\n        #div_especialistas_completo #main .info .person .info_container .buttons .price {\n          margin-left: 30px; }\n          #div_especialistas_completo #main .info .person .info_container .buttons .price .title {\n            font: 300 9px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #A6A9AB;\n            margin-top: 3px;\n            margin-right: 5px; }\n          #div_especialistas_completo #main .info .person .info_container .buttons .price .value {\n            font: 400 14px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #A6A9AB; }\n        #div_especialistas_completo #main .info .person .info_container .list .row {\n          border-bottom: 1px solid #D1ECEE;\n          font: 300 12px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: #6D6E71;\n          white-space: nowrap;\n          padding: 5px 0; }\n          #div_especialistas_completo #main .info .person .info_container .list .row a {\n            font: 300 12px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #2BB673;\n            text-decoration: none; }\n          #div_especialistas_completo #main .info .person .info_container .list .row .price {\n            color: #2BB673; }\n          #div_especialistas_completo #main .info .person .info_container .list .row label {\n            font: 300 10px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #6D6E71;\n            white-space: nowrap;\n            background: none;\n            cursor: pointer; }\n          #div_especialistas_completo #main .info .person .info_container .list .row input[type=\"checkbox\"]:checked ~ div.map {\n            display: block; }\n          #div_especialistas_completo #main .info .person .info_container .list .row .map {\n            display: none; }\n          #div_especialistas_completo #main .info .person .info_container .list .row:last-child {\n            border-bottom: none; }\n      #div_especialistas_completo #main .info .especialidades > div {\n        margin-bottom: 10px; }\n        #div_especialistas_completo #main .info .especialidades > div > div:first-child {\n          -webkit-flex-grow: 0;\n          -webkit-box-flex: 0;\n          -moz-flex-grow: 0;\n          -ms-flex-positive: 0;\n          flex-grow: 0;\n          -webkit-flex-shrink: 0;\n          -webkit-box-flex: 0;\n          -moz-flex-shrink: 0;\n          -ms-flex-negative: 0;\n          flex-shrink: 0;\n          -webkit-flex-basis: auto;\n          -moz-flex-basis: auto;\n          -ms-flex-preferred-size: auto;\n          flex-basis: auto;\n          width: 150px;\n          color: #006737;\n          font: 600 16px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_especialistas_completo #main .info .especialidades > div > div:last-child {\n          color: #6D6E71;\n          font: 300 9px \"Korolev\", Tahoma, Arial, sans-serif;\n          text-align: justify;\n          width: 480px; }\n        #div_especialistas_completo #main .info .especialidades > div:last-child {\n          margin: 0; }\n      #div_especialistas_completo #main .info .avaliacoes h1 {\n        text-transform: uppercase; }\n      #div_especialistas_completo #main .info .avaliacoes > div {\n        padding: 10px; }\n        #div_especialistas_completo #main .info .avaliacoes > div:nth-child(even) {\n          background-color: #D1ECEE; }\n        #div_especialistas_completo #main .info .avaliacoes > div > div:first-child {\n          width: 100%; }\n          #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div {\n            width: 100px; }\n          #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:first-child {\n            color: #006737;\n            font: 600 12px \"Korolev\", Tahoma, Arial, sans-serif;\n            -webkit-flex-grow: 1;\n            -webkit-box-flex: 1;\n            -moz-flex-grow: 1;\n            -ms-flex-positive: 1;\n            flex-grow: 1;\n            -webkit-flex-shrink: 1;\n            -webkit-box-flex: 1;\n            -moz-flex-shrink: 1;\n            -ms-flex-negative: 1;\n            flex-shrink: 1;\n            -webkit-flex-basis: auto;\n            -moz-flex-basis: auto;\n            -ms-flex-preferred-size: auto;\n            flex-basis: auto; }\n          #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) {\n            color: #2BB673; }\n            #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) > div:first-child {\n              font: 500 italic 26px \"Korolev\", Tahoma, Arial, sans-serif; }\n            #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) > div:nth-child(n+2) {\n              padding-left: 5px;\n              -webkit-flex-grow: 0;\n              -webkit-box-flex: 0;\n              -moz-flex-grow: 0;\n              -ms-flex-positive: 0;\n              flex-grow: 0;\n              -webkit-flex-shrink: 0;\n              -webkit-box-flex: 0;\n              -moz-flex-shrink: 0;\n              -ms-flex-negative: 0;\n              flex-shrink: 0;\n              -webkit-flex-basis: auto;\n              -moz-flex-basis: auto;\n              -ms-flex-preferred-size: auto;\n              flex-basis: auto;\n              font: 400 9px \"Korolev\", Tahoma, Arial, sans-serif;\n              text-align: center; }\n            #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating-static {\n              content: '';\n              height: 10px;\n              width: 57px;\n              background-image: url(" + __webpack_require__(387) + ");\n              background-repeat: no-repeat; }\n            #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating10 > .rating-static, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating9 > .rating-static {\n              background-position: -2px 0; }\n            #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating8 > .rating-static, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating7 > .rating-static {\n              background-position: -14px 0; }\n            #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating6 > .rating-static, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating5 > .rating-static {\n              background-position: -25px 0; }\n            #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating4 > .rating-static, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating3 > .rating-static {\n              background-position: -36px 0; }\n            #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating2 > .rating-static, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating1 > .rating-static {\n              background-position: -48px 0; }\n        #div_especialistas_completo #main .info .avaliacoes > div > div:last-child {\n          color: #6D6E71;\n          font: 400 9px \"Korolev\", Tahoma, Arial, sans-serif;\n          text-align: justify;\n          width: 610px; }\n      #div_especialistas_completo #main .info .similars > div:first-child {\n        color: #006737;\n        font: 600 16px \"Korolev\", Tahoma, Arial, sans-serif;\n        padding-top: 55px; }\n      #div_especialistas_completo #main .info .similars a {\n        color: #006737;\n        font: 600 12px \"Korolev\", Tahoma, Arial, sans-serif;\n        text-decoration: none; }\n      #div_especialistas_completo #main .info .similars > div {\n        margin-left: 10px; }\n        #div_especialistas_completo #main .info .similars > div > div:first-child > div:last-child {\n          padding-left: 10px; }\n          #div_especialistas_completo #main .info .similars > div > div:first-child > div:last-child > div:first-child {\n            color: #006737;\n            font: 600 12px \"Korolev\", Tahoma, Arial, sans-serif; }\n          #div_especialistas_completo #main .info .similars > div > div:first-child > div:last-child > div:last-child {\n            color: #2BB673;\n            font: 300 8px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_especialistas_completo #main .info .similars > div > div:last-child {\n          width: 100%; }\n          #div_especialistas_completo #main .info .similars > div > div:last-child .rating .title {\n            font: 300 italic 8px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #6D6E71;\n            margin-top: 10px;\n            margin-right: 5px; }\n          #div_especialistas_completo #main .info .similars > div > div:last-child .rating .value {\n            font: 500 italic 26px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #6D6E71;\n            right: 100px;\n            margin-right: 2px; }\n          #div_especialistas_completo #main .info .similars > div > div:last-child .rating .total {\n            font: 500 14px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #6D6E71;\n            margin-top: 3px; }\n          #div_especialistas_completo #main .info .similars > div > div:last-child .aval {\n            margin-left: 10px; }\n            #div_especialistas_completo #main .info .similars > div > div:last-child .aval .title {\n              font: 300 italic 8px \"Korolev\", Tahoma, Arial, sans-serif;\n              color: #6D6E71;\n              margin-top: 10px;\n              margin-right: 5px; }\n            #div_especialistas_completo #main .info .similars > div > div:last-child .aval .value {\n              font: 500 italic 26px \"Korolev\", Tahoma, Arial, sans-serif;\n              color: #6D6E71; }\n      #div_especialistas_completo #main .info .main-footer {\n        -webkit-flex-grow: 10;\n        -webkit-box-flex: 10;\n        -moz-flex-grow: 10;\n        -ms-flex-positive: 10;\n        flex-grow: 10;\n        -webkit-flex-shrink: 1;\n        -webkit-box-flex: 1;\n        -moz-flex-shrink: 1;\n        -ms-flex-negative: 1;\n        flex-shrink: 1;\n        -webkit-flex-basis: auto;\n        -moz-flex-basis: auto;\n        -ms-flex-preferred-size: auto;\n        flex-basis: auto; }\n        #div_especialistas_completo #main .info .main-footer .bottom-text {\n          margin-top: 20px;\n          color: #2BB673;\n          text-align: center;\n          font: 500 12px \"Korolev\", Tahoma, Arial, sans-serif; }\n    #div_especialistas_completo #main .specs {\n      border-left: 2px solid #2BB673;\n      margin: 10px 0;\n      width: 185px;\n      padding-left: 15px; }\n      #div_especialistas_completo #main .specs h1 {\n        font: normal 10px \"Korolev\", Tahoma, Arial, sans-serif;\n        color: #006737;\n        margin-bottom: 5px; }\n      #div_especialistas_completo #main .specs a {\n        text-decoration: none;\n        color: #2BB673;\n        font: normal 10px \"Korolev\", Tahoma, Arial, sans-serif;\n        display: block; }\n\n#div_clinicas {\n  background-color: white; }\n  #div_clinicas #header {\n    width: 850px;\n    margin: 0 auto;\n    height: 100px;\n    -webkit-flex-grow: 0;\n    -webkit-box-flex: 0;\n    -moz-flex-grow: 0;\n    -ms-flex-positive: 0;\n    flex-grow: 0;\n    -webkit-flex-shrink: 0;\n    -webkit-box-flex: 0;\n    -moz-flex-shrink: 0;\n    -ms-flex-negative: 0;\n    flex-shrink: 0;\n    -webkit-flex-basis: auto;\n    -moz-flex-basis: auto;\n    -ms-flex-preferred-size: auto;\n    flex-basis: auto; }\n    #div_clinicas #header .search {\n      font: normal 14px \"Korolev\", Tahoma, Arial, sans-serif;\n      color: #2BB673;\n      text-decoration: none;\n      background: url(" + __webpack_require__(385) + ") no-repeat right center;\n      display: block;\n      height: 28px;\n      line-height: 28px;\n      width: 120px; }\n    #div_clinicas #header .lang {\n      width: 120px;\n      text-align: right;\n      font: lighter 14px \"Korolev\", Tahoma, Arial, sans-serif;\n      color: #D1ECEE; }\n      #div_clinicas #header .lang a {\n        color: #2BB673;\n        text-decoration: none; }\n  #div_clinicas #main {\n    width: 850px;\n    margin: 0 auto; }\n    #div_clinicas #main .info {\n      -webkit-flex-grow: 1;\n      -webkit-box-flex: 1;\n      -moz-flex-grow: 1;\n      -ms-flex-positive: 1;\n      flex-grow: 1;\n      -webkit-flex-shrink: 1;\n      -webkit-box-flex: 1;\n      -moz-flex-shrink: 1;\n      -ms-flex-negative: 1;\n      flex-shrink: 1;\n      -webkit-flex-basis: auto;\n      -moz-flex-basis: auto;\n      -ms-flex-preferred-size: auto;\n      flex-basis: auto;\n      padding-right: 10px; }\n      #div_clinicas #main .info .breadcrumbs {\n        margin: 10px 0;\n        color: #A6A9AB;\n        font: normal 9px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_clinicas #main .info .breadcrumbs a {\n          text-decoration: none;\n          color: #2BB673; }\n      #div_clinicas #main .info h1 {\n        color: #006737;\n        font: 500 16px \"Korolev\", Tahoma, Arial, sans-serif; }\n      #div_clinicas #main .info h2 {\n        color: #6D6E71;\n        font: 300 14px \"Korolev\", Tahoma, Arial, sans-serif;\n        padding-bottom: 10px; }\n      #div_clinicas #main .info .note {\n        font: normal 9px \"Korolev\", Tahoma, Arial, sans-serif;\n        color: #6D6E71; }\n        #div_clinicas #main .info .note h1 {\n          font: normal 16px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: #006737; }\n      #div_clinicas #main .info .head {\n        border-top: 1px solid #D1ECEE;\n        border-bottom: 1px solid #D1ECEE;\n        height: 37px;\n        margin: 5px 0; }\n        #div_clinicas #main .info .head .medicos h1 {\n          font: normal 16px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: white;\n          background-color: #2BB673;\n          padding: 2px 6px;\n          text-align: center;\n          display: inline-block; }\n        #div_clinicas #main .info .head .medicos h2 {\n          font: normal 10px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: #006737;\n          display: inline-block; }\n        #div_clinicas #main .info .head .order {\n          font: 500 italic 9px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: #6D6E71; }\n          #div_clinicas #main .info .head .order a {\n            color: #A6A9AB;\n            margin-left: 10px; }\n        #div_clinicas #main .info .head .checks {\n          font: 500 italic 9px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: #A6A9AB;\n          line-height: 9px; }\n          #div_clinicas #main .info .head .checks label {\n            margin-left: 10px; }\n      #div_clinicas #main .info .clinica {\n        border-bottom: 1px solid #D1ECEE;\n        margin-top: 10px; }\n        #div_clinicas #main .info .clinica .photo_container > div {\n          color: #006737;\n          font: 600 10px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_clinicas #main .info .clinica .info_container {\n          margin-left: 20px;\n          -webkit-flex-grow: 1;\n          -webkit-box-flex: 1;\n          -moz-flex-grow: 1;\n          -ms-flex-positive: 1;\n          flex-grow: 1;\n          -webkit-flex-shrink: 1;\n          -webkit-box-flex: 1;\n          -moz-flex-shrink: 1;\n          -ms-flex-negative: 1;\n          flex-shrink: 1;\n          -webkit-flex-basis: auto;\n          -moz-flex-basis: auto;\n          -ms-flex-preferred-size: auto;\n          flex-basis: auto; }\n          #div_clinicas #main .info .clinica .info_container > div {\n            margin-bottom: 10px; }\n          #div_clinicas #main .info .clinica .info_container .ratings .name {\n            -webkit-flex-grow: 1;\n            -webkit-box-flex: 1;\n            -moz-flex-grow: 1;\n            -ms-flex-positive: 1;\n            flex-grow: 1;\n            -webkit-flex-shrink: 1;\n            -webkit-box-flex: 1;\n            -moz-flex-shrink: 1;\n            -ms-flex-negative: 1;\n            flex-shrink: 1;\n            -webkit-flex-basis: auto;\n            -moz-flex-basis: auto;\n            -ms-flex-preferred-size: auto;\n            flex-basis: auto; }\n            #div_clinicas #main .info .clinica .info_container .ratings .name h1 {\n              color: #006737;\n              font: 500 16px \"Korolev\", Tahoma, Arial, sans-serif; }\n            #div_clinicas #main .info .clinica .info_container .ratings .name h2 {\n              color: #2BB673;\n              font: 300 10px \"Korolev\", Tahoma, Arial, sans-serif; }\n          #div_clinicas #main .info .clinica .info_container .ratings .rating {\n            width: 100px; }\n            #div_clinicas #main .info .clinica .info_container .ratings .rating .title {\n              font: 300 italic 8px \"Korolev\", Tahoma, Arial, sans-serif;\n              color: #6D6E71;\n              margin-top: 10px;\n              margin-right: 5px; }\n            #div_clinicas #main .info .clinica .info_container .ratings .rating .value {\n              font: 500 italic 26px \"Korolev\", Tahoma, Arial, sans-serif;\n              color: #6D6E71;\n              right: 100px;\n              margin-right: 2px; }\n            #div_clinicas #main .info .clinica .info_container .ratings .rating .total {\n              font: 500 14px \"Korolev\", Tahoma, Arial, sans-serif;\n              color: #6D6E71;\n              margin-top: 3px; }\n          #div_clinicas #main .info .clinica .info_container .ratings .aval {\n            margin-left: 10px; }\n            #div_clinicas #main .info .clinica .info_container .ratings .aval .title {\n              font: 300 italic 8px \"Korolev\", Tahoma, Arial, sans-serif;\n              color: #6D6E71;\n              margin-top: 10px;\n              margin-right: 5px; }\n            #div_clinicas #main .info .clinica .info_container .ratings .aval .value {\n              font: 500 italic 26px \"Korolev\", Tahoma, Arial, sans-serif;\n              color: #6D6E71; }\n          #div_clinicas #main .info .clinica .info_container .descr {\n            width: 480px;\n            text-align: justify;\n            color: #6D6E71;\n            font: 300 9px \"Korolev\", Tahoma, Arial, sans-serif; }\n          #div_clinicas #main .info .clinica .info_container .buttons .button {\n            display: inline-block;\n            width: 149px;\n            height: 30px;\n            text-align: center;\n            font: 600 14px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: white;\n            background: url(" + __webpack_require__(386) + ") no-repeat center center;\n            text-decoration: none;\n            line-height: 30px;\n            margin: 10px 0; }\n          #div_clinicas #main .info .clinica .info_container .buttons .worktime {\n            margin-left: 30px;\n            font: 300 9px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #A6A9AB;\n            margin-top: 3px;\n            margin-right: 5px; }\n          #div_clinicas #main .info .clinica .info_container .list .row {\n            border-bottom: 1px solid #D1ECEE;\n            font: 300 12px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #6D6E71;\n            white-space: nowrap;\n            padding: 5px 0; }\n            #div_clinicas #main .info .clinica .info_container .list .row a {\n              font: 300 12px \"Korolev\", Tahoma, Arial, sans-serif;\n              color: #2BB673;\n              text-decoration: none; }\n            #div_clinicas #main .info .clinica .info_container .list .row .price {\n              color: #2BB673; }\n            #div_clinicas #main .info .clinica .info_container .list .row label {\n              font: 300 10px \"Korolev\", Tahoma, Arial, sans-serif;\n              color: #6D6E71;\n              white-space: nowrap;\n              background: none;\n              cursor: pointer; }\n            #div_clinicas #main .info .clinica .info_container .list .row input[type=\"checkbox\"]:checked ~ div.map {\n              display: block; }\n            #div_clinicas #main .info .clinica .info_container .list .row .map {\n              display: none; }\n            #div_clinicas #main .info .clinica .info_container .list .row:last-child {\n              border-bottom: none; }\n      #div_clinicas #main .info .completa .buttons {\n        margin: 10px 0; }\n        #div_clinicas #main .info .completa .buttons a {\n          width: 110px;\n          height: 29px;\n          color: white;\n          font: 400 12px \"Korolev\", Tahoma, Arial, sans-serif;\n          text-decoration: none; }\n          #div_clinicas #main .info .completa .buttons a.green {\n            background: url(" + __webpack_require__(388) + ") no-repeat center center; }\n          #div_clinicas #main .info .completa .buttons a.cyan {\n            background: url(" + __webpack_require__(389) + ") no-repeat center center;\n            color: #2BB673; }\n          #div_clinicas #main .info .completa .buttons a.red {\n            background: url(" + __webpack_require__(390) + ") no-repeat center center; }\n          #div_clinicas #main .info .completa .buttons a:nth-child(n+2) {\n            margin-left: -20px; }\n      #div_clinicas #main .info .persons .person {\n        border-bottom: 1px solid #D1ECEE;\n        margin: 10px 0; }\n        #div_clinicas #main .info .persons .person .photo_container > div {\n          color: #006737;\n          font: 600 10px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_clinicas #main .info .persons .person .info_container {\n          margin-left: 20px;\n          -webkit-flex-grow: 1;\n          -webkit-box-flex: 1;\n          -moz-flex-grow: 1;\n          -ms-flex-positive: 1;\n          flex-grow: 1;\n          -webkit-flex-shrink: 1;\n          -webkit-box-flex: 1;\n          -moz-flex-shrink: 1;\n          -ms-flex-negative: 1;\n          flex-shrink: 1;\n          -webkit-flex-basis: auto;\n          -moz-flex-basis: auto;\n          -ms-flex-preferred-size: auto;\n          flex-basis: auto; }\n          #div_clinicas #main .info .persons .person .info_container > div {\n            margin-bottom: 10px; }\n          #div_clinicas #main .info .persons .person .info_container .ratings .name {\n            -webkit-flex-grow: 1;\n            -webkit-box-flex: 1;\n            -moz-flex-grow: 1;\n            -ms-flex-positive: 1;\n            flex-grow: 1;\n            -webkit-flex-shrink: 1;\n            -webkit-box-flex: 1;\n            -moz-flex-shrink: 1;\n            -ms-flex-negative: 1;\n            flex-shrink: 1;\n            -webkit-flex-basis: auto;\n            -moz-flex-basis: auto;\n            -ms-flex-preferred-size: auto;\n            flex-basis: auto; }\n            #div_clinicas #main .info .persons .person .info_container .ratings .name h1 {\n              color: #006737;\n              font: 500 16px \"Korolev\", Tahoma, Arial, sans-serif; }\n            #div_clinicas #main .info .persons .person .info_container .ratings .name h2 {\n              color: #2BB673;\n              font: 300 10px \"Korolev\", Tahoma, Arial, sans-serif; }\n          #div_clinicas #main .info .persons .person .info_container .ratings .rating {\n            width: 100px; }\n            #div_clinicas #main .info .persons .person .info_container .ratings .rating .title {\n              font: 300 italic 8px \"Korolev\", Tahoma, Arial, sans-serif;\n              color: #6D6E71;\n              margin-top: 10px;\n              margin-right: 5px; }\n            #div_clinicas #main .info .persons .person .info_container .ratings .rating .value {\n              font: 500 italic 26px \"Korolev\", Tahoma, Arial, sans-serif;\n              color: #6D6E71;\n              right: 100px;\n              margin-right: 2px; }\n            #div_clinicas #main .info .persons .person .info_container .ratings .rating .total {\n              font: 500 14px \"Korolev\", Tahoma, Arial, sans-serif;\n              color: #6D6E71;\n              margin-top: 3px; }\n          #div_clinicas #main .info .persons .person .info_container .ratings .aval {\n            margin-left: 10px; }\n            #div_clinicas #main .info .persons .person .info_container .ratings .aval .title {\n              font: 300 italic 8px \"Korolev\", Tahoma, Arial, sans-serif;\n              color: #6D6E71;\n              margin-top: 10px;\n              margin-right: 5px; }\n            #div_clinicas #main .info .persons .person .info_container .ratings .aval .value {\n              font: 500 italic 26px \"Korolev\", Tahoma, Arial, sans-serif;\n              color: #6D6E71; }\n          #div_clinicas #main .info .persons .person .info_container .descr {\n            width: 480px;\n            text-align: justify;\n            color: #6D6E71;\n            font: 300 9px \"Korolev\", Tahoma, Arial, sans-serif; }\n          #div_clinicas #main .info .persons .person .info_container .buttons .button {\n            display: inline-block;\n            width: 149px;\n            height: 30px;\n            text-align: center;\n            font: 600 14px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: white;\n            background: url(" + __webpack_require__(386) + ") no-repeat center center;\n            text-decoration: none;\n            line-height: 30px;\n            margin: 10px 0; }\n          #div_clinicas #main .info .persons .person .info_container .buttons .price {\n            margin-left: 30px; }\n            #div_clinicas #main .info .persons .person .info_container .buttons .price .title {\n              font: 300 9px \"Korolev\", Tahoma, Arial, sans-serif;\n              color: #A6A9AB;\n              margin-top: 3px;\n              margin-right: 5px; }\n            #div_clinicas #main .info .persons .person .info_container .buttons .price .value {\n              font: 400 14px \"Korolev\", Tahoma, Arial, sans-serif;\n              color: #A6A9AB; }\n      #div_clinicas #main .info .similars {\n        color: #006737; }\n        #div_clinicas #main .info .similars a {\n          color: #006737;\n          font: 600 12px \"Korolev\", Tahoma, Arial, sans-serif;\n          text-decoration: none; }\n        #div_clinicas #main .info .similars > div:first-child {\n          font: 600 16px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_clinicas #main .info .similars > div {\n          margin-left: 10px; }\n          #div_clinicas #main .info .similars > div > div {\n            margin-left: 10px;\n            font: 500 10px \"Korolev\", Tahoma, Arial, sans-serif; }\n      #div_clinicas #main .info .promo {\n        margin: 10px 0;\n        padding-bottom: 10px;\n        border-bottom: 1px solid #D1ECEE; }\n        #div_clinicas #main .info .promo .title h1 {\n          color: #006737;\n          font: 500 16px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_clinicas #main .info .promo .title h2 {\n          color: #2BB673;\n          font: 300 10px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_clinicas #main .info .promo .info .short {\n          margin-right: 10px;\n          color: #006737; }\n          #div_clinicas #main .info .promo .info .short h1 {\n            font: 500 30px \"Korolev\", Tahoma, Arial, sans-serif; }\n          #div_clinicas #main .info .promo .info .short h2 {\n            font: 500 13px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #006737;\n            margin: 0;\n            padding: 0; }\n        #div_clinicas #main .info .promo .description {\n          width: 630px;\n          padding-top: 10px;\n          color: #6D6E71;\n          font: 400 9px \"Korolev\", Tahoma, Arial, sans-serif;\n          text-align: justify; }\n      #div_clinicas #main .info .main-footer {\n        -webkit-flex-grow: 10;\n        -webkit-box-flex: 10;\n        -moz-flex-grow: 10;\n        -ms-flex-positive: 10;\n        flex-grow: 10;\n        -webkit-flex-shrink: 1;\n        -webkit-box-flex: 1;\n        -moz-flex-shrink: 1;\n        -ms-flex-negative: 1;\n        flex-shrink: 1;\n        -webkit-flex-basis: auto;\n        -moz-flex-basis: auto;\n        -ms-flex-preferred-size: auto;\n        flex-basis: auto; }\n        #div_clinicas #main .info .main-footer .pagination {\n          font: 700 14px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: #2BB673; }\n          #div_clinicas #main .info .main-footer .pagination .first, #div_clinicas #main .info .main-footer .pagination .prev, #div_clinicas #main .info .main-footer .pagination .next, #div_clinicas #main .info .main-footer .pagination .last {\n            margin-left: 10px;\n            margin-right: 10px;\n            font: 500 9px \"Korolev\", Tahoma, Arial, sans-serif; }\n          #div_clinicas #main .info .main-footer .pagination .page {\n            border: 2px solid #2BB673;\n            margin: 0 3px;\n            font: 700 14px \"Korolev\", Tahoma, Arial, sans-serif;\n            text-align: center;\n            height: 20px;\n            width: 20px;\n            line-height: 20px;\n            display: block;\n            cursor: pointer; }\n          #div_clinicas #main .info .main-footer .pagination .current {\n            background-color: #2BB673;\n            color: white; }\n        #div_clinicas #main .info .main-footer .bottom-text {\n          margin-top: 20px;\n          color: #2BB673;\n          text-align: center;\n          font: 500 12px \"Korolev\", Tahoma, Arial, sans-serif; }\n    #div_clinicas #main .specs {\n      border-left: 2px solid #2BB673;\n      margin: 10px 0;\n      width: 185px;\n      padding-left: 15px; }\n      #div_clinicas #main .specs h1 {\n        font: normal 10px \"Korolev\", Tahoma, Arial, sans-serif;\n        color: #006737;\n        margin-bottom: 5px; }\n      #div_clinicas #main .specs a {\n        text-decoration: none;\n        color: #2BB673;\n        font: normal 10px \"Korolev\", Tahoma, Arial, sans-serif;\n        display: block; }\n\n#div_rating {\n  background: white;\n  width: 850px;\n  margin: 30px auto;\n  -webkit-flex-grow: 1;\n  -webkit-box-flex: 1;\n  -moz-flex-grow: 1;\n  -ms-flex-positive: 1;\n  flex-grow: 1;\n  padding: 20px; }\n  #div_rating > div {\n    margin: 0;\n    padding: 10px 0; }\n    #div_rating > div h1 {\n      font: 600 20px \"Korolev\", Tahoma, Arial, sans-serif;\n      color: #2BB673;\n      text-align: center; }\n    #div_rating > div h2 {\n      color: #A6A9AB;\n      font: 500 18px \"Korolev\", Tahoma, Arial, sans-serif;\n      margin-bottom: 10px; }\n      #div_rating > div h2 b {\n        font: 900 18px \"Korolev\", Tahoma, Arial, sans-serif;\n        text-transform: uppercase; }\n    #div_rating > div.row .column1 {\n      width: 150px;\n      padding-top: 5px; }\n      #div_rating > div.row .column1 label {\n        color: #2BB673;\n        font: 300 20px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_rating > div.row .column1 label.small {\n          font-size: 12px; }\n    #div_rating > div.row .column2 {\n      -webkit-flex-grow: 1;\n      -webkit-box-flex: 1;\n      -moz-flex-grow: 1;\n      -ms-flex-positive: 1;\n      flex-grow: 1; }\n      #div_rating > div.row .column2 .rating-stars {\n        margin-left: 65px; }\n      #div_rating > div.row .column2 textarea {\n        -webkit-flex-grow: 1;\n        -webkit-box-flex: 1;\n        -moz-flex-grow: 1;\n        -ms-flex-positive: 1;\n        flex-grow: 1;\n        display: block;\n        height: 95px;\n        padding: 10px; }\n  #div_rating .header div {\n    width: 150px; }\n  #div_rating .header .comment {\n    color: #006737;\n    font: 400 italic 9px \"Korolev\", Tahoma, Arial, sans-serif; }\n  #div_rating .header .title {\n    color: #2BB673;\n    font: 900 20px \"Korolev\", Tahoma, Arial, sans-serif; }\n  #div_rating .identificacao > div label {\n    color: #2BB673;\n    font: 400 12px \"Korolev\", Tahoma, Arial, sans-serif;\n    width: 120px;\n    display: block; }\n    #div_rating .identificacao > div label:nth-child(n+2) {\n      margin-left: 20px; }\n  #div_rating .identificacao > div input {\n    -webkit-flex-grow: 1;\n    -webkit-box-flex: 1;\n    -moz-flex-grow: 1;\n    -ms-flex-positive: 1;\n    flex-grow: 1;\n    display: block; }\n  #div_rating .person {\n    background-color: #D1ECEE;\n    margin: 10px -20px;\n    padding: 5px 20px; }\n    #div_rating .person img {\n      width: 113px;\n      height: 113px; }\n    #div_rating .person > div {\n      width: 150px;\n      margin-left: 30px; }\n      #div_rating .person > div > div {\n        margin: 5px 0; }\n      #div_rating .person > div .name {\n        color: #006737;\n        font: 600 20px \"Korolev\", Tahoma, Arial, sans-serif; }\n      #div_rating .person > div .specs {\n        color: #2BB673;\n        font: 300 12px \"Korolev\", Tahoma, Arial, sans-serif; }\n      #div_rating .person > div .price {\n        color: #2BB673;\n        font: 300 12px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_rating .person > div .price span {\n          color: #A6A9AB;\n          font: 600 23px \"Korolev\", Tahoma, Arial, sans-serif; }\n    #div_rating .person .additional {\n      -webkit-flex-grow: 1;\n      -webkit-box-flex: 1;\n      -moz-flex-grow: 1;\n      -ms-flex-positive: 1;\n      flex-grow: 1;\n      -webkit-flex-shrink: 1;\n      -webkit-box-flex: 1;\n      -moz-flex-shrink: 1;\n      -ms-flex-negative: 1;\n      flex-shrink: 1;\n      -webkit-flex-basis: auto;\n      -moz-flex-basis: auto;\n      -ms-flex-preferred-size: auto;\n      flex-basis: auto; }\n      #div_rating .person .additional > div {\n        width: 100%; }\n        #div_rating .person .additional > div div {\n          height: 20px;\n          font: 400 12px \"Korolev\", Tahoma, Arial, sans-serif;\n          margin: 0; }\n          #div_rating .person .additional > div div:nth-child(odd) {\n            color: #2BB673;\n            width: 100px;\n            text-align: right;\n            padding-right: 10px; }\n          #div_rating .person .additional > div div:nth-child(even) {\n            color: #6D6E71; }\n  #div_rating .clinica {\n    background-color: #D1ECEE;\n    margin: 10px -20px;\n    padding: 5px 20px; }\n    #div_rating .clinica img {\n      width: 113px;\n      height: 113px; }\n    #div_rating .clinica > div {\n      margin-left: 30px;\n      -webkit-flex-grow: 0;\n      -webkit-box-flex: 0;\n      -moz-flex-grow: 0;\n      -ms-flex-positive: 0;\n      flex-grow: 0;\n      -webkit-flex-shrink: 1;\n      -webkit-box-flex: 1;\n      -moz-flex-shrink: 1;\n      -ms-flex-negative: 1;\n      flex-shrink: 1;\n      -webkit-flex-basis: auto;\n      -moz-flex-basis: auto;\n      -ms-flex-preferred-size: auto;\n      flex-basis: auto;\n      display: block; }\n      #div_rating .clinica > div > div {\n        margin: 5px 0; }\n        #div_rating .clinica > div > div .name {\n          color: #006737;\n          font: 600 20px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_rating .clinica > div > div .address {\n          color: #6D6E71;\n          font: 300 12px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_rating .clinica > div > div.description {\n          color: #6D6E71;\n          font: 300 9px \"Korolev\", Tahoma, Arial, sans-serif;\n          text-align: justify;\n          display: inline-block; }\n  #div_rating .agree {\n    margin-top: 20px; }\n    #div_rating .agree button {\n      border: none;\n      background: url(" + __webpack_require__(384) + ") no-repeat center center;\n      width: 294px;\n      height: 43px;\n      color: white;\n      font: 700 19px \"Korolev\", Tahoma, Arial, sans-serif; }\n    #div_rating .agree h1 {\n      margin-top: 10px;\n      color: #2BB673;\n      font: 700 29px \"Korolev\", Tahoma, Arial, sans-serif; }\n\n#div_promo_pagina {\n  background-color: white; }\n  #div_promo_pagina #header {\n    width: 850px;\n    margin: 0 auto;\n    height: 100px;\n    -webkit-flex-grow: 0;\n    -webkit-box-flex: 0;\n    -moz-flex-grow: 0;\n    -ms-flex-positive: 0;\n    flex-grow: 0;\n    -webkit-flex-shrink: 0;\n    -webkit-box-flex: 0;\n    -moz-flex-shrink: 0;\n    -ms-flex-negative: 0;\n    flex-shrink: 0;\n    -webkit-flex-basis: auto;\n    -moz-flex-basis: auto;\n    -ms-flex-preferred-size: auto;\n    flex-basis: auto; }\n    #div_promo_pagina #header .search {\n      font: normal 14px \"Korolev\", Tahoma, Arial, sans-serif;\n      color: #2BB673;\n      text-decoration: none;\n      background: url(" + __webpack_require__(385) + ") no-repeat right center;\n      display: block;\n      height: 28px;\n      line-height: 28px;\n      width: 120px; }\n    #div_promo_pagina #header .lang {\n      width: 120px;\n      text-align: right;\n      font: lighter 14px \"Korolev\", Tahoma, Arial, sans-serif;\n      color: #D1ECEE; }\n      #div_promo_pagina #header .lang a {\n        color: #2BB673;\n        text-decoration: none; }\n  #div_promo_pagina #main {\n    width: 850px;\n    margin: 0 auto; }\n    #div_promo_pagina #main .specs {\n      border-left: 2px solid #2BB673;\n      margin: 10px 0;\n      width: 185px;\n      padding-left: 15px; }\n      #div_promo_pagina #main .specs h1 {\n        font: normal 10px \"Korolev\", Tahoma, Arial, sans-serif;\n        color: #006737;\n        margin-bottom: 5px; }\n      #div_promo_pagina #main .specs a {\n        text-decoration: none;\n        color: #2BB673;\n        font: normal 10px \"Korolev\", Tahoma, Arial, sans-serif;\n        display: block; }\n    #div_promo_pagina #main .info {\n      -webkit-flex-grow: 1;\n      -webkit-box-flex: 1;\n      -moz-flex-grow: 1;\n      -ms-flex-positive: 1;\n      flex-grow: 1;\n      -webkit-flex-shrink: 1;\n      -webkit-box-flex: 1;\n      -moz-flex-shrink: 1;\n      -ms-flex-negative: 1;\n      flex-shrink: 1;\n      -webkit-flex-basis: auto;\n      -moz-flex-basis: auto;\n      -ms-flex-preferred-size: auto;\n      flex-basis: auto;\n      padding-right: 10px; }\n      #div_promo_pagina #main .info .breadcrumbs {\n        margin: 10px 0;\n        color: #A6A9AB;\n        font: normal 9px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_promo_pagina #main .info .breadcrumbs a {\n          text-decoration: none;\n          color: #2BB673; }\n      #div_promo_pagina #main .info h1 {\n        color: #006737;\n        font: 500 16px \"Korolev\", Tahoma, Arial, sans-serif; }\n      #div_promo_pagina #main .info h2 {\n        color: #6D6E71;\n        font: 300 14px \"Korolev\", Tahoma, Arial, sans-serif; }\n      #div_promo_pagina #main .info .head {\n        border-top: 1px solid #D1ECEE;\n        border-bottom: 1px solid #D1ECEE;\n        height: 37px;\n        margin: 5px 0; }\n        #div_promo_pagina #main .info .head .medicos h1 {\n          font: normal 16px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: white;\n          background-color: #2BB673;\n          padding: 2px 6px;\n          text-align: center;\n          display: inline-block; }\n        #div_promo_pagina #main .info .head .medicos h2 {\n          font: normal 10px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: #006737;\n          display: inline-block; }\n        #div_promo_pagina #main .info .head .order {\n          font: 500 italic 9px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: #6D6E71; }\n          #div_promo_pagina #main .info .head .order a {\n            color: #A6A9AB;\n            margin-left: 10px; }\n        #div_promo_pagina #main .info .head .checks {\n          font: 500 italic 9px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: #A6A9AB;\n          line-height: 9px; }\n          #div_promo_pagina #main .info .head .checks .selectbox {\n            border: 1px solid #2BB673;\n            padding: 3px; }\n            #div_promo_pagina #main .info .head .checks .selectbox .sb-current {\n              border: 0; }\n      #div_promo_pagina #main .info .promo {\n        margin: 10px 0;\n        padding-bottom: 10px;\n        border-bottom: 1px solid #D1ECEE; }\n        #div_promo_pagina #main .info .promo .title h1 {\n          color: #006737;\n          font: 500 16px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_promo_pagina #main .info .promo .title h2 {\n          color: #2BB673;\n          font: 300 10px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_promo_pagina #main .info .promo .info .short {\n          margin-right: 10px;\n          color: #006737; }\n          #div_promo_pagina #main .info .promo .info .short h1 {\n            font: 500 30px \"Korolev\", Tahoma, Arial, sans-serif; }\n          #div_promo_pagina #main .info .promo .info .short h2 {\n            font: 500 13px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #006737;\n            margin: 0;\n            padding: 0; }\n        #div_promo_pagina #main .info .promo .info .banner {\n          height: 150px; }\n        #div_promo_pagina #main .info .promo .description {\n          width: 630px;\n          padding-top: 10px;\n          color: #6D6E71;\n          font: 400 9px \"Korolev\", Tahoma, Arial, sans-serif;\n          text-align: justify; }\n      #div_promo_pagina #main .info .main-footer {\n        -webkit-flex-grow: 1;\n        -webkit-box-flex: 1;\n        -moz-flex-grow: 1;\n        -ms-flex-positive: 1;\n        flex-grow: 1;\n        -webkit-flex-shrink: 1;\n        -webkit-box-flex: 1;\n        -moz-flex-shrink: 1;\n        -ms-flex-negative: 1;\n        flex-shrink: 1;\n        -webkit-flex-basis: auto;\n        -moz-flex-basis: auto;\n        -ms-flex-preferred-size: auto;\n        flex-basis: auto; }\n        #div_promo_pagina #main .info .main-footer .pagination {\n          font: 700 14px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: #2BB673; }\n          #div_promo_pagina #main .info .main-footer .pagination .first, #div_promo_pagina #main .info .main-footer .pagination .prev, #div_promo_pagina #main .info .main-footer .pagination .next, #div_promo_pagina #main .info .main-footer .pagination .last {\n            margin-left: 10px;\n            margin-right: 10px;\n            font: 500 9px \"Korolev\", Tahoma, Arial, sans-serif; }\n          #div_promo_pagina #main .info .main-footer .pagination .page {\n            border: 2px solid #2BB673;\n            margin: 0 3px;\n            font: 700 14px \"Korolev\", Tahoma, Arial, sans-serif;\n            text-align: center;\n            height: 20px;\n            width: 20px;\n            line-height: 20px;\n            display: block;\n            cursor: pointer; }\n          #div_promo_pagina #main .info .main-footer .pagination .current {\n            background-color: #2BB673;\n            color: white; }\n        #div_promo_pagina #main .info .main-footer .bottom-text {\n          margin-top: 20px;\n          color: #2BB673;\n          text-align: center;\n          font: 500 12px \"Korolev\", Tahoma, Arial, sans-serif; }\n\n#div_promocoes {\n  margin: 30px auto;\n  width: 850px;\n  -webkit-flex-grow: 1;\n  -webkit-box-flex: 1;\n  -moz-flex-grow: 1;\n  -ms-flex-positive: 1;\n  flex-grow: 1; }\n  #div_promocoes #menu {\n    width: 850px;\n    position: relative; }\n    #div_promocoes #menu a {\n      width: 179px;\n      height: 42px;\n      background: url(" + __webpack_require__(391) + ") no-repeat center center;\n      text-decoration: none;\n      font: 600 20px \"Korolev\", Tahoma, Arial, sans-serif;\n      color: #2BB673;\n      margin-left: -31px; }\n    #div_promocoes #menu a.current {\n      background-image: url(" + __webpack_require__(392) + "); }\n    #div_promocoes #menu a:first-child {\n      background-image: url(" + __webpack_require__(393) + ");\n      width: 253px;\n      margin: 0; }\n    #div_promocoes #menu a.current:first-child {\n      background-image: url(" + __webpack_require__(394) + "); }\n    #div_promocoes #menu .promocoes {\n      width: 120px;\n      height: 25px;\n      line-height: 25px;\n      text-align: center;\n      font: 700 20px \"Korolev\", Tahoma, Arial, sans-serif;\n      text-transform: uppercase;\n      text-decoration: none;\n      color: white;\n      background-color: #EE1D24;\n      background-image: none;\n      display: block;\n      position: absolute;\n      bottom: 0;\n      right: 10px; }\n  #div_promocoes #content {\n    background: #D1ECEE;\n    width: 808px;\n    margin: -1px auto 0 auto;\n    padding: 20px;\n    -webkit-flex-grow: 1;\n    -webkit-box-flex: 1;\n    -moz-flex-grow: 1;\n    -ms-flex-positive: 1;\n    flex-grow: 1; }\n    #div_promocoes #content .add-promo > div {\n      margin-top: 10px; }\n    #div_promocoes #content .add-promo .add {\n      color: black;\n      font: 500 16px \"Korolev\", Tahoma, Arial, sans-serif; }\n      #div_promocoes #content .add-promo .add:before {\n        content: '';\n        display: inline-block;\n        width: 10px;\n        height: 10px;\n        margin-right: 2px;\n        background: url(" + __webpack_require__(395) + ") no-repeat center center; }\n    #div_promocoes #content .add-promo .col2 label {\n      color: #006737;\n      font: 500 16px \"Korolev\", Tahoma, Arial, sans-serif;\n      display: block;\n      width: 144px; }\n    #div_promocoes #content .add-promo .col2 > input {\n      width: 300px;\n      margin-right: 20px; }\n    #div_promocoes #content .add-promo .col2 .date input {\n      width: 200px; }\n    #div_promocoes #content .add-promo .col2 .date input[name=\"day\"], #div_promocoes #content .add-promo .col2 .date input[name=\"month\"] {\n      width: 48px; }\n    #div_promocoes #content .add-promo .col2 .date input[name=\"year\"] {\n      width: 78px; }\n    #div_promocoes #content .add-promo .col2 .selectbox {\n      width: 302px;\n      height: 33px;\n      background-color: white;\n      padding: 0;\n      margin-right: 20px; }\n      #div_promocoes #content .add-promo .col2 .selectbox .sb-current {\n        border: none;\n        height: 33px; }\n    #div_promocoes #content .add-promo .col2 .fill {\n      -webkit-flex-grow: 1;\n      -webkit-box-flex: 1;\n      -moz-flex-grow: 1;\n      -ms-flex-positive: 1;\n      flex-grow: 1;\n      -webkit-flex-shrink: 1;\n      -webkit-box-flex: 1;\n      -moz-flex-shrink: 1;\n      -ms-flex-negative: 1;\n      flex-shrink: 1;\n      -webkit-flex-basis: auto;\n      -moz-flex-basis: auto;\n      -ms-flex-preferred-size: auto;\n      flex-basis: auto;\n      color: #2BB673;\n      font: 300 12px \"Korolev\", Tahoma, Arial, sans-serif; }\n    #div_promocoes #content .add-promo .col1 .fill {\n      -webkit-flex-grow: 1;\n      -webkit-box-flex: 1;\n      -moz-flex-grow: 1;\n      -ms-flex-positive: 1;\n      flex-grow: 1;\n      -webkit-flex-shrink: 1;\n      -webkit-box-flex: 1;\n      -moz-flex-shrink: 1;\n      -ms-flex-negative: 1;\n      flex-shrink: 1;\n      -webkit-flex-basis: auto;\n      -moz-flex-basis: auto;\n      -ms-flex-preferred-size: auto;\n      flex-basis: auto;\n      color: #2BB673;\n      font: 300 12px \"Korolev\", Tahoma, Arial, sans-serif; }\n    #div_promocoes #content .add-promo .col1 label {\n      color: #006737;\n      font: 500 16px \"Korolev\", Tahoma, Arial, sans-serif;\n      display: block;\n      width: 144px; }\n    #div_promocoes #content .add-promo .col1 textarea {\n      width: 565px;\n      height: 65px; }\n    #div_promocoes #content .add-promo .col1 button {\n      border: none;\n      display: inline-block;\n      width: 149px;\n      height: 30px;\n      text-align: center;\n      font: 600 14px \"Korolev\", Tahoma, Arial, sans-serif;\n      color: white;\n      background: url(" + __webpack_require__(386) + ") no-repeat center center;\n      text-decoration: none;\n      line-height: 30px;\n      margin: 10px 0; }\n    #div_promocoes #content .promos .promo {\n      margin: 10px 0;\n      padding-bottom: 10px;\n      border-bottom: 1px solid #2BB673; }\n      #div_promocoes #content .promos .promo .title h1 {\n        color: #006737;\n        font: 500 16px \"Korolev\", Tahoma, Arial, sans-serif; }\n      #div_promocoes #content .promos .promo .title h2 {\n        color: #2BB673;\n        font: 300 10px \"Korolev\", Tahoma, Arial, sans-serif; }\n      #div_promocoes #content .promos .promo .info .short {\n        width: 150px;\n        margin-right: 10px;\n        color: #006737; }\n        #div_promocoes #content .promos .promo .info .short h1 {\n          font: 500 30px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_promocoes #content .promos .promo .info .short h2 {\n          font: 500 13px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: #006737;\n          margin: 0;\n          padding: 0; }\n      #div_promocoes #content .promos .promo .info .banner {\n        height: 150px; }\n      #div_promocoes #content .promos .promo .description {\n        padding-top: 10px;\n        color: #6D6E71;\n        font: 400 9px \"Korolev\", Tahoma, Arial, sans-serif;\n        text-align: justify; }\n    #div_promocoes #content .main-footer {\n      -webkit-flex-grow: 10;\n      -webkit-box-flex: 10;\n      -moz-flex-grow: 10;\n      -ms-flex-positive: 10;\n      flex-grow: 10;\n      -webkit-flex-shrink: 1;\n      -webkit-box-flex: 1;\n      -moz-flex-shrink: 1;\n      -ms-flex-negative: 1;\n      flex-shrink: 1;\n      -webkit-flex-basis: auto;\n      -moz-flex-basis: auto;\n      -ms-flex-preferred-size: auto;\n      flex-basis: auto; }\n      #div_promocoes #content .main-footer .pagination {\n        font: 700 14px \"Korolev\", Tahoma, Arial, sans-serif;\n        color: #2BB673; }\n        #div_promocoes #content .main-footer .pagination .first, #div_promocoes #content .main-footer .pagination .prev, #div_promocoes #content .main-footer .pagination .next, #div_promocoes #content .main-footer .pagination .last {\n          margin-left: 10px;\n          margin-right: 10px;\n          font: 500 9px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_promocoes #content .main-footer .pagination .page {\n          border: 2px solid #2BB673;\n          margin: 0 3px;\n          font: 700 14px \"Korolev\", Tahoma, Arial, sans-serif;\n          text-align: center;\n          height: 20px;\n          width: 20px;\n          line-height: 20px;\n          display: block;\n          cursor: pointer; }\n        #div_promocoes #content .main-footer .pagination .current {\n          background-color: #2BB673;\n          color: white; }\n\n.doctor-form {\n  position: relative; }\n  .doctor-form .add-edit {\n    margin-bottom: 10px; }\n  .doctor-form__item label.or {\n    text-transform: uppercase;\n    color: #2BB673; }\n  .doctor-form__item .comment {\n    margin-left: 40px; }\n  .doctor-form__image img {\n    margin-right: 20px;\n    border-radius: 50%; }\n  .doctor-form__name {\n    position: relative; }\n    .doctor-form__name .edit:hover, .doctor-form__name .upload-image input[type=\"file\"] + label:hover, .upload-image .doctor-form__name input[type=\"file\"] + label:hover {\n      color: #EE1D24; }\n    .doctor-form__name .edit:active, .doctor-form__name .upload-image input[type=\"file\"] + label:active, .upload-image .doctor-form__name input[type=\"file\"] + label:active {\n      color: #acdde0; }\n    .doctor-form__name .rating {\n      margin-left: auto; }\n  .doctor-form__btn {\n    margin: 0 auto; }\n  .doctor-form .calendar {\n    margin: 50px auto 15px; }\n\n.schedule {\n  position: relative;\n  margin: 0 -15px 10px;\n  background: #fff; }\n  .schedule > div:not(.calendar) {\n    padding-left: 15px;\n    padding-right: 10px; }\n  .schedule:before {\n    width: 97%;\n    height: 2px;\n    left: 15px;\n    top: 70px;\n    background: #2BB673; }\n  .schedule-info {\n    -webkit-flex-grow: 1;\n    -webkit-box-flex: 1;\n    -moz-flex-grow: 1;\n    -ms-flex-positive: 1;\n    flex-grow: 1;\n    -webkit-flex-shrink: 0;\n    -webkit-box-flex: 0;\n    -moz-flex-shrink: 0;\n    -ms-flex-negative: 0;\n    flex-shrink: 0;\n    -webkit-flex-basis: 100%;\n    -moz-flex-basis: 100%;\n    -ms-flex-preferred-size: 100%;\n    flex-basis: 100%;\n    font-size: 16px;\n    line-height: 32px;\n    background: #2BB673;\n    color: #FFF; }\n    .schedule-info__text {\n      font-size: 12px; }\n  .schedule-block {\n    width: 50%;\n    color: #006737; }\n    .schedule-block-left {\n      position: relative; }\n      .schedule-block-left:before {\n        right: 0;\n        width: 2px;\n        height: 100%;\n        background: #2BB673; }\n      .schedule-block-left:after {\n        top: 100%;\n        right: -5px;\n        width: 0;\n        height: 0;\n        border-top: 20px solid #2BB673;\n        border-left: 6px solid transparent;\n        border-right: 6px solid transparent; }\n    .schedule-block-right {\n      padding-left: 10px !important; }\n    .schedule-block-title {\n      font-size: 16px;\n      line-height: 3; }\n    .schedule-block-labels {\n      font-size: 8px; }\n    .schedule-block-day {\n      height: 40px; }\n      .schedule-block-day__title {\n        width: 8%;\n        text-transform: uppercase; }\n    .schedule-block-time__line {\n      text-align: center;\n      font-size: 9px;\n      line-height: 25px;\n      height: 25px; }\n      .schedule-block-time__line:last-of-type div {\n        box-shadow: none; }\n    .schedule-block__btn, .schedule-block__item {\n      width: 60px;\n      flex-grow: 1; }\n    .schedule-block__item div,\n    .schedule-block__item input[type=\"text\"] {\n      width: inherit;\n      margin: auto; }\n    .schedule-block__item input[type=\"text\"] {\n      line-height: 30px; }\n    .schedule-block__item-interval {\n      width: 30px; }\n      .schedule-block__item-interval input[type=\"text\"] {\n        width: inherit; }\n\n.doctor {\n  position: relative;\n  padding: 10px 0;\n  line-height: 1; }\n  .doctor__image img {\n    max-width: 90px;\n    margin-right: 20px;\n    border-radius: 50%; }\n  .doctor-block {\n    position: relative;\n    -webkit-flex-grow: 1;\n    -webkit-box-flex: 1;\n    -moz-flex-grow: 1;\n    -ms-flex-positive: 1;\n    flex-grow: 1; }\n    .doctor-block .edit, .doctor-block .upload-image input[type=\"file\"] + label, .upload-image .doctor-block input[type=\"file\"] + label {\n      position: absolute;\n      bottom: 0;\n      right: 0; }\n  .doctor__name {\n    font-weight: 500;\n    font-size: 16px;\n    color: #006737;\n    cursor: pointer; }\n    .doctor__name:hover {\n      color: #2BB673; }\n    .doctor__name:active {\n      color: #acdde0; }\n  .doctor__experience, .doctor__specs {\n    font-size: 12px; }\n  .doctor__specs {\n    width: 50%;\n    line-height: 1.5;\n    color: #2BB673; }\n  .doctor__describe, .doctor__price {\n    font-weight: 300;\n    font-size: 14px; }\n  .doctor__describe {\n    margin: 10px 0;\n    color: #6D6E71;\n    line-height: 1.5; }\n  .doctor__experience, .doctor__price {\n    display: inline; }\n  .doctor__experience {\n    margin-right: 100px;\n    color: #006737; }\n  .doctor__price {\n    color: #939598; }\n    .doctor__price span {\n      font-size: 14px;\n      margin-left: 5px; }\n\n.rating {\n  font-style: italic;\n  color: #939598;\n  cursor: pointer; }\n  .rating-block {\n    display: inline-block; }\n    .rating-block:last-child {\n      margin-left: 20px; }\n  .rating__value {\n    font-size: 26px; }\n  .rating__name, .rating__overall {\n    position: relative; }\n  .rating__name {\n    top: -12px;\n    font-size: 8px; }\n  .rating__overall {\n    top: -8px;\n    font-size: 15px; }\n  .rating:hover {\n    color: #2BB673; }\n  .rating:active {\n    color: #acdde0; }\n\n.info-clinic-general-block {\n  padding-bottom: 10px;\n  margin-bottom: 10px; }\n\n.info-clinic__item img {\n  width: 70px;\n  height: 70px; }\n\n.info-clinic__label {\n  display: inline-block;\n  min-width: 20%;\n  font-weight: 500;\n  font-size: 16px;\n  color: #006737; }\n\n.info-clinic__value {\n  font-weight: 300;\n  font-size: 16px;\n  color: #6D6E71; }\n  .info-clinic__value--info {\n    line-height: 1.5; }\n\n.info-clinic__map {\n  width: 100%;\n  line-height: 265px;\n  font-weight: 500;\n  font-size: 74px;\n  color: #D1ECEE;\n  text-transform: uppercase;\n  text-align: center;\n  background: #FFF; }\n\n.info-clinic__btn {\n  margin: 0 auto;\n  max-width: 30%;\n  margin-top: 30px; }\n\n.info-clinic-contacts > * {\n  -webkit-flex-grow: 1;\n  -webkit-box-flex: 1;\n  -moz-flex-grow: 1;\n  -ms-flex-positive: 1;\n  flex-grow: 1; }\n\n.info-clinic-additional-block .info-clinic__item, .info-clinic-additional-block .info-clinic__value {\n  display: block; }\n\n#div_registration_clinica {\n  background: white;\n  width: 850px;\n  margin: 30px auto; }\n  #div_registration_clinica > div {\n    margin: 10px; }\n  #div_registration_clinica .header div {\n    width: 150px; }\n  #div_registration_clinica .header .comment {\n    color: #006737;\n    font: 400 italic 9px \"Korolev\", Tahoma, Arial, sans-serif; }\n  #div_registration_clinica .header .title {\n    color: #2BB673;\n    font: 900 20px \"Korolev\", Tahoma, Arial, sans-serif; }\n  #div_registration_clinica .main .fill, #div_registration_clinica .modal-info-clinic .fill {\n    -webkit-flex-grow: 1;\n    -webkit-box-flex: 1;\n    -moz-flex-grow: 1;\n    -ms-flex-positive: 1;\n    flex-grow: 1;\n    -webkit-flex-shrink: 1;\n    -webkit-box-flex: 1;\n    -moz-flex-shrink: 1;\n    -ms-flex-negative: 1;\n    flex-shrink: 1;\n    -webkit-flex-basis: auto;\n    -moz-flex-basis: auto;\n    -ms-flex-preferred-size: auto;\n    flex-basis: auto; }\n  #div_registration_clinica .main button, #div_registration_clinica .modal-info-clinic button {\n    border: none;\n    display: inline-block;\n    width: 149px;\n    height: 30px;\n    text-align: center;\n    font: 600 14px \"Korolev\", Tahoma, Arial, sans-serif;\n    color: white;\n    background: url(" + __webpack_require__(386) + ") no-repeat center center;\n    text-decoration: none;\n    line-height: 30px; }\n  #div_registration_clinica .main > div, #div_registration_clinica .modal-info-clinic > div {\n    padding: 10px 0; }\n    #div_registration_clinica .main > div > h1, #div_registration_clinica .modal-info-clinic > div > h1 {\n      color: #A6A9AB;\n      font: 600 18px \"Korolev\", Tahoma, Arial, sans-serif;\n      text-transform: uppercase; }\n      #div_registration_clinica .main > div > h1 > span, #div_registration_clinica .modal-info-clinic > div > h1 > span {\n        text-transform: none;\n        font: 400 18px \"Korolev\", Tahoma, Arial, sans-serif; }\n    #div_registration_clinica .main > div > *, #div_registration_clinica .modal-info-clinic > div > * {\n      margin-left: 10px; }\n      #div_registration_clinica .main > div > *:first-child, #div_registration_clinica .modal-info-clinic > div > *:first-child {\n        margin-left: 0; }\n    #div_registration_clinica .main > div label, #div_registration_clinica .modal-info-clinic > div label {\n      font: 300 12px \"Korolev\", Tahoma, Arial, sans-serif;\n      color: #2BB673;\n      display: block;\n      width: 120px;\n      line-height: 35px; }\n    #div_registration_clinica .main > div input[type=\"text\"], #div_registration_clinica .modal-info-clinic > div input[type=\"text\"], #div_registration_clinica .main > div input[type=\"password\"], #div_registration_clinica .modal-info-clinic > div input[type=\"password\"] {\n      width: 275px;\n      padding: 1px; }\n    #div_registration_clinica .main > div textarea, #div_registration_clinica .modal-info-clinic > div textarea {\n      width: 275px;\n      height: 80px;\n      padding: 1px; }\n    #div_registration_clinica .main > div .selectbox, #div_registration_clinica .modal-info-clinic > div .selectbox {\n      border: 1px solid #2BB673;\n      height: 33px;\n      width: 275px;\n      padding: 1px; }\n      #div_registration_clinica .main > div .selectbox .sb-current, #div_registration_clinica .modal-info-clinic > div .selectbox .sb-current {\n        height: 33px;\n        border-bottom: 0;\n        line-height: 33px; }\n    #div_registration_clinica .main > div .width415, #div_registration_clinica .modal-info-clinic > div .width415 {\n      width: 415px; }\n    #div_registration_clinica .main > div .info, #div_registration_clinica .modal-info-clinic > div .info {\n      width: 380px;\n      background-color: #D1ECEE;\n      padding: 10px;\n      color: #2BB673;\n      font: 300 12px \"Korolev\", Tahoma, Arial, sans-serif; }\n    #div_registration_clinica .main > div .col > div, #div_registration_clinica .modal-info-clinic > div .col > div {\n      margin-top: 10px; }\n      #div_registration_clinica .main > div .col > div:first-child, #div_registration_clinica .modal-info-clinic > div .col > div:first-child {\n        margin-top: 0; }\n      #div_registration_clinica .main > div .col > div input, #div_registration_clinica .modal-info-clinic > div .col > div input {\n        margin-left: 10px; }\n    #div_registration_clinica .main > div .captcha, #div_registration_clinica .modal-info-clinic > div .captcha {\n      border: 1px solid #2BB673;\n      width: 180px;\n      height: 70px;\n      margin-left: 10px; }\n  #div_registration_clinica .agree div {\n    margin-bottom: 15px; }\n    #div_registration_clinica .agree div label {\n      font: 400 italic 9px \"Korolev\", Tahoma, Arial, sans-serif;\n      color: #006737; }\n      #div_registration_clinica .agree div label a {\n        color: #A6A9AB; }\n    #div_registration_clinica .agree div input[type=\"checkbox\"] + label {\n      background-position: left center;\n      padding-left: 15px; }\n  #div_registration_clinica .agree button {\n    border: none;\n    background: url(" + __webpack_require__(384) + ") no-repeat center center;\n    width: 294px;\n    height: 43px;\n    color: white;\n    font: 700 19px \"Korolev\", Tahoma, Arial, sans-serif; }\n\n.select-search {\n  margin-bottom: 10px; }\n\n.select-period__label {\n  display: inline-block;\n  line-height: 33px;\n  font-weight: 500;\n  font-size: 16px;\n  color: #006737; }\n\n.select-period .rdt input[type=\"text\"] {\n  width: 145px;\n  margin-left: 15px; }\n\n.select-period .rdt:first-of-type .rdtPicker {\n  left: 15px; }\n\n.select-period .rdt:last-of-type .rdtPicker {\n  right: 0; }\n\n.appointment-form fieldset {\n  margin-bottom: 10px; }\n\n.appointment-form-block {\n  -webkit-flex-grow: 1;\n  -webkit-box-flex: 1;\n  -moz-flex-grow: 1;\n  -ms-flex-positive: 1;\n  flex-grow: 1; }\n  .appointment-form-block-left {\n    margin-right: 20px; }\n  .appointment-form-block-right input[type=\"text\"] {\n    max-width: 205px; }\n  .appointment-form-block .calendar {\n    margin-left: auto; }\n    .appointment-form-block .calendar-times__time .status {\n      cursor: pointer; }\n\n.appointment-form__item .date-block {\n  min-width: 205px; }\n  .appointment-form__item .date-block input[type=\"text\"] {\n    width: 50px; }\n    .appointment-form__item .date-block input[type=\"text\"]:last-child {\n      width: 80px; }\n\n.appointment-form__item textarea {\n  width: 315px;\n  min-height: 125px;\n  -webkit-flex-grow: 0;\n  -webkit-box-flex: 0;\n  -moz-flex-grow: 0;\n  -ms-flex-positive: 0;\n  flex-grow: 0; }\n\n.appointment-form__item .negative {\n  color: #EE1D24; }\n\n.appointment-form-options {\n  width: 315px;\n  margin-left: auto; }\n  .appointment-form-options .appointment-form__item:first-of-type {\n    margin-right: 20px; }\n\n.appointment-form__btn {\n  margin: 0 auto; }\n\n.consult {\n  border-bottom: 1px solid #2BB673;\n  line-height: 2; }\n  .consult-labels {\n    border-top: 1px solid #2BB673;\n    border-bottom: 1px solid #F0F8F8; }\n    .consult-labels .consult-block {\n      padding-bottom: 0; }\n  .consult-block {\n    width: 25%; }\n    .consult-block--client {\n      width: 30%;\n      padding-bottom: 10px; }\n    .consult-block--edit {\n      -webkit-flex-grow: 1;\n      -webkit-box-flex: 1;\n      -moz-flex-grow: 1;\n      -ms-flex-positive: 1;\n      flex-grow: 1;\n      width: 20%;\n      line-height: 66px; }\n    .consult-block:nth-of-type(2n) {\n      background: #F0F8F8; }\n    .consult-block:not(:first-of-type) > * {\n      padding-left: 25px; }\n  .consult__title {\n    height: 32px;\n    background: #D1ECEE;\n    font-weight: 500;\n    font-size: 16px;\n    color: #006737; }\n  .consult__item {\n    font-weight: 500;\n    font-size: 16px;\n    color: #6D6E71; }\n  .consult__additional {\n    line-height: 1;\n    font-weight: 300;\n    font-size: 12px;\n    color: #6D6E71; }\n  .consult__time {\n    margin-left: 45px;\n    font-weight: 500;\n    font-size: 16px;\n    color: #221E1F; }\n", ""]);
+	exports.push([module.id, "@charset \"UTF-8\";\n/**\n* SassFlexbox\n* Manage Flexbox in Sass easily.\n*\n* @author     Samuel Marchal (zessx)\n* @version    0.1\n*/\n/*\n    Display\n */\n.main-header .select-search, .form__item, .modal-form__item, .promo-form__item, .doctor-form__item, .info-clinic__item, .appointment-form__item, #footer-container, #footer-container > div, #search #search-container, #search #search-container .buttons, .rating-stars, .Select-control, .header-nav, .header-nav-list, .calendar, .calendar-week, .calendar-times, .calendar-legend, .chosen-specs, .show-input--vacation:checked ~ .vacation, .show-input--schedule:checked ~ .schedule, .page-nav, #div_marcar_consulta, #div_marcar_consulta .header, #div_marcar_consulta .header .logo-container, #div_marcar_consulta .identificacao .container, #div_marcar_consulta .pedido .container, #div_marcar_consulta .identificacao .container .column1 > div, #div_marcar_consulta .identificacao .container .column2 > div, #div_marcar_consulta .pedido .container .column1 > div, #div_marcar_consulta .pedido .container .column2 > div, #div_marcar_consulta .identificacao .container .column1 > div > div, #div_marcar_consulta .pedido .container .column1 > div > div, #div_marcar_consulta .identificacao .container .column2 > div > div, #div_marcar_consulta .pedido .container .column2 > div > div, #div_marcar_consulta .identificacao .clinica-container, #div_marcar_consulta .pedido .clinica-container, #div_marcar_consulta .identificacao .clinica-container .row, #div_marcar_consulta .pedido .clinica-container .row, #div_marcar_consulta .confirmacao .person, #div_marcar_consulta .confirmacao .person > div, #div_marcar_consulta .confirmacao .person .additional, #div_marcar_consulta .confirmacao .person .additional > div, #div_marcar_consulta .agree, #div_login, #div_login .header, #div_login .header .logo-container, #div_login .inputs, #div_login .agree, #div_especialistas #header, #div_especialistas #main, #div_especialistas #main .info, #div_especialistas #main .info .head, #div_especialistas #main .info .person, #div_especialistas #main .info .person .photo_container, #div_especialistas #main .info .person .info_container, #div_especialistas #main .info .person .info_container .ratings, #div_especialistas #main .info .person .info_container .ratings .rating, #div_especialistas #main .info .person .info_container .ratings .aval, #div_especialistas #main .info .person .info_container .buttons, #div_especialistas #main .info .person .info_container .buttons .price, #div_especialistas #main .info .person .info_container .list .row, #div_especialistas #main .info .main-footer, #div_especialistas #main .info .main-footer .pagination, .stats, .stats-graph .stats-rating, #div_classificacao, #div_classificacao .header, #div_classificacao .header .logo-container, #div_classificacao .identificacao > div, #div_classificacao .comment, #div_classificacao .agree, #div_index, #div_especialistas_completo #header, #div_especialistas_completo #main, #div_especialistas_completo #main .info, #div_especialistas_completo #main .info .person, #div_especialistas_completo #main .info .person .photo_container, #div_especialistas_completo #main .info .person .info_container, #div_especialistas_completo #main .info .person .info_container .ratings, #div_especialistas_completo #main .info .person .info_container .ratings .rating, #div_especialistas_completo #main .info .person .info_container .ratings .aval, #div_especialistas_completo #main .info .person .info_container .buttons, #div_especialistas_completo #main .info .person .info_container .buttons .price, #div_especialistas_completo #main .info .person .info_container .list .row, #div_especialistas_completo #main .info .especialidades, #div_especialistas_completo #main .info .especialidades > div, #div_especialistas_completo #main .info .avaliacoes, #div_especialistas_completo #main .info .avaliacoes > div, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2), #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) > div:nth-child(n+2), #div_especialistas_completo #main .info .similars, #div_especialistas_completo #main .info .similars > div, #div_especialistas_completo #main .info .similars > div > div:first-child, #div_especialistas_completo #main .info .similars > div > div:last-child, #div_especialistas_completo #main .info .similars > div > div:last-child .rating, #div_especialistas_completo #main .info .similars > div > div:last-child .aval, #div_especialistas_completo #main .info .main-footer, #div_clinicas #header, #div_clinicas #main, #div_clinicas #main .info, #div_clinicas #main .info .head, #div_clinicas #main .info .clinica, #div_clinicas #main .info .clinica .photo_container, #div_clinicas #main .info .clinica .info_container, #div_clinicas #main .info .clinica .info_container .ratings, #div_clinicas #main .info .clinica .info_container .ratings .rating, #div_clinicas #main .info .clinica .info_container .ratings .aval, #div_clinicas #main .info .clinica .info_container .buttons, #div_clinicas #main .info .clinica .info_container .list .row, #div_clinicas #main .info .completa, #div_clinicas #main .info .completa .buttons, #div_clinicas #main .info .completa .buttons a, #div_clinicas #main .info .persons .person, #div_clinicas #main .info .persons .person .photo_container, #div_clinicas #main .info .persons .person .info_container, #div_clinicas #main .info .persons .person .info_container .ratings, #div_clinicas #main .info .persons .person .info_container .ratings .rating, #div_clinicas #main .info .persons .person .info_container .ratings .aval, #div_clinicas #main .info .persons .person .info_container .buttons, #div_clinicas #main .info .persons .person .info_container .buttons .price, #div_clinicas #main .info .similars, #div_clinicas #main .info .similars > div, #div_clinicas #main .info .promo, #div_clinicas #main .info .promo .info, #div_clinicas #main .info .promo .info .short, #div_clinicas #main .info .main-footer, #div_clinicas #main .info .main-footer .pagination, #div_rating, #div_rating > div.row, #div_rating > div.row .column2, #div_rating .header, #div_rating .header .logo-container, #div_rating .identificacao, #div_rating .identificacao > div, #div_rating .person, #div_rating .person > div, #div_rating .person .additional, #div_rating .person .additional > div, #div_rating .clinica, #div_rating .clinica > div, #div_rating .clinica > div > div, #div_rating .agree, #div_promo_pagina #header, #div_promo_pagina #main, #div_promo_pagina #main .info, #div_promo_pagina #main .info .head, #div_promo_pagina #main .info .promo, #div_promo_pagina #main .info .promo .info, #div_promo_pagina #main .info .promo .info .short, #div_promo_pagina #main .info .main-footer, #div_promo_pagina #main .info .main-footer .pagination, .promo-form-container, .promotion, .promotion-block, .doctor-form__title, .doctor-form-options, .schedule, .schedule-info, .schedule-block-day, .schedule-block-labels, .schedule-block-time__line, .doctor, .doctor-title, .doctor__name, .info-clinic-contacts, .info-clinic-contacts > *, #div_registration_clinica, #div_registration_clinica .header, #div_registration_clinica .header .logo-container, #div_registration_clinica .main > div, #div_registration_clinica .modal-info-clinic > div, #div_registration_clinica .main > div .col, #div_registration_clinica .modal-info-clinic > div .col, #div_registration_clinica .main > div .col > div, #div_registration_clinica .modal-info-clinic > div .col > div, #div_registration_clinica .agree, .select-period, .appointment-form-container, .appointment-form__item .date-block, .appointment-form-options, .consult {\n  display: -webkit-box;\n  display: -moz-box;\n  display: -webkit-flexbox;\n  display: -ms-flexbox;\n  display: -webkit-flex;\n  display: flex; }\n\n/*\n    Flex direction\n */\n#footer-container > div, #search #search-container .buttons, .rating-stars, #div_marcar_consulta .header, #div_marcar_consulta .header .logo-container, #div_marcar_consulta .identificacao .container, #div_marcar_consulta .pedido .container, #div_marcar_consulta .identificacao .container .column1 > div, #div_marcar_consulta .identificacao .container .column2 > div, #div_marcar_consulta .pedido .container .column1 > div, #div_marcar_consulta .pedido .container .column2 > div, #div_marcar_consulta .identificacao .container .column1 > div > div, #div_marcar_consulta .pedido .container .column1 > div > div, #div_marcar_consulta .identificacao .container .column2 > div > div, #div_marcar_consulta .pedido .container .column2 > div > div, #div_marcar_consulta .identificacao .clinica-container .row, #div_marcar_consulta .pedido .clinica-container .row, #div_marcar_consulta .confirmacao .person, #div_marcar_consulta .confirmacao .person .additional > div, #div_login .header, #div_login .header .logo-container, #div_login .inputs, #div_especialistas #header, #div_especialistas #main, #div_especialistas #main .info .head, #div_especialistas #main .info .person, #div_especialistas #main .info .person .info_container .ratings, #div_especialistas #main .info .person .info_container .ratings .rating, #div_especialistas #main .info .person .info_container .ratings .aval, #div_especialistas #main .info .person .info_container .buttons, #div_especialistas #main .info .person .info_container .buttons .price, #div_especialistas #main .info .main-footer .pagination, #div_classificacao .header, #div_classificacao .header .logo-container, #div_classificacao .identificacao > div, #div_classificacao .comment, #div_especialistas_completo #header, #div_especialistas_completo #main, #div_especialistas_completo #main .info .person, #div_especialistas_completo #main .info .person .info_container .ratings, #div_especialistas_completo #main .info .person .info_container .ratings .rating, #div_especialistas_completo #main .info .person .info_container .ratings .aval, #div_especialistas_completo #main .info .person .info_container .buttons, #div_especialistas_completo #main .info .person .info_container .buttons .price, #div_especialistas_completo #main .info .especialidades > div, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2), #div_especialistas_completo #main .info .similars, #div_especialistas_completo #main .info .similars > div > div:first-child, #div_especialistas_completo #main .info .similars > div > div:last-child, #div_especialistas_completo #main .info .similars > div > div:last-child .rating, #div_especialistas_completo #main .info .similars > div > div:last-child .aval, #div_clinicas #header, #div_clinicas #main, #div_clinicas #main .info .head, #div_clinicas #main .info .clinica, #div_clinicas #main .info .clinica .info_container .ratings, #div_clinicas #main .info .clinica .info_container .ratings .rating, #div_clinicas #main .info .clinica .info_container .ratings .aval, #div_clinicas #main .info .clinica .info_container .buttons, #div_clinicas #main .info .completa .buttons, #div_clinicas #main .info .completa .buttons a, #div_clinicas #main .info .persons .person, #div_clinicas #main .info .persons .person .info_container .ratings, #div_clinicas #main .info .persons .person .info_container .ratings .rating, #div_clinicas #main .info .persons .person .info_container .ratings .aval, #div_clinicas #main .info .persons .person .info_container .buttons, #div_clinicas #main .info .persons .person .info_container .buttons .price, #div_clinicas #main .info .similars, #div_clinicas #main .info .similars > div, #div_clinicas #main .info .promo .info, #div_clinicas #main .info .main-footer .pagination, #div_rating > div.row, #div_rating > div.row .column2, #div_rating .header, #div_rating .header .logo-container, #div_rating .identificacao > div, #div_rating .person, #div_rating .person .additional > div, #div_rating .clinica, #div_rating .clinica > div > div, #div_promo_pagina #header, #div_promo_pagina #main, #div_promo_pagina #main .info .head, #div_promo_pagina #main .info .promo .info, #div_promo_pagina #main .info .main-footer .pagination, .schedule, #div_registration_clinica .header, #div_registration_clinica .header .logo-container, #div_registration_clinica .main > div, #div_registration_clinica .modal-info-clinic > div, #div_registration_clinica .main > div .col > div, #div_registration_clinica .modal-info-clinic > div .col > div {\n  -webkit-box-orient: horizontal;\n  -moz-box-orient: horizontal;\n  -webkit-flex-direction: row;\n  -moz-flex-direction: row;\n  -ms-flex-direction: row;\n  flex-direction: row; }\n\n#footer-container, #search #search-container, .calendar, #div_marcar_consulta, #div_marcar_consulta .identificacao .clinica-container, #div_marcar_consulta .pedido .clinica-container, #div_marcar_consulta .confirmacao .person > div, #div_marcar_consulta .confirmacao .person .additional, #div_marcar_consulta .agree, #div_login, #div_login .agree, #div_especialistas #main .info, #div_especialistas #main .info .person .photo_container, #div_especialistas #main .info .person .info_container, #div_especialistas #main .info .person .info_container .list .row, #div_especialistas #main .info .main-footer, #div_classificacao, #div_classificacao .agree, #div_index, #div_especialistas_completo #main .info, #div_especialistas_completo #main .info .person .photo_container, #div_especialistas_completo #main .info .person .info_container, #div_especialistas_completo #main .info .person .info_container .list .row, #div_especialistas_completo #main .info .especialidades, #div_especialistas_completo #main .info .avaliacoes, #div_especialistas_completo #main .info .avaliacoes > div, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) > div:nth-child(n+2), #div_especialistas_completo #main .info .similars > div, #div_especialistas_completo #main .info .main-footer, #div_clinicas #main .info, #div_clinicas #main .info .clinica .photo_container, #div_clinicas #main .info .clinica .info_container, #div_clinicas #main .info .clinica .info_container .list .row, #div_clinicas #main .info .completa, #div_clinicas #main .info .persons .person .photo_container, #div_clinicas #main .info .persons .person .info_container, #div_clinicas #main .info .promo, #div_clinicas #main .info .promo .info .short, #div_clinicas #main .info .main-footer, #div_rating, #div_rating .identificacao, #div_rating .person > div, #div_rating .person .additional, #div_rating .clinica > div, #div_rating .agree, #div_promo_pagina #main .info, #div_promo_pagina #main .info .promo, #div_promo_pagina #main .info .promo .info .short, #div_promo_pagina #main .info .main-footer, .promotion-block, #div_registration_clinica, #div_registration_clinica .main > div .col, #div_registration_clinica .modal-info-clinic > div .col, #div_registration_clinica .agree {\n  -webkit-box-orient: vertical;\n  -moz-box-orient: vertical;\n  -webkit-flex-direction: column;\n  -moz-flex-direction: column;\n  -ms-flex-direction: column;\n  flex-direction: column; }\n\n/*\n    Flex wrap\n */\n.calendar-week, .calendar-times, .chosen-specs, #div_classificacao .identificacao > div, .promo-form__image, .promotion, .schedule {\n  -webkit-flex-wrap: wrap;\n  -moz-flex-wrap: wrap;\n  -ms-flex-wrap: wrap;\n  flex-wrap: wrap; }\n\n/*\n    Flex flow\n */\n/*\n    Order\n */\n/*\n    Flex grow\n */\n/*\n    Flex shrink\n */\n/*\n    Flex basis\n */\n/*\n    Flex\n */\n/*\n    Justify content\n */\n#footer-container, #search #search-container .buttons, #div_marcar_consulta, #div_marcar_consulta .identificacao .clinica-container, #div_marcar_consulta .pedido .clinica-container, #div_marcar_consulta .confirmacao .person, #div_marcar_consulta .confirmacao .person .additional, #div_marcar_consulta .confirmacao .person .additional > div, #div_marcar_consulta .agree, #div_login, #div_login .inputs, #div_login .agree, #div_especialistas #main .info .person, #div_especialistas #main .info .person .photo_container, #div_especialistas #main .info .person .info_container, #div_especialistas #main .info .person .info_container .buttons, #div_especialistas #main .info .person .info_container .buttons .price, #div_classificacao, #div_classificacao .agree, #div_especialistas_completo #main .info .person, #div_especialistas_completo #main .info .person .photo_container, #div_especialistas_completo #main .info .person .info_container, #div_especialistas_completo #main .info .person .info_container .buttons, #div_especialistas_completo #main .info .person .info_container .buttons .price, #div_especialistas_completo #main .info .especialidades, #div_especialistas_completo #main .info .especialidades > div, #div_especialistas_completo #main .info .avaliacoes, #div_especialistas_completo #main .info .avaliacoes > div, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2), #div_especialistas_completo #main .info .similars, #div_clinicas #main .info .clinica, #div_clinicas #main .info .clinica .photo_container, #div_clinicas #main .info .clinica .info_container, #div_clinicas #main .info .clinica .info_container .buttons, #div_clinicas #main .info .completa, #div_clinicas #main .info .completa .buttons, #div_clinicas #main .info .persons .person, #div_clinicas #main .info .persons .person .photo_container, #div_clinicas #main .info .persons .person .info_container, #div_clinicas #main .info .persons .person .info_container .buttons, #div_clinicas #main .info .persons .person .info_container .buttons .price, #div_clinicas #main .info .similars, #div_clinicas #main .info .similars > div, #div_clinicas #main .info .promo, #div_rating, #div_rating > div.row, #div_rating > div.row .column2, #div_rating .identificacao, #div_rating .person, #div_rating .person .additional, #div_rating .person .additional > div, #div_rating .clinica, #div_rating .clinica > div, #div_rating .agree, #div_promo_pagina #main .info .promo, #div_registration_clinica, #div_registration_clinica .main > div, #div_registration_clinica .modal-info-clinic > div, #div_registration_clinica .main > div .col, #div_registration_clinica .modal-info-clinic > div .col, #div_registration_clinica .main > div .col > div, #div_registration_clinica .modal-info-clinic > div .col > div, #div_registration_clinica .agree {\n  -webkit-box-pack: start;\n  -moz-box-pack: start;\n  -webkit-flex-pack: start;\n  -ms-flex-pack: start;\n  -moz-justify-content: flex-start;\n  -webkit-justify-content: flex-start;\n  justify-content: flex-start; }\n\n.calendar-legend, .chosen-specs, #div_marcar_consulta .header .logo-container, #div_login .header .logo-container, #div_especialistas #main .info .person .info_container .ratings .rating, #div_especialistas #main .info .person .info_container .ratings .aval, #div_especialistas #main .info .main-footer, #div_classificacao .header .logo-container, #div_especialistas_completo #main .info .person .info_container .ratings, #div_especialistas_completo #main .info .person .info_container .ratings .rating, #div_especialistas_completo #main .info .person .info_container .ratings .aval, #div_especialistas_completo #main .info .similars > div > div:last-child .rating, #div_especialistas_completo #main .info .similars > div > div:last-child .aval, #div_especialistas_completo #main .info .main-footer, #div_clinicas #main .info .clinica .info_container .ratings .rating, #div_clinicas #main .info .clinica .info_container .ratings .aval, #div_clinicas #main .info .persons .person .info_container .ratings .rating, #div_clinicas #main .info .persons .person .info_container .ratings .aval, #div_clinicas #main .info .main-footer, #div_rating .header .logo-container, #div_promo_pagina #main .info .main-footer, #div_registration_clinica .header .logo-container, .select-period {\n  -webkit-box-pack: end;\n  -moz-box-pack: end;\n  -webkit-flex-pack: end;\n  -ms-flex-pack: end;\n  -moz-justify-content: flex-end;\n  -webkit-justify-content: flex-end;\n  justify-content: flex-end; }\n\n#footer-container > div, #search #search-container, .calendar-times, .page-nav, #div_marcar_consulta .confirmacao .person > div, #div_especialistas #main .info .main-footer .pagination, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) > div:nth-child(n+2), #div_especialistas_completo #main .info .similars > div > div:first-child, #div_especialistas_completo #main .info .similars > div > div:last-child, #div_clinicas #main .info .completa .buttons a, #div_clinicas #main .info .promo .info .short, #div_clinicas #main .info .main-footer .pagination, #div_rating .person > div, #div_promo_pagina #main .info .promo .info .short, #div_promo_pagina #main .info .main-footer .pagination {\n  -webkit-box-pack: center;\n  -moz-box-pack: center;\n  -webkit-flex-pack: center;\n  -ms-flex-pack: center;\n  -moz-justify-content: center;\n  -webkit-justify-content: center;\n  justify-content: center; }\n\n.main-header .select-search, .rating-stars, .calendar, .calendar-week, #div_marcar_consulta .header, #div_marcar_consulta .identificacao .container .column1 > div, #div_marcar_consulta .identificacao .container .column2 > div, #div_marcar_consulta .pedido .container .column1 > div, #div_marcar_consulta .pedido .container .column2 > div, #div_marcar_consulta .identificacao .container .column1 > div > div, #div_marcar_consulta .pedido .container .column1 > div > div, #div_marcar_consulta .identificacao .container .column2 > div > div, #div_marcar_consulta .pedido .container .column2 > div > div, #div_marcar_consulta .identificacao .clinica-container .row, #div_marcar_consulta .pedido .clinica-container .row, #div_login .header, #div_especialistas #header, #div_especialistas #main, #div_especialistas #main .info, #div_especialistas #main .info .head, #div_especialistas #main .info .person .info_container .ratings, #div_especialistas #main .info .person .info_container .list .row, .stats, #div_classificacao .header, #div_classificacao .identificacao > div, #div_classificacao .comment, #div_index, #div_especialistas_completo #header, #div_especialistas_completo #main, #div_especialistas_completo #main .info, #div_especialistas_completo #main .info .person .info_container .list .row, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child, #div_especialistas_completo #main .info .similars > div, #div_clinicas #header, #div_clinicas #main, #div_clinicas #main .info, #div_clinicas #main .info .head, #div_clinicas #main .info .clinica .info_container .ratings, #div_clinicas #main .info .clinica .info_container .list .row, #div_clinicas #main .info .persons .person .info_container .ratings, #div_clinicas #main .info .promo .info, #div_rating .header, #div_rating .identificacao > div, #div_rating .clinica > div > div, #div_promo_pagina #header, #div_promo_pagina #main, #div_promo_pagina #main .info, #div_promo_pagina #main .info .head, #div_promo_pagina #main .info .promo .info, .promo-form-container, .promo-form-block .promo-form__item, .promotion-block, .doctor-form__title, .doctor-form-options, .schedule-info, .doctor-title, .doctor__name, .info-clinic-contacts > *, #div_registration_clinica .header, .appointment-form-container, .appointment-form__item, .appointment-form__item .date-block {\n  -webkit-box-pack: justify;\n  -moz-box-pack: justify;\n  -webkit-flex-pack: justify;\n  -ms-flex-pack: justify;\n  -moz-justify-content: space-between;\n  -webkit-justify-content: space-between;\n  justify-content: space-between; }\n\n.info-clinic-contacts > *:not(:first-child) {\n  -moz-justify-content: space-around;\n  -webkit-justify-content: space-around;\n  justify-content: space-around; }\n\n/*\n    Align items\n */\n#div_login .inputs, #div_especialistas #main .info .person, #div_especialistas #main .info .person .info_container .ratings .rating, #div_especialistas #main .info .person .info_container .ratings .aval, #div_especialistas #main .info .person .info_container .buttons .price, #div_especialistas #main .info .person .info_container .list .row, #div_classificacao .comment, #div_especialistas_completo #main .info .person, #div_especialistas_completo #main .info .person .info_container .ratings .rating, #div_especialistas_completo #main .info .person .info_container .ratings .aval, #div_especialistas_completo #main .info .person .info_container .buttons .price, #div_especialistas_completo #main .info .person .info_container .list .row, #div_especialistas_completo #main .info .especialidades, #div_especialistas_completo #main .info .especialidades > div, #div_especialistas_completo #main .info .avaliacoes, #div_especialistas_completo #main .info .avaliacoes > div, #div_especialistas_completo #main .info .similars, #div_especialistas_completo #main .info .similars > div, #div_especialistas_completo #main .info .similars > div > div:last-child, #div_especialistas_completo #main .info .similars > div > div:last-child .rating, #div_especialistas_completo #main .info .similars > div > div:last-child .aval, #div_clinicas #main .info .clinica, #div_clinicas #main .info .clinica .info_container .ratings .rating, #div_clinicas #main .info .clinica .info_container .ratings .aval, #div_clinicas #main .info .clinica .info_container .list .row, #div_clinicas #main .info .completa, #div_clinicas #main .info .persons .person, #div_clinicas #main .info .persons .person .info_container .ratings .rating, #div_clinicas #main .info .persons .person .info_container .ratings .aval, #div_clinicas #main .info .persons .person .info_container .buttons .price, #div_rating > div.row, .schedule-block-labels, #div_registration_clinica .main > div, #div_registration_clinica .modal-info-clinic > div, #div_registration_clinica .main > div .col, #div_registration_clinica .modal-info-clinic > div .col, #div_registration_clinica .main > div .col > div, #div_registration_clinica .modal-info-clinic > div .col > div {\n  -webkit-box-align: start;\n  -ms-flex-align: start;\n  -webkit-align-items: flex-start;\n  -moz-align-items: flex-start;\n  align-items: flex-start; }\n\n.header-nav {\n  -webkit-box-align: end;\n  -ms-flex-align: end;\n  -webkit-align-items: flex-end;\n  -moz-align-items: flex-end;\n  align-items: flex-end; }\n\n#footer-container > div, .modal-form__image, .page-nav, #div_marcar_consulta .identificacao .container .column1 > div, #div_marcar_consulta .identificacao .container .column2 > div, #div_marcar_consulta .pedido .container .column1 > div, #div_marcar_consulta .pedido .container .column2 > div, #div_marcar_consulta .identificacao .container .column1 > div > div, #div_marcar_consulta .pedido .container .column1 > div > div, #div_marcar_consulta .identificacao .container .column2 > div > div, #div_marcar_consulta .pedido .container .column2 > div > div, #div_marcar_consulta .identificacao .clinica-container .row, #div_marcar_consulta .pedido .clinica-container .row, #div_marcar_consulta .confirmacao .person, #div_marcar_consulta .confirmacao .person .additional, #div_marcar_consulta .agree, #div_login .agree, #div_especialistas #header, #div_especialistas #main .info .head, #div_especialistas #main .info .person .photo_container, #div_especialistas #main .info .person .info_container .buttons, #div_especialistas #main .info .main-footer, #div_especialistas #main .info .main-footer .pagination, #div_classificacao .identificacao > div, #div_classificacao .agree, #div_especialistas_completo #header, #div_especialistas_completo #main .info .person .photo_container, #div_especialistas_completo #main .info .person .info_container .buttons, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2), #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) > div:nth-child(n+2), #div_especialistas_completo #main .info .similars > div > div:first-child, #div_especialistas_completo #main .info .main-footer, #div_clinicas #header, #div_clinicas #main .info .head, #div_clinicas #main .info .clinica .photo_container, #div_clinicas #main .info .clinica .info_container .ratings, #div_clinicas #main .info .clinica .info_container .buttons, #div_clinicas #main .info .completa .buttons a, #div_clinicas #main .info .persons .person .photo_container, #div_clinicas #main .info .persons .person .info_container .buttons, #div_clinicas #main .info .similars, #div_clinicas #main .info .similars > div, #div_clinicas #main .info .promo .info, #div_clinicas #main .info .promo .info .short, #div_clinicas #main .info .main-footer, #div_clinicas #main .info .main-footer .pagination, #div_rating .identificacao > div, #div_rating .person, #div_rating .person .additional, #div_rating .clinica, #div_rating .clinica > div > div, #div_rating .agree, #div_promo_pagina #header, #div_promo_pagina #main .info .head, #div_promo_pagina #main .info .promo .info, #div_promo_pagina #main .info .promo .info .short, #div_promo_pagina #main .info .main-footer, #div_promo_pagina #main .info .main-footer .pagination, .doctor-form__title, .doctor-form__image, .schedule-block-day, .schedule-block-labels, .schedule-block-time__line, .doctor, .doctor__name, #div_registration_clinica .agree, .consult {\n  -webkit-box-align: center;\n  -ms-flex-align: center;\n  -webkit-align-items: center;\n  -moz-align-items: center;\n  align-items: center; }\n\n/*\n    Align self\n */\n.consult-block:first-of-type {\n  -ms-flex-item-align: start;\n  -webkit-align-self: flex-start;\n  -moz-align-self: flex-start;\n  align-self: flex-start; }\n\n#div_classificacao {\n  -ms-flex-item-align: center;\n  -webkit-align-self: center;\n  -moz-align-self: center;\n  align-self: center; }\n\n/*\n    Align content\n */\n/*Normalize*/\n/**\n * 1. Set default font family to sans-serif.\n * 2. Prevent iOS text size adjust after orientation change, without disabling\n *    user zoom.\n */\nhtml {\n  font-family: sans-serif;\n  /* 1 */\n  -ms-text-size-adjust: 100%;\n  /* 2 */\n  -webkit-text-size-adjust: 100%;\n  /* 2 */\n  box-sizing: border-box; }\n\n*, *:before, *:after {\n  box-sizing: border-box; }\n\n/**\n * Remove default margin.\n */\nbody {\n  margin: 0;\n  padding: 0; }\n\n/* HTML5 display definitions\n   ========================================================================== */\n/**\n * Correct `block` display not defined for any HTML5 element in IE 8/9.\n * Correct `block` display not defined for `details` or `summary` in IE 10/11\n * and Firefox.\n * Correct `block` display not defined for `main` in IE 11.\n */\narticle,\naside,\ndetails,\nfigcaption,\nfigure,\nfooter,\nheader,\nhgroup,\nmain,\nmenu,\nnav,\nsection,\nsummary {\n  display: block; }\n\n/**\n * 1. Correct `inline-block` display not defined in IE 8/9.\n * 2. Normalize vertical alignment of `progress` in Chrome, Firefox, and Opera.\n */\naudio,\ncanvas,\nprogress,\nvideo {\n  display: inline-block;\n  /* 1 */\n  vertical-align: baseline;\n  /* 2 */ }\n\n/**\n * Prevent modern browsers from displaying `audio` without controls.\n * Remove excess height in iOS 5 devices.\n */\naudio:not([controls]) {\n  display: none;\n  height: 0; }\n\n/**\n * Address `[hidden]` styling not present in IE 8/9/10.\n * Hide the `template` element in IE 8/9/11, Safari, and Firefox < 22.\n */\n[hidden],\ntemplate {\n  display: none; }\n\n/* Links\n   ========================================================================== */\n/**\n * Remove the gray background color from active links in IE 10.\n */\na {\n  text-decoration: underline;\n  cursor: pointer;\n  background-color: transparent; }\n\n/**\n * Improve readability when focused and also mouse hovered in all browsers.\n */\na:active,\na:hover {\n  outline: 0; }\n\n/* Text-level semantics\n   ========================================================================== */\n/**\n * Address styling not present in IE 8/9/10/11, Safari, and Chrome.\n */\nabbr[title] {\n  border-bottom: 1px dotted; }\n\n/**\n * Address style set to `bolder` in Firefox 4+, Safari, and Chrome.\n */\nb,\nstrong {\n  font-weight: bold; }\n\n/**\n * Address styling not present in Safari and Chrome.\n */\ndfn {\n  font-style: italic; }\n\n/**\n * Address variable `h1` font-size and margin within `section` and `article`\n * contexts in Firefox 4+, Safari, and Chrome.\n */\nh1 {\n  /*font-size: 2em;\n  margin: 0.67em 0;*/ }\n\nh1, h2, h3, h4, p, ul {\n  padding: 0;\n  margin: 0;\n  font-weight: normal; }\n\nul {\n  list-style: none; }\n\n/**\n * Address styling not present in IE 8/9.\n */\nmark {\n  background: #ff0;\n  color: #000; }\n\n/**\n * Address inconsistent and variable font size in all browsers.\n */\nsmall {\n  font-size: 80%; }\n\n/**\n * Prevent `sub` and `sup` affecting `line-height` in all browsers.\n */\nsub,\nsup {\n  font-size: 75%;\n  line-height: 0;\n  position: relative;\n  vertical-align: baseline; }\n\nsub {\n  bottom: -0.25em; }\n\n/* Embedded content\n   ========================================================================== */\n/**\n * Remove border when inside `a` element in IE 8/9/10.\n */\nimg {\n  max-width: 100%;\n  height: auto;\n  border: 0; }\n\n/**\n * Correct overflow not hidden in IE 9/10/11.\n */\nsvg:not(:root) {\n  overflow: hidden; }\n\n/* Grouping content\n   ========================================================================== */\n/**\n * Address margin not present in IE 8/9 and Safari.\n */\n/**\n * Address differences between Firefox and other browsers.\n */\nhr {\n  box-sizing: content-box;\n  height: 0; }\n\n/**\n * Contain overflow in all browsers.\n */\npre {\n  overflow: auto; }\n\n/**\n * Address odd `em`-unit font size rendering in all browsers.\n */\ncode,\nkbd,\npre,\nsamp {\n  font-family: monospace, monospace;\n  font-size: 1em; }\n\n/* Forms\n   ========================================================================== */\n/**\n * Known limitation: by default, Chrome and Safari on OS X allow very limited\n * styling of `select`, unless a `border` property is set.\n */\n/**\n * 1. Correct color not being inherited.\n *    Known issue: affects color of disabled elements.\n * 2. Correct font properties not being inherited.\n * 3. Address margins set differently in Firefox 4+, Safari, and Chrome.\n */\nbutton,\ninput,\noptgroup,\nselect,\ntextarea {\n  color: inherit;\n  /* 1 */\n  font: inherit;\n  /* 2 */\n  margin: 0;\n  /* 3 */\n  padding: 0;\n  outline: none; }\n\n/**\n * Address `overflow` set to `hidden` in IE 8/9/10/11.\n */\nbutton {\n  overflow: visible; }\n\n/**\n * Address inconsistent `text-transform` inheritance for `button` and `select`.\n * All other form control elements do not inherit `text-transform` values.\n * Correct `button` style inheritance in Firefox, IE 8/9/10/11, and Opera.\n * Correct `select` style inheritance in Firefox.\n */\nbutton,\nselect {\n  text-transform: none; }\n\n/**\n * 1. Avoid the WebKit bug in Android 4.0.* where (2) destroys native `audio`\n *    and `video` controls.\n * 2. Correct inability to style clickable `input` types in iOS.\n * 3. Improve usability and consistency of cursor style between image-type\n *    `input` and others.\n */\nbutton,\nhtml input[type=\"button\"],\ninput[type=\"reset\"],\ninput[type=\"submit\"] {\n  -webkit-appearance: button;\n  /* 2 */\n  cursor: pointer;\n  /* 3 */ }\n\n/**\n * Re-set default cursor for disabled elements.\n */\nbutton[disabled],\nhtml input[disabled] {\n  cursor: default; }\n\n/**\n * Remove inner padding and border in Firefox 4+.\n */\nbutton::-moz-focus-inner,\ninput::-moz-focus-inner {\n  border: 0;\n  padding: 0;\n  outline: none; }\n\n/**\n * Address Firefox 4+ setting `line-height` on `input` using `!important` in\n * the UA stylesheet.\n */\ninput {\n  line-height: normal; }\n\n/**\n * It's recommended that you don't attempt to style these elements.\n * Firefox's implementation doesn't respect box-sizing, padding, or width.\n *\n * 1. Address box sizing set to `content-box` in IE 8/9/10.\n * 2. Remove excess padding in IE 8/9/10.\n */\ninput[type=\"checkbox\"],\ninput[type=\"radio\"] {\n  box-sizing: border-box;\n  /* 1 */\n  padding: 0;\n  /* 2 */ }\n\n/**\n * Fix the cursor style for Chrome's increment/decrement buttons. For certain\n * `font-size` values of the `input`, it causes the cursor style of the\n * decrement button to change from `default` to `text`.\n */\ninput[type=\"number\"]::-webkit-inner-spin-button,\ninput[type=\"number\"]::-webkit-outer-spin-button {\n  height: auto; }\n\n/**\n * 1. Address `appearance` set to `searchfield` in Safari and Chrome.\n * 2. Address `box-sizing` set to `border-box` in Safari and Chrome\n *    (include `-moz` to future-proof).\n */\ninput[type=\"search\"] {\n  -webkit-appearance: textfield;\n  /* 1 */\n  /* 2 */\n  box-sizing: border-box; }\n\n/**\n * Remove inner padding and search cancel button in Safari and Chrome on OS X.\n * Safari (but not Chrome) clips the cancel button when the search input has\n * padding (and `textfield` appearance).\n */\ninput[type=\"search\"]::-webkit-search-cancel-button,\ninput[type=\"search\"]::-webkit-search-decoration {\n  -webkit-appearance: none; }\n\n/**\n * Define consistent border, margin, and padding.\n */\nfieldset {\n  margin: 0;\n  padding: 0;\n  border: 0; }\n\n/**\n * 1. Correct `color` not being inherited in IE 8/9/10/11.\n * 2. Remove padding so people aren't caught out if they zero out fieldsets.\n */\nlegend {\n  border: 0;\n  /* 1 */\n  padding: 0;\n  /* 2 */ }\n\n/**\n * Remove default vertical scrollbar in IE 8/9/10/11.\n */\ntextarea {\n  overflow: auto; }\n\n/**\n * Don't inherit the `font-weight` (applied by a rule above).\n * NOTE: the default cannot safely be changed in Chrome and Safari on OS X.\n */\noptgroup {\n  font-weight: bold; }\n\n/* Tables\n   ========================================================================== */\n/**\n * Remove most spacing between table cells.\n */\ntable {\n  border-collapse: collapse;\n  border-spacing: 0; }\n\ntd,\nth {\n  padding: 0; }\n\n.mixin-pseudo, .form__item input[type=\"checkbox\"] + label:before, .modal-form__item input[type=\"checkbox\"] + label:before, .promo-form__item input[type=\"checkbox\"] + label:before, .doctor-form__item input[type=\"checkbox\"] + label:before, .info-clinic__item input[type=\"checkbox\"] + label:before, .appointment-form__item input[type=\"checkbox\"] + label:before, .form__item input[type=\"radio\"] + label:before, .modal-form__item input[type=\"radio\"] + label:before, .promo-form__item input[type=\"radio\"] + label:before, .doctor-form__item input[type=\"radio\"] + label:before, .info-clinic__item input[type=\"radio\"] + label:before, .appointment-form__item input[type=\"radio\"] + label:before, .form__item input[type=\"checkbox\"]:checked + label:after, .modal-form__item input[type=\"checkbox\"]:checked + label:after, .promo-form__item input[type=\"checkbox\"]:checked + label:after, .doctor-form__item input[type=\"checkbox\"]:checked + label:after, .info-clinic__item input[type=\"checkbox\"]:checked + label:after, .appointment-form__item input[type=\"checkbox\"]:checked + label:after, .form__item input[type=\"radio\"]:checked + label:after, .modal-form__item input[type=\"radio\"]:checked + label:after, .promo-form__item input[type=\"radio\"]:checked + label:after, .doctor-form__item input[type=\"radio\"]:checked + label:after, .info-clinic__item input[type=\"radio\"]:checked + label:after, .appointment-form__item input[type=\"radio\"]:checked + label:after, .calendar-legend span:after, .header-nav.promo-active:after, .schedule:before, .schedule-block-left:before, .schedule-block-left:after {\n  content: \"\";\n  display: block;\n  position: absolute; }\n\n.mixin-inline-block, .cancel, .form__item input[type=\"checkbox\"] + label, .modal-form__item input[type=\"checkbox\"] + label, .promo-form__item input[type=\"checkbox\"] + label, .doctor-form__item input[type=\"checkbox\"] + label, .info-clinic__item input[type=\"checkbox\"] + label, .appointment-form__item input[type=\"checkbox\"] + label, .form__item input[type=\"radio\"] + label, .modal-form__item input[type=\"radio\"] + label, .promo-form__item input[type=\"radio\"] + label, .doctor-form__item input[type=\"radio\"] + label, .info-clinic__item input[type=\"radio\"] + label, .appointment-form__item input[type=\"radio\"] + label {\n  display: inline-block;\n  vertical-align: baseline; }\n\nbody {\n  position: relative;\n  background-color: white;\n  background-image: url(" + __webpack_require__(371) + "); }\n\n* {\n  font-family: \"Korolev\", Tahoma, Arial, sans-serif; }\n\n.container {\n  margin: 30px auto;\n  width: 900px;\n  -webkit-flex-grow: 1;\n  -webkit-box-flex: 1;\n  -moz-flex-grow: 1;\n  -ms-flex-positive: 1;\n  flex-grow: 1; }\n\n.main, .modal-info-clinic {\n  padding: 20px 25px;\n  background: #D1ECEE; }\n  .main-header {\n    margin-bottom: 10px; }\n    .main-header .select-search {\n      background: #FFF;\n      box-shadow: 0 0 0 1px #2BB673;\n      padding: 15px 10px; }\n      .main-header .select-search .Select {\n        min-width: 110px;\n        line-height: 1.5;\n        margin-right: 10px; }\n        .main-header .select-search .Select:first-child, .main-header .select-search .Select:nth-child(2) {\n          -webkit-flex-grow: 1;\n          -webkit-box-flex: 1;\n          -moz-flex-grow: 1;\n          -ms-flex-positive: 1;\n          flex-grow: 1; }\n        .main-header .select-search .Select:last-child {\n          margin-right: 0; }\n          .main-header .select-search .Select:last-child .Select-menu-outer {\n            width: 100%; }\n        .main-header .select-search .Select-control {\n          box-shadow: 0 1px 0 0 #D1ECEE; }\n          .main-header .select-search .Select-control:hover {\n            box-shadow: 0 1px 0 0 #2BB673; }\n        .main-header .select-search .Select-placeholder, .main-header .select-search .Select-value {\n          max-width: 140px;\n          overflow: hidden;\n          text-overflow: ellipsis;\n          white-space: nowrap; }\n        .main-header .select-search .Select-arrow-zone {\n          padding-top: 2px; }\n        .main-header .select-search .Select-clear-zone:before {\n          top: 0; }\n        .main-header .select-search .Select-menu-outer {\n          width: 150%; }\n\n.brd, .main, .modal-info-clinic, input[type=\"password\"],\ninput[type=\"text\"],\ntextarea, form .Select, .chosen-specs__item, .page-nav__item, .stats__graph, .info-clinic__map {\n  box-shadow: inset 0 0 0 1px #2BB673; }\n  .brd-top, .modal-form-auth-block, .promotion, .doctor-form, .doctor {\n    box-shadow: inset 0 1px 0 0 #2BB673; }\n  .brd-bottom, .modal-form fieldset:first-of-type, .modal-form-list__item span, .vacation .schedule-block-time__line div, .stats, .schedule-block-time__line div:not(:first-child), .info-clinic-general-block {\n    box-shadow: inset 0 -1px 0 0 #2BB673; }\n  .brd-left {\n    box-shadow: inset 1px 0 0 0 #2BB673; }\n  .brd-right {\n    box-shadow: inset -1px 0 0 0 #2BB673; }\n\n.brd-cyan {\n  box-shadow: inset 0 0 0 1px #D1ECEE; }\n  .brd-cyan-top {\n    box-shadow: inset 0 1px 0 0 #D1ECEE; }\n  .brd-cyan-bottom {\n    box-shadow: inset 0 -1px 0 0 #D1ECEE; }\n  .brd-cyan-left {\n    box-shadow: inset 1px 0 0 0 #D1ECEE; }\n  .brd-cyan-right {\n    box-shadow: inset -1px 0 0 0 #D1ECEE; }\n\n.text-darkgreen {\n  color: #006737; }\n\n.text-green {\n  color: #2BB673; }\n\n.bg-lightgreen {\n  background-color: #C6E5CF; }\n\n.smooth-hover, input[type=\"password\"],\ninput[type=\"text\"],\ntextarea, .Select-clear-zone:before, form .Select, form .Select-input > input, .header-nav__promo, .chosen-specs__item {\n  transition: all 0.5s ease; }\n\n.add-edit {\n  display: block;\n  font-weight: 500;\n  font-size: 24px;\n  color: #FFF;\n  background: #2BB673;\n  line-height: 40px;\n  text-align: center;\n  text-transform: uppercase;\n  text-decoration: none; }\n  .add-edit:hover {\n    background: #006737; }\n  .add-edit:active {\n    background: #acdde0; }\n\n.add-new-line, .schedule-block__btn {\n  font-weight: 300;\n  font-size: 14px;\n  color: #2BB673;\n  text-align: center; }\n  .add-new-line:hover, .schedule-block__btn:hover {\n    color: #006737; }\n  .add-new-line:active, .schedule-block__btn:active {\n    color: #acdde0; }\n  .add-new-line i:hover, .schedule-block__btn i:hover {\n    color: #EE1D24; }\n  .add-new-line i:active, .schedule-block__btn i:active {\n    color: #acdde0; }\n\n.cancel {\n  margin-bottom: 10px;\n  padding: 5px 10px;\n  border-radius: 3px;\n  background: #EE1D24;\n  font-weight: 500;\n  font-size: 16px;\n  color: #FFF;\n  text-decoration: none; }\n  .cancel i {\n    margin-right: 3px; }\n  .cancel:hover, .cancel:active {\n    background: #c90f15; }\n\n.break {\n  height: 0;\n  clear: both; }\n\n.invisible, input[type=\"checkbox\"],\ninput[type=\"radio\"] {\n  display: none; }\n\n.disabled {\n  opacity: 0.5; }\n  .disabled * {\n    cursor: default; }\n  .disabled a {\n    visibility: hidden; }\n\n.edit, .upload-image input[type=\"file\"] + label {\n  font-weight: 300;\n  font-size: 14px;\n  color: #2BB673;\n  cursor: pointer; }\n  .edit:hover, .upload-image input[type=\"file\"] + label:hover {\n    color: #006737; }\n  .edit:active, .upload-image input[type=\"file\"] + label:active {\n    color: #acdde0; }\n  .edit i, .upload-image input[type=\"file\"] + label i {\n    margin-right: 2px; }\n  .edit--cancel {\n    color: #EE1D24; }\n    .edit--cancel:hover {\n      color: #c90f15; }\n    .edit--cancel:active {\n      color: #acdde0; }\n\n.logo {\n  display: block;\n  width: 95px;\n  height: 21px;\n  background: url(" + __webpack_require__(372) + ") no-repeat center center; }\n\n.logo-admin {\n  display: block;\n  margin-left: auto;\n  margin-bottom: 10px;\n  width: 95px;\n  height: 21px;\n  background: url(" + __webpack_require__(373) + ") no-repeat center center; }\n\n.form, .modal-form, .promo-form, .doctor-form, .appointment-form {\n  padding: 10px 0; }\n  .form__item, .modal-form__item, .promo-form__item, .doctor-form__item, .info-clinic__item, .appointment-form__item {\n    line-height: 33px;\n    margin-bottom: 10px; }\n    .form__item label, .modal-form__item label, .promo-form__item label, .doctor-form__item label, .info-clinic__item label, .appointment-form__item label {\n      min-width: 20%;\n      font-weight: 500;\n      font-size: 16px;\n      color: #006737; }\n    .form__item input[type=\"text\"], .modal-form__item input[type=\"text\"], .promo-form__item input[type=\"text\"], .doctor-form__item input[type=\"text\"], .info-clinic__item input[type=\"text\"], .appointment-form__item input[type=\"text\"], .form__item input[type=\"password\"], .modal-form__item input[type=\"password\"], .promo-form__item input[type=\"password\"], .doctor-form__item input[type=\"password\"], .info-clinic__item input[type=\"password\"], .appointment-form__item input[type=\"password\"] {\n      width: 315px;\n      max-height: 33px; }\n    .form__item textarea, .modal-form__item textarea, .promo-form__item textarea, .doctor-form__item textarea, .info-clinic__item textarea, .appointment-form__item textarea {\n      -webkit-flex-grow: 1;\n      -webkit-box-flex: 1;\n      -moz-flex-grow: 1;\n      -ms-flex-positive: 1;\n      flex-grow: 1;\n      width: 100%;\n      min-height: 150px; }\n    .form__item sup, .modal-form__item sup, .promo-form__item sup, .doctor-form__item sup, .info-clinic__item sup, .appointment-form__item sup {\n      top: -5px;\n      color: #EE1D24; }\n    .form__item input[type=\"checkbox\"] + label, .modal-form__item input[type=\"checkbox\"] + label, .promo-form__item input[type=\"checkbox\"] + label, .doctor-form__item input[type=\"checkbox\"] + label, .info-clinic__item input[type=\"checkbox\"] + label, .appointment-form__item input[type=\"checkbox\"] + label, .form__item input[type=\"radio\"] + label, .modal-form__item input[type=\"radio\"] + label, .promo-form__item input[type=\"radio\"] + label, .doctor-form__item input[type=\"radio\"] + label, .info-clinic__item input[type=\"radio\"] + label, .appointment-form__item input[type=\"radio\"] + label {\n      position: relative;\n      padding-right: 25px;\n      cursor: pointer; }\n      .form__item input[type=\"checkbox\"] + label:before, .modal-form__item input[type=\"checkbox\"] + label:before, .promo-form__item input[type=\"checkbox\"] + label:before, .doctor-form__item input[type=\"checkbox\"] + label:before, .info-clinic__item input[type=\"checkbox\"] + label:before, .appointment-form__item input[type=\"checkbox\"] + label:before, .form__item input[type=\"radio\"] + label:before, .modal-form__item input[type=\"radio\"] + label:before, .promo-form__item input[type=\"radio\"] + label:before, .doctor-form__item input[type=\"radio\"] + label:before, .info-clinic__item input[type=\"radio\"] + label:before, .appointment-form__item input[type=\"radio\"] + label:before {\n        top: 9px;\n        right: 0;\n        width: 15px;\n        height: 15px;\n        box-shadow: inset 0 0 0 1px #2BB673; }\n    .form__item input[type=\"checkbox\"]:checked + label:after, .modal-form__item input[type=\"checkbox\"]:checked + label:after, .promo-form__item input[type=\"checkbox\"]:checked + label:after, .doctor-form__item input[type=\"checkbox\"]:checked + label:after, .info-clinic__item input[type=\"checkbox\"]:checked + label:after, .appointment-form__item input[type=\"checkbox\"]:checked + label:after, .form__item input[type=\"radio\"]:checked + label:after, .modal-form__item input[type=\"radio\"]:checked + label:after, .promo-form__item input[type=\"radio\"]:checked + label:after, .doctor-form__item input[type=\"radio\"]:checked + label:after, .info-clinic__item input[type=\"radio\"]:checked + label:after, .appointment-form__item input[type=\"radio\"]:checked + label:after {\n      top: 13px;\n      right: 4px;\n      width: 7px;\n      height: 7px;\n      background: #2BB673; }\n    .form__item input[type=\"radio\"] + label:before, .modal-form__item input[type=\"radio\"] + label:before, .promo-form__item input[type=\"radio\"] + label:before, .doctor-form__item input[type=\"radio\"] + label:before, .info-clinic__item input[type=\"radio\"] + label:before, .appointment-form__item input[type=\"radio\"] + label:before {\n      border-radius: 50%; }\n    .form__item input[type=\"radio\"]:checked + label:after, .modal-form__item input[type=\"radio\"]:checked + label:after, .promo-form__item input[type=\"radio\"]:checked + label:after, .doctor-form__item input[type=\"radio\"]:checked + label:after, .info-clinic__item input[type=\"radio\"]:checked + label:after, .appointment-form__item input[type=\"radio\"]:checked + label:after {\n      border-radius: 50%; }\n    .form__item .tip:hover, .modal-form__item .tip:hover, .promo-form__item .tip:hover, .doctor-form__item .tip:hover, .info-clinic__item .tip:hover, .appointment-form__item .tip:hover {\n      outline: none; }\n      .form__item .tip:hover i, .modal-form__item .tip:hover i, .promo-form__item .tip:hover i, .doctor-form__item .tip:hover i, .info-clinic__item .tip:hover i, .appointment-form__item .tip:hover i {\n        color: #2BB673; }\n      .form__item .tip:hover .tip__text, .modal-form__item .tip:hover .tip__text, .promo-form__item .tip:hover .tip__text, .doctor-form__item .tip:hover .tip__text, .info-clinic__item .tip:hover .tip__text, .appointment-form__item .tip:hover .tip__text {\n        display: block; }\n\n.invalid-input input[type=\"text\"], .invalid-input input[type=\"password\"], .invalid-input .Select {\n  color: #EE1D24;\n  box-shadow: inset 0 0 0 1px #EE1D24; }\n  .invalid-input input[type=\"text\"]:hover, .invalid-input input[type=\"password\"]:hover, .invalid-input .Select:hover {\n    color: #EE1D24; }\n  .invalid-input input[type=\"text\"]:active, .invalid-input input[type=\"password\"]:active, .invalid-input .Select:active {\n    color: #acdde0; }\n  .invalid-input input[type=\"text\"]:hover, .invalid-input input[type=\"password\"]:hover, .invalid-input .Select:hover {\n    box-shadow: inset 0 0 0 2px #EE1D24; }\n  .invalid-input input[type=\"text\"]:focus, .invalid-input input[type=\"password\"]:focus, .invalid-input .Select:focus {\n    color: #EE1D24;\n    box-shadow: inset 0 0 0 2px #EE1D24; }\n\n.invalid-input .Select input {\n  box-shadow: inset 0 1px 0 0 #EE1D24, inset 0 -1px 0 0 #EE1D24; }\n\n.invalid-input .Select:hover .Select-input > input {\n  box-shadow: inset 0 2px 0 0 #EE1D24, inset 0 -2px 0 0 #EE1D24; }\n\n.invalid-input.calendar {\n  box-shadow: inset 0 0 0 1px #EE1D24; }\n\n.upload-image i {\n  margin-right: 2px; }\n\n.upload-image input[type=\"file\"] {\n  display: none; }\n\n.upload-image label {\n  text-decoration: underline;\n  margin-right: 65px; }\n\n.upload-image__file-name {\n  font-weight: 300;\n  font-size: 14px;\n  color: #2BB673;\n  white-space: nowrap;\n  cursor: default; }\n\n.tip {\n  position: relative; }\n  .tip i {\n    position: relative;\n    z-index: 110;\n    color: #D1ECEE;\n    cursor: pointer;\n    margin-left: 5px; }\n    .tip i:hover {\n      color: #2BB673; }\n  .tip__text {\n    display: none;\n    position: absolute;\n    z-index: 100;\n    width: 250px;\n    padding: 20px 12px 15px;\n    top: 0;\n    left: 0;\n    background: #D1ECEE;\n    border-radius: 5px;\n    line-height: 1.5;\n    font-weight: 300;\n    font-size: 13px;\n    color: #6D6E71; }\n  .tip:focus {\n    outline: none; }\n    .tip:focus i {\n      color: #2BB673; }\n    .tip:focus .tip__text {\n      display: block; }\n\n.full-width input,\n.full-width textarea {\n  -webkit-flex-grow: 1;\n  -webkit-box-flex: 1;\n  -moz-flex-grow: 1;\n  -ms-flex-positive: 1;\n  flex-grow: 1;\n  width: 100%; }\n\n.header-form {\n  font-weight: 500;\n  font-size: 20px;\n  color: #A6A9AB;\n  text-transform: uppercase;\n  margin-bottom: 10px; }\n  .header-form--lower {\n    text-transform: lowercase; }\n\n.terms {\n  position: absolute;\n  bottom: 0;\n  font-weight: 300;\n  font-size: 12px;\n  color: #006737;\n  font-style: italic; }\n  .terms:hover {\n    color: #2BB673; }\n  .terms:active {\n    color: #acdde0; }\n\n#footer-container {\n  width: 100%;\n  color: white; }\n  #footer-container .logo {\n    display: block;\n    width: 95px;\n    height: 21px;\n    margin: 20px auto; }\n  #footer-container > div {\n    background-color: #D1ECEE;\n    height: 30px;\n    line-height: 30px; }\n    #footer-container > div.links {\n      font-weight: 300;\n      font-size: 12px;\n      color: #2BB673;\n      text-align: center; }\n      #footer-container > div.links a {\n        font-weight: 300;\n        font-size: 12px;\n        color: #2BB673;\n        text-decoration: none;\n        margin: 0 10px; }\n    #footer-container > div.socials {\n      text-align: center; }\n      #footer-container > div.socials a {\n        margin: 0 10px; }\n    #footer-container > div.copyright {\n      font-weight: 300;\n      font-size: 12px;\n      color: #FFF;\n      text-align: center; }\n\n#search {\n  width: 100%;\n  height: 230px;\n  background-image: url(" + __webpack_require__(371) + "); }\n  #search #search-container {\n    width: 850px;\n    height: 100%;\n    margin-left: auto;\n    margin-right: auto;\n    position: relative;\n    padding-top: 1px; }\n    #search #search-container .promocoes {\n      width: 120px;\n      height: 25px;\n      line-height: 25px;\n      text-align: center;\n      font: 700 20px \"Korolev\", Tahoma, Arial, sans-serif;\n      text-transform: uppercase;\n      text-decoration: none;\n      color: white;\n      background-color: #EE1D24;\n      display: block;\n      position: absolute;\n      top: 0;\n      right: 0; }\n    #search #search-container .buttons a {\n      display: block;\n      height: 30px;\n      font: 300 12px \"Korolev\", Tahoma, Arial, sans-serif;\n      text-decoration: none;\n      line-height: 30px;\n      text-align: center;\n      cursor: default; }\n    #search #search-container .buttons a.first {\n      width: 94px;\n      background: url(" + __webpack_require__(374) + ");\n      color: #2BB673; }\n      #search #search-container .buttons a.first.current {\n        background: url(" + __webpack_require__(375) + ");\n        color: white;\n        cursor: pointer; }\n    #search #search-container .buttons a.other {\n      width: 111px;\n      background: url(" + __webpack_require__(376) + ");\n      color: #2BB673;\n      margin-left: -21px; }\n      #search #search-container .buttons a.other.current {\n        background: url(" + __webpack_require__(377) + ");\n        color: white;\n        cursor: pointer; }\n    #search #search-container .buttons span {\n      font: 700 17px \"Korolev\", Tahoma, Arial, sans-serif;\n      color: #006737;\n      line-height: 30px;\n      margin: 0 20px; }\n    #search #search-container .buttons img {\n      margin-right: 3px;\n      margin-top: 12px;\n      width: 7px;\n      height: 8px; }\n    #search #search-container #search-bar {\n      height: 50px;\n      border: 1px solid #2BB673;\n      background-color: white; }\n      #search #search-container #search-bar .specs {\n        width: 345px;\n        margin-top: 18px;\n        margin-left: 10px; }\n      #search #search-container #search-bar .location {\n        width: 345px;\n        margin-top: 18px;\n        margin-left: 10px; }\n      #search #search-container #search-bar .pesquisar {\n        font-weight: 500;\n        font-size: 14px;\n        color: #2BB673;\n        height: 28px;\n        padding-right: 35px;\n        line-height: 28px;\n        text-transform: uppercase;\n        border: 0;\n        /*background: none;*/\n        background: url(" + __webpack_require__(378) + ") no-repeat right center;\n        margin-top: 11px; }\n\n.rating-stars {\n  width: 400px; }\n  .rating-stars > input {\n    display: none; }\n  .rating-stars > label {\n    display: block;\n    width: 38px;\n    height: 38px;\n    background-image: none;\n    background: url(" + __webpack_require__(379) + ") no-repeat center center !important;\n    cursor: pointer; }\n  .rating-stars > input:checked ~ label {\n    background-image: url(" + __webpack_require__(380) + ") !important; }\n  .rating-stars > input:checked + label {\n    background-image: url(" + __webpack_require__(379) + ") !important; }\n\nbutton {\n  cursor: pointer; }\n\ninput,\ntextarea {\n  display: block; }\n\ninput[type=\"password\"],\ninput[type=\"text\"],\ntextarea {\n  background: #FFF;\n  border: 0;\n  font-weight: 300;\n  font-size: 13px;\n  color: #6D6E71; }\n  input[type=\"password\"]:hover,\n  input[type=\"text\"]:hover,\n  textarea:hover {\n    box-shadow: inset 0 0 0 2px #2BB673; }\n  input[type=\"password\"]:focus,\n  input[type=\"text\"]:focus,\n  textarea:focus {\n    box-shadow: inset 0 0 0 2px #2BB673; }\n\ninput[type=\"password\"],\ninput[type=\"text\"] {\n  line-height: 33px;\n  text-align: center; }\n\ntextarea {\n  resize: vertical;\n  margin: 0;\n  padding: 10px;\n  line-height: 1.5; }\n\nimg.photo_circular {\n  width: 130px;\n  height: 130px;\n  border-radius: 50%;\n  border: 1px solid #006737; }\n\nimg.photo_small {\n  width: 70px;\n  height: 70px; }\n\n.Select {\n  position: relative;\n  background: #FFF;\n  font-weight: 600;\n  font-size: 13px;\n  color: #2BB673;\n  cursor: pointer; }\n  .Select-control {\n    position: relative; }\n  .Select > .Select-control .Select-value, .Select-placeholder {\n    position: absolute;\n    bottom: 0;\n    left: 0;\n    right: 0; }\n  .Select-placeholder {\n    color: #939598; }\n  .Select-input {\n    width: 100%;\n    outline: none; }\n    .Select-input > input {\n      border: 0;\n      box-shadow: none; }\n  .Select-arrow-zone, .Select-clear-zone {\n    position: relative;\n    text-align: center; }\n  .Select-clear-zone {\n    width: 15px; }\n    .Select-clear-zone:hover:before {\n      color: #EE1D24; }\n    .Select-clear-zone:before {\n      font-family: \"FontAwesome\";\n      content: \"\\F00D\";\n      display: block;\n      position: absolute;\n      font-weight: 300;\n      font-size: 12px;\n      line-height: 1;\n      color: #939598;\n      top: 10px;\n      left: 0; }\n  .Select-clear {\n    display: none; }\n  .Select-arrow {\n    display: block;\n    width: 0;\n    height: 0;\n    border-top: 8px solid #2BB673;\n    border-left: 4px solid transparent;\n    border-right: 4px solid transparent; }\n  .Select-menu-outer {\n    position: absolute;\n    margin-top: -1px;\n    top: 100%;\n    width: 100%;\n    z-index: 100;\n    border: 1px solid #2BB673;\n    border-top: 1px solid #D1ECEE;\n    background: #FFF; }\n  .Select-menu {\n    max-height: 300px;\n    overflow-y: auto; }\n  .Select-noresults, .Select-option, form .Select-search-prompt {\n    color: #6D6E71;\n    line-height: 33px;\n    padding-left: 10px; }\n  .Select-option, form .Select-search-prompt {\n    cursor: pointer; }\n    .Select-option.is-selected, form .is-selected.Select-search-prompt {\n      color: #2BB673; }\n    .Select-option.is-focused, form .is-focused.Select-search-prompt {\n      background-color: #2BB673;\n      color: #FFF; }\n  .Select-noresults {\n    color: #adafb1;\n    cursor: default; }\n\n.has-value.is-pseudo-focused .Select-input {\n  opacity: 0; }\n\nform .Select {\n  min-width: 315px;\n  height: 33px;\n  line-height: 33px;\n  padding: 0 10px; }\n  form .Select-placeholder {\n    font-weight: 300;\n    font-size: 13px;\n    color: #6D6E71; }\n  form .Select-input > input {\n    line-height: inherit;\n    box-shadow: inset 0 1px 0 0 #2BB673, inset 0 -1px 0 0 #2BB673; }\n  form .Select-arrow-zone {\n    padding-top: 12.5px; }\n  form .Select-menu-outer {\n    left: 0;\n    margin-top: -2px; }\n  form .Select:hover {\n    box-shadow: inset 0 0 0 2px #2BB673; }\n    form .Select:hover .Select-input > input {\n      box-shadow: inset 0 2px 0 0 #2BB673, inset 0 -2px 0 0 #2BB673; }\n\n.shadow-layer {\n  position: fixed;\n  z-index: 99999;\n  top: 0;\n  width: 100%;\n  height: 100%;\n  background: rgba(255, 255, 255, 0.8); }\n  .shadow-layer i {\n    margin: 30% 50%;\n    color: #2BB673;\n    font-size: 100px; }\n\n.alert {\n  position: fixed;\n  top: 0;\n  width: 100%;\n  height: 100%;\n  background: rgba(0, 0, 0, 0.4);\n  z-index: 100; }\n  .alert > * {\n    position: relative;\n    top: 50%;\n    width: 30%;\n    padding: 20px 10px;\n    margin: 0 auto;\n    font-weight: 500;\n    font-size: 16px;\n    color: #221E1F;\n    line-height: 1.5;\n    text-align: center;\n    background: #FFF; }\n  .alert-success {\n    box-shadow: inset 0 0 0 2px #2BB673; }\n  .alert-fail {\n    box-shadow: inset 0 0 0 2px #EE1D24; }\n  .alert__close {\n    position: absolute;\n    line-height: 1;\n    top: 5px;\n    right: 5px; }\n    .alert__close:hover {\n      color: #EE1D24; }\n    .alert__close:active {\n      color: #acdde0; }\n\n.header-nav-list {\n  -webkit-flex-grow: 1;\n  -webkit-box-flex: 1;\n  -moz-flex-grow: 1;\n  -ms-flex-positive: 1;\n  flex-grow: 1; }\n  .header-nav-list__item {\n    display: block;\n    width: 100%;\n    padding: 0 15px;\n    line-height: 40px;\n    background: #FFF;\n    box-shadow: inset -1px 0 0 0 #2BB673, inset 0 1px 0 0 #2BB673;\n    font-weight: 600;\n    font-size: 20px;\n    color: #2BB673;\n    text-decoration: none;\n    transform: skewX(30deg); }\n    .header-nav-list__item > * {\n      display: block;\n      transform: skewX(-30deg);\n      max-width: 100%;\n      overflow: hidden;\n      text-overflow: ellipsis;\n      white-space: nowrap;\n      text-overflow: clip; }\n    .header-nav-list__item:hover {\n      color: #FFF;\n      background: #006737; }\n    .header-nav-list__item:active {\n      color: #2BB673;\n      background: #D1ECEE; }\n  .header-nav-list li {\n    max-width: 130px; }\n    .header-nav-list li.active .header-nav-list__item {\n      background: #D1ECEE;\n      box-shadow: inset -1px 0 0 0 #2BB673, inset 0 1px 0 0 #2BB673, 0 1px 0 0 #D1ECEE; }\n      .header-nav-list li.active .header-nav-list__item:hover {\n        background: #006737;\n        box-shadow: inset -1px 0 0 0 #2BB673, inset 0 1px 0 0 #2BB673, 0 1px 0 0 #006737; }\n      .header-nav-list li.active .header-nav-list__item:active {\n        background: #D1ECEE;\n        box-shadow: inset -1px 0 0 0 #2BB673, inset 0 1px 0 0 #2BB673, 0 1px 0 0 #2BB673; }\n    .header-nav-list li:first-of-type {\n      padding-left: 12px;\n      background: #FFF;\n      box-shadow: inset 1px 0 0 0 #2BB673;\n      max-width: 220px; }\n      .header-nav-list li:first-of-type.active {\n        background: #D1ECEE;\n        box-shadow: inset 1px 0 0 0 #2BB673, 1px 1px 0 0 #D1ECEE; }\n      .header-nav-list li:first-of-type:hover {\n        color: #FFF;\n        background: #006737;\n        cursor: pointer;\n        box-shadow: inset 1px 0 0 0 #2BB673, 1px 1px 0 0 #006737; }\n        .header-nav-list li:first-of-type:hover .header-nav-list__item {\n          color: inherit;\n          background: inherit;\n          box-shadow: inset -1px 0 0 0 #2BB673, inset 0 1px 0 0 #2BB673, 0 1px 0 0 #006737; }\n      .header-nav-list li:first-of-type:active {\n        color: #2BB673;\n        background: #D1ECEE;\n        cursor: pointer;\n        box-shadow: inset 1px 0 0 0 #2BB673, 1px 1px 0 0 #2BB673; }\n        .header-nav-list li:first-of-type:active .header-nav-list__item {\n          color: inherit;\n          background: inherit;\n          box-shadow: inset -1px 0 0 0 #2BB673, inset 0 1px 0 0 #2BB673, 0 1px 0 0 #2BB673; }\n\n.header-nav__promo {\n  width: 120px;\n  margin-right: 20px;\n  background: #EE1D24;\n  font-weight: 600;\n  font-size: 20px;\n  color: #FFF;\n  text-align: center;\n  text-transform: uppercase;\n  text-decoration: none; }\n  .header-nav__promo:hover {\n    background: #2BB673; }\n  .header-nav__promo:active {\n    background: #D1ECEE; }\n\n.btn {\n  display: block;\n  max-width: 30%;\n  line-height: 44px;\n  padding: 0 30px;\n  background: #2BB673;\n  transform: skewX(30deg);\n  font-weight: 600;\n  font-size: 19px;\n  color: #FFF;\n  border: 0;\n  transition: all 0.5s ease; }\n  .btn > * {\n    display: block;\n    transform: skewX(-30deg);\n    max-width: 100%;\n    overflow: hidden;\n    text-overflow: ellipsis;\n    white-space: nowrap;\n    text-overflow: clip; }\n  .btn:hover {\n    background: #006737; }\n  .btn:active {\n    background: #acdde0; }\n\n.calendar {\n  width: 360px;\n  padding: 10px;\n  font-weight: 600;\n  font-size: 14px;\n  box-shadow: 0 0 0 1px #acdde0; }\n  .calendar .today {\n    box-shadow: inset 0 0 0 2px #727679; }\n  .calendar .busy, .calendar .calendar-times__time .status.busy, .calendar-times__time .calendar .status.busy {\n    background-color: #EE1D24;\n    cursor: default; }\n    .calendar .busy.today {\n      box-shadow: inset 0 0 0 2px #990c10; }\n  .calendar .chosen, .calendar .calendar-times__time .status.chosen, .calendar-times__time .calendar .status.chosen {\n    background-color: #006737; }\n    .calendar .chosen.today {\n      box-shadow: inset 0 0 0 2px #00341c; }\n  .calendar .another-month {\n    opacity: 0.5;\n    cursor: default; }\n  .calendar__title {\n    font-weight: 500;\n    font-size: 16px;\n    color: #006737;\n    text-transform: uppercase;\n    text-align: center; }\n    .calendar__title .tip {\n      text-transform: none;\n      text-align: left; }\n  .calendar-legend > span, .calendar-month, .calendar__caption {\n    color: #2BB673; }\n  .calendar-legend > span, .calendar__caption {\n    font-weight: 300;\n    font-size: 12px; }\n  .calendar-month {\n    position: relative;\n    min-width: 40%;\n    margin: 0 auto;\n    text-align: center;\n    line-height: 3;\n    cursor: pointer; }\n    .calendar-month__arrow-left, .calendar-month__arrow-right {\n      position: absolute;\n      width: 0;\n      height: 0;\n      top: 15px;\n      border-top: 6px solid transparent;\n      border-bottom: 6px solid transparent;\n      cursor: pointer; }\n    .calendar-month__arrow-left {\n      left: 0;\n      border-right: 7px solid #2BB673; }\n    .calendar-month__arrow-right {\n      right: 0;\n      border-left: 7px solid #2BB673; }\n  .calendar-week__day {\n    width: 47px;\n    height: 40px;\n    margin-bottom: 1.83333px;\n    padding-right: 5px;\n    padding-top: 21px;\n    text-align: right;\n    color: #FFF;\n    background: #A6A9AB;\n    cursor: pointer; }\n  .calendar__caption {\n    text-align: center;\n    line-height: 3; }\n  .calendar-times__time {\n    margin-bottom: 5px;\n    margin-right: 1.83333px; }\n    .calendar-times__time .status {\n      width: 47px;\n      height: 15px;\n      background: #A6A9AB; }\n    .calendar-times__time .period {\n      font-weight: 300;\n      font-size: 8px;\n      color: #221E1F;\n      line-height: 2; }\n  .calendar-legend {\n    margin-top: 10px;\n    text-align: right; }\n    .calendar-legend span {\n      margin-left: 25px;\n      position: relative;\n      padding-right: 15px; }\n    .calendar-legend__chosen {\n      color: #006737; }\n    .calendar-legend__busy {\n      color: #EE1D24; }\n    .calendar-legend__empty {\n      color: #A6A9AB; }\n    .calendar-legend span:after {\n      right: 0;\n      width: 7px;\n      height: 7px;\n      top: 5px; }\n    .calendar-legend__chosen:after {\n      background-color: #006737; }\n    .calendar-legend__busy:after {\n      background-color: #EE1D24; }\n    .calendar-legend__empty:after {\n      background-color: #A6A9AB; }\n\n.chosen-specs {\n  font-weight: 300;\n  font-size: 12px;\n  color: #2BB673;\n  -webkit-flex-grow: 1;\n  -webkit-box-flex: 1;\n  -moz-flex-grow: 1;\n  -ms-flex-positive: 1;\n  flex-grow: 1; }\n  .chosen-specs__item {\n    line-height: 33px;\n    padding-left: 8px;\n    padding-right: 15px;\n    margin-left: 10px;\n    margin-bottom: 10px;\n    cursor: pointer; }\n    .chosen-specs__item:last-child {\n      margin-right: 0; }\n    .chosen-specs__item:hover {\n      box-shadow: inset 0 0 0 1px #EE1D24;\n      color: #EE1D24; }\n      .chosen-specs__item:hover .Select-clear-zone:before {\n        color: #EE1D24; }\n    .chosen-specs__item span:not(.Select-clear-zone) {\n      padding-right: 5px; }\n    .chosen-specs__item .Select-clear-zone:before {\n      color: #2BB673;\n      top: 2px; }\n\n.modal-info-clinic {\n  margin: 0 auto;\n  background: #FFF; }\n\n.modal-form {\n  padding-top: 0;\n  position: relative; }\n  .modal-form .add-edit {\n    margin-bottom: 10px; }\n  .modal-form fieldset:first-of-type {\n    margin-bottom: 10px; }\n  .modal-form-list {\n    margin-top: -10px; }\n    .modal-form-list .modal-form__item {\n      margin-bottom: 0; }\n    .modal-form-list__item span {\n      width: 315px;\n      font-weight: 300;\n      font-size: 13px;\n      color: #6D6E71;\n      text-align: center; }\n    .modal-form-list__item:last-of-type span {\n      box-shadow: none; }\n  .modal-form__item .add-new-line, .modal-form__item .schedule-block__btn {\n    width: 60px;\n    margin-left: 10px; }\n  .modal-form__image img {\n    margin-right: 20px; }\n  .modal-form-auth-block {\n    margin-top: 15px;\n    margin-bottom: 30px;\n    padding-top: 25px; }\n\n.rdt {\n  position: relative;\n  color: #006737; }\n\n.rdtPicker {\n  display: none;\n  position: absolute;\n  width: 250px;\n  padding: 4px;\n  margin-top: 1px;\n  z-index: 99999 !important;\n  background: #fff;\n  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);\n  border: 1px solid #f9f9f9; }\n\n.rdtOpen .rdtPicker {\n  display: block; }\n\n.rdtStatic .rdtPicker {\n  box-shadow: none;\n  position: static; }\n\n.rdtPicker .rdtTimeToggle {\n  text-align: center;\n  display: none; }\n\n.rdtPicker table {\n  width: 100%;\n  margin: 0; }\n\n.rdtPicker td, .rdtPicker th {\n  text-align: center;\n  height: 28px; }\n\n.rdtPicker td {\n  cursor: pointer; }\n  .rdtPicker td.rdtDay:hover, .rdtPicker td.rdtToday:hover, .rdtPicker td.rdtHour:hover, .rdtPicker td.rdtMinute:hover, .rdtPicker td.rdtSecond:hover {\n    background: #eeeeee;\n    cursor: pointer; }\n\n.rdtPicker .rdtTimeToggle:hover {\n  background: #eeeeee;\n  cursor: pointer; }\n\n.rdtPicker td.rdtOld, .rdtPicker td.rdtNew {\n  color: #999999; }\n\n.rdtPicker td.rdtToday {\n  position: relative; }\n  .rdtPicker td.rdtToday:before {\n    content: '';\n    display: inline-block;\n    border-left: 8px solid transparent;\n    border-bottom: 8px solid #2BB673;\n    border-top-color: rgba(0, 0, 0, 0.2);\n    position: absolute;\n    bottom: 4px;\n    right: 4px; }\n\n.rdtPicker td.rdtActive {\n  background-color: #2BB673;\n  color: #fff;\n  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.25); }\n  .rdtPicker td.rdtActive:hover {\n    background-color: #2BB673;\n    color: #fff;\n    text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.25); }\n  .rdtPicker td.rdtActive.rdtToday:before {\n    border-bottom-color: #fff; }\n\n.rdtPicker td.rdtDisabled {\n  background: none;\n  color: #999999;\n  cursor: not-allowed; }\n  .rdtPicker td.rdtDisabled:hover {\n    background: none;\n    color: #999999;\n    cursor: not-allowed; }\n\n.rdtPicker td span.rdtOld {\n  color: #999999; }\n\n.rdtPicker td span.rdtDisabled {\n  background: none;\n  color: #999999;\n  cursor: not-allowed; }\n  .rdtPicker td span.rdtDisabled:hover {\n    background: none;\n    color: #999999;\n    cursor: not-allowed; }\n\n.rdtPicker th {\n  border-bottom: 1px solid #f9f9f9; }\n\n.rdtPicker .dow {\n  width: 14.2857%;\n  border-bottom: none; }\n\n.rdtPicker th.rdtSwitch {\n  width: 100px; }\n\n.rdtPicker th.rdtNext, .rdtPicker th.rdtPrev {\n  font-size: 21px;\n  vertical-align: top; }\n\n.rdtPrev span, .rdtNext span {\n  display: block; }\n\n.rdtPicker th.rdtDisabled {\n  background: none;\n  color: #999999;\n  cursor: not-allowed; }\n  .rdtPicker th.rdtDisabled:hover {\n    background: none;\n    color: #999999;\n    cursor: not-allowed; }\n\n.rdtPicker thead tr:first-child th {\n  cursor: pointer; }\n  .rdtPicker thead tr:first-child th:hover {\n    background: #eeeeee; }\n\n.rdtPicker tfoot {\n  border-top: 1px solid #f9f9f9; }\n\n.rdtPicker button {\n  border: none;\n  background: none;\n  cursor: pointer; }\n  .rdtPicker button:hover {\n    background-color: #eee; }\n\n.rdtPicker thead button {\n  width: 100%;\n  height: 100%; }\n\ntd.rdtMonth, td.rdtYear {\n  height: 50px;\n  width: 25%;\n  cursor: pointer; }\n\ntd.rdtMonth:hover, td.rdtYear:hover {\n  background: #eee; }\n\n.rdtCounters {\n  display: inline-block; }\n  .rdtCounters > div {\n    float: left; }\n\n.rdtCounter {\n  height: 100px;\n  width: 40px; }\n\n.rdtCounterSeparator {\n  line-height: 100px; }\n\n.rdtCounter .rdtBtn {\n  height: 40%;\n  line-height: 40px;\n  cursor: pointer;\n  display: block;\n  -webkit-touch-callout: none;\n  /* iOS Safari */ }\n  .rdtCounter .rdtBtn:hover {\n    background: #eee; }\n\n.rdtCounter .rdtCount {\n  height: 20%;\n  font-size: 1.2em; }\n\n.rdtMilli {\n  vertical-align: middle;\n  padding-left: 8px;\n  width: 48px; }\n  .rdtMilli input {\n    width: 100%;\n    font-size: 1.2em;\n    margin-top: 37px; }\n\n.rdtDayPart {\n  margin-top: 43px; }\n\n.vacation {\n  width: 50%;\n  padding-bottom: 10px; }\n  .vacation.schedule:before {\n    width: 95%; }\n  .vacation .schedule-block {\n    width: 100%; }\n    .vacation .schedule-block-day div:after {\n      display: none; }\n    .vacation .schedule-block__item {\n      width: 150px; }\n      .vacation .schedule-block__item input[type=\"text\"] {\n        width: inherit; }\n    .vacation .schedule-block-time__line:last-of-type div {\n      box-shadow: none; }\n  .vacation .rdtPicker {\n    width: 250px; }\n  .vacation .rdtDays {\n    width: auto; }\n\n.show-label {\n  display: block;\n  min-width: 20%;\n  width: 0;\n  margin-bottom: 10px;\n  font-weight: 500;\n  font-size: 16px;\n  color: #006737; }\n  .show-label--vacation:after, .show-label--schedule:after {\n    border-bottom: 1px dashed #006737;\n    cursor: pointer; }\n  .show-label--vacation:after {\n    content: \"Choose vacation\"; }\n  .show-label--schedule:after {\n    content: \"Mostrar h\\F3rario\"; }\n  .show-label:hover {\n    color: #2BB673; }\n\n.show-input {\n  display: none; }\n  .show-input:not(checked) ~ .schedule, .show-input:not(checked) ~ .vacation {\n    display: none; }\n  .show-input--vacation:checked ~ .show-label--vacation:after {\n    content: \"Hide vacation\"; }\n  .show-input--schedule:checked ~ .show-label--schedule:after {\n    content: \"Fechar h\\F3rario\"; }\n\n.page-nav {\n  margin-top: 75px; }\n  .page-nav__item {\n    min-width: 30px;\n    height: 30px;\n    background: #FFF;\n    font-weight: 600;\n    font-size: 14px;\n    color: #2BB673;\n    margin: 0 2.5px; }\n    .page-nav__item > * {\n      display: block;\n      width: 100%;\n      text-align: center;\n      line-height: 30px;\n      text-decoration: none; }\n    .page-nav__item--active {\n      background: #2BB673;\n      color: #FFF; }\n    .page-nav__item:hover {\n      background: #006737;\n      box-shadow: inset 0 0 0 1px #006737;\n      color: #FFF; }\n    .page-nav__item:active {\n      background: none;\n      box-shadow: inset 0 0 0 1px #acdde0;\n      color: #acdde0; }\n    .page-nav__item--skip {\n      font-size: 20px;\n      box-shadow: none;\n      background: none; }\n      .page-nav__item--skip:hover, .page-nav__item--skip:active {\n        box-shadow: none;\n        background: none;\n        color: #2BB673; }\n  .page-nav__switch-page {\n    margin: 0 5px;\n    font-weight: 300;\n    font-size: 12px;\n    color: #2BB673; }\n    .page-nav__switch-page:hover {\n      color: #006737; }\n    .page-nav__switch-page:active {\n      color: #acdde0; }\n    .page-nav__switch-page > a {\n      text-decoration: none; }\n      .page-nav__switch-page > a i {\n        font-weight: 600;\n        font-size: 14px; }\n      .page-nav__switch-page > a span {\n        text-decoration: underline; }\n    .page-nav__switch-page--prev-next {\n      font-size: 14px; }\n      .page-nav__switch-page--prev-next i {\n        font-size: 16px; }\n\n#div_marcar_consulta {\n  background: white;\n  width: 850px;\n  margin: 30px auto; }\n  #div_marcar_consulta > div {\n    margin: 20px; }\n    #div_marcar_consulta > div h2 {\n      color: #A6A9AB;\n      font: 500 18px \"Korolev\", Tahoma, Arial, sans-serif; }\n      #div_marcar_consulta > div h2 b {\n        font: 900 18px \"Korolev\", Tahoma, Arial, sans-serif;\n        text-transform: uppercase; }\n  #div_marcar_consulta h3 {\n    color: #A6A9AB;\n    font: 300 14px \"Korolev\", Tahoma, Arial, sans-serif; }\n    #div_marcar_consulta h3 b {\n      color: #006737;\n      font-weight: 600; }\n  #div_marcar_consulta .header div {\n    width: 150px; }\n  #div_marcar_consulta .header .comment {\n    color: #006737;\n    font: 400 italic 9px \"Korolev\", Tahoma, Arial, sans-serif; }\n  #div_marcar_consulta .header .title {\n    color: #2BB673;\n    font: 900 20px \"Korolev\", Tahoma, Arial, sans-serif; }\n  #div_marcar_consulta .identificacao, #div_marcar_consulta .pedido {\n    border-bottom: 1px solid #D1ECEE;\n    padding-bottom: 15px; }\n    #div_marcar_consulta .identificacao .container .column1 > div, #div_marcar_consulta .identificacao .container .column2 > div, #div_marcar_consulta .pedido .container .column1 > div, #div_marcar_consulta .pedido .container .column2 > div {\n      margin-top: 5px; }\n      #div_marcar_consulta .identificacao .container .column1 > div label, #div_marcar_consulta .identificacao .container .column2 > div label, #div_marcar_consulta .pedido .container .column1 > div label, #div_marcar_consulta .pedido .container .column2 > div label {\n        color: #2BB673;\n        font: 400 12px \"Korolev\", Tahoma, Arial, sans-serif; }\n    #div_marcar_consulta .identificacao .container .column1, #div_marcar_consulta .pedido .container .column1 {\n      width: 465px;\n      padding-right: 10px; }\n      #div_marcar_consulta .identificacao .container .column1 > div > div, #div_marcar_consulta .pedido .container .column1 > div > div {\n        width: 302px;\n        margin: 0;\n        padding: 0;\n        color: #2BB673;\n        font: 400 12px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_marcar_consulta .identificacao .container .column1 > div > div .clinica, #div_marcar_consulta .pedido .container .column1 > div > div .clinica {\n          width: 100%; }\n          #div_marcar_consulta .identificacao .container .column1 > div > div .clinica .sb-current, #div_marcar_consulta .pedido .container .column1 > div > div .clinica .sb-current {\n            height: 30px; }\n          #div_marcar_consulta .identificacao .container .column1 > div > div .clinica .sb-items, #div_marcar_consulta .pedido .container .column1 > div > div .clinica .sb-items {\n            position: absolute;\n            width: calc(100% - 12px); }\n      #div_marcar_consulta .identificacao .container .column1 > div .especialidade, #div_marcar_consulta .pedido .container .column1 > div .especialidade {\n        color: #006737;\n        font: 500 23px \"Korolev\", Tahoma, Arial, sans-serif; }\n      #div_marcar_consulta .identificacao .container .column1 > div .price, #div_marcar_consulta .pedido .container .column1 > div .price {\n        color: #A6A9AB;\n        font: 500 23px \"Korolev\", Tahoma, Arial, sans-serif; }\n      #div_marcar_consulta .identificacao .container .column1 > div input, #div_marcar_consulta .pedido .container .column1 > div input {\n        width: 300px; }\n      #div_marcar_consulta .identificacao .container .column1 > div textarea, #div_marcar_consulta .pedido .container .column1 > div textarea {\n        padding: 1px;\n        width: 300px;\n        height: 60px; }\n      #div_marcar_consulta .identificacao .container .column1 > div input[type=\"checkbox\"] + label, #div_marcar_consulta .pedido .container .column1 > div input[type=\"checkbox\"] + label {\n        background: url(" + __webpack_require__(381) + ") no-repeat left center;\n        padding-left: 15px; }\n      #div_marcar_consulta .identificacao .container .column1 > div input[type=\"checkbox\"]:checked + label, #div_marcar_consulta .pedido .container .column1 > div input[type=\"checkbox\"]:checked + label {\n        background: url(" + __webpack_require__(382) + ") no-repeat left center; }\n    #div_marcar_consulta .identificacao .container .column2, #div_marcar_consulta .pedido .container .column2 {\n      -webkit-flex-grow: 1;\n      -webkit-box-flex: 1;\n      -moz-flex-grow: 1;\n      -ms-flex-positive: 1;\n      flex-grow: 1;\n      -webkit-flex-shrink: 1;\n      -webkit-box-flex: 1;\n      -moz-flex-shrink: 1;\n      -ms-flex-negative: 1;\n      flex-shrink: 1;\n      -webkit-flex-basis: auto;\n      -moz-flex-basis: auto;\n      -ms-flex-preferred-size: auto;\n      flex-basis: auto; }\n      #div_marcar_consulta .identificacao .container .column2 > div > div, #div_marcar_consulta .pedido .container .column2 > div > div {\n        width: 204px;\n        box-sizing: content-box;\n        margin: 0;\n        color: #2BB673;\n        font: 400 12px \"Korolev\", Tahoma, Arial, sans-serif; }\n      #div_marcar_consulta .identificacao .container .column2 > div input, #div_marcar_consulta .pedido .container .column2 > div input {\n        width: 200px; }\n      #div_marcar_consulta .identificacao .container .column2 > div input[name=\"day\"], #div_marcar_consulta .identificacao .container .column2 > div input[name=\"month\"], #div_marcar_consulta .pedido .container .column2 > div input[name=\"day\"], #div_marcar_consulta .pedido .container .column2 > div input[name=\"month\"] {\n        width: 48px; }\n      #div_marcar_consulta .identificacao .container .column2 > div input[name=\"year\"], #div_marcar_consulta .pedido .container .column2 > div input[name=\"year\"] {\n        width: 78px; }\n    #div_marcar_consulta .identificacao .clinica-container, #div_marcar_consulta .pedido .clinica-container {\n      color: #2BB673;\n      font: 400 12px \"Korolev\", Tahoma, Arial, sans-serif;\n      height: 70px; }\n      #div_marcar_consulta .identificacao .clinica-container .row > div input[type=\"checkbox\"] + label, #div_marcar_consulta .pedido .clinica-container .row > div input[type=\"checkbox\"] + label {\n        background-position: left center;\n        padding-left: 15px; }\n      #div_marcar_consulta .identificacao .clinica-container .row > div input[type=\"radio\"] + label, #div_marcar_consulta .pedido .clinica-container .row > div input[type=\"radio\"] + label {\n        background-position: left center;\n        padding-left: 15px; }\n      #div_marcar_consulta .identificacao .clinica-container .row > div:nth-child(even), #div_marcar_consulta .pedido .clinica-container .row > div:nth-child(even) {\n        text-align: right; }\n  #div_marcar_consulta .confirmacao {\n    -webkit-flex-grow: 1;\n    -webkit-box-flex: 1;\n    -moz-flex-grow: 1;\n    -ms-flex-positive: 1;\n    flex-grow: 1;\n    -webkit-flex-shrink: 1;\n    -webkit-box-flex: 1;\n    -moz-flex-shrink: 1;\n    -ms-flex-negative: 1;\n    flex-shrink: 1;\n    -webkit-flex-basis: auto;\n    -moz-flex-basis: auto;\n    -ms-flex-preferred-size: auto;\n    flex-basis: auto; }\n    #div_marcar_consulta .confirmacao .person {\n      background-color: #D1ECEE;\n      margin: 10px -20px;\n      padding: 5px 20px; }\n      #div_marcar_consulta .confirmacao .person img {\n        width: 113px;\n        height: 113px; }\n      #div_marcar_consulta .confirmacao .person > div {\n        width: 150px;\n        margin-left: 30px; }\n        #div_marcar_consulta .confirmacao .person > div > div {\n          margin: 5px 0; }\n        #div_marcar_consulta .confirmacao .person > div .name {\n          color: #006737;\n          font: 600 20px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_marcar_consulta .confirmacao .person > div .specs {\n          color: #2BB673;\n          font: 300 12px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_marcar_consulta .confirmacao .person > div .price {\n          color: #2BB673;\n          font: 300 12px \"Korolev\", Tahoma, Arial, sans-serif; }\n          #div_marcar_consulta .confirmacao .person > div .price span {\n            color: #A6A9AB;\n            font: 600 23px \"Korolev\", Tahoma, Arial, sans-serif; }\n      #div_marcar_consulta .confirmacao .person .additional {\n        -webkit-flex-grow: 1;\n        -webkit-box-flex: 1;\n        -moz-flex-grow: 1;\n        -ms-flex-positive: 1;\n        flex-grow: 1;\n        -webkit-flex-shrink: 1;\n        -webkit-box-flex: 1;\n        -moz-flex-shrink: 1;\n        -ms-flex-negative: 1;\n        flex-shrink: 1;\n        -webkit-flex-basis: auto;\n        -moz-flex-basis: auto;\n        -ms-flex-preferred-size: auto;\n        flex-basis: auto; }\n        #div_marcar_consulta .confirmacao .person .additional > div {\n          width: 100%; }\n          #div_marcar_consulta .confirmacao .person .additional > div div {\n            height: 20px;\n            font: 400 12px \"Korolev\", Tahoma, Arial, sans-serif;\n            margin: 0; }\n            #div_marcar_consulta .confirmacao .person .additional > div div:nth-child(odd) {\n              color: #2BB673;\n              width: 100px;\n              text-align: right;\n              padding-right: 10px; }\n            #div_marcar_consulta .confirmacao .person .additional > div div:nth-child(even) {\n              color: #6D6E71; }\n  #div_marcar_consulta .agree div {\n    margin-bottom: 15px; }\n    #div_marcar_consulta .agree div label {\n      font: 400 italic 9px \"Korolev\", Tahoma, Arial, sans-serif;\n      color: #006737; }\n      #div_marcar_consulta .agree div label a {\n        color: #A6A9AB; }\n    #div_marcar_consulta .agree div input[type=\"checkbox\"] + label {\n      background-position: left center;\n      padding-left: 15px; }\n  #div_marcar_consulta .agree button {\n    border: none;\n    background: url(" + __webpack_require__(383) + ") no-repeat center center;\n    width: 294px;\n    height: 43px;\n    color: white;\n    font: 700 19px \"Korolev\", Tahoma, Arial, sans-serif; }\n\n#div_login {\n  background: white;\n  width: 650px;\n  margin: 50px auto;\n  padding: 20px; }\n  #div_login .header {\n    border: none;\n    padding: 0; }\n    #div_login .header div {\n      width: 150px; }\n    #div_login .header .comment {\n      color: #006737;\n      font: 400 italic 9px \"Korolev\", Tahoma, Arial, sans-serif; }\n    #div_login .header .title {\n      color: #2BB673;\n      font: 900 20px \"Korolev\", Tahoma, Arial, sans-serif; }\n  #div_login > div {\n    padding: 20px 0; }\n    #div_login > div h2 {\n      color: #A6A9AB;\n      font: 500 18px \"Korolev\", Tahoma, Arial, sans-serif;\n      width: 100%;\n      margin-bottom: 20px; }\n      #div_login > div h2 b {\n        font: 900 18px \"Korolev\", Tahoma, Arial, sans-serif;\n        text-transform: uppercase; }\n  #div_login .inputs {\n    margin-bottom: 10px; }\n    #div_login .inputs label {\n      width: 200px;\n      color: #2BB673;\n      font: 400 12px \"Korolev\", Tahoma, Arial, sans-serif;\n      margin-top: 8px; }\n    #div_login .inputs input {\n      width: 310px; }\n    #div_login .inputs .comment {\n      text-align: center;\n      text-decoration: underline;\n      color: #006737;\n      font: 300 italic 9px \"Korolev\", Tahoma, Arial, sans-serif;\n      margin: 0 auto; }\n    #div_login .inputs .captcha {\n      width: 180px;\n      height: 72px;\n      margin: 10px auto 0 auto; }\n  #div_login .agree {\n    padding: 0; }\n    #div_login .agree button {\n      border: none;\n      background: url(" + __webpack_require__(383) + ") no-repeat center center;\n      width: 294px;\n      height: 43px;\n      color: white;\n      font: 700 19px \"Korolev\", Tahoma, Arial, sans-serif;\n      margin: 0 auto; }\n\n#div_especialistas {\n  background-color: white; }\n  #div_especialistas #header {\n    width: 850px;\n    margin: 0 auto;\n    height: 100px;\n    -webkit-flex-shrink: 0;\n    -webkit-box-flex: 0;\n    -moz-flex-shrink: 0;\n    -ms-flex-negative: 0;\n    flex-shrink: 0; }\n    #div_especialistas #header .search {\n      font: normal 14px \"Korolev\", Tahoma, Arial, sans-serif;\n      color: #2BB673;\n      text-decoration: none;\n      background: url(" + __webpack_require__(384) + ") no-repeat right center;\n      display: block;\n      height: 28px;\n      line-height: 28px;\n      width: 120px; }\n    #div_especialistas #header .lang {\n      width: 120px;\n      text-align: right;\n      font: lighter 14px \"Korolev\", Tahoma, Arial, sans-serif;\n      color: #D1ECEE; }\n      #div_especialistas #header .lang a {\n        color: #2BB673;\n        text-decoration: none; }\n  #div_especialistas #main {\n    width: 850px;\n    margin: 0 auto;\n    -webkit-flex-grow: 1;\n    -webkit-box-flex: 1;\n    -moz-flex-grow: 1;\n    -ms-flex-positive: 1;\n    flex-grow: 1;\n    -webkit-flex-shrink: 1;\n    -webkit-box-flex: 1;\n    -moz-flex-shrink: 1;\n    -ms-flex-negative: 1;\n    flex-shrink: 1;\n    -webkit-flex-basis: auto;\n    -moz-flex-basis: auto;\n    -ms-flex-preferred-size: auto;\n    flex-basis: auto; }\n    #div_especialistas #main .info {\n      -webkit-flex-grow: 1;\n      -webkit-box-flex: 1;\n      -moz-flex-grow: 1;\n      -ms-flex-positive: 1;\n      flex-grow: 1;\n      -webkit-flex-shrink: 1;\n      -webkit-box-flex: 1;\n      -moz-flex-shrink: 1;\n      -ms-flex-negative: 1;\n      flex-shrink: 1;\n      -webkit-flex-basis: auto;\n      -moz-flex-basis: auto;\n      -ms-flex-preferred-size: auto;\n      flex-basis: auto;\n      padding-right: 10px; }\n      #div_especialistas #main .info .breadcrumbs {\n        margin: 10px 0;\n        color: #A6A9AB;\n        font: normal 9px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_especialistas #main .info .breadcrumbs a {\n          text-decoration: none;\n          color: #2BB673; }\n      #div_especialistas #main .info .note {\n        font: normal 9px \"Korolev\", Tahoma, Arial, sans-serif;\n        color: #6D6E71; }\n        #div_especialistas #main .info .note h1 {\n          font: normal 16px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: #006737; }\n      #div_especialistas #main .info .head {\n        border-top: 1px solid #D1ECEE;\n        border-bottom: 1px solid #D1ECEE;\n        height: 37px;\n        margin: 5px 0; }\n        #div_especialistas #main .info .head .medicos h1 {\n          font: normal 16px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: white;\n          background-color: #2BB673;\n          padding: 2px 6px;\n          text-align: center;\n          display: inline-block; }\n        #div_especialistas #main .info .head .medicos h2 {\n          font: normal 10px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: #006737;\n          display: inline-block; }\n        #div_especialistas #main .info .head .order {\n          font: 500 italic 9px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: #6D6E71; }\n          #div_especialistas #main .info .head .order a {\n            color: #A6A9AB;\n            margin-left: 10px; }\n        #div_especialistas #main .info .head .checks {\n          font: 500 italic 9px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: #A6A9AB;\n          line-height: 9px; }\n          #div_especialistas #main .info .head .checks label {\n            margin-left: 10px; }\n      #div_especialistas #main .info .person .photo_container > div {\n        color: #006737;\n        font: 600 10px \"Korolev\", Tahoma, Arial, sans-serif; }\n      #div_especialistas #main .info .person .info_container {\n        margin-left: 20px;\n        -webkit-flex-grow: 1;\n        -webkit-box-flex: 1;\n        -moz-flex-grow: 1;\n        -ms-flex-positive: 1;\n        flex-grow: 1;\n        -webkit-flex-shrink: 1;\n        -webkit-box-flex: 1;\n        -moz-flex-shrink: 1;\n        -ms-flex-negative: 1;\n        flex-shrink: 1;\n        -webkit-flex-basis: auto;\n        -moz-flex-basis: auto;\n        -ms-flex-preferred-size: auto;\n        flex-basis: auto; }\n        #div_especialistas #main .info .person .info_container > div {\n          margin-bottom: 10px; }\n        #div_especialistas #main .info .person .info_container .ratings .name {\n          -webkit-flex-grow: 1;\n          -webkit-box-flex: 1;\n          -moz-flex-grow: 1;\n          -ms-flex-positive: 1;\n          flex-grow: 1;\n          -webkit-flex-shrink: 1;\n          -webkit-box-flex: 1;\n          -moz-flex-shrink: 1;\n          -ms-flex-negative: 1;\n          flex-shrink: 1;\n          -webkit-flex-basis: auto;\n          -moz-flex-basis: auto;\n          -ms-flex-preferred-size: auto;\n          flex-basis: auto; }\n          #div_especialistas #main .info .person .info_container .ratings .name h1 {\n            color: #006737;\n            font: 500 16px \"Korolev\", Tahoma, Arial, sans-serif; }\n          #div_especialistas #main .info .person .info_container .ratings .name h2 {\n            color: #2BB673;\n            font: 300 10px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_especialistas #main .info .person .info_container .ratings .rating {\n          width: 100px; }\n          #div_especialistas #main .info .person .info_container .ratings .rating .title {\n            font: 300 italic 8px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #6D6E71;\n            margin-top: 10px;\n            margin-right: 5px; }\n          #div_especialistas #main .info .person .info_container .ratings .rating .value {\n            font: 500 italic 26px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #6D6E71;\n            right: 100px;\n            margin-right: 2px; }\n          #div_especialistas #main .info .person .info_container .ratings .rating .total {\n            font: 500 14px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #6D6E71;\n            margin-top: 3px; }\n        #div_especialistas #main .info .person .info_container .ratings .aval {\n          margin-left: 10px; }\n          #div_especialistas #main .info .person .info_container .ratings .aval .title {\n            font: 300 italic 8px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #6D6E71;\n            margin-top: 10px;\n            margin-right: 5px; }\n          #div_especialistas #main .info .person .info_container .ratings .aval .value {\n            font: 500 italic 26px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #6D6E71; }\n        #div_especialistas #main .info .person .info_container .descr {\n          width: 480px;\n          text-align: justify;\n          color: #6D6E71;\n          font: 300 9px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_especialistas #main .info .person .info_container .buttons .button {\n          display: inline-block;\n          width: 149px;\n          height: 30px;\n          text-align: center;\n          font: 600 14px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: white;\n          background: url(" + __webpack_require__(385) + ") no-repeat center center;\n          text-decoration: none;\n          line-height: 30px;\n          margin: 10px 0; }\n        #div_especialistas #main .info .person .info_container .buttons .price {\n          margin-left: 30px; }\n          #div_especialistas #main .info .person .info_container .buttons .price .title {\n            font: 300 9px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #A6A9AB;\n            margin-top: 3px;\n            margin-right: 5px; }\n          #div_especialistas #main .info .person .info_container .buttons .price .value {\n            font: 400 14px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #A6A9AB; }\n        #div_especialistas #main .info .person .info_container .list .row {\n          border-bottom: 1px solid #D1ECEE;\n          font: 300 12px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: #6D6E71;\n          white-space: nowrap;\n          padding: 5px 0; }\n          #div_especialistas #main .info .person .info_container .list .row a {\n            font: 300 12px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #2BB673;\n            text-decoration: none; }\n          #div_especialistas #main .info .person .info_container .list .row .price {\n            color: #2BB673; }\n          #div_especialistas #main .info .person .info_container .list .row label {\n            font: 300 10px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #6D6E71;\n            white-space: nowrap;\n            background: none;\n            cursor: pointer; }\n          #div_especialistas #main .info .person .info_container .list .row input[type=\"checkbox\"]:checked ~ div.map {\n            display: block; }\n          #div_especialistas #main .info .person .info_container .list .row .map {\n            display: none; }\n          #div_especialistas #main .info .person .info_container .list .row:last-child {\n            border-bottom: none; }\n      #div_especialistas #main .info .main-footer {\n        -webkit-flex-grow: 10;\n        -webkit-box-flex: 10;\n        -moz-flex-grow: 10;\n        -ms-flex-positive: 10;\n        flex-grow: 10;\n        -webkit-flex-shrink: 1;\n        -webkit-box-flex: 1;\n        -moz-flex-shrink: 1;\n        -ms-flex-negative: 1;\n        flex-shrink: 1;\n        -webkit-flex-basis: auto;\n        -moz-flex-basis: auto;\n        -ms-flex-preferred-size: auto;\n        flex-basis: auto; }\n        #div_especialistas #main .info .main-footer .pagination {\n          font: 700 14px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: #2BB673; }\n          #div_especialistas #main .info .main-footer .pagination .first, #div_especialistas #main .info .main-footer .pagination .prev, #div_especialistas #main .info .main-footer .pagination .next, #div_especialistas #main .info .main-footer .pagination .last {\n            margin-left: 10px;\n            margin-right: 10px;\n            font: 500 9px \"Korolev\", Tahoma, Arial, sans-serif; }\n          #div_especialistas #main .info .main-footer .pagination .page {\n            border: 2px solid #2BB673;\n            margin: 0 3px;\n            font: 700 14px \"Korolev\", Tahoma, Arial, sans-serif;\n            text-align: center;\n            height: 20px;\n            width: 20px;\n            line-height: 20px;\n            display: block;\n            cursor: pointer; }\n          #div_especialistas #main .info .main-footer .pagination .current {\n            background-color: #2BB673;\n            color: white; }\n        #div_especialistas #main .info .main-footer .bottom-text {\n          margin-top: 20px;\n          color: #2BB673;\n          text-align: center;\n          font: 500 12px \"Korolev\", Tahoma, Arial, sans-serif; }\n    #div_especialistas #main .specs {\n      border-left: 2px solid #2BB673;\n      margin: 10px 0;\n      width: 185px;\n      padding-left: 15px; }\n      #div_especialistas #main .specs h1 {\n        font: normal 10px \"Korolev\", Tahoma, Arial, sans-serif;\n        color: #006737;\n        margin-bottom: 5px; }\n      #div_especialistas #main .specs a {\n        text-decoration: none;\n        color: #2BB673;\n        font: normal 10px \"Korolev\", Tahoma, Arial, sans-serif;\n        display: block; }\n\n.stats {\n  padding: 20px 0;\n  padding-right: 20px;\n  line-height: 1; }\n  .stats:last-of-type {\n    box-shadow: none; }\n  .stats-block-name {\n    margin-left: 60px;\n    line-height: 1.2; }\n  .stats__title {\n    margin-bottom: 50px;\n    font-weight: 500;\n    font-size: 22px;\n    color: #2BB673;\n    text-transform: uppercase; }\n    .stats__title .usual-font {\n      color: #221E1F; }\n  .stats__name {\n    font-weight: 500;\n    font-size: 16px;\n    color: #006737; }\n  .stats__spec {\n    font-weight: 300;\n    font-size: 12px;\n    color: #2BB673; }\n  .stats__current-month {\n    font-weight: 500;\n    font-size: 45px;\n    color: #2BB673; }\n  .stats__graph {\n    height: 360px;\n    line-height: 360px;\n    margin-right: -20px;\n    text-align: center;\n    font-weight: 500;\n    font-size: 50px;\n    color: #006737; }\n  .stats-rating {\n    font-style: italic; }\n    .stats-rating > * {\n      position: relative; }\n    .stats-rating__title, .stats-rating__value, .stats-rating__overall, .stats-rating__period {\n      color: #006737; }\n    .stats-rating__title {\n      font-weight: 300;\n      font-size: 18px;\n      bottom: 20px; }\n    .stats-rating__value {\n      font-weight: 500;\n      font-size: 110px; }\n    .stats-rating__overall, .stats-rating__period {\n      font-weight: 300;\n      font-size: 34px;\n      bottom: 50px; }\n    .stats-rating__reviews-title {\n      font-weight: 300;\n      font-size: 8px;\n      color: #939598;\n      bottom: 70px;\n      margin-left: 15px; }\n    .stats-rating__reviews-number {\n      font-weight: 500;\n      font-size: 26px;\n      color: #939598;\n      bottom: 60px; }\n  .stats-graph {\n    display: block; }\n    .stats-graph .stats__title {\n      margin-bottom: 10px; }\n    .stats-graph .stats-rating {\n      align-items: baseline; }\n    .stats-graph .stats__current-month {\n      flex-grow: 1; }\n\n#div_classificacao {\n  background: white;\n  width: 850px;\n  padding: 20px;\n  margin: auto; }\n  #div_classificacao .header {\n    border: none;\n    padding: 0; }\n    #div_classificacao .header .comment {\n      color: #006737;\n      font: 400 italic 9px \"Korolev\", Tahoma, Arial, sans-serif; }\n    #div_classificacao .header .title {\n      color: #2BB673;\n      font: 900 20px \"Korolev\", Tahoma, Arial, sans-serif; }\n  #div_classificacao > div {\n    border-bottom: 1px solid #D1ECEE;\n    padding: 20px 0; }\n    #div_classificacao > div h2 {\n      color: #A6A9AB;\n      font: 500 18px \"Korolev\", Tahoma, Arial, sans-serif;\n      width: 100%;\n      margin-bottom: 20px; }\n      #div_classificacao > div h2 b {\n        font: 900 18px \"Korolev\", Tahoma, Arial, sans-serif;\n        text-transform: uppercase; }\n    #div_classificacao > div:last-child {\n      border: none; }\n  #div_classificacao .identificacao > div label {\n    color: #2BB673;\n    font: 400 12px \"Korolev\", Tahoma, Arial, sans-serif; }\n  #div_classificacao .identificacao > div input[name=\"name\"] {\n    width: 310px; }\n  #div_classificacao .identificacao > div input[name=\"email\"] {\n    width: 205px; }\n  #div_classificacao .rating-stars {\n    margin: 0 auto; }\n  #div_classificacao .comment {\n    margin-top: 20px; }\n    #div_classificacao .comment label {\n      margin-top: 10px;\n      color: #2BB673;\n      font: 400 12px \"Korolev\", Tahoma, Arial, sans-serif;\n      margin-right: 20px; }\n    #div_classificacao .comment textarea {\n      -webkit-flex-grow: 1;\n      -webkit-box-flex: 1;\n      -moz-flex-grow: 1;\n      -ms-flex-positive: 1;\n      flex-grow: 1;\n      -webkit-flex-shrink: 1;\n      -webkit-box-flex: 1;\n      -moz-flex-shrink: 1;\n      -ms-flex-negative: 1;\n      flex-shrink: 1;\n      -webkit-flex-basis: auto;\n      -moz-flex-basis: auto;\n      -ms-flex-preferred-size: auto;\n      flex-basis: auto;\n      height: 95px;\n      padding: 10px; }\n  #div_classificacao .agree button {\n    border: none;\n    background: url(" + __webpack_require__(383) + ") no-repeat center center;\n    width: 294px;\n    height: 43px;\n    color: white;\n    font: 700 19px \"Korolev\", Tahoma, Arial, sans-serif; }\n  #div_classificacao .agree h1 {\n    margin-top: 10px;\n    color: #2BB673;\n    font: 700 29px \"Korolev\", Tahoma, Arial, sans-serif; }\n\n#div_index {\n  background-color: white;\n  -webkit-flex-grow: 1;\n  -webkit-box-flex: 1;\n  -moz-flex-grow: 1;\n  -ms-flex-positive: 1;\n  flex-grow: 1;\n  height: 100vh; }\n  #div_index #counters {\n    width: 800px;\n    height: 100px;\n    margin: 0 auto;\n    padding: 10px 0; }\n    #div_index #counters div {\n      width: 25%;\n      height: 100%;\n      display: block;\n      float: left;\n      text-align: right; }\n      #div_index #counters div h1 {\n        font: 300 57px \"Korolev Compressed\", Tahoma, Arial, sans-serif;\n        color: #D1ECEE;\n        line-height: 57px; }\n      #div_index #counters div h2 {\n        font: 100 15px \"Korolev Condensed\", Tahoma, Arial, sans-serif;\n        color: #D1ECEE;\n        line-height: 15px; }\n  #div_index #search {\n    height: 270px; }\n\n#div_especialistas_completo {\n  background-color: white; }\n  #div_especialistas_completo #header {\n    width: 850px;\n    margin: 0 auto;\n    height: 100px;\n    -webkit-flex-grow: 0;\n    -webkit-box-flex: 0;\n    -moz-flex-grow: 0;\n    -ms-flex-positive: 0;\n    flex-grow: 0;\n    -webkit-flex-shrink: 0;\n    -webkit-box-flex: 0;\n    -moz-flex-shrink: 0;\n    -ms-flex-negative: 0;\n    flex-shrink: 0;\n    -webkit-flex-basis: auto;\n    -moz-flex-basis: auto;\n    -ms-flex-preferred-size: auto;\n    flex-basis: auto; }\n    #div_especialistas_completo #header .search {\n      font: normal 14px \"Korolev\", Tahoma, Arial, sans-serif;\n      color: #2BB673;\n      text-decoration: none;\n      background: url(" + __webpack_require__(384) + ") no-repeat right center;\n      display: block;\n      height: 28px;\n      line-height: 28px;\n      width: 120px; }\n    #div_especialistas_completo #header .lang {\n      width: 120px;\n      text-align: right;\n      font: lighter 14px \"Korolev\", Tahoma, Arial, sans-serif;\n      color: #D1ECEE; }\n      #div_especialistas_completo #header .lang a {\n        color: #2BB673;\n        text-decoration: none; }\n  #div_especialistas_completo #main {\n    width: 850px;\n    margin: 0 auto; }\n    #div_especialistas_completo #main .info {\n      -webkit-flex-grow: 1;\n      -webkit-box-flex: 1;\n      -moz-flex-grow: 1;\n      -ms-flex-positive: 1;\n      flex-grow: 1;\n      -webkit-flex-shrink: 1;\n      -webkit-box-flex: 1;\n      -moz-flex-shrink: 1;\n      -ms-flex-negative: 1;\n      flex-shrink: 1;\n      -webkit-flex-basis: auto;\n      -moz-flex-basis: auto;\n      -ms-flex-preferred-size: auto;\n      flex-basis: auto;\n      padding-right: 10px; }\n      #div_especialistas_completo #main .info .breadcrumbs {\n        margin: 10px 0;\n        color: #A6A9AB;\n        font: normal 9px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_especialistas_completo #main .info .breadcrumbs a {\n          text-decoration: none;\n          color: #2BB673; }\n      #div_especialistas_completo #main .info h1 {\n        color: #006737;\n        font: 500 16px \"Korolev\", Tahoma, Arial, sans-serif; }\n      #div_especialistas_completo #main .info h2 {\n        color: #2BB673;\n        font: 300 10px \"Korolev\", Tahoma, Arial, sans-serif; }\n      #div_especialistas_completo #main .info .person, #div_especialistas_completo #main .info .especialidades, #div_especialistas_completo #main .info .avaliacoes, #div_especialistas_completo #main .info .similars {\n        margin-top: 10px;\n        padding: 10px 0; }\n      #div_especialistas_completo #main .info .person .photo_container > div {\n        color: #006737;\n        font: 600 10px \"Korolev\", Tahoma, Arial, sans-serif; }\n      #div_especialistas_completo #main .info .person .info_container {\n        margin-left: 20px;\n        -webkit-flex-grow: 1;\n        -webkit-box-flex: 1;\n        -moz-flex-grow: 1;\n        -ms-flex-positive: 1;\n        flex-grow: 1;\n        -webkit-flex-shrink: 1;\n        -webkit-box-flex: 1;\n        -moz-flex-shrink: 1;\n        -ms-flex-negative: 1;\n        flex-shrink: 1;\n        -webkit-flex-basis: auto;\n        -moz-flex-basis: auto;\n        -ms-flex-preferred-size: auto;\n        flex-basis: auto; }\n        #div_especialistas_completo #main .info .person .info_container > div {\n          margin-bottom: 10px; }\n        #div_especialistas_completo #main .info .person .info_container .ratings .rating {\n          width: 100px; }\n          #div_especialistas_completo #main .info .person .info_container .ratings .rating .title {\n            font: 300 italic 8px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #6D6E71;\n            margin-top: 10px;\n            margin-right: 5px; }\n          #div_especialistas_completo #main .info .person .info_container .ratings .rating .value {\n            font: 500 italic 26px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #6D6E71;\n            right: 100px;\n            margin-right: 2px; }\n          #div_especialistas_completo #main .info .person .info_container .ratings .rating .total {\n            font: 500 14px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #6D6E71;\n            margin-top: 3px; }\n        #div_especialistas_completo #main .info .person .info_container .ratings .aval {\n          margin-left: 10px; }\n          #div_especialistas_completo #main .info .person .info_container .ratings .aval .title {\n            font: 300 italic 8px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #6D6E71;\n            margin-top: 10px;\n            margin-right: 5px; }\n          #div_especialistas_completo #main .info .person .info_container .ratings .aval .value {\n            font: 500 italic 26px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #6D6E71; }\n        #div_especialistas_completo #main .info .person .info_container .descr {\n          width: 480px;\n          text-align: justify;\n          color: #6D6E71;\n          font: 300 9px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_especialistas_completo #main .info .person .info_container .buttons .button {\n          display: inline-block;\n          width: 149px;\n          height: 30px;\n          text-align: center;\n          font: 600 14px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: white;\n          background: url(" + __webpack_require__(385) + ") no-repeat center center;\n          text-decoration: none;\n          line-height: 30px;\n          margin: 10px 0; }\n        #div_especialistas_completo #main .info .person .info_container .buttons .price {\n          margin-left: 30px; }\n          #div_especialistas_completo #main .info .person .info_container .buttons .price .title {\n            font: 300 9px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #A6A9AB;\n            margin-top: 3px;\n            margin-right: 5px; }\n          #div_especialistas_completo #main .info .person .info_container .buttons .price .value {\n            font: 400 14px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #A6A9AB; }\n        #div_especialistas_completo #main .info .person .info_container .list .row {\n          border-bottom: 1px solid #D1ECEE;\n          font: 300 12px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: #6D6E71;\n          white-space: nowrap;\n          padding: 5px 0; }\n          #div_especialistas_completo #main .info .person .info_container .list .row a {\n            font: 300 12px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #2BB673;\n            text-decoration: none; }\n          #div_especialistas_completo #main .info .person .info_container .list .row .price {\n            color: #2BB673; }\n          #div_especialistas_completo #main .info .person .info_container .list .row label {\n            font: 300 10px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #6D6E71;\n            white-space: nowrap;\n            background: none;\n            cursor: pointer; }\n          #div_especialistas_completo #main .info .person .info_container .list .row input[type=\"checkbox\"]:checked ~ div.map {\n            display: block; }\n          #div_especialistas_completo #main .info .person .info_container .list .row .map {\n            display: none; }\n          #div_especialistas_completo #main .info .person .info_container .list .row:last-child {\n            border-bottom: none; }\n      #div_especialistas_completo #main .info .especialidades > div {\n        margin-bottom: 10px; }\n        #div_especialistas_completo #main .info .especialidades > div > div:first-child {\n          -webkit-flex-grow: 0;\n          -webkit-box-flex: 0;\n          -moz-flex-grow: 0;\n          -ms-flex-positive: 0;\n          flex-grow: 0;\n          -webkit-flex-shrink: 0;\n          -webkit-box-flex: 0;\n          -moz-flex-shrink: 0;\n          -ms-flex-negative: 0;\n          flex-shrink: 0;\n          -webkit-flex-basis: auto;\n          -moz-flex-basis: auto;\n          -ms-flex-preferred-size: auto;\n          flex-basis: auto;\n          width: 150px;\n          color: #006737;\n          font: 600 16px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_especialistas_completo #main .info .especialidades > div > div:last-child {\n          color: #6D6E71;\n          font: 300 9px \"Korolev\", Tahoma, Arial, sans-serif;\n          text-align: justify;\n          width: 480px; }\n        #div_especialistas_completo #main .info .especialidades > div:last-child {\n          margin: 0; }\n      #div_especialistas_completo #main .info .avaliacoes h1 {\n        text-transform: uppercase; }\n      #div_especialistas_completo #main .info .avaliacoes > div {\n        padding: 10px; }\n        #div_especialistas_completo #main .info .avaliacoes > div:nth-child(even) {\n          background-color: #D1ECEE; }\n        #div_especialistas_completo #main .info .avaliacoes > div > div:first-child {\n          width: 100%; }\n          #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div {\n            width: 100px; }\n          #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:first-child {\n            color: #006737;\n            font: 600 12px \"Korolev\", Tahoma, Arial, sans-serif;\n            -webkit-flex-grow: 1;\n            -webkit-box-flex: 1;\n            -moz-flex-grow: 1;\n            -ms-flex-positive: 1;\n            flex-grow: 1;\n            -webkit-flex-shrink: 1;\n            -webkit-box-flex: 1;\n            -moz-flex-shrink: 1;\n            -ms-flex-negative: 1;\n            flex-shrink: 1;\n            -webkit-flex-basis: auto;\n            -moz-flex-basis: auto;\n            -ms-flex-preferred-size: auto;\n            flex-basis: auto; }\n          #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) {\n            color: #2BB673; }\n            #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) > div:first-child {\n              font: 500 italic 26px \"Korolev\", Tahoma, Arial, sans-serif; }\n            #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) > div:nth-child(n+2) {\n              padding-left: 5px;\n              -webkit-flex-grow: 0;\n              -webkit-box-flex: 0;\n              -moz-flex-grow: 0;\n              -ms-flex-positive: 0;\n              flex-grow: 0;\n              -webkit-flex-shrink: 0;\n              -webkit-box-flex: 0;\n              -moz-flex-shrink: 0;\n              -ms-flex-negative: 0;\n              flex-shrink: 0;\n              -webkit-flex-basis: auto;\n              -moz-flex-basis: auto;\n              -ms-flex-preferred-size: auto;\n              flex-basis: auto;\n              font: 400 9px \"Korolev\", Tahoma, Arial, sans-serif;\n              text-align: center; }\n            #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating-static {\n              content: '';\n              height: 10px;\n              width: 57px;\n              background-image: url(" + __webpack_require__(386) + ");\n              background-repeat: no-repeat; }\n            #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating10 > .rating-static, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating9 > .rating-static {\n              background-position: -2px 0; }\n            #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating8 > .rating-static, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating7 > .rating-static {\n              background-position: -14px 0; }\n            #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating6 > .rating-static, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating5 > .rating-static {\n              background-position: -25px 0; }\n            #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating4 > .rating-static, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating3 > .rating-static {\n              background-position: -36px 0; }\n            #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating2 > .rating-static, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating1 > .rating-static {\n              background-position: -48px 0; }\n        #div_especialistas_completo #main .info .avaliacoes > div > div:last-child {\n          color: #6D6E71;\n          font: 400 9px \"Korolev\", Tahoma, Arial, sans-serif;\n          text-align: justify;\n          width: 610px; }\n      #div_especialistas_completo #main .info .similars > div:first-child {\n        color: #006737;\n        font: 600 16px \"Korolev\", Tahoma, Arial, sans-serif;\n        padding-top: 55px; }\n      #div_especialistas_completo #main .info .similars a {\n        color: #006737;\n        font: 600 12px \"Korolev\", Tahoma, Arial, sans-serif;\n        text-decoration: none; }\n      #div_especialistas_completo #main .info .similars > div {\n        margin-left: 10px; }\n        #div_especialistas_completo #main .info .similars > div > div:first-child > div:last-child {\n          padding-left: 10px; }\n          #div_especialistas_completo #main .info .similars > div > div:first-child > div:last-child > div:first-child {\n            color: #006737;\n            font: 600 12px \"Korolev\", Tahoma, Arial, sans-serif; }\n          #div_especialistas_completo #main .info .similars > div > div:first-child > div:last-child > div:last-child {\n            color: #2BB673;\n            font: 300 8px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_especialistas_completo #main .info .similars > div > div:last-child {\n          width: 100%; }\n          #div_especialistas_completo #main .info .similars > div > div:last-child .rating .title {\n            font: 300 italic 8px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #6D6E71;\n            margin-top: 10px;\n            margin-right: 5px; }\n          #div_especialistas_completo #main .info .similars > div > div:last-child .rating .value {\n            font: 500 italic 26px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #6D6E71;\n            right: 100px;\n            margin-right: 2px; }\n          #div_especialistas_completo #main .info .similars > div > div:last-child .rating .total {\n            font: 500 14px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #6D6E71;\n            margin-top: 3px; }\n          #div_especialistas_completo #main .info .similars > div > div:last-child .aval {\n            margin-left: 10px; }\n            #div_especialistas_completo #main .info .similars > div > div:last-child .aval .title {\n              font: 300 italic 8px \"Korolev\", Tahoma, Arial, sans-serif;\n              color: #6D6E71;\n              margin-top: 10px;\n              margin-right: 5px; }\n            #div_especialistas_completo #main .info .similars > div > div:last-child .aval .value {\n              font: 500 italic 26px \"Korolev\", Tahoma, Arial, sans-serif;\n              color: #6D6E71; }\n      #div_especialistas_completo #main .info .main-footer {\n        -webkit-flex-grow: 10;\n        -webkit-box-flex: 10;\n        -moz-flex-grow: 10;\n        -ms-flex-positive: 10;\n        flex-grow: 10;\n        -webkit-flex-shrink: 1;\n        -webkit-box-flex: 1;\n        -moz-flex-shrink: 1;\n        -ms-flex-negative: 1;\n        flex-shrink: 1;\n        -webkit-flex-basis: auto;\n        -moz-flex-basis: auto;\n        -ms-flex-preferred-size: auto;\n        flex-basis: auto; }\n        #div_especialistas_completo #main .info .main-footer .bottom-text {\n          margin-top: 20px;\n          color: #2BB673;\n          text-align: center;\n          font: 500 12px \"Korolev\", Tahoma, Arial, sans-serif; }\n    #div_especialistas_completo #main .specs {\n      border-left: 2px solid #2BB673;\n      margin: 10px 0;\n      width: 185px;\n      padding-left: 15px; }\n      #div_especialistas_completo #main .specs h1 {\n        font: normal 10px \"Korolev\", Tahoma, Arial, sans-serif;\n        color: #006737;\n        margin-bottom: 5px; }\n      #div_especialistas_completo #main .specs a {\n        text-decoration: none;\n        color: #2BB673;\n        font: normal 10px \"Korolev\", Tahoma, Arial, sans-serif;\n        display: block; }\n\n#div_clinicas {\n  background-color: white; }\n  #div_clinicas #header {\n    width: 850px;\n    margin: 0 auto;\n    height: 100px;\n    -webkit-flex-grow: 0;\n    -webkit-box-flex: 0;\n    -moz-flex-grow: 0;\n    -ms-flex-positive: 0;\n    flex-grow: 0;\n    -webkit-flex-shrink: 0;\n    -webkit-box-flex: 0;\n    -moz-flex-shrink: 0;\n    -ms-flex-negative: 0;\n    flex-shrink: 0;\n    -webkit-flex-basis: auto;\n    -moz-flex-basis: auto;\n    -ms-flex-preferred-size: auto;\n    flex-basis: auto; }\n    #div_clinicas #header .search {\n      font: normal 14px \"Korolev\", Tahoma, Arial, sans-serif;\n      color: #2BB673;\n      text-decoration: none;\n      background: url(" + __webpack_require__(384) + ") no-repeat right center;\n      display: block;\n      height: 28px;\n      line-height: 28px;\n      width: 120px; }\n    #div_clinicas #header .lang {\n      width: 120px;\n      text-align: right;\n      font: lighter 14px \"Korolev\", Tahoma, Arial, sans-serif;\n      color: #D1ECEE; }\n      #div_clinicas #header .lang a {\n        color: #2BB673;\n        text-decoration: none; }\n  #div_clinicas #main {\n    width: 850px;\n    margin: 0 auto; }\n    #div_clinicas #main .info {\n      -webkit-flex-grow: 1;\n      -webkit-box-flex: 1;\n      -moz-flex-grow: 1;\n      -ms-flex-positive: 1;\n      flex-grow: 1;\n      -webkit-flex-shrink: 1;\n      -webkit-box-flex: 1;\n      -moz-flex-shrink: 1;\n      -ms-flex-negative: 1;\n      flex-shrink: 1;\n      -webkit-flex-basis: auto;\n      -moz-flex-basis: auto;\n      -ms-flex-preferred-size: auto;\n      flex-basis: auto;\n      padding-right: 10px; }\n      #div_clinicas #main .info .breadcrumbs {\n        margin: 10px 0;\n        color: #A6A9AB;\n        font: normal 9px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_clinicas #main .info .breadcrumbs a {\n          text-decoration: none;\n          color: #2BB673; }\n      #div_clinicas #main .info h1 {\n        color: #006737;\n        font: 500 16px \"Korolev\", Tahoma, Arial, sans-serif; }\n      #div_clinicas #main .info h2 {\n        color: #6D6E71;\n        font: 300 14px \"Korolev\", Tahoma, Arial, sans-serif;\n        padding-bottom: 10px; }\n      #div_clinicas #main .info .note {\n        font: normal 9px \"Korolev\", Tahoma, Arial, sans-serif;\n        color: #6D6E71; }\n        #div_clinicas #main .info .note h1 {\n          font: normal 16px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: #006737; }\n      #div_clinicas #main .info .head {\n        border-top: 1px solid #D1ECEE;\n        border-bottom: 1px solid #D1ECEE;\n        height: 37px;\n        margin: 5px 0; }\n        #div_clinicas #main .info .head .medicos h1 {\n          font: normal 16px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: white;\n          background-color: #2BB673;\n          padding: 2px 6px;\n          text-align: center;\n          display: inline-block; }\n        #div_clinicas #main .info .head .medicos h2 {\n          font: normal 10px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: #006737;\n          display: inline-block; }\n        #div_clinicas #main .info .head .order {\n          font: 500 italic 9px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: #6D6E71; }\n          #div_clinicas #main .info .head .order a {\n            color: #A6A9AB;\n            margin-left: 10px; }\n        #div_clinicas #main .info .head .checks {\n          font: 500 italic 9px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: #A6A9AB;\n          line-height: 9px; }\n          #div_clinicas #main .info .head .checks label {\n            margin-left: 10px; }\n      #div_clinicas #main .info .clinica {\n        border-bottom: 1px solid #D1ECEE;\n        margin-top: 10px; }\n        #div_clinicas #main .info .clinica .photo_container > div {\n          color: #006737;\n          font: 600 10px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_clinicas #main .info .clinica .info_container {\n          margin-left: 20px;\n          -webkit-flex-grow: 1;\n          -webkit-box-flex: 1;\n          -moz-flex-grow: 1;\n          -ms-flex-positive: 1;\n          flex-grow: 1;\n          -webkit-flex-shrink: 1;\n          -webkit-box-flex: 1;\n          -moz-flex-shrink: 1;\n          -ms-flex-negative: 1;\n          flex-shrink: 1;\n          -webkit-flex-basis: auto;\n          -moz-flex-basis: auto;\n          -ms-flex-preferred-size: auto;\n          flex-basis: auto; }\n          #div_clinicas #main .info .clinica .info_container > div {\n            margin-bottom: 10px; }\n          #div_clinicas #main .info .clinica .info_container .ratings .name {\n            -webkit-flex-grow: 1;\n            -webkit-box-flex: 1;\n            -moz-flex-grow: 1;\n            -ms-flex-positive: 1;\n            flex-grow: 1;\n            -webkit-flex-shrink: 1;\n            -webkit-box-flex: 1;\n            -moz-flex-shrink: 1;\n            -ms-flex-negative: 1;\n            flex-shrink: 1;\n            -webkit-flex-basis: auto;\n            -moz-flex-basis: auto;\n            -ms-flex-preferred-size: auto;\n            flex-basis: auto; }\n            #div_clinicas #main .info .clinica .info_container .ratings .name h1 {\n              color: #006737;\n              font: 500 16px \"Korolev\", Tahoma, Arial, sans-serif; }\n            #div_clinicas #main .info .clinica .info_container .ratings .name h2 {\n              color: #2BB673;\n              font: 300 10px \"Korolev\", Tahoma, Arial, sans-serif; }\n          #div_clinicas #main .info .clinica .info_container .ratings .rating {\n            width: 100px; }\n            #div_clinicas #main .info .clinica .info_container .ratings .rating .title {\n              font: 300 italic 8px \"Korolev\", Tahoma, Arial, sans-serif;\n              color: #6D6E71;\n              margin-top: 10px;\n              margin-right: 5px; }\n            #div_clinicas #main .info .clinica .info_container .ratings .rating .value {\n              font: 500 italic 26px \"Korolev\", Tahoma, Arial, sans-serif;\n              color: #6D6E71;\n              right: 100px;\n              margin-right: 2px; }\n            #div_clinicas #main .info .clinica .info_container .ratings .rating .total {\n              font: 500 14px \"Korolev\", Tahoma, Arial, sans-serif;\n              color: #6D6E71;\n              margin-top: 3px; }\n          #div_clinicas #main .info .clinica .info_container .ratings .aval {\n            margin-left: 10px; }\n            #div_clinicas #main .info .clinica .info_container .ratings .aval .title {\n              font: 300 italic 8px \"Korolev\", Tahoma, Arial, sans-serif;\n              color: #6D6E71;\n              margin-top: 10px;\n              margin-right: 5px; }\n            #div_clinicas #main .info .clinica .info_container .ratings .aval .value {\n              font: 500 italic 26px \"Korolev\", Tahoma, Arial, sans-serif;\n              color: #6D6E71; }\n          #div_clinicas #main .info .clinica .info_container .descr {\n            width: 480px;\n            text-align: justify;\n            color: #6D6E71;\n            font: 300 9px \"Korolev\", Tahoma, Arial, sans-serif; }\n          #div_clinicas #main .info .clinica .info_container .buttons .button {\n            display: inline-block;\n            width: 149px;\n            height: 30px;\n            text-align: center;\n            font: 600 14px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: white;\n            background: url(" + __webpack_require__(385) + ") no-repeat center center;\n            text-decoration: none;\n            line-height: 30px;\n            margin: 10px 0; }\n          #div_clinicas #main .info .clinica .info_container .buttons .worktime {\n            margin-left: 30px;\n            font: 300 9px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #A6A9AB;\n            margin-top: 3px;\n            margin-right: 5px; }\n          #div_clinicas #main .info .clinica .info_container .list .row {\n            border-bottom: 1px solid #D1ECEE;\n            font: 300 12px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #6D6E71;\n            white-space: nowrap;\n            padding: 5px 0; }\n            #div_clinicas #main .info .clinica .info_container .list .row a {\n              font: 300 12px \"Korolev\", Tahoma, Arial, sans-serif;\n              color: #2BB673;\n              text-decoration: none; }\n            #div_clinicas #main .info .clinica .info_container .list .row .price {\n              color: #2BB673; }\n            #div_clinicas #main .info .clinica .info_container .list .row label {\n              font: 300 10px \"Korolev\", Tahoma, Arial, sans-serif;\n              color: #6D6E71;\n              white-space: nowrap;\n              background: none;\n              cursor: pointer; }\n            #div_clinicas #main .info .clinica .info_container .list .row input[type=\"checkbox\"]:checked ~ div.map {\n              display: block; }\n            #div_clinicas #main .info .clinica .info_container .list .row .map {\n              display: none; }\n            #div_clinicas #main .info .clinica .info_container .list .row:last-child {\n              border-bottom: none; }\n      #div_clinicas #main .info .completa .buttons {\n        margin: 10px 0; }\n        #div_clinicas #main .info .completa .buttons a {\n          width: 110px;\n          height: 29px;\n          color: white;\n          font: 400 12px \"Korolev\", Tahoma, Arial, sans-serif;\n          text-decoration: none; }\n          #div_clinicas #main .info .completa .buttons a.green {\n            background: url(" + __webpack_require__(387) + ") no-repeat center center; }\n          #div_clinicas #main .info .completa .buttons a.cyan {\n            background: url(" + __webpack_require__(388) + ") no-repeat center center;\n            color: #2BB673; }\n          #div_clinicas #main .info .completa .buttons a.red {\n            background: url(" + __webpack_require__(389) + ") no-repeat center center; }\n          #div_clinicas #main .info .completa .buttons a:nth-child(n+2) {\n            margin-left: -20px; }\n      #div_clinicas #main .info .persons .person {\n        border-bottom: 1px solid #D1ECEE;\n        margin: 10px 0; }\n        #div_clinicas #main .info .persons .person .photo_container > div {\n          color: #006737;\n          font: 600 10px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_clinicas #main .info .persons .person .info_container {\n          margin-left: 20px;\n          -webkit-flex-grow: 1;\n          -webkit-box-flex: 1;\n          -moz-flex-grow: 1;\n          -ms-flex-positive: 1;\n          flex-grow: 1;\n          -webkit-flex-shrink: 1;\n          -webkit-box-flex: 1;\n          -moz-flex-shrink: 1;\n          -ms-flex-negative: 1;\n          flex-shrink: 1;\n          -webkit-flex-basis: auto;\n          -moz-flex-basis: auto;\n          -ms-flex-preferred-size: auto;\n          flex-basis: auto; }\n          #div_clinicas #main .info .persons .person .info_container > div {\n            margin-bottom: 10px; }\n          #div_clinicas #main .info .persons .person .info_container .ratings .name {\n            -webkit-flex-grow: 1;\n            -webkit-box-flex: 1;\n            -moz-flex-grow: 1;\n            -ms-flex-positive: 1;\n            flex-grow: 1;\n            -webkit-flex-shrink: 1;\n            -webkit-box-flex: 1;\n            -moz-flex-shrink: 1;\n            -ms-flex-negative: 1;\n            flex-shrink: 1;\n            -webkit-flex-basis: auto;\n            -moz-flex-basis: auto;\n            -ms-flex-preferred-size: auto;\n            flex-basis: auto; }\n            #div_clinicas #main .info .persons .person .info_container .ratings .name h1 {\n              color: #006737;\n              font: 500 16px \"Korolev\", Tahoma, Arial, sans-serif; }\n            #div_clinicas #main .info .persons .person .info_container .ratings .name h2 {\n              color: #2BB673;\n              font: 300 10px \"Korolev\", Tahoma, Arial, sans-serif; }\n          #div_clinicas #main .info .persons .person .info_container .ratings .rating {\n            width: 100px; }\n            #div_clinicas #main .info .persons .person .info_container .ratings .rating .title {\n              font: 300 italic 8px \"Korolev\", Tahoma, Arial, sans-serif;\n              color: #6D6E71;\n              margin-top: 10px;\n              margin-right: 5px; }\n            #div_clinicas #main .info .persons .person .info_container .ratings .rating .value {\n              font: 500 italic 26px \"Korolev\", Tahoma, Arial, sans-serif;\n              color: #6D6E71;\n              right: 100px;\n              margin-right: 2px; }\n            #div_clinicas #main .info .persons .person .info_container .ratings .rating .total {\n              font: 500 14px \"Korolev\", Tahoma, Arial, sans-serif;\n              color: #6D6E71;\n              margin-top: 3px; }\n          #div_clinicas #main .info .persons .person .info_container .ratings .aval {\n            margin-left: 10px; }\n            #div_clinicas #main .info .persons .person .info_container .ratings .aval .title {\n              font: 300 italic 8px \"Korolev\", Tahoma, Arial, sans-serif;\n              color: #6D6E71;\n              margin-top: 10px;\n              margin-right: 5px; }\n            #div_clinicas #main .info .persons .person .info_container .ratings .aval .value {\n              font: 500 italic 26px \"Korolev\", Tahoma, Arial, sans-serif;\n              color: #6D6E71; }\n          #div_clinicas #main .info .persons .person .info_container .descr {\n            width: 480px;\n            text-align: justify;\n            color: #6D6E71;\n            font: 300 9px \"Korolev\", Tahoma, Arial, sans-serif; }\n          #div_clinicas #main .info .persons .person .info_container .buttons .button {\n            display: inline-block;\n            width: 149px;\n            height: 30px;\n            text-align: center;\n            font: 600 14px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: white;\n            background: url(" + __webpack_require__(385) + ") no-repeat center center;\n            text-decoration: none;\n            line-height: 30px;\n            margin: 10px 0; }\n          #div_clinicas #main .info .persons .person .info_container .buttons .price {\n            margin-left: 30px; }\n            #div_clinicas #main .info .persons .person .info_container .buttons .price .title {\n              font: 300 9px \"Korolev\", Tahoma, Arial, sans-serif;\n              color: #A6A9AB;\n              margin-top: 3px;\n              margin-right: 5px; }\n            #div_clinicas #main .info .persons .person .info_container .buttons .price .value {\n              font: 400 14px \"Korolev\", Tahoma, Arial, sans-serif;\n              color: #A6A9AB; }\n      #div_clinicas #main .info .similars {\n        color: #006737; }\n        #div_clinicas #main .info .similars a {\n          color: #006737;\n          font: 600 12px \"Korolev\", Tahoma, Arial, sans-serif;\n          text-decoration: none; }\n        #div_clinicas #main .info .similars > div:first-child {\n          font: 600 16px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_clinicas #main .info .similars > div {\n          margin-left: 10px; }\n          #div_clinicas #main .info .similars > div > div {\n            margin-left: 10px;\n            font: 500 10px \"Korolev\", Tahoma, Arial, sans-serif; }\n      #div_clinicas #main .info .promo {\n        margin: 10px 0;\n        padding-bottom: 10px;\n        border-bottom: 1px solid #D1ECEE; }\n        #div_clinicas #main .info .promo .title h1 {\n          color: #006737;\n          font: 500 16px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_clinicas #main .info .promo .title h2 {\n          color: #2BB673;\n          font: 300 10px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_clinicas #main .info .promo .info .short {\n          margin-right: 10px;\n          color: #006737; }\n          #div_clinicas #main .info .promo .info .short h1 {\n            font: 500 30px \"Korolev\", Tahoma, Arial, sans-serif; }\n          #div_clinicas #main .info .promo .info .short h2 {\n            font: 500 13px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #006737;\n            margin: 0;\n            padding: 0; }\n        #div_clinicas #main .info .promo .description {\n          width: 630px;\n          padding-top: 10px;\n          color: #6D6E71;\n          font: 400 9px \"Korolev\", Tahoma, Arial, sans-serif;\n          text-align: justify; }\n      #div_clinicas #main .info .main-footer {\n        -webkit-flex-grow: 10;\n        -webkit-box-flex: 10;\n        -moz-flex-grow: 10;\n        -ms-flex-positive: 10;\n        flex-grow: 10;\n        -webkit-flex-shrink: 1;\n        -webkit-box-flex: 1;\n        -moz-flex-shrink: 1;\n        -ms-flex-negative: 1;\n        flex-shrink: 1;\n        -webkit-flex-basis: auto;\n        -moz-flex-basis: auto;\n        -ms-flex-preferred-size: auto;\n        flex-basis: auto; }\n        #div_clinicas #main .info .main-footer .pagination {\n          font: 700 14px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: #2BB673; }\n          #div_clinicas #main .info .main-footer .pagination .first, #div_clinicas #main .info .main-footer .pagination .prev, #div_clinicas #main .info .main-footer .pagination .next, #div_clinicas #main .info .main-footer .pagination .last {\n            margin-left: 10px;\n            margin-right: 10px;\n            font: 500 9px \"Korolev\", Tahoma, Arial, sans-serif; }\n          #div_clinicas #main .info .main-footer .pagination .page {\n            border: 2px solid #2BB673;\n            margin: 0 3px;\n            font: 700 14px \"Korolev\", Tahoma, Arial, sans-serif;\n            text-align: center;\n            height: 20px;\n            width: 20px;\n            line-height: 20px;\n            display: block;\n            cursor: pointer; }\n          #div_clinicas #main .info .main-footer .pagination .current {\n            background-color: #2BB673;\n            color: white; }\n        #div_clinicas #main .info .main-footer .bottom-text {\n          margin-top: 20px;\n          color: #2BB673;\n          text-align: center;\n          font: 500 12px \"Korolev\", Tahoma, Arial, sans-serif; }\n    #div_clinicas #main .specs {\n      border-left: 2px solid #2BB673;\n      margin: 10px 0;\n      width: 185px;\n      padding-left: 15px; }\n      #div_clinicas #main .specs h1 {\n        font: normal 10px \"Korolev\", Tahoma, Arial, sans-serif;\n        color: #006737;\n        margin-bottom: 5px; }\n      #div_clinicas #main .specs a {\n        text-decoration: none;\n        color: #2BB673;\n        font: normal 10px \"Korolev\", Tahoma, Arial, sans-serif;\n        display: block; }\n\n#div_rating {\n  background: white;\n  width: 850px;\n  margin: 30px auto;\n  -webkit-flex-grow: 1;\n  -webkit-box-flex: 1;\n  -moz-flex-grow: 1;\n  -ms-flex-positive: 1;\n  flex-grow: 1;\n  padding: 20px; }\n  #div_rating > div {\n    margin: 0;\n    padding: 10px 0; }\n    #div_rating > div h1 {\n      font: 600 20px \"Korolev\", Tahoma, Arial, sans-serif;\n      color: #2BB673;\n      text-align: center; }\n    #div_rating > div h2 {\n      color: #A6A9AB;\n      font: 500 18px \"Korolev\", Tahoma, Arial, sans-serif;\n      margin-bottom: 10px; }\n      #div_rating > div h2 b {\n        font: 900 18px \"Korolev\", Tahoma, Arial, sans-serif;\n        text-transform: uppercase; }\n    #div_rating > div.row .column1 {\n      width: 150px;\n      padding-top: 5px; }\n      #div_rating > div.row .column1 label {\n        color: #2BB673;\n        font: 300 20px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_rating > div.row .column1 label.small {\n          font-size: 12px; }\n    #div_rating > div.row .column2 {\n      -webkit-flex-grow: 1;\n      -webkit-box-flex: 1;\n      -moz-flex-grow: 1;\n      -ms-flex-positive: 1;\n      flex-grow: 1; }\n      #div_rating > div.row .column2 .rating-stars {\n        margin-left: 65px; }\n      #div_rating > div.row .column2 textarea {\n        -webkit-flex-grow: 1;\n        -webkit-box-flex: 1;\n        -moz-flex-grow: 1;\n        -ms-flex-positive: 1;\n        flex-grow: 1;\n        display: block;\n        height: 95px;\n        padding: 10px; }\n  #div_rating .header div {\n    width: 150px; }\n  #div_rating .header .comment {\n    color: #006737;\n    font: 400 italic 9px \"Korolev\", Tahoma, Arial, sans-serif; }\n  #div_rating .header .title {\n    color: #2BB673;\n    font: 900 20px \"Korolev\", Tahoma, Arial, sans-serif; }\n  #div_rating .identificacao > div label {\n    color: #2BB673;\n    font: 400 12px \"Korolev\", Tahoma, Arial, sans-serif;\n    width: 120px;\n    display: block; }\n    #div_rating .identificacao > div label:nth-child(n+2) {\n      margin-left: 20px; }\n  #div_rating .identificacao > div input {\n    -webkit-flex-grow: 1;\n    -webkit-box-flex: 1;\n    -moz-flex-grow: 1;\n    -ms-flex-positive: 1;\n    flex-grow: 1;\n    display: block; }\n  #div_rating .person {\n    background-color: #D1ECEE;\n    margin: 10px -20px;\n    padding: 5px 20px; }\n    #div_rating .person img {\n      width: 113px;\n      height: 113px; }\n    #div_rating .person > div {\n      width: 150px;\n      margin-left: 30px; }\n      #div_rating .person > div > div {\n        margin: 5px 0; }\n      #div_rating .person > div .name {\n        color: #006737;\n        font: 600 20px \"Korolev\", Tahoma, Arial, sans-serif; }\n      #div_rating .person > div .specs {\n        color: #2BB673;\n        font: 300 12px \"Korolev\", Tahoma, Arial, sans-serif; }\n      #div_rating .person > div .price {\n        color: #2BB673;\n        font: 300 12px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_rating .person > div .price span {\n          color: #A6A9AB;\n          font: 600 23px \"Korolev\", Tahoma, Arial, sans-serif; }\n    #div_rating .person .additional {\n      -webkit-flex-grow: 1;\n      -webkit-box-flex: 1;\n      -moz-flex-grow: 1;\n      -ms-flex-positive: 1;\n      flex-grow: 1;\n      -webkit-flex-shrink: 1;\n      -webkit-box-flex: 1;\n      -moz-flex-shrink: 1;\n      -ms-flex-negative: 1;\n      flex-shrink: 1;\n      -webkit-flex-basis: auto;\n      -moz-flex-basis: auto;\n      -ms-flex-preferred-size: auto;\n      flex-basis: auto; }\n      #div_rating .person .additional > div {\n        width: 100%; }\n        #div_rating .person .additional > div div {\n          height: 20px;\n          font: 400 12px \"Korolev\", Tahoma, Arial, sans-serif;\n          margin: 0; }\n          #div_rating .person .additional > div div:nth-child(odd) {\n            color: #2BB673;\n            width: 100px;\n            text-align: right;\n            padding-right: 10px; }\n          #div_rating .person .additional > div div:nth-child(even) {\n            color: #6D6E71; }\n  #div_rating .clinica {\n    background-color: #D1ECEE;\n    margin: 10px -20px;\n    padding: 5px 20px; }\n    #div_rating .clinica img {\n      width: 113px;\n      height: 113px; }\n    #div_rating .clinica > div {\n      margin-left: 30px;\n      -webkit-flex-grow: 0;\n      -webkit-box-flex: 0;\n      -moz-flex-grow: 0;\n      -ms-flex-positive: 0;\n      flex-grow: 0;\n      -webkit-flex-shrink: 1;\n      -webkit-box-flex: 1;\n      -moz-flex-shrink: 1;\n      -ms-flex-negative: 1;\n      flex-shrink: 1;\n      -webkit-flex-basis: auto;\n      -moz-flex-basis: auto;\n      -ms-flex-preferred-size: auto;\n      flex-basis: auto;\n      display: block; }\n      #div_rating .clinica > div > div {\n        margin: 5px 0; }\n        #div_rating .clinica > div > div .name {\n          color: #006737;\n          font: 600 20px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_rating .clinica > div > div .address {\n          color: #6D6E71;\n          font: 300 12px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_rating .clinica > div > div.description {\n          color: #6D6E71;\n          font: 300 9px \"Korolev\", Tahoma, Arial, sans-serif;\n          text-align: justify;\n          display: inline-block; }\n  #div_rating .agree {\n    margin-top: 20px; }\n    #div_rating .agree button {\n      border: none;\n      background: url(" + __webpack_require__(383) + ") no-repeat center center;\n      width: 294px;\n      height: 43px;\n      color: white;\n      font: 700 19px \"Korolev\", Tahoma, Arial, sans-serif; }\n    #div_rating .agree h1 {\n      margin-top: 10px;\n      color: #2BB673;\n      font: 700 29px \"Korolev\", Tahoma, Arial, sans-serif; }\n\n#div_promo_pagina {\n  background-color: white; }\n  #div_promo_pagina #header {\n    width: 850px;\n    margin: 0 auto;\n    height: 100px;\n    -webkit-flex-grow: 0;\n    -webkit-box-flex: 0;\n    -moz-flex-grow: 0;\n    -ms-flex-positive: 0;\n    flex-grow: 0;\n    -webkit-flex-shrink: 0;\n    -webkit-box-flex: 0;\n    -moz-flex-shrink: 0;\n    -ms-flex-negative: 0;\n    flex-shrink: 0;\n    -webkit-flex-basis: auto;\n    -moz-flex-basis: auto;\n    -ms-flex-preferred-size: auto;\n    flex-basis: auto; }\n    #div_promo_pagina #header .search {\n      font: normal 14px \"Korolev\", Tahoma, Arial, sans-serif;\n      color: #2BB673;\n      text-decoration: none;\n      background: url(" + __webpack_require__(384) + ") no-repeat right center;\n      display: block;\n      height: 28px;\n      line-height: 28px;\n      width: 120px; }\n    #div_promo_pagina #header .lang {\n      width: 120px;\n      text-align: right;\n      font: lighter 14px \"Korolev\", Tahoma, Arial, sans-serif;\n      color: #D1ECEE; }\n      #div_promo_pagina #header .lang a {\n        color: #2BB673;\n        text-decoration: none; }\n  #div_promo_pagina #main {\n    width: 850px;\n    margin: 0 auto; }\n    #div_promo_pagina #main .specs {\n      border-left: 2px solid #2BB673;\n      margin: 10px 0;\n      width: 185px;\n      padding-left: 15px; }\n      #div_promo_pagina #main .specs h1 {\n        font: normal 10px \"Korolev\", Tahoma, Arial, sans-serif;\n        color: #006737;\n        margin-bottom: 5px; }\n      #div_promo_pagina #main .specs a {\n        text-decoration: none;\n        color: #2BB673;\n        font: normal 10px \"Korolev\", Tahoma, Arial, sans-serif;\n        display: block; }\n    #div_promo_pagina #main .info {\n      -webkit-flex-grow: 1;\n      -webkit-box-flex: 1;\n      -moz-flex-grow: 1;\n      -ms-flex-positive: 1;\n      flex-grow: 1;\n      -webkit-flex-shrink: 1;\n      -webkit-box-flex: 1;\n      -moz-flex-shrink: 1;\n      -ms-flex-negative: 1;\n      flex-shrink: 1;\n      -webkit-flex-basis: auto;\n      -moz-flex-basis: auto;\n      -ms-flex-preferred-size: auto;\n      flex-basis: auto;\n      padding-right: 10px; }\n      #div_promo_pagina #main .info .breadcrumbs {\n        margin: 10px 0;\n        color: #A6A9AB;\n        font: normal 9px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_promo_pagina #main .info .breadcrumbs a {\n          text-decoration: none;\n          color: #2BB673; }\n      #div_promo_pagina #main .info h1 {\n        color: #006737;\n        font: 500 16px \"Korolev\", Tahoma, Arial, sans-serif; }\n      #div_promo_pagina #main .info h2 {\n        color: #6D6E71;\n        font: 300 14px \"Korolev\", Tahoma, Arial, sans-serif; }\n      #div_promo_pagina #main .info .head {\n        border-top: 1px solid #D1ECEE;\n        border-bottom: 1px solid #D1ECEE;\n        height: 37px;\n        margin: 5px 0; }\n        #div_promo_pagina #main .info .head .medicos h1 {\n          font: normal 16px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: white;\n          background-color: #2BB673;\n          padding: 2px 6px;\n          text-align: center;\n          display: inline-block; }\n        #div_promo_pagina #main .info .head .medicos h2 {\n          font: normal 10px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: #006737;\n          display: inline-block; }\n        #div_promo_pagina #main .info .head .order {\n          font: 500 italic 9px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: #6D6E71; }\n          #div_promo_pagina #main .info .head .order a {\n            color: #A6A9AB;\n            margin-left: 10px; }\n        #div_promo_pagina #main .info .head .checks {\n          font: 500 italic 9px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: #A6A9AB;\n          line-height: 9px; }\n          #div_promo_pagina #main .info .head .checks .selectbox {\n            border: 1px solid #2BB673;\n            padding: 3px; }\n            #div_promo_pagina #main .info .head .checks .selectbox .sb-current {\n              border: 0; }\n      #div_promo_pagina #main .info .promo {\n        margin: 10px 0;\n        padding-bottom: 10px;\n        border-bottom: 1px solid #D1ECEE; }\n        #div_promo_pagina #main .info .promo .title h1 {\n          color: #006737;\n          font: 500 16px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_promo_pagina #main .info .promo .title h2 {\n          color: #2BB673;\n          font: 300 10px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_promo_pagina #main .info .promo .info .short {\n          margin-right: 10px;\n          color: #006737; }\n          #div_promo_pagina #main .info .promo .info .short h1 {\n            font: 500 30px \"Korolev\", Tahoma, Arial, sans-serif; }\n          #div_promo_pagina #main .info .promo .info .short h2 {\n            font: 500 13px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #006737;\n            margin: 0;\n            padding: 0; }\n        #div_promo_pagina #main .info .promo .info .banner {\n          height: 150px; }\n        #div_promo_pagina #main .info .promo .description {\n          width: 630px;\n          padding-top: 10px;\n          color: #6D6E71;\n          font: 400 9px \"Korolev\", Tahoma, Arial, sans-serif;\n          text-align: justify; }\n      #div_promo_pagina #main .info .main-footer {\n        -webkit-flex-grow: 1;\n        -webkit-box-flex: 1;\n        -moz-flex-grow: 1;\n        -ms-flex-positive: 1;\n        flex-grow: 1;\n        -webkit-flex-shrink: 1;\n        -webkit-box-flex: 1;\n        -moz-flex-shrink: 1;\n        -ms-flex-negative: 1;\n        flex-shrink: 1;\n        -webkit-flex-basis: auto;\n        -moz-flex-basis: auto;\n        -ms-flex-preferred-size: auto;\n        flex-basis: auto; }\n        #div_promo_pagina #main .info .main-footer .pagination {\n          font: 700 14px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: #2BB673; }\n          #div_promo_pagina #main .info .main-footer .pagination .first, #div_promo_pagina #main .info .main-footer .pagination .prev, #div_promo_pagina #main .info .main-footer .pagination .next, #div_promo_pagina #main .info .main-footer .pagination .last {\n            margin-left: 10px;\n            margin-right: 10px;\n            font: 500 9px \"Korolev\", Tahoma, Arial, sans-serif; }\n          #div_promo_pagina #main .info .main-footer .pagination .page {\n            border: 2px solid #2BB673;\n            margin: 0 3px;\n            font: 700 14px \"Korolev\", Tahoma, Arial, sans-serif;\n            text-align: center;\n            height: 20px;\n            width: 20px;\n            line-height: 20px;\n            display: block;\n            cursor: pointer; }\n          #div_promo_pagina #main .info .main-footer .pagination .current {\n            background-color: #2BB673;\n            color: white; }\n        #div_promo_pagina #main .info .main-footer .bottom-text {\n          margin-top: 20px;\n          color: #2BB673;\n          text-align: center;\n          font: 500 12px \"Korolev\", Tahoma, Arial, sans-serif; }\n\n.header-nav.promo-active {\n  position: relative; }\n  .header-nav.promo-active:after {\n    width: 100%;\n    height: 8px;\n    left: 0;\n    bottom: -8px;\n    background: #EE1D24; }\n\n.promo-form-block {\n  -webkit-flex-grow: 1;\n  -webkit-box-flex: 1;\n  -moz-flex-grow: 1;\n  -ms-flex-positive: 1;\n  flex-grow: 1; }\n  .promo-form-block-left {\n    margin-right: 3%; }\n\n.promo-form__item .rdt input[type=\"text\"] {\n  width: 145px; }\n\n.promo-form__image img {\n  width: 520px;\n  height: 150px;\n  margin-right: 20px; }\n\n.promo-form__image .upload-image {\n  margin-left: 20%; }\n\n.promo-form__btn {\n  margin: 0 auto; }\n\n.promotion {\n  padding: 10px 0; }\n  .promotion-block {\n    min-width: 20%; }\n  .promotion__title {\n    font-weight: 500;\n    font-size: 16px;\n    color: #006737;\n    text-transform: uppercase; }\n  .promotion__specs {\n    font-weight: 300;\n    font-size: 12px;\n    color: #2BB673;\n    text-transform: lowercase; }\n  .promotion__valid {\n    font-weight: 500;\n    font-size: 14px;\n    color: #006737; }\n    .promotion__valid-text {\n      display: block; }\n  .promotion__describe {\n    margin-top: 10px;\n    font-weight: 300;\n    font-size: 12px;\n    color: #6D6E71; }\n  .promotion:last-of-type {\n    box-shadow: inset 0 -1px 0 0 #2BB673, inset 0 1px 0 0 #2BB673; }\n\n.doctor-form {\n  position: relative; }\n  .doctor-form .add-edit {\n    margin-bottom: 10px; }\n  .doctor-form__title {\n    width: 100%; }\n    .doctor-form__title .edit, .doctor-form__title .upload-image input[type=\"file\"] + label, .upload-image .doctor-form__title input[type=\"file\"] + label {\n      text-transform: none; }\n  .doctor-form__item label.or {\n    text-transform: uppercase;\n    color: #2BB673; }\n  .doctor-form__item .comment {\n    margin-left: 40px; }\n  .doctor-form__image img {\n    margin-right: 20px;\n    border-radius: 50%; }\n  .doctor-form__name {\n    position: relative; }\n    .doctor-form__name .edit:hover, .doctor-form__name .upload-image input[type=\"file\"] + label:hover, .upload-image .doctor-form__name input[type=\"file\"] + label:hover {\n      color: #EE1D24; }\n    .doctor-form__name .edit:active, .doctor-form__name .upload-image input[type=\"file\"] + label:active, .upload-image .doctor-form__name input[type=\"file\"] + label:active {\n      color: #acdde0; }\n    .doctor-form__name .rating {\n      margin-left: auto; }\n  .doctor-form__value {\n    font-weight: 300;\n    font-size: 16px;\n    color: #6D6E71; }\n  .doctor-form__btn {\n    margin: 0 auto; }\n  .doctor-form .calendar {\n    margin: 50px auto 15px; }\n\n.schedule {\n  position: relative;\n  margin: 0 -15px 10px;\n  background: #fff; }\n  .schedule > div:not(.calendar) {\n    padding-left: 15px;\n    padding-right: 10px; }\n  .schedule:before {\n    width: 97%;\n    height: 2px;\n    left: 15px;\n    top: 70px;\n    background: #2BB673; }\n  .schedule-info {\n    -webkit-flex-grow: 1;\n    -webkit-box-flex: 1;\n    -moz-flex-grow: 1;\n    -ms-flex-positive: 1;\n    flex-grow: 1;\n    -webkit-flex-shrink: 0;\n    -webkit-box-flex: 0;\n    -moz-flex-shrink: 0;\n    -ms-flex-negative: 0;\n    flex-shrink: 0;\n    -webkit-flex-basis: 100%;\n    -moz-flex-basis: 100%;\n    -ms-flex-preferred-size: 100%;\n    flex-basis: 100%;\n    font-size: 16px;\n    line-height: 32px;\n    background: #2BB673;\n    color: #FFF; }\n    .schedule-info__text {\n      font-size: 12px; }\n  .schedule-block {\n    width: 50%;\n    color: #006737; }\n    .schedule-block-left {\n      position: relative; }\n      .schedule-block-left:before {\n        right: 0;\n        width: 2px;\n        height: 100%;\n        background: #2BB673; }\n      .schedule-block-left:after {\n        top: 100%;\n        right: -5px;\n        width: 0;\n        height: 0;\n        border-top: 20px solid #2BB673;\n        border-left: 6px solid transparent;\n        border-right: 6px solid transparent; }\n    .schedule-block-right {\n      padding-left: 10px !important; }\n    .schedule-block-title {\n      font-size: 16px;\n      line-height: 3; }\n    .schedule-block-labels {\n      font-size: 8px; }\n    .schedule-block-day {\n      height: 40px; }\n      .schedule-block-day__title {\n        width: 8%;\n        text-transform: uppercase; }\n    .schedule-block-time__line {\n      text-align: center;\n      font-size: 9px;\n      line-height: 25px;\n      height: 25px; }\n      .schedule-block-time__line:last-of-type div {\n        box-shadow: none; }\n    .schedule-block__btn, .schedule-block__item {\n      width: 60px;\n      flex-grow: 1; }\n    .schedule-block__item div,\n    .schedule-block__item input[type=\"text\"] {\n      width: inherit;\n      margin: auto; }\n    .schedule-block__item input[type=\"text\"] {\n      line-height: 30px; }\n    .schedule-block__item-interval {\n      width: 30px; }\n      .schedule-block__item-interval input[type=\"text\"] {\n        width: inherit; }\n\n.doctor {\n  position: relative;\n  padding: 10px 0;\n  line-height: 1; }\n  .doctor__image img {\n    max-width: 90px;\n    margin-right: 20px;\n    border-radius: 50%; }\n  .doctor-block {\n    position: relative;\n    -webkit-flex-grow: 1;\n    -webkit-box-flex: 1;\n    -moz-flex-grow: 1;\n    -ms-flex-positive: 1;\n    flex-grow: 1; }\n    .doctor-block .edit, .doctor-block .upload-image input[type=\"file\"] + label, .upload-image .doctor-block input[type=\"file\"] + label {\n      position: absolute;\n      bottom: 0;\n      right: 0; }\n  .doctor__name {\n    font-weight: 500;\n    font-size: 16px;\n    color: #006737;\n    cursor: pointer; }\n    .doctor__name:hover {\n      color: #2BB673; }\n    .doctor__name:active {\n      color: #acdde0; }\n  .doctor__experience, .doctor__specs {\n    font-size: 12px; }\n  .doctor__specs {\n    width: 50%;\n    line-height: 1.5;\n    color: #2BB673; }\n  .doctor__describe, .doctor__price {\n    font-weight: 300;\n    font-size: 14px; }\n  .doctor__describe {\n    margin: 10px 0;\n    color: #6D6E71;\n    line-height: 1.5; }\n  .doctor__experience, .doctor__price {\n    display: inline; }\n  .doctor__experience {\n    margin-right: 100px;\n    color: #006737; }\n  .doctor__price {\n    color: #939598; }\n    .doctor__price span {\n      font-size: 14px;\n      margin-left: 5px; }\n\n.rating {\n  font-style: italic;\n  color: #939598;\n  cursor: pointer; }\n  .rating-block {\n    display: inline-block; }\n    .rating-block:last-child {\n      margin-left: 20px; }\n  .rating__value {\n    font-size: 26px; }\n  .rating__name, .rating__overall {\n    position: relative; }\n  .rating__name {\n    top: -12px;\n    font-size: 8px; }\n  .rating__overall {\n    top: -8px;\n    font-size: 15px; }\n  .rating:hover {\n    color: #2BB673; }\n  .rating:active {\n    color: #acdde0; }\n\n.info-clinic-general-block {\n  padding-bottom: 10px;\n  margin-bottom: 10px; }\n\n.info-clinic__item img {\n  width: 70px;\n  height: 70px; }\n\n.info-clinic__label {\n  display: inline-block;\n  min-width: 20%;\n  font-weight: 500;\n  font-size: 16px;\n  color: #006737; }\n\n.info-clinic__value {\n  font-weight: 300;\n  font-size: 16px;\n  color: #6D6E71; }\n  .info-clinic__value--info {\n    line-height: 1.5; }\n\n.info-clinic__map {\n  width: 100%;\n  line-height: 265px;\n  font-weight: 500;\n  font-size: 74px;\n  color: #D1ECEE;\n  text-transform: uppercase;\n  text-align: center;\n  background: #FFF; }\n\n.info-clinic__btn {\n  margin: 0 auto;\n  max-width: 30%;\n  margin-top: 30px; }\n\n.info-clinic-contacts > * {\n  -webkit-flex-grow: 1;\n  -webkit-box-flex: 1;\n  -moz-flex-grow: 1;\n  -ms-flex-positive: 1;\n  flex-grow: 1; }\n\n.info-clinic-additional-block .info-clinic__item, .info-clinic-additional-block .info-clinic__value {\n  display: block; }\n\n#div_registration_clinica {\n  background: white;\n  width: 850px;\n  margin: 30px auto; }\n  #div_registration_clinica > div {\n    margin: 10px; }\n  #div_registration_clinica .header div {\n    width: 150px; }\n  #div_registration_clinica .header .comment {\n    color: #006737;\n    font: 400 italic 9px \"Korolev\", Tahoma, Arial, sans-serif; }\n  #div_registration_clinica .header .title {\n    color: #2BB673;\n    font: 900 20px \"Korolev\", Tahoma, Arial, sans-serif; }\n  #div_registration_clinica .main .fill, #div_registration_clinica .modal-info-clinic .fill {\n    -webkit-flex-grow: 1;\n    -webkit-box-flex: 1;\n    -moz-flex-grow: 1;\n    -ms-flex-positive: 1;\n    flex-grow: 1;\n    -webkit-flex-shrink: 1;\n    -webkit-box-flex: 1;\n    -moz-flex-shrink: 1;\n    -ms-flex-negative: 1;\n    flex-shrink: 1;\n    -webkit-flex-basis: auto;\n    -moz-flex-basis: auto;\n    -ms-flex-preferred-size: auto;\n    flex-basis: auto; }\n  #div_registration_clinica .main button, #div_registration_clinica .modal-info-clinic button {\n    border: none;\n    display: inline-block;\n    width: 149px;\n    height: 30px;\n    text-align: center;\n    font: 600 14px \"Korolev\", Tahoma, Arial, sans-serif;\n    color: white;\n    background: url(" + __webpack_require__(385) + ") no-repeat center center;\n    text-decoration: none;\n    line-height: 30px; }\n  #div_registration_clinica .main > div, #div_registration_clinica .modal-info-clinic > div {\n    padding: 10px 0; }\n    #div_registration_clinica .main > div > h1, #div_registration_clinica .modal-info-clinic > div > h1 {\n      color: #A6A9AB;\n      font: 600 18px \"Korolev\", Tahoma, Arial, sans-serif;\n      text-transform: uppercase; }\n      #div_registration_clinica .main > div > h1 > span, #div_registration_clinica .modal-info-clinic > div > h1 > span {\n        text-transform: none;\n        font: 400 18px \"Korolev\", Tahoma, Arial, sans-serif; }\n    #div_registration_clinica .main > div > *, #div_registration_clinica .modal-info-clinic > div > * {\n      margin-left: 10px; }\n      #div_registration_clinica .main > div > *:first-child, #div_registration_clinica .modal-info-clinic > div > *:first-child {\n        margin-left: 0; }\n    #div_registration_clinica .main > div label, #div_registration_clinica .modal-info-clinic > div label {\n      font: 300 12px \"Korolev\", Tahoma, Arial, sans-serif;\n      color: #2BB673;\n      display: block;\n      width: 120px;\n      line-height: 35px; }\n    #div_registration_clinica .main > div input[type=\"text\"], #div_registration_clinica .modal-info-clinic > div input[type=\"text\"], #div_registration_clinica .main > div input[type=\"password\"], #div_registration_clinica .modal-info-clinic > div input[type=\"password\"] {\n      width: 275px;\n      padding: 1px; }\n    #div_registration_clinica .main > div textarea, #div_registration_clinica .modal-info-clinic > div textarea {\n      width: 275px;\n      height: 80px;\n      padding: 1px; }\n    #div_registration_clinica .main > div .selectbox, #div_registration_clinica .modal-info-clinic > div .selectbox {\n      border: 1px solid #2BB673;\n      height: 33px;\n      width: 275px;\n      padding: 1px; }\n      #div_registration_clinica .main > div .selectbox .sb-current, #div_registration_clinica .modal-info-clinic > div .selectbox .sb-current {\n        height: 33px;\n        border-bottom: 0;\n        line-height: 33px; }\n    #div_registration_clinica .main > div .width415, #div_registration_clinica .modal-info-clinic > div .width415 {\n      width: 415px; }\n    #div_registration_clinica .main > div .info, #div_registration_clinica .modal-info-clinic > div .info {\n      width: 380px;\n      background-color: #D1ECEE;\n      padding: 10px;\n      color: #2BB673;\n      font: 300 12px \"Korolev\", Tahoma, Arial, sans-serif; }\n    #div_registration_clinica .main > div .col > div, #div_registration_clinica .modal-info-clinic > div .col > div {\n      margin-top: 10px; }\n      #div_registration_clinica .main > div .col > div:first-child, #div_registration_clinica .modal-info-clinic > div .col > div:first-child {\n        margin-top: 0; }\n      #div_registration_clinica .main > div .col > div input, #div_registration_clinica .modal-info-clinic > div .col > div input {\n        margin-left: 10px; }\n    #div_registration_clinica .main > div .captcha, #div_registration_clinica .modal-info-clinic > div .captcha {\n      border: 1px solid #2BB673;\n      width: 180px;\n      height: 70px;\n      margin-left: 10px; }\n  #div_registration_clinica .agree div {\n    margin-bottom: 15px; }\n    #div_registration_clinica .agree div label {\n      font: 400 italic 9px \"Korolev\", Tahoma, Arial, sans-serif;\n      color: #006737; }\n      #div_registration_clinica .agree div label a {\n        color: #A6A9AB; }\n    #div_registration_clinica .agree div input[type=\"checkbox\"] + label {\n      background-position: left center;\n      padding-left: 15px; }\n  #div_registration_clinica .agree button {\n    border: none;\n    background: url(" + __webpack_require__(383) + ") no-repeat center center;\n    width: 294px;\n    height: 43px;\n    color: white;\n    font: 700 19px \"Korolev\", Tahoma, Arial, sans-serif; }\n\n.select-search {\n  margin-bottom: 10px; }\n\n.select-period__label {\n  display: inline-block;\n  line-height: 33px;\n  font-weight: 500;\n  font-size: 16px;\n  color: #006737; }\n\n.select-period .rdt input[type=\"text\"] {\n  width: 145px;\n  margin-left: 15px; }\n\n.select-period .rdt:first-of-type .rdtPicker {\n  left: 15px; }\n\n.select-period .rdt:last-of-type .rdtPicker {\n  right: 0; }\n\n.appointment-form fieldset {\n  margin-bottom: 10px; }\n\n.appointment-form-block {\n  -webkit-flex-grow: 1;\n  -webkit-box-flex: 1;\n  -moz-flex-grow: 1;\n  -ms-flex-positive: 1;\n  flex-grow: 1; }\n  .appointment-form-block-left {\n    margin-right: 4%; }\n  .appointment-form-block-right input[type=\"text\"] {\n    max-width: 205px; }\n  .appointment-form-block .calendar {\n    margin-left: auto; }\n    .appointment-form-block .calendar-times__time .status {\n      cursor: pointer; }\n\n.appointment-form__item .date-block {\n  min-width: 205px; }\n  .appointment-form__item .date-block input[type=\"text\"] {\n    width: 50px; }\n    .appointment-form__item .date-block input[type=\"text\"]:last-child {\n      width: 80px; }\n\n.appointment-form__item textarea {\n  width: 315px;\n  min-height: 125px;\n  -webkit-flex-grow: 0;\n  -webkit-box-flex: 0;\n  -moz-flex-grow: 0;\n  -ms-flex-positive: 0;\n  flex-grow: 0; }\n\n.appointment-form__item .negative {\n  color: #EE1D24; }\n\n.appointment-form-options {\n  width: 315px;\n  margin-left: auto; }\n  .appointment-form-options .appointment-form__item:first-of-type {\n    margin-right: 20px; }\n\n.appointment-form__btn {\n  margin: 0 auto; }\n\n.consult {\n  border-bottom: 1px solid #2BB673;\n  line-height: 2; }\n  .consult-labels {\n    border-top: 1px solid #2BB673;\n    border-bottom: 1px solid #F0F8F8; }\n    .consult-labels .consult-block {\n      padding-bottom: 0; }\n  .consult-block {\n    width: 25%; }\n    .consult-block--client {\n      width: 30%;\n      padding-bottom: 10px; }\n    .consult-block--edit {\n      -webkit-flex-grow: 1;\n      -webkit-box-flex: 1;\n      -moz-flex-grow: 1;\n      -ms-flex-positive: 1;\n      flex-grow: 1;\n      width: 20%;\n      line-height: 66px; }\n    .consult-block:nth-of-type(2n) {\n      background: #F0F8F8; }\n    .consult-block:not(:first-of-type) > * {\n      padding-left: 25px; }\n  .consult__title {\n    height: 32px;\n    background: #D1ECEE;\n    font-weight: 500;\n    font-size: 16px;\n    color: #006737; }\n  .consult__item {\n    font-weight: 500;\n    font-size: 16px;\n    color: #6D6E71; }\n  .consult__additional {\n    line-height: 1;\n    font-weight: 300;\n    font-size: 12px;\n    color: #6D6E71; }\n  .consult__time {\n    margin-left: 45px;\n    font-weight: 500;\n    font-size: 16px;\n    color: #221E1F; }\n", ""]);
 
 	// exports
 
 
 /***/ },
-/* 371 */
+/* 370 */
 /***/ function(module, exports) {
 
 	/*
@@ -48604,151 +48676,126 @@
 
 
 /***/ },
-/* 372 */
+/* 371 */
 /***/ function(module, exports, __webpack_require__) {
 
 	module.exports = __webpack_require__.p + "/resources/images/main_bg.png";
 
 /***/ },
-/* 373 */
+/* 372 */
 /***/ function(module, exports, __webpack_require__) {
 
 	module.exports = __webpack_require__.p + "/resources/images/logo.svg";
 
 /***/ },
-/* 374 */
+/* 373 */
 /***/ function(module, exports, __webpack_require__) {
 
 	module.exports = __webpack_require__.p + "/resources/images/logo2.svg";
 
 /***/ },
-/* 375 */
+/* 374 */
 /***/ function(module, exports, __webpack_require__) {
 
 	module.exports = __webpack_require__.p + "/resources/images/search-button-first.svg";
 
 /***/ },
-/* 376 */
+/* 375 */
 /***/ function(module, exports, __webpack_require__) {
 
 	module.exports = __webpack_require__.p + "/resources/images/search-button-first-current.svg";
 
 /***/ },
-/* 377 */
+/* 376 */
 /***/ function(module, exports, __webpack_require__) {
 
 	module.exports = __webpack_require__.p + "/resources/images/search-button-other.svg";
 
 /***/ },
-/* 378 */
+/* 377 */
 /***/ function(module, exports, __webpack_require__) {
 
 	module.exports = __webpack_require__.p + "/resources/images/search-button-other-current.svg";
 
 /***/ },
-/* 379 */
+/* 378 */
 /***/ function(module, exports, __webpack_require__) {
 
 	module.exports = __webpack_require__.p + "/resources/images/pesquisar-icon.svg";
 
 /***/ },
-/* 380 */
+/* 379 */
 /***/ function(module, exports, __webpack_require__) {
 
 	module.exports = __webpack_require__.p + "/resources/images/star-on.svg";
 
 /***/ },
-/* 381 */
+/* 380 */
 /***/ function(module, exports, __webpack_require__) {
 
 	module.exports = __webpack_require__.p + "/resources/images/star-off.svg";
 
 /***/ },
-/* 382 */
+/* 381 */
 /***/ function(module, exports, __webpack_require__) {
 
 	module.exports = __webpack_require__.p + "/resources/images/checkbox-off.svg";
 
 /***/ },
-/* 383 */
+/* 382 */
 /***/ function(module, exports, __webpack_require__) {
 
 	module.exports = __webpack_require__.p + "/resources/images/checkbox-on.svg";
 
 /***/ },
-/* 384 */
+/* 383 */
 /***/ function(module, exports, __webpack_require__) {
 
 	module.exports = __webpack_require__.p + "/resources/images/button-agree.svg";
 
 /***/ },
-/* 385 */
+/* 384 */
 /***/ function(module, exports, __webpack_require__) {
 
 	module.exports = __webpack_require__.p + "/resources/images/search-icon.svg";
 
 /***/ },
-/* 386 */
+/* 385 */
 /***/ function(module, exports, __webpack_require__) {
 
 	module.exports = __webpack_require__.p + "/resources/images/button-bg.svg";
 
 /***/ },
-/* 387 */
+/* 386 */
 /***/ function(module, exports, __webpack_require__) {
 
 	module.exports = __webpack_require__.p + "/resources/images/rating-static-bg.svg";
 
 /***/ },
-/* 388 */
+/* 387 */
 /***/ function(module, exports, __webpack_require__) {
 
 	module.exports = __webpack_require__.p + "/resources/images/button-green-bg.svg";
 
 /***/ },
-/* 389 */
+/* 388 */
 /***/ function(module, exports, __webpack_require__) {
 
 	module.exports = __webpack_require__.p + "/resources/images/button-cyan-bg.svg";
 
 /***/ },
-/* 390 */
+/* 389 */
 /***/ function(module, exports, __webpack_require__) {
 
 	module.exports = __webpack_require__.p + "/resources/images/button-red-bg.svg";
 
 /***/ },
-/* 391 */
-/***/ function(module, exports, __webpack_require__) {
-
-	module.exports = __webpack_require__.p + "/resources/images/menu-button.svg";
-
-/***/ },
-/* 392 */
-/***/ function(module, exports, __webpack_require__) {
-
-	module.exports = __webpack_require__.p + "/resources/images/menu-button-current.svg";
-
-/***/ },
-/* 393 */
-/***/ function(module, exports, __webpack_require__) {
-
-	module.exports = __webpack_require__.p + "/resources/images/menu-button-first.svg";
-
-/***/ },
-/* 394 */
-/***/ function(module, exports, __webpack_require__) {
-
-	module.exports = __webpack_require__.p + "/resources/images/menu-button-first-current.svg";
-
-/***/ },
+/* 390 */,
+/* 391 */,
+/* 392 */,
+/* 393 */,
+/* 394 */,
 /* 395 */
-/***/ function(module, exports, __webpack_require__) {
-
-	module.exports = __webpack_require__.p + "/resources/images/edit-icon.svg";
-
-/***/ },
-/* 396 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/*
