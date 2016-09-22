@@ -10,7 +10,6 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Repository;
 
 import com.demshin.medpro.entities.DoctorProfile;
-import com.demshin.medpro.exception.IllegalDataException;
 import com.demshin.medpro.util.StateType;
 
 @Repository
@@ -37,10 +36,11 @@ public class DoctorProfileDaoImpl implements DoctorProfileDao {
 	@Override
 	public void delete(DoctorProfile doctorProfile) {
 		if (doctorProfile != null) {
-			logger.info("Deleting Doctor Profile with id {} from database", doctorProfile.getDoctorprofile_id());
+			logger.info("Deleting Doctor Profile with id {} from database",
+			        doctorProfile.getDoctorprofile_id());
 			entityManager.remove(doctorProfile);
 			logger.info("Deleting Doctor Profile with id {} from database successful",
-					doctorProfile.getDoctorprofile_id());
+			        doctorProfile.getDoctorprofile_id());
 		} else {
 			logger.warn("Doctor Profile is null, nothing to remove from database");
 		}
@@ -55,35 +55,45 @@ public class DoctorProfileDaoImpl implements DoctorProfileDao {
 		}
 		try {
 			TypedQuery<DoctorProfile> query = entityManager.createQuery(
-					"select d from DoctorProfile d join fetch d.state ds join fetch d.specialities join fetch d.clinic where d.doctorprofile_id=:doctorprofile_id and ds.type!=:stateType",
-					DoctorProfile.class);
+			        "select d from DoctorProfile d join fetch d.state ds join fetch d.specialities join fetch d.clinic where d.doctorprofile_id=:doctorprofile_id and ds.type!=:stateType",
+			        DoctorProfile.class);
 			query.setParameter("doctorprofile_id", doctorprofile_id);
 			query.setParameter("stateType", StateType.DELETED.getName());
 			result = query.getSingleResult();
 		} catch (NoResultException ex) {
-			logger.warn("Error fetching profile with doctorProfile_id {}: No profile found", doctorprofile_id);
+			logger.warn("Error fetching profile with doctorProfile_id {}: No profile found",
+			        doctorprofile_id);
 		}
 		return result;
 	}
 
 	@Override
-	public DoctorProfile findByDoctorIdAndClinicId(Long doctor_id, Long clinic_id) throws IllegalDataException {
+	public DoctorProfile findByDoctorIdAndClinicId(Long clinicId, Long doctorId) {
+		logger.info("Fetching doctor profile for doctor_id {}, clinic_id {}", doctorId, clinicId);
 		DoctorProfile result = null;
-		if (doctor_id == null || clinic_id == null) {
-			logger.warn("doctor_id or clinic_id is null, nothing to fetch: doctor_id: {}, clinic_id: {}", doctor_id,
-					clinic_id);
-			throw new IllegalDataException();
+		if (doctorId == null || clinicId == null) {
+			logger.info(
+			        "doctor_id or clinic_id is null, nothing to fetch: doctor_id: {}, clinic_id: {}",
+			        doctorId, clinicId);
+
+		} else {
+			try {
+				TypedQuery<DoctorProfile> query = entityManager.createQuery(
+				        "select d from DoctorProfile d join d.state ds join d.doctorBase ddb join d.clinic dc where ds.type!=:stateType and ddb.doctor_id=:doctor_id and dc.clinic_id=:clinic_id",
+				        DoctorProfile.class);
+				query.setParameter("doctor_id", doctorId);
+				query.setParameter("clinic_id", clinicId);
+				query.setParameter("stateType", StateType.DELETED.getName());
+				result = query.getSingleResult();
+			} catch (NoResultException ex) {
+				logger.info(
+				        "Error fetching profile with doctor_id {} and clinic_id {}: No profile found",
+				        doctorId, clinicId);
+			}
 		}
-		try {
-			TypedQuery<DoctorProfile> query = entityManager.createQuery(
-					"select d from DoctorProfile d join d.state ds join d.doctorBase ddb join d.clinic dc where ds.type!=:stateType and ddb.doctor_id=:doctor_id and dc.clinic_id=:clinic_id",
-					DoctorProfile.class);
-			query.setParameter("doctor_id", doctor_id);
-			query.setParameter("clinic_id", clinic_id);
-			query.setParameter("stateType", StateType.DELETED.getName());
-			result = query.getSingleResult();
-		} catch (NoResultException ex) {
-			logger.warn("Error fetching profile with doctor_id {} and clinic_id {}: No profile found", doctor_id, clinic_id);
+		if (result != null) {
+			logger.info("Found doctor profile with id {} for doctor_id {}, clinic_id {}",
+			        result.getDoctorprofile_id(), doctorId, clinicId);
 		}
 		return result;
 	}

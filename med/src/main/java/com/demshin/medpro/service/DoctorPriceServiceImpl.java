@@ -40,6 +40,9 @@ public class DoctorPriceServiceImpl implements DoctorPriceService {
 	@Autowired
 	DoctorService doctorService;
 
+	@Autowired
+	SpecialityService specialityService;
+
 	@Override
 	public List<DoctorPrice> getByClinicAndSpeciality(String clinic_id, String speciality_id) {
 		if (speciality_id.matches("[0-9]+") && clinic_id.matches("[0-9]+")) {
@@ -70,7 +73,7 @@ public class DoctorPriceServiceImpl implements DoctorPriceService {
 			doctorParsed = Long.parseLong(doctor_id);
 			clinic = clinicService.get(Long.parseLong(clinic_id));
 			doctor = doctorService.get(Long.parseLong(doctor_id));
-			specialityParsed=doctor.getSpecialities().iterator().next().getSpeciality_id();
+			specialityParsed = specialityService.getByDoctorId(doctorParsed).iterator().next();
 		}
 		
 		else {
@@ -90,29 +93,34 @@ public class DoctorPriceServiceImpl implements DoctorPriceService {
 		LocalTime upper = time.plusMinutes(Constants.SIMILARS_SCHEDULES_PERIOD);
 		LocalTime lower = time.minusMinutes(Constants.SIMILARS_SCHEDULES_PERIOD);
 		while (schedules.size() < Constants.SIMILARS_SCHEDULES_NUMBER && i < doctors.size()) {
-			Doctor d = doctors.get(i);
-			if (d.getDoctor_id().equals(Long.parseLong(doctor_id))) {
+			Doctor doctorFromSchedules = doctors.get(i);
+			if (doctorFromSchedules.getDoctor_id().equals(Long.parseLong(doctor_id))) {
 				i++;
 				continue;
 			}
 //			TODO What is this and what does it do?
-			for (ClinicPrice c : d.getClinics()) {
-//				List<Day> monthSchedule = scheduleService.getMonthSchedule(d.getDoctor_id().toString(),
-//						c.getId().getClinic_id().toString(), month - 1, year);
-//				List<Span> spans = monthSchedule.get(day - 1).getSpans();
-//				for (Span span : spans) {
-//					LocalTime startTime = new LocalTime(span.getStart());
-//					if (startTime.isAfter(lower) && startTime.isBefore(upper)) {
-//						LocalTime endTime = new LocalTime(span.getEnd());
-//						DateTime startDate = new DateTime(year, month, day, startTime.getHourOfDay(),
-//								startTime.getMinuteOfHour());
-//						DateTime endDate = new DateTime(year, month, day, endTime.getHourOfDay(), endTime.getMinuteOfHour());
-//						DoctorShort ds = new DoctorShort(d.getDoctor_id(), d.getFirstName(), d.getLastName(), d.getImage());
-//						schedules.add(new DoctorSchedule(ds, c, startDate.toDate(),endDate.toDate(), d.getSpecialities().iterator().next().getSpecName()));
-//						break;
-//					}
-//
-//				}
+			for (ClinicPrice clinicPrice : doctorFromSchedules.getClinics()) {
+				List<Day> monthSchedule = scheduleService.getMonthSchedule(
+				        doctorFromSchedules.getDoctorprofile_id().toString(), month - 1, year,
+				        null);
+				List<Span> spans = monthSchedule.get(day - 1).getSpans();
+				for (Span span : spans) {
+					LocalTime startTime = new LocalTime(span.getStart());
+					if (startTime.isAfter(lower) && startTime.isBefore(upper)) {
+						LocalTime endTime = new LocalTime(span.getEnd());
+						DateTime startDate = new DateTime(year, month, day,
+						        startTime.getHourOfDay(), startTime.getMinuteOfHour());
+						DateTime endDate = new DateTime(year, month, day, endTime.getHourOfDay(),
+						        endTime.getMinuteOfHour());
+						DoctorShort doctorShort = new DoctorShort(doctorFromSchedules.getDoctor_id(), doctorFromSchedules.getFirstName(),
+						        doctorFromSchedules.getLastName(), doctorFromSchedules.getImage());
+						schedules
+						        .add(new DoctorSchedule(doctorShort, clinicPrice, startDate.toDate(), endDate.toDate(),
+						                doctorFromSchedules.getSpecialities().iterator().next().getSpecName()));
+						break;
+					}
+
+				}
 			}
 			i++;
 		}

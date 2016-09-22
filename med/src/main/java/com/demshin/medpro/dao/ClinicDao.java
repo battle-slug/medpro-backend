@@ -1,5 +1,13 @@
 package com.demshin.medpro.dao;
 
-public interface ClinicDao extends GenericDao {
+import java.util.List;
+import java.util.Map;
 
+import com.demshin.medpro.entities.Clinic;
+import com.demshin.medpro.entities.ClinicSuperuser;
+
+public interface ClinicDao extends GenericDao {
+	Clinic findLazy(Long id);
+
+	List<ClinicSuperuser> getListForSuperuser(Map<String, Object> params);
 }

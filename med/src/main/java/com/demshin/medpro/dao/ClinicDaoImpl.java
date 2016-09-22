@@ -1,6 +1,12 @@
 package com.demshin.medpro.dao;
 
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import java.util.Map;
+
 import javax.persistence.NoResultException;
+import javax.persistence.Query;
 import javax.persistence.TypedQuery;
 
 import org.slf4j.Logger;
@@ -8,6 +14,10 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Repository;
 
 import com.demshin.medpro.entities.Clinic;
+import com.demshin.medpro.entities.ClinicSuperuser;
+import com.demshin.medpro.util.Constants;
+import com.demshin.medpro.util.SqlQueries;
+import com.demshin.medpro.util.StateType;
 
 @Repository
 public class ClinicDaoImpl extends GenericDaoImpl<Clinic> implements ClinicDao {
@@ -25,11 +35,95 @@ public class ClinicDaoImpl extends GenericDaoImpl<Clinic> implements ClinicDao {
 		try {
 			clinic = query.getSingleResult();
 			logger.info("Found clinic with id {}, returning", id);
-			return clinic;
 		} catch (NoResultException e) {
 			logger.warn("Clinic with id {}, not found", id);
 		}
 		return clinic;
+	}
+
+	@Override
+	public Clinic findLazy(Long id) {
+		logger.info("Fetching lazy clinic with id {}", id);
+		Clinic clinic = null;
+		try {
+			clinic = em.find(Clinic.class, id);
+			clinic.getInsuranceCompanies();
+			clinic.getSpecialities();
+			logger.info("Found lazy clinic with id {}, returning", id);
+		} catch (NoResultException e) {
+			logger.warn("Clinic lazy with id {}, not found", id);
+		}
+		return clinic;
+	}
+
+	@Override
+	public List<ClinicSuperuser> getListForSuperuser(Map<String, Object> params) {
+		logger.info("Fetching ClinicSuperuser");
+
+		List<ClinicSuperuser> clinics = new ArrayList<>();
+		final StringBuilder queryString = new StringBuilder();
+		queryString.append(SqlQueries.CLINICS_FOR_SUPERUSER_MAIN_1);
+
+		String state = (String) params.remove(Constants.PARAM_STATE);
+
+		if (state == null || state.equals(Constants.ALL)) {
+			queryString.append(SqlQueries.CLINICS_FOR_SUPERUSER_STATE_NO_CONDITION_2);
+		} else {
+			queryString.append(SqlQueries.CLINICS_FOR_SUPERUSER_STATE_CONDITION_EQUALS_2);
+		}
+		Long speciality_id = (Long) params.remove(Constants.PARAM_SPECIALITY_ID);
+
+		if (speciality_id != null) {
+			queryString.append(SqlQueries.CLINICS_FOR_SUPERUSER_SPECIALITY_CONDITION_3);
+		}
+		Integer pageSize = (Integer) params.remove(Constants.PARAM_PAGE_SIZE);
+		Integer pageNumber = (Integer) params.remove(Constants.PARAM_PAGE_NUMBER);
+		String order = (String) params.remove(Constants.PARAM_ORDER_BY);
+		Date endDate = (Date) params.remove(Constants.PARAM_END);
+		Date beginningDate = (Date) params.remove(Constants.PARAM_BEGINNING);
+
+
+		queryString.append(getQueryParams(params, SqlQueries.ALIAS_CSP, SqlQueries.WHERE));
+
+		if (beginningDate != null) {
+			queryString.append(" and created > :beginning ");
+		}
+		if (endDate != null) {
+			queryString.append(" and created < :end ");
+		}
+
+		if (order.equals("name")) {
+			queryString.append(" order by commercial_name asc");
+		}
+
+		Query query = em.createNativeQuery(queryString.toString(), ClinicSuperuser.class);
+		if (speciality_id != null) {
+			query.setParameter(Constants.PARAM_SPECIALITY_ID, speciality_id);
+		}
+		if (state == null || state.equals(Constants.ALL)) {
+			query.setParameter(Constants.PARAM_STATE, StateType.DELETED.getName());
+		} else {
+			query.setParameter(Constants.PARAM_STATE, state);
+		}
+		if (beginningDate != null) {
+			query.setParameter(Constants.PARAM_END, beginningDate);
+		}
+		if (endDate != null) {
+			query.setParameter(Constants.PARAM_BEGINNING, endDate);
+		}
+
+		if (pageSize != null && pageNumber != null) {
+			int startRow = pageSize * (pageNumber - 1);
+			query.setFirstResult(startRow);
+			query.setMaxResults(pageSize);
+		}
+		try {
+			clinics = query.getResultList();
+			logger.info("Found {} ClinicSuperuser returning", clinics.size());
+		} catch (NoResultException e) {
+			logger.warn("ClinicSuperuser with passed parameters not found");
+		}
+		return clinics;
 	}
 
 }

@@ -2,7 +2,6 @@ package com.demshin.medpro.entities;
 
 import java.io.Serializable;
 import java.util.Date;
-import java.util.HashSet;
 import java.util.Set;
 
 import javax.persistence.CascadeType;
@@ -23,14 +22,13 @@ import javax.persistence.TemporalType;
 import javax.persistence.Transient;
 
 import com.fasterxml.jackson.annotation.JsonIdentityInfo;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.ObjectIdGenerators;
 
 @Entity
 @Table(name = "clinic")
 @JsonIdentityInfo(generator = ObjectIdGenerators.PropertyGenerator.class, property = "clinic_id")
 public class Clinic implements Serializable {
-
-	// TODO make parent class for Clinic and Doctor
 
 	/**
 	 * 
@@ -108,10 +106,22 @@ public class Clinic implements Serializable {
 	@Column(name = "created", columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP", insertable = false, updatable = false)
 	@Temporal(TemporalType.TIMESTAMP)
 	private Date created;
+	@JsonIgnore
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "createdby", updatable = false)
+	private User createdBy;
+
+	@Column(name = "changed", columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
+	@Temporal(TemporalType.TIMESTAMP)
+	private Date changed;
+	@JsonIgnore
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "changedby")
+	private User changedBy;
 
 	@OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
 	@JoinColumn(name = "clinic_id")
-	private Set<Review> reviews = new HashSet<Review>();
+	private Set<Review> reviews;
 
 	@OneToMany(fetch = FetchType.LAZY, mappedBy = "clinic")
 	private Set<Promo> promos;
@@ -119,6 +129,14 @@ public class Clinic implements Serializable {
 	@JoinTable(name = "doctor_clinic", joinColumns = @JoinColumn(name = "clinic_id") , inverseJoinColumns = @JoinColumn(name = "doctor_id") )
 	@ManyToMany(fetch = FetchType.LAZY)
 	private Set<Doctor> doctors;
+
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "accounttype_id")
+	private AccountType accountType;
+
+	@Column(name = "paidTill", columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
+	@Temporal(TemporalType.TIMESTAMP)
+	private Date paidTill;
 
 	@JoinTable(name = "clinic_region", joinColumns = @JoinColumn(name = "clinic_id") , inverseJoinColumns = @JoinColumn(name = "region_id") )
 	@ManyToOne(fetch = FetchType.EAGER)
@@ -387,6 +405,50 @@ public class Clinic implements Serializable {
 
 	public void setInsuranceCompanies(Set<InsuranceCompany> insuranceCompanies) {
 		this.insuranceCompanies = insuranceCompanies;
+	}
+
+	public User getCreatedBy() {
+		return createdBy;
+	}
+
+	public void setCreatedBy(User createdBy) {
+		this.createdBy = createdBy;
+	}
+
+	public Date getChanged() {
+		return changed;
+	}
+
+	public void setChanged(Date changed) {
+		this.changed = changed;
+	}
+
+	public User getChangedBy() {
+		return changedBy;
+	}
+
+	public void setChangedBy(User changedBy) {
+		this.changedBy = changedBy;
+	}
+
+	public static long getSerialversionuid() {
+		return serialVersionUID;
+	}
+
+	public AccountType getAccountType() {
+		return accountType;
+	}
+
+	public void setAccountType(AccountType accountType) {
+		this.accountType = accountType;
+	}
+
+	public Date getPaidTill() {
+		return paidTill;
+	}
+
+	public void setPaidTill(Date paidTill) {
+		this.paidTill = paidTill;
 	}
 
 }

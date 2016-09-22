@@ -16,4 +16,6 @@ public interface DoctorProfileService {
 	DoctorProfileDTO getDoctorProfileDetails(String doctorProfile_id);
 
 	DoctorProfile get(Long doctorProfile_id);
+
+	DoctorProfile getByClinicIdDoctorId(Long clinicId, Long doctorId);
 }

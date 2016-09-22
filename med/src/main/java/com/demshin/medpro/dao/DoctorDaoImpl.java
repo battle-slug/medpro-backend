@@ -9,6 +9,8 @@ import javax.persistence.Query;
 import javax.persistence.TypedQuery;
 
 import org.hibernate.Hibernate;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Repository;
 
 import com.demshin.medpro.entities.Doctor;
@@ -20,6 +22,8 @@ import com.demshin.medpro.util.StateType;
 @Repository
 public class DoctorDaoImpl extends GenericDaoImpl<Doctor> implements DoctorDao {
 
+	private static final Logger logger = LoggerFactory.getLogger(DoctorDaoImpl.class);
+
 	@Override
 	public Object find(Object id) {
 		Query query = em.createNativeQuery(SqlQueries.DOCTOR_BY_ID, Doctor.class);
@@ -30,6 +34,7 @@ public class DoctorDaoImpl extends GenericDaoImpl<Doctor> implements DoctorDao {
 		return doctor;
 	}
 	
+	// TODO That's enough doctorprofileId to fetch unique doctor.
 	@Override
 	public Doctor find(Long doctor_id, Long doctorprofile_id) {
 		Query query = em.createNativeQuery(SqlQueries.DOCTOR_BY_ID_PROFILE_ID, Doctor.class);
@@ -53,7 +58,7 @@ public class DoctorDaoImpl extends GenericDaoImpl<Doctor> implements DoctorDao {
 		params.remove(Constants.PARAM_PAGE_NUMBER);
 		params.remove(Constants.PARAM_ORDER_BY);
 
-		queryString.append("group by dpr.doctor_id");
+		queryString.append(SqlQueries.GROUP_BY_DPR);
 		queryString.append(getQueryParams(params, SqlQueries.ALIAS_DPR, SqlQueries.HAVING));
 		queryString.append(SqlQueries.SEL3_ALIAS_FOR_COUNT);
 		Query query = em.createNativeQuery(queryString.toString());
@@ -74,14 +79,11 @@ public class DoctorDaoImpl extends GenericDaoImpl<Doctor> implements DoctorDao {
 		if (speciality_id != null) {
 			queryString.append(SqlQueries.DOCTORS_BY_REG_SPEC_ADD_SPEC_PART);
 		}
-		Integer pageSize = (Integer) params.get(Constants.PARAM_PAGE_SIZE);
-		params.remove(Constants.PARAM_PAGE_SIZE);
-		Integer pageNumber = (Integer) params.get(Constants.PARAM_PAGE_NUMBER);
-		params.remove(Constants.PARAM_PAGE_NUMBER);
-		String order = (String) params.get(Constants.PARAM_ORDER_BY);
-		params.remove(Constants.PARAM_ORDER_BY);
+		Integer pageSize = (Integer) params.remove(Constants.PARAM_PAGE_SIZE);
+		Integer pageNumber = (Integer) params.remove(Constants.PARAM_PAGE_NUMBER);
+		String order = (String) params.remove(Constants.PARAM_ORDER_BY);
 
-		queryString.append("group by dpr.doctor_id");
+		queryString.append(SqlQueries.GROUP_BY_DPR);
 		queryString.append(getQueryParams(params, SqlQueries.ALIAS_DPR, SqlQueries.HAVING));
 		if (order.equals("price")) {
 			queryString.append(" order by price asc");
@@ -199,26 +201,20 @@ public class DoctorDaoImpl extends GenericDaoImpl<Doctor> implements DoctorDao {
 		if (clinic_id == null)
 			return new ArrayList<Doctor>();
 		queryString.append(SqlQueries.DOCTORS_BY_CLINIC_SEARCH_MAIN_1);
-		String state = (String) params.get(Constants.PARAM_STATE);
-		params.remove(Constants.PARAM_STATE);
+		String state = (String) params.remove(Constants.PARAM_STATE);
 		if (state == null || state.equals(Constants.ALL)) {
 			queryString.append(SqlQueries.DOCTORS_BY_CLINIC_SEARCH_STATE_NO_CONDITION_2);
 		} else {
 			queryString.append(SqlQueries.DOCTORS_BY_CLINIC_SEARCH_STATE_CONDITION_EQUALS_2);
 		}
-		Long speciality_id = (Long) params.get(Constants.PARAM_SPECIALITY_ID);
-		params.remove(Constants.PARAM_SPECIALITY_ID);
+		Long speciality_id = (Long) params.remove(Constants.PARAM_SPECIALITY_ID);
 		if (speciality_id != null) {
 			queryString.append(SqlQueries.DOCTORS_BY_CLINIC_SEARCH_SPECIALITY_CONDITION_3);
 		}
-		String querS = queryString.toString();
-		Integer pageSize = (Integer) params.get(Constants.PARAM_PAGE_SIZE);
+		Integer pageSize = (Integer) params.remove(Constants.PARAM_PAGE_SIZE);
+		Integer pageNumber = (Integer) params.remove(Constants.PARAM_PAGE_NUMBER);
+		String order = (String) params.remove(Constants.PARAM_ORDER_BY);
 
-		params.remove(Constants.PARAM_PAGE_SIZE);
-		Integer pageNumber = (Integer) params.get(Constants.PARAM_PAGE_NUMBER);
-		params.remove(Constants.PARAM_PAGE_NUMBER);
-		String order = (String) params.get(Constants.PARAM_ORDER_BY);
-		params.remove(Constants.PARAM_ORDER_BY);
 		queryString.append(getQueryParams(params, SqlQueries.ALIAS_DPR, SqlQueries.WHERE));
 
 		if (order.equals("price")) {
@@ -253,6 +249,44 @@ public class DoctorDaoImpl extends GenericDaoImpl<Doctor> implements DoctorDao {
 		List<Doctor> doctors = query.getResultList();
 
 		return doctors;
+	}
+
+	@Override
+	public long countByClinic(Map<String, Object> params) {
+		final StringBuilder queryString = new StringBuilder();
+		Long clinicId = (Long) params.get(Constants.PARAM_CLINIC_ID);
+		logger.info("Counting doctor profiles for clinic with id: {}", clinicId);
+		if (clinicId == null) {
+			logger.info("Clinic ID is null, returning 0");
+			return 0;
+		}
+		queryString.append(SqlQueries.COUNT_DOCTORS_BY_CLINIC_SEARCH_MAIN_1);
+		String state = (String) params.remove(Constants.PARAM_STATE);
+
+		if (state == null || state.equals(Constants.ALL)) {
+			queryString.append(SqlQueries.DOCTORS_BY_CLINIC_SEARCH_STATE_NO_CONDITION_2);
+		} else {
+			queryString.append(SqlQueries.DOCTORS_BY_CLINIC_SEARCH_STATE_CONDITION_EQUALS_2);
+		}
+		Long speciality_id = (Long) params.remove(Constants.PARAM_SPECIALITY_ID);
+
+		if (speciality_id != null) {
+			queryString.append(SqlQueries.DOCTORS_BY_CLINIC_SEARCH_SPECIALITY_CONDITION_3);
+		}
+
+		Query query = em.createNativeQuery(queryString.toString());
+		if (speciality_id != null) {
+			query.setParameter(Constants.PARAM_SPECIALITY_ID, speciality_id);
+		}
+
+		if (state == null || state.equals(Constants.ALL)) {
+			query.setParameter(Constants.PARAM_STATE, StateType.DELETED.getName());
+		} else {
+			query.setParameter(Constants.PARAM_STATE, state);
+		}
+		BigInteger count = (BigInteger) query.getSingleResult();
+		logger.info("Found {} doctor profiles for clinic with id: {}", count.toString(), clinicId);
+		return count.longValue();
 	}
 
 }

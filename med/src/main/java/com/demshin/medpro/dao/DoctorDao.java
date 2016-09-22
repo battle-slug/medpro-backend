@@ -22,4 +22,6 @@ public interface DoctorDao extends GenericDao {
 	Doctor find(Long doctor_id, Long doctorprofile_id);
 
 	List<DoctorName> getNamesByInput(String input, Long clinicId);
+
+	long countByClinic(Map<String, Object> params);
 }

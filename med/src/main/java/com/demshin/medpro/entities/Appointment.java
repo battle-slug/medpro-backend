@@ -71,11 +71,24 @@ public class Appointment {
 	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "insurancecompany_id")
 	private InsuranceCompany insuranceCompany;
-	
+
 	@JsonSerialize
 	@JsonDeserialize
 	@Transient
 	private List<Day> currentCalendar;
+
+	@JsonSerialize
+	@JsonDeserialize
+	@Transient
+	private Long clinicId;
+
+	@JsonSerialize
+	@JsonDeserialize
+	@Transient
+	private Long doctorId;
+
+	@Column(name = "doctorname", insertable = false, updatable = false)
+	private String doctorName;
 
 	@Column(name = "insurancecompany_id", insertable = false, updatable = false)
 	private Long insuranceCompanyId;
@@ -86,6 +99,10 @@ public class Appointment {
 	@ManyToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
 	@JoinColumn(name = "patient_id")
 	private Patient patient;
+
+	@ManyToOne(fetch = FetchType.EAGER)
+	@JoinColumn(name = "state_id")
+	private State state = new State();
 
 	public Appointment() {
 	}
@@ -227,16 +244,6 @@ public class Appointment {
 	}
 
 	@Override
-	public String toString() {
-		return "Appointment [id=" + id + ", created=" + created + ", startTime=" + startTime + ", endTime=" + endTime
-				+ ", firstConsultation=" + firstConsultation + ", comments=" + comments + ", processed=" + processed
-				+ ", confirmed=" + confirmed + ", cancelTime=" + cancelTime + ", cancelledByPatient="
-				+ cancelledByPatient + ", occuredByClinic=" + occuredByClinic + ", occuredByPatient=" + occuredByPatient
-				+ "insuranceCompanyId=" + insuranceCompanyId + ", doctorProfileId=" + doctorProfileId + ", patient="
-				+ patient + "]";
-	}
-
-	@Override
 	public int hashCode() {
 		final int prime = 31;
 		int result = 1;
@@ -279,6 +286,52 @@ public class Appointment {
 
 	public void setCurrentCalendar(List<Day> currentCalendar) {
 		this.currentCalendar = currentCalendar;
+	}
+
+	public String getDoctorName() {
+		return doctorName;
+	}
+
+	public void setDoctorName(String doctorName) {
+		this.doctorName = doctorName;
+	}
+
+	public State getState() {
+		return state;
+	}
+
+	public void setState(State state) {
+		this.state = state;
+	}
+
+	public Long getDoctorId() {
+		return doctorId;
+	}
+
+	public void setDoctorId(Long doctorId) {
+		this.doctorId = doctorId;
+	}
+
+	public Long getClinicId() {
+		return clinicId;
+	}
+
+	public void setClinicId(Long clinicId) {
+		this.clinicId = clinicId;
+	}
+
+	@Override
+	public String toString() {
+		return "Appointment [id=" + id + ", created=" + created + ", startTime=" + startTime
+		    + ", endTime=" + endTime + ", firstConsultation=" + firstConsultation + ", comments="
+		    + comments + ", processed=" + processed + ", confirmed=" + confirmed + ", cancelTime="
+		    + cancelTime + ", cancelledByPatient=" + cancelledByPatient + ", occuredByClinic="
+		    + occuredByClinic + ", occuredByPatient=" + occuredByPatient + ", doctorProfile="
+		    + doctorProfile + ", insuranceCompany=" + insuranceCompany + ", currentCalendar="
+		    + currentCalendar + ", clinicId=" + clinicId + ", doctorId=" + doctorId
+		    + ", doctorName=" + doctorName + ", insuranceCompanyId=" + insuranceCompanyId
+		    + ", doctorProfileId=" + doctorProfileId + ", patient=" + patient + ", state=" + state
+		    + "]";
 	}
 
 }

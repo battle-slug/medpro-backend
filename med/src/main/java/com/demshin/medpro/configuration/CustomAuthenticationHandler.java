@@ -9,13 +9,17 @@ import javax.servlet.http.HttpSession;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.web.DefaultRedirectStrategy;
 import org.springframework.security.web.RedirectStrategy;
 import org.springframework.security.web.WebAttributes;
 import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
 import org.springframework.stereotype.Component;
+
+import com.demshin.medpro.service.UserService;
 
 @Component("customHandler")
 public class CustomAuthenticationHandler implements AuthenticationSuccessHandler {
@@ -23,9 +27,15 @@ public class CustomAuthenticationHandler implements AuthenticationSuccessHandler
 
 	private RedirectStrategy redirectStrategy = new DefaultRedirectStrategy();
 
+	@Autowired
+	private UserService userService;
+
 	@Override
 	public void onAuthenticationSuccess(HttpServletRequest request, HttpServletResponse response,
 			Authentication authentication) throws IOException {
+		Object principal = authentication.getPrincipal();
+		String username = ((UserDetails) principal).getUsername();
+		userService.updateLastLoginTimeByName(username);
 		handle(request, response, authentication);
 		clearAuthenticationAttributes(request);
 	}

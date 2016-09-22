@@ -10,8 +10,6 @@ import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;
 import javax.persistence.Query;
 
-import com.demshin.medpro.entities.Doctor;
-import com.demshin.medpro.util.Constants;
 import com.demshin.medpro.util.SqlQueries;
 
 public class GenericDaoImpl<T> implements GenericDao {
@@ -177,7 +175,8 @@ public class GenericDaoImpl<T> implements GenericDao {
 		return queryString.toString();
 	}
 
-	protected String getQueryParams(final Map<String, Object> params, String alias, String clause) {
+	protected static String getQueryParams(final Map<String, Object> params, String alias,
+	        String clause) {
 		final StringBuilder queryString = new StringBuilder();
 		if ((params != null) && !params.isEmpty()) {
 			queryString.append(clause);

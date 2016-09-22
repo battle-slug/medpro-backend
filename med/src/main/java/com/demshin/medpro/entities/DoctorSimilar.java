@@ -119,4 +119,71 @@ public class DoctorSimilar implements Serializable {
 	public void setHome(boolean home) {
 		this.home = home;
 	}
+
+	@Override
+	public int hashCode() {
+		final int prime = 31;
+		int result = 1;
+		result = prime * result + ((doctor_id == null) ? 0 : doctor_id.hashCode());
+		result = prime * result + ((firstName == null) ? 0 : firstName.hashCode());
+		result = prime * result + (home ? 1231 : 1237);
+		result = prime * result + ((image == null) ? 0 : image.hashCode());
+		result = prime * result + (kids ? 1231 : 1237);
+		result = prime * result + ((lastName == null) ? 0 : lastName.hashCode());
+		result = prime * result + ((rating == null) ? 0 : rating.hashCode());
+		result = prime * result + ((reviewsNumber == null) ? 0 : reviewsNumber.hashCode());
+		result = prime * result + ((speciality_id == null) ? 0 : speciality_id.hashCode());
+		return result;
+	}
+
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj)
+			return true;
+		if (obj == null)
+			return false;
+		if (getClass() != obj.getClass())
+			return false;
+		DoctorSimilar other = (DoctorSimilar) obj;
+		if (doctor_id == null) {
+			if (other.doctor_id != null)
+				return false;
+		} else if (!doctor_id.equals(other.doctor_id))
+			return false;
+		if (firstName == null) {
+			if (other.firstName != null)
+				return false;
+		} else if (!firstName.equals(other.firstName))
+			return false;
+		if (home != other.home)
+			return false;
+		if (image == null) {
+			if (other.image != null)
+				return false;
+		} else if (!image.equals(other.image))
+			return false;
+		if (kids != other.kids)
+			return false;
+		if (lastName == null) {
+			if (other.lastName != null)
+				return false;
+		} else if (!lastName.equals(other.lastName))
+			return false;
+		if (rating == null) {
+			if (other.rating != null)
+				return false;
+		} else if (!rating.equals(other.rating))
+			return false;
+		if (reviewsNumber == null) {
+			if (other.reviewsNumber != null)
+				return false;
+		} else if (!reviewsNumber.equals(other.reviewsNumber))
+			return false;
+		if (speciality_id == null) {
+			if (other.speciality_id != null)
+				return false;
+		} else if (!speciality_id.equals(other.speciality_id))
+			return false;
+		return true;
+	}
 }

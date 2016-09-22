@@ -1,5 +1,6 @@
 package com.demshin.medpro.controller;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
@@ -105,50 +106,60 @@ public class RestController {
 	UserService userService;
 
 	@ResponseBody
-	@RequestMapping(value = "/api/search/doctors", method = RequestMethod.GET, produces = { "application/json" })
-	public Results showDoctorsBySpecialityAndRegion(HttpServletRequest request, HttpServletResponse response,
-			@RequestParam(value = "speciality", defaultValue = "all") String speciality_id,
-			@RequestParam(value = "region", defaultValue = "all") String region_id,
-			@RequestParam(value = "kids", defaultValue = "all") String kids,
-			@RequestParam(value = "home", defaultValue = "all") String home,
-			@RequestParam(value = "page", defaultValue = "1") int page,
-			@RequestParam(value = "orderBy", defaultValue = "rating") String orderBy) {
-		return docService.getDoctorsByFilter(speciality_id, region_id, kids, home, Constants.PAGE_SIZE, page, orderBy);
+	@RequestMapping(value = "/api/search/doctors", method = RequestMethod.GET, produces = {
+	        "application/json" })
+	public Results showDoctorsBySpecialityAndRegion(HttpServletRequest request,
+	        HttpServletResponse response,
+	        @RequestParam(value = "speciality", defaultValue = "all") String speciality_id,
+	        @RequestParam(value = "region", defaultValue = "all") String region_id,
+	        @RequestParam(value = "kids", defaultValue = "all") String kids,
+	        @RequestParam(value = "home", defaultValue = "all") String home,
+	        @RequestParam(value = "page", defaultValue = "1") int page,
+	        @RequestParam(value = "orderBy", defaultValue = "rating") String orderBy) {
+		return docService.getDoctorsByFilter(speciality_id, region_id, kids, home,
+		        Constants.PAGE_SIZE, page, orderBy);
 	}
 
 	@ResponseBody
-	@RequestMapping(value = "/api/search/clinics", method = RequestMethod.GET, produces = { "application/json" })
-	public Results showClinicsBySpecialityAndRegion(HttpServletRequest request, HttpServletResponse response,
-			@RequestParam(value = "speciality", defaultValue = "all") String speciality_id,
-			@RequestParam(value = "region", defaultValue = "all") String region_id,
-			@RequestParam(value = "network", defaultValue = "all", required = false) String network,
-			@RequestParam(value = "page", defaultValue = "1", required = false) int page,
-			@RequestParam(value = "orderBy", defaultValue = "rating", required = false) String orderBy) {
+	@RequestMapping(value = "/api/search/clinics", method = RequestMethod.GET, produces = {
+	        "application/json" })
+	public Results showClinicsBySpecialityAndRegion(HttpServletRequest request,
+	        HttpServletResponse response,
+	        @RequestParam(value = "speciality", defaultValue = "all") String speciality_id,
+	        @RequestParam(value = "region", defaultValue = "all") String region_id,
+	        @RequestParam(value = "network", defaultValue = "all", required = false) String network,
+	        @RequestParam(value = "page", defaultValue = "1", required = false) int page,
+	        @RequestParam(value = "orderBy", defaultValue = "rating", required = false) String orderBy) {
 		return clinService.getClinicsByFilter(speciality_id, region_id, network, page, orderBy);
 	}
 
 	@ResponseBody
-	@RequestMapping(value = "/api/counters", method = RequestMethod.GET, produces = { "application/json" })
+	@RequestMapping(value = "/api/counters", method = RequestMethod.GET, produces = {
+	        "application/json" })
 	public Counters getCounters(HttpServletRequest request, HttpServletResponse response) {
 		return countersService.get();
 	}
 
 	@ResponseBody
-	@RequestMapping(value = "/api/specialities", method = RequestMethod.GET, produces = { "application/json" })
-	public List<Speciality> getSpecialities(HttpServletRequest request, HttpServletResponse response) {
+	@RequestMapping(value = "/api/specialities", method = RequestMethod.GET, produces = {
+	        "application/json" })
+	public List<Speciality> getSpecialities(HttpServletRequest request,
+	        HttpServletResponse response) {
 		return specService.getAll();
 	}
 
 	@ResponseBody
-	@RequestMapping(value = "/api/regions", method = RequestMethod.GET, produces = { "application/json" })
+	@RequestMapping(value = "/api/regions", method = RequestMethod.GET, produces = {
+	        "application/json" })
 	public List<District> getRegions(HttpServletRequest request, HttpServletResponse response) {
 		return distService.getAll();
 	}
 
 	@ResponseBody
-	@RequestMapping(value = "/api/doctors/{doctor_id}", method = RequestMethod.GET, produces = { "application/json" })
+	@RequestMapping(value = "/api/doctors/{doctor_id}", method = RequestMethod.GET, produces = {
+	        "application/json" })
 	public Doctor showDoctorById(HttpServletRequest request, HttpServletResponse response,
-			@PathVariable("doctor_id") String doctor_id) {
+	        @PathVariable("doctor_id") String doctor_id) {
 		System.out.println("Doctor rest inv");
 		Doctor doctor = docService.get(Long.parseLong(doctor_id));
 		return doctor;
@@ -156,33 +167,34 @@ public class RestController {
 
 	@ResponseBody
 	@RequestMapping(value = "/api/alike/doctors/{doctor_id}", method = RequestMethod.GET, produces = {
-			"application/json" })
-	public List<DoctorSimilar> showAlikeDoctors(HttpServletRequest request, HttpServletResponse response,
-			@PathVariable("doctor_id") String doctor_id) {
+	        "application/json" })
+	public List<DoctorSimilar> showAlikeDoctors(HttpServletRequest request,
+	        HttpServletResponse response, @PathVariable("doctor_id") String doctor_id) {
 		return doctorShortService.getAlike(docService.get(Long.parseLong(doctor_id)));
 	}
 
 	@ResponseBody
 	@RequestMapping(value = "/api/alike/clinics/{clinic_id}", method = RequestMethod.GET, produces = {
-			"application/json" })
-	public List<ClinicSimilar> showAlikeClinics(HttpServletRequest request, HttpServletResponse response,
-			@PathVariable("clinic_id") String clinic_id) {
+	        "application/json" })
+	public List<ClinicSimilar> showAlikeClinics(HttpServletRequest request,
+	        HttpServletResponse response, @PathVariable("clinic_id") String clinic_id) {
 		return clinicSimilarService.getAlike(clinService.get(Long.parseLong(clinic_id)));
 	}
 
 	@ResponseBody
-	@RequestMapping(value = "/api/clinics/{clinic_id}", method = RequestMethod.GET, produces = { "application/json" })
+	@RequestMapping(value = "/api/clinics/{clinic_id}", method = RequestMethod.GET, produces = {
+	        "application/json" })
 	public Clinic showClinicById(HttpServletRequest request, HttpServletResponse response,
-			@PathVariable("clinic_id") String clinic_id) {
+	        @PathVariable("clinic_id") String clinic_id) {
 		return clinService.get(Long.parseLong(clinic_id));
 	}
 
 	@ResponseBody
 	@RequestMapping(value = "/api/doctorsbyclinic/{clinic_id}", method = RequestMethod.GET, produces = {
-			"application/json" })
-	public List<Doctor> showDoctorsByClinic(HttpServletRequest request, HttpServletResponse response,
-			@PathVariable("clinic_id") String clinic_id,
-			@RequestParam(value = "speciality", defaultValue = "all") String speciality_id) {
+	        "application/json" })
+	public List<Doctor> showDoctorsByClinic(HttpServletRequest request,
+	        HttpServletResponse response, @PathVariable("clinic_id") String clinic_id,
+	        @RequestParam(value = "speciality", defaultValue = "all") String speciality_id) {
 		// return doctorPriceService.getByClinicAndSpeciality(clinic_id,
 		// speciality_id);
 		return docService.getListByClinicAndSpeciality(clinic_id, speciality_id);
@@ -203,10 +215,11 @@ public class RestController {
 	// }
 
 	@ResponseBody
-	@RequestMapping(value = "/api/schedule", method = RequestMethod.GET, produces = { "application/json" })
+	@RequestMapping(value = "/api/schedule", method = RequestMethod.GET, produces = {
+	        "application/json" })
 	public List<Day> getMonthSchedule(HttpServletRequest request, HttpServletResponse response,
-			@RequestParam(value = "doctorprofile_id") String doctorProfileId, @RequestParam(value = "month") int month,
-			@RequestParam(value = "year") int year) {
+	        @RequestParam(value = "doctorprofile_id") String doctorProfileId,
+	        @RequestParam(value = "month") int month, @RequestParam(value = "year") int year) {
 		// We need this because momentjs in the frontend uses 0-11 as month
 		// numbers,
 		// and it's better to encapsulate it here to avoid confusing for a
@@ -217,61 +230,105 @@ public class RestController {
 	}
 
 	@ResponseBody
-	@RequestMapping(value = "/api/alike/schedule", method = RequestMethod.GET, produces = { "application/json" })
-	public List<DoctorSchedule> getAlikeSchedules(HttpServletRequest request, HttpServletResponse response,
-			@RequestParam("clinic") String clinic_id, @RequestParam(value = "doctor") String doctor_id,
-			@RequestParam(value = "speciality") String speciality_id,
-			@RequestParam(value = "date") @DateTimeFormat(pattern = "yyyy-MM-dd-hh:mm") Date date) {
+	@RequestMapping(value = "/api/getScheduleForClinicDoctor", method = RequestMethod.GET, consumes = {
+	        "application/json" }, produces = { "application/json" })
+	public ResponseEntity getDoctorClinicSchedule(HttpServletRequest request,
+	        HttpServletResponse response,
+	        @RequestParam(value = "clinicId", defaultValue = "-1") String clinicId,
+	        @RequestParam(value = "doctorId", defaultValue = "-1") String doctorId,
+	        @RequestParam(value = "month", defaultValue = "") String month,
+	        @RequestParam(value = "year", defaultValue = "") String year) {
+
+		logger.info("Schedule requested for month {} year {} doctorId {} clinicId {}", month, year,
+		        doctorId, clinicId);
+		List<Day> monthSchedule = new ArrayList<Day>();
+		// try {
+		if (month.matches("[0-9]+") && year.matches("[0-9]+") && doctorId.matches("[0-9]+")
+		    && clinicId.matches("[0-9]+")) {
+			Integer monthNumber = Integer.parseInt(month);
+
+			Integer yearNumber = Integer.parseInt(year);
+			// We need this because momentjs in the frontend uses 0-11 as
+			// month
+			// numbers.
+			monthNumber++;
+			Long doctorIdParsed = Long.parseLong(doctorId);
+			Long clinicIdParsed = Long.parseLong(clinicId);
+			monthSchedule = scheduleService.getMonthScheduleClinicIdDoctorId(clinicIdParsed,
+			        doctorIdParsed, monthNumber, yearNumber);
+			logger.info("Successfully computed schedule for month {} year {} doctorId {} clinicId",
+			        month, year, doctorId, clinicId);
+			return new ResponseEntity<>(monthSchedule, HttpStatus.OK);
+		} else {
+			return new ResponseEntity<>(monthSchedule, HttpStatus.UNPROCESSABLE_ENTITY);
+		}
+	}
+
+	@ResponseBody
+	@RequestMapping(value = "/api/alike/schedule", method = RequestMethod.GET, produces = {
+	        "application/json" })
+	public List<DoctorSchedule> getAlikeSchedules(HttpServletRequest request,
+	        HttpServletResponse response, @RequestParam("clinic") String clinic_id,
+	        @RequestParam(value = "doctor") String doctor_id,
+	        @RequestParam(value = "speciality") String speciality_id,
+	        @RequestParam(value = "date") @DateTimeFormat(pattern = "yyyy-MM-dd-hh:mm") Date date) {
 		// return doctorPriceService.getByClinicAndSpeciality(clinic_id,
 		// speciality_id);
-		List<DoctorSchedule> sch = doctorPriceService.getByClinicSpecialitySchedule(clinic_id, doctor_id, speciality_id,
-				date);
+		List<DoctorSchedule> sch = doctorPriceService.getByClinicSpecialitySchedule(clinic_id,
+		        doctor_id, speciality_id, date);
 		return sch;
 	}
 
 	@ResponseBody
-	@RequestMapping(value = "/api/promos", method = RequestMethod.GET, produces = { "application/json" })
+	@RequestMapping(value = "/api/promos", method = RequestMethod.GET, produces = {
+	        "application/json" })
 	public Results getAlikeSchedules(HttpServletRequest request, HttpServletResponse response,
-			@RequestParam(value = "clinic", defaultValue = "all") String clinic_id,
-			@RequestParam(value = "speciality", defaultValue = "all") String speciality_id,
-			@RequestParam(value = "region", defaultValue = "all") String region_id,
-			@RequestParam(value = "page", defaultValue = "1") int page) {
+	        @RequestParam(value = "clinic", defaultValue = "all") String clinic_id,
+	        @RequestParam(value = "speciality", defaultValue = "all") String speciality_id,
+	        @RequestParam(value = "region", defaultValue = "all") String region_id,
+	        @RequestParam(value = "page", defaultValue = "1") int page) {
 		// return doctorPriceService.getByClinicAndSpeciality(clinic_id,
 		// speciality_id);
-		Results promos = promoService.getByClinicAndSpecialityAndRegion(clinic_id, speciality_id, region_id,
-				Constants.PAGE_SIZE, page);
+		Results promos = promoService.getByClinicAndSpecialityAndRegion(clinic_id, speciality_id,
+		        region_id, Constants.PAGE_SIZE, page);
 		return promos;
 	}
 
 	@ResponseBody
 	@RequestMapping(value = "/api/schedule_appointment", method = RequestMethod.POST, produces = {
-			"application/json" }, consumes = { "application/json" })
-	public ResponseEntity createAppointment(HttpServletRequest request, HttpServletResponse response,
-			@RequestBody Appointment appointment) {
+	        "application/json" }, consumes = { "application/json" })
+	public ResponseEntity saveAppointment(HttpServletRequest request,
+	        HttpServletResponse response, @RequestBody Appointment appointment) {
 		Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
 		if (principal instanceof UserDetails) {
 			String username = ((UserDetails) principal).getUsername();
-			logger.info("Saving appointment {} requested by logged in user {}", appointment.toString(), username);
+			logger.info("Saving appointment {} requested by logged in user {}",
+			        appointment.toString(), username);
 			try {
 				Appointment appointmentCreated = appointmentService.create(appointment);
 				logger.info("Successfully saved appointment with id {} by logged in user {}",
-						appointmentCreated.getId(), username);
+				        appointmentCreated.getId(), username);
 				return new ResponseEntity<>(appointmentCreated, HttpStatus.OK);
 			} catch (IllegalDataException e) {
-				logger.info("Unable to save appointment by logged in user {}, errors: {}", username, e.getCauses());
+				logger.info("Unable to save appointment by logged in user {}, errors: {}", username,
+				        e.getCauses());
 				return new ResponseEntity<>(e.getCauses(), HttpStatus.UNPROCESSABLE_ENTITY);
 			}
 
 		} else {
-			logger.info("Creating new appointment {} requested by anonimous user", appointment.toString());
+			logger.info("Creating new appointment {} requested by anonimous user",
+			        appointment.toString());
 			if (appointment.getId() != null) {
-				logger.info("User not authorized to alter existing appointment with id {}", appointment.getId());
-				return new ResponseEntity<>(Arrays.asList("Error saving existing appointment"), HttpStatus.FORBIDDEN);
+				logger.info("User not authorized to alter existing appointment with id {}",
+				        appointment.getId());
+				return new ResponseEntity<>(Arrays.asList("Error saving existing appointment"),
+				        HttpStatus.FORBIDDEN);
 			}
 			try {
 				appointmentService.create(appointment);
 			} catch (IllegalDataException e) {
-				logger.info("Unable to create new appointment by anonimous user, errors: {}", e.getCauses());
+				logger.info("Unable to create new appointment by anonimous user, errors: {}",
+				        e.getCauses());
 				return new ResponseEntity<>(e.getCauses(), HttpStatus.UNPROCESSABLE_ENTITY);
 			}
 			logger.info("Successfully saved new appointment by anonimous user");
@@ -280,28 +337,40 @@ public class RestController {
 	}
 
 	@ResponseBody
-	@RequestMapping(value = "/api/inscompanies", method = RequestMethod.GET, produces = { "application/json" })
-	public List<InsuranceCompany> getInsuranceCompanies(HttpServletRequest request, HttpServletResponse response) {
-		List<InsuranceCompany> ic = insuranceCompanyService.getAll();
-		return ic;
+	@RequestMapping(value = "/api/inscompanies", method = RequestMethod.GET, produces = {
+	        "application/json" })
+	public ResponseEntity getInsuranceCompanies(HttpServletRequest request,
+	        HttpServletResponse response,
+	        @RequestParam(value = "clinicId", defaultValue = "-1") String clinicId) {
+		long clinicIdParse = Long.parseLong(clinicId);
+		List<InsuranceCompany> insuranceCompanies = new ArrayList<>();
+		if (clinicIdParse > -1) {
+			logger.info("Requested insurance companies for clinic ID {}", clinicIdParse);
+			insuranceCompanies = insuranceCompanyService.getByClinicId(clinicIdParse);
+		} else {
+			logger.info("Requested all insurance companies");
+			insuranceCompanies = insuranceCompanyService.getAll();
+		}
+		logger.info("Returning list of insurance companies of size {}", insuranceCompanies.size());
+		return new ResponseEntity<>(insuranceCompanies, HttpStatus.OK);
 	}
 
 	@ResponseBody
 	@RequestMapping(value = "/api/register", method = RequestMethod.POST, consumes = {
-			"application/json" }, produces = { "application/json" })
+	        "application/json" }, produces = { "application/json" })
 	public ResponseEntity register(HttpServletRequest request, HttpServletResponse response,
-			@RequestBody ClinicUserDTO clinicReg) {
+	        @RequestBody ClinicUserDTO clinicReg) {
 		if (clinicReg != null && clinicReg.getClinic() != null && clinicReg.getUser() != null) {
 			try {
 				logger.info("Creation of new clinic requested {} with login {}",
-						clinicReg.getClinic().getCommercial_name(), clinicReg.getUser().getEmail());
+				        clinicReg.getClinic().getCommercial_name(), clinicReg.getUser().getEmail());
 				userService.create(clinicReg);
 			} catch (IllegalDataException e) {
 				logger.warn("Wrong data received: {}", e.getCauses().toArray());
 				return new ResponseEntity<>(e.getCauses(), HttpStatus.UNPROCESSABLE_ENTITY);
 			}
 			logger.info("Creation of new clinic {} and new user {} successful",
-					clinicReg.getClinic().getCommercial_name(), clinicReg.getUser().getEmail());
+			        clinicReg.getClinic().getCommercial_name(), clinicReg.getUser().getEmail());
 			return new ResponseEntity<>(new int[0], HttpStatus.OK);
 		} else if (clinicReg.getClinic() == null) {
 			logger.warn("Clinic registration data cannot be null");

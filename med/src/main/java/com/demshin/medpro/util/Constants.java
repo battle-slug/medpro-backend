@@ -8,7 +8,7 @@ public class Constants {
 	public static final String FRIDAY = "Friday";
 	public static final String SATURDAY = "Saturday";
 	public static final String SUNDAY = "Sunday";
-	public static final int PAGE_SIZE = 5;
+	public static final int PAGE_SIZE = 2;
 	public static final String ORDER_BY_PRICE = " order by price asc ";
 	public static final String ORDER_BY_REVIEWS = " order by reviewsnumber desc ";
 	public static final String ORDER_BY_RATING = " order by rating desc ";
@@ -39,9 +39,16 @@ public class Constants {
 	public static final String PARAM_STATE = "state";
 	public static final String PARAM_HOME = "home";
 	public static final String PARAM_KIDS = "kids";
+	public static final String PARAM_PATIENTPHONE = "patientphone";
 	public static final String PARAM_ORDER_BY = "orderBy";
 	public static final String PARAM_PAGE_NUMBER = "pageNumber";
 	public static final String PARAM_PAGE_SIZE = "pageSize";
 	public static final String PARAM_DOCTOR_PROFILE_ID = "doctorprofile_id";
-	public static final Object PARAM_REGION_ID = "region_id";
+	public static final String PARAM_REGION_ID = "region_id";
+	public static final String PARAM_PATIENT_ID = "patient_id";
+	public static final String PARAM_BEGINNING = "beginning";
+	public static final String PARAM_END = "end";
+	public static final String PARAM_PAID_ACCOUNT = "paidAccount";
+	public static final String PARAM_EDITED_PROFILE = "editedProfile";
+	public static final String PARAM_INACTIVE_FOR_10_DAYS = "inactivefor10days";
 }

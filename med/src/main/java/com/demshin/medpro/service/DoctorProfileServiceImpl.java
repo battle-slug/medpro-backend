@@ -241,4 +241,9 @@ public class DoctorProfileServiceImpl implements DoctorProfileService {
 
 		return dao.findById(doctorProfileId);
 	}
+
+	@Override
+	public DoctorProfile getByClinicIdDoctorId(Long clinicId, Long doctorId) {
+		return dao.findByDoctorIdAndClinicId(clinicId, doctorId);
+	}
 }

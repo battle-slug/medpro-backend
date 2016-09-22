@@ -21,6 +21,7 @@ import com.demshin.medpro.dao.ScheduleDao;
 import com.demshin.medpro.dto.ScheduleVacationsDTO;
 import com.demshin.medpro.entities.Appointment;
 import com.demshin.medpro.entities.Day;
+import com.demshin.medpro.entities.DoctorProfile;
 import com.demshin.medpro.entities.Interval;
 import com.demshin.medpro.entities.Schedule;
 import com.demshin.medpro.entities.Span;
@@ -38,6 +39,9 @@ public class ScheduleServiceImpl implements ScheduleService {
 
 	@Autowired
 	AppointmentService appointmentService;
+
+	@Autowired
+	DoctorProfileService doctorProfileService;
 
 	@Override
 	public List<Schedule> getAllByDoctorProfileId(String doctorProfileId) {
@@ -376,7 +380,7 @@ public class ScheduleServiceImpl implements ScheduleService {
 
 	@Override
 	public List<Day> getAllDoctorIntervals(String doctor_id) {
-		logger.debug("Preparing list of days from schedule of doctor with id {}", doctor_id);
+		logger.info("Preparing list of days from schedule of doctor with id {}", doctor_id);
 		if (doctor_id == null || doctor_id == "")
 			return new ArrayList<Day>();
 		Long doctorIdParsed = Long.parseLong(doctor_id);
@@ -388,6 +392,21 @@ public class ScheduleServiceImpl implements ScheduleService {
 			days.addAll(schedule.getDays());
 		}
 		return days;
+	}
+
+	@Override
+	public List<Day> getMonthScheduleClinicIdDoctorId(Long clinicId, Long doctorId,
+	        Integer monthNumber, Integer yearNumber) {
+		logger.info("Getting month schedule for clinicId {}, doctorId {}, month {}, year {}",
+		        clinicId, doctorId, monthNumber, yearNumber);
+		DoctorProfile doctorProfile = doctorProfileService.getByClinicIdDoctorId(clinicId,
+		        doctorId);
+		Long doctorProfileId = -1L;
+		if (doctorProfile != null) {
+			doctorProfileId = doctorProfile.getDoctorprofile_id();
+		}
+
+		return getMonthSchedule(doctorProfileId.toString(), monthNumber, yearNumber, null);
 	}
 
 }

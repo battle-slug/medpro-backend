@@ -1,11 +1,15 @@
 package com.demshin.medpro.dao;
 
+import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 import javax.persistence.EntityManager;
 import javax.persistence.NoResultException;
+import javax.persistence.NonUniqueResultException;
 import javax.persistence.PersistenceContext;
+import javax.persistence.Query;
 import javax.persistence.TemporalType;
 import javax.persistence.TypedQuery;
 
@@ -16,6 +20,9 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Repository;
 
 import com.demshin.medpro.entities.Appointment;
+import com.demshin.medpro.entities.AppointmentShort;
+import com.demshin.medpro.util.Constants;
+import com.demshin.medpro.util.SqlQueries;
 
 @Repository
 public class AppointmentDaoImpl implements AppointmentDao {
@@ -32,11 +39,13 @@ public class AppointmentDaoImpl implements AppointmentDao {
 	}
 
 	@Override
-	public List<Appointment> getByDoctorProfileIdMonthYear(Long doctorProfileId, int monthNumber, int year) {
-		logger.info("Found {} appointments for doctorProfileId {} and month {}", doctorProfileId, monthNumber);
+	public List<Appointment> getByDoctorProfileIdMonthYear(Long doctorProfileId, int monthNumber,
+	        int year) {
+		logger.info("Found {} appointments for doctorProfileId {} and month {}", doctorProfileId,
+		        monthNumber);
 		TypedQuery<Appointment> query = em.createQuery(
-				"select v from Appointment v where v.doctorProfileId=:doctorProfileId and v.startTime between :startDate and :endDate",
-				Appointment.class);
+		        "select v from Appointment v where v.doctorProfileId=:doctorProfileId and v.startTime between :startDate and :endDate",
+		        Appointment.class);
 
 		int daysOfMonth = daysOfMonth(year, monthNumber);
 		LocalDate startDate = new LocalDate(year, monthNumber, 1);
@@ -47,7 +56,8 @@ public class AppointmentDaoImpl implements AppointmentDao {
 		List<Appointment> appointments = new ArrayList<>();
 		try {
 			appointments = query.getResultList();
-			logger.info("Found {} appointments for doctorProfileId {}", appointments.size(), doctorProfileId);
+			logger.info("Found {} appointments for doctorProfileId {}", appointments.size(),
+			        doctorProfileId);
 		} catch (NoResultException e) {
 			logger.warn("No appointments found for doctorProfileId {}", doctorProfileId);
 		}
@@ -63,8 +73,8 @@ public class AppointmentDaoImpl implements AppointmentDao {
 	public List<Appointment> getByFilter(Long clinicId) {
 
 		TypedQuery<Appointment> query = em.createQuery(
-				"select v from Appointment v join v.doctorProfile vd join vd.clinic vdc where vdc.clinic_id=:clinicId",
-				Appointment.class);
+		        "select v from Appointment v join v.doctorProfile vd join vd.clinic vdc where vdc.clinic_id=:clinicId",
+		        Appointment.class);
 		query.setParameter("clinicId", clinicId);
 		List<Appointment> appointments = new ArrayList<>();
 		try {
@@ -86,6 +96,98 @@ public class AppointmentDaoImpl implements AppointmentDao {
 			logger.info("Found appointment with id {}, returning", id);
 		}
 		return appointment;
+	}
+
+	@Override
+	public List<AppointmentShort> getByFilter(Map params) {
+		logger.info("Getting appointments for filter {}", params.toString());
+		final StringBuilder queryString = new StringBuilder();
+
+		Long speciality_id = (Long) params.remove(Constants.PARAM_SPECIALITY_ID);
+		if (speciality_id != null) {
+			queryString.append(SqlQueries.APPOINTMENTS_BY_SPECIALITY_AND_OTHERS);
+		} else {
+			queryString.append(SqlQueries.APPOINTMENTS_BY_ALL_BUT_SPECIALITY);
+		}
+		Integer pageSize = (Integer) params.remove(Constants.PARAM_PAGE_SIZE);
+		Integer pageNumber = (Integer) params.remove(Constants.PARAM_PAGE_NUMBER);
+		String order = (String) params.remove(Constants.PARAM_ORDER_BY);
+		String beginning = (String) params.remove(Constants.PARAM_BEGINNING);
+		String end = (String) params.remove(Constants.PARAM_END);
+		;
+
+		queryString.append(GenericDaoImpl.getQueryParams(params, "", SqlQueries.WHERE));
+		if (beginning != null) {
+			queryString.append(" and starttime between '").append(beginning).append("' and '")
+			        .append(end).append("'");
+		}
+		if (order.equals("date")) {
+			queryString.append(" order by starttime asc");
+		} else if (order.equals("doctor")) {
+			queryString.append(" order by doctorname asc");
+		} else if (order.equals("patient")) {
+			queryString.append(" order by patientname asc");
+		} else if (order.equals("phone")) {
+			queryString.append(" order by patientphone asc");
+		}
+
+		Query query = em.createNativeQuery(queryString.toString(), AppointmentShort.class);
+		if (speciality_id != null) {
+			query.setParameter(Constants.PARAM_SPECIALITY_ID, speciality_id);
+		}
+
+		if (pageSize != null && pageNumber != null) {
+			int startRow = pageSize * (pageNumber - 1);
+			query.setFirstResult(startRow);
+			query.setMaxResults(pageSize);
+		}
+		List<AppointmentShort> appointments = new ArrayList<>();
+		try {
+			appointments = query.getResultList();
+			logger.info("Found {} appointments for filter", appointments.size());
+		} catch (NoResultException e) {
+			logger.info("No appointments found for filter");
+		}
+		return appointments;
+	}
+
+	@Override
+	public int getCountByFilter(Map params) {
+		logger.info("Getting count of appointments for filter {}", params.toString());
+		final StringBuilder queryString = new StringBuilder();
+
+		Long speciality_id = (Long) params.remove(Constants.PARAM_SPECIALITY_ID);
+		if (speciality_id != null) {
+			queryString.append(SqlQueries.COUNT_APPOINTMENTS_BY_SPECIALITY_AND_OTHERS);
+		} else {
+			queryString.append(SqlQueries.COUNT_APPOINTMENTS_BY_ALL_BUT_SPECIALITY);
+		}
+		Integer pageSize = (Integer) params.remove(Constants.PARAM_PAGE_SIZE);
+		Integer pageNumber = (Integer) params.remove(Constants.PARAM_PAGE_NUMBER);
+		String order = (String) params.remove(Constants.PARAM_ORDER_BY);
+		String beginning = (String) params.remove(Constants.PARAM_BEGINNING);
+		String end = (String) params.remove(Constants.PARAM_END);
+		;
+
+		queryString.append(GenericDaoImpl.getQueryParams(params, "", SqlQueries.WHERE));
+		if (beginning != null) {
+			queryString.append(" and starttime between '").append(beginning).append("' and '")
+			        .append(end).append("'");
+		}
+
+		Query query = em.createNativeQuery(queryString.toString());
+		if (speciality_id != null) {
+			query.setParameter(Constants.PARAM_SPECIALITY_ID, speciality_id);
+		}
+
+		BigInteger count = BigInteger.valueOf(0L);
+		try {
+			count = (BigInteger) query.getSingleResult();
+			logger.info("Found {} appointments for filter.", count);
+		} catch (NoResultException | NonUniqueResultException e) {
+			logger.info("Error, wrong number of rows found.");
+		}
+		return count.intValue();
 	}
 
 }

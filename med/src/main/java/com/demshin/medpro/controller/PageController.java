@@ -6,14 +6,17 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.web.authentication.logout.SecurityContextLogoutHandler;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.ModelAttribute;
@@ -29,9 +32,7 @@ import com.demshin.medpro.entities.Counters;
 import com.demshin.medpro.entities.District;
 import com.demshin.medpro.entities.Doctor;
 import com.demshin.medpro.entities.DoctorSimilar;
-import com.demshin.medpro.entities.Schedule;
 import com.demshin.medpro.entities.Speciality;
-import com.demshin.medpro.entities.User;
 import com.demshin.medpro.service.ClinicService;
 import com.demshin.medpro.service.CountersService;
 import com.demshin.medpro.service.DistrictService;
@@ -140,6 +141,17 @@ public class PageController {
 	public String showLogin(Locale locale, Model model) throws JsonProcessingException {
 		logger.info("Welcome to login! The client locale is {}.", locale);
 		return "login";
+	}
+
+	@RequestMapping(value = "/logout", method = RequestMethod.GET)
+	public String logoutPage(HttpServletRequest request, HttpServletResponse response) {
+		Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+		if (auth != null) {
+			new SecurityContextLogoutHandler().logout(request, response, auth);
+		}
+		return "redirect:/login?logout";// You can redirect wherever you want,
+		                                // but generally it's a good practice to
+		                                // show login screen again.
 	}
 
 	@RequestMapping(value = "/clinic_management/administration_panel", method = RequestMethod.GET)

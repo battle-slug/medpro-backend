@@ -191,7 +191,8 @@ public class DoctorServiceImpl implements DoctorService {
 	}
 	
 	@Override
-	public List<Doctor> getListForClinic(String clinic, String speciality, String kids, String home, int pageSize,
+	public Map<String, Object> getListForClinic(String clinic, String speciality, String kids,
+	        String home, int pageSize,
 			int pageNumber, String state, String order, String doctorprofile_id) {
 		Long speciality_id = null;
 		Long clinic_id = null;
@@ -219,18 +220,13 @@ public class DoctorServiceImpl implements DoctorService {
 		params.put(Constants.PARAM_PAGE_SIZE, Constants.PAGE_SIZE);
 		params.put(Constants.PARAM_STATE, state);
 		params.put(Constants.PARAM_ORDER_BY, order);
-		
-		return dao.getListByClinic(params);
-	}
-
-	@Override
-	public List<Doctor> getListByClinicAndSpeciality(Long clinic_id, Long speciality_id) {
-		if (clinic_id != null && speciality_id != null) {
-			return getListByClinicAndSpeciality(clinic_id.toString(), speciality_id.toString());
-		} else if (clinic_id != null) {
-			return getListByClinicAndSpeciality(clinic_id.toString(), null);
-		}
-		return new ArrayList<Doctor>();
+		Map<String, Object> results = new HashMap<>();
+		long counter = dao.countByClinic(new HashMap<String, Object>(params));
+		int maxPage = (int) Math.ceil((counter / (double) Constants.PAGE_SIZE));
+		results.put("maxPage", maxPage);
+		results.put("resultSet", dao.getListByClinic(params));
+		results.put("currentPage", pageNumber);
+		return results;
 	}
 
 	public List<DoctorName> getNamesByInput(String input) {

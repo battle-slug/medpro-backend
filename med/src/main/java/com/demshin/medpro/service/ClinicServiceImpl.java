@@ -1,6 +1,7 @@
 package com.demshin.medpro.service;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -18,6 +19,7 @@ import com.demshin.medpro.dto.ClinicUserDTO;
 import com.demshin.medpro.dto.Results;
 import com.demshin.medpro.dto.UserDTO;
 import com.demshin.medpro.entities.Clinic;
+import com.demshin.medpro.entities.ClinicSuperuser;
 import com.demshin.medpro.entities.SpecialityDescription;
 import com.demshin.medpro.entities.User;
 import com.demshin.medpro.exception.IllegalDataException;
@@ -150,6 +152,7 @@ public class ClinicServiceImpl implements ClinicService {
 		logger.info("Fetching user for clinic_id {}", clinic_id);
 		User user = userService.findByClinicId(clinic_id);
 		logger.info("Fetching clinic for clinic_id {}", clinic_id);
+
 		Clinic clinic = (Clinic) dao.find(clinic_id);
 		UserDTO tempUser = new UserDTO();
 		tempUser.setEmail(user.getEmail());
@@ -210,10 +213,13 @@ public class ClinicServiceImpl implements ClinicService {
 	}
 
 	@Override
-	public Clinic saveClinicUser(ClinicUserDTO dto) throws IllegalDataException {
+	public Clinic saveClinicUser(ClinicUserDTO dto, String username) throws IllegalDataException {
 		Clinic clinic = dto.getClinic();
 		UserDTO userDTO = dto.getUser();
 		User user = null;
+		User changedBy = (User) userService.loadUserByUsername(username);
+		clinic.setChangedBy(changedBy);
+		clinic.setChanged(new Date());
 		logger.info("Saving existing clinic with the id {}", clinic.getClinic_id());
 		List<String> errors = validateClinicFields(clinic);
 		if (userDTO == null) {
@@ -236,6 +242,14 @@ public class ClinicServiceImpl implements ClinicService {
 		 userService.update(user);
 		logger.info("Clinic and user updated, clinic id {}, user id {}", clinic.getClinic_id(), userDTO.getUser_id());
 		return clinic;
+	}
+
+	@Override
+	public List<ClinicSuperuser> getListForSuperuser(Long clinicId, Long specialityId, String state,
+	        String createdBy, boolean notActive, boolean editedProfile, boolean paidPackage,
+	        String orderBy, int pageNumber, String beginning, String end) {
+
+		return null;
 	}
 
 }

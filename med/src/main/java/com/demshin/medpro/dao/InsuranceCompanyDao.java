@@ -5,5 +5,6 @@ import java.util.List;
 import com.demshin.medpro.entities.InsuranceCompany;
 
 public interface InsuranceCompanyDao extends GenericDao {
-	public List<InsuranceCompany> getAll();
+	List<InsuranceCompany> getAll();
+	List<InsuranceCompany> getByClinicId(Long clinicId);
 }

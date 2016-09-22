@@ -18,4 +18,7 @@ public interface ScheduleService {
 
 	List<Schedule> getAllByDoctorProfileId(String doctorProfileId);
 
+	List<Day> getMonthScheduleClinicIdDoctorId(Long clinicId, Long doctorId,
+	        Integer monthNumber, Integer yearNumber);
+
 }

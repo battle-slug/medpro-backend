@@ -1,8 +1,6 @@
 package com.demshin.medpro.service;
 
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.Date;
 
 import javax.transaction.Transactional;
 
@@ -15,13 +13,8 @@ import org.springframework.stereotype.Service;
 
 import com.demshin.medpro.dao.UserDao;
 import com.demshin.medpro.dto.ClinicUserDTO;
-import com.demshin.medpro.entities.Clinic;
-import com.demshin.medpro.entities.State;
 import com.demshin.medpro.entities.User;
-import com.demshin.medpro.entities.UserProfile;
 import com.demshin.medpro.exception.IllegalDataException;
-import com.demshin.medpro.util.StateType;
-import com.demshin.medpro.util.UserProfileType;
 import com.demshin.medpro.validation.ValidationService;
 
 @Service
@@ -136,6 +129,13 @@ public class UserServiceImpl implements UserService {
 	@Override
 	public User update(User user) {
 		return (User) dao.update(user);
+	}
+
+	@Override
+	public void updateLastLoginTimeByName(String username) {
+		User user = loadUserByUsername(username);
+		user.setLastLogin(new Date());
+		update(user);
 	}
 
 }

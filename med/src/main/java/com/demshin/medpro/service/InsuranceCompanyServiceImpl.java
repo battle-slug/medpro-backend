@@ -29,4 +29,9 @@ public class InsuranceCompanyServiceImpl implements InsuranceCompanyService {
 		return (InsuranceCompany) dao.find(id);
 	}
 
+	@Override
+	public List<InsuranceCompany> getByClinicId(Long clinicId) {
+		return dao.getByClinicId(clinicId);
+	}
+
 }

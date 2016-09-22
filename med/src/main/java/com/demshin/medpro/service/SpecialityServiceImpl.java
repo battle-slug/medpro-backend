@@ -80,4 +80,9 @@ public class SpecialityServiceImpl implements SpecialityService {
 		return result;
 	}
 
+	@Override
+	public List<Long> getByDoctorId(Long doctorId) {
+		return dao.getByDoctorId(doctorId);
+	}
+
 }

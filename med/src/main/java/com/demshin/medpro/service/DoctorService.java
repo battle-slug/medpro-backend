@@ -1,6 +1,7 @@
 package com.demshin.medpro.service;
 
 import java.util.List;
+import java.util.Map;
 
 import com.demshin.medpro.dto.Results;
 import com.demshin.medpro.entities.Doctor;
@@ -22,10 +23,9 @@ public interface DoctorService {
 
 	List<Doctor> getAlike(Doctor doctor);
 
-	List<Doctor> getListForClinic(String clinic_id, String speciality_id, String kids, String home, int pageSize,
+	Map<String, Object> getListForClinic(String clinic_id, String speciality_id, String kids,
+	        String home, int pageSize,
 			int pageNumber, String state, String order, String doctorprofile_id);
-	
-	List<Doctor> getListByClinicAndSpeciality(Long clinic_id, Long speciality_id);
 	
 	List<DoctorName> getNamesByInput(String input);
 

@@ -1,18 +1,23 @@
 package com.demshin.medpro.service;
 
 import java.util.List;
+import java.util.Map;
 
 import com.demshin.medpro.entities.Appointment;
 import com.demshin.medpro.exception.IllegalDataException;
 
 public interface AppointmentService {
 
-
-	public List<Appointment> getByDoctorProfileMonth(String doctorProfileId, int monthNumber, int year);
+	public List<Appointment> getByDoctorProfileMonth(String doctorProfileId, int monthNumber,
+	        int year);
 
 	public Appointment create(Appointment appointment) throws IllegalDataException;
 
-	public List<Appointment> getByFilter(Long clinicId);
+	public Map<String, Object> getByFilter(Long clinicId, Long doctorProfileId, Long patientId,
+	        Long specialityId, String phone, String state, String orderBy,
+	        int pageNumber, String beginning, String end);
 
 	public Appointment get(Long id);
+
+	public void cancel(Long appointmentId, Long clinicId, String username);
 }

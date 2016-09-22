@@ -8,4 +8,6 @@ public interface InsuranceCompanyService {
 	List<InsuranceCompany> getAll();
 
 	InsuranceCompany get(Long id);
+
+	List<InsuranceCompany> getByClinicId(Long clinicId);
 }

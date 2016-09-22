@@ -33,11 +33,13 @@ import com.demshin.medpro.util.StateType;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 
-import ch.qos.logback.classic.Logger;
-
 @Entity
 @Table(name = "user")
 public class User implements UserDetails, CredentialsContainer {
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
 	@Id
 	@Column(name = "user_id")
 	@GeneratedValue(strategy = GenerationType.AUTO)
@@ -45,6 +47,9 @@ public class User implements UserDetails, CredentialsContainer {
 	@Column(name = "created", columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP", insertable = false, updatable = false)
 	@Temporal(TemporalType.TIMESTAMP)
 	private Date created;
+	@Column(name = "lastlogin", columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
+	@Temporal(TemporalType.TIMESTAMP)
+	private Date lastLogin;
 	@Column(name = "username", unique = true)
 	private String username;
 	@Column(name = "password")
@@ -72,6 +77,7 @@ public class User implements UserDetails, CredentialsContainer {
 	@OneToOne(fetch = FetchType.LAZY, cascade = CascadeType.MERGE)
 	@JoinColumn(name = "clinic_id")
 	private Clinic clinic;
+
 	@ManyToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
 	@JoinTable(name = "user_userprofile", joinColumns = { @JoinColumn(name = "user_id") }, inverseJoinColumns = {
 			@JoinColumn(name = "userprofile_id") })
@@ -265,5 +271,15 @@ public class User implements UserDetails, CredentialsContainer {
 	public void setNewPassword(String newPassword) {
 		this.newPassword = newPassword;
 	}
+
+	public Date getLastLogin() {
+		return lastLogin;
+	}
+
+	public void setLastLogin(Date lastLogin) {
+		this.lastLogin = lastLogin;
+	}
+
+
 
 }

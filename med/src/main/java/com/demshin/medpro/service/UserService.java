@@ -16,4 +16,6 @@ public interface UserService extends UserDetailsService {
 	void create(ClinicUserDTO clinReg) throws IllegalDataException;
 
 	User findByClinicId(Long clinic_id);
+
+	void updateLastLoginTimeByName(String username);
 }
