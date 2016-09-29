@@ -43,9 +43,10 @@ public class MySQLconfiguration {
 	public DataSource dataSource(){
 	    HikariConfig hikariConfig = new HikariConfig();
 	    hikariConfig.setDriverClassName("com.mysql.jdbc.Driver");
-	    hikariConfig.setJdbcUrl("jdbc:mysql://192.168.56.101:3306/test"); 
-	    hikariConfig.setUsername("medprouser");
-	    hikariConfig.setPassword("medprouser");
+		hikariConfig.setJdbcUrl(
+		        "jdbc:mysql://test-medpro-rds.ccbczfegnsj3.us-west-2.rds.amazonaws.com:3306/mpsdlktdp34");
+		hikariConfig.setUsername("p8v7r14fjsd");
+		hikariConfig.setPassword("j72vn25fsgjk=!fklq");
 	    hikariConfig.setMaximumPoolSize(5);
 	    hikariConfig.setMaxLifetime(30000);
 	    hikariConfig.setIdleTimeout(30000);

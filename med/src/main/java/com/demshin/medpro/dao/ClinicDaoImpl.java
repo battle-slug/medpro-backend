@@ -1,7 +1,9 @@
 package com.demshin.medpro.dao;
 
+import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -124,6 +126,66 @@ public class ClinicDaoImpl extends GenericDaoImpl<Clinic> implements ClinicDao {
 			logger.warn("ClinicSuperuser with passed parameters not found");
 		}
 		return clinics;
+	}
+
+	@Override
+	public long countForSuperuser(HashMap<String, Object> params) {
+		logger.info("Counting Clinic Superuser");
+
+		List<ClinicSuperuser> clinics = new ArrayList<>();
+		final StringBuilder queryString = new StringBuilder();
+		queryString.append(SqlQueries.COUNT_CLINICS_FOR_SUPERUSER_MAIN_1);
+
+		String state = (String) params.remove(Constants.PARAM_STATE);
+
+		if (state == null || state.equals(Constants.ALL)) {
+			queryString.append(SqlQueries.CLINICS_FOR_SUPERUSER_STATE_NO_CONDITION_2);
+		} else {
+			queryString.append(SqlQueries.CLINICS_FOR_SUPERUSER_STATE_CONDITION_EQUALS_2);
+		}
+		Long speciality_id = (Long) params.remove(Constants.PARAM_SPECIALITY_ID);
+
+		if (speciality_id != null) {
+			queryString.append(SqlQueries.CLINICS_FOR_SUPERUSER_SPECIALITY_CONDITION_3);
+		}
+		Integer pageSize = (Integer) params.remove(Constants.PARAM_PAGE_SIZE);
+		Integer pageNumber = (Integer) params.remove(Constants.PARAM_PAGE_NUMBER);
+		String order = (String) params.remove(Constants.PARAM_ORDER_BY);
+		Date endDate = (Date) params.remove(Constants.PARAM_END);
+		Date beginningDate = (Date) params.remove(Constants.PARAM_BEGINNING);
+
+		queryString.append(getQueryParams(params, SqlQueries.ALIAS_CSP, SqlQueries.WHERE));
+
+		if (beginningDate != null) {
+			queryString.append(" and created > :beginning ");
+		}
+		if (endDate != null) {
+			queryString.append(" and created < :end ");
+		}
+
+		Query query = em.createNativeQuery(queryString.toString(), ClinicSuperuser.class);
+		if (speciality_id != null) {
+			query.setParameter(Constants.PARAM_SPECIALITY_ID, speciality_id);
+		}
+		if (state == null || state.equals(Constants.ALL)) {
+			query.setParameter(Constants.PARAM_STATE, StateType.DELETED.getName());
+		} else {
+			query.setParameter(Constants.PARAM_STATE, state);
+		}
+		if (beginningDate != null) {
+			query.setParameter(Constants.PARAM_END, beginningDate);
+		}
+		if (endDate != null) {
+			query.setParameter(Constants.PARAM_BEGINNING, endDate);
+		}
+		BigInteger count = null;
+		try {
+			count = (BigInteger) query.getSingleResult();
+			logger.info("Found {} ClinicSuperuser returning", count.toString());
+		} catch (NoResultException e) {
+			logger.warn("ClinicSuperuser with passed parameters not found");
+		}
+		return count.longValue();
 	}
 
 }

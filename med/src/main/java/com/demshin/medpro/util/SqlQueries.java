@@ -42,5 +42,6 @@ public class SqlQueries {
 	public static final String CLINICS_FOR_SUPERUSER_STATE_NO_CONDITION_2 = " = :state ) as csp";
 	public static final String CLINICS_FOR_SUPERUSER_SPECIALITY_CONDITION_3 = " join (select clinic_id clinic_id1 from clinic_speciality where speciality_id=:speciality_id) as dsp on csp.clinic_id = dsp.clinic_id1 ";
 	public static final String ALIAS_CSP = "csp.";
+	public static final String COUNT_CLINICS_FOR_SUPERUSER_MAIN_1 = "select count(*) (CURRENT_DATE - INTERVAL 10 DAY) > lastlogin as inactivefor10days, (changedbyuser = user.username) as editedProfile, user.username clinicsuser,  state.TYPE from (select selectcreatedby.*, user.username changedbyuser from (select clinic.*, user.username createdbyuser from clinic join user on clinic.createdby=user.`user_id`) as selectcreatedby join user on selectcreatedby.changedby=user.user_id) as selectchangedby join user on selectchangedby.clinic_id=user.clinic_id join clinic_state on selectchangedby.clinic_id=clinic_state.state_id join state on clinic_state.state_id = state.state_id where state.TYPE ";
 
 }

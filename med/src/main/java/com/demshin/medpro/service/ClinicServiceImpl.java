@@ -19,7 +19,6 @@ import com.demshin.medpro.dto.ClinicUserDTO;
 import com.demshin.medpro.dto.Results;
 import com.demshin.medpro.dto.UserDTO;
 import com.demshin.medpro.entities.Clinic;
-import com.demshin.medpro.entities.ClinicSuperuser;
 import com.demshin.medpro.entities.SpecialityDescription;
 import com.demshin.medpro.entities.User;
 import com.demshin.medpro.exception.IllegalDataException;
@@ -245,11 +244,45 @@ public class ClinicServiceImpl implements ClinicService {
 	}
 
 	@Override
-	public List<ClinicSuperuser> getListForSuperuser(Long clinicId, Long specialityId, String state,
-	        String createdBy, boolean notActive, boolean editedProfile, boolean paidPackage,
+	public Map<String, Object> getListForSuperuser(Long clinicId, Long specialityId, String state,
+	        String createdBy, String notActive, String editedProfile, String paidPackage,
 	        String orderBy, int pageNumber, String beginning, String end) {
 
-		return null;
+		Map params = new HashMap<String, Object>();
+
+		if (specialityId > 0) {
+			params.put(Constants.PARAM_SPECIALITY_ID, specialityId);
+		}
+		if (clinicId > 0) {
+			params.put(Constants.PARAM_CLINIC_ID, clinicId);
+		}
+		if (!beginning.equals(Constants.ALL) && !end.equals(Constants.ALL)) {
+			params.put(Constants.PARAM_BEGINNING, beginning);
+			params.put(Constants.PARAM_END, end);
+		}
+		if (!createdBy.equals(Constants.ALL)) {
+			params.put(Constants.PARAM_CREATED_BY_USER, createdBy);
+		}
+		if (!notActive.equals(Constants.ALL)) {
+			params.put(Constants.PARAM_INACTIVE_FOR_10_DAYS, notActive);
+		}
+		if (!editedProfile.equals(Constants.ALL)) {
+			params.put(Constants.PARAM_EDITED_PROFILE, createdBy);
+		}
+		if (!paidPackage.equals(Constants.ALL)) {
+			params.put(Constants.PARAM_PAID_ACCOUNT, paidPackage);
+		}
+		params.put(Constants.PARAM_PAGE_NUMBER, pageNumber);
+		params.put(Constants.PARAM_PAGE_SIZE, Constants.PAGE_SIZE);
+		params.put(Constants.PARAM_STATE, state);
+		params.put(Constants.PARAM_ORDER_BY, orderBy);
+		Map<String, Object> results = new HashMap<>();
+		long counter = dao.countForSuperuser(new HashMap<String, Object>(params));
+		int maxPage = (int) Math.ceil((counter / (double) Constants.PAGE_SIZE));
+		results.put("maxPage", maxPage);
+		results.put("resultSet", dao.getListForSuperuser(params));
+		results.put("currentPage", pageNumber);
+		return results;
 	}
 
 }
