@@ -1,0 +1,145 @@
+package com.demshin.medpro.controller;
+
+import java.util.Arrays;
+import java.util.Map;
+
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
+
+import com.demshin.medpro.dto.ClinicUserDTO;
+import com.demshin.medpro.entities.User;
+import com.demshin.medpro.exception.IllegalDataException;
+import com.demshin.medpro.service.AppointmentService;
+import com.demshin.medpro.service.ClinicService;
+import com.demshin.medpro.service.DoctorProfileService;
+import com.demshin.medpro.service.DoctorService;
+import com.demshin.medpro.service.PatientService;
+import com.demshin.medpro.service.ScheduleService;
+import com.demshin.medpro.service.SpecialityService;
+
+/**
+ * Handles requests for the application home page.
+ */
+
+@Controller
+public class SuperuserRestController {
+
+	private static final Logger logger = LoggerFactory.getLogger(SuperuserRestController.class);
+
+	/**
+	 * Simply selects the home view to render by returning its name.
+	 */
+
+	@Autowired
+	DoctorService docService;
+
+	@Autowired
+	DoctorProfileService doctorProfileService;
+
+	@Autowired
+	SpecialityService specService;
+
+	@Autowired
+	ScheduleService scheduleService;
+
+	@Autowired
+	ClinicService clinicService;
+
+	@Autowired
+	AppointmentService appointmentService;
+
+	@Autowired
+	PatientService patientService;
+
+	@ResponseBody
+	@RequestMapping(value = "/api/getClinic", method = RequestMethod.GET, produces = {
+	        "application/json" })
+	public ResponseEntity getMyInfo(HttpServletRequest request, HttpServletResponse response) {
+		Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+		if (principal instanceof UserDetails) {
+			String username = ((UserDetails) principal).getUsername();
+			Long clinic_id = ((User) principal).getClinic_id();
+			logger.info("Clinic id {} info details by logged in user {}", clinic_id, username);
+			ClinicUserDTO clinic = clinicService.getClinicUser(clinic_id);
+			logger.info("Returning clinic id {} info details by logged in user {}", clinic_id,
+			        username);
+			return new ResponseEntity<>(clinic, HttpStatus.OK);
+		} else {
+			logger.warn("Principal is anonimous, not autorized");
+			return new ResponseEntity<>(HttpStatus.FORBIDDEN);
+		}
+	}
+
+	@ResponseBody
+	@RequestMapping(value = "/api/saveClinic", method = RequestMethod.POST, consumes = {
+	        "application/json" }, produces = { "application/json" })
+	public ResponseEntity saveClinicUser(HttpServletRequest request, HttpServletResponse response,
+	        @RequestBody ClinicUserDTO clinicUserDTO) {
+		Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+		if (principal instanceof UserDetails) {
+			String username = ((UserDetails) principal).getUsername();
+			logger.info("Clinic saving requested by logged in user {}", username);
+			try {
+				clinicService.saveClinicUser(clinicUserDTO, username);
+			} catch (IllegalDataException e) {
+				logger.info("Unable to save Clinic by logged in user {}", username);
+				return new ResponseEntity<>(e.getCauses(), HttpStatus.UNPROCESSABLE_ENTITY);
+			}
+			logger.info("Successfully saved Clinic by logged in user {}", username);
+			return new ResponseEntity<>(Arrays.asList("Saved successfully"), HttpStatus.OK);
+		} else {
+			logger.warn("Principal is anonimous, not autorized");
+			return new ResponseEntity<>(HttpStatus.FORBIDDEN);
+		}
+	}
+
+	@ResponseBody
+	@RequestMapping(value = "/api/superuser/clinics", method = RequestMethod.GET, produces = {
+	        "application/json" })
+	public ResponseEntity getClinics(HttpServletRequest request,
+	        HttpServletResponse response,
+	        @RequestParam(value = "clinicId", defaultValue = "-1") String clinicId,
+	        @RequestParam(value = "specialityId", defaultValue = "-1") String specialityId,
+	        @RequestParam(value = "page", defaultValue = "1") int page,
+	        @RequestParam(value = "state", defaultValue = "all") String state,
+	        @RequestParam(value = "inactive", defaultValue = "all") String inactiveForLast10Days,
+	        @RequestParam(value = "editedProfile", defaultValue = "all") String editedProfile,
+	        @RequestParam(value = "createdBy", defaultValue = "all") String createdBy,
+	        @RequestParam(value = "paidAccount", defaultValue = "all") String paidAccount,
+	        @RequestParam(value = "orderBy", defaultValue = "commercial_name") String orderBy,
+	        @RequestParam(value = "beginning", defaultValue = "all") String beginning,
+	        @RequestParam(value = "end", defaultValue = "all") String end) {
+		Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+		if (principal instanceof UserDetails) {
+			UserDetails principalUserDetails = (UserDetails) principal;
+			String username = principalUserDetails.getUsername();
+			logger.info(
+			        "List of clinics requested by superuser panel with logged in user "
+			    + "{}", username);
+			Map<String, Object> clinics = clinicService.getListForSuperuser(
+			        Long.parseLong(clinicId), Long.parseLong(specialityId),
+			        state, createdBy, inactiveForLast10Days, editedProfile, paidAccount, orderBy,
+			        page, beginning, end);
+			logger.info("Returning clinics list requested by logged in user {}", username);
+			return new ResponseEntity<>(clinics, HttpStatus.OK);
+		} else {
+			logger.info("Principal is anonimous or not authorized");
+			return new ResponseEntity<>(HttpStatus.FORBIDDEN);
+		}
+	}
+
+}
