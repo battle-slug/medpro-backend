@@ -58,16 +58,22 @@ public class CustomAuthenticationHandler implements AuthenticationSuccessHandler
 	 */
 	protected String determineTargetUrl(Authentication authentication) {
 		boolean isClinic = false;
+		boolean isAdmin = false;
 		Collection<? extends GrantedAuthority> authorities = authentication.getAuthorities();
 		for (GrantedAuthority grantedAuthority : authorities) {
 			if (grantedAuthority.getAuthority().equals("ROLE_CLINIC")) {
 				isClinic = true;
+				break;
+			} else if (grantedAuthority.getAuthority().equals("ROLE_ADMIN")) {
+				isAdmin = true;
 				break;
 			}
 		}
 
 		if (isClinic) {
 			return "/clinic_administration/";
+		} else if (isAdmin) {
+			return "/superuser_administration/";
 		} else {
 			throw new IllegalStateException();
 		}

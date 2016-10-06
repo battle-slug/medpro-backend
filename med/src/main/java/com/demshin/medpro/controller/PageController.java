@@ -108,6 +108,32 @@ public class PageController {
 		}
 	}
 
+	@RequestMapping(value = "/superuser_administration/*", method = RequestMethod.GET)
+	public String showSuperUserAdmin(Locale locale, Model model) throws JsonProcessingException {
+		Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+		if (principal instanceof UserDetails) {
+			Collection<? extends GrantedAuthority> authorities = ((UserDetails) principal)
+			        .getAuthorities();
+			boolean isAdmin = false;
+			for (GrantedAuthority grantedAuthority : authorities) {
+				if (grantedAuthority.getAuthority().equals("ROLE_ADMIN")) {
+					isAdmin = true;
+					break;
+				}
+			}
+			if (isAdmin) {
+				logger.info("Welcome to superuser admin panel!");
+				return "superuser_panel";
+			} else {
+				logger.info("Not authorized to access superuser admin page!");
+				return "redirect:/login";
+			}
+		} else {
+			logger.warn("Principal is anonimous, not autorized to access superuser admin page");
+			return "redirect:/login";
+		}
+	}
+
 	@RequestMapping(value = "/", method = RequestMethod.GET)
 	public String showIndex(Locale locale, Model model) throws JsonProcessingException {
 		logger.info("Welcome home! The client locale is {}.", locale);
@@ -152,12 +178,6 @@ public class PageController {
 		return "redirect:/login?logout";// You can redirect wherever you want,
 		                                // but generally it's a good practice to
 		                                // show login screen again.
-	}
-
-	@RequestMapping(value = "/clinic_management/administration_panel", method = RequestMethod.GET)
-	public String showAdminPanel(Locale locale, Model model) throws JsonProcessingException {
-		logger.info("Welcome to admin_panel! The client locale is {}.", locale);
-		return "admin_panel";
 	}
 
 	@RequestMapping(value = "/schedule/{doctor_id}", method = RequestMethod.GET)
