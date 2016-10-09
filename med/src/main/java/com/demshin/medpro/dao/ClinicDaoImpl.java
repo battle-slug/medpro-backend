@@ -132,7 +132,6 @@ public class ClinicDaoImpl extends GenericDaoImpl<Clinic> implements ClinicDao {
 	public long countForSuperuser(HashMap<String, Object> params) {
 		logger.info("Counting Clinic Superuser");
 
-		List<ClinicSuperuser> clinics = new ArrayList<>();
 		final StringBuilder queryString = new StringBuilder();
 		queryString.append(SqlQueries.COUNT_CLINICS_FOR_SUPERUSER_MAIN_1);
 
@@ -163,7 +162,7 @@ public class ClinicDaoImpl extends GenericDaoImpl<Clinic> implements ClinicDao {
 			queryString.append(" and created < :end ");
 		}
 
-		Query query = em.createNativeQuery(queryString.toString(), ClinicSuperuser.class);
+		Query query = em.createNativeQuery(queryString.toString());
 		if (speciality_id != null) {
 			query.setParameter(Constants.PARAM_SPECIALITY_ID, speciality_id);
 		}

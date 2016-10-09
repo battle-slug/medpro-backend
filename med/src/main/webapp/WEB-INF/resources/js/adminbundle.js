@@ -216,7 +216,7 @@
 	    optionsIns: [{ "value": '1', "label": "Insurance1111" }, { "value": '2', "label": "Insurance 222" }], appointmentsFilter: {
 	        phone: '', patientFoundName: ''
 	    }, appointments: {
-	        "maxPage": 12, currentPage: 4, queryParams: {}, "resultSet": [{
+	        "maxPage": 2, currentPage: 1, queryParams: {}, "resultSet": [{
 	            "id": 9, "startTime": 1469448000000, "doctorName": "1 Pereira", "doctorProfileId": 8,
 	            "patientName": "Aleksandr", "patientPhone": "1111111111",
 	            "patientEmail": "demchine@gmail.com", "state": "ACTIVE"
@@ -44392,12 +44392,12 @@
 	            pages.push(new page(1, "page-nav__item page-nav__item--active", 1, true));
 	        }
 
-	        for (var i = currentPage - 2; i < currentPage + 3; i++) {
-	            if (i > 1 && i <= maxPage - 1 && i != currentPage) {
+	        for (var i = currentPage - 2; i < currentPage + 3 && i < maxPage; i++) {
+	            if (i > 1 && i < maxPage && i != currentPage) {
 	                pages.push(new page(i, "page-nav__item", i, false, {
 	                    to: pathname, query: formQuery(queryParams, i)
 	                }));
-	            } else if (i == currentPage) {
+	            } else if (i > 1 && i == currentPage) {
 	                pages.push(new page(i, "page-nav__item page-nav__item--active", i, true));
 	            }
 	        }
@@ -44407,7 +44407,7 @@
 	                pages.push(new page('...', "page-nav__item page-nav__item--skip", '...next', true));
 	            }
 	            pages.push(new page(maxPage, "page-nav__item", maxPage, false, {
-	                to: pathname, query: formQuery(queryParams, i)
+	                to: pathname, query: formQuery(queryParams, maxPage)
 	            }));
 	            pages.push(new page('Página seguiente', "page-nav__switch-page page-nav__switch-page--next", currentPage + 1, false, {
 	                to: pathname, query: formQuery(queryParams, currentPage + 1)

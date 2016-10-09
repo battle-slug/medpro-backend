@@ -1,28 +1,50 @@
 package com.demshin.medpro.entities;
 
+import java.io.Serializable;
 import java.util.Date;
 
-public class ClinicSuperuser {
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.Id;
+import javax.persistence.Table;
+import javax.persistence.Temporal;
+import javax.persistence.TemporalType;
+
+@Entity
+@Table(name = "superuserclinic")
+public class ClinicSuperuser implements Serializable {
 
 	private static final long serialVersionUID = 1L;
-
+	@Id
+	@Column(name = "clinic_id")
 	private Long clinic_id;
-
+	@Column(name = "commercial_name")
 	private String commercial_name;
-
+	@Column(name = "created")
+	@Temporal(TemporalType.TIMESTAMP)
 	private Date created;
-
+	@Column(name = "createdbyuser")
 	private String createdBy;
-
+	@Column(name = "changed")
+	@Temporal(TemporalType.TIMESTAMP)
 	private Date changed;
-
-	private User changedBy;
-
-	private String accountType;
-
+	@Column(name = "changedbyuser")
+	private String changedBy;
+	@Column(name = "clinicsuser")
+	private String clinicsUser;
+	@Column(name = "accounttype_id")
+	private long accountTypeId;
+	@Column(name = "regions")
 	private String regions;
-
+	@Column(name = "state")
 	private String state;
+	@Column(name = "lastlogin")
+	@Temporal(TemporalType.TIMESTAMP)
+	private Date lastLogin;
+	@Column(name = "editedProfile")
+	private Boolean editedProfile;
+	@Column(name = "inactivefor10days")
+	private Boolean inactivefor10days;
 
 	public Long getClinic_id() {
 		return clinic_id;
@@ -64,20 +86,12 @@ public class ClinicSuperuser {
 		this.changed = changed;
 	}
 
-	public User getChangedBy() {
-		return changedBy;
+	public long getAccountTypeId() {
+		return accountTypeId;
 	}
 
-	public void setChangedBy(User changedBy) {
-		this.changedBy = changedBy;
-	}
-
-	public String getAccountType() {
-		return accountType;
-	}
-
-	public void setAccountType(String accountType) {
-		this.accountType = accountType;
+	public void setAccountTypeId(long accountTypeId) {
+		this.accountTypeId = accountTypeId;
 	}
 
 	public String getRegions() {
@@ -101,5 +115,45 @@ public class ClinicSuperuser {
 	}
 
 	public ClinicSuperuser() {
+	}
+
+	public String getChangedBy() {
+		return changedBy;
+	}
+
+	public void setChangedBy(String changedBy) {
+		this.changedBy = changedBy;
+	}
+
+	public Date getLastLogin() {
+		return lastLogin;
+	}
+
+	public void setLastLogin(Date lastLogin) {
+		this.lastLogin = lastLogin;
+	}
+
+	public Boolean getEditedProfile() {
+		return editedProfile;
+	}
+
+	public void setEditedProfile(Boolean editedProfile) {
+		this.editedProfile = editedProfile;
+	}
+
+	public Boolean getInactivefor10days() {
+		return inactivefor10days;
+	}
+
+	public void setInactivefor10days(Boolean inactivefor10days) {
+		this.inactivefor10days = inactivefor10days;
+	}
+
+	public String getClinicsUser() {
+		return clinicsUser;
+	}
+
+	public void setClinicsUser(String clinicsUser) {
+		this.clinicsUser = clinicsUser;
 	}
 }
