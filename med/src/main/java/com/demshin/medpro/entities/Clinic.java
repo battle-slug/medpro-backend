@@ -130,7 +130,7 @@ public class Clinic implements Serializable {
 	@ManyToMany(fetch = FetchType.LAZY)
 	private Set<Doctor> doctors;
 
-	@ManyToOne(fetch = FetchType.LAZY)
+	@ManyToOne(fetch = FetchType.EAGER)
 	@JoinColumn(name = "accounttype_id")
 	private AccountType accountType;
 

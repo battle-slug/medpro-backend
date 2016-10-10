@@ -1,6 +1,7 @@
 package com.demshin.medpro.controller;
 
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.Map;
 
 import javax.servlet.http.HttpServletRequest;
@@ -11,6 +12,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Controller;
@@ -21,7 +23,6 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 import com.demshin.medpro.dto.ClinicUserDTO;
-import com.demshin.medpro.entities.User;
 import com.demshin.medpro.exception.IllegalDataException;
 import com.demshin.medpro.service.AppointmentService;
 import com.demshin.medpro.service.ClinicService;
@@ -68,16 +69,32 @@ public class SuperuserRestController {
 	@ResponseBody
 	@RequestMapping(value = "/api/getClinic", method = RequestMethod.GET, produces = {
 	        "application/json" })
-	public ResponseEntity getMyInfo(HttpServletRequest request, HttpServletResponse response) {
+	public ResponseEntity getClinicInfo(
+	        @RequestParam(value = "id", defaultValue = "-1") String clinicId,
+	        HttpServletRequest request, HttpServletResponse response) {
 		Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
 		if (principal instanceof UserDetails) {
-			String username = ((UserDetails) principal).getUsername();
-			Long clinic_id = ((User) principal).getClinic_id();
-			logger.info("Clinic id {} info details by logged in user {}", clinic_id, username);
-			ClinicUserDTO clinic = clinicService.getClinicUser(clinic_id);
-			logger.info("Returning clinic id {} info details by logged in user {}", clinic_id,
+			UserDetails userDetails = (UserDetails) principal;
+			String username = userDetails.getUsername();
+			logger.info("Clinic id {} info details requested by logged in user {}", clinicId,
 			        username);
-			return new ResponseEntity<>(clinic, HttpStatus.OK);
+			boolean isAdmin = false;
+			Collection<? extends GrantedAuthority> authorities = userDetails.getAuthorities();
+			for (GrantedAuthority grantedAuthority : authorities) {
+				if (grantedAuthority.getAuthority().equals("ROLE_ADMIN")) {
+					isAdmin = true;
+					break;
+				}
+			}
+			if (isAdmin) {
+				ClinicUserDTO clinic = clinicService.getClinicUser(Long.parseLong(clinicId));
+				logger.info("Returning clinic id {} info details by logged in user {}", clinicId,
+				        username);
+				return new ResponseEntity<>(clinic, HttpStatus.OK);
+			} else {
+				logger.info("User {} is not authorized to alter this clinic", username);
+				return new ResponseEntity<>(HttpStatus.FORBIDDEN);
+			}
 		} else {
 			logger.warn("Principal is anonimous, not autorized");
 			return new ResponseEntity<>(HttpStatus.FORBIDDEN);
@@ -91,6 +108,8 @@ public class SuperuserRestController {
 	        @RequestBody ClinicUserDTO clinicUserDTO) {
 		Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
 		if (principal instanceof UserDetails) {
+			UserDetails userDetails = (UserDetails) principal;
+
 			String username = ((UserDetails) principal).getUsername();
 			logger.info("Clinic saving requested by logged in user {}", username);
 			try {

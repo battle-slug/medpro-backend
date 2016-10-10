@@ -69,51 +69,34 @@
 	window.onload = init;
 
 	var initialState = {
-	    clinics: {
-	        'totalFound': 12,
-	        'currentPage': 4,
-	        'maxPage': 12,
-	        'queryParams': {},
-	        'resultSet': [{
-	            'clinic_id': 100,
-	            'commercial_name': 'Completely new very very long name',
-	            'image': 'sony',
-	            'region': {
-	                'region_id': 5,
-	                'regName': 'Braga'
-	            },
-	            'nif': '1234567890',
-	            'phone': '+79265554433',
-	            'numberOfDoctors': 3,
-	            'state': {
-	                'state_id': 1,
-	                'type': 'ACTIVE'
-	            },
-	            'package': null,
-	            'created': '05/11/2011',
-	            'createdUser': null,
-	            'lastLogin': '05/11/2011',
-	            'lastEdited': '05/11/2011',
-	            'lastEditedUser': 'Tiago'
-	        }, {
-	            'clinic_id': 101,
-	            'commercial_name': 'This is Sparta!!!',
-	            'image': 'sony',
-	            'region': {
-	                'region_id': 5,
-	                'regName': 'Braga'
-	            },
-	            'nif': '0987654321',
-	            'phone': '+79265552211',
-	            'numberOfDoctors': 3,
-	            'state': {
+	    insuranceCompaniesOptions: [{ "value": '1', "label": "Insurance1111" }, { "value": '2', "label": "Insurance 222" }],
+	    specialitiesOptions: [{ "value": 1, "label": "Anatomia Patológica" }, { "value": 2, "label": "Anestesiologia" }, {
+	        "value": 3, "label": "Angiologia e Cirurgia Vascular"
+	    }, { "value": 4, "label": "Cardiologia" }, { "value": 5, "label": "Cardiologia Pediátrica" }, {
+	        "value": 6, "label": "Cirurgia Cardiotorácica"
+	    }, { "value": 7, "label": "Cirurgia Geral" }, { "value": 8, "label": "Cirurgia Maxilo-Facial" }, {
+	        "value": 9, "label": "Cirurgia Pediátrica"
+	    }, { "value": 10, "label": "Cirurgia Plástica Reconstrutiva e Estética" }, {
+	        "value": 11, "label": "Dermato-Venereologia"
+	    }, { "value": 12, "label": "Doenças Infecciosas" }, { "value": 13, "label": "Endocrinologia" }, {
+	        "value": 14, "label": "Nutrição"
+	    }, { "value": 15, "label": "Estomatologia" }, { "value": 16, "label": "Gastrenterologia" }],
+	    regionsOptions: [], accountTypesOptions: [], clinics: {
+	        'totalFound': 12, 'currentPage': 4, 'maxPage': 12, 'queryParams': {}, 'resultSet': [{
+	            'clinic_id': 100, 'commercial_name': 'Completely new very very long name',
+	            'image': 'sony', 'region': {
+	                'region_id': 5, 'regName': 'Braga'
+	            }, 'nif': '1234567890', 'phone': '+79265554433', 'numberOfDoctors': 3, 'state': {
 	                'state_id': 1, 'type': 'ACTIVE'
-	            }, 'package': null,
-	            'created': '05/11/2011',
-	            'createdUser': null,
-	            'lastLogin': '05/11/2011',
-	            'lastEdited': '05/11/2011',
-	            'lastEditedUser': 'Tiago'
+	            }, 'package': null, 'created': '05/11/2011', 'createdUser': null,
+	            'lastLogin': '05/11/2011', 'lastEdited': '05/11/2011', 'lastEditedUser': 'Tiago'
+	        }, {
+	            'clinic_id': 101, 'commercial_name': 'This is Sparta!!!', 'image': 'sony', 'region': {
+	                'region_id': 5, 'regName': 'Braga'
+	            }, 'nif': '0987654321', 'phone': '+79265552211', 'numberOfDoctors': 3, 'state': {
+	                'state_id': 1, 'type': 'ACTIVE'
+	            }, 'package': null, 'created': '05/11/2011', 'createdUser': null,
+	            'lastLogin': '05/11/2011', 'lastEdited': '05/11/2011', 'lastEditedUser': 'Tiago'
 	        }, {
 	            'clinic_id': 102, 'commercial_name': 'Another clinic', 'image': 'sony', 'region': {
 	                'region_id': 5, 'regName': 'Braga'
@@ -130,7 +113,109 @@
 	            'lastLogin': '05/11/2011', 'lastEdited': '05/11/2011', 'lastEditedUser': 'Tiago'
 	        }]
 	    }
+
 	};
+
+	function loadSpecialities(callback1, callback2) {
+
+	    function option(value, label, color) {
+	        this.value = value;
+	        this.label = label;
+	        this.color = color;
+	    }
+
+	    $.ajax({
+	        url: "/api/specialities", dataType: 'json', cache: false, success: function (data) {
+	            var options = [];
+	            for (var i = 0; i < data.length; i++) {
+	                options.push(new option(data[i].speciality_id, data[i].specName));
+	            }
+	            ;
+	            callback1(callback2(options));
+	        }.bind(this), error: function (xhr, status, err) {
+	            console.error(this.props.url, status, err.toString());
+	        }.bind(this)
+	    });
+	}
+
+	function loadInsuranceCompanies(callback1, callback2) {
+
+	    function option(value, label, color) {
+	        this.value = value;
+	        this.label = label;
+	        this.color = color;
+	    }
+
+	    $.ajax({
+	        url: "/api/inscompanies", dataType: 'json', headers: {
+	            'Accept': 'application/json', 'Content-Type': 'application/json'
+	        }, type: 'GET', cache: false, success: function (data) {
+	            var options = [];
+	            for (var i = 0; i < data.length; i++) {
+	                options.push(new option(data[i].id, data[i].name));
+	            }
+	            ;
+	            callback1(callback2(options));
+	        }.bind(this), error: function (xhr, status, err) {
+	            console.error(xhr, status, err);
+	        }.bind(this)
+	    });
+	}
+
+	function loadRegionsFromServer(callback1, callback2) {
+
+	    function option(value, label, color) {
+	        this.value = value;
+	        this.label = label;
+	        this.color = color;
+	    }
+
+	    $.ajax({
+	        url: "/api/regions/", dataType: 'json', cache: false, success: function (data) {
+	            var options = [];
+	            for (var i = 0; i < data.length; i++) {
+	                var opt = new option(data[i].district_id + data[i].distName, data[i].distName + ":");
+	                opt.disabled = true;
+	                options.push(opt);
+	                var regs = data[i].regions;
+	                for (var j = 0; j < regs.length; j++) {
+	                    var opt = new option(regs[j].region_id, "-" + regs[j].regName);
+
+	                    options.push(opt);
+	                }
+	                ;
+	            }
+	            ;
+	            callback1(callback2(options));
+	        }.bind(this), error: function (xhr, status, err) {
+	            console.error(this.props.url, status, err.toString());
+	        }.bind(this)
+	    });
+	}
+
+	function loadAccountTypesFromServer(callback1, callback2) {
+
+	    function option(value, label, color) {
+	        this.value = value;
+	        this.label = label;
+	        this.color = color;
+	    }
+
+	    $.ajax({
+	        url: "/api/accountTypes", dataType: 'json', headers: {
+	            'Accept': 'application/json', 'Content-Type': 'application/json'
+	        }, type: 'GET', cache: false, success: function (data) {
+	            var options = [];
+	            for (var i = 0; i < data.length; i++) {
+	                options.push(new option(data[i].id, data[i].name + ', price: ' + data[i].price));
+	            }
+	            ;
+	            callback1(callback2(options));
+	        }.bind(this), error: function (xhr, status, err) {
+	            console.error(xhr, status, err);
+	        }.bind(this)
+	    });
+	}
 
 	var store = createStore(_reducers.setTabReducer, initialState);
 
@@ -142,10 +227,11 @@
 	    document.getElementById('success-alert-closeButton').addEventListener('click', _utils.hideMessage.bind(null, 'success'));
 	    document.getElementById('confirm-alert-closeButton').addEventListener('click', _utils.hideMessage.bind(null, 'confirm'));
 
-	    (0, _utils.loadDataFromServer)('/api/inscompanies', store.dispatch, _actions.setOptionsInsuranceCompanies);
-	    (0, _utils.loadDataFromServer)('/api/specialities', store.dispatch, _actions.setSpecialities);
-	    (0, _utils.loadDataFromServer)('/api/regions/', store.dispatch, _actions.setOptionsRegions);
-	    (0, _utils.loadDataFromServer)('/api/superuser/clinics', store.dispatch, _actions.setClinicsList);
+	    loadInsuranceCompanies(store.dispatch, _actions.setOptionsInsuranceCompanies);
+	    loadSpecialities(store.dispatch, _actions.setSpecialities);
+	    loadRegionsFromServer(store.dispatch, _actions.setOptionsRegions);
+	    loadAccountTypesFromServer(store.dispatch, _actions.setOptionsAccountTypes);
+	    (0, _utils.loadDataFromServerAndPutToStore)('/api/superuser/clinics', store.dispatch, _actions.setClinicsList);
 	}
 
 	ReactDOM.render(React.createElement(
@@ -10023,7 +10109,7 @@
 
 	        case 'OPTIONS_SPECIALITIES':
 	            return _extends({}, state, {
-	                optionsSpecialities: action.data
+	                specialitiesOptions: action.data
 	            });
 
 	        case 'CLINIC_INFO':
@@ -10043,17 +10129,22 @@
 
 	        case 'OPTIONS_INSURANCE_COMPANIES':
 	            return _extends({}, state, {
-	                optionsInsuranceCompanies: action.data
+	                insuranceCompaniesOptions: action.data
 	            });
 
 	        case 'OPTIONS_REGIONS':
 	            return _extends({}, state, {
-	                optionsRegions: action.data
+	                regionsOptions: action.data
 	            });
 
 	        case 'CLINICS':
 	            return _extends({}, state, {
 	                clinics: action.data
+	            });
+
+	        case 'OPTIONS_ACCOUNT_TYPES':
+	            return _extends({}, state, {
+	                accountTypesOptions: action.data
 	            });
 
 	        default:
@@ -10077,6 +10168,7 @@
 	exports.setOptionsInsuranceCompanies = setOptionsInsuranceCompanies;
 	exports.setClinicsList = setClinicsList;
 	exports.setOptionsRegions = setOptionsRegions;
+	exports.setOptionsAccountTypes = setOptionsAccountTypes;
 	function setSpecialities(optionsSpecialities) {
 	    return {
 	        type: 'OPTIONS_SPECIALITIES',
@@ -10126,6 +10218,13 @@
 	    };
 	};
 
+	function setOptionsAccountTypes(optionsAccountTypes) {
+	    return {
+	        type: 'OPTIONS_ACCOUNT_TYPES',
+	        data: optionsAccountTypes
+	    };
+	};
+
 /***/ },
 /* 99 */
 /***/ function(module, exports, __webpack_require__) {
@@ -10139,7 +10238,8 @@
 	exports.setValueToState = setValueToState;
 	exports.renderOption = renderOption;
 	exports.renderValue = renderValue;
-	exports.loadDataFromServer = loadDataFromServer;
+	exports.loadDataFromServerAndPutToStore = loadDataFromServerAndPutToStore;
+	exports.loadDataFromServerAndReturn = loadDataFromServerAndReturn;
 	exports.showMessage = showMessage;
 	exports.hideMessage = hideMessage;
 	exports.getAsyncSearchResults = getAsyncSearchResults;
@@ -10187,7 +10287,7 @@
 	    );
 	}
 
-	function loadDataFromServer(url, callback1, callback2) {
+	function loadDataFromServerAndPutToStore(url, callback1, callback2) {
 	    showSpinner();
 	    $.ajax({
 	        url: url,
@@ -10196,6 +10296,30 @@
 	        success: function (data) {
 	            callback1(callback2(data));
 	            hideSpinner();
+	        }.bind(this),
+	        error: function (xhr, status, err) {
+	            console.error(url, status, err.toString());
+	            hideSpinner();
+	            switch (err.toString) {
+	                case 'Forbidden':
+	                    showMessage('fail', "Please login first");
+	                    break;
+	                default:
+	                    showMessage('fail', "Error getting data from server", "Please reload the page and try again.");
+	            }
+	        }.bind(this)
+	    });
+	}
+
+	function loadDataFromServerAndReturn(url) {
+	    showSpinner();
+	    $.ajax({
+	        url: url,
+	        dataType: 'json',
+	        cache: false,
+	        success: function (data) {
+	            hideSpinner();
+	            return data;
 	        }.bind(this),
 	        error: function (xhr, status, err) {
 	            console.error(url, status, err.toString());
@@ -43737,6 +43861,8 @@
 
 	'use strict';
 
+	var _extends = Object.assign || function (target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i]; for (var key in source) { if (Object.prototype.hasOwnProperty.call(source, key)) { target[key] = source[key]; } } } return target; };
+
 	var _mapstatetoprops = __webpack_require__(398);
 
 	var _utils = __webpack_require__(99);
@@ -43745,217 +43871,226 @@
 	var ReactDOM = __webpack_require__(204);
 	var connect = __webpack_require__(342).connect;
 
-	var Tabs = __webpack_require__(399);
-	var SearchClinicsLine = __webpack_require__(400);
-	var AddEditClinicButton = __webpack_require__(414);
-	var ClinicsList = __webpack_require__(415);
-	var ClinicsAddEditForm = __webpack_require__(417);
-	var PageList = __webpack_require__(418);
+	var Tabs = __webpack_require__(908);
+	var SearchClinicsLine = __webpack_require__(909);
+	var AddEditClinicButton = __webpack_require__(923);
+	var ClinicsList = __webpack_require__(924);
+	var ClinicsAddEditForm = __webpack_require__(926);
+	var PageList = __webpack_require__(927);
 
 	var ClinicsPageContainer = React.createClass({
-	  displayName: 'ClinicsPageContainer',
+	    displayName: 'ClinicsPageContainer',
 
 
-	  getInitialState: function getInitialState() {
-	    return {
-	      hideForm: true,
-	      editFormData: {}
-	    };
-	  },
+	    getInitialState: function getInitialState() {
+	        return {
+	            hideForm: true, formData: { 'region': {} }
+	        };
+	    },
 
-	  handleAddEditClick: function handleAddEditClick() {
-	    var newState = this.state.hideForm === true ? false : true;
-	    this.setState({
-	      hideForm: newState,
-	      editFormData: {
-	        'region': {}
-	      }
-	    });
-	  },
+	    handleAddEditClick: function handleAddEditClick() {
+	        var newState = this.state.hideForm !== true;
+	        this.setState({
+	            hideForm: newState, idToEdit: undefined
 
-	  handleEditClinic: function handleEditClinic(id) {
+	        });
+	    },
 
-	    this.setState({
-	      hideForm: false,
-	      editFormData: tempData
-	    });
-	  },
-	  // clinics array is visible in this component as "this.props.clinics" (without quotes)
-	  // you need to pass it further. If you don"t do that explicitly, it will not be visible to the
-	  // next level of components.
-	  render: function render() {
-	    return React.createElement(
-	      'div',
-	      { className: 'container' },
-	      React.createElement(Tabs, null),
-	      React.createElement(
-	        'section',
-	        { className: 'main' },
-	        React.createElement(
-	          'section',
-	          { className: 'main-header' },
-	          React.createElement('a', { className: 'logo-admin', href: '#' }),
-	          this.state.hideForm ? React.createElement(SearchClinicsLine, { handleAddEdit: this.handleAddEditClick }) : ''
-	        ),
-	        React.createElement(
-	          'section',
-	          { className: 'main-content' },
-	          this.state.hideForm ? React.createElement(
+	    handleEditClinic: function handleEditClinic(id) {
+	        this.setState({
+	            hideForm: false, idToEdit: id
+	        });
+	    },
+
+	    render: function render() {
+	        return React.createElement(
 	            'div',
-	            { className: 'legend' },
+	            { className: 'container' },
+	            React.createElement(Tabs, null),
 	            React.createElement(
-	              'ul',
-	              { className: 'legend-list' },
-	              React.createElement(
-	                'li',
-	                { className: 'legend-list__item' },
+	                'section',
+	                { className: 'main' },
 	                React.createElement(
-	                  'div',
-	                  { className: 'form__item' },
-	                  React.createElement('input', { type: 'checkbox', id: 'check-legend1', name: 'legend-check' }),
-	                  React.createElement(
-	                    'label',
-	                    { htmlFor: 'check-legend1' },
-	                    React.createElement('img', { src: '../images/icon-status-inactive.svg', width: '16', height: '16' }),
-	                    React.createElement(
-	                      'span',
-	                      null,
-	                      'Inativo por mais de 10 dias'
-	                    )
-	                  )
-	                )
-	              ),
-	              React.createElement(
-	                'li',
-	                { className: 'legend-list__item' },
+	                    'section',
+	                    { className: 'main-header' },
+	                    React.createElement('a', { className: 'logo-admin', href: '#' }),
+	                    this.state.hideForm ? React.createElement(SearchClinicsLine, { handleAddEdit: this.handleAddEditClick }) : ''
+	                ),
 	                React.createElement(
-	                  'div',
-	                  { className: 'form__item' },
-	                  React.createElement('input', { type: 'checkbox', id: 'check-legend2', name: 'legend-check' }),
-	                  React.createElement(
-	                    'label',
-	                    { htmlFor: 'check-legend2' },
-	                    React.createElement('img', { src: '../images/icon-status-registered.svg', width: '16', height: '16' }),
-	                    React.createElement(
-	                      'span',
-	                      null,
-	                      'Registado mas nunca entrou'
-	                    )
-	                  )
+	                    'section',
+	                    { className: 'main-content' },
+	                    this.state.hideForm ? React.createElement(
+	                        'div',
+	                        { className: 'legend' },
+	                        React.createElement(
+	                            'ul',
+	                            { className: 'legend-list' },
+	                            React.createElement(
+	                                'li',
+	                                { className: 'legend-list__item' },
+	                                React.createElement(
+	                                    'div',
+	                                    { className: 'form__item' },
+	                                    React.createElement('input', { type: 'checkbox', id: 'check-legend1',
+	                                        name: 'legend-check' }),
+	                                    React.createElement(
+	                                        'label',
+	                                        { htmlFor: 'check-legend1' },
+	                                        React.createElement('img', { src: '../images/icon-status-inactive.svg', width: '16',
+	                                            height: '16' }),
+	                                        React.createElement(
+	                                            'span',
+	                                            null,
+	                                            'Inativo por mais de 10 dias'
+	                                        )
+	                                    )
+	                                )
+	                            ),
+	                            React.createElement(
+	                                'li',
+	                                { className: 'legend-list__item' },
+	                                React.createElement(
+	                                    'div',
+	                                    { className: 'form__item' },
+	                                    React.createElement('input', { type: 'checkbox', id: 'check-legend2',
+	                                        name: 'legend-check' }),
+	                                    React.createElement(
+	                                        'label',
+	                                        { htmlFor: 'check-legend2' },
+	                                        React.createElement('img', { src: '../images/icon-status-registered.svg',
+	                                            width: '16', height: '16' }),
+	                                        React.createElement(
+	                                            'span',
+	                                            null,
+	                                            'Registado mas nunca entrou'
+	                                        )
+	                                    )
+	                                )
+	                            ),
+	                            React.createElement(
+	                                'li',
+	                                { className: 'legend-list__item' },
+	                                React.createElement(
+	                                    'div',
+	                                    { className: 'form__item' },
+	                                    React.createElement('input', { type: 'checkbox', id: 'check-legend3',
+	                                        name: 'legend-check' }),
+	                                    React.createElement(
+	                                        'label',
+	                                        { htmlFor: 'check-legend3' },
+	                                        React.createElement('img', { src: '../images/icon-status-visited.svg', width: '16',
+	                                            height: '16' }),
+	                                        React.createElement(
+	                                            'span',
+	                                            null,
+	                                            'Entrou e visitou o perfil'
+	                                        )
+	                                    )
+	                                )
+	                            ),
+	                            React.createElement(
+	                                'li',
+	                                { className: 'legend-list__item' },
+	                                React.createElement(
+	                                    'div',
+	                                    { className: 'form__item' },
+	                                    React.createElement('input', { type: 'checkbox', id: 'check-legend4',
+	                                        name: 'legend-check' }),
+	                                    React.createElement(
+	                                        'label',
+	                                        { htmlFor: 'check-legend4' },
+	                                        React.createElement('img', { src: '../images/icon-status-completed.svg',
+	                                            width: '16', height: '16' }),
+	                                        React.createElement(
+	                                            'span',
+	                                            null,
+	                                            'Completou todos os campos'
+	                                        )
+	                                    )
+	                                )
+	                            ),
+	                            React.createElement(
+	                                'li',
+	                                { className: 'legend-list__item' },
+	                                React.createElement(
+	                                    'div',
+	                                    { className: 'form__item' },
+	                                    React.createElement('input', { type: 'checkbox', id: 'check-legend5',
+	                                        name: 'legend-check' }),
+	                                    React.createElement(
+	                                        'label',
+	                                        { htmlFor: 'check-legend5' },
+	                                        React.createElement('i', { className: 'fa fa-eur icon-paid',
+	                                            'aria-hidden': 'true' }),
+	                                        React.createElement(
+	                                            'span',
+	                                            null,
+	                                            'Cliente com pacote pago'
+	                                        )
+	                                    )
+	                                )
+	                            ),
+	                            React.createElement(
+	                                'li',
+	                                { className: 'legend-list__item' },
+	                                React.createElement(
+	                                    'div',
+	                                    { className: 'form__item' },
+	                                    React.createElement('input', { type: 'checkbox', id: 'check-legend6',
+	                                        name: 'legend-check' }),
+	                                    React.createElement(
+	                                        'label',
+	                                        { htmlFor: 'check-legend6' },
+	                                        React.createElement('i', { className: 'fa fa-check icon-in-search',
+	                                            'aria-hidden': 'true' }),
+	                                        React.createElement(
+	                                            'span',
+	                                            null,
+	                                            'Visível na pesquisa'
+	                                        )
+	                                    )
+	                                )
+	                            ),
+	                            React.createElement(
+	                                'li',
+	                                { className: 'legend-list__item' },
+	                                React.createElement(
+	                                    'div',
+	                                    { className: 'form__item' },
+	                                    React.createElement('input', { type: 'checkbox', id: 'check-legend7',
+	                                        name: 'legend-check' }),
+	                                    React.createElement(
+	                                        'label',
+	                                        { htmlFor: 'check-legend7' },
+	                                        React.createElement('i', { className: 'fa fa-close icon-not-in-search',
+	                                            'aria-hidden': 'true' }),
+	                                        React.createElement(
+	                                            'span',
+	                                            null,
+	                                            'Oculto da pesquisa'
+	                                        )
+	                                    )
+	                                )
+	                            ),
+	                            React.createElement(
+	                                'li',
+	                                { className: 'legend-list__item' },
+	                                React.createElement('div', { className: 'form__item' })
+	                            )
+	                        )
+	                    ) : '',
+	                    this.state.hideForm ? React.createElement(AddEditClinicButton, { handleAddEdit: this.handleAddEditClick }) : '',
+	                    this.state.hideForm ? React.createElement(ClinicsList, { handleEditClinic: this.handleEditClinic,
+	                        clinics: this.props.clinics }) : React.createElement(ClinicsAddEditForm, _extends({ handleAddEdit: this.handleAddEditClick,
+	                        id: this.state.idToEdit
+	                    }, this.props)),
+	                    this.state.hideForm ? React.createElement(PageList, { maxPage: this.props.clinics.maxPage,
+	                        currentPage: this.props.clinics.currentPage,
+	                        queryParams: this.props.clinics.queryParams }) : ''
 	                )
-	              ),
-	              React.createElement(
-	                'li',
-	                { className: 'legend-list__item' },
-	                React.createElement(
-	                  'div',
-	                  { className: 'form__item' },
-	                  React.createElement('input', { type: 'checkbox', id: 'check-legend3', name: 'legend-check' }),
-	                  React.createElement(
-	                    'label',
-	                    { htmlFor: 'check-legend3' },
-	                    React.createElement('img', { src: '../images/icon-status-visited.svg', width: '16', height: '16' }),
-	                    React.createElement(
-	                      'span',
-	                      null,
-	                      'Entrou e visitou o perfil'
-	                    )
-	                  )
-	                )
-	              ),
-	              React.createElement(
-	                'li',
-	                { className: 'legend-list__item' },
-	                React.createElement(
-	                  'div',
-	                  { className: 'form__item' },
-	                  React.createElement('input', { type: 'checkbox', id: 'check-legend4', name: 'legend-check' }),
-	                  React.createElement(
-	                    'label',
-	                    { htmlFor: 'check-legend4' },
-	                    React.createElement('img', { src: '../images/icon-status-completed.svg', width: '16', height: '16' }),
-	                    React.createElement(
-	                      'span',
-	                      null,
-	                      'Completou todos os campos'
-	                    )
-	                  )
-	                )
-	              ),
-	              React.createElement(
-	                'li',
-	                { className: 'legend-list__item' },
-	                React.createElement(
-	                  'div',
-	                  { className: 'form__item' },
-	                  React.createElement('input', { type: 'checkbox', id: 'check-legend5', name: 'legend-check' }),
-	                  React.createElement(
-	                    'label',
-	                    { htmlFor: 'check-legend5' },
-	                    React.createElement('i', { className: 'fa fa-eur icon-paid', 'aria-hidden': 'true' }),
-	                    React.createElement(
-	                      'span',
-	                      null,
-	                      'Cliente com pacote pago'
-	                    )
-	                  )
-	                )
-	              ),
-	              React.createElement(
-	                'li',
-	                { className: 'legend-list__item' },
-	                React.createElement(
-	                  'div',
-	                  { className: 'form__item' },
-	                  React.createElement('input', { type: 'checkbox', id: 'check-legend6', name: 'legend-check' }),
-	                  React.createElement(
-	                    'label',
-	                    { htmlFor: 'check-legend6' },
-	                    React.createElement('i', { className: 'fa fa-check icon-in-search', 'aria-hidden': 'true' }),
-	                    React.createElement(
-	                      'span',
-	                      null,
-	                      'Visível na pesquisa'
-	                    )
-	                  )
-	                )
-	              ),
-	              React.createElement(
-	                'li',
-	                { className: 'legend-list__item' },
-	                React.createElement(
-	                  'div',
-	                  { className: 'form__item' },
-	                  React.createElement('input', { type: 'checkbox', id: 'check-legend7', name: 'legend-check' }),
-	                  React.createElement(
-	                    'label',
-	                    { htmlFor: 'check-legend7' },
-	                    React.createElement('i', { className: 'fa fa-close icon-not-in-search', 'aria-hidden': 'true' }),
-	                    React.createElement(
-	                      'span',
-	                      null,
-	                      'Oculto da pesquisa'
-	                    )
-	                  )
-	                )
-	              ),
-	              React.createElement(
-	                'li',
-	                { className: 'legend-list__item' },
-	                React.createElement('div', { className: 'form__item' })
-	              )
 	            )
-	          ) : '',
-	          this.state.hideForm ? React.createElement(AddEditClinicButton, { handleAddEdit: this.handleAddEditClick }) : '',
-	          this.state.hideForm ? React.createElement(ClinicsList, { handleEditClinic: this.handleEditClinic, clinics: this.props.clinics }) : React.createElement(ClinicsAddEditForm, { handleAddEdit: this.handleAddEditClick,
-	            data: this.state.editFormData }),
-	          this.state.hideForm ? React.createElement(PageList, { maxPage: this.props.clinics.maxPage,
-	            currentPage: this.props.clinics.currentPage,
-	            queryParams: this.props.clinics.queryParams }) : ''
-	        )
-	      )
-	    );
-	  }
+	        );
+	    }
 	});
 
 	var ClinicsPage = connect(_mapstatetoprops.mapStateToProps)(ClinicsPageContainer);
@@ -43975,15 +44110,525 @@
 	function mapStateToProps(state) {
 	    return {
 	        tab: state.tab,
-	        optionsSpecialities: state.optionsSpecialities,
-	        optionsRegions: state.optionsRegions,
-	        optionsInsuranceCompanies: state.optionsInsuranceCompanies,
-	        clinics: state.clinics
+	        specialitiesOptions: state.specialitiesOptions,
+	        regionsOptions: state.regionsOptions,
+	        insuranceCompaniesOptions: state.insuranceCompaniesOptions,
+	        clinics: state.clinics,
+	        accountTypesOptions: state.accountTypesOptions
 	    };
 	};
 
 /***/ },
-/* 399 */
+/* 399 */,
+/* 400 */,
+/* 401 */,
+/* 402 */,
+/* 403 */,
+/* 404 */,
+/* 405 */,
+/* 406 */,
+/* 407 */,
+/* 408 */,
+/* 409 */,
+/* 410 */,
+/* 411 */,
+/* 412 */,
+/* 413 */,
+/* 414 */,
+/* 415 */,
+/* 416 */,
+/* 417 */,
+/* 418 */,
+/* 419 */,
+/* 420 */,
+/* 421 */,
+/* 422 */,
+/* 423 */,
+/* 424 */,
+/* 425 */,
+/* 426 */,
+/* 427 */,
+/* 428 */,
+/* 429 */,
+/* 430 */,
+/* 431 */,
+/* 432 */,
+/* 433 */,
+/* 434 */,
+/* 435 */,
+/* 436 */,
+/* 437 */,
+/* 438 */,
+/* 439 */,
+/* 440 */,
+/* 441 */,
+/* 442 */,
+/* 443 */,
+/* 444 */,
+/* 445 */,
+/* 446 */,
+/* 447 */,
+/* 448 */,
+/* 449 */,
+/* 450 */,
+/* 451 */,
+/* 452 */,
+/* 453 */,
+/* 454 */,
+/* 455 */,
+/* 456 */,
+/* 457 */,
+/* 458 */,
+/* 459 */,
+/* 460 */,
+/* 461 */,
+/* 462 */,
+/* 463 */,
+/* 464 */,
+/* 465 */,
+/* 466 */,
+/* 467 */,
+/* 468 */,
+/* 469 */,
+/* 470 */,
+/* 471 */,
+/* 472 */,
+/* 473 */,
+/* 474 */,
+/* 475 */,
+/* 476 */,
+/* 477 */,
+/* 478 */,
+/* 479 */,
+/* 480 */,
+/* 481 */,
+/* 482 */,
+/* 483 */,
+/* 484 */,
+/* 485 */,
+/* 486 */,
+/* 487 */,
+/* 488 */,
+/* 489 */,
+/* 490 */,
+/* 491 */,
+/* 492 */,
+/* 493 */,
+/* 494 */,
+/* 495 */,
+/* 496 */,
+/* 497 */,
+/* 498 */,
+/* 499 */,
+/* 500 */,
+/* 501 */,
+/* 502 */,
+/* 503 */,
+/* 504 */,
+/* 505 */,
+/* 506 */,
+/* 507 */,
+/* 508 */,
+/* 509 */,
+/* 510 */,
+/* 511 */,
+/* 512 */,
+/* 513 */,
+/* 514 */,
+/* 515 */,
+/* 516 */,
+/* 517 */,
+/* 518 */,
+/* 519 */,
+/* 520 */,
+/* 521 */,
+/* 522 */,
+/* 523 */,
+/* 524 */,
+/* 525 */,
+/* 526 */,
+/* 527 */,
+/* 528 */,
+/* 529 */,
+/* 530 */,
+/* 531 */,
+/* 532 */,
+/* 533 */,
+/* 534 */,
+/* 535 */,
+/* 536 */,
+/* 537 */,
+/* 538 */,
+/* 539 */,
+/* 540 */,
+/* 541 */,
+/* 542 */,
+/* 543 */,
+/* 544 */,
+/* 545 */,
+/* 546 */,
+/* 547 */,
+/* 548 */,
+/* 549 */,
+/* 550 */,
+/* 551 */,
+/* 552 */,
+/* 553 */,
+/* 554 */,
+/* 555 */,
+/* 556 */,
+/* 557 */,
+/* 558 */,
+/* 559 */,
+/* 560 */,
+/* 561 */,
+/* 562 */,
+/* 563 */,
+/* 564 */,
+/* 565 */,
+/* 566 */,
+/* 567 */,
+/* 568 */,
+/* 569 */,
+/* 570 */,
+/* 571 */,
+/* 572 */,
+/* 573 */,
+/* 574 */,
+/* 575 */,
+/* 576 */,
+/* 577 */,
+/* 578 */,
+/* 579 */,
+/* 580 */,
+/* 581 */,
+/* 582 */,
+/* 583 */,
+/* 584 */,
+/* 585 */,
+/* 586 */,
+/* 587 */,
+/* 588 */,
+/* 589 */,
+/* 590 */,
+/* 591 */,
+/* 592 */,
+/* 593 */,
+/* 594 */,
+/* 595 */,
+/* 596 */,
+/* 597 */,
+/* 598 */,
+/* 599 */,
+/* 600 */,
+/* 601 */,
+/* 602 */,
+/* 603 */,
+/* 604 */,
+/* 605 */,
+/* 606 */,
+/* 607 */,
+/* 608 */,
+/* 609 */,
+/* 610 */,
+/* 611 */,
+/* 612 */,
+/* 613 */,
+/* 614 */,
+/* 615 */,
+/* 616 */,
+/* 617 */,
+/* 618 */,
+/* 619 */,
+/* 620 */,
+/* 621 */,
+/* 622 */,
+/* 623 */,
+/* 624 */,
+/* 625 */,
+/* 626 */,
+/* 627 */,
+/* 628 */,
+/* 629 */,
+/* 630 */,
+/* 631 */,
+/* 632 */,
+/* 633 */,
+/* 634 */,
+/* 635 */,
+/* 636 */,
+/* 637 */,
+/* 638 */,
+/* 639 */,
+/* 640 */,
+/* 641 */,
+/* 642 */,
+/* 643 */,
+/* 644 */,
+/* 645 */,
+/* 646 */,
+/* 647 */,
+/* 648 */,
+/* 649 */,
+/* 650 */,
+/* 651 */,
+/* 652 */,
+/* 653 */,
+/* 654 */,
+/* 655 */,
+/* 656 */,
+/* 657 */,
+/* 658 */,
+/* 659 */,
+/* 660 */,
+/* 661 */,
+/* 662 */,
+/* 663 */,
+/* 664 */,
+/* 665 */,
+/* 666 */,
+/* 667 */,
+/* 668 */,
+/* 669 */,
+/* 670 */,
+/* 671 */,
+/* 672 */,
+/* 673 */,
+/* 674 */,
+/* 675 */,
+/* 676 */,
+/* 677 */,
+/* 678 */,
+/* 679 */,
+/* 680 */,
+/* 681 */,
+/* 682 */,
+/* 683 */,
+/* 684 */,
+/* 685 */,
+/* 686 */,
+/* 687 */,
+/* 688 */,
+/* 689 */,
+/* 690 */,
+/* 691 */,
+/* 692 */,
+/* 693 */,
+/* 694 */,
+/* 695 */,
+/* 696 */,
+/* 697 */,
+/* 698 */,
+/* 699 */,
+/* 700 */,
+/* 701 */,
+/* 702 */,
+/* 703 */,
+/* 704 */,
+/* 705 */,
+/* 706 */,
+/* 707 */,
+/* 708 */,
+/* 709 */,
+/* 710 */,
+/* 711 */,
+/* 712 */,
+/* 713 */,
+/* 714 */,
+/* 715 */,
+/* 716 */,
+/* 717 */,
+/* 718 */,
+/* 719 */,
+/* 720 */,
+/* 721 */,
+/* 722 */,
+/* 723 */,
+/* 724 */,
+/* 725 */,
+/* 726 */,
+/* 727 */,
+/* 728 */,
+/* 729 */,
+/* 730 */,
+/* 731 */,
+/* 732 */,
+/* 733 */,
+/* 734 */,
+/* 735 */,
+/* 736 */,
+/* 737 */,
+/* 738 */,
+/* 739 */,
+/* 740 */,
+/* 741 */,
+/* 742 */,
+/* 743 */,
+/* 744 */,
+/* 745 */,
+/* 746 */,
+/* 747 */,
+/* 748 */,
+/* 749 */,
+/* 750 */,
+/* 751 */,
+/* 752 */,
+/* 753 */,
+/* 754 */,
+/* 755 */,
+/* 756 */,
+/* 757 */,
+/* 758 */,
+/* 759 */,
+/* 760 */,
+/* 761 */,
+/* 762 */,
+/* 763 */,
+/* 764 */,
+/* 765 */,
+/* 766 */,
+/* 767 */,
+/* 768 */,
+/* 769 */,
+/* 770 */,
+/* 771 */,
+/* 772 */,
+/* 773 */,
+/* 774 */,
+/* 775 */,
+/* 776 */,
+/* 777 */,
+/* 778 */,
+/* 779 */,
+/* 780 */,
+/* 781 */,
+/* 782 */,
+/* 783 */,
+/* 784 */,
+/* 785 */,
+/* 786 */,
+/* 787 */,
+/* 788 */,
+/* 789 */,
+/* 790 */,
+/* 791 */,
+/* 792 */,
+/* 793 */,
+/* 794 */,
+/* 795 */,
+/* 796 */,
+/* 797 */,
+/* 798 */,
+/* 799 */,
+/* 800 */,
+/* 801 */,
+/* 802 */,
+/* 803 */,
+/* 804 */,
+/* 805 */,
+/* 806 */,
+/* 807 */,
+/* 808 */,
+/* 809 */,
+/* 810 */,
+/* 811 */,
+/* 812 */,
+/* 813 */,
+/* 814 */,
+/* 815 */,
+/* 816 */,
+/* 817 */,
+/* 818 */,
+/* 819 */,
+/* 820 */,
+/* 821 */,
+/* 822 */,
+/* 823 */,
+/* 824 */,
+/* 825 */,
+/* 826 */,
+/* 827 */,
+/* 828 */,
+/* 829 */,
+/* 830 */,
+/* 831 */,
+/* 832 */,
+/* 833 */,
+/* 834 */,
+/* 835 */,
+/* 836 */,
+/* 837 */,
+/* 838 */,
+/* 839 */,
+/* 840 */,
+/* 841 */,
+/* 842 */,
+/* 843 */,
+/* 844 */,
+/* 845 */,
+/* 846 */,
+/* 847 */,
+/* 848 */,
+/* 849 */,
+/* 850 */,
+/* 851 */,
+/* 852 */,
+/* 853 */,
+/* 854 */,
+/* 855 */,
+/* 856 */,
+/* 857 */,
+/* 858 */,
+/* 859 */,
+/* 860 */,
+/* 861 */,
+/* 862 */,
+/* 863 */,
+/* 864 */,
+/* 865 */,
+/* 866 */,
+/* 867 */,
+/* 868 */,
+/* 869 */,
+/* 870 */,
+/* 871 */,
+/* 872 */,
+/* 873 */,
+/* 874 */,
+/* 875 */,
+/* 876 */,
+/* 877 */,
+/* 878 */,
+/* 879 */,
+/* 880 */,
+/* 881 */,
+/* 882 */,
+/* 883 */,
+/* 884 */,
+/* 885 */,
+/* 886 */,
+/* 887 */,
+/* 888 */,
+/* 889 */,
+/* 890 */,
+/* 891 */,
+/* 892 */,
+/* 893 */,
+/* 894 */,
+/* 895 */,
+/* 896 */,
+/* 897 */,
+/* 898 */,
+/* 899 */,
+/* 900 */,
+/* 901 */,
+/* 902 */,
+/* 903 */,
+/* 904 */,
+/* 905 */,
+/* 906 */,
+/* 907 */,
+/* 908 */
 /***/ function(module, exports, __webpack_require__) {
 
 	"use strict";
@@ -44031,14 +44676,14 @@
 	module.exports = Tabs;
 
 /***/ },
-/* 400 */
+/* 909 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
 
 	var React = __webpack_require__(3);
-	var Select = __webpack_require__(401);
-	var Datetime = __webpack_require__(407);
+	var Select = __webpack_require__(910);
+	var Datetime = __webpack_require__(916);
 
 	var SearchClinicsLine = React.createClass({
 	    displayName: 'SearchClinicsLine',
@@ -44051,6 +44696,10 @@
 	            React.createElement(
 	                'div',
 	                { className: 'select-search' },
+	                React.createElement(Select, null),
+	                React.createElement(Select, null),
+	                React.createElement(Select, null),
+	                React.createElement(Select, null),
 	                React.createElement(Select, null),
 	                React.createElement(Select, null),
 	                React.createElement(Select, null)
@@ -44073,7 +44722,7 @@
 	module.exports = SearchClinicsLine;
 
 /***/ },
-/* 401 */
+/* 910 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* disable some rules until we refactor more completely; fixing them now would
@@ -44088,11 +44737,11 @@
 
 	var React = __webpack_require__(3);
 	var ReactDOM = __webpack_require__(204);
-	var Input = __webpack_require__(402);
-	var classes = __webpack_require__(403);
-	var Value = __webpack_require__(404);
-	var SingleValue = __webpack_require__(405);
-	var Option = __webpack_require__(406);
+	var Input = __webpack_require__(911);
+	var classes = __webpack_require__(912);
+	var Value = __webpack_require__(913);
+	var SingleValue = __webpack_require__(914);
+	var Option = __webpack_require__(915);
 
 	var requestId = 0;
 
@@ -45025,7 +45674,7 @@
 	module.exports = Select;
 
 /***/ },
-/* 402 */
+/* 911 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -45156,7 +45805,7 @@
 	module.exports = AutosizeInput;
 
 /***/ },
-/* 403 */
+/* 912 */
 /***/ function(module, exports, __webpack_require__) {
 
 	var __WEBPACK_AMD_DEFINE_ARRAY__, __WEBPACK_AMD_DEFINE_RESULT__;/*!
@@ -45210,13 +45859,13 @@
 
 
 /***/ },
-/* 404 */
+/* 913 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
 
 	var React = __webpack_require__(3);
-	var classes = __webpack_require__(403);
+	var classes = __webpack_require__(912);
 
 	var Value = React.createClass({
 
@@ -45298,13 +45947,13 @@
 	module.exports = Value;
 
 /***/ },
-/* 405 */
+/* 914 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
 
 	var React = __webpack_require__(3);
-	var classes = __webpack_require__(403);
+	var classes = __webpack_require__(912);
 
 	var SingleValue = React.createClass({
 		displayName: 'SingleValue',
@@ -45330,13 +45979,13 @@
 	module.exports = SingleValue;
 
 /***/ },
-/* 406 */
+/* 915 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
 
 	var React = __webpack_require__(3);
-	var classes = __webpack_require__(403);
+	var classes = __webpack_require__(912);
 
 	var Option = React.createClass({
 		displayName: 'Option',
@@ -45399,24 +46048,24 @@
 	module.exports = Option;
 
 /***/ },
-/* 407 */
+/* 916 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
 
-	var assign = __webpack_require__(408),
+	var assign = __webpack_require__(917),
 		React = __webpack_require__(3),
-		DaysView = __webpack_require__(409),
-		MonthsView = __webpack_require__(410),
-		YearsView = __webpack_require__(411),
-		TimeView = __webpack_require__(412),
+		DaysView = __webpack_require__(918),
+		MonthsView = __webpack_require__(919),
+		YearsView = __webpack_require__(920),
+		TimeView = __webpack_require__(921),
 		moment = __webpack_require__(100)
 	;
 
 	var TYPES = React.PropTypes;
 	var Datetime = React.createClass({
 		mixins: [
-			__webpack_require__(413)
+			__webpack_require__(922)
 		],
 		viewComponents: {
 			days: DaysView,
@@ -45804,7 +46453,7 @@
 
 
 /***/ },
-/* 408 */
+/* 917 */
 /***/ function(module, exports) {
 
 	'use strict';
@@ -45849,7 +46498,7 @@
 
 
 /***/ },
-/* 409 */
+/* 918 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -45991,7 +46640,7 @@
 
 
 /***/ },
-/* 410 */
+/* 919 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -46068,7 +46717,7 @@
 
 
 /***/ },
-/* 411 */
+/* 920 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -46141,13 +46790,13 @@
 
 
 /***/ },
-/* 412 */
+/* 921 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
 
 	var React = __webpack_require__(3),
-		assign = __webpack_require__(408);
+		assign = __webpack_require__(917);
 
 	var DOM = React.DOM;
 	var DateTimePickerTime = React.createClass({
@@ -46338,7 +46987,7 @@
 
 
 /***/ },
-/* 413 */
+/* 922 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -46447,7 +47096,7 @@
 
 
 /***/ },
-/* 414 */
+/* 923 */
 /***/ function(module, exports, __webpack_require__) {
 
 	"use strict";
@@ -46475,7 +47124,7 @@
 	module.exports = AddEditClinicButton;
 
 /***/ },
-/* 415 */
+/* 924 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -46484,7 +47133,7 @@
 
 	var React = __webpack_require__(3);
 
-	var ClinicsListItem = __webpack_require__(416);
+	var ClinicsListItem = __webpack_require__(925);
 
 	var ClinicsList = React.createClass({
 	  displayName: 'ClinicsList',
@@ -46538,7 +47187,7 @@
 	          React.createElement(
 	            'div',
 	            { className: 'admin-list__title' },
-	            'Médicos'
+	            'Criado por'
 	          )
 	        ),
 	        React.createElement(
@@ -46560,11 +47209,6 @@
 	          'div',
 	          { className: 'admin-list-block' },
 	          React.createElement('div', { className: 'admin-list__title' })
-	        ),
-	        React.createElement(
-	          'div',
-	          { className: 'admin-list-block' },
-	          React.createElement('div', { className: 'admin-list__title' })
 	        )
 	      ),
 	      clinicsItemsNodes
@@ -46575,7 +47219,7 @@
 	module.exports = ClinicsList;
 
 /***/ },
-/* 416 */
+/* 925 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -46625,12 +47269,16 @@
 	            React.createElement(
 	                'div',
 	                { className: 'admin-list-block' },
-	                React.createElement('div', { className: 'admin-list__item' })
+	                React.createElement(
+	                    'div',
+	                    { className: 'admin-list__item' },
+	                    this.props.data.createdBy === this.props.data.clinicsUser ? 'self' : this.props.data.createdBy
+	                )
 	            ),
 	            React.createElement(
 	                'div',
 	                {
-	                    className: this.props.data.accountTypeId === 1 ? "admin-list-block status status--paid" : "admin-list-block status" },
+	                    className: this.props.data.accountTypeId != 1 ? "admin-list-block status status--paid" : "admin-list-block status" },
 	                React.createElement('div', { className: 'admin-list__item' })
 	            ),
 	            React.createElement(
@@ -46649,15 +47297,6 @@
 	                'div',
 	                { className: 'admin-list-block' },
 	                React.createElement(
-	                    'div',
-	                    { className: 'admin-list__item' },
-	                    this.props.data.createdBy === this.props.data.clinicsUser ? 'self' : this.props.data.createdBy
-	                )
-	            ),
-	            React.createElement(
-	                'div',
-	                { className: 'admin-list-block' },
-	                React.createElement(
 	                    'a',
 	                    { onClick: this.props.handleEditClinic.bind(null, this.props.data.clinic_id) },
 	                    React.createElement('i', { className: 'fa fa-pencil icon-edit', 'aria-hidden': 'true' })
@@ -46670,20 +47309,230 @@
 	module.exports = ClinicsListItem;
 
 /***/ },
-/* 417 */
+/* 926 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
 
+	var _utils = __webpack_require__(99);
+
+	function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+
 	var React = __webpack_require__(3);
-	var Select = __webpack_require__(401);
-	var Datetime = __webpack_require__(407);
+	var Select = __webpack_require__(910);
+	var Datetime = __webpack_require__(916);
 
 	var ClinicsAddEditForm = React.createClass({
 	    displayName: 'ClinicsAddEditForm',
 
 
+	    getInitialState: function getInitialState() {
+	        return {
+	            clinic: {
+	                clinic: {
+	                    accountType: {},
+	                    'regions': {}
+	                }, user: {} },
+	            wrongFields: {}
+	        };
+	    },
+
+	    componentDidMount: function componentDidMount() {
+
+	        // If passed data is existing appointment, get its full details.
+	        if (this.props.id != undefined) {
+	            this.getClinicInfo(this.props.id, this.prepareSelects);
+	            //document.getElementById('confirm-button').addEventListener("click",
+	            //    this.handleDelete.bind(this, this.props.id));
+	        }
+	    },
+
+	    renderSelectedOptions: function renderSelectedOptions(mode, options) {
+	        if (options === undefined || options === null) {
+	            return;
+	        }
+	        var deleteSelectedSpec = this.deleteSelectedOption;
+	        var specNodes = options.map(function (option) {
+	            var id = mode === "specialities" ? option.speciality_id : option.id;
+	            var name = mode === "specialities" ? option.specName : option.name;
+	            return React.createElement(
+	                'div',
+	                { className: 'chosen-specs__item', key: id },
+	                React.createElement(
+	                    'span',
+	                    null,
+	                    name
+	                ),
+	                React.createElement('span', { className: 'Select-clear-zone',
+	                    onClick: deleteSelectedSpec.bind(null, id, mode) })
+	            );
+	        });
+	        return React.createElement(
+	            'div',
+	            { className: 'chosen-specs' },
+	            specNodes
+	        );
+	    },
+
+	    prepareSelects: function prepareSelects() {
+	        var tempInsurance = JSON.parse(JSON.stringify(this.props.insuranceCompaniesOptions));
+	        for (var i = tempInsurance.length - 1; i > -1; i--) {
+	            for (var j = 0; j < this.state.clinic.clinic.insuranceCompanies.length; j++) {
+	                if (tempInsurance[i].value == this.state.clinic.clinic.insuranceCompanies[j].id) {
+	                    tempInsurance.splice(i, 1);
+	                    break;
+	                }
+	            }
+	        }
+	        var tempSpecialities = JSON.parse(JSON.stringify(this.props.specialitiesOptions));
+	        for (var i = tempSpecialities.length - 1; i > -1; i--) {
+	            for (var j = 0; j < this.state.clinic.clinic.specialities.length; j++) {
+	                if (tempSpecialities[i].value == this.state.clinic.clinic.specialities[j].speciality_id) {
+	                    tempSpecialities.splice(i, 1);
+	                    break;
+	                }
+	            }
+	        }
+	        this.setState({
+	            insuranceCompanies: tempInsurance, specialities: tempSpecialities
+	        });
+	    },
+
+	    getOptionName: function getOptionName(id, mode) {
+	        for (var i = 0; i < this.state[mode].length; i++) {
+	            if (this.state[mode][i].value === id) {
+	                return this.state[mode][i].label;
+	            }
+	        }
+	    },
+
+	    deleteSelectedOption: function deleteSelectedOption(id, mode) {
+	        var tempClinic = JSON.parse(JSON.stringify(this.state.clinic));
+	        var toDelete = JSON.parse(JSON.stringify(this.state.clinic.clinic[mode]));
+
+	        var selectedOptions = this.deleteFromArrayById(toDelete, id, mode);
+
+	        tempClinic.clinic[mode] = selectedOptions;
+	        this.setState({
+	            clinic: tempClinic
+	        });
+	        if (selectedOptions.length === 0) {
+	            var tempWrongFields = JSON.parse(JSON.stringify(this.state.wrongFields));
+	            tempWrongFields[mode + "Wrong"] = true;
+	            this.setState({
+	                wrongFields: tempWrongFields
+	            });
+	        }
+	        this.addDeletedOptionToSelect(id, mode);
+	    },
+
+	    addDeletedOptionToSelect: function addDeletedOptionToSelect(id, mode) {
+	        var tempOptions = JSON.parse(JSON.stringify(this.state[mode]));
+	        var allOptions = this.props[mode + 'Options'];
+	        for (var i = 0; i < allOptions.length; i++) {
+	            if (id == allOptions[i].value) {
+	                tempOptions.push({ value: allOptions[i].value, label: allOptions[i].label });
+	                break;
+	            }
+	        }
+	        tempOptions = tempOptions.sort(function (a, b) {
+	            var keyA = a.label,
+	                keyB = b.label;
+	            return keyA.localeCompare(keyB);
+	        });
+	        this.setState(_defineProperty({}, mode, tempOptions));
+	    },
+
+	    deleteFromArrayById: function deleteFromArrayById(array, id, mode) {
+
+	        var fieldName = mode === "specialities" ? "speciality_id" : mode === 'options' ? 'value' : "id";
+	        var i = 0;
+	        while (i < array.length) {
+	            console.log('deleteFromArrayById', array[i][fieldName]);
+	            if (array[i][fieldName] == id) {
+	                console.log('found to delete ', id);
+	                array.splice(i, 1);
+	                break;
+	            }
+	            i++;
+	        }
+	        return array;
+	    },
+
+	    valueExists: function valueExists(array, id, mode) {
+
+	        var fieldName = mode === "specialities" ? "speciality_id" : "id";
+	        for (var i = 0; i < array.length; i++) {
+	            if (array[i][fieldName] == id) {
+	                return true;
+	            }
+	        }
+	        return false;
+	    },
+
+
+	    updateSelectedValues: function updateSelectedValues(fieldName, newValue) {
+	        var tempValue = newValue == "" ? 'all' : newValue;
+	        if (tempValue === 'all' || this.valueExists(this.state.clinic.clinic[fieldName], tempValue, fieldName)) {
+	            this.setState(this.state);
+	        } else {
+	            var optionName = this.getOptionName(tempValue, fieldName);
+	            var newOption = fieldName === "specialities" ? {
+	                speciality_id: tempValue, specName: optionName
+	            } : { id: tempValue, name: optionName };
+
+	            var tempClinic = JSON.parse(JSON.stringify(this.state.clinic));
+	            var tempWrongFields = JSON.parse(JSON.stringify(this.state.wrongFields));
+
+	            tempWrongFields[fieldName + "Wrong"] = false;
+	            tempClinic.clinic[fieldName].push(newOption);
+
+	            var tempOptions = this.deleteFromArrayById(JSON.parse(JSON.stringify(this.state[fieldName])), newValue, 'options');
+	            this.setState(_defineProperty({
+	                clinic: tempClinic, wrongFields: tempWrongFields }, fieldName, tempOptions));
+	        }
+	    },
+
+	    updateAccountType: function updateAccountType(newValue) {
+	        var tempClinic = JSON.parse(JSON.stringify(this.state.clinic));
+	        tempClinic.clinic.accountType.id = newValue;
+	        this.setState({
+	            clinic: tempClinic
+	        });
+	    },
+
+	    getClinicInfo: function getClinicInfo(id, callback) {
+	        (0, _utils.showSpinner)();
+
+	        $.ajax({
+	            url: "/api/getClinic?id=" + id, dataType: 'json', cache: false,
+	            success: function (data) {
+	                this.setState({
+	                    clinic: data
+	                });
+	                this.forceUpdate();
+	                (0, _utils.hideSpinner)();
+	                callback();
+	            }.bind(this), error: function (xhr, status, err) {
+	                (0, _utils.hideSpinner)();
+
+	                console.error(this.props.url, status, err.toString());
+	                switch (err.toString) {
+	                    case 'Forbidden':
+	                        (0, _utils.showMessage)('fail', "Please login first");
+	                        break;
+	                    default:
+	                        (0, _utils.showMessage)('fail', "Error getting clinic details");
+	                }
+	            }.bind(this)
+	        });
+	    },
+
 	    render: function render() {
+	        var redText = {
+	            color: 'red'
+	        };
+	        console.log('render', this.props);
 	        return React.createElement(
 	            'form',
 	            { className: 'modal-form' },
@@ -46718,7 +47567,8 @@
 	                        { htmlFor: '1' },
 	                        'Escreve o nome'
 	                    ),
-	                    React.createElement('input', { type: 'text', id: '1', placeholder: 'Nome', value: this.props.data.commercial_name })
+	                    React.createElement('input', { type: 'text', id: '1', placeholder: 'Nome',
+	                        value: this.state.clinic.clinic.commercial_name })
 	                ),
 	                React.createElement(
 	                    'div',
@@ -46728,7 +47578,8 @@
 	                        { htmlFor: '2' },
 	                        'Endereço'
 	                    ),
-	                    React.createElement('input', { type: 'text', id: '2', placeholder: 'Escreve a morada', value: this.props.data.region.regName })
+	                    React.createElement('input', { type: 'text', id: '2', placeholder: 'Escreve a morada',
+	                        value: this.state.clinic.clinic.regions.regName })
 	                ),
 	                React.createElement(
 	                    'div',
@@ -46738,7 +47589,8 @@
 	                        { htmlFor: '4' },
 	                        'NIF'
 	                    ),
-	                    React.createElement('input', { type: 'text', id: '4', placeholder: 'Escreve o NIF', value: this.props.data.nif })
+	                    React.createElement('input', { type: 'text', id: '4', placeholder: 'Escreve o NIF',
+	                        value: this.state.clinic.clinic.nif })
 	                ),
 	                React.createElement(
 	                    'div',
@@ -46748,7 +47600,8 @@
 	                        { htmlFor: '3' },
 	                        'Telefone'
 	                    ),
-	                    React.createElement('input', { type: 'text', id: '3', placeholder: 'Escreve o telefone', value: this.props.data.phone }),
+	                    React.createElement('input', { type: 'text', id: '3', placeholder: 'Escreve o telefone',
+	                        value: this.state.clinic.clinic.phone }),
 	                    React.createElement(
 	                        'a',
 	                        { className: 'add-new-line' },
@@ -46797,7 +47650,8 @@
 	                        { htmlFor: '5' },
 	                        'Contacto email'
 	                    ),
-	                    React.createElement('input', { type: 'text', id: '5', placeholder: 'Escreve o email principal' }),
+	                    React.createElement('input', { type: 'text', id: '5', placeholder: 'Escreve o email principal',
+	                        value: this.state.clinic.clinic.email }),
 	                    React.createElement(
 	                        'a',
 	                        { className: 'add-new-line' },
@@ -46860,7 +47714,8 @@
 	                        React.createElement(
 	                            'span',
 	                            { className: 'upload-image__file-name' },
-	                            React.createElement('i', { className: 'fa fa-picture-o', 'aria-hidden': 'true' }),
+	                            React.createElement('i', { className: 'fa fa-picture-o',
+	                                'aria-hidden': 'true' }),
 	                            'IMG_Tiago_Pereira_photo.jpeg'
 	                        )
 	                    )
@@ -46873,21 +47728,17 @@
 	                        null,
 	                        'Especialidades'
 	                    ),
-	                    React.createElement(Select, null),
-	                    React.createElement(
+	                    React.createElement(Select, { ref: 'stateSelect',
+	                        value: undefined,
+	                        options: this.state.specialities,
+	                        onChange: this.updateSelectedValues.bind(this, "specialities"),
+	                        searchable: true,
+	                        placeholder: 'enter speciality' }),
+	                    this.state.clinic.clinic.specialities === undefined || this.state.clinic.clinic.specialities === null || this.state.clinic.clinic.specialities.length === 0 ? React.createElement(
 	                        'div',
-	                        { className: 'chosen-specs' },
-	                        React.createElement(
-	                            'div',
-	                            { className: 'chosen-specs__item' },
-	                            React.createElement(
-	                                'span',
-	                                null,
-	                                'Especialidade'
-	                            ),
-	                            React.createElement('span', { className: 'Select-clear-zone' })
-	                        )
-	                    )
+	                        { className: 'chosen-specs', style: redText },
+	                        'No specialities chosen'
+	                    ) : this.renderSelectedOptions("specialities", this.state.clinic.clinic.specialities)
 	                ),
 	                React.createElement(
 	                    'div',
@@ -46897,21 +47748,17 @@
 	                        null,
 	                        'Seguro'
 	                    ),
-	                    React.createElement(Select, null),
-	                    React.createElement(
+	                    React.createElement(Select, { ref: 'stateSelect',
+	                        value: undefined,
+	                        options: this.state.insuranceCompanies,
+	                        onChange: this.updateSelectedValues.bind(this, "insuranceCompanies"),
+	                        searchable: true,
+	                        placeholder: 'enter insurance company' }),
+	                    this.state.clinic.clinic.insuranceCompanies === undefined || this.state.clinic.clinic.insuranceCompanies === null || this.state.clinic.clinic.insuranceCompanies.length === 0 ? React.createElement(
 	                        'div',
-	                        { className: 'chosen-specs' },
-	                        React.createElement(
-	                            'div',
-	                            { className: 'chosen-specs__item' },
-	                            React.createElement(
-	                                'span',
-	                                null,
-	                                'Subsistema'
-	                            ),
-	                            React.createElement('span', { className: 'Select-clear-zone' })
-	                        )
-	                    )
+	                        { className: 'chosen-specs', style: redText },
+	                        'No insurance companies chosen'
+	                    ) : this.renderSelectedOptions("insuranceCompanies", this.state.clinic.clinic.insuranceCompanies)
 	                ),
 	                React.createElement(
 	                    'div',
@@ -46932,6 +47779,89 @@
 	                        'Hórario'
 	                    ),
 	                    React.createElement('input', { type: 'text', id: '8', placeholder: 'Escreve o hórario da clinica' })
+	                ),
+	                React.createElement(
+	                    'div',
+	                    { className: 'modal-form__item' },
+	                    React.createElement(
+	                        'label',
+	                        null,
+	                        'Estado'
+	                    ),
+	                    React.createElement(
+	                        'div',
+	                        { className: 'form-options form-options-radio' },
+	                        React.createElement(
+	                            'div',
+	                            { className: 'form__item' },
+	                            React.createElement('input', { type: 'radio', id: 'radio1', name: 'superuser-form-radio',
+	                                defaultChecked: true }),
+	                            React.createElement(
+	                                'label',
+	                                { htmlFor: 'radio1' },
+	                                'Inactiva'
+	                            )
+	                        ),
+	                        React.createElement(
+	                            'div',
+	                            { className: 'form__item' },
+	                            React.createElement('input', { type: 'radio', id: 'radio2', name: 'superuser-form-radio' }),
+	                            React.createElement(
+	                                'label',
+	                                { htmlFor: 'radio2' },
+	                                'Ativa'
+	                            )
+	                        )
+	                    )
+	                ),
+	                React.createElement(
+	                    'button',
+	                    { className: 'btn form__btn' },
+	                    React.createElement(
+	                        'span',
+	                        null,
+	                        'Guardar'
+	                    )
+	                ),
+	                React.createElement(
+	                    'legend',
+	                    { className: 'modal-form__title header-form' },
+	                    'Account payment information'
+	                ),
+	                React.createElement(
+	                    'div',
+	                    { className: 'modal-form__item' },
+	                    React.createElement(
+	                        'label',
+	                        null,
+	                        'Pacote'
+	                    ),
+	                    React.createElement(Select, { ref: 'stateSelect',
+	                        value: this.state.clinic.clinic.accountType.id,
+	                        options: this.props.accountTypesOptions,
+	                        onChange: this.updateAccountType,
+	                        searchable: true,
+	                        clearable: false,
+	                        placeholder: 'select account Type' })
+	                ),
+	                React.createElement(
+	                    'div',
+	                    { className: 'modal-form__item' },
+	                    React.createElement(
+	                        'label',
+	                        null,
+	                        'Validade do pacote'
+	                    ),
+	                    React.createElement(Datetime, null)
+	                ),
+	                React.createElement(
+	                    'button',
+	                    { className: 'btn form__btn' },
+	                    React.createElement(
+	                        'span',
+	                        null,
+	                        'Guardar'
+	                    )
 	                )
 	            ),
 	            React.createElement(
@@ -46964,7 +47894,8 @@
 	                            )
 	                        )
 	                    ),
-	                    React.createElement('input', { type: 'text', id: '9', placeholder: 'Do something' }),
+	                    React.createElement('input', { type: 'text', id: '9', placeholder: 'Do something',
+	                        value: this.state.clinic.user.email }),
 	                    React.createElement(
 	                        'button',
 	                        { className: 'btn btn--right' },
@@ -46983,79 +47914,8 @@
 	                        'p',
 	                        { className: 'warning-text' },
 	                        React.createElement('i', { className: 'fa fa-exclamation-triangle', 'aria-hidden': 'true' }),
-	                        'Será enviado uma nova palavra-passe para o email indicado em cima.'
+	                        'Entered email will be associated with this clinic as user login Será enviado uma nova palavra-passe para o email indicado em cima.'
 	                    )
-	                )
-	            ),
-	            React.createElement(
-	                'fieldset',
-	                null,
-	                React.createElement(
-	                    'legend',
-	                    { className: 'modal-form__title header-form' },
-	                    'Outras definições'
-	                ),
-	                React.createElement(
-	                    'div',
-	                    { className: 'modal-form__item' },
-	                    React.createElement(
-	                        'label',
-	                        null,
-	                        'Estado'
-	                    ),
-	                    React.createElement(
-	                        'div',
-	                        { className: 'form-options form-options-radio' },
-	                        React.createElement(
-	                            'div',
-	                            { className: 'form__item' },
-	                            React.createElement('input', { type: 'radio', id: 'radio1', name: 'superuser-form-radio', defaultChecked: true }),
-	                            React.createElement(
-	                                'label',
-	                                { htmlFor: 'radio1' },
-	                                'Inactiva'
-	                            )
-	                        ),
-	                        React.createElement(
-	                            'div',
-	                            { className: 'form__item' },
-	                            React.createElement('input', { type: 'radio', id: 'radio2', name: 'superuser-form-radio' }),
-	                            React.createElement(
-	                                'label',
-	                                { htmlFor: 'radio2' },
-	                                'Ativa'
-	                            )
-	                        )
-	                    )
-	                ),
-	                React.createElement(
-	                    'div',
-	                    { className: 'modal-form__item' },
-	                    React.createElement(
-	                        'label',
-	                        null,
-	                        'Pacote'
-	                    ),
-	                    React.createElement(Select, null)
-	                ),
-	                React.createElement(
-	                    'div',
-	                    { className: 'modal-form__item' },
-	                    React.createElement(
-	                        'label',
-	                        null,
-	                        'Validade do pacote'
-	                    ),
-	                    React.createElement(Datetime, null)
-	                )
-	            ),
-	            React.createElement(
-	                'button',
-	                { className: 'btn form__btn' },
-	                React.createElement(
-	                    'span',
-	                    null,
-	                    'Guardar'
 	                )
 	            )
 	        );
@@ -47065,7 +47925,7 @@
 	module.exports = ClinicsAddEditForm;
 
 /***/ },
-/* 418 */
+/* 927 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';

@@ -27,6 +27,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import com.demshin.medpro.dto.ClinicUserDTO;
 import com.demshin.medpro.dto.DoctorSchedule;
 import com.demshin.medpro.dto.Results;
+import com.demshin.medpro.entities.AccountType;
 import com.demshin.medpro.entities.Appointment;
 import com.demshin.medpro.entities.Clinic;
 import com.demshin.medpro.entities.ClinicSimilar;
@@ -38,6 +39,7 @@ import com.demshin.medpro.entities.DoctorSimilar;
 import com.demshin.medpro.entities.InsuranceCompany;
 import com.demshin.medpro.entities.Speciality;
 import com.demshin.medpro.exception.IllegalDataException;
+import com.demshin.medpro.service.AccountTypeService;
 import com.demshin.medpro.service.AppointmentService;
 import com.demshin.medpro.service.ClinicService;
 import com.demshin.medpro.service.ClinicSimilarService;
@@ -105,6 +107,9 @@ public class RestController {
 	@Autowired
 	UserService userService;
 
+	@Autowired
+	AccountTypeService accountTypeService;
+
 	@ResponseBody
 	@RequestMapping(value = "/api/search/doctors", method = RequestMethod.GET, produces = {
 	        "application/json" })
@@ -146,6 +151,17 @@ public class RestController {
 	public List<Speciality> getSpecialities(HttpServletRequest request,
 	        HttpServletResponse response) {
 		return specService.getAll();
+	}
+
+	@ResponseBody
+	@RequestMapping(value = "/api/accountTypes", method = RequestMethod.GET, produces = {
+	        "application/json" })
+	public ResponseEntity getAccountTypes(HttpServletRequest request,
+	        HttpServletResponse response) {
+		logger.info("Fetching all accountTypes");
+		List<AccountType> accountTypes = accountTypeService.findAll();
+		logger.info("Returning accountTypes list of size {}", accountTypes.size());
+		return new ResponseEntity<>(accountTypes, HttpStatus.OK);
 	}
 
 	@ResponseBody
@@ -297,8 +313,8 @@ public class RestController {
 	@ResponseBody
 	@RequestMapping(value = "/api/schedule_appointment", method = RequestMethod.POST, produces = {
 	        "application/json" }, consumes = { "application/json" })
-	public ResponseEntity saveAppointment(HttpServletRequest request,
-	        HttpServletResponse response, @RequestBody Appointment appointment) {
+	public ResponseEntity saveAppointment(HttpServletRequest request, HttpServletResponse response,
+	        @RequestBody Appointment appointment) {
 		Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
 		if (principal instanceof UserDetails) {
 			String username = ((UserDetails) principal).getUsername();
