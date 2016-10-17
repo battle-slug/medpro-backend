@@ -1,8 +1,12 @@
 package com.demshin.medpro.dao;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import javax.persistence.EntityManager;
 import javax.persistence.NoResultException;
 import javax.persistence.PersistenceContext;
+import javax.persistence.Query;
 import javax.persistence.TypedQuery;
 
 import org.slf4j.Logger;
@@ -10,6 +14,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Repository;
 
 import com.demshin.medpro.entities.DoctorProfile;
+import com.demshin.medpro.entities.Option;
 import com.demshin.medpro.util.StateType;
 
 @Repository
@@ -95,6 +100,28 @@ public class DoctorProfileDaoImpl implements DoctorProfileDao {
 			logger.info("Found doctor profile with id {} for doctor_id {}, clinic_id {}",
 			        result.getDoctorprofile_id(), doctorId, clinicId);
 		}
+		return result;
+	}
+
+	@Override
+	public List<Option> getAllNamesForClinic(Long clinicId) {
+		logger.info("Fetching doctor profile options for clinic_id {}", clinicId);
+		List<Option> result = new ArrayList<>();
+		if (clinicId == null) {
+			logger.info("clinic_id is null, nothing to fetch: clinic_id: {}");
+		} else {
+			try {
+				Query query = entityManager.createNativeQuery(
+				        "select doctorprofile_id id, doctorprofile_id value, concat(firstname,' ', lastname) label from doctorprofile join doctor on doctorprofile.doctorBase_doctor_id = doctor.doctor_id join state on doctorprofile.`state_id`= state.state_id where state.type != 'deleted' and clinic_id=:clinic_id",
+				        Option.class);
+				query.setParameter("clinic_id", clinicId);
+				result = query.getResultList();
+			} catch (NoResultException ex) {
+				logger.info("Error fetching doctor profiles for clinic_id {}: No profiles found",
+				        clinicId);
+			}
+		}
+		logger.info("Returning {} doctor profiles fir clinic_id {}", result.size(), clinicId);
 		return result;
 	}
 }

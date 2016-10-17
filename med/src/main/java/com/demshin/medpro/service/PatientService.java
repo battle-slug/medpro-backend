@@ -2,7 +2,7 @@ package com.demshin.medpro.service;
 
 import java.util.List;
 
-import com.demshin.medpro.dto.Option;
+import com.demshin.medpro.entities.Option;
 import com.demshin.medpro.entities.Patient;
 
 public interface PatientService {

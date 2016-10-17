@@ -1,8 +1,11 @@
 package com.demshin.medpro.service;
 
+import java.util.List;
+
 import com.demshin.medpro.dto.DoctorProfileDTO;
 import com.demshin.medpro.entities.Doctor;
 import com.demshin.medpro.entities.DoctorProfile;
+import com.demshin.medpro.entities.Option;
 import com.demshin.medpro.exception.IllegalDataException;
 
 public interface DoctorProfileService {
@@ -18,4 +21,6 @@ public interface DoctorProfileService {
 	DoctorProfile get(Long doctorProfile_id);
 
 	DoctorProfile getByClinicIdDoctorId(Long clinicId, Long doctorId);
+
+	List<Option> getAllNamesForClinic(Long clinicId);
 }

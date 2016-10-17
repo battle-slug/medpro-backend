@@ -13,7 +13,7 @@ public interface AppointmentService {
 
 	public Appointment create(Appointment appointment) throws IllegalDataException;
 
-	public Map<String, Object> getByFilter(Long clinicId, Long doctorProfileId, Long patientId,
+	public Map<String, Object> getByFilter(Long clinicId, Long doctorProfileId, String name,
 	        Long specialityId, String phone, String state, String orderBy,
 	        int pageNumber, String beginning, String end);
 

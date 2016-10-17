@@ -11,7 +11,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.demshin.medpro.dao.PatientDao;
-import com.demshin.medpro.dto.Option;
+import com.demshin.medpro.entities.Option;
 import com.demshin.medpro.entities.Patient;
 
 @Service
@@ -55,7 +55,7 @@ public class PatientServiceImpl implements PatientService {
 		Set<String> names = new HashSet<>();
 		for (Patient patient : patients) {
 			if (!names.contains(patient.getName())) {
-				options.add(new Option(patient.getId().toString(), patient.getName()));
+				options.add(new Option(patient.getName(), patient.getName()));
 				names.add(patient.getName());
 			}
 		}

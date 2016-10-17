@@ -19,6 +19,7 @@ import com.demshin.medpro.entities.DayEnriched;
 import com.demshin.medpro.entities.Doctor;
 import com.demshin.medpro.entities.DoctorBase;
 import com.demshin.medpro.entities.DoctorProfile;
+import com.demshin.medpro.entities.Option;
 import com.demshin.medpro.entities.Review;
 import com.demshin.medpro.entities.Schedule;
 import com.demshin.medpro.entities.Speciality;
@@ -245,5 +246,10 @@ public class DoctorProfileServiceImpl implements DoctorProfileService {
 	@Override
 	public DoctorProfile getByClinicIdDoctorId(Long clinicId, Long doctorId) {
 		return dao.findByDoctorIdAndClinicId(clinicId, doctorId);
+	}
+
+	@Override
+	public List<Option> getAllNamesForClinic(Long clinicId) {
+		return dao.getAllNamesForClinic(clinicId);
 	}
 }

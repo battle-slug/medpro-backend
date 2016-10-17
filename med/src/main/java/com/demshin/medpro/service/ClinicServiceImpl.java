@@ -9,6 +9,7 @@ import java.util.Map;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -18,11 +19,15 @@ import com.demshin.medpro.dao.SpecialityDescriptionDao;
 import com.demshin.medpro.dto.ClinicUserDTO;
 import com.demshin.medpro.dto.Results;
 import com.demshin.medpro.dto.UserDTO;
+import com.demshin.medpro.entities.AccountType;
 import com.demshin.medpro.entities.Clinic;
 import com.demshin.medpro.entities.SpecialityDescription;
+import com.demshin.medpro.entities.State;
 import com.demshin.medpro.entities.User;
 import com.demshin.medpro.exception.IllegalDataException;
+import com.demshin.medpro.util.AccountTypeEnum;
 import com.demshin.medpro.util.Constants;
+import com.demshin.medpro.util.StateType;
 import com.demshin.medpro.validation.ValidationService;
 
 @Service
@@ -43,8 +48,14 @@ public class ClinicServiceImpl implements ClinicService {
 	@Autowired
 	UserService userService;
 
+	@Autowired
+	AccountTypeService accountTypeService;
+
+	@Autowired
+	StateService stateService;
+
 	private BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
-	
+
 	@Override
 	public Clinic create(Clinic clinic) throws IllegalDataException {
 		logger.info("Creating new clinic");
@@ -79,7 +90,8 @@ public class ClinicServiceImpl implements ClinicService {
 	}
 
 	@Override
-	public Results getClinicsByFilter(String speciality, String region, String network, int pageNumber, String order) {
+	public Results getClinicsByFilter(String speciality, String region, String network,
+	        int pageNumber, String order) {
 		Map params = new HashMap<String, Object>();
 		Long speciality_id = null;
 		Long region_id = null;
@@ -103,8 +115,8 @@ public class ClinicServiceImpl implements ClinicService {
 			orderBy = Constants.ORDER_BY_RATING;
 		}
 		if (region_id != null && speciality_id != null) {
-			list = (List<Clinic>) dao.getListBySpecialityAndRegion(params, speciality_id, region_id, pageSize,
-					pageNumber, orderBy);
+			list = (List<Clinic>) dao.getListBySpecialityAndRegion(params, speciality_id, region_id,
+			        pageSize, pageNumber, orderBy);
 			count = dao.countBySpecialityAndRegion(params, speciality_id, region_id);
 			specialityDesc = specDescDao.getBySpecialityId(speciality_id);
 		} else if (region_id != null && speciality_id == null) {
@@ -141,8 +153,8 @@ public class ClinicServiceImpl implements ClinicService {
 		params.put("not d.clinic_id", clinic.getClinic_id());
 		Long speciality_id = clinic.getSpecialities().iterator().next().getSpeciality_id();
 		Long region_id = clinic.getRegions().getRegion_id();
-		return (List<Clinic>) dao.getListBySpecialityAndRegion(params, speciality_id, region_id, 2, 1,
-				Constants.ORDER_BY_RATING);
+		return (List<Clinic>) dao.getListBySpecialityAndRegion(params, speciality_id, region_id, 2,
+		        1, Constants.ORDER_BY_RATING);
 	}
 
 	@Override
@@ -165,21 +177,27 @@ public class ClinicServiceImpl implements ClinicService {
 	private List<String> validateClinicFields(Clinic clinic) {
 		logger.info("Validating clinic with the id {}", clinic.getClinic_id());
 		List<String> errors = new ArrayList<>();
-		errors.addAll(validationService.validateNotEmptyField(clinic.getCommercial_name(), "Commercial name"));
+		errors.addAll(validationService.validateNotEmptyField(clinic.getCommercial_name(),
+		        "Commercial name"));
 		errors.addAll(validationService.validateNotEmptyField(clinic.getAddress(), "Address"));
 		errors.addAll(validationService.validateNif(clinic.getNif()));
 		errors.addAll(validationService.validateNotEmptyField(clinic.getSchedule(), "Schedule"));
 		errors.addAll(validationService.validateEmail(clinic.getEmail()));
 		errors.addAll(validationService.validatePhone(clinic.getPhone()));
-		logger.info("Returning errors list size {} after validating clinic with the id {}", errors.size(),
-				clinic.getClinic_id());
+		logger.info("Returning errors list size {} after validating clinic with the id {}",
+		        errors.size(), clinic.getClinic_id());
 		return errors;
 	}
 
-	private List<String> validateUserFields(UserDTO userDTO, User currentUser) {
+	private List<String> validateUserFields(UserDTO userDTO, User currentUser, boolean isAdmin) {
 		List<String> errors = new ArrayList<>();
 		Long user_id = userDTO.getUser_id();
 		boolean userChanged = false;
+		if (isAdmin) {
+			errors.addAll(validationService.validateEmail(userDTO.getEmail()));
+			return errors;
+		}
+
 		if (user_id == null) {
 			logger.info("Validating new user");
 			errors.addAll(validationService.validateEmail(userDTO.getEmail()));
@@ -201,46 +219,140 @@ public class ClinicServiceImpl implements ClinicService {
 					errors.add("Please enter current password to change current login information");
 				} else {
 					if (!passwordEncoder.matches(enteredPassword, currentUser.getPassword())) {
-						errors.add("Entered current password doesn't match current user's password");
+						errors.add(
+						        "Entered current password doesn't match current user's password");
 					}
 				}
 			}
-			logger.info("Returning errors list size {} after validating user with id", errors.size(), user_id);
+			logger.info("Returning errors list size {} after validating user with id",
+			        errors.size(), user_id);
 		}
 		return errors;
 
 	}
 
 	@Override
-	public Clinic saveClinicUser(ClinicUserDTO dto, String username) throws IllegalDataException {
-		Clinic clinic = dto.getClinic();
+	public Clinic saveClinicUser(ClinicUserDTO dto, UserDetails userDetails, boolean isAdmin)
+	        throws IllegalDataException {
+		Clinic clinicChanged = dto.getClinic();
+		List<String> errors = new ArrayList<>();
+
+		// If a non-admin user tries to alter a clinic which is not the one they
+		// are assotiatet with, throw an exception.
+		if (!isAdmin && userDetails != null
+		    && ((User) userDetails).getClinic().getClinic_id() != clinicChanged.getClinic_id()) {
+			errors.add("User is not authorized");
+			logger.info("Saving existing clinic with id {} not authorized for user {}",
+			        clinicChanged.getClinic_id(), userDetails.getUsername());
+			IllegalDataException e = new IllegalDataException();
+			e.setCauses(errors);
+			throw e;
+		}
+		// If an anonimous user tries to change any existing clinic, throw an
+		// exception.
+		if (userDetails == null && clinicChanged.getClinic_id() != null) {
+			errors.add("User is not authorized");
+			logger.info("Saving existing clinic with id {} not authorized for anonimous user",
+			        clinicChanged.getClinic_id());
+			IllegalDataException e = new IllegalDataException();
+			e.setCauses(errors);
+			throw e;
+		}
+
+		if (clinicChanged == null) {
+			errors.add("Clinic is null");
+		} else {
+			errors.addAll(validateClinicFields(clinicChanged));
+		}
+
 		UserDTO userDTO = dto.getUser();
-		User user = null;
-		User changedBy = (User) userService.loadUserByUsername(username);
-		clinic.setChangedBy(changedBy);
-		clinic.setChanged(new Date());
-		logger.info("Saving existing clinic with the id {}", clinic.getClinic_id());
-		List<String> errors = validateClinicFields(clinic);
+		User user = new User();
+
 		if (userDTO == null) {
 			errors.add("User is null");
 		} else {
-			user = userService.findById(userDTO.getUser_id());
-			errors.addAll(validateUserFields(userDTO, user));
+			Long userId = userDTO.getUser_id();
+			if (userId != null) {
+				user = userService.findById(userDTO.getUser_id());
+			}
+
+			errors.addAll(validateUserFields(userDTO, user, isAdmin));
 		}
+
 		if (!errors.isEmpty()) {
 			logger.warn("Found errors during ClinicUserDTO validation: {}", errors.toArray());
 			IllegalDataException e = new IllegalDataException();
 			e.setCauses(errors);
 			throw e;
 		}
-		dao.update(clinic);
-		user.setEmail(userDTO.getEmail());
-		if (userDTO.getPasswordNew() != null && !"".equals(userDTO.getPasswordNew())) {
-			user.setPassword(passwordEncoder.encode(userDTO.getPasswordNew()));
+
+		if (clinicChanged.getClinic_id() == null) {
+			if (userDetails == null) {
+				logger.info("Saving new clinic registered by anonimous user");
+				user.setPassword(passwordEncoder.encode(userDTO.getPasswordNew()));
+			} else {
+				logger.info("Saving new clinic registered by user {} ", userDetails.getUsername());
+			}
+
+			State newState = stateService.getByType(StateType.INACTIVE.getName());
+
+			user.setEmail(userDTO.getEmail());
+			user.setState(newState);
+			user = userService.update(user);
+			clinicChanged.setState(newState);
+			clinicChanged.setChangedBy(user);
+			clinicChanged.setCreatedBy(user);
+			clinicChanged.setChanged(new Date());
+			AccountType accountType = accountTypeService.findByName(AccountTypeEnum.FREE.getName());
+			clinicChanged.setAccountType(accountType);
+			clinicChanged = (Clinic) dao.update(clinicChanged);
+			user.setClinic(clinicChanged);
+			user = userService.update(user);
+			logger.info("Saved new clinic, new id {} ", clinicChanged.getClinic_id());
 		}
-		 userService.update(user);
-		logger.info("Clinic and user updated, clinic id {}, user id {}", clinic.getClinic_id(), userDTO.getUser_id());
-		return clinic;
+
+		else {
+			logger.info("Saving existing clinic with the id {}", clinicChanged.getClinic_id());
+			User changedBy = (User) userService.loadUserByUsername(userDetails.getUsername());
+			user.setEmail(userDTO.getEmail());
+			if (userDTO.getPasswordNew() != null && !"".equals(userDTO.getPasswordNew())) {
+				user.setPassword(passwordEncoder.encode(userDTO.getPasswordNew()));
+			}
+			userService.update(user);
+
+			Clinic existingClinic = (Clinic) dao.find(clinicChanged.getClinic_id());
+			copyClinic(existingClinic, clinicChanged);
+
+			State newState = null;
+			if (!StateType.ACTIVE.getName().equals(clinicChanged.getState().getType())) {
+				newState = stateService.getByType(StateType.INACTIVE.getName());
+			} else {
+				newState = stateService.getByType(StateType.ACTIVE.getName());
+			}
+			existingClinic.setState(newState);
+			existingClinic.setChangedBy(changedBy);
+			existingClinic.setChanged(new Date());
+			clinicChanged = (Clinic) dao.update(existingClinic);
+			logger.info("Clinic and user updated, clinic id {}, user id {}",
+			        clinicChanged.getClinic_id(), userDTO.getUser_id());
+		}
+		return clinicChanged;
+	}
+
+	private void copyClinic(Clinic existing, Clinic changed) {
+		existing.setAddress(changed.getAddress());
+		existing.setCae(changed.getCae());
+		existing.setCommercial_name(changed.getCommercial_name());
+		existing.setDescription(changed.getDescription());
+		existing.setEmail(changed.getEmail());
+		existing.setImage(changed.getImage());
+		existing.setInsuranceCompanies(changed.getInsuranceCompanies());
+		existing.setNetwork(changed.isNetwork());
+		existing.setNif(changed.getNif());
+		existing.setPhone(changed.getPhone());
+		existing.setSpecialities(changed.getSpecialities());
+		existing.setSchedule(changed.getSchedule());
+		existing.setWeb(changed.getWeb());
 	}
 
 	@Override

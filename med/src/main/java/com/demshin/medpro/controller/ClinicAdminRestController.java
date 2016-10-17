@@ -2,6 +2,7 @@ package com.demshin.medpro.controller;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -15,6 +16,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Controller;
@@ -26,12 +28,12 @@ import org.springframework.web.bind.annotation.ResponseBody;
 
 import com.demshin.medpro.dto.ClinicUserDTO;
 import com.demshin.medpro.dto.DoctorProfileDTO;
-import com.demshin.medpro.dto.Option;
 import com.demshin.medpro.dto.ScheduleVacationsDTO;
 import com.demshin.medpro.entities.Appointment;
 import com.demshin.medpro.entities.Day;
 import com.demshin.medpro.entities.Doctor;
 import com.demshin.medpro.entities.DoctorName;
+import com.demshin.medpro.entities.Option;
 import com.demshin.medpro.entities.Schedule;
 import com.demshin.medpro.entities.Speciality;
 import com.demshin.medpro.entities.User;
@@ -124,7 +126,7 @@ public class ClinicAdminRestController {
 	public ResponseEntity getMyAppointments(HttpServletRequest request,
 	        HttpServletResponse response,
 	        @RequestParam(value = "doctorprofileId", defaultValue = "-1") String doctorprofileId,
-	        @RequestParam(value = "patientId", defaultValue = "-1") String patientId,
+	        @RequestParam(value = "name", defaultValue = "") String name,
 	        @RequestParam(value = "specialityId", defaultValue = "-1") String specialityId,
 	        @RequestParam(value = "phone", defaultValue = "all") String phone,
 	        @RequestParam(value = "page", defaultValue = "1") int page,
@@ -139,11 +141,11 @@ public class ClinicAdminRestController {
 			    + "{}", username);
 			Map<String, Object> appointments = appointmentService.getByFilter(
 			        ((User) principal).getClinic_id(), Long.parseLong(doctorprofileId),
-			        Long.parseLong(patientId), Long.parseLong(specialityId), phone, state, orderBy,
+			        name, Long.parseLong(specialityId), phone, state, orderBy,
 			        page, beginning, end);
 			Map<String, Object> queryParams = new HashMap<>();
 			queryParams.put("doctorprofileId", doctorprofileId);
-			queryParams.put("patientId", patientId);
+			queryParams.put("name", name);
 			queryParams.put("specialityId", specialityId);
 			queryParams.put("phone", phone);
 			queryParams.put("appointmentState", state);
@@ -239,6 +241,30 @@ public class ClinicAdminRestController {
 			logger.info(
 			        "Returning patient names list of size {} for input {} requested by logged in user {}",
 			        names.size(), input, username);
+			return new ResponseEntity<>(names, HttpStatus.OK);
+		} else {
+			logger.warn("Principal is anonimous, not autorized");
+			return new ResponseEntity<>(HttpStatus.FORBIDDEN);
+		}
+	}
+
+	@ResponseBody
+	@RequestMapping(value = "/api/doctorOptions", method = RequestMethod.GET, produces = {
+	        "application/json" })
+	public ResponseEntity getDoctorOptions(HttpServletRequest request,
+	        HttpServletResponse response) {
+		Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+		if (principal instanceof UserDetails) {
+			User user = (User) principal;
+			String username = user.getUsername();
+			logger.info("Doctor names options requested by logged in user {}", username);
+			List<Option> names = new ArrayList<Option>();
+
+			names = doctorProfileService.getAllNamesForClinic(user.getClinic().getClinic_id());
+
+			logger.info(
+			        "Returning Doctor names options list of size {} requested by logged in user {}",
+			        names.size(), username);
 			return new ResponseEntity<>(names, HttpStatus.OK);
 		} else {
 			logger.warn("Principal is anonimous, not autorized");
@@ -584,16 +610,32 @@ public class ClinicAdminRestController {
 	        @RequestBody ClinicUserDTO clinicUserDTO) {
 		Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
 		if (principal instanceof UserDetails) {
-			String username = ((UserDetails) principal).getUsername();
+			UserDetails userDetails = (UserDetails) principal;
+
+			String username = userDetails.getUsername();
 			logger.info("Clinic saving requested by logged in user {}", username);
-			try {
-				clinicService.saveClinicUser(clinicUserDTO, username);
-			} catch (IllegalDataException e) {
-				logger.info("Unable to save Clinic by logged in user {}", username);
-				return new ResponseEntity<>(e.getCauses(), HttpStatus.UNPROCESSABLE_ENTITY);
+			boolean isClinic = false;
+			Collection<? extends GrantedAuthority> authorities = userDetails.getAuthorities();
+			for (GrantedAuthority grantedAuthority : authorities) {
+				if (grantedAuthority.getAuthority().equals("ROLE_CLINIC")) {
+					isClinic = true;
+					break;
+				}
 			}
-			logger.info("Successfully saved Clinic by logged in user {}", username);
-			return new ResponseEntity<>(Arrays.asList("Saved successfully"), HttpStatus.OK);
+			if (isClinic && ((User) userDetails).getClinic_id() == clinicUserDTO.getClinic()
+			        .getClinic_id()) {
+				try {
+					clinicService.saveClinicUser(clinicUserDTO, userDetails, false);
+				} catch (IllegalDataException e) {
+					logger.info("Unable to save Clinic by logged in user {}", username);
+					return new ResponseEntity<>(e.getCauses(), HttpStatus.UNPROCESSABLE_ENTITY);
+				}
+				logger.info("Successfully saved Clinic by logged in user {}", username);
+				return new ResponseEntity<>(Arrays.asList("Saved successfully"), HttpStatus.OK);
+			} else {
+				logger.info("User {} is not authorized to alter this clinic", username);
+				return new ResponseEntity<>(HttpStatus.FORBIDDEN);
+			}
 		} else {
 			logger.warn("Principal is anonimous, not autorized");
 			return new ResponseEntity<>(HttpStatus.FORBIDDEN);

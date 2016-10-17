@@ -71,7 +71,7 @@ public class User implements UserDetails, CredentialsContainer {
 	@ManyToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
 	@JoinTable(name = "user_state", joinColumns = { @JoinColumn(name = "user_id") }, inverseJoinColumns = {
 			@JoinColumn(name = "state_id") })
-	private State state = new State();
+	private State state;
 	@Column(name = "clinic_id", insertable = false, updatable = false)
 	private Long clinic_id;
 	@OneToOne(fetch = FetchType.LAZY, cascade = CascadeType.MERGE)

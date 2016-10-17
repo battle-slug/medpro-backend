@@ -103,7 +103,7 @@ public class AppointmentDaoImpl implements AppointmentDao {
 		logger.info("Getting appointments for filter {}", params.toString());
 		final StringBuilder queryString = new StringBuilder();
 
-		Long speciality_id = (Long) params.remove(Constants.PARAM_SPECIALITY_ID);
+		Long speciality_id = (Long) params.get(Constants.PARAM_SPECIALITY_ID);
 		if (speciality_id != null) {
 			queryString.append(SqlQueries.APPOINTMENTS_BY_SPECIALITY_AND_OTHERS);
 		} else {
@@ -132,9 +132,9 @@ public class AppointmentDaoImpl implements AppointmentDao {
 		}
 
 		Query query = em.createNativeQuery(queryString.toString(), AppointmentShort.class);
-		if (speciality_id != null) {
-			query.setParameter(Constants.PARAM_SPECIALITY_ID, speciality_id);
-		}
+		// if (speciality_id != null) {
+		// query.setParameter(Constants.PARAM_SPECIALITY_ID, speciality_id);
+		// }
 
 		if (pageSize != null && pageNumber != null) {
 			int startRow = pageSize * (pageNumber - 1);
@@ -156,7 +156,7 @@ public class AppointmentDaoImpl implements AppointmentDao {
 		logger.info("Getting count of appointments for filter {}", params.toString());
 		final StringBuilder queryString = new StringBuilder();
 
-		Long speciality_id = (Long) params.remove(Constants.PARAM_SPECIALITY_ID);
+		Long speciality_id = (Long) params.get(Constants.PARAM_SPECIALITY_ID);
 		if (speciality_id != null) {
 			queryString.append(SqlQueries.COUNT_APPOINTMENTS_BY_SPECIALITY_AND_OTHERS);
 		} else {
@@ -176,9 +176,9 @@ public class AppointmentDaoImpl implements AppointmentDao {
 		}
 
 		Query query = em.createNativeQuery(queryString.toString());
-		if (speciality_id != null) {
-			query.setParameter(Constants.PARAM_SPECIALITY_ID, speciality_id);
-		}
+		// if (speciality_id != null) {
+		// query.setParameter(Constants.PARAM_SPECIALITY_ID, speciality_id);
+		// }
 
 		BigInteger count = BigInteger.valueOf(0L);
 		try {

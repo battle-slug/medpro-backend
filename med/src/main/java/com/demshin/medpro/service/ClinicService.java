@@ -3,6 +3,8 @@ package com.demshin.medpro.service;
 import java.util.List;
 import java.util.Map;
 
+import org.springframework.security.core.userdetails.UserDetails;
+
 import com.demshin.medpro.dto.ClinicUserDTO;
 import com.demshin.medpro.dto.Results;
 import com.demshin.medpro.entities.Clinic;
@@ -28,6 +30,6 @@ public interface ClinicService {
 
 	public ClinicUserDTO getClinicUser(Long clinic_id);
 
-	Clinic saveClinicUser(ClinicUserDTO dto, String username) throws IllegalDataException;
+	Clinic saveClinicUser(ClinicUserDTO dto, UserDetails userDetails, boolean isAdmin) throws IllegalDataException;
 
 }

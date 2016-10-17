@@ -110,16 +110,30 @@ public class SuperuserRestController {
 		if (principal instanceof UserDetails) {
 			UserDetails userDetails = (UserDetails) principal;
 
-			String username = ((UserDetails) principal).getUsername();
+			String username = userDetails.getUsername();
 			logger.info("Clinic saving requested by logged in user {}", username);
-			try {
-				clinicService.saveClinicUser(clinicUserDTO, username);
-			} catch (IllegalDataException e) {
-				logger.info("Unable to save Clinic by logged in user {}", username);
-				return new ResponseEntity<>(e.getCauses(), HttpStatus.UNPROCESSABLE_ENTITY);
+			boolean isAdmin = false;
+			Collection<? extends GrantedAuthority> authorities = userDetails.getAuthorities();
+			for (GrantedAuthority grantedAuthority : authorities) {
+				if (grantedAuthority.getAuthority().equals("ROLE_ADMIN")) {
+					isAdmin = true;
+					break;
+				}
 			}
-			logger.info("Successfully saved Clinic by logged in user {}", username);
-			return new ResponseEntity<>(Arrays.asList("Saved successfully"), HttpStatus.OK);
+			if (isAdmin) {
+				try {
+					clinicService.saveClinicUser(clinicUserDTO, userDetails, true);
+				} catch (IllegalDataException e) {
+					logger.info("Unable to save Clinic by logged in user {}", username);
+					return new ResponseEntity<>(e.getCauses(), HttpStatus.UNPROCESSABLE_ENTITY);
+				}
+				logger.info("Successfully saved Clinic by logged in user {}", username);
+				return new ResponseEntity<>(Arrays.asList("Saved successfully"), HttpStatus.OK);
+			} else {
+				logger.info("User {} is not authorized to alter this clinic", username);
+				return new ResponseEntity<>(HttpStatus.FORBIDDEN);
+			}
+
 		} else {
 			logger.warn("Principal is anonimous, not autorized");
 			return new ResponseEntity<>(HttpStatus.FORBIDDEN);

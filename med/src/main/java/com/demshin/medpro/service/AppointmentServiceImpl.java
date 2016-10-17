@@ -157,7 +157,7 @@ public class AppointmentServiceImpl implements AppointmentService {
 	}
 
 	@Override
-	public Map<String, Object> getByFilter(Long clinicId, Long doctorProfileId, Long patientId,
+	public Map<String, Object> getByFilter(Long clinicId, Long doctorProfileId, String name,
 	        Long specialityId, String phone, String state, String orderBy, int pageNumber,
 	        String beginning, String end) {
 		Map params = new HashMap<String, Object>();
@@ -170,8 +170,8 @@ public class AppointmentServiceImpl implements AppointmentService {
 			params.put(Constants.PARAM_DOCTOR_PROFILE_ID, doctorProfileId);
 		}
 
-		if (patientId > -1) {
-			params.put(Constants.PARAM_PATIENT_ID, patientId);
+		if (name != null && name.length() > 0) {
+			params.put("patientname", name);
 		}
 
 		if (specialityId > -1) {

@@ -1,6 +1,9 @@
 package com.demshin.medpro.dao;
 
+import java.util.List;
+
 import com.demshin.medpro.entities.DoctorProfile;
+import com.demshin.medpro.entities.Option;
 
 public interface DoctorProfileDao {
 	DoctorProfile save(DoctorProfile doctorProfile);
@@ -10,4 +13,6 @@ public interface DoctorProfileDao {
 	DoctorProfile findById(Long doctorProfile_id);
 
 	DoctorProfile findByDoctorIdAndClinicId(Long clinicId, Long doctorId);
+
+	List<Option> getAllNamesForClinic(Long clinicId);
 }
