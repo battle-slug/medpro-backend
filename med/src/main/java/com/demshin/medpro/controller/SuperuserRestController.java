@@ -1,7 +1,8 @@
 package com.demshin.medpro.controller;
 
-import java.util.Arrays;
 import java.util.Collection;
+import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import javax.servlet.http.HttpServletRequest;
@@ -23,6 +24,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 import com.demshin.medpro.dto.ClinicUserDTO;
+import com.demshin.medpro.entities.Clinic;
+import com.demshin.medpro.entities.ClinicSuperuser;
 import com.demshin.medpro.exception.IllegalDataException;
 import com.demshin.medpro.service.AppointmentService;
 import com.demshin.medpro.service.ClinicService;
@@ -120,24 +123,31 @@ public class SuperuserRestController {
 					break;
 				}
 			}
+			Map<String, Object> clinics = new HashMap<>();
 			if (isAdmin) {
 				try {
-					clinicService.saveClinicUser(clinicUserDTO, userDetails, true);
+					Clinic saved = clinicService.saveClinicUser(clinicUserDTO, userDetails, true);
+					clinics = clinicService.getListForSuperuser(
+					        saved.getClinic_id(), -1L, "all", "all", "all", "all", "all",
+					        "commercial_name", 1, "all", "all");
+					List<ClinicSuperuser> resultList = (List<ClinicSuperuser>) clinics
+					        .get("resultSet");
+					ClinicSuperuser result = resultList.get(0);
+					logger.info("Successfully saved Clinic by logged in user {}", username);
+					return new ResponseEntity<>(result, HttpStatus.OK);
 				} catch (IllegalDataException e) {
 					logger.info("Unable to save Clinic by logged in user {}", username);
 					return new ResponseEntity<>(e.getCauses(), HttpStatus.UNPROCESSABLE_ENTITY);
 				}
-				logger.info("Successfully saved Clinic by logged in user {}", username);
-				return new ResponseEntity<>(Arrays.asList("Saved successfully"), HttpStatus.OK);
+
 			} else {
 				logger.info("User {} is not authorized to alter this clinic", username);
-				return new ResponseEntity<>(HttpStatus.FORBIDDEN);
 			}
 
 		} else {
 			logger.warn("Principal is anonimous, not autorized");
-			return new ResponseEntity<>(HttpStatus.FORBIDDEN);
 		}
+		return new ResponseEntity<>(HttpStatus.FORBIDDEN);
 	}
 
 	@ResponseBody
@@ -167,6 +177,18 @@ public class SuperuserRestController {
 			        Long.parseLong(clinicId), Long.parseLong(specialityId),
 			        state, createdBy, inactiveForLast10Days, editedProfile, paidAccount, orderBy,
 			        page, beginning, end);
+			Map<String, Object> queryParams = new HashMap<>();
+			queryParams.put("clinicId", clinicId);
+			queryParams.put("specialityId", specialityId);
+			queryParams.put("state", state);
+			queryParams.put("inactive", inactiveForLast10Days);
+			queryParams.put("editedProfile", editedProfile);
+			queryParams.put("createdBy", createdBy);
+			queryParams.put("paidAccount", paidAccount);
+			queryParams.put("orderBy", orderBy);
+			queryParams.put("beginning", beginning);
+			queryParams.put("end", end);
+			clinics.put("queryParams", queryParams);
 			logger.info("Returning clinics list requested by logged in user {}", username);
 			return new ResponseEntity<>(clinics, HttpStatus.OK);
 		} else {
