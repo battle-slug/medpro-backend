@@ -18,4 +18,6 @@ public interface UserService extends UserDetailsService {
 	User findByClinicId(Long clinic_id);
 
 	void updateLastLoginTimeByName(String username);
+
+	User findByEmail(String email);
 }

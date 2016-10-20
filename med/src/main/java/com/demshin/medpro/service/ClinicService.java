@@ -15,7 +15,7 @@ public interface ClinicService {
 
 	public Clinic get(Long id);
 
-	public boolean delete(Long id);
+	public void delete(Long id, Long changedById) throws IllegalDataException;
 
 	public Clinic edit(Clinic clinic);
 
@@ -24,12 +24,16 @@ public interface ClinicService {
 
 	public List<Clinic> getAlike(Clinic clinic);
 
-	public Map<String, Object> getListForSuperuser(Long clinicId, Long specialityId, String state,
+	public Map<String, Object> getListForSuperuser(Long clinicId, Long specialityId, Long regionId,
+	        Long accountTypeId, String state,
 	        String createdBy, String notActive, String editedProfile, String paidPackage,
 	        String orderBy, int pageNumber, String beginning, String end);
 
 	public ClinicUserDTO getClinicUser(Long clinic_id);
 
 	Clinic saveClinicUser(ClinicUserDTO dto, UserDetails userDetails, boolean isAdmin) throws IllegalDataException;
+
+	public void changePackage(long clinicId, Long user_id, long accountTypeId, String validity)
+	        throws IllegalDataException;
 
 }

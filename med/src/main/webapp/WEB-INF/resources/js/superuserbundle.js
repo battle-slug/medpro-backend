@@ -43933,7 +43933,7 @@
 	                    'section',
 	                    { className: 'main-header' },
 	                    React.createElement('a', { className: 'logo-admin', href: '#' }),
-	                    this.state.hideForm ? React.createElement(SearchClinicsLine, { handleAddEdit: this.handleAddEditClick }) : ''
+	                    this.state.hideForm ? React.createElement(SearchClinicsLine, _extends({ handleAddEdit: this.handleAddEditClick }, this.props)) : ''
 	                ),
 	                React.createElement(
 	                    'section',
@@ -44111,13 +44111,86 @@
 
 	'use strict';
 
+	var _utils = __webpack_require__(99);
+
+	var _actions = __webpack_require__(98);
+
+	function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+
 	var React = __webpack_require__(3);
 	var Select = __webpack_require__(401);
 	var Datetime = __webpack_require__(407);
 
+
 	var SearchClinicsLine = React.createClass({
 	    displayName: 'SearchClinicsLine',
 
+
+	    getInitialState: function getInitialState() {
+	        return {
+	            activitiesOptions: [{ value: 'registered', label: 'Registado mas nunca entrou' }, { value: 'inactivefor10days', label: 'Inativo por mais de 10 dias' }, { value: 'loggedIn', label: 'Entrou e visitou o perfil' }, { value: 'registered', label: 'Registado mas nunca entrou' }, { value: 'editedProfile', label: 'Completou todos os campos' }],
+	            stateOptions: [{ value: 'ACTIVE', label: 'active' }, { value: 'inactive', label: 'not active' }],
+	            orderOptions: [{ value: 'date', label: 'by date' }, { value: 'doctor', label: 'by doctor' }, { value: 'regions', label: 'by region' }, { value: 'commercial_name', label: 'by name' }]
+	        };
+	    },
+
+	    renderOption: function renderOption(option) {
+	        return React.createElement(
+	            'span',
+	            null,
+	            option.label,
+	            ' '
+	        );
+	    },
+
+	    renderValue: function renderValue(option) {
+	        return React.createElement(
+	            'span',
+	            null,
+	            option.label
+	        );
+	    },
+
+	    updateFilterValue: function updateFilterValue(fieldName, newValue) {
+
+	        this.setState(_defineProperty({}, fieldName, newValue));
+	    },
+
+
+	    componentDidUpdate: function componentDidUpdate(prevProps, prevState) {
+	        if (JSON.stringify(prevState) != JSON.stringify(this.state)) {
+	            var url = (0, _utils.formUrl)('/api/superuser/clinics', [{
+	                name: 'specialityId', value: this.state.specialityId
+	            }, {
+	                name: 'regionId', value: this.state.regionId
+	            }, {
+	                name: 'createdBy', value: this.state.createdBy
+	            }, {
+	                name: 'accountTypeId', value: this.state.accountTypeId
+	            }, {
+	                name: 'state', value: this.state.showInSearch
+	            }, {
+	                name: 'lastActivities', value: this.state.lastActivities
+	            }, {
+	                name: 'orderBy', value: this.state.orderBy
+	            }]);
+	            this.loadClinics(url);
+	        }
+	    },
+
+	    loadClinics: function loadClinics(url) {
+	        (0, _utils.showSpinner)();
+	        $.ajax({
+	            url: url, dataType: 'json', cache: false, success: function (data) {
+	                (0, _utils.hideSpinner)();
+	                this.props.dispatch((0, _actions.setClinicsList)(data));
+	            }.bind(this), error: function (xhr, status, err) {
+	                (0, _utils.hideSpinner)();
+	                (0, _utils.showMessage)('fail', 'Error loading clinics', 'Try again later');
+	                console.error(this.props.url, status, err.toString());
+	            }.bind(this)
+	        });
+	    },
 
 	    render: function render() {
 	        return React.createElement(
@@ -44126,13 +44199,62 @@
 	            React.createElement(
 	                'div',
 	                { className: 'select-search' },
-	                React.createElement(Select, null),
-	                React.createElement(Select, null),
-	                React.createElement(Select, null),
-	                React.createElement(Select, null),
-	                React.createElement(Select, null),
-	                React.createElement(Select, null),
-	                React.createElement(Select, null)
+	                React.createElement(Select, { ref: 'stateSelect',
+	                    options: this.props.specialitiesOptions,
+	                    optionRenderer: this.renderOption,
+	                    value: this.state.specialityId,
+	                    onChange: this.updateFilterValue.bind(this, 'specialityId'),
+	                    valueRenderer: this.renderValue,
+	                    searchable: this.state.searchable,
+	                    placeholder: 'speciality' }),
+	                React.createElement(Select, { ref: 'stateSelect',
+	                    options: this.props.regionsOptions,
+	                    optionRenderer: this.renderOption,
+	                    value: this.state.regionId,
+	                    onChange: this.updateFilterValue.bind(this, 'regionId'),
+	                    valueRenderer: this.renderValue,
+	                    searchable: this.state.searchable,
+	                    placeholder: 'region' }),
+	                React.createElement(Select, { ref: 'stateSelect',
+	                    options: this.state.createdByOptions,
+	                    optionRenderer: this.renderOption,
+	                    value: this.state.createdBy,
+	                    onChange: this.updateFilterValue.bind(this, 'createdBy'),
+	                    valueRenderer: this.renderValue,
+	                    searchable: this.state.searchable,
+	                    placeholder: 'created by' }),
+	                React.createElement(Select, { ref: 'stateSelect',
+	                    options: this.props.accountTypesOptions,
+	                    optionRenderer: this.renderOption,
+	                    value: this.state.accountTypeId,
+	                    onChange: this.updateFilterValue.bind(this, 'accountTypeId'),
+	                    valueRenderer: this.renderValue,
+	                    searchable: this.state.searchable,
+	                    placeholder: 'Package' }),
+	                React.createElement(Select, { ref: 'stateSelect',
+	                    options: this.state.stateOptions,
+	                    optionRenderer: this.renderOption,
+	                    value: this.state.showInSearch,
+	                    onChange: this.updateFilterValue.bind(this, 'showInSearch'),
+	                    valueRenderer: this.renderValue,
+	                    searchable: this.state.searchable,
+	                    placeholder: 'State' }),
+	                React.createElement(Select, { ref: 'stateSelect',
+	                    options: this.state.activitiesOptions,
+	                    optionRenderer: this.renderOption,
+	                    value: this.state.lastActivities,
+	                    onChange: this.updateFilterValue.bind(this, 'lastActivities'),
+	                    valueRenderer: this.renderValue,
+	                    searchable: this.state.searchable,
+	                    placeholder: 'last activities' }),
+	                React.createElement(Select, { ref: 'stateSelect',
+	                    options: this.state.orderOptions,
+	                    optionRenderer: this.renderOption,
+	                    value: this.state.orderBy,
+	                    onChange: this.updateFilterValue.bind(this, 'orderBy'),
+	                    valueRenderer: this.renderValue,
+	                    searchable: this.state.searchable,
+	                    placeholder: 'order by' })
 	            ),
 	            React.createElement(
 	                'div',
@@ -44142,8 +44264,16 @@
 	                    { className: 'select-period__label' },
 	                    'Choose period'
 	                ),
-	                React.createElement(Datetime, null),
-	                React.createElement(Datetime, null)
+	                React.createElement(Datetime, { onChange: _utils.setValueToState.bind(this, 'beginning'),
+	                    timeFormat: false, value: this.state.beginning,
+	                    locale: 'pt-pt',
+	                    input: true,
+	                    closeOnSelect: true }),
+	                React.createElement(Datetime, { onChange: _utils.setValueToState.bind(this, 'end'),
+	                    timeFormat: false, value: this.state.end,
+	                    locale: 'pt-pt',
+	                    input: true,
+	                    closeOnSelect: true })
 	            ),
 	            React.createElement(
 	                'a',
@@ -46791,9 +46921,38 @@
 	        // If passed data is existing appointment, get its full details.
 	        if (this.props.id != undefined) {
 	            this.getClinicInfo(this.props.id, this.prepareSelects);
-	            //document.getElementById('confirm-button').addEventListener("click",
-	            //    this.handleDelete.bind(this, this.props.id));
+	            document.getElementById('confirm-button').addEventListener("click", this.handleDelete.bind(this, this.props.id));
 	        }
+	    },
+
+	    handleDelete: function handleDelete(id) {
+	        (0, _utils.showSpinner)();
+	        var tokenValue = $("meta[name='_csrf']").attr("content");
+	        $.ajax({
+	            url: "/api/superuser/deleteClinic?id=" + id, dataType: 'json', headers: {
+	                'Accept': 'application/json', 'X-CSRF-TOKEN': tokenValue
+	            }, type: 'DELETE', cache: false, success: function (data) {
+	                (0, _utils.hideSpinner)();
+	                (0, _utils.hideMessage)('confirm');
+	                this.removeFromClinicsList(id);
+	            }.bind(this), error: function (xhr, status, err) {
+	                (0, _utils.hideSpinner)();
+	                (0, _utils.hideMessage)('confirm');
+	                (0, _utils.showMessage)('fail', 'Failed to delete the clinic', 'Try again later');
+	                console.error(this.props.url, status, err.toString());
+	            }.bind(this)
+	        });
+	    },
+
+	    removeFromClinicsList: function removeFromClinicsList(id) {
+	        var tempClinics = JSON.parse(JSON.stringify(this.props.clinics));
+	        for (var i = 0; i < tempClinics.resultSet.length; i++) {
+	            if (tempClinics.resultSet[i].clinic_id == id) {
+	                tempClinics.resultSet.splice(i, 1);
+	                break;
+	            }
+	        }
+	        this.props.dispatch((0, _actions.setClinicsList)(tempClinics));
 	    },
 
 	    renderSelectedOptions: function renderSelectedOptions(mode, options) {
@@ -47100,6 +47259,29 @@
 	        });
 	    },
 
+	    saveAccountType: function saveAccountType() {
+	        event.preventDefault();
+	        if (this.state.clinic.clinic.clinic_id == undefined) {
+	            (0, _utils.showMessage)('fail', 'Save clinic first', 'Really.');
+	            return;
+	        }
+	        (0, _utils.showSpinner)();
+	        var tokenValue = $("meta[name='_csrf']").attr("content");
+	        $.ajax({
+	            url: "/api/superuser/setPackage?clinicId=" + this.state.clinic.clinic.clinic_id + "&accountTypeId=" + this.state.clinic.clinic.accountType.id + "&validity=" + this.state.clinic.clinic.paidTill, dataType: 'json', headers: {
+	                'Accept': 'application/json', 'Content-Type': 'application/json',
+	                'X-CSRF-TOKEN': tokenValue
+	            }, type: 'POST', data: JSON.stringify({}), cache: false, success: function (data) {
+	                (0, _utils.hideSpinner)();
+	                (0, _utils.showMessage)('success', 'Success', 'Package changed successfully');
+	            }.bind(this), error: function (xhr, status, err) {
+	                console.log("Error", xhr, status, err);
+	                (0, _utils.hideSpinner)();
+	                (0, _utils.showMessage)('fail', 'Error', 'Error changing package, please try again');
+	            }.bind(this)
+	        });
+	    },
+
 	    getClinicInfo: function getClinicInfo(id, callback) {
 	        (0, _utils.showSpinner)();
 
@@ -47129,7 +47311,7 @@
 
 	    handleValidityDateChange: function handleValidityDateChange(date) {
 	        var tempClinic = JSON.parse(JSON.stringify(this.state.clinic));
-	        tempClinic.clinic.paidTill = moment.utc(date);
+	        tempClinic.clinic.paidTill = moment(date);
 	        this.setState({
 	            clinic: tempClinic
 	        });
@@ -47249,8 +47431,10 @@
 	                    ),
 	                    React.createElement(
 	                        'a',
-	                        { className: 'edit' },
-	                        React.createElement('i', { className: 'fa fa-trash', 'aria-hidden': 'true' }),
+	                        { className: 'edit',
+	                            onClick: _utils.showMessage.bind(null, 'confirm', 'Delete this clinic?', 'Are you sure?') },
+	                        React.createElement('i', {
+	                            className: 'fa fa-trash', 'aria-hidden': 'true' }),
 	                        'Delete clinic'
 	                    )
 	                ),
@@ -47569,18 +47753,20 @@
 	                    ),
 	                    React.createElement(Datetime, { onChange: this.handleValidityDateChange,
 	                        isValidDate: this.isValidityDateValid,
-	                        timeFormat: false, value: this.state.clinic.clinic.paidTill,
+	                        timeFormat: false,
+	                        value: this.state.clinic.clinic.paidTill,
 	                        locale: 'pt-pt',
 	                        input: true,
 	                        closeOnSelect: true })
 	                ),
 	                React.createElement(
 	                    'button',
-	                    { type: 'button', className: 'btn form__btn' },
+	                    { type: 'button', className: 'btn form__btn',
+	                        onClick: this.saveAccountType },
 	                    React.createElement(
 	                        'span',
 	                        null,
-	                        'Guardar'
+	                        'Guardar pacote'
 	                    )
 	                )
 	            )

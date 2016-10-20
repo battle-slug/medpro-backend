@@ -18,7 +18,8 @@
 	th:href="@{/resources/css/fonts/Korolev_Condensed/stylesheet.css}" />
 <link rel="stylesheet" type="text/css"
 	th:href="@{/resources/css/fonts/Korolev_Compressed/stylesheet.css}" />
-	<link rel="stylesheet" href="http://code.jquery.com/ui/1.11.4/themes/smoothness/jquery-ui.css" />
+<link rel="stylesheet"
+	href="http://code.jquery.com/ui/1.11.4/themes/smoothness/jquery-ui.css" />
 
 <script th:src="@{/resources/js/jquery-1.11.3.min.js}"></script>
 
@@ -26,13 +27,13 @@
 
 </head>
 <body>
-	<div class="shadow-layer" id="spinner">
-		<i class="fa fa-spinner fa-pulse fa-3x fa-fw"></i>
-	</div>
 
 	<div id="react_target"></div>
 
-
+	<script th:src="@{/resources/js/superuserbundle.js}"></script>
+	<div class="shadow-layer" id="spinner">
+		<i class="fa fa-spinner fa-pulse fa-3x fa-fw"></i>
+	</div>
 	<!-- Alert_success -->
 	<div id="success-alert" class="alert invisible">
 		<div class="alert-block alert-block--success">
@@ -42,8 +43,8 @@
 			<button id="success-alert-closeButton" class="btn btn--center">
 				<span>Fechar</span>
 			</button>
-			<a id="success-alert-close" class="alert__close"> <i class="fa fa-close"
-				aria-hidden="true"></i>
+			<a id="success-alert-close" class="alert__close"> <i
+				class="fa fa-close" aria-hidden="true"></i>
 			</a>
 		</div>
 	</div>
@@ -63,21 +64,21 @@
 			<button id="fail-alert-closeButton" class="btn btn--center">
 				<span>Fechar</span>
 			</button>
-			<a id="fail-alert-close" class="alert__close"> <i class="fa fa-close"
-				aria-hidden="true"></i>
+			<a id="fail-alert-close" class="alert__close"> <i
+				class="fa fa-close" aria-hidden="true"></i>
 			</a>
 		</div>
 	</div>
-	
-		<!-- Alert_confirm -->
+
+	<!-- Alert_confirm -->
 	<div id="confirm-alert" class="alert invisible">
 		<div class="alert-block alert-block--confirm">
 			<h2 id="confirm-header" class="alert__title"></h2>
 			<p id="confirm-text" class="alert__text alert__text--additional"></p>
 
 			<p class="alert__text alert__text--warning">
-				<span class="attention">Atenção!</span>
-				<span>Você não pode cancelar a sua escolha</span>
+				<span class="attention">Atenção!</span> <span>Você não pode
+					cancelar a sua escolha</span>
 			</p>
 			<button id="confirm-button" class="btn btn--yes">
 				<span>Sim</span>
@@ -85,12 +86,12 @@
 			<button id="confirm-alert-closeButton" class="btn btn--no">
 				<span>Não</span>
 			</button>
-			<a  id="confirm-alert-close" class="alert__close">
-				<i class="fa fa-close" aria-hidden="true"></i>
+			<a id="confirm-alert-close" class="alert__close"> <i
+				class="fa fa-close" aria-hidden="true"></i>
 			</a>
 		</div>
 	</div>
-	
-	<script th:src="@{/resources/js/superuserbundle.js}"></script>
+
+
 </body>
 </html>

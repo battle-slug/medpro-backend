@@ -26,6 +26,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import com.demshin.medpro.dto.ClinicUserDTO;
 import com.demshin.medpro.entities.Clinic;
 import com.demshin.medpro.entities.ClinicSuperuser;
+import com.demshin.medpro.entities.User;
 import com.demshin.medpro.exception.IllegalDataException;
 import com.demshin.medpro.service.AppointmentService;
 import com.demshin.medpro.service.ClinicService;
@@ -127,9 +128,8 @@ public class SuperuserRestController {
 			if (isAdmin) {
 				try {
 					Clinic saved = clinicService.saveClinicUser(clinicUserDTO, userDetails, true);
-					clinics = clinicService.getListForSuperuser(
-					        saved.getClinic_id(), -1L, "all", "all", "all", "all", "all",
-					        "commercial_name", 1, "all", "all");
+					clinics = clinicService.getListForSuperuser(saved.getClinic_id(), -1L, -1L, -1L,
+					        "all", "all", "all", "all", "all", "commercial_name", 1, "all", "all");
 					List<ClinicSuperuser> resultList = (List<ClinicSuperuser>) clinics
 					        .get("resultSet");
 					ClinicSuperuser result = resultList.get(0);
@@ -153,10 +153,11 @@ public class SuperuserRestController {
 	@ResponseBody
 	@RequestMapping(value = "/api/superuser/clinics", method = RequestMethod.GET, produces = {
 	        "application/json" })
-	public ResponseEntity getClinics(HttpServletRequest request,
-	        HttpServletResponse response,
+	public ResponseEntity getClinics(HttpServletRequest request, HttpServletResponse response,
 	        @RequestParam(value = "clinicId", defaultValue = "-1") String clinicId,
 	        @RequestParam(value = "specialityId", defaultValue = "-1") String specialityId,
+	        @RequestParam(value = "regionId", defaultValue = "-1") String regionId,
+	        @RequestParam(value = "accountTypeId", defaultValue = "-1") String accountTypeId,
 	        @RequestParam(value = "page", defaultValue = "1") int page,
 	        @RequestParam(value = "state", defaultValue = "all") String state,
 	        @RequestParam(value = "inactive", defaultValue = "all") String inactiveForLast10Days,
@@ -170,16 +171,18 @@ public class SuperuserRestController {
 		if (principal instanceof UserDetails) {
 			UserDetails principalUserDetails = (UserDetails) principal;
 			String username = principalUserDetails.getUsername();
-			logger.info(
-			        "List of clinics requested by superuser panel with logged in user "
-			    + "{}", username);
+			logger.info("List of clinics requested by superuser panel with logged in user " + "{}",
+			        username);
 			Map<String, Object> clinics = clinicService.getListForSuperuser(
 			        Long.parseLong(clinicId), Long.parseLong(specialityId),
-			        state, createdBy, inactiveForLast10Days, editedProfile, paidAccount, orderBy,
-			        page, beginning, end);
+			        Long.parseLong(regionId), Long.parseLong(accountTypeId), state, createdBy,
+			        inactiveForLast10Days, editedProfile, paidAccount, orderBy, page, beginning,
+			        end);
 			Map<String, Object> queryParams = new HashMap<>();
 			queryParams.put("clinicId", clinicId);
 			queryParams.put("specialityId", specialityId);
+			queryParams.put("regionId", regionId);
+			queryParams.put("accountTypeId", accountTypeId);
 			queryParams.put("state", state);
 			queryParams.put("inactive", inactiveForLast10Days);
 			queryParams.put("editedProfile", editedProfile);
@@ -195,6 +198,81 @@ public class SuperuserRestController {
 			logger.info("Principal is anonimous or not authorized");
 			return new ResponseEntity<>(HttpStatus.FORBIDDEN);
 		}
+	}
+
+	@ResponseBody
+	@RequestMapping(value = "/api/superuser/deleteClinic", method = RequestMethod.DELETE, produces = {
+	        "application/json" })
+	public ResponseEntity deleteClinic(HttpServletRequest request, HttpServletResponse response,
+	        @RequestParam(value = "id", defaultValue = "-1") String clinicId) {
+		Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+		if (principal instanceof UserDetails) {
+			UserDetails userDetails = (UserDetails) principal;
+			String username = userDetails.getUsername();
+			logger.info("Deleting Clinic id {} requested by logged in user {}", clinicId, username);
+			boolean isAdmin = false;
+			Collection<? extends GrantedAuthority> authorities = userDetails.getAuthorities();
+			for (GrantedAuthority grantedAuthority : authorities) {
+				if (grantedAuthority.getAuthority().equals("ROLE_ADMIN")) {
+					isAdmin = true;
+					break;
+				}
+			}
+			if (isAdmin) {
+				try {
+					clinicService.delete(Long.parseLong(clinicId), ((User) userDetails).getUser_id());
+				} catch (NumberFormatException | IllegalDataException e) {
+					e.printStackTrace();
+					return new ResponseEntity<>("", HttpStatus.UNPROCESSABLE_ENTITY);
+				}
+				logger.info("Successfully deleted clinic {} by user {}", clinicId, username);
+				return new ResponseEntity<>("", HttpStatus.OK);
+			}
+		}
+		logger.info("Principal is anonimous or not authorized");
+		return new ResponseEntity<>(HttpStatus.FORBIDDEN);
+
+	}
+
+	@ResponseBody
+	@RequestMapping(value = "/api/superuser/setPackage", method = RequestMethod.POST, produces = {
+	        "application/json" })
+	public ResponseEntity deleteClinic(HttpServletRequest request, HttpServletResponse response,
+	        @RequestParam(value = "clinicId", defaultValue = "-1") String clinicId,
+	        @RequestParam(value = "accountTypeId", defaultValue = "-1") String accountTypeId,
+	        @RequestParam(value = "validity", defaultValue = "all") String validity) {
+		Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+		if (principal instanceof UserDetails) {
+			UserDetails userDetails = (UserDetails) principal;
+			String username = userDetails.getUsername();
+			logger.info(
+			        "Setting package id {} valid till {} for Clinic id {} requested by logged in user {}",
+			        accountTypeId, validity, clinicId, username);
+			boolean isAdmin = false;
+			Collection<? extends GrantedAuthority> authorities = userDetails.getAuthorities();
+			for (GrantedAuthority grantedAuthority : authorities) {
+				if (grantedAuthority.getAuthority().equals("ROLE_ADMIN")) {
+					isAdmin = true;
+					break;
+				}
+			}
+			if (isAdmin) {
+				try {
+					clinicService.changePackage(Long.parseLong(clinicId),
+					        ((User) userDetails).getUser_id(), Long.parseLong(accountTypeId),
+					        validity);
+				} catch (NumberFormatException | IllegalDataException e) {
+					e.printStackTrace();
+					return new ResponseEntity<>("", HttpStatus.UNPROCESSABLE_ENTITY);
+				}
+				logger.info("Successfully changed package for clinic {} by user {}", clinicId,
+				        username);
+				return new ResponseEntity<>("", HttpStatus.OK);
+			}
+		}
+		logger.info("Principal is anonimous or not authorized");
+		return new ResponseEntity<>(HttpStatus.FORBIDDEN);
+
 	}
 
 }

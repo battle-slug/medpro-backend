@@ -6,6 +6,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import org.joda.time.DateTime;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -78,9 +79,20 @@ public class ClinicServiceImpl implements ClinicService {
 	}
 
 	@Override
-	public boolean delete(Long id) {
-		// TODO Auto-generated method stub
-		return false;
+	public void delete(Long id, Long changedById) throws IllegalDataException {
+		logger.info("Deleting clinic with id {}", id);
+		Clinic clinic = dao.findLazy(id);
+		User changedBy = userService.findById(changedById);
+		if (changedBy == null) {
+			logger.warn("User id: {} not found; delete operation cancelled", changedById);
+			IllegalDataException e = new IllegalDataException();
+			throw e;
+		}
+		State stateDeleted = stateService.getByType(StateType.DELETED.getName());
+		clinic.setState(stateDeleted);
+		clinic.setChangedBy(changedBy);
+		dao.update(clinic);
+		logger.info("Successfully deleted clinic with id {}", id);
 	}
 
 	@Override
@@ -195,12 +207,26 @@ public class ClinicServiceImpl implements ClinicService {
 		boolean userChanged = false;
 		if (isAdmin) {
 			errors.addAll(validationService.validateEmail(userDTO.getEmail()));
+			if (errors.isEmpty()) {
+				User user = userService.findByEmail(userDTO.getEmail());
+				if (user != null) {
+					errors.add(String.format("User with email %s already exists.",
+					        userDTO.getEmail()));
+				}
+			}
 			return errors;
 		}
 
 		if (user_id == null) {
 			logger.info("Validating new user");
 			errors.addAll(validationService.validateEmail(userDTO.getEmail()));
+			if (errors.isEmpty()) {
+				User user = userService.findByEmail(userDTO.getEmail());
+				if (user != null) {
+					errors.add(String.format("User with email %s already exists.",
+					        userDTO.getEmail()));
+				}
+			}
 			errors.addAll(validationService.validatePassword(userDTO.getPasswordNew()));
 			logger.info("Returning errors list size {} after validating new user", errors.size());
 		} else {
@@ -297,6 +323,7 @@ public class ClinicServiceImpl implements ClinicService {
 			State newState = stateService.getByType(StateType.INACTIVE.getName());
 
 			user.setEmail(userDTO.getEmail());
+			user.setUsername(userDTO.getEmail());
 			user.setState(newState);
 			user = userService.update(user);
 			clinicChanged.setState(newState);
@@ -356,7 +383,8 @@ public class ClinicServiceImpl implements ClinicService {
 	}
 
 	@Override
-	public Map<String, Object> getListForSuperuser(Long clinicId, Long specialityId, String state,
+	public Map<String, Object> getListForSuperuser(Long clinicId, Long specialityId, Long regionId,
+	        Long accountTypeId, String state,
 	        String createdBy, String notActive, String editedProfile, String paidPackage,
 	        String orderBy, int pageNumber, String beginning, String end) {
 
@@ -367,6 +395,12 @@ public class ClinicServiceImpl implements ClinicService {
 		}
 		if (clinicId > 0) {
 			params.put(Constants.PARAM_CLINIC_ID, clinicId);
+		}
+		if (regionId > 0) {
+			params.put(Constants.PARAM_REGION_ID, regionId);
+		}
+		if (accountTypeId > 0) {
+			params.put(Constants.PARAM_ACCOUNT_TYPE_ID, accountTypeId);
 		}
 		if (!beginning.equals(Constants.ALL) && !end.equals(Constants.ALL)) {
 			params.put(Constants.PARAM_BEGINNING, beginning);
@@ -395,6 +429,33 @@ public class ClinicServiceImpl implements ClinicService {
 		results.put("resultSet", dao.getListForSuperuser(params));
 		results.put("currentPage", pageNumber);
 		return results;
+	}
+
+	@Override
+	public void changePackage(long id, Long changedById, long accountTypeId, String validity)
+	        throws IllegalDataException {
+		logger.info("Changing to accounttype {} with validity {} clinic id {} by user id {}",
+		        accountTypeId, validity, id, changedById);
+		Clinic clinic = dao.findLazy(id);
+		User changedBy = userService.findById(changedById);
+		if (changedBy == null) {
+			logger.warn("User id: {} not found; changing accounttype operation cancelled",
+			        changedById);
+			IllegalDataException e = new IllegalDataException();
+			throw e;
+		}
+		AccountType accountType = accountTypeService.findById(accountTypeId);
+		if (accountType == null) {
+			logger.warn("Accounttype id: {} not found; changing accounttype operation cancelled",
+			        accountTypeId);
+			IllegalDataException e = new IllegalDataException();
+			throw e;
+		}
+		clinic.setPaidTill(new DateTime(validity).toDate());
+		clinic.setAccountType(accountType);
+		clinic.setChangedBy(changedBy);
+		dao.update(clinic);
+		logger.info("Successfully changed accounttype for clinic with id {}", id);
 	}
 
 }

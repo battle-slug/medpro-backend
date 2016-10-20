@@ -46,6 +46,7 @@ public class Constants {
 	public static final String PARAM_DOCTOR_PROFILE_ID = "doctorprofile_id";
 	public static final String PARAM_REGION_ID = "region_id";
 	public static final String PARAM_PATIENT_ID = "patient_id";
+	public static final String PARAM_ACCOUNT_TYPE_ID = "accounttype_id";
 	public static final String PARAM_BEGINNING = "beginning";
 	public static final String PARAM_END = "end";
 	public static final String PARAM_PAID_ACCOUNT = "paidAccount";

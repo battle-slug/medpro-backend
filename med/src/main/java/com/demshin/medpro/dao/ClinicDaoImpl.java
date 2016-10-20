@@ -30,8 +30,8 @@ public class ClinicDaoImpl extends GenericDaoImpl<Clinic> implements ClinicDao {
 	public Object find(Object id) {
 		logger.info("Fetching clinic with id {}", id);
 		TypedQuery<Clinic> query = em.createQuery(
-				"select distinct e from Clinic e left outer join fetch e.specialities left outer join fetch e.reviews left outer join fetch e.promos left outer join fetch e.regions left outer join fetch e.insuranceCompanies where e.clinic_id=:clinic_id",
-				Clinic.class);
+		        "select distinct e from Clinic e left outer join fetch e.specialities left outer join fetch e.reviews left outer join fetch e.promos left outer join fetch e.regions left outer join fetch e.insuranceCompanies where e.clinic_id=:clinic_id",
+		        Clinic.class);
 		query.setParameter("clinic_id", id);
 		Clinic clinic = null;
 		try {
@@ -47,12 +47,13 @@ public class ClinicDaoImpl extends GenericDaoImpl<Clinic> implements ClinicDao {
 	public Clinic findLazy(Long id) {
 		logger.info("Fetching lazy clinic with id {}", id);
 		Clinic clinic = null;
-		try {
-			clinic = em.find(Clinic.class, id);
+
+		clinic = em.find(Clinic.class, id);
+		if (clinic != null) {
 			clinic.getInsuranceCompanies();
 			clinic.getSpecialities();
 			logger.info("Found lazy clinic with id {}, returning", id);
-		} catch (NoResultException e) {
+		} else {
 			logger.warn("Clinic lazy with id {}, not found", id);
 		}
 		return clinic;
@@ -83,7 +84,6 @@ public class ClinicDaoImpl extends GenericDaoImpl<Clinic> implements ClinicDao {
 		String order = (String) params.remove(Constants.PARAM_ORDER_BY);
 		Date endDate = (Date) params.remove(Constants.PARAM_END);
 		Date beginningDate = (Date) params.remove(Constants.PARAM_BEGINNING);
-
 
 		queryString.append(getQueryParams(params, SqlQueries.ALIAS_CSP, SqlQueries.WHERE));
 
