@@ -1,12 +1,16 @@
 package com.demshin.medpro.service;
 
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeFormatterBuilder;
+import java.time.temporal.ChronoField;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.joda.time.DateTime;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -451,7 +455,14 @@ public class ClinicServiceImpl implements ClinicService {
 			IllegalDataException e = new IllegalDataException();
 			throw e;
 		}
-		clinic.setPaidTill(new DateTime(validity).toDate());
+		DateTimeFormatter formatter = new DateTimeFormatterBuilder()
+		        .appendPattern("MM/dd/yyyy[ [HH][:mm][:ss][.SSS]]")
+		        .parseDefaulting(ChronoField.HOUR_OF_DAY, 0)
+		        .parseDefaulting(ChronoField.MINUTE_OF_HOUR, 0)
+		        .parseDefaulting(ChronoField.SECOND_OF_MINUTE, 0).toFormatter();
+		LocalDate dateTime = LocalDate.parse(validity, formatter);
+		clinic.setPaidTill(
+		        Date.from(dateTime.atStartOfDay(ZoneId.of("UTC")).toInstant()));
 		clinic.setAccountType(accountType);
 		clinic.setChangedBy(changedBy);
 		dao.update(clinic);
