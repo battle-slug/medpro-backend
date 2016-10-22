@@ -1,5 +1,6 @@
 package com.demshin.medpro.controller;
 
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
@@ -26,6 +27,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import com.demshin.medpro.dto.ClinicUserDTO;
 import com.demshin.medpro.entities.Clinic;
 import com.demshin.medpro.entities.ClinicSuperuser;
+import com.demshin.medpro.entities.Option;
 import com.demshin.medpro.entities.User;
 import com.demshin.medpro.exception.IllegalDataException;
 import com.demshin.medpro.service.AppointmentService;
@@ -237,7 +239,7 @@ public class SuperuserRestController {
 	@ResponseBody
 	@RequestMapping(value = "/api/superuser/setPackage", method = RequestMethod.POST, produces = {
 	        "application/json" })
-	public ResponseEntity deleteClinic(HttpServletRequest request, HttpServletResponse response,
+	public ResponseEntity changePackage(HttpServletRequest request, HttpServletResponse response,
 	        @RequestParam(value = "clinicId", defaultValue = "-1") String clinicId,
 	        @RequestParam(value = "accountTypeId", defaultValue = "-1") String accountTypeId,
 	        @RequestParam(value = "validity", defaultValue = "all") String validity) {
@@ -257,6 +259,7 @@ public class SuperuserRestController {
 				}
 			}
 			if (isAdmin) {
+
 				try {
 					clinicService.changePackage(Long.parseLong(clinicId),
 					        ((User) userDetails).getUser_id(), Long.parseLong(accountTypeId),
@@ -267,12 +270,45 @@ public class SuperuserRestController {
 				}
 				logger.info("Successfully changed package for clinic {} by user {}", clinicId,
 				        username);
-				return new ResponseEntity<>("", HttpStatus.OK);
+				Map<String, Object> clinics = new HashMap<>();
+				clinics = clinicService.getListForSuperuser(Long.parseLong(clinicId), -1L, -1L, -1L,
+				        "all", "all", "all", "all", "all", "commercial_name", 1, "all", "all");
+				List<ClinicSuperuser> resultList = (List<ClinicSuperuser>) clinics.get("resultSet");
+				ClinicSuperuser result = resultList.get(0);
+				return new ResponseEntity<>(result, HttpStatus.OK);
 			}
 		}
 		logger.info("Principal is anonimous or not authorized");
 		return new ResponseEntity<>(HttpStatus.FORBIDDEN);
+	}
 
+	/*
+	 * Returns list of Patient names filtered with substring in the patients's
+	 * name.
+	 */
+	@ResponseBody
+	@RequestMapping(value = "/api/findClinicByName", method = RequestMethod.GET, produces = {
+	        "application/json" })
+	public ResponseEntity findClinicByName(HttpServletRequest request,
+	        HttpServletResponse response,
+	        @RequestParam(value = "input", defaultValue = "") String input) {
+		Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+		if (principal instanceof UserDetails) {
+			String username = ((UserDetails) principal).getUsername();
+			logger.info("Clinic names for input {} requested by logged in user {}", input,
+			        username);
+			List<Option> names = new ArrayList<Option>();
+			if (input.trim().length() > 0) {
+				names = clinicService.getClinicNames(input);
+			}
+			logger.info(
+			        "Returning clinic names list of size {} for input {} requested by logged in user {}",
+			        names.size(), input, username);
+			return new ResponseEntity<>(names, HttpStatus.OK);
+		} else {
+			logger.warn("Principal is anonimous, not autorized");
+			return new ResponseEntity<>(HttpStatus.FORBIDDEN);
+		}
 	}
 
 }

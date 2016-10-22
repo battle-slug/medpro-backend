@@ -45,6 +45,8 @@ public class ClinicSuperuser implements Serializable {
 	private Boolean editedProfile;
 	@Column(name = "inactivefor10days")
 	private Boolean inactivefor10days;
+	@Column(name = "visitedProfile")
+	private Boolean visitedProfile;
 
 	public Long getClinic_id() {
 		return clinic_id;
@@ -155,5 +157,13 @@ public class ClinicSuperuser implements Serializable {
 
 	public void setClinicsUser(String clinicsUser) {
 		this.clinicsUser = clinicsUser;
+	}
+
+	public Boolean getVisitedProfile() {
+		return visitedProfile;
+	}
+
+	public void setVisitedProfile(Boolean visitedProfile) {
+		this.visitedProfile = visitedProfile;
 	}
 }

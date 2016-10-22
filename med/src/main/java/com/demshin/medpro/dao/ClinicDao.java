@@ -13,4 +13,6 @@ public interface ClinicDao extends GenericDao {
 	List<ClinicSuperuser> getListForSuperuser(Map<String, Object> params);
 
 	long countForSuperuser(HashMap<String, Object> params);
+
+	List<ClinicSuperuser> getByName(String input);
 }

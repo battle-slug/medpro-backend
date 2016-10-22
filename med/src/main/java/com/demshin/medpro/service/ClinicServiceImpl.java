@@ -8,8 +8,10 @@ import java.time.temporal.ChronoField;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -26,6 +28,8 @@ import com.demshin.medpro.dto.Results;
 import com.demshin.medpro.dto.UserDTO;
 import com.demshin.medpro.entities.AccountType;
 import com.demshin.medpro.entities.Clinic;
+import com.demshin.medpro.entities.ClinicSuperuser;
+import com.demshin.medpro.entities.Option;
 import com.demshin.medpro.entities.SpecialityDescription;
 import com.demshin.medpro.entities.State;
 import com.demshin.medpro.entities.User;
@@ -213,7 +217,7 @@ public class ClinicServiceImpl implements ClinicService {
 			errors.addAll(validationService.validateEmail(userDTO.getEmail()));
 			if (errors.isEmpty()) {
 				User user = userService.findByEmail(userDTO.getEmail());
-				if (user != null) {
+				if (user != null && user_id != user.getUser_id()) {
 					errors.add(String.format("User with email %s already exists.",
 					        userDTO.getEmail()));
 				}
@@ -467,6 +471,21 @@ public class ClinicServiceImpl implements ClinicService {
 		clinic.setChangedBy(changedBy);
 		dao.update(clinic);
 		logger.info("Successfully changed accounttype for clinic with id {}", id);
+	}
+
+	@Override
+	public List<Option> getClinicNames(String input) {
+		List<ClinicSuperuser> clinics = dao.getByName(input);
+		List<Option> options = new ArrayList<>();
+		Set<String> names = new HashSet<>();
+		for (ClinicSuperuser clinic : clinics) {
+			String name = clinic.getCommercial_name();
+			if (!names.contains(name)) {
+				options.add(new Option(name, name));
+				names.add(name);
+			}
+		}
+		return options;
 	}
 
 }

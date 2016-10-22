@@ -8,6 +8,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 import com.demshin.medpro.dto.ClinicUserDTO;
 import com.demshin.medpro.dto.Results;
 import com.demshin.medpro.entities.Clinic;
+import com.demshin.medpro.entities.Option;
 import com.demshin.medpro.exception.IllegalDataException;
 
 public interface ClinicService {
@@ -35,5 +36,7 @@ public interface ClinicService {
 
 	public void changePackage(long clinicId, Long user_id, long accountTypeId, String validity)
 	        throws IllegalDataException;
+
+	public List<Option> getClinicNames(String input);
 
 }

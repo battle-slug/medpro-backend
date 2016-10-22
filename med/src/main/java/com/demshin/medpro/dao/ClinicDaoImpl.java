@@ -88,10 +88,10 @@ public class ClinicDaoImpl extends GenericDaoImpl<Clinic> implements ClinicDao {
 		queryString.append(getQueryParams(params, SqlQueries.ALIAS_CSP, SqlQueries.WHERE));
 
 		if (beginningDate != null) {
-			queryString.append(" and created > :beginning ");
+			queryString.append(" and changed > :beginning ");
 		}
 		if (endDate != null) {
-			queryString.append(" and created < :end ");
+			queryString.append(" and changed < :end ");
 		}
 
 		if (order.equals("name")) {
@@ -156,10 +156,10 @@ public class ClinicDaoImpl extends GenericDaoImpl<Clinic> implements ClinicDao {
 		queryString.append(getQueryParams(params, SqlQueries.ALIAS_CSP, SqlQueries.WHERE));
 
 		if (beginningDate != null) {
-			queryString.append(" and created > :beginning ");
+			queryString.append(" and changed > :beginning ");
 		}
 		if (endDate != null) {
-			queryString.append(" and created < :end ");
+			queryString.append(" and changed < :end ");
 		}
 
 		Query query = em.createNativeQuery(queryString.toString());
@@ -185,6 +185,27 @@ public class ClinicDaoImpl extends GenericDaoImpl<Clinic> implements ClinicDao {
 			logger.warn("ClinicSuperuser with passed parameters not found");
 		}
 		return count.longValue();
+	}
+
+	@Override
+	public List<ClinicSuperuser> getByName(String input) {
+		logger.info("Fetching clinics with name {}", input);
+		final StringBuilder queryString = new StringBuilder();
+		queryString.append(SqlQueries.CLINICS_FOR_SUPERUSER_MAIN_1);
+		queryString.append(SqlQueries.CLINICS_FOR_SUPERUSER_STATE_NO_CONDITION_2);
+		queryString.append(" where commercial_name like concat('%',:input,'%')");
+		Query query = em.createNativeQuery(queryString.toString(), ClinicSuperuser.class);
+		query.setParameter("input", input).setMaxResults(5);
+		query.setParameter(Constants.PARAM_STATE, StateType.DELETED.getName());
+		query.setMaxResults(5);
+		List<ClinicSuperuser> clinics = new ArrayList<>();
+		try {
+			clinics = query.getResultList();
+			logger.info("Returning {} clinics by name", clinics.size(), input);
+		} catch (NoResultException e) {
+			logger.info("No clinics found with name {}", input);
+		}
+		return clinics;
 	}
 
 }
