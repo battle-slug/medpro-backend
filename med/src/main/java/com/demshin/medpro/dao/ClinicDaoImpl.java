@@ -1,6 +1,8 @@
 package com.demshin.medpro.dao;
 
 import java.math.BigInteger;
+import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
@@ -82,17 +84,19 @@ public class ClinicDaoImpl extends GenericDaoImpl<Clinic> implements ClinicDao {
 		Integer pageSize = (Integer) params.remove(Constants.PARAM_PAGE_SIZE);
 		Integer pageNumber = (Integer) params.remove(Constants.PARAM_PAGE_NUMBER);
 		String order = (String) params.remove(Constants.PARAM_ORDER_BY);
-		Date endDate = (Date) params.remove(Constants.PARAM_END);
-		Date beginningDate = (Date) params.remove(Constants.PARAM_BEGINNING);
+		String endDate = (String) params.remove(Constants.PARAM_END);
+		String beginningDate = (String) params.remove(Constants.PARAM_BEGINNING);
 
 		queryString.append(getQueryParams(params, SqlQueries.ALIAS_CSP, SqlQueries.WHERE));
 
-		if (beginningDate != null) {
-			queryString.append(" and changed > :beginning ");
+		if (beginningDate != null && endDate != null) {
+			if (!params.isEmpty()) {
+				queryString.append(" and changed between :beginning and :end");
+			} else {
+				queryString.append(" where changed between :beginning and :end");
+			}
 		}
-		if (endDate != null) {
-			queryString.append(" and changed < :end ");
-		}
+
 
 		if (order.equals("name")) {
 			queryString.append(" order by commercial_name asc");
@@ -108,10 +112,13 @@ public class ClinicDaoImpl extends GenericDaoImpl<Clinic> implements ClinicDao {
 			query.setParameter(Constants.PARAM_STATE, state);
 		}
 		if (beginningDate != null) {
-			query.setParameter(Constants.PARAM_END, beginningDate);
+			query.setParameter(Constants.PARAM_BEGINNING,
+			        Date.from(LocalDate.parse(beginningDate).atStartOfDay(ZoneId.of("UTC"))
+			                .toInstant()));
 		}
 		if (endDate != null) {
-			query.setParameter(Constants.PARAM_BEGINNING, endDate);
+			query.setParameter(Constants.PARAM_END,
+			        Date.from(LocalDate.parse(endDate).atStartOfDay(ZoneId.of("UTC")).toInstant()));
 		}
 
 		if (pageSize != null && pageNumber != null) {
@@ -150,16 +157,17 @@ public class ClinicDaoImpl extends GenericDaoImpl<Clinic> implements ClinicDao {
 		Integer pageSize = (Integer) params.remove(Constants.PARAM_PAGE_SIZE);
 		Integer pageNumber = (Integer) params.remove(Constants.PARAM_PAGE_NUMBER);
 		String order = (String) params.remove(Constants.PARAM_ORDER_BY);
-		Date endDate = (Date) params.remove(Constants.PARAM_END);
-		Date beginningDate = (Date) params.remove(Constants.PARAM_BEGINNING);
+		String endDate = (String) params.remove(Constants.PARAM_END);
+		String beginningDate = (String) params.remove(Constants.PARAM_BEGINNING);
 
 		queryString.append(getQueryParams(params, SqlQueries.ALIAS_CSP, SqlQueries.WHERE));
 
-		if (beginningDate != null) {
-			queryString.append(" and changed > :beginning ");
-		}
-		if (endDate != null) {
-			queryString.append(" and changed < :end ");
+		if (beginningDate != null && endDate != null) {
+			if (!params.isEmpty()) {
+				queryString.append(" and changed between :beginning and :end");
+			} else {
+				queryString.append(" where changed between :beginning and :end");
+			}
 		}
 
 		Query query = em.createNativeQuery(queryString.toString());
@@ -172,10 +180,13 @@ public class ClinicDaoImpl extends GenericDaoImpl<Clinic> implements ClinicDao {
 			query.setParameter(Constants.PARAM_STATE, state);
 		}
 		if (beginningDate != null) {
-			query.setParameter(Constants.PARAM_END, beginningDate);
+			query.setParameter(Constants.PARAM_BEGINNING,
+			        Date.from(LocalDate.parse(beginningDate).atStartOfDay(ZoneId.of("UTC"))
+			                .toInstant()));
 		}
 		if (endDate != null) {
-			query.setParameter(Constants.PARAM_BEGINNING, endDate);
+			query.setParameter(Constants.PARAM_END,
+			        Date.from(LocalDate.parse(endDate).atStartOfDay(ZoneId.of("UTC")).toInstant()));
 		}
 		BigInteger count = null;
 		try {
