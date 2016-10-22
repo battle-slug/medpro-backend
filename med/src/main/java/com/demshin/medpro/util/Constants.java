@@ -52,5 +52,6 @@ public class Constants {
 	public static final String PARAM_PAID_ACCOUNT = "paidAccount";
 	public static final String PARAM_EDITED_PROFILE = "editedProfile";
 	public static final String PARAM_INACTIVE_FOR_10_DAYS = "inactivefor10days";
+	public static final String PARAM_VISITED_PROFILE = "visitedProfile";
 	public static final String PARAM_CREATED_BY_USER = "changedbyuser";
 }

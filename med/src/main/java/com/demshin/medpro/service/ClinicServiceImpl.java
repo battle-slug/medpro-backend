@@ -393,7 +393,8 @@ public class ClinicServiceImpl implements ClinicService {
 	@Override
 	public Map<String, Object> getListForSuperuser(Long clinicId, Long specialityId, Long regionId,
 	        Long accountTypeId, String state,
-	        String createdBy, String notActive, String editedProfile, String paidPackage,
+	        String createdBy, String inactiveForLast10Days, String editedProfile,
+	        String visitedProfile, String paidPackage,
 	        String orderBy, int pageNumber, String beginning, String end) {
 
 		Map params = new HashMap<String, Object>();
@@ -417,15 +418,18 @@ public class ClinicServiceImpl implements ClinicService {
 		if (!createdBy.equals(Constants.ALL)) {
 			params.put(Constants.PARAM_CREATED_BY_USER, createdBy);
 		}
-		if (!notActive.equals(Constants.ALL)) {
-			params.put(Constants.PARAM_INACTIVE_FOR_10_DAYS, notActive);
+		if (inactiveForLast10Days.equals(Constants.TRUE)) {
+			params.put(Constants.PARAM_INACTIVE_FOR_10_DAYS, true);
 		}
-		if (!editedProfile.equals(Constants.ALL)) {
-			params.put(Constants.PARAM_EDITED_PROFILE, createdBy);
+		if (visitedProfile.equals(Constants.FALSE)) {
+			params.put(Constants.PARAM_VISITED_PROFILE, false);
+		} else if (visitedProfile.equals(Constants.TRUE)) {
+			params.put(Constants.PARAM_VISITED_PROFILE, true);
 		}
-		if (!paidPackage.equals(Constants.ALL)) {
-			params.put(Constants.PARAM_PAID_ACCOUNT, paidPackage);
+		if (editedProfile.equals(Constants.TRUE)) {
+			params.put(Constants.PARAM_EDITED_PROFILE, true);
 		}
+
 		params.put(Constants.PARAM_PAGE_NUMBER, pageNumber);
 		params.put(Constants.PARAM_PAGE_SIZE, Constants.PAGE_SIZE);
 		params.put(Constants.PARAM_STATE, state);

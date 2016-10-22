@@ -131,7 +131,8 @@ public class SuperuserRestController {
 				try {
 					Clinic saved = clinicService.saveClinicUser(clinicUserDTO, userDetails, true);
 					clinics = clinicService.getListForSuperuser(saved.getClinic_id(), -1L, -1L, -1L,
-					        "all", "all", "all", "all", "all", "commercial_name", 1, "all", "all");
+					        "all", "all", "all", "all", "all", "all", "commercial_name", 1, "all",
+					        "all");
 					List<ClinicSuperuser> resultList = (List<ClinicSuperuser>) clinics
 					        .get("resultSet");
 					ClinicSuperuser result = resultList.get(0);
@@ -162,8 +163,9 @@ public class SuperuserRestController {
 	        @RequestParam(value = "accountTypeId", defaultValue = "-1") String accountTypeId,
 	        @RequestParam(value = "page", defaultValue = "1") int page,
 	        @RequestParam(value = "state", defaultValue = "all") String state,
-	        @RequestParam(value = "inactive", defaultValue = "all") String inactiveForLast10Days,
 	        @RequestParam(value = "editedProfile", defaultValue = "all") String editedProfile,
+	        @RequestParam(value = "inactivefor10days", defaultValue = "all") String inactivefor10days,
+	        @RequestParam(value = "visitedProfile", defaultValue = "all") String visitedProfile,
 	        @RequestParam(value = "createdBy", defaultValue = "all") String createdBy,
 	        @RequestParam(value = "paidAccount", defaultValue = "all") String paidAccount,
 	        @RequestParam(value = "orderBy", defaultValue = "commercial_name") String orderBy,
@@ -178,7 +180,8 @@ public class SuperuserRestController {
 			Map<String, Object> clinics = clinicService.getListForSuperuser(
 			        Long.parseLong(clinicId), Long.parseLong(specialityId),
 			        Long.parseLong(regionId), Long.parseLong(accountTypeId), state, createdBy,
-			        inactiveForLast10Days, editedProfile, paidAccount, orderBy, page, beginning,
+			        inactivefor10days, editedProfile, visitedProfile, paidAccount, orderBy,
+			        page, beginning,
 			        end);
 			Map<String, Object> queryParams = new HashMap<>();
 			queryParams.put("clinicId", clinicId);
@@ -186,8 +189,9 @@ public class SuperuserRestController {
 			queryParams.put("regionId", regionId);
 			queryParams.put("accountTypeId", accountTypeId);
 			queryParams.put("state", state);
-			queryParams.put("inactive", inactiveForLast10Days);
 			queryParams.put("editedProfile", editedProfile);
+			queryParams.put("visitedProfile", visitedProfile);
+			queryParams.put("inactivefor10days", inactivefor10days);
 			queryParams.put("createdBy", createdBy);
 			queryParams.put("paidAccount", paidAccount);
 			queryParams.put("orderBy", orderBy);
@@ -272,7 +276,8 @@ public class SuperuserRestController {
 				        username);
 				Map<String, Object> clinics = new HashMap<>();
 				clinics = clinicService.getListForSuperuser(Long.parseLong(clinicId), -1L, -1L, -1L,
-				        "all", "all", "all", "all", "all", "commercial_name", 1, "all", "all");
+				        "all", "all", "all", "all", "all", "all", "commercial_name", 1, "all",
+				        "all");
 				List<ClinicSuperuser> resultList = (List<ClinicSuperuser>) clinics.get("resultSet");
 				ClinicSuperuser result = resultList.get(0);
 				return new ResponseEntity<>(result, HttpStatus.OK);

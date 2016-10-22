@@ -27,7 +27,9 @@ public interface ClinicService {
 
 	public Map<String, Object> getListForSuperuser(Long clinicId, Long specialityId, Long regionId,
 	        Long accountTypeId, String state,
-	        String createdBy, String notActive, String editedProfile, String paidPackage,
+	        String createdBy, String inactiveForLast10Days, String editedProfile,
+	        String visitedProfile,
+	        String paidPackage,
 	        String orderBy, int pageNumber, String beginning, String end);
 
 	public ClinicUserDTO getClinicUser(Long clinic_id);
