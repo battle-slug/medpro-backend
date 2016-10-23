@@ -4,8 +4,10 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
+import javax.mail.MessagingException;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
@@ -37,6 +39,7 @@ import com.demshin.medpro.service.DoctorService;
 import com.demshin.medpro.service.PatientService;
 import com.demshin.medpro.service.ScheduleService;
 import com.demshin.medpro.service.SpecialityService;
+import com.demshin.medpro.service.UserService;
 
 /**
  * Handles requests for the application home page.
@@ -65,6 +68,9 @@ public class SuperuserRestController {
 
 	@Autowired
 	ClinicService clinicService;
+
+	@Autowired
+	UserService userService;
 
 	@Autowired
 	AppointmentService appointmentService;
@@ -180,9 +186,8 @@ public class SuperuserRestController {
 			Map<String, Object> clinics = clinicService.getListForSuperuser(
 			        Long.parseLong(clinicId), Long.parseLong(specialityId),
 			        Long.parseLong(regionId), Long.parseLong(accountTypeId), state, createdBy,
-			        inactivefor10days, editedProfile, visitedProfile, paidAccount, orderBy,
-			        page, beginning,
-			        end);
+			        inactivefor10days, editedProfile, visitedProfile, paidAccount, orderBy, page,
+			        beginning, end);
 			Map<String, Object> queryParams = new HashMap<>();
 			queryParams.put("clinicId", clinicId);
 			queryParams.put("specialityId", specialityId);
@@ -226,7 +231,8 @@ public class SuperuserRestController {
 			}
 			if (isAdmin) {
 				try {
-					clinicService.delete(Long.parseLong(clinicId), ((User) userDetails).getUser_id());
+					clinicService.delete(Long.parseLong(clinicId),
+					        ((User) userDetails).getUser_id());
 				} catch (NumberFormatException | IllegalDataException e) {
 					e.printStackTrace();
 					return new ResponseEntity<>("", HttpStatus.UNPROCESSABLE_ENTITY);
@@ -294,8 +300,7 @@ public class SuperuserRestController {
 	@ResponseBody
 	@RequestMapping(value = "/api/findClinicByName", method = RequestMethod.GET, produces = {
 	        "application/json" })
-	public ResponseEntity findClinicByName(HttpServletRequest request,
-	        HttpServletResponse response,
+	public ResponseEntity findClinicByName(HttpServletRequest request, HttpServletResponse response,
 	        @RequestParam(value = "input", defaultValue = "") String input) {
 		Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
 		if (principal instanceof UserDetails) {
@@ -314,6 +319,54 @@ public class SuperuserRestController {
 			logger.warn("Principal is anonimous, not autorized");
 			return new ResponseEntity<>(HttpStatus.FORBIDDEN);
 		}
+	}
+
+	@ResponseBody
+	@RequestMapping(value = "/api/sendMailWithPassword", method = RequestMethod.POST, produces = {
+	        "application/json" })
+	public ResponseEntity sendMailWithPassword(HttpServletRequest request,
+	        HttpServletResponse response,
+	        @RequestParam(value = "email", defaultValue = "") String email,
+	        @RequestParam(value = "clinicId", defaultValue = "-1") String clinicId, Locale locale) {
+		Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+		if (principal instanceof UserDetails) {
+			UserDetails userDetails = (UserDetails) principal;
+			String username = userDetails.getUsername();
+			logger.info("Password reset for email {}, clinic id {} requested by logged in user {}",
+			        email, clinicId, username);
+			boolean isAdmin = false;
+			Collection<? extends GrantedAuthority> authorities = userDetails.getAuthorities();
+			for (GrantedAuthority grantedAuthority : authorities) {
+				if (grantedAuthority.getAuthority().equals("ROLE_ADMIN")) {
+					isAdmin = true;
+					break;
+				}
+			}
+			if (isAdmin) {
+				try {
+					userService.generateAndSendPassword(Long.parseLong(clinicId), email, locale);
+				} catch (IllegalDataException e) {
+					e.printStackTrace();
+					return new ResponseEntity<>("", HttpStatus.UNPROCESSABLE_ENTITY);
+				} catch (NumberFormatException e) {
+					e.printStackTrace();
+					return new ResponseEntity<>("", HttpStatus.UNPROCESSABLE_ENTITY);
+				} catch (MessagingException e) {
+					e.printStackTrace();
+					return new ResponseEntity<>("Error sending mail",
+					        HttpStatus.UNPROCESSABLE_ENTITY);
+				}
+
+				logger.info(
+				        "Password reset successful for email {}, clinic id {} requested by logged in user {}",
+				        email, clinicId, username);
+				return new ResponseEntity<>("", HttpStatus.OK);
+			}
+
+		}
+		logger.warn("Principal is anonimous, not autorized");
+		return new ResponseEntity<>(HttpStatus.FORBIDDEN);
+
 	}
 
 }

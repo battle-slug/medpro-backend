@@ -47289,7 +47289,25 @@
 	        }
 	    },
 
-	    sendPassword: function sendPassword() {},
+	    sendPassword: function sendPassword() {
+	        event.preventDefault();
+	        (0, _utils.showSpinner)();
+	        var tokenValue = $("meta[name='_csrf']").attr("content");
+	        $.ajax({
+	            url: "/api/sendMailWithPassword?clinicId=" + this.state.clinic.clinic.clinic_id + "&email=" + this.state.clinic.user.email, dataType: 'json', headers: {
+	                'Accept': 'application/json', 'Content-Type': 'application/json',
+	                'X-CSRF-TOKEN': tokenValue
+	            }, type: 'POST', data: JSON.stringify({}), cache: false, success: function (data) {
+
+	                (0, _utils.hideSpinner)();
+	                (0, _utils.showMessage)('success', 'Success', 'Email with new password sent successfully');
+	            }.bind(this), error: function (xhr, status, err) {
+	                console.log("Error", xhr, status, err);
+	                (0, _utils.hideSpinner)();
+	                (0, _utils.showMessage)('fail', 'Error', 'Error sending email, please try again');
+	            }.bind(this)
+	        });
+	    },
 
 	    updateAccountType: function updateAccountType(newValue) {
 	        var tempClinic = JSON.parse(JSON.stringify(this.state.clinic));

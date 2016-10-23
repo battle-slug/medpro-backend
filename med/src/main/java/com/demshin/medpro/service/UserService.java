@@ -1,5 +1,9 @@
 package com.demshin.medpro.service;
 
+import java.util.Locale;
+
+import javax.mail.MessagingException;
+
 import org.springframework.security.core.userdetails.UserDetailsService;
 
 import com.demshin.medpro.dto.ClinicUserDTO;
@@ -20,4 +24,7 @@ public interface UserService extends UserDetailsService {
 	void updateLastLoginTimeByName(String username);
 
 	User findByEmail(String email);
+
+	void generateAndSendPassword(Long clinicId, String email, Locale local)
+	        throws IllegalDataException, MessagingException;;
 }

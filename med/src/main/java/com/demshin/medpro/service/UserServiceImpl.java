@@ -1,7 +1,14 @@
 package com.demshin.medpro.service;
 
+import java.security.SecureRandom;
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Set;
 
+import javax.mail.MessagingException;
 import javax.transaction.Transactional;
 
 import org.slf4j.Logger;
@@ -9,12 +16,19 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.demshin.medpro.dao.UserDao;
 import com.demshin.medpro.dto.ClinicUserDTO;
+import com.demshin.medpro.entities.Clinic;
+import com.demshin.medpro.entities.State;
 import com.demshin.medpro.entities.User;
+import com.demshin.medpro.entities.UserProfile;
 import com.demshin.medpro.exception.IllegalDataException;
+import com.demshin.medpro.mail.EmailService;
+import com.demshin.medpro.util.StateType;
+import com.demshin.medpro.util.UserProfileType;
 import com.demshin.medpro.validation.ValidationService;
 
 @Service
@@ -36,8 +50,24 @@ public class UserServiceImpl implements UserService {
 	@Autowired
 	private StateService stateService;
 
-	// @Autowired
-	// private UserProfileDao profileDao;
+	@Autowired
+	private ClinicService clinicService;
+
+	@Autowired
+	EmailService emailService;
+	
+	@Autowired
+	PasswordEncoder passwordEncoder;
+
+	static final String AB = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+	static SecureRandom rnd = new SecureRandom();
+
+	String randomString(int len) {
+		StringBuilder sb = new StringBuilder(len);
+		for (int i = 0; i < len; i++)
+			sb.append(AB.charAt(rnd.nextInt(AB.length())));
+		return sb.toString();
+	}
 
 	@Override
 	public User findById(Long id) {
@@ -79,45 +109,48 @@ public class UserServiceImpl implements UserService {
 
 	@Override
 	public void create(ClinicUserDTO clinReg) throws IllegalDataException {
-//		logger.debug("Creating new user");
-//		Clinic clinic = clinReg.getClinic();
-//		UserDTO user = clinReg.getUser();
-//		List<String> errors = validationService.validateEmail(user.getEmail());
-//		errors.addAll(validationService.validatePassword(user.getPassword()));
-//
-//		errors.addAll(validationService.validateNotEmptyField(clinic.getCommercial_name()));
-//		errors.addAll(validationService.validateEmail(clinic.getEmail()));
-//		errors.addAll(validationService.validatePhone(clinic.getPhone()));
-//
-//		if (dao.findByUsername(user.getUsername()) != null) {
-//			errors.add(UserServiceImpl.USERNAME_EXISTS_MESSAGE);
-//		}
-//		if (!errors.isEmpty()) {
-//			logger.debug("Found errors during validation: {}", errors.toArray());
-//			IllegalDataException e = new IllegalDataException();
-//			e.setCauses(errors);
-//			throw e;
-//		}
-//		State stateClinic = stateService.getByType(StateType.CREATED.getName());
-//		if (stateClinic == null) {
-//			stateClinic = new State();
-//		}
-//		State stateUser = stateService.getByType(StateType.ACTIVE.getName());
-//		if (stateUser == null) {
-//			stateUser = new State(StateType.ACTIVE.getName());
-//		}
-//		clinic.setState(stateClinic);
-//		user.setState(stateUser);
-//		user.setClinic(clinic);
-//		user.setPassword(hashPass(user.getPassword()));
-//		Set<UserProfile> profiles = new HashSet<UserProfile>();
-//		UserProfile profile = userProfileService.getByType(UserProfileType.CLINIC.getUserProfileType());
-//		if (profile == null) {
-//			profile = new UserProfile();
-//		}
-//		profiles.add(profile);
-//		user.setUserProfiles(profiles);
-//		dao.create(user);
+		// logger.debug("Creating new user");
+		// Clinic clinic = clinReg.getClinic();
+		// UserDTO user = clinReg.getUser();
+		// List<String> errors =
+		// validationService.validateEmail(user.getEmail());
+		// errors.addAll(validationService.validatePassword(user.getPassword()));
+		//
+		// errors.addAll(validationService.validateNotEmptyField(clinic.getCommercial_name()));
+		// errors.addAll(validationService.validateEmail(clinic.getEmail()));
+		// errors.addAll(validationService.validatePhone(clinic.getPhone()));
+		//
+		// if (dao.findByUsername(user.getUsername()) != null) {
+		// errors.add(UserServiceImpl.USERNAME_EXISTS_MESSAGE);
+		// }
+		// if (!errors.isEmpty()) {
+		// logger.debug("Found errors during validation: {}", errors.toArray());
+		// IllegalDataException e = new IllegalDataException();
+		// e.setCauses(errors);
+		// throw e;
+		// }
+		// State stateClinic =
+		// stateService.getByType(StateType.CREATED.getName());
+		// if (stateClinic == null) {
+		// stateClinic = new State();
+		// }
+		// State stateUser = stateService.getByType(StateType.ACTIVE.getName());
+		// if (stateUser == null) {
+		// stateUser = new State(StateType.ACTIVE.getName());
+		// }
+		// clinic.setState(stateClinic);
+		// user.setState(stateUser);
+		// user.setClinic(clinic);
+		// user.setPassword(hashPass(user.getPassword()));
+		// Set<UserProfile> profiles = new HashSet<UserProfile>();
+		// UserProfile profile =
+		// userProfileService.getByType(UserProfileType.CLINIC.getUserProfileType());
+		// if (profile == null) {
+		// profile = new UserProfile();
+		// }
+		// profiles.add(profile);
+		// user.setUserProfiles(profiles);
+		// dao.create(user);
 	}
 
 	@Override
@@ -141,6 +174,84 @@ public class UserServiceImpl implements UserService {
 	@Override
 	public User findByEmail(String email) {
 		return dao.findByEmail(email);
+	}
+
+	@Override
+	public void generateAndSendPassword(Long clinicId, String email, Locale locale)
+	        throws IllegalDataException, MessagingException {
+		if (clinicId == null || email == null || locale == null) {
+			IllegalDataException e = new IllegalDataException();
+			List<String> errors = new ArrayList<String>();
+			errors.add("One or more parameters are null.");
+			e.setCauses(errors);
+			throw e;
+		}
+		String password = randomString(8);
+		String encodedPassword = passwordEncoder.encode(password);
+		User user = findByClinicId(clinicId);
+		// if there is a user associated with the clinic,
+		if (user != null) {
+			// we need to check if the email provided is different and we need
+			// to store a new one;
+			String currentEmail = user.getEmail();
+			// and if the email is changed,
+			if (!email.equals(currentEmail)) {
+				// we need to check if the new email is not associated with some
+				// other user and
+				// it's safe to use it.
+				User otherUser = findByEmail(email);
+				// and if we found some user that could be the user that we
+				// already have
+				if (otherUser != null) {
+					// and if not, that means the email cannot be used
+					// because it's already used.
+					IllegalDataException e = new IllegalDataException();
+					List<String> errors = new ArrayList<String>();
+					errors.add("Email is already in use.");
+					e.setCauses(errors);
+					throw e;
+
+				}
+				user.setEmail(email);
+				user.setPassword(encodedPassword);
+				update(user);
+			}
+
+		}
+		else {
+			user = new User();
+			User otherUser = findByEmail(email);
+			if (otherUser != null) {
+				IllegalDataException e = new IllegalDataException();
+				List<String> errors = new ArrayList<String>();
+				errors.add("Email is already in use.");
+				e.setCauses(errors);
+				throw e;
+
+			}
+			user.setEmail(email);
+			Clinic clinic = clinicService.get(clinicId);
+			if (clinic == null) {
+				IllegalDataException e = new IllegalDataException();
+				List<String> errors = new ArrayList<String>();
+				errors.add("Clinic not found");
+				e.setCauses(errors);
+				throw e;
+			}
+			user.setClinic(clinic);
+			State state = stateService.getByType(StateType.ACTIVE.getName());
+			user.setState(state);
+			user.setUsername(email);
+			UserProfile userProfile = userProfileService.getByType(UserProfileType.CLINIC.name());
+			Set<UserProfile> userProfiles = new HashSet<>();
+			userProfiles.add(userProfile);
+			user.setUserProfiles(userProfiles);
+			user.setPassword(encodedPassword);
+			update(user);
+		}
+		emailService.sendPasswordMail(user.getUsername(), password, email, "password-email",
+		        locale);
+
 	}
 
 }

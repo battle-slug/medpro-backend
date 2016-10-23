@@ -13,8 +13,8 @@ import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurerAdapter;
 import org.thymeleaf.spring4.SpringTemplateEngine;
+import org.thymeleaf.spring4.templateresolver.SpringResourceTemplateResolver;
 import org.thymeleaf.spring4.view.ThymeleafViewResolver;
-import org.thymeleaf.templateresolver.ServletContextTemplateResolver;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.hibernate4.Hibernate4Module;
@@ -22,7 +22,10 @@ import com.fasterxml.jackson.datatype.hibernate4.Hibernate4Module;
 @EnableWebMvc
 @Configuration
 @ComponentScan("com.demshin.medpro")
-public class WebAppConfiguration extends WebMvcConfigurerAdapter {
+public class WebAppConfiguration extends WebMvcConfigurerAdapter
+{
+
+
 
 	@Bean
 	public MappingJackson2HttpMessageConverter jacksonMessageConverter() {
@@ -46,8 +49,9 @@ public class WebAppConfiguration extends WebMvcConfigurerAdapter {
 
 	@Bean
 	@Description("Thymeleaf template resolver serving HTML 5")
-	public ServletContextTemplateResolver templateResolver() {
-		ServletContextTemplateResolver templateResolver = new ServletContextTemplateResolver();
+	public SpringResourceTemplateResolver templateResolver() {
+		SpringResourceTemplateResolver templateResolver = new SpringResourceTemplateResolver(
+		);
 		templateResolver.setPrefix("/WEB-INF/html/");
 		templateResolver.setSuffix(".html");
 		templateResolver.setTemplateMode("HTML5");
