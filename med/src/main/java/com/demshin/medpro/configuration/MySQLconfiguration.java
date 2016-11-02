@@ -47,15 +47,18 @@ public class MySQLconfiguration {
 		hikariConfig.setDriverClassName("com.mysql.jdbc.Driver");
 		hikariConfig.setJdbcUrl(
 		        "jdbc:mysql://192.168.56.101:3306/test");
+
 		hikariConfig.setUsername("medprouser");
 		hikariConfig.setPassword("medprouser");
-
 
 	    hikariConfig.setMaximumPoolSize(5);
 	    hikariConfig.setMaxLifetime(30000);
 	    hikariConfig.setIdleTimeout(30000);
 	    hikariConfig.setConnectionTestQuery("SELECT 1");
 	    hikariConfig.setPoolName("springHikariCP");
+
+		hikariConfig.addDataSourceProperty("dataSource.characterEncoding", "utf8");
+		hikariConfig.addDataSourceProperty("dataSource.useUnicode", "true");
 
 	    hikariConfig.addDataSourceProperty("dataSource.cachePrepStmts", "true");
 	    hikariConfig.addDataSourceProperty("dataSource.prepStmtCacheSize", "250");

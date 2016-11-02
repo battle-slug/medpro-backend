@@ -140,9 +140,8 @@ public class ClinicAdminRestController {
 			logger.info("List of appointments requested by clinic admin panel with logged in user "
 			    + "{}", username);
 			Map<String, Object> appointments = appointmentService.getByFilter(
-			        ((User) principal).getClinic_id(), Long.parseLong(doctorprofileId),
-			        name, Long.parseLong(specialityId), phone, state, orderBy,
-			        page, beginning, end);
+			        ((User) principal).getClinic_id(), Long.parseLong(doctorprofileId), name,
+			        Long.parseLong(specialityId), phone, state, orderBy, page, beginning, end);
 			Map<String, Object> queryParams = new HashMap<>();
 			queryParams.put("doctorprofileId", doctorprofileId);
 			queryParams.put("name", name);
@@ -640,6 +639,45 @@ public class ClinicAdminRestController {
 			logger.warn("Principal is anonimous, not autorized");
 			return new ResponseEntity<>(HttpStatus.FORBIDDEN);
 		}
+	}
+
+	@ResponseBody
+	@RequestMapping(value = "/api/markAppointmentOccured", method = RequestMethod.POST, consumes = {
+	        "application/json" }, produces = { "application/json" })
+	public ResponseEntity markAppointmentOccured(HttpServletRequest request,
+	        HttpServletResponse response,
+	        @RequestParam(value = "id", defaultValue = "-1") Long id) {
+		Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+		if (principal instanceof UserDetails) {
+			UserDetails userDetails = (UserDetails) principal;
+
+			String username = userDetails.getUsername();
+			logger.info("Clinic saving requested by logged in user {}", username);
+			boolean isClinic = false;
+			Collection<? extends GrantedAuthority> authorities = userDetails.getAuthorities();
+			for (GrantedAuthority grantedAuthority : authorities) {
+				if (grantedAuthority.getAuthority().equals("ROLE_CLINIC")) {
+					isClinic = true;
+					break;
+				}
+			}
+			try {
+				appointmentService.markAsVisitedAndSendReviewRequest(((User) userDetails).getClinic_id(), id);
+			} catch (IllegalDataException e) {
+				logger.info(
+				        "Unable to mark appointment {} as visited by the patient by logged in user {}",
+				        id, username);
+				return new ResponseEntity<>(e.getCauses(), HttpStatus.UNPROCESSABLE_ENTITY);
+			}
+			logger.info(
+			        "Successfully marked appointment {} as visited by the patient by logged in user {}",
+			        id, username);
+			return new ResponseEntity<>(Arrays.asList("Saved successfully"), HttpStatus.OK);
+
+		} else {
+			logger.warn("Principal is anonimous, not autorized");
+		}
+		return new ResponseEntity<>(HttpStatus.FORBIDDEN);
 	}
 
 }

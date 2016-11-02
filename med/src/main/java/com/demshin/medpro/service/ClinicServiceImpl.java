@@ -23,6 +23,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.demshin.medpro.dao.ClinicDao;
 import com.demshin.medpro.dao.SpecialityDescriptionDao;
+import com.demshin.medpro.dto.ClinicShortDTO;
 import com.demshin.medpro.dto.ClinicUserDTO;
 import com.demshin.medpro.dto.Results;
 import com.demshin.medpro.dto.UserDTO;
@@ -30,6 +31,7 @@ import com.demshin.medpro.entities.AccountType;
 import com.demshin.medpro.entities.Clinic;
 import com.demshin.medpro.entities.ClinicSuperuser;
 import com.demshin.medpro.entities.Option;
+import com.demshin.medpro.entities.Review;
 import com.demshin.medpro.entities.SpecialityDescription;
 import com.demshin.medpro.entities.State;
 import com.demshin.medpro.entities.User;
@@ -62,6 +64,12 @@ public class ClinicServiceImpl implements ClinicService {
 
 	@Autowired
 	StateService stateService;
+
+	@Autowired
+	ReviewService reviewService;
+
+	@Autowired
+	SpecialityService specialityService;
 
 	private BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
@@ -272,7 +280,7 @@ public class ClinicServiceImpl implements ClinicService {
 		List<String> errors = new ArrayList<>();
 
 		// If a non-admin user tries to alter a clinic which is not the one they
-		// are assotiatet with, throw an exception.
+		// are associated with, throw an exception.
 		if (!isAdmin && userDetails != null
 		    && ((User) userDetails).getClinic().getClinic_id() != clinicChanged.getClinic_id()) {
 			errors.add("User is not authorized");
@@ -314,18 +322,29 @@ public class ClinicServiceImpl implements ClinicService {
 		}
 
 		if (!errors.isEmpty()) {
-			logger.warn("Found errors during ClinicUserDTO validation: {}", errors.toArray());
+			logger.info("Found errors during ClinicUserDTO validation: {}", errors.toArray());
 			IllegalDataException e = new IllegalDataException();
 			e.setCauses(errors);
 			throw e;
 		}
-
+		AccountType accountType = null;
 		if (clinicChanged.getClinic_id() == null) {
 			if (userDetails == null) {
 				logger.info("Saving new clinic registered by anonimous user");
 				user.setPassword(passwordEncoder.encode(userDTO.getPasswordNew()));
 			} else {
 				logger.info("Saving new clinic registered by user {} ", userDetails.getUsername());
+				// Setting account type to requested by admin.
+				AccountType requestedAccountType = clinicChanged.getAccountType();
+				if (requestedAccountType != null && requestedAccountType.getId() != null) {
+					accountType = accountTypeService.findById(requestedAccountType.getId());
+				}
+			}
+
+			if (accountType == null) {
+				// Setting account type to default free account if not set
+				// before.
+				accountType = accountTypeService.findByName(AccountTypeEnum.FREE.getName());
 			}
 
 			State newState = stateService.getByType(StateType.INACTIVE.getName());
@@ -338,7 +357,7 @@ public class ClinicServiceImpl implements ClinicService {
 			clinicChanged.setChangedBy(user);
 			clinicChanged.setCreatedBy(user);
 			clinicChanged.setChanged(new Date());
-			AccountType accountType = accountTypeService.findByName(AccountTypeEnum.FREE.getName());
+
 			clinicChanged.setAccountType(accountType);
 			clinicChanged = (Clinic) dao.update(clinicChanged);
 			user.setClinic(clinicChanged);
@@ -490,6 +509,38 @@ public class ClinicServiceImpl implements ClinicService {
 			}
 		}
 		return options;
+	}
+
+	/**
+	 * Returns ClinicDTO for showing details to user. Includes only fields
+	 * needed for showing + reviews list.
+	 */
+	@Override
+	public ClinicShortDTO getIncomplete(Long id) {
+		logger.info("Fetching incomplete clinic with id {}", id);
+		Clinic clinic = (Clinic) dao.find(id);
+		if (clinic == null) {
+			return null;
+		}
+		ClinicShortDTO result = new ClinicShortDTO();
+		result.setClinic_id(clinic.getClinic_id());
+		result.setCommercial_name(clinic.getCommercial_name());
+		result.setAddress(clinic.getAddress());
+		result.setDescription(clinic.getDescription());
+		result.setEmail(clinic.getEmail());
+		result.setPhone(clinic.getPhone());
+		result.setImage(clinic.getImage());
+		result.setInsuranceCompanies(clinic.getInsuranceCompanies());
+		result.setPromos(clinic.getPromos());
+		result.setNetwork(clinic.isNetwork());
+		result.setRating(clinic.getRating());
+		result.setRegions(clinic.getRegions());
+		result.setReviewsNumber(clinic.getReviewsNumber());
+		List<Review> reviews = reviewService.getByClinicIdI(id);
+		result.setReviews(reviews);
+		result.setSpecialities(clinic.getSpecialities());
+
+		return result;
 	}
 
 }

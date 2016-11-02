@@ -1,5 +1,7 @@
 package com.demshin.medpro.entities;
 
+import java.util.Date;
+
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
@@ -9,6 +11,11 @@ import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
 import javax.persistence.Table;
+import javax.persistence.Temporal;
+import javax.persistence.TemporalType;
+
+import com.demshin.medpro.util.DateDeserializer;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 
 @Entity
 @Table(name = "review")
@@ -17,6 +24,14 @@ public class Review {
 	@Column(name = "review_id")
 	@GeneratedValue(strategy = GenerationType.AUTO)
 	private Long review_id;
+
+	@Column(name = "score")
+	private int score;
+
+	@Column(name = "created", columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP", insertable = false, updatable = false)
+	@Temporal(TemporalType.TIMESTAMP)
+	@JsonDeserialize(using = DateDeserializer.class)
+	private Date created;
 
 	@Column(name = "score_atent")
 	private int scoreAtent;
@@ -38,18 +53,6 @@ public class Review {
 
 	@Column(name = "author_email")
 	private String authorEmail;
-
-	@ManyToOne
-	private DoctorProfile doctorProfile;
-
-	@ManyToOne
-	private Clinic clinic;
-
-	@Column(name = "doctorProfile_doctorprofile_id", insertable = false, updatable = false)
-	private Long doctorProfileId;
-
-	@Column(name = "clinic_clinic_id", insertable = false, updatable = false)
-	private Long clinicId;
 
 	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "patient_id")
@@ -132,36 +135,20 @@ public class Review {
 		this.patient = patient;
 	}
 
-	public DoctorProfile getDoctorProfile() {
-		return doctorProfile;
+	public int getScore() {
+		return score;
 	}
 
-	public void setDoctorProfile(DoctorProfile doctorProfile) {
-		this.doctorProfile = doctorProfile;
+	public void setScore(int score) {
+		this.score = score;
 	}
 
-	public Clinic getClinic() {
-		return clinic;
+	public Date getCreated() {
+		return created;
 	}
 
-	public void setClinic(Clinic clinic) {
-		this.clinic = clinic;
-	}
-
-	public Long getDoctorProfileId() {
-		return doctorProfileId;
-	}
-
-	public void setDoctorProfileId(Long doctorProfileId) {
-		this.doctorProfileId = doctorProfileId;
-	}
-
-	public Long getClinicId() {
-		return clinicId;
-	}
-
-	public void setClinicId(Long clinicId) {
-		this.clinicId = clinicId;
+	public void setCreated(Date created) {
+		this.created = created;
 	}
 
 }

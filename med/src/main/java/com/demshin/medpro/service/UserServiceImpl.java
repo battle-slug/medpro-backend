@@ -1,6 +1,5 @@
 package com.demshin.medpro.service;
 
-import java.security.SecureRandom;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashSet;
@@ -27,8 +26,10 @@ import com.demshin.medpro.entities.User;
 import com.demshin.medpro.entities.UserProfile;
 import com.demshin.medpro.exception.IllegalDataException;
 import com.demshin.medpro.mail.EmailService;
+import com.demshin.medpro.util.Constants;
 import com.demshin.medpro.util.StateType;
 import com.demshin.medpro.util.UserProfileType;
+import com.demshin.medpro.util.Utils;
 import com.demshin.medpro.validation.ValidationService;
 
 @Service
@@ -58,16 +59,6 @@ public class UserServiceImpl implements UserService {
 	
 	@Autowired
 	PasswordEncoder passwordEncoder;
-
-	static final String AB = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
-	static SecureRandom rnd = new SecureRandom();
-
-	String randomString(int len) {
-		StringBuilder sb = new StringBuilder(len);
-		for (int i = 0; i < len; i++)
-			sb.append(AB.charAt(rnd.nextInt(AB.length())));
-		return sb.toString();
-	}
 
 	@Override
 	public User findById(Long id) {
@@ -186,7 +177,7 @@ public class UserServiceImpl implements UserService {
 			e.setCauses(errors);
 			throw e;
 		}
-		String password = randomString(8);
+		String password = Utils.randomString(Constants.DEFAULT_PASSWORD_LENGTH);
 		String encodedPassword = passwordEncoder.encode(password);
 		User user = findByClinicId(clinicId);
 		// if there is a user associated with the clinic,

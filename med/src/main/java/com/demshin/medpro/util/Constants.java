@@ -1,6 +1,12 @@
 package com.demshin.medpro.util;
 
 public class Constants {
+	public static final String DOMAIN = "medpro.pt";
+	public static final String LEAVE_REVIEW_MESSAGE_SUBJECT = "MedPro last appointment review invitation.";
+	public static final String LEAVE_REVIEW_MESSAGE_TEXT = "please follow the link below to leave a review for the experience with your last appointment.";
+	public static final String LEAVE_REVIEW_BASE_URL = "/leaveReview?id=s%&token=s%";
+	public static final int DEFAULT_PASSWORD_LENGTH = 8;
+	public static final int REVIEW_LINK_VALIDITY_DAYS = 7;
 	public static final String MONDAY = "Monday";
 	public static final String TUESDAY = "Tuesday";
 	public static final String WEDNESDAY = "Wednesday";

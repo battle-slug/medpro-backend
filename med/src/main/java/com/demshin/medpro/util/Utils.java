@@ -2,6 +2,12 @@ package com.demshin.medpro.util;
 
 import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
+import java.security.SecureRandom;
+import java.time.Instant;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.Date;
 
 import org.springframework.stereotype.Component;
 
@@ -22,6 +28,32 @@ public class Utils {
 			e.printStackTrace();
 		}
 		return mapUri;
+	}
+
+	private static final String AB = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+	private static SecureRandom rnd = new SecureRandom();
+
+	public static String randomString(int len) {
+		StringBuilder sb = new StringBuilder(len);
+		for (int i = 0; i < len; i++)
+			sb.append(AB.charAt(rnd.nextInt(AB.length())));
+		return sb.toString();
+	}
+
+	/**
+	 * The j.u.Date stores value as UTC without timezone. ToString gives
+	 * formatting respecting local JVM time. This method disrespect local JVM
+	 * time and always formats time with Lisbon time zone.
+	 */
+	public static String dateToUTCString(Date date) {
+		Instant instant = date.toInstant();
+		ZoneId zoneId = ZoneId.of("Europe/Lisbon");
+		ZonedDateTime zdt = ZonedDateTime.ofInstant(instant, zoneId);
+		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+		String result = zdt.format(formatter);
+
+		return result;
+		
 	}
 
 }

@@ -32,7 +32,7 @@ public class ClinicDaoImpl extends GenericDaoImpl<Clinic> implements ClinicDao {
 	public Object find(Object id) {
 		logger.info("Fetching clinic with id {}", id);
 		TypedQuery<Clinic> query = em.createQuery(
-		        "select distinct e from Clinic e left outer join fetch e.specialities left outer join fetch e.reviews left outer join fetch e.promos left outer join fetch e.regions left outer join fetch e.insuranceCompanies where e.clinic_id=:clinic_id",
+		        "select distinct e from Clinic e left outer join fetch e.specialities left outer join fetch e.promos left outer join fetch e.regions left outer join fetch e.insuranceCompanies where e.clinic_id=:clinic_id",
 		        Clinic.class);
 		query.setParameter("clinic_id", id);
 		Clinic clinic = null;

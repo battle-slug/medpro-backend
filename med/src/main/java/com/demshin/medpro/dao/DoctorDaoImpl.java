@@ -8,7 +8,6 @@ import java.util.Map;
 import javax.persistence.Query;
 import javax.persistence.TypedQuery;
 
-import org.hibernate.Hibernate;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Repository;
@@ -29,8 +28,6 @@ public class DoctorDaoImpl extends GenericDaoImpl<Doctor> implements DoctorDao {
 		Query query = em.createNativeQuery(SqlQueries.DOCTOR_BY_ID, Doctor.class);
 		query.setParameter("doctor_id", id);
 		Doctor doctor = (Doctor) query.getResultList().get(0);
-		Hibernate.initialize(doctor.getReviews());
-		Hibernate.initialize(doctor.getSpecialities());
 		return doctor;
 	}
 	
@@ -41,6 +38,7 @@ public class DoctorDaoImpl extends GenericDaoImpl<Doctor> implements DoctorDao {
 		query.setParameter("doctor_id", doctor_id);
 		query.setParameter("doctorprofile_id", doctorprofile_id);
 		Doctor doctor = (Doctor) query.getSingleResult();
+
 		return doctor;
 	}
 

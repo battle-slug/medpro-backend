@@ -9,10 +9,12 @@ import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;
 import javax.persistence.TypedQuery;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
 import com.demshin.medpro.entities.Doctor;
 import com.demshin.medpro.entities.DoctorSimilar;
+import com.demshin.medpro.service.SpecialityService;
 import com.demshin.medpro.util.Constants;
 
 @Repository
@@ -21,6 +23,8 @@ public class DoctorSimilarDaoImpl implements DoctorSimilarDao {
 	@PersistenceContext
 	protected EntityManager em;
 	
+	@Autowired
+	SpecialityService specialityService;
 	
 	@Override
 	public List<DoctorSimilar> getAlike(Doctor doctor) {
@@ -32,7 +36,9 @@ public class DoctorSimilarDaoImpl implements DoctorSimilarDao {
 			params.put("home", true);
 		}
 		params.put("not d.doctor_id", doctor.getDoctor_id());
-		Long speciality_id = doctor.getSpecialities().iterator().next().getSpeciality_id();
+		List<Long> specialityIds = specialityService.getByDoctorId(doctor.getDoctor_id());
+
+		Long speciality_id = specialityIds.get(0);
 		params.put("speciality_id", speciality_id);
 		final StringBuilder queryString = new StringBuilder("select d from DoctorSimilar d");
 		queryString.append(getQueryParams(params));

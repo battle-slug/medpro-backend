@@ -25,22 +25,27 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import com.demshin.medpro.dto.DoctorProfileDTO;
 import com.demshin.medpro.dto.InitialState;
 import com.demshin.medpro.dto.Results;
+import com.demshin.medpro.entities.Appointment;
 import com.demshin.medpro.entities.Clinic;
 import com.demshin.medpro.entities.Counters;
 import com.demshin.medpro.entities.District;
 import com.demshin.medpro.entities.Doctor;
 import com.demshin.medpro.entities.DoctorSimilar;
 import com.demshin.medpro.entities.Speciality;
+import com.demshin.medpro.service.AppointmentService;
 import com.demshin.medpro.service.ClinicService;
 import com.demshin.medpro.service.CountersService;
 import com.demshin.medpro.service.DistrictService;
+import com.demshin.medpro.service.DoctorProfileService;
 import com.demshin.medpro.service.DoctorService;
 import com.demshin.medpro.service.DoctorSimilarService;
 import com.demshin.medpro.service.SpecialityService;
 import com.demshin.medpro.util.Constants;
 import com.demshin.medpro.util.Paginator;
+import com.demshin.medpro.util.Utils;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.hibernate4.Hibernate4Module;
@@ -48,7 +53,8 @@ import com.fasterxml.jackson.datatype.hibernate4.Hibernate4Module;
 @Controller
 public class PageController {
 	private static final Logger logger = LoggerFactory.getLogger(PageController.class);
-	private static final ObjectMapper mapper = new ObjectMapper().registerModule(new Hibernate4Module());
+	private static final ObjectMapper mapper = new ObjectMapper()
+	        .registerModule(new Hibernate4Module());
 
 	@Autowired
 	CountersService countersService;
@@ -67,6 +73,12 @@ public class PageController {
 
 	@Autowired
 	DoctorSimilarService doctorShortService;
+
+	@Autowired
+	DoctorProfileService doctorProfileService;
+
+	@Autowired
+	AppointmentService appointmentService;
 
 	@ModelAttribute("specialities")
 	public List<Speciality> prepareSpecialitiesList() {
@@ -87,7 +99,8 @@ public class PageController {
 	public String showClinicAdmin(Locale locale, Model model) throws JsonProcessingException {
 		Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
 		if (principal instanceof UserDetails) {
-			Collection<? extends GrantedAuthority> authorities = ((UserDetails) principal).getAuthorities();
+			Collection<? extends GrantedAuthority> authorities = ((UserDetails) principal)
+			        .getAuthorities();
 			boolean isClinic = false;
 			for (GrantedAuthority grantedAuthority : authorities) {
 				if (grantedAuthority.getAuthority().equals("ROLE_CLINIC")) {
@@ -150,7 +163,7 @@ public class PageController {
 		initialState.setSearchType("doctors");
 		initialState.setOptionsReg(new ArrayList());
 		initialState.setOptionsSpec(new ArrayList());
-		initialState.setDoctor(new Doctor(new HashSet(), new HashSet(), new HashSet()));
+		initialState.setDoctor(new Doctor(new ArrayList(), new HashSet(), new HashSet()));
 		initialState.setClinic(new Clinic(new HashSet(), new HashSet(), new HashSet()));
 		initialState.setClindocs(new ArrayList<Doctor>());
 		String stringInitState = "";
@@ -181,8 +194,8 @@ public class PageController {
 	}
 
 	@RequestMapping(value = "/schedule/{doctor_id}", method = RequestMethod.GET)
-	public String showDoctor(Locale locale, Model model, @PathVariable("doctor_id") String doctor_id)
-			throws JsonProcessingException {
+	public String showDoctor(Locale locale, Model model,
+	        @PathVariable("doctor_id") String doctor_id) throws JsonProcessingException {
 		Doctor doctor = docService.get(Long.parseLong(doctor_id));
 		String stringInitState = "";
 		try {
@@ -203,14 +216,14 @@ public class PageController {
 
 	@RequestMapping(value = "/search/doctors", method = RequestMethod.GET)
 	public String showDoctorsBySpecialityAndRegion(Locale locale, Model model,
-			@RequestParam(value = "speciality", defaultValue = "all") String speciality_id,
-			@RequestParam(value = "region", defaultValue = "all") String region_id,
-			@RequestParam(value = "kids", defaultValue = "all") String kids,
-			@RequestParam(value = "home", defaultValue = "all") String home,
-			@RequestParam(value = "page", defaultValue = "1") int page,
-			@RequestParam(value = "orderBy", defaultValue = "rating") String orderBy) {
-		Results results = docService.getDoctorsByFilter(speciality_id, region_id, kids, home, Constants.PAGE_SIZE, page,
-				orderBy);
+	        @RequestParam(value = "speciality", defaultValue = "all") String speciality_id,
+	        @RequestParam(value = "region", defaultValue = "all") String region_id,
+	        @RequestParam(value = "kids", defaultValue = "all") String kids,
+	        @RequestParam(value = "home", defaultValue = "all") String home,
+	        @RequestParam(value = "page", defaultValue = "1") int page,
+	        @RequestParam(value = "orderBy", defaultValue = "rating") String orderBy) {
+		Results results = docService.getDoctorsByFilter(speciality_id, region_id, kids, home,
+		        Constants.PAGE_SIZE, page, orderBy);
 		model.addAttribute("doctors", results);
 		InitialState initialState = new InitialState();
 		initialState.setDoctors(results);
@@ -244,12 +257,13 @@ public class PageController {
 
 	@RequestMapping(value = "/search/clinics", method = RequestMethod.GET)
 	public String showClinicsBySpecialityAndRegion(Locale locale, Model model,
-			@RequestParam(value = "speciality", defaultValue = "all") String speciality_id,
-			@RequestParam(value = "region", defaultValue = "all") String region_id,
-			@RequestParam(value = "network", defaultValue = "all") String network,
-			@RequestParam(value = "page", defaultValue = "1") int page,
-			@RequestParam(value = "orderBy", defaultValue = "rating") String orderBy) {
-		Results results = clinService.getClinicsByFilter(speciality_id, region_id, network, page, orderBy);
+	        @RequestParam(value = "speciality", defaultValue = "all") String speciality_id,
+	        @RequestParam(value = "region", defaultValue = "all") String region_id,
+	        @RequestParam(value = "network", defaultValue = "all") String network,
+	        @RequestParam(value = "page", defaultValue = "1") int page,
+	        @RequestParam(value = "orderBy", defaultValue = "rating") String orderBy) {
+		Results results = clinService.getClinicsByFilter(speciality_id, region_id, network, page,
+		        orderBy);
 		model.addAttribute("clinics", results);
 		InitialState initialState = new InitialState();
 		initialState.setDoctors(new Results());
@@ -285,9 +299,10 @@ public class PageController {
 	}
 
 	@RequestMapping(value = "/doctors/{doctor_id}", method = RequestMethod.GET)
-	public String showDoctor(Locale locale, Model model, @PathVariable("doctor_id") String doctor_id,
-			@RequestParam(value = "speciality", defaultValue = "all") String speciality_id,
-			@RequestParam(value = "region", defaultValue = "all") String region_id) {
+	public String showDoctor(Locale locale, Model model,
+	        @PathVariable("doctor_id") String doctor_id,
+	        @RequestParam(value = "speciality", defaultValue = "all") String speciality_id,
+	        @RequestParam(value = "region", defaultValue = "all") String region_id) {
 		Doctor doctor = null;
 		logger.info("Welcome home! The client locale is {}.", locale);
 		if (doctor_id.matches("[0-9]+")) {
@@ -328,9 +343,10 @@ public class PageController {
 	}
 
 	@RequestMapping(value = "/clinics/{clinic_id}", method = RequestMethod.GET)
-	public String showClinic(Locale locale, Model model, @PathVariable("clinic_id") String clinic_id,
-			@RequestParam(value = "speciality", defaultValue = "all") String speciality_id,
-			@RequestParam(value = "region", defaultValue = "all") String region_id) {
+	public String showClinic(Locale locale, Model model,
+	        @PathVariable("clinic_id") String clinic_id,
+	        @RequestParam(value = "speciality", defaultValue = "all") String speciality_id,
+	        @RequestParam(value = "region", defaultValue = "all") String region_id) {
 		Clinic clinic = null;
 
 		if (clinic_id.matches("[0-9]+")) {
@@ -374,9 +390,10 @@ public class PageController {
 	}
 
 	@RequestMapping(value = "/clinics/{clinic_id}/reviews", method = RequestMethod.GET)
-	public String showClinicReviews(Locale locale, Model model, @PathVariable("clinic_id") String clinic_id,
-			@RequestParam(value = "speciality", defaultValue = "all") String speciality_id,
-			@RequestParam(value = "region", defaultValue = "all") String region_id) {
+	public String showClinicReviews(Locale locale, Model model,
+	        @PathVariable("clinic_id") String clinic_id,
+	        @RequestParam(value = "speciality", defaultValue = "all") String speciality_id,
+	        @RequestParam(value = "region", defaultValue = "all") String region_id) {
 		Clinic clinic = null;
 
 		if (clinic_id.matches("[0-9]+")) {
@@ -417,6 +434,28 @@ public class PageController {
 		model.addAttribute("stringInitState", stringInitState);
 		model.addAttribute("initialState", initialState);
 		return "clinic-reviews";
+	}
+
+	@RequestMapping(value = "/leaveReview", method = RequestMethod.GET)
+	public String leaveReview(Locale locale, Model model,
+	        @RequestParam(value = "id", defaultValue = "notId") String id,
+	        @RequestParam(value = "token", defaultValue = "-") String token) {
+
+		// if (!id.matches("[0-9]+") || !token.matches("[0-9a-zA-Z]+")) {
+		Appointment appointment = appointmentService.get(Long.parseLong(id));
+		// if (token.equals(appointment.getToken())) {
+		DoctorProfileDTO doctorProfile = doctorProfileService
+		        .getDoctorProfileDetails(appointment.getDoctorProfileId().toString());
+		Clinic clinic = clinService.get(doctorProfile.getClinic_id());
+		model.addAttribute("clinic", clinic);
+		model.addAttribute("doctorProfile", doctorProfile);
+		model.addAttribute("appointmentId", appointment.getId());
+		model.addAttribute("date", Utils.dateToUTCString(appointment.getStartTime()));
+		return "leave-review";
+		// }
+		// }
+		// throw new HttpClientErrorException(HttpStatus.NOT_FOUND);
+		// }
 	}
 
 }

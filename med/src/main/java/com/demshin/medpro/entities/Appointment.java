@@ -12,6 +12,7 @@ import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
+import javax.persistence.OneToOne;
 import javax.persistence.Table;
 import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
@@ -58,7 +59,7 @@ public class Appointment {
 	@Column(name = "cancelledbypatient", nullable = true)
 	private Boolean cancelledByPatient;
 
-	@Column(name = "occuredbyclinic", nullable = true)
+	@Column(name = "occuredbyclinic", columnDefinition = "boolean default false")
 	private Boolean occuredByClinic;
 
 	@Column(name = "occuredbypatient", nullable = true)
@@ -103,6 +104,22 @@ public class Appointment {
 	@ManyToOne(fetch = FetchType.EAGER)
 	@JoinColumn(name = "state_id")
 	private State state = new State();
+
+	@OneToOne
+	@JoinColumn(name = "clinicreviewid")
+	private Review clinicReview;
+
+	@OneToOne
+	@JoinColumn(name = "doctorreviewid")
+	private Review doctorReview;
+
+	@Column(name = "linkValidity", nullable = true)
+	@Temporal(TemporalType.TIMESTAMP)
+	@JsonDeserialize(using = DateDeserializer.class)
+	private Date linkValidity;
+
+	@Column(name = "token")
+	private String token;
 
 	public Appointment() {
 	}
@@ -332,6 +349,38 @@ public class Appointment {
 		    + ", doctorName=" + doctorName + ", insuranceCompanyId=" + insuranceCompanyId
 		    + ", doctorProfileId=" + doctorProfileId + ", patient=" + patient + ", state=" + state
 		    + "]";
+	}
+
+	public Review getClinicReview() {
+		return clinicReview;
+	}
+
+	public void setClinicReview(Review clinicReview) {
+		this.clinicReview = clinicReview;
+	}
+
+	public Review getDoctorReview() {
+		return doctorReview;
+	}
+
+	public void setDoctorReview(Review doctorReview) {
+		this.doctorReview = doctorReview;
+	}
+
+	public Date getLinkValidity() {
+		return linkValidity;
+	}
+
+	public void setLinkValidity(Date linkValidity) {
+		this.linkValidity = linkValidity;
+	}
+
+	public String getToken() {
+		return token;
+	}
+
+	public void setToken(String token) {
+		this.token = token;
 	}
 
 }

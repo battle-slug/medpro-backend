@@ -43512,43 +43512,13 @@
 	                    React.createElement(
 	                        "div",
 	                        null,
-	                        this.props.data.scoreProf
+	                        this.props.data.score
 	                    ),
 	                    React.createElement(
 	                        "div",
-	                        { className: "rating" + this.props.data.scoreProf },
+	                        { className: "rating" + this.props.data.score * 2 },
 	                        React.createElement("div", { className: "rating-static" }),
-	                        "Profisionalismo"
-	                    )
-	                ),
-	                React.createElement(
-	                    "div",
-	                    null,
-	                    React.createElement(
-	                        "div",
-	                        null,
-	                        this.props.data.scoreAtent
-	                    ),
-	                    React.createElement(
-	                        "div",
-	                        { className: "rating" + this.props.data.scoreAtent },
-	                        React.createElement("div", { className: "rating-static" }),
-	                        "Atenção"
-	                    )
-	                ),
-	                React.createElement(
-	                    "div",
-	                    null,
-	                    React.createElement(
-	                        "div",
-	                        null,
-	                        this.props.data.scorePrice
-	                    ),
-	                    React.createElement(
-	                        "div",
-	                        { className: "rating" + this.props.data.scorePrice },
-	                        React.createElement("div", { className: "rating-static" }),
-	                        "Preço\\Qualidade"
+	                        "Score"
 	                    )
 	                )
 	            ),

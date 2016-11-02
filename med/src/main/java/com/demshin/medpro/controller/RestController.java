@@ -24,12 +24,13 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 
+import com.demshin.medpro.dto.ClinicShortDTO;
 import com.demshin.medpro.dto.ClinicUserDTO;
 import com.demshin.medpro.dto.DoctorSchedule;
 import com.demshin.medpro.dto.Results;
+import com.demshin.medpro.dto.ReviewDTO;
 import com.demshin.medpro.entities.AccountType;
 import com.demshin.medpro.entities.Appointment;
-import com.demshin.medpro.entities.Clinic;
 import com.demshin.medpro.entities.ClinicSimilar;
 import com.demshin.medpro.entities.Counters;
 import com.demshin.medpro.entities.Day;
@@ -50,6 +51,7 @@ import com.demshin.medpro.service.DoctorService;
 import com.demshin.medpro.service.DoctorSimilarService;
 import com.demshin.medpro.service.InsuranceCompanyService;
 import com.demshin.medpro.service.PromoService;
+import com.demshin.medpro.service.ReviewService;
 import com.demshin.medpro.service.ScheduleService;
 import com.demshin.medpro.service.SpecialityService;
 import com.demshin.medpro.service.UserService;
@@ -69,19 +71,19 @@ public class RestController {
 	 */
 
 	@Autowired
-	SpecialityService specService;
+	SpecialityService specialityService;
 
 	@Autowired
 	ScheduleService scheduleService;
 
 	@Autowired
-	DistrictService distService;
+	DistrictService districtService;
 
 	@Autowired
-	DoctorService docService;
+	DoctorService doctorService;
 
 	@Autowired
-	ClinicService clinService;
+	ClinicService clinicService;
 
 	@Autowired
 	ClinicSimilarService clinicSimilarService;
@@ -110,6 +112,9 @@ public class RestController {
 	@Autowired
 	AccountTypeService accountTypeService;
 
+	@Autowired
+	ReviewService reviewService;
+
 	@ResponseBody
 	@RequestMapping(value = "/api/search/doctors", method = RequestMethod.GET, produces = {
 	        "application/json" })
@@ -121,7 +126,7 @@ public class RestController {
 	        @RequestParam(value = "home", defaultValue = "all") String home,
 	        @RequestParam(value = "page", defaultValue = "1") int page,
 	        @RequestParam(value = "orderBy", defaultValue = "rating") String orderBy) {
-		return docService.getDoctorsByFilter(speciality_id, region_id, kids, home,
+		return doctorService.getDoctorsByFilter(speciality_id, region_id, kids, home,
 		        Constants.PAGE_SIZE, page, orderBy);
 	}
 
@@ -135,7 +140,7 @@ public class RestController {
 	        @RequestParam(value = "network", defaultValue = "all", required = false) String network,
 	        @RequestParam(value = "page", defaultValue = "1", required = false) int page,
 	        @RequestParam(value = "orderBy", defaultValue = "rating", required = false) String orderBy) {
-		return clinService.getClinicsByFilter(speciality_id, region_id, network, page, orderBy);
+		return clinicService.getClinicsByFilter(speciality_id, region_id, network, page, orderBy);
 	}
 
 	@ResponseBody
@@ -150,7 +155,7 @@ public class RestController {
 	        "application/json" })
 	public List<Speciality> getSpecialities(HttpServletRequest request,
 	        HttpServletResponse response) {
-		return specService.getAll();
+		return specialityService.getAll();
 	}
 
 	@ResponseBody
@@ -168,7 +173,7 @@ public class RestController {
 	@RequestMapping(value = "/api/regions", method = RequestMethod.GET, produces = {
 	        "application/json" })
 	public List<District> getRegions(HttpServletRequest request, HttpServletResponse response) {
-		return distService.getAll();
+		return districtService.getAll();
 	}
 
 	@ResponseBody
@@ -177,7 +182,7 @@ public class RestController {
 	public Doctor showDoctorById(HttpServletRequest request, HttpServletResponse response,
 	        @PathVariable("doctor_id") String doctor_id) {
 		System.out.println("Doctor rest inv");
-		Doctor doctor = docService.get(Long.parseLong(doctor_id));
+		Doctor doctor = doctorService.get(Long.parseLong(doctor_id));
 		return doctor;
 	}
 
@@ -186,7 +191,7 @@ public class RestController {
 	        "application/json" })
 	public List<DoctorSimilar> showAlikeDoctors(HttpServletRequest request,
 	        HttpServletResponse response, @PathVariable("doctor_id") String doctor_id) {
-		return doctorShortService.getAlike(docService.get(Long.parseLong(doctor_id)));
+		return doctorShortService.getAlike(doctorService.get(Long.parseLong(doctor_id)));
 	}
 
 	@ResponseBody
@@ -194,15 +199,16 @@ public class RestController {
 	        "application/json" })
 	public List<ClinicSimilar> showAlikeClinics(HttpServletRequest request,
 	        HttpServletResponse response, @PathVariable("clinic_id") String clinic_id) {
-		return clinicSimilarService.getAlike(clinService.get(Long.parseLong(clinic_id)));
+		return clinicSimilarService.getAlike(clinicService.get(Long.parseLong(clinic_id)));
 	}
 
 	@ResponseBody
 	@RequestMapping(value = "/api/clinics/{clinic_id}", method = RequestMethod.GET, produces = {
 	        "application/json" })
-	public Clinic showClinicById(HttpServletRequest request, HttpServletResponse response,
-	        @PathVariable("clinic_id") String clinic_id) {
-		return clinService.get(Long.parseLong(clinic_id));
+	public ResponseEntity showClinicById(HttpServletRequest request, HttpServletResponse response,
+	        @PathVariable("clinic_id") String clinicId) {
+		ClinicShortDTO clinic = clinicService.getIncomplete(Long.parseLong(clinicId));
+		return new ResponseEntity<>(clinic, HttpStatus.OK);
 	}
 
 	@ResponseBody
@@ -213,7 +219,7 @@ public class RestController {
 	        @RequestParam(value = "speciality", defaultValue = "all") String speciality_id) {
 		// return doctorPriceService.getByClinicAndSpeciality(clinic_id,
 		// speciality_id);
-		return docService.getListByClinicAndSpeciality(clinic_id, speciality_id);
+		return doctorService.getListByClinicAndSpeciality(clinic_id, speciality_id);
 	}
 
 	// @ResponseBody
@@ -398,6 +404,16 @@ public class RestController {
 			logger.warn("Registration data cannot be null");
 			return new ResponseEntity<>(HttpStatus.UNPROCESSABLE_ENTITY);
 		}
+	}
+
+	// TODO(ademshin): add redirect to success and thank you page instead of
+	// main page.
+	@RequestMapping(value = "/api/saveReview", method = RequestMethod.POST, consumes = {
+	        "application/x-www-form-urlencoded;charset=UTF-8" })
+	public String saveReview(HttpServletRequest request, HttpServletResponse response,
+	        ReviewDTO reviewDto) {
+		reviewService.save(reviewDto);
+		return "redirect:/";
 	}
 
 }

@@ -36,6 +36,8 @@ import org.springframework.stereotype.Service;
 import org.thymeleaf.TemplateEngine;
 import org.thymeleaf.context.Context;
 
+import com.demshin.medpro.util.Constants;
+
 @Service
 public class EmailService {
 
@@ -248,6 +250,38 @@ public class EmailService {
 		message.addInline("logo", new ClassPathResource(BACKGROUND_IMAGE), PNG_MIME);
 		message.addInline("main_bg", new ClassPathResource(LOGO_BACKGROUND_IMAGE),
 		        PNG_MIME);
+		// Send mail
+		this.mailSender.send(mimeMessage);
+	}
+
+	public void sendLinkWithDescription(final String recipientName, final String link,
+	        final String description, final String subject,
+	        final String recipientEmail, final String htmlContent)
+	        throws MessagingException {
+
+		// Prepare message using a Spring helper
+		final MimeMessage mimeMessage = this.mailSender.createMimeMessage();
+		final MimeMessageHelper message = new MimeMessageHelper(mimeMessage, true /* multipart */,
+		        "UTF-8");
+		message.setSubject(subject);
+		message.setFrom("MedPro");
+		message.setTo(recipientEmail);
+
+		// FIXME: duplicated images in src/main/resources and src/main/webapp
+		// Prepare the evaluation context
+		final Context ctx = new Context(Locale.ENGLISH);
+		ctx.setVariable("name", recipientName);
+		ctx.setVariable("description", description);
+		ctx.setVariable("link", "https://" + Constants.DOMAIN + link);
+
+		// Create the HTML body using Thymeleaf
+		final String output = htmlTemplateEngine.process(htmlContent, ctx);
+		message.setText(output, true /* isHtml */);
+
+		// Add the inline images, referenced from the HTML code as
+		// "cid:image-name"
+		message.addInline("logo", new ClassPathResource(BACKGROUND_IMAGE), PNG_MIME);
+		message.addInline("main_bg", new ClassPathResource(LOGO_BACKGROUND_IMAGE), PNG_MIME);
 		// Send mail
 		this.mailSender.send(mimeMessage);
 	}

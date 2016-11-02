@@ -20,4 +20,7 @@ public interface AppointmentService {
 	public Appointment get(Long id);
 
 	public void cancel(Long appointmentId, Long clinicId, String username);
+
+	public void markAsVisitedAndSendReviewRequest(Long currentClinicId, Long id)
+	        throws IllegalDataException;
 }

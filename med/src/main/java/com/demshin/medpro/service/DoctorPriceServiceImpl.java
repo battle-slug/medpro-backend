@@ -114,9 +114,13 @@ public class DoctorPriceServiceImpl implements DoctorPriceService {
 						        endTime.getMinuteOfHour());
 						DoctorShort doctorShort = new DoctorShort(doctorFromSchedules.getDoctor_id(), doctorFromSchedules.getFirstName(),
 						        doctorFromSchedules.getLastName(), doctorFromSchedules.getImage());
+
+						long specialityId = specialityService
+						        .getByDoctorId(doctorFromSchedules.getDoctor_id()).get(0);
+						String specialityName = specialityService.get(specialityId).getSpecName();
 						schedules
 						        .add(new DoctorSchedule(doctorShort, clinicPrice, startDate.toDate(), endDate.toDate(),
-						                doctorFromSchedules.getSpecialities().iterator().next().getSpecName()));
+						                specialityName));
 						break;
 					}
 

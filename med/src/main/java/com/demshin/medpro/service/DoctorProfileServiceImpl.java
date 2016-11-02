@@ -252,4 +252,10 @@ public class DoctorProfileServiceImpl implements DoctorProfileService {
 	public List<Option> getAllNamesForClinic(Long clinicId) {
 		return dao.getAllNamesForClinic(clinicId);
 	}
+
+	@Override
+	public DoctorProfileDTO getDoctorProfileDetailsFull(String doctorProfileId) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }

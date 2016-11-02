@@ -1,12 +1,11 @@
 package com.demshin.medpro.entities;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.Date;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
@@ -16,11 +15,13 @@ import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.JoinTable;
 import javax.persistence.ManyToMany;
-import javax.persistence.ManyToOne;
 import javax.persistence.OneToMany;
 import javax.persistence.Table;
 import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
+import javax.persistence.Transient;
+
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 
 @Entity
 @Table(name = "doctorDummy")
@@ -74,15 +75,15 @@ public class Doctor {
 	@Column(name = "doctorprofile_id")
 	private Long doctorprofile_id;
 
-	@OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
-	@JoinColumn(name = "doctor_id")
-	private Set<Review> reviews = new HashSet<Review>();
+	@Transient
+	@JsonSerialize
+	private List<Review> reviews = new ArrayList<>();
 
 	@Column(name = "created", columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP", insertable = false, updatable = false)
 	@Temporal(TemporalType.TIMESTAMP)
 	private Date created;
 
-	@JoinTable(name = "doctor_speciality", joinColumns = @JoinColumn(name = "doctor_id") , inverseJoinColumns = @JoinColumn(name = "speciality_id") )
+	@JoinTable(name = "doctor_speciality", joinColumns = @JoinColumn(name = "doctor_id"), inverseJoinColumns = @JoinColumn(name = "speciality_id"))
 	@ManyToMany(fetch = FetchType.LAZY)
 	private Set<Speciality> specialities;
 	
@@ -185,13 +186,7 @@ public class Doctor {
 	// this.clinics = clinics;
 	// }
 
-	public Set<Speciality> getSpecialities() {
-		return specialities;
-	}
 
-	public void setSpecialities(Set<Speciality> specialities) {
-		this.specialities = specialities;
-	}
 
 	public Set<Region> getRegions() {
 		return regions;
@@ -217,13 +212,7 @@ public class Doctor {
 		this.courses = courses;
 	}
 
-	public Set<Review> getReviews() {
-		return reviews;
-	}
 
-	public void setReviews(Set<Review> reviews) {
-		this.reviews = reviews;
-	}
 
 	public BigDecimal getPrice() {
 		return price;
@@ -257,7 +246,7 @@ public class Doctor {
 		this.clinics = clinics;
 	}
 
-	public Doctor(Set<Review> reviews, Set<Speciality> specialities, Set<ClinicPrice> clinics) {
+	public Doctor(List<Review> reviews, Set<Speciality> specialities, Set<ClinicPrice> clinics) {
 		super();
 		this.reviews = reviews;
 		this.specialities = specialities;
@@ -301,6 +290,22 @@ public class Doctor {
 
 	public void setState(String state) {
 		this.state = state;
+	}
+
+	public List<Review> getReviews() {
+		return reviews;
+	}
+
+	public void setReviews(List<Review> reviews) {
+		this.reviews = reviews;
+	}
+
+	public Set<Speciality> getSpecialities() {
+		return specialities;
+	}
+
+	public void setSpecialities(Set<Speciality> specialities) {
+		this.specialities = specialities;
 	}
 
 }

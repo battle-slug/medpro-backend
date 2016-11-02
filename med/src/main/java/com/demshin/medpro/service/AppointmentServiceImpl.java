@@ -1,12 +1,14 @@
 package com.demshin.medpro.service;
 
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
+import javax.mail.MessagingException;
 import javax.transaction.Transactional;
 
 import org.joda.time.DateTime;
@@ -25,8 +27,10 @@ import com.demshin.medpro.entities.InsuranceCompany;
 import com.demshin.medpro.entities.Span;
 import com.demshin.medpro.entities.State;
 import com.demshin.medpro.exception.IllegalDataException;
+import com.demshin.medpro.mail.EmailService;
 import com.demshin.medpro.util.Constants;
 import com.demshin.medpro.util.StateType;
+import com.demshin.medpro.util.Utils;
 import com.demshin.medpro.validation.ValidationService;
 
 @Service
@@ -49,6 +53,8 @@ public class AppointmentServiceImpl implements AppointmentService {
 	ValidationService validationService;
 	@Autowired
 	StateService stateService;
+	@Autowired
+	EmailService emailService;
 
 	private boolean isDateTimeInScheduleAndFree(Long doctorProfileId, Date startDate, Date endDate,
 	        Long currentAppointmentId) {
@@ -259,6 +265,55 @@ public class AppointmentServiceImpl implements AppointmentService {
 			}
 		} else {
 			logger.warn("Appointment Id is null, nothing to mark deleted");
+		}
+	}
+
+	@Override
+	public void markAsVisitedAndSendReviewRequest(Long currentClinicId, Long id)
+	        throws IllegalDataException {
+		if (id != null) {
+			logger.info("Marking as visited Appointment with id {}", id);
+			Appointment appointmentToReview = dao.get(id);
+			if (appointmentToReview == null) {
+				logger.info("Appointment with id {} not found, nothing to mark as deleted", id);
+			} else {
+
+				Long doctorProfileId = appointmentToReview.getDoctorProfileId();
+				Long actualClinicId = doctorProfileService.get(doctorProfileId).getClinic()
+				        .getClinic_id();
+				if (!actualClinicId.equals(currentClinicId)) {
+					logger.info(
+					        "Attempted altering of appointmentId {} by the wrong clinic with id {}, cancelling",
+					        id, currentClinicId);
+				} else {
+					appointmentToReview.setOccuredByClinic(true);
+					Calendar calendar = Calendar.getInstance();
+					calendar.add(Calendar.DAY_OF_YEAR, Constants.REVIEW_LINK_VALIDITY_DAYS);
+					appointmentToReview.setLinkValidity(calendar.getTime());
+					appointmentToReview.setToken(Utils.randomString(20));
+					try {
+						emailService.sendLinkWithDescription(
+						        appointmentToReview.getPatient().getName(),
+						        String.format(Constants.LEAVE_REVIEW_BASE_URL,
+						                appointmentToReview.getId(),
+						                appointmentToReview.getToken()),
+						        Constants.LEAVE_REVIEW_MESSAGE_TEXT,
+						        Constants.LEAVE_REVIEW_MESSAGE_SUBJECT,
+						        appointmentToReview.getPatient().getEmail(),
+						        "link-with-description-email");
+						dao.save(appointmentToReview);
+					} catch (MessagingException e) {
+						logger.info(
+						        "Failed sending message with review invitation for appointment {}",
+						        id);
+						throw new IllegalDataException(
+						        "Failed sending message with review invitation");
+					}
+					logger.info("Marking as visited Appointment with id {} successful", id);
+				}
+			}
+		} else {
+			logger.warn("Appointment Id is null, nothing to mark visited");
 		}
 	}
 

@@ -1,0 +1,3577 @@
+@charset "UTF-8";
+/**
+* SassFlexbox
+* Manage Flexbox in Sass easily.
+*
+* @author     Samuel Marchal (zessx)
+* @version    0.1
+*/
+/*
+    Display
+ */
+body, .selectbox, #footer-container, #footer-container > div, #search #search-container, #search #search-container .buttons, .rating-stars, #div_marcar_consulta, #div_marcar_consulta .header, #div_marcar_consulta .header .logo-container, #div_marcar_consulta .identificacao .container, #div_marcar_consulta .pedido .container, #div_marcar_consulta .identificacao .container .column1 > div, #div_marcar_consulta .identificacao .container .column2 > div, #div_marcar_consulta .pedido .container .column1 > div, #div_marcar_consulta .pedido .container .column2 > div, #div_marcar_consulta .identificacao .container .column1 > div > div, #div_marcar_consulta .pedido .container .column1 > div > div, #div_marcar_consulta .identificacao .container .column2 > div > div, #div_marcar_consulta .pedido .container .column2 > div > div, #div_marcar_consulta .identificacao .container .column2 #calendar, #div_marcar_consulta .pedido .container .column2 #calendar, #div_marcar_consulta .identificacao .container .column2 #calendar .top, #div_marcar_consulta .pedido .container .column2 #calendar .top, #div_marcar_consulta .identificacao .container .column2 #calendar .days, #div_marcar_consulta .pedido .container .column2 #calendar .days, #div_marcar_consulta .identificacao .container .column2 #calendar .times, #div_marcar_consulta .pedido .container .column2 #calendar .times, #div_marcar_consulta .identificacao .container .column2 #calendar .times .times-container, #div_marcar_consulta .pedido .container .column2 #calendar .times .times-container, #div_marcar_consulta .identificacao .container .column2 #calendar .legend, #div_marcar_consulta .pedido .container .column2 #calendar .legend, #div_marcar_consulta .identificacao .clinica-container, #div_marcar_consulta .pedido .clinica-container, #div_marcar_consulta .identificacao .clinica-container .row, #div_marcar_consulta .pedido .clinica-container .row, #div_marcar_consulta .confirmacao .person, #div_marcar_consulta .confirmacao .person > div, #div_marcar_consulta .confirmacao .person .additional, #div_marcar_consulta .confirmacao .person .additional > div, #div_marcar_consulta .agree, #div_login, #div_login .header, #div_login .header .logo-container, #div_login .inputs, #div_login .agree, #div_especialistas #header, #div_especialistas #main, #div_especialistas #main .info, #div_especialistas #main .info .head, #div_especialistas #main .info .person, #div_especialistas #main .info .person .photo_container, #div_especialistas #main .info .person .info_container, #div_especialistas #main .info .person .info_container .ratings, #div_especialistas #main .info .person .info_container .ratings .rating, #div_especialistas #main .info .person .info_container .ratings .aval, #div_especialistas #main .info .person .info_container .buttons, #div_especialistas #main .info .person .info_container .buttons .price, #div_especialistas #main .info .person .info_container .list .row, #div_especialistas #main .info .main-footer, #div_especialistas #main .info .main-footer .pagination, #div_estatistica #menu, #div_estatistica #menu a, #div_estatistica #content, #div_estatistica #content #header .row1, #div_estatistica #content #stats, #div_estatistica #content #stats > div, #div_estatistica #content #stats > div .inline, #div_estatistica #content #stats > div .rating, #div_estatistica #content #stats > div .avaliaçoes, #div_estatistica #content #stats > div .marcacoes, #div_estatistica #content #stats > div .quantidade, #div_estatistica #content #stats > div .melhor, #div_estatistica #content #stats > div .por-dia, #div_estatistica #content #stats > div .demarcadas, #div_estatistica #content #stats > div .alteradas, #div_classificacao, #div_classificacao .header, #div_classificacao .header .logo-container, #div_classificacao .identificacao > div, #div_classificacao .comment, #div_classificacao .agree, #div_index, #div_especialistas_completo #header, #div_especialistas_completo #main, #div_especialistas_completo #main .info, #div_especialistas_completo #main .info .person, #div_especialistas_completo #main .info .person .photo_container, #div_especialistas_completo #main .info .person .info_container, #div_especialistas_completo #main .info .person .info_container .ratings, #div_especialistas_completo #main .info .person .info_container .ratings .rating, #div_especialistas_completo #main .info .person .info_container .ratings .aval, #div_especialistas_completo #main .info .person .info_container .buttons, #div_especialistas_completo #main .info .person .info_container .buttons .price, #div_especialistas_completo #main .info .person .info_container .list .row, #div_especialistas_completo #main .info .especialidades, #div_especialistas_completo #main .info .especialidades > div, #div_especialistas_completo #main .info .avaliacoes, #div_especialistas_completo #main .info .avaliacoes > div, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2), #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) > div:nth-child(n+2), #div_especialistas_completo #main .info .similars, #div_especialistas_completo #main .info .similars > div, #div_especialistas_completo #main .info .similars > div > div:first-child, #div_especialistas_completo #main .info .similars > div > div:last-child, #div_especialistas_completo #main .info .similars > div > div:last-child .rating, #div_especialistas_completo #main .info .similars > div > div:last-child .aval, #div_especialistas_completo #main .info .main-footer, #div_clinicas #header, #div_clinicas #main, #div_clinicas #main .info, #div_clinicas #main .info .head, #div_clinicas #main .info .clinica, #div_clinicas #main .info .clinica .photo_container, #div_clinicas #main .info .clinica .info_container, #div_clinicas #main .info .clinica .info_container .ratings, #div_clinicas #main .info .clinica .info_container .ratings .rating, #div_clinicas #main .info .clinica .info_container .ratings .aval, #div_clinicas #main .info .clinica .info_container .buttons, #div_clinicas #main .info .clinica .info_container .list .row, #div_clinicas #main .info .completa, #div_clinicas #main .info .completa .buttons, #div_clinicas #main .info .completa .buttons a, #div_clinicas #main .info .persons .person, #div_clinicas #main .info .persons .person .photo_container, #div_clinicas #main .info .persons .person .info_container, #div_clinicas #main .info .persons .person .info_container .ratings, #div_clinicas #main .info .persons .person .info_container .ratings .rating, #div_clinicas #main .info .persons .person .info_container .ratings .aval, #div_clinicas #main .info .persons .person .info_container .buttons, #div_clinicas #main .info .persons .person .info_container .buttons .price, #div_clinicas #main .info .similars, #div_clinicas #main .info .similars > div, #div_clinicas #main .info .promo, #div_clinicas #main .info .promo .info, #div_clinicas #main .info .promo .info .short, #div_clinicas #main .info .main-footer, #div_clinicas #main .info .main-footer .pagination, #div_rating, #div_rating > div.row, #div_rating > div.row .column2, #div_rating .header, #div_rating .header .logo-container, #div_rating .identificacao, #div_rating .identificacao > div, #div_rating .person, #div_rating .person > div, #div_rating .person .additional, #div_rating .person .additional > div, #div_rating .clinica, #div_rating .clinica > div, #div_rating .clinica > div > div, #div_rating .agree, #div_promo_pagina #header, #div_promo_pagina #main, #div_promo_pagina #main .info, #div_promo_pagina #main .info .head, #div_promo_pagina #main .info .promo, #div_promo_pagina #main .info .promo .info, #div_promo_pagina #main .info .promo .info .short, #div_promo_pagina #main .info .main-footer, #div_promo_pagina #main .info .main-footer .pagination, #div_promocoes #menu, #div_promocoes #menu a, #div_promocoes #content, #div_promocoes #content #header .row1, #div_promocoes #content .add-promo, #div_promocoes #content .add-promo .col2, #div_promocoes #content .add-promo .col2 .date, #div_promocoes #content .add-promo .col1, #div_promocoes #content .promos .promo, #div_promocoes #content .promos .promo .info, #div_promocoes #content .promos .promo .info .short, #div_promocoes #content .main-footer, #div_promocoes #content .main-footer .pagination, #div_medicos #menu, #div_medicos #menu a, #div_medicos #content, #div_medicos #content #header .row1, #div_medicos #content .main .center, #div_medicos #content .main > form > div, #div_medicos #content .main > form .title, #div_medicos #content .main > form .title .rating, #div_medicos #content .main > form .title .aval, #div_medicos #content .main .medic, #div_medicos #content .main .medic .info_container, #div_medicos #content .main .medic .info_container .ratings, #div_medicos #content .main .medic .info_container .ratings .rating, #div_medicos #content .main .medic .info_container .ratings .aval, #div_medicos #content .main .medic .info_container .buttons, #div_medicos #content .main .medic .info_container .buttons .price, #div_registration_clinica, #div_registration_clinica .header, #div_registration_clinica .header .logo-container, #div_registration_clinica .main > div, #div_registration_clinica .main > div .col, #div_registration_clinica .main > div .col > div, #div_registration_clinica .agree, #div_marcacoes #menu, #div_marcacoes #menu a, #div_marcacoes #content, #div_marcacoes #content #header .row1, #div_marcacoes #content .main .inline, #div_marcacoes #content .main .calendar, #div_marcacoes #content .main .calendar .top, #div_marcacoes #content .main .calendar .days, #div_marcacoes #content .main .calendar .times, #div_marcacoes #content .main .calendar .times .times-container, #div_marcacoes #content .main .calendar .legend, #div_marcacoes #content .main .identificacao, #div_marcacoes #content .main .identificacao > div > div, #div_marcacoes #content .main .identificacao .column2 .date, #div_marcacoes #content .main .pedido, #div_marcacoes #content .main .pedido .column1 > div, #div_marcacoes #content .main .pedido .column2, #div_marcacoes #content .main .for-button, #div_marcacoes #content .main .medico .row, #div_marcacoes #content .main .medico .row > div, #div_marcacoes #content .main .medico .column-twice, #div_marcacoes #content .main .medico .column-twice > div > div, #div_marcacoes #content .main .medico .column-twice .column2, #div_marcacoes #content .main .main-footer, #div_marcacoes #content .main .main-footer .pagination {
+  display: -webkit-box;
+  display: -moz-box;
+  display: -webkit-flexbox;
+  display: -ms-flexbox;
+  display: -webkit-flex;
+  display: flex; }
+
+/*
+    Flex direction
+ */
+.selectbox, #footer-container > div, #search #search-container .buttons, .rating-stars, #div_marcar_consulta .header, #div_marcar_consulta .header .logo-container, #div_marcar_consulta .identificacao .container, #div_marcar_consulta .pedido .container, #div_marcar_consulta .identificacao .container .column1 > div, #div_marcar_consulta .identificacao .container .column2 > div, #div_marcar_consulta .pedido .container .column1 > div, #div_marcar_consulta .pedido .container .column2 > div, #div_marcar_consulta .identificacao .container .column1 > div > div, #div_marcar_consulta .pedido .container .column1 > div > div, #div_marcar_consulta .identificacao .container .column2 > div > div, #div_marcar_consulta .pedido .container .column2 > div > div, #div_marcar_consulta .identificacao .container .column2 #calendar .top, #div_marcar_consulta .pedido .container .column2 #calendar .top, #div_marcar_consulta .identificacao .container .column2 #calendar .days, #div_marcar_consulta .pedido .container .column2 #calendar .days, #div_marcar_consulta .identificacao .container .column2 #calendar .times .times-container, #div_marcar_consulta .pedido .container .column2 #calendar .times .times-container, #div_marcar_consulta .identificacao .container .column2 #calendar .legend, #div_marcar_consulta .pedido .container .column2 #calendar .legend, #div_marcar_consulta .identificacao .clinica-container .row, #div_marcar_consulta .pedido .clinica-container .row, #div_marcar_consulta .confirmacao .person, #div_marcar_consulta .confirmacao .person .additional > div, #div_login .header, #div_login .header .logo-container, #div_login .inputs, #div_especialistas #header, #div_especialistas #main, #div_especialistas #main .info .head, #div_especialistas #main .info .person, #div_especialistas #main .info .person .info_container .ratings, #div_especialistas #main .info .person .info_container .ratings .rating, #div_especialistas #main .info .person .info_container .ratings .aval, #div_especialistas #main .info .person .info_container .buttons, #div_especialistas #main .info .person .info_container .buttons .price, #div_especialistas #main .info .main-footer .pagination, #div_estatistica #menu, #div_estatistica #menu a, #div_estatistica #content #header .row1, #div_estatistica #content #stats > div, #div_estatistica #content #stats > div .inline, #div_estatistica #content #stats > div .rating, #div_estatistica #content #stats > div .avaliaçoes, #div_estatistica #content #stats > div .marcacoes, #div_estatistica #content #stats > div .quantidade, #div_estatistica #content #stats > div .melhor, #div_estatistica #content #stats > div .por-dia, #div_estatistica #content #stats > div .demarcadas, #div_estatistica #content #stats > div .alteradas, #div_classificacao .header, #div_classificacao .header .logo-container, #div_classificacao .identificacao > div, #div_classificacao .comment, #div_especialistas_completo #header, #div_especialistas_completo #main, #div_especialistas_completo #main .info .person, #div_especialistas_completo #main .info .person .info_container .ratings, #div_especialistas_completo #main .info .person .info_container .ratings .rating, #div_especialistas_completo #main .info .person .info_container .ratings .aval, #div_especialistas_completo #main .info .person .info_container .buttons, #div_especialistas_completo #main .info .person .info_container .buttons .price, #div_especialistas_completo #main .info .especialidades > div, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2), #div_especialistas_completo #main .info .similars, #div_especialistas_completo #main .info .similars > div > div:first-child, #div_especialistas_completo #main .info .similars > div > div:last-child, #div_especialistas_completo #main .info .similars > div > div:last-child .rating, #div_especialistas_completo #main .info .similars > div > div:last-child .aval, #div_clinicas #header, #div_clinicas #main, #div_clinicas #main .info .head, #div_clinicas #main .info .clinica, #div_clinicas #main .info .clinica .info_container .ratings, #div_clinicas #main .info .clinica .info_container .ratings .rating, #div_clinicas #main .info .clinica .info_container .ratings .aval, #div_clinicas #main .info .clinica .info_container .buttons, #div_clinicas #main .info .completa .buttons, #div_clinicas #main .info .completa .buttons a, #div_clinicas #main .info .persons .person, #div_clinicas #main .info .persons .person .info_container .ratings, #div_clinicas #main .info .persons .person .info_container .ratings .rating, #div_clinicas #main .info .persons .person .info_container .ratings .aval, #div_clinicas #main .info .persons .person .info_container .buttons, #div_clinicas #main .info .persons .person .info_container .buttons .price, #div_clinicas #main .info .similars, #div_clinicas #main .info .similars > div, #div_clinicas #main .info .promo .info, #div_clinicas #main .info .main-footer .pagination, #div_rating > div.row, #div_rating > div.row .column2, #div_rating .header, #div_rating .header .logo-container, #div_rating .identificacao > div, #div_rating .person, #div_rating .person .additional > div, #div_rating .clinica, #div_rating .clinica > div > div, #div_promo_pagina #header, #div_promo_pagina #main, #div_promo_pagina #main .info .head, #div_promo_pagina #main .info .promo .info, #div_promo_pagina #main .info .main-footer .pagination, #div_promocoes #menu, #div_promocoes #menu a, #div_promocoes #content #header .row1, #div_promocoes #content .add-promo .col2, #div_promocoes #content .add-promo .col2 .date, #div_promocoes #content .add-promo .col1, #div_promocoes #content .promos .promo .info, #div_promocoes #content .main-footer .pagination, #div_medicos #menu, #div_medicos #menu a, #div_medicos #content #header .row1, #div_medicos #content .main .center, #div_medicos #content .main > form > div, #div_medicos #content .main > form .title, #div_medicos #content .main > form .title .rating, #div_medicos #content .main > form .title .aval, #div_medicos #content .main .medic, #div_medicos #content .main .medic .info_container .ratings, #div_medicos #content .main .medic .info_container .ratings .rating, #div_medicos #content .main .medic .info_container .ratings .aval, #div_medicos #content .main .medic .info_container .buttons, #div_medicos #content .main .medic .info_container .buttons .price, #div_registration_clinica .header, #div_registration_clinica .header .logo-container, #div_registration_clinica .main > div, #div_registration_clinica .main > div .col > div, #div_marcacoes #menu, #div_marcacoes #menu a, #div_marcacoes #content #header .row1, #div_marcacoes #content .main .inline, #div_marcacoes #content .main .calendar .top, #div_marcacoes #content .main .calendar .days, #div_marcacoes #content .main .calendar .times .times-container, #div_marcacoes #content .main .calendar .legend, #div_marcacoes #content .main .identificacao, #div_marcacoes #content .main .identificacao > div > div, #div_marcacoes #content .main .identificacao .column2 .date, #div_marcacoes #content .main .pedido, #div_marcacoes #content .main .pedido .column1 > div, #div_marcacoes #content .main .pedido .column2, #div_marcacoes #content .main .for-button, #div_marcacoes #content .main .medico .row, #div_marcacoes #content .main .medico .row > div, #div_marcacoes #content .main .medico .column-twice, #div_marcacoes #content .main .medico .column-twice > div > div, #div_marcacoes #content .main .medico .column-twice .column2, #div_marcacoes #content .main .main-footer .pagination {
+  -webkit-box-orient: horizontal;
+  -moz-box-orient: horizontal;
+  -webkit-flex-direction: row;
+  -moz-flex-direction: row;
+  -ms-flex-direction: row;
+  flex-direction: row; }
+
+body, #footer-container, #search #search-container, #div_marcar_consulta, #div_marcar_consulta .identificacao .container .column2 #calendar, #div_marcar_consulta .pedido .container .column2 #calendar, #div_marcar_consulta .identificacao .container .column2 #calendar .times, #div_marcar_consulta .pedido .container .column2 #calendar .times, #div_marcar_consulta .identificacao .clinica-container, #div_marcar_consulta .pedido .clinica-container, #div_marcar_consulta .confirmacao .person > div, #div_marcar_consulta .confirmacao .person .additional, #div_marcar_consulta .agree, #div_login, #div_login .agree, #div_especialistas #main .info, #div_especialistas #main .info .person .photo_container, #div_especialistas #main .info .person .info_container, #div_especialistas #main .info .person .info_container .list .row, #div_especialistas #main .info .main-footer, #div_estatistica #content, #div_estatistica #content #stats, #div_classificacao, #div_classificacao .agree, #div_index, #div_especialistas_completo #main .info, #div_especialistas_completo #main .info .person .photo_container, #div_especialistas_completo #main .info .person .info_container, #div_especialistas_completo #main .info .person .info_container .list .row, #div_especialistas_completo #main .info .especialidades, #div_especialistas_completo #main .info .avaliacoes, #div_especialistas_completo #main .info .avaliacoes > div, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) > div:nth-child(n+2), #div_especialistas_completo #main .info .similars > div, #div_especialistas_completo #main .info .main-footer, #div_clinicas #main .info, #div_clinicas #main .info .clinica .photo_container, #div_clinicas #main .info .clinica .info_container, #div_clinicas #main .info .clinica .info_container .list .row, #div_clinicas #main .info .completa, #div_clinicas #main .info .persons .person .photo_container, #div_clinicas #main .info .persons .person .info_container, #div_clinicas #main .info .promo, #div_clinicas #main .info .promo .info .short, #div_clinicas #main .info .main-footer, #div_rating, #div_rating .identificacao, #div_rating .person > div, #div_rating .person .additional, #div_rating .clinica > div, #div_rating .agree, #div_promo_pagina #main .info, #div_promo_pagina #main .info .promo, #div_promo_pagina #main .info .promo .info .short, #div_promo_pagina #main .info .main-footer, #div_promocoes #content, #div_promocoes #content .add-promo, #div_promocoes #content .promos .promo, #div_promocoes #content .promos .promo .info .short, #div_promocoes #content .main-footer, #div_medicos #content, #div_medicos #content .main .medic .info_container, #div_registration_clinica, #div_registration_clinica .main > div .col, #div_registration_clinica .agree, #div_marcacoes #content, #div_marcacoes #content .main .calendar, #div_marcacoes #content .main .calendar .times, #div_marcacoes #content .main .medico .column-twice .column2 > div, #div_marcacoes #content .main .main-footer {
+  -webkit-box-orient: vertical;
+  -moz-box-orient: vertical;
+  -webkit-flex-direction: column;
+  -moz-flex-direction: column;
+  -ms-flex-direction: column;
+  flex-direction: column; }
+
+/*
+    Flex wrap
+ */
+.selectbox, #div_marcar_consulta .identificacao .container .column2 #calendar .days, #div_marcar_consulta .pedido .container .column2 #calendar .days, #div_marcar_consulta .identificacao .container .column2 #calendar .times .times-container, #div_marcar_consulta .pedido .container .column2 #calendar .times .times-container, #div_classificacao .identificacao > div, #div_marcacoes #content .main .calendar .days, #div_marcacoes #content .main .calendar .times .times-container {
+  -webkit-flex-wrap: wrap;
+  -moz-flex-wrap: wrap;
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap; }
+
+/*
+    Flex flow
+ */
+/*
+    Order
+ */
+/*
+    Flex grow
+ */
+/*
+    Flex shrink
+ */
+/*
+    Flex basis
+ */
+/*
+    Flex
+ */
+/*
+    Justify content
+ */
+#footer-container, #search #search-container .buttons, #div_marcar_consulta, #div_marcar_consulta .identificacao .container .column2 #calendar .days, #div_marcar_consulta .pedido .container .column2 #calendar .days, #div_marcar_consulta .identificacao .container .column2 #calendar .times .times-container, #div_marcar_consulta .pedido .container .column2 #calendar .times .times-container, #div_marcar_consulta .identificacao .clinica-container, #div_marcar_consulta .pedido .clinica-container, #div_marcar_consulta .confirmacao .person, #div_marcar_consulta .confirmacao .person .additional, #div_marcar_consulta .confirmacao .person .additional > div, #div_marcar_consulta .agree, #div_login, #div_login .inputs, #div_login .agree, #div_especialistas #main .info .person, #div_especialistas #main .info .person .photo_container, #div_especialistas #main .info .person .info_container, #div_especialistas #main .info .person .info_container .buttons, #div_especialistas #main .info .person .info_container .buttons .price, #div_estatistica #menu, #div_estatistica #content, #div_estatistica #content #stats, #div_classificacao, #div_classificacao .agree, #div_especialistas_completo #main .info .person, #div_especialistas_completo #main .info .person .photo_container, #div_especialistas_completo #main .info .person .info_container, #div_especialistas_completo #main .info .person .info_container .buttons, #div_especialistas_completo #main .info .person .info_container .buttons .price, #div_especialistas_completo #main .info .especialidades, #div_especialistas_completo #main .info .especialidades > div, #div_especialistas_completo #main .info .avaliacoes, #div_especialistas_completo #main .info .avaliacoes > div, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2), #div_especialistas_completo #main .info .similars, #div_clinicas #main .info .clinica, #div_clinicas #main .info .clinica .photo_container, #div_clinicas #main .info .clinica .info_container, #div_clinicas #main .info .clinica .info_container .buttons, #div_clinicas #main .info .completa, #div_clinicas #main .info .completa .buttons, #div_clinicas #main .info .persons .person, #div_clinicas #main .info .persons .person .photo_container, #div_clinicas #main .info .persons .person .info_container, #div_clinicas #main .info .persons .person .info_container .buttons, #div_clinicas #main .info .persons .person .info_container .buttons .price, #div_clinicas #main .info .similars, #div_clinicas #main .info .similars > div, #div_clinicas #main .info .promo, #div_rating, #div_rating > div.row, #div_rating > div.row .column2, #div_rating .identificacao, #div_rating .person, #div_rating .person .additional, #div_rating .person .additional > div, #div_rating .clinica, #div_rating .clinica > div, #div_rating .agree, #div_promo_pagina #main .info .promo, #div_promocoes #menu, #div_promocoes #content, #div_promocoes #content .add-promo, #div_promocoes #content .promos .promo, #div_promocoes #content .promos .promo .info, #div_medicos #menu, #div_medicos #content, #div_medicos #content .main > form > div, #div_medicos #content .main .medic, #div_medicos #content .main .medic .info_container, #div_medicos #content .main .medic .info_container .buttons, #div_medicos #content .main .medic .info_container .buttons .price, #div_registration_clinica, #div_registration_clinica .main > div, #div_registration_clinica .main > div .col, #div_registration_clinica .main > div .col > div, #div_registration_clinica .agree, #div_marcacoes #menu, #div_marcacoes #content, #div_marcacoes #content .main .calendar .days, #div_marcacoes #content .main .calendar .times .times-container {
+  -webkit-box-pack: start;
+  -moz-box-pack: start;
+  -webkit-flex-pack: start;
+  -ms-flex-pack: start;
+  -moz-justify-content: flex-start;
+  -webkit-justify-content: flex-start;
+  justify-content: flex-start; }
+
+#div_marcar_consulta .header .logo-container, #div_marcar_consulta .identificacao .container .column2 #calendar .legend, #div_marcar_consulta .pedido .container .column2 #calendar .legend, #div_login .header .logo-container, #div_especialistas #main .info .person .info_container .ratings .rating, #div_especialistas #main .info .person .info_container .ratings .aval, #div_especialistas #main .info .main-footer, #div_estatistica #content #stats > div .inline, #div_estatistica #content #stats > div .rating, #div_estatistica #content #stats > div .avaliaçoes, #div_estatistica #content #stats > div .marcacoes, #div_estatistica #content #stats > div .quantidade, #div_estatistica #content #stats > div .melhor, #div_estatistica #content #stats > div .por-dia, #div_estatistica #content #stats > div .demarcadas, #div_estatistica #content #stats > div .alteradas, #div_classificacao .header .logo-container, #div_especialistas_completo #main .info .person .info_container .ratings, #div_especialistas_completo #main .info .person .info_container .ratings .rating, #div_especialistas_completo #main .info .person .info_container .ratings .aval, #div_especialistas_completo #main .info .similars > div > div:last-child .rating, #div_especialistas_completo #main .info .similars > div > div:last-child .aval, #div_especialistas_completo #main .info .main-footer, #div_clinicas #main .info .clinica .info_container .ratings .rating, #div_clinicas #main .info .clinica .info_container .ratings .aval, #div_clinicas #main .info .persons .person .info_container .ratings .rating, #div_clinicas #main .info .persons .person .info_container .ratings .aval, #div_clinicas #main .info .main-footer, #div_rating .header .logo-container, #div_promo_pagina #main .info .main-footer, #div_promocoes #content .main-footer, #div_medicos #content .main > form .title .rating, #div_medicos #content .main > form .title .aval, #div_medicos #content .main .medic .info_container .ratings .rating, #div_medicos #content .main .medic .info_container .ratings .aval, #div_registration_clinica .header .logo-container, #div_marcacoes #content .main .calendar .legend, #div_marcacoes #content .main .identificacao .column2 .date, #div_marcacoes #content .main .pedido .column2, #div_marcacoes #content .main .for-button, #div_marcacoes #content .main .medico .column-twice .column2, #div_marcacoes #content .main .main-footer {
+  -webkit-box-pack: end;
+  -moz-box-pack: end;
+  -webkit-flex-pack: end;
+  -ms-flex-pack: end;
+  -moz-justify-content: flex-end;
+  -webkit-justify-content: flex-end;
+  justify-content: flex-end; }
+
+#footer-container > div, #search #search-container, #div_marcar_consulta .confirmacao .person > div, #div_especialistas #main .info .main-footer .pagination, #div_estatistica #menu a, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) > div:nth-child(n+2), #div_especialistas_completo #main .info .similars > div > div:first-child, #div_especialistas_completo #main .info .similars > div > div:last-child, #div_clinicas #main .info .completa .buttons a, #div_clinicas #main .info .promo .info .short, #div_clinicas #main .info .main-footer .pagination, #div_rating .person > div, #div_promo_pagina #main .info .promo .info .short, #div_promo_pagina #main .info .main-footer .pagination, #div_promocoes #menu a, #div_promocoes #content .promos .promo .info .short, #div_promocoes #content .main-footer .pagination, #div_medicos #menu a, #div_medicos #content .main .center, #div_medicos #content .main > form .center, #div_marcacoes #menu a, #div_marcacoes #content .main .main-footer .pagination {
+  -webkit-box-pack: center;
+  -moz-box-pack: center;
+  -webkit-flex-pack: center;
+  -ms-flex-pack: center;
+  -moz-justify-content: center;
+  -webkit-justify-content: center;
+  justify-content: center; }
+
+body, .rating-stars, #div_marcar_consulta .header, #div_marcar_consulta .identificacao .container .column1 > div, #div_marcar_consulta .identificacao .container .column2 > div, #div_marcar_consulta .pedido .container .column1 > div, #div_marcar_consulta .pedido .container .column2 > div, #div_marcar_consulta .identificacao .container .column1 > div > div, #div_marcar_consulta .pedido .container .column1 > div > div, #div_marcar_consulta .identificacao .container .column2 > div > div, #div_marcar_consulta .pedido .container .column2 > div > div, #div_marcar_consulta .identificacao .container .column2 #calendar, #div_marcar_consulta .pedido .container .column2 #calendar, #div_marcar_consulta .identificacao .container .column2 #calendar .top, #div_marcar_consulta .pedido .container .column2 #calendar .top, #div_marcar_consulta .identificacao .clinica-container .row, #div_marcar_consulta .pedido .clinica-container .row, #div_login .header, #div_especialistas #header, #div_especialistas #main, #div_especialistas #main .info, #div_especialistas #main .info .head, #div_especialistas #main .info .person .info_container .ratings, #div_especialistas #main .info .person .info_container .list .row, #div_estatistica #content #header .row1, #div_estatistica #content #stats > div, #div_classificacao .header, #div_classificacao .identificacao > div, #div_classificacao .comment, #div_index, #div_especialistas_completo #header, #div_especialistas_completo #main, #div_especialistas_completo #main .info, #div_especialistas_completo #main .info .person .info_container .list .row, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child, #div_especialistas_completo #main .info .similars > div, #div_clinicas #header, #div_clinicas #main, #div_clinicas #main .info, #div_clinicas #main .info .head, #div_clinicas #main .info .clinica .info_container .ratings, #div_clinicas #main .info .clinica .info_container .list .row, #div_clinicas #main .info .persons .person .info_container .ratings, #div_clinicas #main .info .promo .info, #div_rating .header, #div_rating .identificacao > div, #div_rating .clinica > div > div, #div_promo_pagina #header, #div_promo_pagina #main, #div_promo_pagina #main .info, #div_promo_pagina #main .info .head, #div_promo_pagina #main .info .promo .info, #div_promocoes #content #header .row1, #div_promocoes #content .add-promo .col2, #div_promocoes #content .add-promo .col2 .date, #div_promocoes #content .add-promo .col1, #div_medicos #content #header .row1, #div_medicos #content .main > form .title, #div_medicos #content .main .medic .info_container .ratings, #div_registration_clinica .header, #div_marcacoes #content #header .row1, #div_marcacoes #content .main .calendar, #div_marcacoes #content .main .calendar .top, #div_marcacoes #content .main .identificacao, #div_marcacoes #content .main .identificacao > div > div, #div_marcacoes #content .main .pedido, #div_marcacoes #content .main .pedido .column1 > div, #div_marcacoes #content .main .medico .row, #div_marcacoes #content .main .medico .column-twice, #div_marcacoes #content .main .medico .column-twice > div > div {
+  -webkit-box-pack: justify;
+  -moz-box-pack: justify;
+  -webkit-flex-pack: justify;
+  -ms-flex-pack: justify;
+  -moz-justify-content: space-between;
+  -webkit-justify-content: space-between;
+  justify-content: space-between; }
+
+/*
+    Align items
+ */
+#div_login .inputs, #div_especialistas #main .info .person, #div_especialistas #main .info .person .info_container .ratings .rating, #div_especialistas #main .info .person .info_container .ratings .aval, #div_especialistas #main .info .person .info_container .buttons .price, #div_especialistas #main .info .person .info_container .list .row, #div_estatistica #content #stats > div, #div_estatistica #content #stats > div .inline, #div_estatistica #content #stats > div .rating, #div_estatistica #content #stats > div .avaliaçoes, #div_estatistica #content #stats > div .marcacoes, #div_estatistica #content #stats > div .quantidade, #div_estatistica #content #stats > div .melhor, #div_estatistica #content #stats > div .por-dia, #div_estatistica #content #stats > div .demarcadas, #div_estatistica #content #stats > div .alteradas, #div_classificacao .comment, #div_especialistas_completo #main .info .person, #div_especialistas_completo #main .info .person .info_container .ratings .rating, #div_especialistas_completo #main .info .person .info_container .ratings .aval, #div_especialistas_completo #main .info .person .info_container .buttons .price, #div_especialistas_completo #main .info .person .info_container .list .row, #div_especialistas_completo #main .info .especialidades, #div_especialistas_completo #main .info .especialidades > div, #div_especialistas_completo #main .info .avaliacoes, #div_especialistas_completo #main .info .avaliacoes > div, #div_especialistas_completo #main .info .similars, #div_especialistas_completo #main .info .similars > div, #div_especialistas_completo #main .info .similars > div > div:last-child, #div_especialistas_completo #main .info .similars > div > div:last-child .rating, #div_especialistas_completo #main .info .similars > div > div:last-child .aval, #div_clinicas #main .info .clinica, #div_clinicas #main .info .clinica .info_container .ratings .rating, #div_clinicas #main .info .clinica .info_container .ratings .aval, #div_clinicas #main .info .clinica .info_container .list .row, #div_clinicas #main .info .completa, #div_clinicas #main .info .persons .person, #div_clinicas #main .info .persons .person .info_container .ratings .rating, #div_clinicas #main .info .persons .person .info_container .ratings .aval, #div_clinicas #main .info .persons .person .info_container .buttons .price, #div_rating > div.row, #div_medicos #content .main > form .title .rating, #div_medicos #content .main > form .title .aval, #div_medicos #content .main .medic, #div_medicos #content .main .medic .info_container .ratings .rating, #div_medicos #content .main .medic .info_container .ratings .aval, #div_medicos #content .main .medic .info_container .buttons .price, #div_registration_clinica .main > div, #div_registration_clinica .main > div .col, #div_registration_clinica .main > div .col > div, #div_marcacoes #content .main .identificacao > div > div, #div_marcacoes #content .main .identificacao .column2 .date, #div_marcacoes #content .main .pedido, #div_marcacoes #content .main .pedido .column1 > div {
+  -webkit-box-align: start;
+  -ms-flex-align: start;
+  -webkit-align-items: flex-start;
+  -moz-align-items: flex-start;
+  align-items: flex-start; }
+
+#footer-container > div, #div_marcar_consulta .identificacao .container .column1 > div, #div_marcar_consulta .identificacao .container .column2 > div, #div_marcar_consulta .pedido .container .column1 > div, #div_marcar_consulta .pedido .container .column2 > div, #div_marcar_consulta .identificacao .container .column1 > div > div, #div_marcar_consulta .pedido .container .column1 > div > div, #div_marcar_consulta .identificacao .container .column2 > div > div, #div_marcar_consulta .pedido .container .column2 > div > div, #div_marcar_consulta .identificacao .clinica-container .row, #div_marcar_consulta .pedido .clinica-container .row, #div_marcar_consulta .confirmacao .person, #div_marcar_consulta .confirmacao .person .additional, #div_marcar_consulta .agree, #div_login .agree, #div_especialistas #header, #div_especialistas #main .info .head, #div_especialistas #main .info .person .photo_container, #div_especialistas #main .info .person .info_container .buttons, #div_especialistas #main .info .main-footer, #div_especialistas #main .info .main-footer .pagination, #div_estatistica #menu a, #div_estatistica #content #header .row1, #div_classificacao .identificacao > div, #div_classificacao .agree, #div_especialistas_completo #header, #div_especialistas_completo #main .info .person .photo_container, #div_especialistas_completo #main .info .person .info_container .buttons, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2), #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) > div:nth-child(n+2), #div_especialistas_completo #main .info .similars > div > div:first-child, #div_especialistas_completo #main .info .main-footer, #div_clinicas #header, #div_clinicas #main .info .head, #div_clinicas #main .info .clinica .photo_container, #div_clinicas #main .info .clinica .info_container .ratings, #div_clinicas #main .info .clinica .info_container .buttons, #div_clinicas #main .info .completa .buttons a, #div_clinicas #main .info .persons .person .photo_container, #div_clinicas #main .info .persons .person .info_container .buttons, #div_clinicas #main .info .similars, #div_clinicas #main .info .similars > div, #div_clinicas #main .info .promo .info, #div_clinicas #main .info .promo .info .short, #div_clinicas #main .info .main-footer, #div_clinicas #main .info .main-footer .pagination, #div_rating .identificacao > div, #div_rating .person, #div_rating .person .additional, #div_rating .clinica, #div_rating .clinica > div > div, #div_rating .agree, #div_promo_pagina #header, #div_promo_pagina #main .info .head, #div_promo_pagina #main .info .promo .info, #div_promo_pagina #main .info .promo .info .short, #div_promo_pagina #main .info .main-footer, #div_promo_pagina #main .info .main-footer .pagination, #div_promocoes #menu a, #div_promocoes #content #header .row1, #div_promocoes #content .add-promo .col2, #div_promocoes #content .add-promo .col2 .date, #div_promocoes #content .add-promo .col1, #div_promocoes #content .promos .promo .info, #div_promocoes #content .promos .promo .info .short, #div_promocoes #content .main-footer, #div_promocoes #content .main-footer .pagination, #div_medicos #menu a, #div_medicos #content #header .row1, #div_medicos #content .main > form > div, #div_medicos #content .main > form .title, #div_medicos #content .main .medic .info_container .buttons, #div_registration_clinica .agree, #div_marcacoes #menu a, #div_marcacoes #content #header .row1, #div_marcacoes #content .main .for-button, #div_marcacoes #content .main .medico .column-twice > div > div, #div_marcacoes #content .main .main-footer, #div_marcacoes #content .main .main-footer .pagination {
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  -webkit-align-items: center;
+  -moz-align-items: center;
+  align-items: center; }
+
+/*
+    Align self
+ */
+#div_classificacao {
+  -ms-flex-item-align: center;
+  -webkit-align-self: center;
+  -moz-align-self: center;
+  align-self: center; }
+
+/*
+    Align content
+ */
+.text-darkgreen {
+  color: #006838; }
+
+.text-green {
+  color: #6BB476; }
+
+.bg-lightgreen {
+  background-color: #C6E5CF; }
+
+.brd {
+  border: 1px solid #6BB476; }
+
+.brd-top {
+  border-top: 1px solid #6BB476; }
+
+.brd-bottom {
+  border-bottom: 1px solid #6BB476; }
+
+.brd-left {
+  border-left: 1px solid #6BB476; }
+
+.brd-right {
+  border-right: 1px solid #6BB476; }
+
+.brd-cyan {
+  border: 1px solid #D8EBED; }
+
+.brd-cyan-top {
+  border-top: 1px solid #D8EBED; }
+
+.brd-cyan-bottom {
+  border-bottom: 1px solid #D8EBED; }
+
+.brd-cyan-left {
+  border-left: 1px solid #D8EBED; }
+
+.brd-cyan-right {
+  border-right: 1px solid #D8EBED; }
+
+html {
+  min-height: 100vh; }
+
+body {
+  min-height: 100vh;
+  background-color: white;
+  background-image: url(../images/main_bg.png); }
+
+* {
+  font-family: "Korolev"; }
+
+.break {
+  height: 0;
+  clear: both; }
+
+.selectbox {
+  font: 300 14px "Korolev";
+  color: #6BB476;
+  line-height: 16px;
+  float: left;
+  position: relative; }
+  .selectbox .sb {
+    -webkit-flex-grow: 1;
+    -webkit-box-flex: 1;
+    -moz-flex-grow: 1;
+    -ms-flex-positive: 1;
+    flex-grow: 1; }
+    .selectbox .sb .sb-current {
+      line-height: 16px;
+      height: 14px;
+      border-bottom: 1px solid #6BB476;
+      padding-left: 5px;
+      background: url(../images/dropdown-icon.svg) no-repeat 98% center;
+      cursor: pointer; }
+    .selectbox .sb .sb-items {
+      background-color: white;
+      border-left: 1px solid #6BB476;
+      border-right: 1px solid #6BB476;
+      border-bottom: 1px solid #6BB476;
+      padding: 5px;
+      max-height: 200px;
+      overflow-y: auto;
+      position: absolute;
+      width: 100%; }
+      .selectbox .sb .sb-items .sb-item {
+        height: 16px;
+        line-height: 16px;
+        margin: 1px 0;
+        cursor: pointer;
+        padding-left: 5px; }
+      .selectbox .sb .sb-items .sb-item:hover {
+        background-color: #6BB476;
+        color: white; }
+      .selectbox .sb .sb-items .sb-submenu {
+        padding-left: 10px;
+        background-repeat: no-repeat;
+        background-position: left 3px;
+        cursor: pointer; }
+        .selectbox .sb .sb-items .sb-submenu .sb-submenu-items {
+          color: #006838; }
+          .selectbox .sb .sb-items .sb-submenu .sb-submenu-items .sb-submenu-item {
+            padding-left: 10px; }
+          .selectbox .sb .sb-items .sb-submenu .sb-submenu-items .sb-submenu-item:hover {
+            background-color: #6BB476;
+            color: white; }
+      .selectbox .sb .sb-items .sb-submenu.sb-close {
+        background-image: url(../images/submenu-close-icon.svg); }
+      .selectbox .sb .sb-items .sb-submenu.sb-close .sb-submenu-items {
+        display: none; }
+      .selectbox .sb .sb-items .sb-submenu.sb-open {
+        background-image: url(../images/dropdown-icon.svg); }
+    .selectbox .sb .sb-items.sb-close {
+      display: none; }
+
+.logo {
+  display: block;
+  width: 95px;
+  height: 21px;
+  background: url(../images/logo.svg) no-repeat center center; }
+
+.logo2 {
+  display: block;
+  width: 95px;
+  height: 21px;
+  background: url(../images/logo2.svg) no-repeat center center; }
+
+#footer-container {
+  width: 100%;
+  color: white; }
+  #footer-container .logo {
+    display: block;
+    width: 95px;
+    height: 21px;
+    margin: 20px auto; }
+  #footer-container > div {
+    background-color: #D8EBED;
+    height: 30px;
+    line-height: 30px; }
+    #footer-container > div.links {
+      font: 300 12px "Korolev";
+      color: green;
+      text-align: center; }
+      #footer-container > div.links a {
+        font: 300 12px "Korolev";
+        color: green;
+        text-decoration: none;
+        margin: 0 10px; }
+    #footer-container > div.socials {
+      text-align: center; }
+      #footer-container > div.socials a {
+        margin: 0 10px; }
+    #footer-container > div.copyright {
+      font: 300 12px "Korolev";
+      color: #FFFFFF;
+      text-align: center; }
+
+#search {
+  width: 100%;
+  height: 230px;
+  background-image: url(../images/main_bg.png); }
+  #search #search-container {
+    width: 850px;
+    height: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+    padding-top: 1px; }
+    #search #search-container .promocoes {
+      width: 120px;
+      height: 25px;
+      line-height: 25px;
+      text-align: center;
+      font: 700 20px "Korolev";
+      text-transform: uppercase;
+      text-decoration: none;
+      color: white;
+      background-color: #CE3D3B;
+      display: block;
+      position: absolute;
+      top: 0;
+      right: 0; }
+    #search #search-container .buttons a {
+      display: block;
+      height: 30px;
+      font: 300 12px "Korolev";
+      text-decoration: none;
+      line-height: 30px;
+      text-align: center;
+      cursor: default; }
+    #search #search-container .buttons a.first {
+      width: 94px;
+      background: url(../images/search-button-first.svg);
+      color: #6BB476; }
+      #search #search-container .buttons a.first.current {
+        background: url(../images/search-button-first-current.svg);
+        color: white;
+        cursor: pointer; }
+    #search #search-container .buttons a.other {
+      width: 111px;
+      background: url(../images/search-button-other.svg);
+      color: #6BB476;
+      margin-left: -21px; }
+      #search #search-container .buttons a.other.current {
+        background: url(../images/search-button-other-current.svg);
+        color: white;
+        cursor: pointer; }
+    #search #search-container .buttons span {
+      font: 700 17px "Korolev";
+      color: #006838;
+      line-height: 30px;
+      margin: 0 20px; }
+    #search #search-container .buttons img {
+      margin-right: 3px;
+      margin-top: 12px;
+      width: 7px;
+      height: 8px; }
+    #search #search-container #search-bar {
+      height: 50px;
+      border: 1px solid #6BB476;
+      background-color: white; }
+      #search #search-container #search-bar .specs {
+        width: 345px;
+        margin-top: 18px;
+        margin-left: 10px; }
+      #search #search-container #search-bar .location {
+        width: 345px;
+        margin-top: 18px;
+        margin-left: 10px; }
+      #search #search-container #search-bar .pesquisar {
+        font: 500 14px "Korolev";
+        color: #6BB476;
+        height: 28px;
+        padding-right: 35px;
+        line-height: 28px;
+        text-transform: uppercase;
+        border: 0;
+        /*background: none;*/
+        background: url(../images/pesquisar-icon.svg) no-repeat right center;
+        margin-top: 11px; }
+
+input[type="checkbox"], input[type="radio"] {
+  display: none; }
+
+input[type="checkbox"] + label {
+  background: url(../images/checkbox-off.svg) no-repeat right center;
+  padding-right: 15px; }
+
+input[type="checkbox"]:checked + label {
+  background: url(../images/checkbox-on.svg) no-repeat right center; }
+
+input[type="radio"] + label {
+  background: url(../images/radio-off.svg) no-repeat right center;
+  padding-right: 15px; }
+
+input[type="radio"]:checked + label {
+  background: url(../images/radio-on.svg) no-repeat right center; }
+
+.rating-stars {
+  width: 400px; }
+  .rating-stars > input {
+    display: none; }
+  .rating-stars > label {
+    display: block;
+    width: 38px;
+    height: 38px;
+    background-image: none;
+    background: url(../images/star-on.svg) no-repeat center center !important;
+    cursor: pointer; }
+  .rating-stars > input:checked ~ label {
+    background-image: url(../images/star-off.svg) !important; }
+  .rating-stars > input:checked + label {
+    background-image: url(../images/star-on.svg) !important; }
+
+button {
+  cursor: pointer; }
+
+input[type="text"],
+input[type="password"] {
+  height: 33px;
+  text-align: center;
+  font: 400 12px "Korolev"; }
+
+input[type="text"],
+input[type="password"],
+textarea {
+  border: 1px solid #6BB476; }
+
+textarea {
+  resize: none;
+  margin: 0;
+  padding: 5px; }
+
+img.photo_circular {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  -webkit-border-radius: 50%;
+  -moz-border-radius: 50%;
+  border: 1px solid #006838; }
+
+img.photo_small {
+  width: 70px;
+  height: 70px; }
+
+input, textarea {
+  display: block; }
+
+#div_marcar_consulta {
+  background: white;
+  width: 850px;
+  margin: 30px auto; }
+  #div_marcar_consulta > div {
+    margin: 20px; }
+    #div_marcar_consulta > div h2 {
+      color: #A7A9AC;
+      font: 500 18px "Korolev"; }
+      #div_marcar_consulta > div h2 b {
+        font: 900 18px "Korolev";
+        text-transform: uppercase; }
+  #div_marcar_consulta h3 {
+    color: #A7A9AC;
+    font: 300 14px "Korolev"; }
+    #div_marcar_consulta h3 b {
+      color: #006838;
+      font-weight: 600; }
+  #div_marcar_consulta .header div {
+    width: 150px; }
+  #div_marcar_consulta .header .comment {
+    color: #006838;
+    font: 400 italic 9px "Korolev"; }
+  #div_marcar_consulta .header .title {
+    color: #6BB476;
+    font: 900 20px "Korolev"; }
+  #div_marcar_consulta .identificacao, #div_marcar_consulta .pedido {
+    border-bottom: 1px solid #D8EBED;
+    padding-bottom: 15px; }
+    #div_marcar_consulta .identificacao .container .column1 > div, #div_marcar_consulta .identificacao .container .column2 > div, #div_marcar_consulta .pedido .container .column1 > div, #div_marcar_consulta .pedido .container .column2 > div {
+      margin-top: 5px; }
+      #div_marcar_consulta .identificacao .container .column1 > div label, #div_marcar_consulta .identificacao .container .column2 > div label, #div_marcar_consulta .pedido .container .column1 > div label, #div_marcar_consulta .pedido .container .column2 > div label {
+        color: #6BB476;
+        font: 400 12px "Korolev"; }
+    #div_marcar_consulta .identificacao .container .column1, #div_marcar_consulta .pedido .container .column1 {
+      width: 465px;
+      padding-right: 10px; }
+      #div_marcar_consulta .identificacao .container .column1 > div > div, #div_marcar_consulta .pedido .container .column1 > div > div {
+        width: 302px;
+        margin: 0;
+        padding: 0;
+        color: #6BB476;
+        font: 400 12px "Korolev"; }
+        #div_marcar_consulta .identificacao .container .column1 > div > div .clinica, #div_marcar_consulta .pedido .container .column1 > div > div .clinica {
+          width: 100%; }
+          #div_marcar_consulta .identificacao .container .column1 > div > div .clinica .sb-current, #div_marcar_consulta .pedido .container .column1 > div > div .clinica .sb-current {
+            height: 30px; }
+          #div_marcar_consulta .identificacao .container .column1 > div > div .clinica .sb-items, #div_marcar_consulta .pedido .container .column1 > div > div .clinica .sb-items {
+            position: absolute;
+            width: calc(100% - 12px); }
+      #div_marcar_consulta .identificacao .container .column1 > div .especialidade, #div_marcar_consulta .pedido .container .column1 > div .especialidade {
+        color: #006838;
+        font: 500 23px "Korolev"; }
+      #div_marcar_consulta .identificacao .container .column1 > div .price, #div_marcar_consulta .pedido .container .column1 > div .price {
+        color: #A7A9AC;
+        font: 500 23px "Korolev"; }
+      #div_marcar_consulta .identificacao .container .column1 > div input, #div_marcar_consulta .pedido .container .column1 > div input {
+        width: 300px; }
+      #div_marcar_consulta .identificacao .container .column1 > div textarea, #div_marcar_consulta .pedido .container .column1 > div textarea {
+        padding: 1px;
+        width: 300px;
+        height: 60px; }
+      #div_marcar_consulta .identificacao .container .column1 > div input[type="checkbox"] + label, #div_marcar_consulta .pedido .container .column1 > div input[type="checkbox"] + label {
+        background: url(../images/checkbox-off.svg) no-repeat left center;
+        padding-left: 15px; }
+      #div_marcar_consulta .identificacao .container .column1 > div input[type="checkbox"]:checked + label, #div_marcar_consulta .pedido .container .column1 > div input[type="checkbox"]:checked + label {
+        background: url(../images/checkbox-on.svg) no-repeat left center; }
+    #div_marcar_consulta .identificacao .container .column2, #div_marcar_consulta .pedido .container .column2 {
+      -webkit-flex-grow: 1;
+      -webkit-box-flex: 1;
+      -moz-flex-grow: 1;
+      -ms-flex-positive: 1;
+      flex-grow: 1;
+      -webkit-flex-shrink: 1;
+      -webkit-box-flex: 1;
+      -moz-flex-shrink: 1;
+      -ms-flex-negative: 1;
+      flex-shrink: 1;
+      -webkit-flex-basis: auto;
+      -moz-flex-basis: auto;
+      -ms-flex-preferred-size: auto;
+      flex-basis: auto; }
+      #div_marcar_consulta .identificacao .container .column2 > div > div, #div_marcar_consulta .pedido .container .column2 > div > div {
+        width: 204px;
+        box-sizing: content-box;
+        margin: 0;
+        color: #6BB476;
+        font: 400 12px "Korolev"; }
+      #div_marcar_consulta .identificacao .container .column2 > div input, #div_marcar_consulta .pedido .container .column2 > div input {
+        width: 200px; }
+      #div_marcar_consulta .identificacao .container .column2 > div input[name="day"], #div_marcar_consulta .identificacao .container .column2 > div input[name="month"], #div_marcar_consulta .pedido .container .column2 > div input[name="day"], #div_marcar_consulta .pedido .container .column2 > div input[name="month"] {
+        width: 48px; }
+      #div_marcar_consulta .identificacao .container .column2 > div input[name="year"], #div_marcar_consulta .pedido .container .column2 > div input[name="year"] {
+        width: 78px; }
+      #div_marcar_consulta .identificacao .container .column2 #calendar, #div_marcar_consulta .pedido .container .column2 #calendar {
+        margin: 10px;
+        width: 300px;
+        padding: 10px 9px 9px 10px;
+        color: #6BB476; }
+        #div_marcar_consulta .identificacao .container .column2 #calendar > div, #div_marcar_consulta .pedido .container .column2 #calendar > div {
+          width: 100%; }
+        #div_marcar_consulta .identificacao .container .column2 #calendar .top, #div_marcar_consulta .pedido .container .column2 #calendar .top {
+          margin-bottom: 15px; }
+          #div_marcar_consulta .identificacao .container .column2 #calendar .top title, #div_marcar_consulta .pedido .container .column2 #calendar .top title {
+            font: 300 12px "Korolev"; }
+          #div_marcar_consulta .identificacao .container .column2 #calendar .top .outobro, #div_marcar_consulta .identificacao .container .column2 #calendar .top .year, #div_marcar_consulta .pedido .container .column2 #calendar .top .outobro, #div_marcar_consulta .pedido .container .column2 #calendar .top .year {
+            font: 700 14px "Korolev";
+            position: relative; }
+          #div_marcar_consulta .identificacao .container .column2 #calendar .top .year, #div_marcar_consulta .pedido .container .column2 #calendar .top .year {
+            margin-right: 25px; }
+          #div_marcar_consulta .identificacao .container .column2 #calendar .top .outobro:before, #div_marcar_consulta .identificacao .container .column2 #calendar .top .year:before, #div_marcar_consulta .identificacao .container .column2 #calendar .top .outobro:after, #div_marcar_consulta .identificacao .container .column2 #calendar .top .year:after, #div_marcar_consulta .pedido .container .column2 #calendar .top .outobro:before, #div_marcar_consulta .pedido .container .column2 #calendar .top .year:before, #div_marcar_consulta .pedido .container .column2 #calendar .top .outobro:after, #div_marcar_consulta .pedido .container .column2 #calendar .top .year:after {
+            content: '';
+            width: 10px;
+            height: 10px;
+            position: absolute;
+            top: 4px; }
+          #div_marcar_consulta .identificacao .container .column2 #calendar .top .outobro:before, #div_marcar_consulta .identificacao .container .column2 #calendar .top .year:before, #div_marcar_consulta .pedido .container .column2 #calendar .top .outobro:before, #div_marcar_consulta .pedido .container .column2 #calendar .top .year:before {
+            left: -20px;
+            background: url(../images/arrow-left.svg) no-repeat center center; }
+          #div_marcar_consulta .identificacao .container .column2 #calendar .top .outobro:after, #div_marcar_consulta .identificacao .container .column2 #calendar .top .year:after, #div_marcar_consulta .pedido .container .column2 #calendar .top .outobro:after, #div_marcar_consulta .pedido .container .column2 #calendar .top .year:after {
+            right: -20px;
+            background: url(../images/arrow-right.svg) no-repeat center center; }
+        @supports not (flex-wrap: wrap) {
+          #div_marcar_consulta .identificacao .container .column2 #calendar .days, #div_marcar_consulta .pedido .container .column2 #calendar .days {
+            display: block !important; } }
+        #div_marcar_consulta .identificacao .container .column2 #calendar .days .day, #div_marcar_consulta .pedido .container .column2 #calendar .days .day {
+          -webkit-flex-grow: 0;
+          -webkit-box-flex: 0;
+          -moz-flex-grow: 0;
+          -ms-flex-positive: 0;
+          flex-grow: 0;
+          -webkit-flex-shrink: 0;
+          -webkit-box-flex: 0;
+          -moz-flex-shrink: 0;
+          -ms-flex-negative: 0;
+          flex-shrink: 0;
+          -webkit-flex-basis: auto;
+          -moz-flex-basis: auto;
+          -ms-flex-preferred-size: auto;
+          flex-basis: auto;
+          display: inline-block;
+          width: 35px;
+          height: 42px;
+          color: white;
+          font: 700 14px "Korolev";
+          background-color: #A7A9AC;
+          margin: 0 1px 1px 0;
+          line-height: 55px;
+          text-align: right;
+          padding-right: 6px;
+          cursor: pointer; }
+          #div_marcar_consulta .identificacao .container .column2 #calendar .days .day.red, #div_marcar_consulta .pedido .container .column2 #calendar .days .day.red {
+            background-color: #CE3D3B !important; }
+          #div_marcar_consulta .identificacao .container .column2 #calendar .days .day.green, #div_marcar_consulta .pedido .container .column2 #calendar .days .day.green {
+            background-color: #006838 !important; }
+        #div_marcar_consulta .identificacao .container .column2 #calendar .times .title, #div_marcar_consulta .pedido .container .column2 #calendar .times .title {
+          font: 300 12px "Korolev";
+          margin: 10px 0;
+          width: 100%; }
+        #div_marcar_consulta .identificacao .container .column2 #calendar .times .times-container, #div_marcar_consulta .pedido .container .column2 #calendar .times .times-container {
+          width: 100%; }
+          @supports not (flex-wrap: wrap) {
+            #div_marcar_consulta .identificacao .container .column2 #calendar .times .times-container, #div_marcar_consulta .pedido .container .column2 #calendar .times .times-container {
+              display: block !important; } }
+          #div_marcar_consulta .identificacao .container .column2 #calendar .times .times-container .time, #div_marcar_consulta .pedido .container .column2 #calendar .times .times-container .time {
+            -webkit-flex-grow: 0;
+            -webkit-box-flex: 0;
+            -moz-flex-grow: 0;
+            -ms-flex-positive: 0;
+            flex-grow: 0;
+            -webkit-flex-shrink: 0;
+            -webkit-box-flex: 0;
+            -moz-flex-shrink: 0;
+            -ms-flex-negative: 0;
+            flex-shrink: 0;
+            -webkit-flex-basis: auto;
+            -moz-flex-basis: auto;
+            -ms-flex-preferred-size: auto;
+            flex-basis: auto;
+            display: inline-block;
+            color: black;
+            font: 400 7px "Korolev";
+            width: 41px;
+            height: 32px;
+            line-height: 45px;
+            cursor: pointer;
+            position: relative;
+            margin: 0 1px 1px 0;
+            padding: 0 !important; }
+            #div_marcar_consulta .identificacao .container .column2 #calendar .times .times-container .time:before, #div_marcar_consulta .pedido .container .column2 #calendar .times .times-container .time:before {
+              content: '';
+              height: 16px;
+              width: 41px;
+              background-color: #A7A9AC;
+              position: absolute;
+              top: 0;
+              left: 0; }
+            #div_marcar_consulta .identificacao .container .column2 #calendar .times .times-container .time.bred:before, #div_marcar_consulta .pedido .container .column2 #calendar .times .times-container .time.bred:before {
+              background-color: #CE3D3B !important; }
+        #div_marcar_consulta .identificacao .container .column2 #calendar .legend, #div_marcar_consulta .pedido .container .column2 #calendar .legend {
+          margin-top: 10px;
+          text-align: right; }
+          #div_marcar_consulta .identificacao .container .column2 #calendar .legend span, #div_marcar_consulta .pedido .container .column2 #calendar .legend span {
+            font: 400 12px "Korolev";
+            margin-left: 25px;
+            position: relative;
+            padding-right: 15px; }
+          #div_marcar_consulta .identificacao .container .column2 #calendar .legend span:after, #div_marcar_consulta .pedido .container .column2 #calendar .legend span:after {
+            content: '';
+            position: absolute;
+            right: 0;
+            width: 7px;
+            height: 7px;
+            top: 5px; }
+          #div_marcar_consulta .identificacao .container .column2 #calendar .legend .marca:after, #div_marcar_consulta .pedido .container .column2 #calendar .legend .marca:after {
+            background-color: #006838; }
+          #div_marcar_consulta .identificacao .container .column2 #calendar .legend .ocupado:after, #div_marcar_consulta .pedido .container .column2 #calendar .legend .ocupado:after {
+            background-color: #CE3D3B; }
+          #div_marcar_consulta .identificacao .container .column2 #calendar .legend .vasio:after, #div_marcar_consulta .pedido .container .column2 #calendar .legend .vasio:after {
+            background-color: #A7A9AC; }
+    #div_marcar_consulta .identificacao .clinica-container, #div_marcar_consulta .pedido .clinica-container {
+      color: #6BB476;
+      font: 400 12px "Korolev";
+      height: 70px; }
+      #div_marcar_consulta .identificacao .clinica-container .row > div input[type="checkbox"] + label, #div_marcar_consulta .pedido .clinica-container .row > div input[type="checkbox"] + label {
+        background-position: left center;
+        padding-left: 15px; }
+      #div_marcar_consulta .identificacao .clinica-container .row > div input[type="radio"] + label, #div_marcar_consulta .pedido .clinica-container .row > div input[type="radio"] + label {
+        background-position: left center;
+        padding-left: 15px; }
+      #div_marcar_consulta .identificacao .clinica-container .row > div:nth-child(even), #div_marcar_consulta .pedido .clinica-container .row > div:nth-child(even) {
+        text-align: right; }
+  #div_marcar_consulta .confirmacao {
+    -webkit-flex-grow: 1;
+    -webkit-box-flex: 1;
+    -moz-flex-grow: 1;
+    -ms-flex-positive: 1;
+    flex-grow: 1;
+    -webkit-flex-shrink: 1;
+    -webkit-box-flex: 1;
+    -moz-flex-shrink: 1;
+    -ms-flex-negative: 1;
+    flex-shrink: 1;
+    -webkit-flex-basis: auto;
+    -moz-flex-basis: auto;
+    -ms-flex-preferred-size: auto;
+    flex-basis: auto; }
+    #div_marcar_consulta .confirmacao .person {
+      background-color: #D8EBED;
+      margin: 10px -20px;
+      padding: 5px 20px; }
+      #div_marcar_consulta .confirmacao .person img {
+        width: 113px;
+        height: 113px; }
+      #div_marcar_consulta .confirmacao .person > div {
+        width: 150px;
+        margin-left: 30px; }
+        #div_marcar_consulta .confirmacao .person > div > div {
+          margin: 5px 0; }
+        #div_marcar_consulta .confirmacao .person > div .name {
+          color: #006838;
+          font: 600 20px "Korolev"; }
+        #div_marcar_consulta .confirmacao .person > div .specs {
+          color: #6BB476;
+          font: 300 12px "Korolev"; }
+        #div_marcar_consulta .confirmacao .person > div .price {
+          color: #6BB476;
+          font: 300 12px "Korolev"; }
+          #div_marcar_consulta .confirmacao .person > div .price span {
+            color: #A7A9AC;
+            font: 600 23px "Korolev"; }
+      #div_marcar_consulta .confirmacao .person .additional {
+        -webkit-flex-grow: 1;
+        -webkit-box-flex: 1;
+        -moz-flex-grow: 1;
+        -ms-flex-positive: 1;
+        flex-grow: 1;
+        -webkit-flex-shrink: 1;
+        -webkit-box-flex: 1;
+        -moz-flex-shrink: 1;
+        -ms-flex-negative: 1;
+        flex-shrink: 1;
+        -webkit-flex-basis: auto;
+        -moz-flex-basis: auto;
+        -ms-flex-preferred-size: auto;
+        flex-basis: auto; }
+        #div_marcar_consulta .confirmacao .person .additional > div {
+          width: 100%; }
+          #div_marcar_consulta .confirmacao .person .additional > div div {
+            height: 20px;
+            font: 400 12px "Korolev";
+            margin: 0; }
+            #div_marcar_consulta .confirmacao .person .additional > div div:nth-child(odd) {
+              color: #6BB476;
+              width: 100px;
+              text-align: right;
+              padding-right: 10px; }
+            #div_marcar_consulta .confirmacao .person .additional > div div:nth-child(even) {
+              color: #6D6E71; }
+  #div_marcar_consulta .agree div {
+    margin-bottom: 15px; }
+    #div_marcar_consulta .agree div label {
+      font: 400 italic 9px "Korolev";
+      color: #006838; }
+      #div_marcar_consulta .agree div label a {
+        color: #A7A9AC; }
+    #div_marcar_consulta .agree div input[type="checkbox"] + label {
+      background-position: left center;
+      padding-left: 15px; }
+  #div_marcar_consulta .agree button {
+    border: none;
+    background: url(../images/button-agree.svg) no-repeat center center;
+    width: 294px;
+    height: 43px;
+    color: white;
+    font: 700 19px "Korolev"; }
+
+#div_login {
+  background: white;
+  width: 650px;
+  margin: 50px auto;
+  padding: 20px; }
+  #div_login .header {
+    border: none;
+    padding: 0; }
+    #div_login .header div {
+      width: 150px; }
+    #div_login .header .comment {
+      color: #006838;
+      font: 400 italic 9px "Korolev"; }
+    #div_login .header .title {
+      color: #6BB476;
+      font: 900 20px "Korolev"; }
+  #div_login > div {
+    padding: 20px 0; }
+    #div_login > div h2 {
+      color: #A7A9AC;
+      font: 500 18px "Korolev";
+      width: 100%;
+      margin-bottom: 20px; }
+      #div_login > div h2 b {
+        font: 900 18px "Korolev";
+        text-transform: uppercase; }
+  #div_login .inputs {
+    margin-bottom: 10px; }
+    #div_login .inputs label {
+      width: 200px;
+      color: #6BB476;
+      font: 400 12px "Korolev";
+      margin-top: 8px; }
+    #div_login .inputs input {
+      width: 310px; }
+    #div_login .inputs .comment {
+      text-align: center;
+      text-decoration: underline;
+      color: #006838;
+      font: 300 italic 9px "Korolev";
+      margin: 0 auto; }
+    #div_login .inputs .captcha {
+      width: 180px;
+      height: 72px;
+      margin: 10px auto 0 auto; }
+  #div_login .agree {
+    padding: 0; }
+    #div_login .agree button {
+      border: none;
+      background: url(../images/button-agree.svg) no-repeat center center;
+      width: 294px;
+      height: 43px;
+      color: white;
+      font: 700 19px "Korolev";
+      margin: 0 auto; }
+
+#div_especialistas {
+  background-color: white; }
+  #div_especialistas #header {
+    width: 850px;
+    margin: 0 auto;
+    height: 100px;
+    -webkit-flex-shrink: 0;
+    -webkit-box-flex: 0;
+    -moz-flex-shrink: 0;
+    -ms-flex-negative: 0;
+    flex-shrink: 0; }
+    #div_especialistas #header .search {
+      font: normal 14px "Korolev";
+      color: #6BB476;
+      text-decoration: none;
+      background: url(../images/search-icon.svg) no-repeat right center;
+      display: block;
+      height: 28px;
+      line-height: 28px;
+      width: 120px; }
+    #div_especialistas #header .lang {
+      width: 120px;
+      text-align: right;
+      font: lighter 14px "Korolev";
+      color: #D8EBED; }
+      #div_especialistas #header .lang a {
+        color: #6BB476;
+        text-decoration: none; }
+  #div_especialistas #main {
+    width: 850px;
+    margin: 0 auto;
+    -webkit-flex-grow: 1;
+    -webkit-box-flex: 1;
+    -moz-flex-grow: 1;
+    -ms-flex-positive: 1;
+    flex-grow: 1;
+    -webkit-flex-shrink: 1;
+    -webkit-box-flex: 1;
+    -moz-flex-shrink: 1;
+    -ms-flex-negative: 1;
+    flex-shrink: 1;
+    -webkit-flex-basis: auto;
+    -moz-flex-basis: auto;
+    -ms-flex-preferred-size: auto;
+    flex-basis: auto; }
+    #div_especialistas #main .info {
+      -webkit-flex-grow: 1;
+      -webkit-box-flex: 1;
+      -moz-flex-grow: 1;
+      -ms-flex-positive: 1;
+      flex-grow: 1;
+      -webkit-flex-shrink: 1;
+      -webkit-box-flex: 1;
+      -moz-flex-shrink: 1;
+      -ms-flex-negative: 1;
+      flex-shrink: 1;
+      -webkit-flex-basis: auto;
+      -moz-flex-basis: auto;
+      -ms-flex-preferred-size: auto;
+      flex-basis: auto;
+      padding-right: 10px; }
+      #div_especialistas #main .info .breadcrumbs {
+        margin: 10px 0;
+        color: #A7A9AC;
+        font: normal 9px "Korolev"; }
+        #div_especialistas #main .info .breadcrumbs a {
+          text-decoration: none;
+          color: #6BB476; }
+      #div_especialistas #main .info .note {
+        font: normal 9px "Korolev";
+        color: #6D6E71; }
+        #div_especialistas #main .info .note h1 {
+          font: normal 16px "Korolev";
+          color: #006838; }
+      #div_especialistas #main .info .head {
+        border-top: 1px solid #D8EBED;
+        border-bottom: 1px solid #D8EBED;
+        height: 37px;
+        margin: 5px 0; }
+        #div_especialistas #main .info .head .medicos h1 {
+          font: normal 16px "Korolev";
+          color: white;
+          background-color: #6BB476;
+          padding: 2px 6px;
+          text-align: center;
+          display: inline-block; }
+        #div_especialistas #main .info .head .medicos h2 {
+          font: normal 10px "Korolev";
+          color: #006838;
+          display: inline-block; }
+        #div_especialistas #main .info .head .order {
+          font: 500 italic 9px "Korolev";
+          color: #6D6E71; }
+          #div_especialistas #main .info .head .order a {
+            color: #A7A9AC;
+            margin-left: 10px; }
+        #div_especialistas #main .info .head .checks {
+          font: 500 italic 9px "Korolev";
+          color: #A7A9AC;
+          line-height: 9px; }
+          #div_especialistas #main .info .head .checks label {
+            margin-left: 10px; }
+      #div_especialistas #main .info .person .photo_container > div {
+        color: #006838;
+        font: 600 10px "Korolev"; }
+      #div_especialistas #main .info .person .info_container {
+        margin-left: 20px;
+        -webkit-flex-grow: 1;
+        -webkit-box-flex: 1;
+        -moz-flex-grow: 1;
+        -ms-flex-positive: 1;
+        flex-grow: 1;
+        -webkit-flex-shrink: 1;
+        -webkit-box-flex: 1;
+        -moz-flex-shrink: 1;
+        -ms-flex-negative: 1;
+        flex-shrink: 1;
+        -webkit-flex-basis: auto;
+        -moz-flex-basis: auto;
+        -ms-flex-preferred-size: auto;
+        flex-basis: auto; }
+        #div_especialistas #main .info .person .info_container > div {
+          margin-bottom: 10px; }
+        #div_especialistas #main .info .person .info_container .ratings .name {
+          -webkit-flex-grow: 1;
+          -webkit-box-flex: 1;
+          -moz-flex-grow: 1;
+          -ms-flex-positive: 1;
+          flex-grow: 1;
+          -webkit-flex-shrink: 1;
+          -webkit-box-flex: 1;
+          -moz-flex-shrink: 1;
+          -ms-flex-negative: 1;
+          flex-shrink: 1;
+          -webkit-flex-basis: auto;
+          -moz-flex-basis: auto;
+          -ms-flex-preferred-size: auto;
+          flex-basis: auto; }
+          #div_especialistas #main .info .person .info_container .ratings .name h1 {
+            color: #006838;
+            font: 500 16px "Korolev"; }
+          #div_especialistas #main .info .person .info_container .ratings .name h2 {
+            color: #6BB476;
+            font: 300 10px "Korolev"; }
+        #div_especialistas #main .info .person .info_container .ratings .rating {
+          width: 100px; }
+          #div_especialistas #main .info .person .info_container .ratings .rating .title {
+            font: 300 italic 8px "Korolev";
+            color: #6D6E71;
+            margin-top: 10px;
+            margin-right: 5px; }
+          #div_especialistas #main .info .person .info_container .ratings .rating .value {
+            font: 500 italic 26px "Korolev";
+            color: #6D6E71;
+            right: 100px;
+            margin-right: 2px; }
+          #div_especialistas #main .info .person .info_container .ratings .rating .total {
+            font: 500 14px "Korolev";
+            color: #6D6E71;
+            margin-top: 3px; }
+        #div_especialistas #main .info .person .info_container .ratings .aval {
+          margin-left: 10px; }
+          #div_especialistas #main .info .person .info_container .ratings .aval .title {
+            font: 300 italic 8px "Korolev";
+            color: #6D6E71;
+            margin-top: 10px;
+            margin-right: 5px; }
+          #div_especialistas #main .info .person .info_container .ratings .aval .value {
+            font: 500 italic 26px "Korolev";
+            color: #6D6E71; }
+        #div_especialistas #main .info .person .info_container .descr {
+          width: 480px;
+          text-align: justify;
+          color: #6D6E71;
+          font: 300 9px "Korolev"; }
+        #div_especialistas #main .info .person .info_container .buttons .button {
+          display: inline-block;
+          width: 149px;
+          height: 30px;
+          text-align: center;
+          font: 600 14px "Korolev";
+          color: white;
+          background: url(../images/button-bg.svg) no-repeat center center;
+          text-decoration: none;
+          line-height: 30px;
+          margin: 10px 0; }
+        #div_especialistas #main .info .person .info_container .buttons .price {
+          margin-left: 30px; }
+          #div_especialistas #main .info .person .info_container .buttons .price .title {
+            font: 300 9px "Korolev";
+            color: #A7A9AC;
+            margin-top: 3px;
+            margin-right: 5px; }
+          #div_especialistas #main .info .person .info_container .buttons .price .value {
+            font: 400 14px "Korolev";
+            color: #A7A9AC; }
+        #div_especialistas #main .info .person .info_container .list .row {
+          border-bottom: 1px solid #D8EBED;
+          font: 300 12px "Korolev";
+          color: #6D6E71;
+          white-space: nowrap;
+          padding: 5px 0; }
+          #div_especialistas #main .info .person .info_container .list .row a {
+            font: 300 12px "Korolev";
+            color: #6BB476;
+            text-decoration: none; }
+          #div_especialistas #main .info .person .info_container .list .row .price {
+            color: #6BB476; }
+          #div_especialistas #main .info .person .info_container .list .row label {
+            font: 300 10px "Korolev";
+            color: #6D6E71;
+            white-space: nowrap;
+            background: none;
+            cursor: pointer; }
+          #div_especialistas #main .info .person .info_container .list .row input[type="checkbox"]:checked ~ div.map {
+            display: block; }
+          #div_especialistas #main .info .person .info_container .list .row .map {
+            display: none; }
+          #div_especialistas #main .info .person .info_container .list .row:last-child {
+            border-bottom: none; }
+      #div_especialistas #main .info .main-footer {
+        -webkit-flex-grow: 10;
+        -webkit-box-flex: 10;
+        -moz-flex-grow: 10;
+        -ms-flex-positive: 10;
+        flex-grow: 10;
+        -webkit-flex-shrink: 1;
+        -webkit-box-flex: 1;
+        -moz-flex-shrink: 1;
+        -ms-flex-negative: 1;
+        flex-shrink: 1;
+        -webkit-flex-basis: auto;
+        -moz-flex-basis: auto;
+        -ms-flex-preferred-size: auto;
+        flex-basis: auto; }
+        #div_especialistas #main .info .main-footer .pagination {
+          font: 700 14px "Korolev";
+          color: #6BB476; }
+          #div_especialistas #main .info .main-footer .pagination .first, #div_especialistas #main .info .main-footer .pagination .prev, #div_especialistas #main .info .main-footer .pagination .next, #div_especialistas #main .info .main-footer .pagination .last {
+            margin-left: 10px;
+            margin-right: 10px;
+            font: 500 9px "Korolev"; }
+          #div_especialistas #main .info .main-footer .pagination .page {
+            border: 2px solid #6BB476;
+            margin: 0 3px;
+            font: 700 14px "Korolev";
+            text-align: center;
+            height: 20px;
+            width: 20px;
+            line-height: 20px;
+            display: block;
+            cursor: pointer; }
+          #div_especialistas #main .info .main-footer .pagination .current {
+            background-color: #6BB476;
+            color: white; }
+        #div_especialistas #main .info .main-footer .bottom-text {
+          margin-top: 20px;
+          color: #6BB476;
+          text-align: center;
+          font: 500 12px "Korolev"; }
+    #div_especialistas #main .specs {
+      border-left: 2px solid #6BB476;
+      margin: 10px 0;
+      width: 185px;
+      padding-left: 15px; }
+      #div_especialistas #main .specs h1 {
+        font: normal 10px "Korolev";
+        color: #006838;
+        margin-bottom: 5px; }
+      #div_especialistas #main .specs a {
+        text-decoration: none;
+        color: #6BB476;
+        font: normal 10px "Korolev";
+        display: block; }
+
+#div_estatistica {
+  margin: 30px auto;
+  width: 850px;
+  -webkit-flex-grow: 1;
+  -webkit-box-flex: 1;
+  -moz-flex-grow: 1;
+  -ms-flex-positive: 1;
+  flex-grow: 1; }
+  #div_estatistica #menu {
+    width: 850px;
+    position: relative; }
+    #div_estatistica #menu a {
+      width: 179px;
+      height: 42px;
+      background: url(../images/menu-button.svg) no-repeat center center;
+      text-decoration: none;
+      font: 600 20px "Korolev";
+      color: #6BB476;
+      margin-left: -31px; }
+    #div_estatistica #menu a.current {
+      background-image: url(../images/menu-button-current.svg); }
+    #div_estatistica #menu a:first-child {
+      background-image: url(../images/menu-button-first.svg);
+      width: 253px;
+      margin: 0; }
+    #div_estatistica #menu a.current:first-child {
+      background-image: url(../images/menu-button-first-current.svg); }
+    #div_estatistica #menu .promocoes {
+      width: 120px;
+      height: 25px;
+      line-height: 25px;
+      text-align: center;
+      font: 700 20px "Korolev";
+      text-transform: uppercase;
+      text-decoration: none;
+      color: white;
+      background-color: #CE3D3B;
+      background-image: none;
+      display: block;
+      position: absolute;
+      bottom: 0;
+      right: 10px; }
+  #div_estatistica #content {
+    background: #D8EBED;
+    width: 808px;
+    margin: -1px auto 0 auto;
+    padding: 0 20px;
+    -webkit-flex-grow: 1;
+    -webkit-box-flex: 1;
+    -moz-flex-grow: 1;
+    -ms-flex-positive: 1;
+    flex-grow: 1; }
+    #div_estatistica #content #header .row1 {
+      margin-bottom: 20px; }
+      #div_estatistica #content #header .row1 .search {
+        font: normal 14px "Korolev";
+        color: #6BB476;
+        text-decoration: none;
+        background: url(../images/search-icon.svg) no-repeat right center;
+        display: block;
+        height: 28px;
+        line-height: 28px;
+        width: 120px; }
+    #div_estatistica #content #header .row2 #search-bar {
+      height: 50px;
+      background-color: white; }
+      #div_estatistica #content #header .row2 #search-bar .specs {
+        width: 320px;
+        margin-top: 18px;
+        margin-left: 10px; }
+      #div_estatistica #content #header .row2 #search-bar .location {
+        width: 320px;
+        margin-top: 18px;
+        margin-left: 10px; }
+      #div_estatistica #content #header .row2 #search-bar .pesquisar {
+        font: 500 14px "Korolev";
+        color: #6BB476;
+        height: 28px;
+        padding-right: 35px;
+        line-height: 28px;
+        text-transform: uppercase;
+        border: 0;
+        /*background: none;*/
+        background: url(../images/pesquisar-icon.svg) no-repeat right center;
+        margin-top: 11px; }
+    #div_estatistica #content #stats > div {
+      padding: 10px 0; }
+      #div_estatistica #content #stats > div h1 {
+        font: 500 22px "Korolev";
+        text-transform: uppercase;
+        margin-top: 10px; }
+      #div_estatistica #content #stats > div h2 {
+        font: 500 16px "Korolev";
+        color: #006838;
+        margin-top: 20px; }
+      #div_estatistica #content #stats > div h3 {
+        font: 300 10px "Korolev";
+        color: green; }
+      #div_estatistica #content #stats > div h2, #div_estatistica #content #stats > div h3 {
+        margin-left: 50px; }
+      #div_estatistica #content #stats > div h4 {
+        color: #6BB476;
+        font: 500 italic 45px "Korolev";
+        margin-top: 40px; }
+      #div_estatistica #content #stats > div .rating .prefix {
+        color: #CE3D3B;
+        font: 400 italic 18px "Korolev";
+        margin-top: 60px;
+        margin-right: 10px; }
+      #div_estatistica #content #stats > div .rating .value {
+        color: #CE3D3B;
+        font: 500 italic 112px "Korolev"; }
+      #div_estatistica #content #stats > div .rating .postfix {
+        color: #A7A9AC;
+        font: 300 italic 34px "Korolev";
+        margin-left: 5px;
+        margin-top: 20px; }
+      #div_estatistica #content #stats > div .avaliaçoes {
+        margin-left: 10px;
+        margin-top: 20px;
+        color: #A7A9AC; }
+        #div_estatistica #content #stats > div .avaliaçoes .prefix {
+          font: 300 italic 8px "Korolev";
+          margin-top: 13px;
+          margin-right: 5px; }
+        #div_estatistica #content #stats > div .avaliaçoes .value {
+          font: 500 italic 26px "Korolev"; }
+      #div_estatistica #content #stats > div .marcacoes {
+        color: #006838; }
+        #div_estatistica #content #stats > div .marcacoes .prefix {
+          font: 400 italic 18px "Korolev";
+          margin-top: 60px;
+          margin-right: 10px; }
+        #div_estatistica #content #stats > div .marcacoes .value {
+          font: 500 italic 112px "Korolev"; }
+        #div_estatistica #content #stats > div .marcacoes .postfix {
+          font: 300 italic 34px "Korolev";
+          margin-left: 5px;
+          margin-top: 20px; }
+      #div_estatistica #content #stats > div .quantidade {
+        color: #6BB476; }
+        #div_estatistica #content #stats > div .quantidade .value {
+          font: 500 italic 112px "Korolev"; }
+        #div_estatistica #content #stats > div .quantidade .postfix {
+          font: 300 italic 34px "Korolev";
+          margin-left: 5px;
+          margin-top: 20px; }
+      #div_estatistica #content #stats > div .melhor {
+        color: white; }
+        #div_estatistica #content #stats > div .melhor .value {
+          font: 500 italic 112px "Korolev"; }
+        #div_estatistica #content #stats > div .melhor .postfix {
+          font: 300 italic 34px "Korolev";
+          margin-left: 5px;
+          margin-top: 20px; }
+      #div_estatistica #content #stats > div .graph {
+        width: 645px;
+        height: 310px;
+        margin-left: 70px; }
+      #div_estatistica #content #stats > div .por-dia .prefix {
+        color: #006838;
+        font: 400 italic 18px "Korolev";
+        margin-top: 60px;
+        margin-right: 10px; }
+      #div_estatistica #content #stats > div .por-dia .value {
+        color: white;
+        font: 500 italic 112px "Korolev"; }
+      #div_estatistica #content #stats > div .por-dia .postfix {
+        color: white;
+        font: 300 italic 34px "Korolev";
+        margin-left: 5px;
+        margin-top: 20px; }
+      #div_estatistica #content #stats > div .demarcadas {
+        color: #6BB476; }
+        #div_estatistica #content #stats > div .demarcadas .value {
+          font: 500 italic 112px "Korolev"; }
+        #div_estatistica #content #stats > div .demarcadas .postfix {
+          font: 300 italic 34px "Korolev";
+          margin-left: 5px;
+          margin-top: 20px; }
+      #div_estatistica #content #stats > div .alteradas {
+        color: #A7A9AC; }
+        #div_estatistica #content #stats > div .alteradas .value {
+          font: 500 italic 112px "Korolev"; }
+        #div_estatistica #content #stats > div .alteradas .postfix {
+          font: 300 italic 34px "Korolev";
+          margin-left: 5px;
+          margin-top: 20px; }
+    #div_estatistica #content #stats .no-border {
+      border: none; }
+
+#div_classificacao {
+  background: white;
+  width: 850px;
+  padding: 20px;
+  margin: auto; }
+  #div_classificacao .header {
+    border: none;
+    padding: 0; }
+    #div_classificacao .header .comment {
+      color: #006838;
+      font: 400 italic 9px "Korolev"; }
+    #div_classificacao .header .title {
+      color: #6BB476;
+      font: 900 20px "Korolev"; }
+  #div_classificacao > div {
+    border-bottom: 1px solid #D8EBED;
+    padding: 20px 0; }
+    #div_classificacao > div h2 {
+      color: #A7A9AC;
+      font: 500 18px "Korolev";
+      width: 100%;
+      margin-bottom: 20px; }
+      #div_classificacao > div h2 b {
+        font: 900 18px "Korolev";
+        text-transform: uppercase; }
+    #div_classificacao > div:last-child {
+      border: none; }
+  #div_classificacao .identificacao > div label {
+    color: #6BB476;
+    font: 400 12px "Korolev"; }
+  #div_classificacao .identificacao > div input[name="name"] {
+    width: 310px; }
+  #div_classificacao .identificacao > div input[name="email"] {
+    width: 205px; }
+  #div_classificacao .rating-stars {
+    margin: 0 auto; }
+  #div_classificacao .comment {
+    margin-top: 20px; }
+    #div_classificacao .comment label {
+      margin-top: 10px;
+      color: #6BB476;
+      font: 400 12px "Korolev";
+      margin-right: 20px; }
+    #div_classificacao .comment textarea {
+      -webkit-flex-grow: 1;
+      -webkit-box-flex: 1;
+      -moz-flex-grow: 1;
+      -ms-flex-positive: 1;
+      flex-grow: 1;
+      -webkit-flex-shrink: 1;
+      -webkit-box-flex: 1;
+      -moz-flex-shrink: 1;
+      -ms-flex-negative: 1;
+      flex-shrink: 1;
+      -webkit-flex-basis: auto;
+      -moz-flex-basis: auto;
+      -ms-flex-preferred-size: auto;
+      flex-basis: auto;
+      height: 95px;
+      padding: 10px; }
+  #div_classificacao .agree button {
+    border: none;
+    background: url(../images/button-agree.svg) no-repeat center center;
+    width: 294px;
+    height: 43px;
+    color: white;
+    font: 700 19px "Korolev"; }
+  #div_classificacao .agree h1 {
+    margin-top: 10px;
+    color: #6BB476;
+    font: 700 29px "Korolev"; }
+
+#div_index {
+  background-color: white;
+  -webkit-flex-grow: 1;
+  -webkit-box-flex: 1;
+  -moz-flex-grow: 1;
+  -ms-flex-positive: 1;
+  flex-grow: 1;
+  height: 100vh; }
+  #div_index #counters {
+    width: 800px;
+    height: 100px;
+    margin: 0 auto;
+    padding: 10px 0; }
+    #div_index #counters div {
+      width: 25%;
+      height: 100%;
+      display: block;
+      float: left;
+      text-align: right; }
+      #div_index #counters div h1 {
+        font: 300 57px "Korolev Compressed";
+        color: #D8EBED;
+        line-height: 57px; }
+      #div_index #counters div h2 {
+        font: 100 15px "Korolev Condensed";
+        color: #D8EBED;
+        line-height: 15px; }
+  #div_index #search {
+    height: 270px; }
+
+#div_especialistas_completo {
+  background-color: white; }
+  #div_especialistas_completo #header {
+    width: 850px;
+    margin: 0 auto;
+    height: 100px;
+    -webkit-flex-grow: 0;
+    -webkit-box-flex: 0;
+    -moz-flex-grow: 0;
+    -ms-flex-positive: 0;
+    flex-grow: 0;
+    -webkit-flex-shrink: 0;
+    -webkit-box-flex: 0;
+    -moz-flex-shrink: 0;
+    -ms-flex-negative: 0;
+    flex-shrink: 0;
+    -webkit-flex-basis: auto;
+    -moz-flex-basis: auto;
+    -ms-flex-preferred-size: auto;
+    flex-basis: auto; }
+    #div_especialistas_completo #header .search {
+      font: normal 14px "Korolev";
+      color: #6BB476;
+      text-decoration: none;
+      background: url(../images/search-icon.svg) no-repeat right center;
+      display: block;
+      height: 28px;
+      line-height: 28px;
+      width: 120px; }
+    #div_especialistas_completo #header .lang {
+      width: 120px;
+      text-align: right;
+      font: lighter 14px "Korolev";
+      color: #D8EBED; }
+      #div_especialistas_completo #header .lang a {
+        color: #6BB476;
+        text-decoration: none; }
+  #div_especialistas_completo #main {
+    width: 850px;
+    margin: 0 auto; }
+    #div_especialistas_completo #main .info {
+      -webkit-flex-grow: 1;
+      -webkit-box-flex: 1;
+      -moz-flex-grow: 1;
+      -ms-flex-positive: 1;
+      flex-grow: 1;
+      -webkit-flex-shrink: 1;
+      -webkit-box-flex: 1;
+      -moz-flex-shrink: 1;
+      -ms-flex-negative: 1;
+      flex-shrink: 1;
+      -webkit-flex-basis: auto;
+      -moz-flex-basis: auto;
+      -ms-flex-preferred-size: auto;
+      flex-basis: auto;
+      padding-right: 10px; }
+      #div_especialistas_completo #main .info .breadcrumbs {
+        margin: 10px 0;
+        color: #A7A9AC;
+        font: normal 9px "Korolev"; }
+        #div_especialistas_completo #main .info .breadcrumbs a {
+          text-decoration: none;
+          color: #6BB476; }
+      #div_especialistas_completo #main .info h1 {
+        color: #006838;
+        font: 500 16px "Korolev"; }
+      #div_especialistas_completo #main .info h2 {
+        color: #6BB476;
+        font: 300 10px "Korolev"; }
+      #div_especialistas_completo #main .info .person, #div_especialistas_completo #main .info .especialidades, #div_especialistas_completo #main .info .avaliacoes, #div_especialistas_completo #main .info .similars {
+        margin-top: 10px;
+        padding: 10px 0; }
+      #div_especialistas_completo #main .info .person .photo_container > div {
+        color: #006838;
+        font: 600 10px "Korolev"; }
+      #div_especialistas_completo #main .info .person .info_container {
+        margin-left: 20px;
+        -webkit-flex-grow: 1;
+        -webkit-box-flex: 1;
+        -moz-flex-grow: 1;
+        -ms-flex-positive: 1;
+        flex-grow: 1;
+        -webkit-flex-shrink: 1;
+        -webkit-box-flex: 1;
+        -moz-flex-shrink: 1;
+        -ms-flex-negative: 1;
+        flex-shrink: 1;
+        -webkit-flex-basis: auto;
+        -moz-flex-basis: auto;
+        -ms-flex-preferred-size: auto;
+        flex-basis: auto; }
+        #div_especialistas_completo #main .info .person .info_container > div {
+          margin-bottom: 10px; }
+        #div_especialistas_completo #main .info .person .info_container .ratings .rating {
+          width: 100px; }
+          #div_especialistas_completo #main .info .person .info_container .ratings .rating .title {
+            font: 300 italic 8px "Korolev";
+            color: #6D6E71;
+            margin-top: 10px;
+            margin-right: 5px; }
+          #div_especialistas_completo #main .info .person .info_container .ratings .rating .value {
+            font: 500 italic 26px "Korolev";
+            color: #6D6E71;
+            right: 100px;
+            margin-right: 2px; }
+          #div_especialistas_completo #main .info .person .info_container .ratings .rating .total {
+            font: 500 14px "Korolev";
+            color: #6D6E71;
+            margin-top: 3px; }
+        #div_especialistas_completo #main .info .person .info_container .ratings .aval {
+          margin-left: 10px; }
+          #div_especialistas_completo #main .info .person .info_container .ratings .aval .title {
+            font: 300 italic 8px "Korolev";
+            color: #6D6E71;
+            margin-top: 10px;
+            margin-right: 5px; }
+          #div_especialistas_completo #main .info .person .info_container .ratings .aval .value {
+            font: 500 italic 26px "Korolev";
+            color: #6D6E71; }
+        #div_especialistas_completo #main .info .person .info_container .descr {
+          width: 480px;
+          text-align: justify;
+          color: #6D6E71;
+          font: 300 9px "Korolev"; }
+        #div_especialistas_completo #main .info .person .info_container .buttons .button {
+          display: inline-block;
+          width: 149px;
+          height: 30px;
+          text-align: center;
+          font: 600 14px "Korolev";
+          color: white;
+          background: url(../images/button-bg.svg) no-repeat center center;
+          text-decoration: none;
+          line-height: 30px;
+          margin: 10px 0; }
+        #div_especialistas_completo #main .info .person .info_container .buttons .price {
+          margin-left: 30px; }
+          #div_especialistas_completo #main .info .person .info_container .buttons .price .title {
+            font: 300 9px "Korolev";
+            color: #A7A9AC;
+            margin-top: 3px;
+            margin-right: 5px; }
+          #div_especialistas_completo #main .info .person .info_container .buttons .price .value {
+            font: 400 14px "Korolev";
+            color: #A7A9AC; }
+        #div_especialistas_completo #main .info .person .info_container .list .row {
+          border-bottom: 1px solid #D8EBED;
+          font: 300 12px "Korolev";
+          color: #6D6E71;
+          white-space: nowrap;
+          padding: 5px 0; }
+          #div_especialistas_completo #main .info .person .info_container .list .row a {
+            font: 300 12px "Korolev";
+            color: #6BB476;
+            text-decoration: none; }
+          #div_especialistas_completo #main .info .person .info_container .list .row .price {
+            color: #6BB476; }
+          #div_especialistas_completo #main .info .person .info_container .list .row label {
+            font: 300 10px "Korolev";
+            color: #6D6E71;
+            white-space: nowrap;
+            background: none;
+            cursor: pointer; }
+          #div_especialistas_completo #main .info .person .info_container .list .row input[type="checkbox"]:checked ~ div.map {
+            display: block; }
+          #div_especialistas_completo #main .info .person .info_container .list .row .map {
+            display: none; }
+          #div_especialistas_completo #main .info .person .info_container .list .row:last-child {
+            border-bottom: none; }
+      #div_especialistas_completo #main .info .especialidades > div {
+        margin-bottom: 10px; }
+        #div_especialistas_completo #main .info .especialidades > div > div:first-child {
+          -webkit-flex-grow: 0;
+          -webkit-box-flex: 0;
+          -moz-flex-grow: 0;
+          -ms-flex-positive: 0;
+          flex-grow: 0;
+          -webkit-flex-shrink: 0;
+          -webkit-box-flex: 0;
+          -moz-flex-shrink: 0;
+          -ms-flex-negative: 0;
+          flex-shrink: 0;
+          -webkit-flex-basis: auto;
+          -moz-flex-basis: auto;
+          -ms-flex-preferred-size: auto;
+          flex-basis: auto;
+          width: 150px;
+          color: #006838;
+          font: 600 16px "Korolev"; }
+        #div_especialistas_completo #main .info .especialidades > div > div:last-child {
+          color: #6D6E71;
+          font: 300 9px "Korolev";
+          text-align: justify;
+          width: 480px; }
+        #div_especialistas_completo #main .info .especialidades > div:last-child {
+          margin: 0; }
+      #div_especialistas_completo #main .info .avaliacoes h1 {
+        text-transform: uppercase; }
+      #div_especialistas_completo #main .info .avaliacoes > div {
+        padding: 10px; }
+        #div_especialistas_completo #main .info .avaliacoes > div:nth-child(even) {
+          background-color: #D8EBED; }
+        #div_especialistas_completo #main .info .avaliacoes > div > div:first-child {
+          width: 100%; }
+          #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div {
+            width: 100px; }
+          #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:first-child {
+            color: #006838;
+            font: 600 12px "Korolev";
+            -webkit-flex-grow: 1;
+            -webkit-box-flex: 1;
+            -moz-flex-grow: 1;
+            -ms-flex-positive: 1;
+            flex-grow: 1;
+            -webkit-flex-shrink: 1;
+            -webkit-box-flex: 1;
+            -moz-flex-shrink: 1;
+            -ms-flex-negative: 1;
+            flex-shrink: 1;
+            -webkit-flex-basis: auto;
+            -moz-flex-basis: auto;
+            -ms-flex-preferred-size: auto;
+            flex-basis: auto; }
+          #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) {
+            color: #6BB476; }
+            #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) > div:first-child {
+              font: 500 italic 26px "Korolev"; }
+            #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) > div:nth-child(n+2) {
+              padding-left: 5px;
+              -webkit-flex-grow: 0;
+              -webkit-box-flex: 0;
+              -moz-flex-grow: 0;
+              -ms-flex-positive: 0;
+              flex-grow: 0;
+              -webkit-flex-shrink: 0;
+              -webkit-box-flex: 0;
+              -moz-flex-shrink: 0;
+              -ms-flex-negative: 0;
+              flex-shrink: 0;
+              -webkit-flex-basis: auto;
+              -moz-flex-basis: auto;
+              -ms-flex-preferred-size: auto;
+              flex-basis: auto;
+              font: 400 9px "Korolev";
+              text-align: center; }
+            #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating-static {
+              content: '';
+              height: 10px;
+              width: 57px;
+              background-image: url(../images/rating-static-bg.svg);
+              background-repeat: no-repeat; }
+            #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating10 > .rating-static, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating9 > .rating-static {
+              background-position: -2px 0; }
+            #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating8 > .rating-static, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating7 > .rating-static {
+              background-position: -14px 0; }
+            #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating6 > .rating-static, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating5 > .rating-static {
+              background-position: -25px 0; }
+            #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating4 > .rating-static, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating3 > .rating-static {
+              background-position: -36px 0; }
+            #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating2 > .rating-static, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating1 > .rating-static {
+              background-position: -48px 0; }
+        #div_especialistas_completo #main .info .avaliacoes > div > div:last-child {
+          color: #6D6E71;
+          font: 400 9px "Korolev";
+          text-align: justify;
+          width: 610px; }
+      #div_especialistas_completo #main .info .similars > div:first-child {
+        color: #006838;
+        font: 600 16px "Korolev";
+        padding-top: 55px; }
+      #div_especialistas_completo #main .info .similars a {
+        color: #006838;
+        font: 600 12px "Korolev";
+        text-decoration: none; }
+      #div_especialistas_completo #main .info .similars > div {
+        margin-left: 10px; }
+        #div_especialistas_completo #main .info .similars > div > div:first-child > div:last-child {
+          padding-left: 10px; }
+          #div_especialistas_completo #main .info .similars > div > div:first-child > div:last-child > div:first-child {
+            color: #006838;
+            font: 600 12px "Korolev"; }
+          #div_especialistas_completo #main .info .similars > div > div:first-child > div:last-child > div:last-child {
+            color: #6BB476;
+            font: 300 8px "Korolev"; }
+        #div_especialistas_completo #main .info .similars > div > div:last-child {
+          width: 100%; }
+          #div_especialistas_completo #main .info .similars > div > div:last-child .rating .title {
+            font: 300 italic 8px "Korolev";
+            color: #6D6E71;
+            margin-top: 10px;
+            margin-right: 5px; }
+          #div_especialistas_completo #main .info .similars > div > div:last-child .rating .value {
+            font: 500 italic 26px "Korolev";
+            color: #6D6E71;
+            right: 100px;
+            margin-right: 2px; }
+          #div_especialistas_completo #main .info .similars > div > div:last-child .rating .total {
+            font: 500 14px "Korolev";
+            color: #6D6E71;
+            margin-top: 3px; }
+          #div_especialistas_completo #main .info .similars > div > div:last-child .aval {
+            margin-left: 10px; }
+            #div_especialistas_completo #main .info .similars > div > div:last-child .aval .title {
+              font: 300 italic 8px "Korolev";
+              color: #6D6E71;
+              margin-top: 10px;
+              margin-right: 5px; }
+            #div_especialistas_completo #main .info .similars > div > div:last-child .aval .value {
+              font: 500 italic 26px "Korolev";
+              color: #6D6E71; }
+      #div_especialistas_completo #main .info .main-footer {
+        -webkit-flex-grow: 10;
+        -webkit-box-flex: 10;
+        -moz-flex-grow: 10;
+        -ms-flex-positive: 10;
+        flex-grow: 10;
+        -webkit-flex-shrink: 1;
+        -webkit-box-flex: 1;
+        -moz-flex-shrink: 1;
+        -ms-flex-negative: 1;
+        flex-shrink: 1;
+        -webkit-flex-basis: auto;
+        -moz-flex-basis: auto;
+        -ms-flex-preferred-size: auto;
+        flex-basis: auto; }
+        #div_especialistas_completo #main .info .main-footer .bottom-text {
+          margin-top: 20px;
+          color: #6BB476;
+          text-align: center;
+          font: 500 12px "Korolev"; }
+    #div_especialistas_completo #main .specs {
+      border-left: 2px solid #6BB476;
+      margin: 10px 0;
+      width: 185px;
+      padding-left: 15px; }
+      #div_especialistas_completo #main .specs h1 {
+        font: normal 10px "Korolev";
+        color: #006838;
+        margin-bottom: 5px; }
+      #div_especialistas_completo #main .specs a {
+        text-decoration: none;
+        color: #6BB476;
+        font: normal 10px "Korolev";
+        display: block; }
+
+#div_clinicas {
+  background-color: white; }
+  #div_clinicas #header {
+    width: 850px;
+    margin: 0 auto;
+    height: 100px;
+    -webkit-flex-grow: 0;
+    -webkit-box-flex: 0;
+    -moz-flex-grow: 0;
+    -ms-flex-positive: 0;
+    flex-grow: 0;
+    -webkit-flex-shrink: 0;
+    -webkit-box-flex: 0;
+    -moz-flex-shrink: 0;
+    -ms-flex-negative: 0;
+    flex-shrink: 0;
+    -webkit-flex-basis: auto;
+    -moz-flex-basis: auto;
+    -ms-flex-preferred-size: auto;
+    flex-basis: auto; }
+    #div_clinicas #header .search {
+      font: normal 14px "Korolev";
+      color: #6BB476;
+      text-decoration: none;
+      background: url(../images/search-icon.svg) no-repeat right center;
+      display: block;
+      height: 28px;
+      line-height: 28px;
+      width: 120px; }
+    #div_clinicas #header .lang {
+      width: 120px;
+      text-align: right;
+      font: lighter 14px "Korolev";
+      color: #D8EBED; }
+      #div_clinicas #header .lang a {
+        color: #6BB476;
+        text-decoration: none; }
+  #div_clinicas #main {
+    width: 850px;
+    margin: 0 auto; }
+    #div_clinicas #main .info {
+      -webkit-flex-grow: 1;
+      -webkit-box-flex: 1;
+      -moz-flex-grow: 1;
+      -ms-flex-positive: 1;
+      flex-grow: 1;
+      -webkit-flex-shrink: 1;
+      -webkit-box-flex: 1;
+      -moz-flex-shrink: 1;
+      -ms-flex-negative: 1;
+      flex-shrink: 1;
+      -webkit-flex-basis: auto;
+      -moz-flex-basis: auto;
+      -ms-flex-preferred-size: auto;
+      flex-basis: auto;
+      padding-right: 10px; }
+      #div_clinicas #main .info .breadcrumbs {
+        margin: 10px 0;
+        color: #A7A9AC;
+        font: normal 9px "Korolev"; }
+        #div_clinicas #main .info .breadcrumbs a {
+          text-decoration: none;
+          color: #6BB476; }
+      #div_clinicas #main .info h1 {
+        color: #006838;
+        font: 500 16px "Korolev"; }
+      #div_clinicas #main .info h2 {
+        color: #6D6E71;
+        font: 300 14px "Korolev";
+        padding-bottom: 10px; }
+      #div_clinicas #main .info .note {
+        font: normal 9px "Korolev";
+        color: #6D6E71; }
+        #div_clinicas #main .info .note h1 {
+          font: normal 16px "Korolev";
+          color: #006838; }
+      #div_clinicas #main .info .head {
+        border-top: 1px solid #D8EBED;
+        border-bottom: 1px solid #D8EBED;
+        height: 37px;
+        margin: 5px 0; }
+        #div_clinicas #main .info .head .medicos h1 {
+          font: normal 16px "Korolev";
+          color: white;
+          background-color: #6BB476;
+          padding: 2px 6px;
+          text-align: center;
+          display: inline-block; }
+        #div_clinicas #main .info .head .medicos h2 {
+          font: normal 10px "Korolev";
+          color: #006838;
+          display: inline-block; }
+        #div_clinicas #main .info .head .order {
+          font: 500 italic 9px "Korolev";
+          color: #6D6E71; }
+          #div_clinicas #main .info .head .order a {
+            color: #A7A9AC;
+            margin-left: 10px; }
+        #div_clinicas #main .info .head .checks {
+          font: 500 italic 9px "Korolev";
+          color: #A7A9AC;
+          line-height: 9px; }
+          #div_clinicas #main .info .head .checks label {
+            margin-left: 10px; }
+      #div_clinicas #main .info .clinica {
+        border-bottom: 1px solid #D8EBED;
+        margin-top: 10px; }
+        #div_clinicas #main .info .clinica .photo_container > div {
+          color: #006838;
+          font: 600 10px "Korolev"; }
+        #div_clinicas #main .info .clinica .info_container {
+          margin-left: 20px;
+          -webkit-flex-grow: 1;
+          -webkit-box-flex: 1;
+          -moz-flex-grow: 1;
+          -ms-flex-positive: 1;
+          flex-grow: 1;
+          -webkit-flex-shrink: 1;
+          -webkit-box-flex: 1;
+          -moz-flex-shrink: 1;
+          -ms-flex-negative: 1;
+          flex-shrink: 1;
+          -webkit-flex-basis: auto;
+          -moz-flex-basis: auto;
+          -ms-flex-preferred-size: auto;
+          flex-basis: auto; }
+          #div_clinicas #main .info .clinica .info_container > div {
+            margin-bottom: 10px; }
+          #div_clinicas #main .info .clinica .info_container .ratings .name {
+            -webkit-flex-grow: 1;
+            -webkit-box-flex: 1;
+            -moz-flex-grow: 1;
+            -ms-flex-positive: 1;
+            flex-grow: 1;
+            -webkit-flex-shrink: 1;
+            -webkit-box-flex: 1;
+            -moz-flex-shrink: 1;
+            -ms-flex-negative: 1;
+            flex-shrink: 1;
+            -webkit-flex-basis: auto;
+            -moz-flex-basis: auto;
+            -ms-flex-preferred-size: auto;
+            flex-basis: auto; }
+            #div_clinicas #main .info .clinica .info_container .ratings .name h1 {
+              color: #006838;
+              font: 500 16px "Korolev"; }
+            #div_clinicas #main .info .clinica .info_container .ratings .name h2 {
+              color: #6BB476;
+              font: 300 10px "Korolev"; }
+          #div_clinicas #main .info .clinica .info_container .ratings .rating {
+            width: 100px; }
+            #div_clinicas #main .info .clinica .info_container .ratings .rating .title {
+              font: 300 italic 8px "Korolev";
+              color: #6D6E71;
+              margin-top: 10px;
+              margin-right: 5px; }
+            #div_clinicas #main .info .clinica .info_container .ratings .rating .value {
+              font: 500 italic 26px "Korolev";
+              color: #6D6E71;
+              right: 100px;
+              margin-right: 2px; }
+            #div_clinicas #main .info .clinica .info_container .ratings .rating .total {
+              font: 500 14px "Korolev";
+              color: #6D6E71;
+              margin-top: 3px; }
+          #div_clinicas #main .info .clinica .info_container .ratings .aval {
+            margin-left: 10px; }
+            #div_clinicas #main .info .clinica .info_container .ratings .aval .title {
+              font: 300 italic 8px "Korolev";
+              color: #6D6E71;
+              margin-top: 10px;
+              margin-right: 5px; }
+            #div_clinicas #main .info .clinica .info_container .ratings .aval .value {
+              font: 500 italic 26px "Korolev";
+              color: #6D6E71; }
+          #div_clinicas #main .info .clinica .info_container .descr {
+            width: 480px;
+            text-align: justify;
+            color: #6D6E71;
+            font: 300 9px "Korolev"; }
+          #div_clinicas #main .info .clinica .info_container .buttons .button {
+            display: inline-block;
+            width: 149px;
+            height: 30px;
+            text-align: center;
+            font: 600 14px "Korolev";
+            color: white;
+            background: url(../images/button-bg.svg) no-repeat center center;
+            text-decoration: none;
+            line-height: 30px;
+            margin: 10px 0; }
+          #div_clinicas #main .info .clinica .info_container .buttons .worktime {
+            margin-left: 30px;
+            font: 300 9px "Korolev";
+            color: #A7A9AC;
+            margin-top: 3px;
+            margin-right: 5px; }
+          #div_clinicas #main .info .clinica .info_container .list .row {
+            border-bottom: 1px solid #D8EBED;
+            font: 300 12px "Korolev";
+            color: #6D6E71;
+            white-space: nowrap;
+            padding: 5px 0; }
+            #div_clinicas #main .info .clinica .info_container .list .row a {
+              font: 300 12px "Korolev";
+              color: #6BB476;
+              text-decoration: none; }
+            #div_clinicas #main .info .clinica .info_container .list .row .price {
+              color: #6BB476; }
+            #div_clinicas #main .info .clinica .info_container .list .row label {
+              font: 300 10px "Korolev";
+              color: #6D6E71;
+              white-space: nowrap;
+              background: none;
+              cursor: pointer; }
+            #div_clinicas #main .info .clinica .info_container .list .row input[type="checkbox"]:checked ~ div.map {
+              display: block; }
+            #div_clinicas #main .info .clinica .info_container .list .row .map {
+              display: none; }
+            #div_clinicas #main .info .clinica .info_container .list .row:last-child {
+              border-bottom: none; }
+      #div_clinicas #main .info .completa .buttons {
+        margin: 10px 0; }
+        #div_clinicas #main .info .completa .buttons a {
+          width: 110px;
+          height: 29px;
+          color: white;
+          font: 400 12px "Korolev";
+          text-decoration: none; }
+          #div_clinicas #main .info .completa .buttons a.green {
+            background: url(../images/button-green-bg.svg) no-repeat center center; }
+          #div_clinicas #main .info .completa .buttons a.cyan {
+            background: url(../images/button-cyan-bg.svg) no-repeat center center;
+            color: #6BB476; }
+          #div_clinicas #main .info .completa .buttons a.red {
+            background: url(../images/button-red-bg.svg) no-repeat center center; }
+          #div_clinicas #main .info .completa .buttons a:nth-child(n+2) {
+            margin-left: -20px; }
+      #div_clinicas #main .info .persons .person {
+        border-bottom: 1px solid #D8EBED;
+        margin: 10px 0; }
+        #div_clinicas #main .info .persons .person .photo_container > div {
+          color: #006838;
+          font: 600 10px "Korolev"; }
+        #div_clinicas #main .info .persons .person .info_container {
+          margin-left: 20px;
+          -webkit-flex-grow: 1;
+          -webkit-box-flex: 1;
+          -moz-flex-grow: 1;
+          -ms-flex-positive: 1;
+          flex-grow: 1;
+          -webkit-flex-shrink: 1;
+          -webkit-box-flex: 1;
+          -moz-flex-shrink: 1;
+          -ms-flex-negative: 1;
+          flex-shrink: 1;
+          -webkit-flex-basis: auto;
+          -moz-flex-basis: auto;
+          -ms-flex-preferred-size: auto;
+          flex-basis: auto; }
+          #div_clinicas #main .info .persons .person .info_container > div {
+            margin-bottom: 10px; }
+          #div_clinicas #main .info .persons .person .info_container .ratings .name {
+            -webkit-flex-grow: 1;
+            -webkit-box-flex: 1;
+            -moz-flex-grow: 1;
+            -ms-flex-positive: 1;
+            flex-grow: 1;
+            -webkit-flex-shrink: 1;
+            -webkit-box-flex: 1;
+            -moz-flex-shrink: 1;
+            -ms-flex-negative: 1;
+            flex-shrink: 1;
+            -webkit-flex-basis: auto;
+            -moz-flex-basis: auto;
+            -ms-flex-preferred-size: auto;
+            flex-basis: auto; }
+            #div_clinicas #main .info .persons .person .info_container .ratings .name h1 {
+              color: #006838;
+              font: 500 16px "Korolev"; }
+            #div_clinicas #main .info .persons .person .info_container .ratings .name h2 {
+              color: #6BB476;
+              font: 300 10px "Korolev"; }
+          #div_clinicas #main .info .persons .person .info_container .ratings .rating {
+            width: 100px; }
+            #div_clinicas #main .info .persons .person .info_container .ratings .rating .title {
+              font: 300 italic 8px "Korolev";
+              color: #6D6E71;
+              margin-top: 10px;
+              margin-right: 5px; }
+            #div_clinicas #main .info .persons .person .info_container .ratings .rating .value {
+              font: 500 italic 26px "Korolev";
+              color: #6D6E71;
+              right: 100px;
+              margin-right: 2px; }
+            #div_clinicas #main .info .persons .person .info_container .ratings .rating .total {
+              font: 500 14px "Korolev";
+              color: #6D6E71;
+              margin-top: 3px; }
+          #div_clinicas #main .info .persons .person .info_container .ratings .aval {
+            margin-left: 10px; }
+            #div_clinicas #main .info .persons .person .info_container .ratings .aval .title {
+              font: 300 italic 8px "Korolev";
+              color: #6D6E71;
+              margin-top: 10px;
+              margin-right: 5px; }
+            #div_clinicas #main .info .persons .person .info_container .ratings .aval .value {
+              font: 500 italic 26px "Korolev";
+              color: #6D6E71; }
+          #div_clinicas #main .info .persons .person .info_container .descr {
+            width: 480px;
+            text-align: justify;
+            color: #6D6E71;
+            font: 300 9px "Korolev"; }
+          #div_clinicas #main .info .persons .person .info_container .buttons .button {
+            display: inline-block;
+            width: 149px;
+            height: 30px;
+            text-align: center;
+            font: 600 14px "Korolev";
+            color: white;
+            background: url(../images/button-bg.svg) no-repeat center center;
+            text-decoration: none;
+            line-height: 30px;
+            margin: 10px 0; }
+          #div_clinicas #main .info .persons .person .info_container .buttons .price {
+            margin-left: 30px; }
+            #div_clinicas #main .info .persons .person .info_container .buttons .price .title {
+              font: 300 9px "Korolev";
+              color: #A7A9AC;
+              margin-top: 3px;
+              margin-right: 5px; }
+            #div_clinicas #main .info .persons .person .info_container .buttons .price .value {
+              font: 400 14px "Korolev";
+              color: #A7A9AC; }
+      #div_clinicas #main .info .similars {
+        color: #006838; }
+        #div_clinicas #main .info .similars a {
+          color: #006838;
+          font: 600 12px "Korolev";
+          text-decoration: none; }
+        #div_clinicas #main .info .similars > div:first-child {
+          font: 600 16px "Korolev"; }
+        #div_clinicas #main .info .similars > div {
+          margin-left: 10px; }
+          #div_clinicas #main .info .similars > div > div {
+            margin-left: 10px;
+            font: 500 10px "Korolev"; }
+      #div_clinicas #main .info .promo {
+        margin: 10px 0;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #D8EBED; }
+        #div_clinicas #main .info .promo .title h1 {
+          color: #006838;
+          font: 500 16px "Korolev"; }
+        #div_clinicas #main .info .promo .title h2 {
+          color: #6BB476;
+          font: 300 10px "Korolev"; }
+        #div_clinicas #main .info .promo .info .short {
+          margin-right: 10px;
+          color: #006838; }
+          #div_clinicas #main .info .promo .info .short h1 {
+            font: 500 30px "Korolev"; }
+          #div_clinicas #main .info .promo .info .short h2 {
+            font: 500 13px "Korolev";
+            color: #006838;
+            margin: 0;
+            padding: 0; }
+        #div_clinicas #main .info .promo .description {
+          width: 630px;
+          padding-top: 10px;
+          color: #6D6E71;
+          font: 400 9px "Korolev";
+          text-align: justify; }
+      #div_clinicas #main .info .main-footer {
+        -webkit-flex-grow: 10;
+        -webkit-box-flex: 10;
+        -moz-flex-grow: 10;
+        -ms-flex-positive: 10;
+        flex-grow: 10;
+        -webkit-flex-shrink: 1;
+        -webkit-box-flex: 1;
+        -moz-flex-shrink: 1;
+        -ms-flex-negative: 1;
+        flex-shrink: 1;
+        -webkit-flex-basis: auto;
+        -moz-flex-basis: auto;
+        -ms-flex-preferred-size: auto;
+        flex-basis: auto; }
+        #div_clinicas #main .info .main-footer .pagination {
+          font: 700 14px "Korolev";
+          color: #6BB476; }
+          #div_clinicas #main .info .main-footer .pagination .first, #div_clinicas #main .info .main-footer .pagination .prev, #div_clinicas #main .info .main-footer .pagination .next, #div_clinicas #main .info .main-footer .pagination .last {
+            margin-left: 10px;
+            margin-right: 10px;
+            font: 500 9px "Korolev"; }
+          #div_clinicas #main .info .main-footer .pagination .page {
+            border: 2px solid #6BB476;
+            margin: 0 3px;
+            font: 700 14px "Korolev";
+            text-align: center;
+            height: 20px;
+            width: 20px;
+            line-height: 20px;
+            display: block;
+            cursor: pointer; }
+          #div_clinicas #main .info .main-footer .pagination .current {
+            background-color: #6BB476;
+            color: white; }
+        #div_clinicas #main .info .main-footer .bottom-text {
+          margin-top: 20px;
+          color: #6BB476;
+          text-align: center;
+          font: 500 12px "Korolev"; }
+    #div_clinicas #main .specs {
+      border-left: 2px solid #6BB476;
+      margin: 10px 0;
+      width: 185px;
+      padding-left: 15px; }
+      #div_clinicas #main .specs h1 {
+        font: normal 10px "Korolev";
+        color: #006838;
+        margin-bottom: 5px; }
+      #div_clinicas #main .specs a {
+        text-decoration: none;
+        color: #6BB476;
+        font: normal 10px "Korolev";
+        display: block; }
+
+#div_rating {
+  background: white;
+  width: 850px;
+  margin: 30px auto;
+  -webkit-flex-grow: 1;
+  -webkit-box-flex: 1;
+  -moz-flex-grow: 1;
+  -ms-flex-positive: 1;
+  flex-grow: 1;
+  padding: 20px; }
+  #div_rating > div {
+    margin: 0;
+    padding: 10px 0; }
+    #div_rating > div h1 {
+      font: 600 20px "Korolev";
+      color: #6BB476;
+      text-align: center; }
+    #div_rating > div h2 {
+      color: #A7A9AC;
+      font: 500 18px "Korolev";
+      margin-bottom: 10px; }
+      #div_rating > div h2 b {
+        font: 900 18px "Korolev";
+        text-transform: uppercase; }
+    #div_rating > div.row .column1 {
+      width: 150px;
+      padding-top: 5px; }
+      #div_rating > div.row .column1 label {
+        color: #6BB476;
+        font: 300 20px "Korolev"; }
+        #div_rating > div.row .column1 label.small {
+          font-size: 12px; }
+    #div_rating > div.row .column2 {
+      -webkit-flex-grow: 1;
+      -webkit-box-flex: 1;
+      -moz-flex-grow: 1;
+      -ms-flex-positive: 1;
+      flex-grow: 1; }
+      #div_rating > div.row .column2 .rating-stars {
+        margin-left: 65px; }
+      #div_rating > div.row .column2 textarea {
+        -webkit-flex-grow: 1;
+        -webkit-box-flex: 1;
+        -moz-flex-grow: 1;
+        -ms-flex-positive: 1;
+        flex-grow: 1;
+        display: block;
+        height: 95px;
+        padding: 10px; }
+  #div_rating .header div {
+    width: 150px; }
+  #div_rating .header .comment {
+    color: #006838;
+    font: 400 italic 9px "Korolev"; }
+  #div_rating .header .title {
+    color: #6BB476;
+    font: 900 20px "Korolev"; }
+  #div_rating .identificacao > div label {
+    color: #6BB476;
+    font: 400 12px "Korolev";
+    width: 120px;
+    display: block; }
+    #div_rating .identificacao > div label:nth-child(n+2) {
+      margin-left: 20px; }
+  #div_rating .identificacao > div input {
+    -webkit-flex-grow: 1;
+    -webkit-box-flex: 1;
+    -moz-flex-grow: 1;
+    -ms-flex-positive: 1;
+    flex-grow: 1;
+    display: block; }
+  #div_rating .person {
+    background-color: #D8EBED;
+    margin: 10px -20px;
+    padding: 5px 20px; }
+    #div_rating .person img {
+      width: 113px;
+      height: 113px; }
+    #div_rating .person > div {
+      width: 150px;
+      margin-left: 30px; }
+      #div_rating .person > div > div {
+        margin: 5px 0; }
+      #div_rating .person > div .name {
+        color: #006838;
+        font: 600 20px "Korolev"; }
+      #div_rating .person > div .specs {
+        color: #6BB476;
+        font: 300 12px "Korolev"; }
+      #div_rating .person > div .price {
+        color: #6BB476;
+        font: 300 12px "Korolev"; }
+        #div_rating .person > div .price span {
+          color: #A7A9AC;
+          font: 600 23px "Korolev"; }
+    #div_rating .person .additional {
+      -webkit-flex-grow: 1;
+      -webkit-box-flex: 1;
+      -moz-flex-grow: 1;
+      -ms-flex-positive: 1;
+      flex-grow: 1;
+      -webkit-flex-shrink: 1;
+      -webkit-box-flex: 1;
+      -moz-flex-shrink: 1;
+      -ms-flex-negative: 1;
+      flex-shrink: 1;
+      -webkit-flex-basis: auto;
+      -moz-flex-basis: auto;
+      -ms-flex-preferred-size: auto;
+      flex-basis: auto; }
+      #div_rating .person .additional > div {
+        width: 100%; }
+        #div_rating .person .additional > div div {
+          height: 20px;
+          font: 400 12px "Korolev";
+          margin: 0; }
+          #div_rating .person .additional > div div:nth-child(odd) {
+            color: #6BB476;
+            width: 100px;
+            text-align: right;
+            padding-right: 10px; }
+          #div_rating .person .additional > div div:nth-child(even) {
+            color: #6D6E71; }
+  #div_rating .clinica {
+    background-color: #D8EBED;
+    margin: 10px -20px;
+    padding: 5px 20px; }
+    #div_rating .clinica img {
+      width: 113px;
+      height: 113px; }
+    #div_rating .clinica > div {
+      margin-left: 30px;
+      -webkit-flex-grow: 0;
+      -webkit-box-flex: 0;
+      -moz-flex-grow: 0;
+      -ms-flex-positive: 0;
+      flex-grow: 0;
+      -webkit-flex-shrink: 1;
+      -webkit-box-flex: 1;
+      -moz-flex-shrink: 1;
+      -ms-flex-negative: 1;
+      flex-shrink: 1;
+      -webkit-flex-basis: auto;
+      -moz-flex-basis: auto;
+      -ms-flex-preferred-size: auto;
+      flex-basis: auto;
+      display: block; }
+      #div_rating .clinica > div > div {
+        margin: 5px 0; }
+        #div_rating .clinica > div > div .name {
+          color: #006838;
+          font: 600 20px "Korolev"; }
+        #div_rating .clinica > div > div .address {
+          color: #6D6E71;
+          font: 300 12px "Korolev"; }
+        #div_rating .clinica > div > div.description {
+          color: #6D6E71;
+          font: 300 9px "Korolev";
+          text-align: justify;
+          display: inline-block; }
+  #div_rating .agree {
+    margin-top: 20px; }
+    #div_rating .agree button {
+      border: none;
+      background: url(../images/button-agree.svg) no-repeat center center;
+      width: 294px;
+      height: 43px;
+      color: white;
+      font: 700 19px "Korolev"; }
+    #div_rating .agree h1 {
+      margin-top: 10px;
+      color: #6BB476;
+      font: 700 29px "Korolev"; }
+
+#div_promo_pagina {
+  background-color: white; }
+  #div_promo_pagina #header {
+    width: 850px;
+    margin: 0 auto;
+    height: 100px;
+    -webkit-flex-grow: 0;
+    -webkit-box-flex: 0;
+    -moz-flex-grow: 0;
+    -ms-flex-positive: 0;
+    flex-grow: 0;
+    -webkit-flex-shrink: 0;
+    -webkit-box-flex: 0;
+    -moz-flex-shrink: 0;
+    -ms-flex-negative: 0;
+    flex-shrink: 0;
+    -webkit-flex-basis: auto;
+    -moz-flex-basis: auto;
+    -ms-flex-preferred-size: auto;
+    flex-basis: auto; }
+    #div_promo_pagina #header .search {
+      font: normal 14px "Korolev";
+      color: #6BB476;
+      text-decoration: none;
+      background: url(../images/search-icon.svg) no-repeat right center;
+      display: block;
+      height: 28px;
+      line-height: 28px;
+      width: 120px; }
+    #div_promo_pagina #header .lang {
+      width: 120px;
+      text-align: right;
+      font: lighter 14px "Korolev";
+      color: #D8EBED; }
+      #div_promo_pagina #header .lang a {
+        color: #6BB476;
+        text-decoration: none; }
+  #div_promo_pagina #main {
+    width: 850px;
+    margin: 0 auto; }
+    #div_promo_pagina #main .specs {
+      border-left: 2px solid #6BB476;
+      margin: 10px 0;
+      width: 185px;
+      padding-left: 15px; }
+      #div_promo_pagina #main .specs h1 {
+        font: normal 10px "Korolev";
+        color: #006838;
+        margin-bottom: 5px; }
+      #div_promo_pagina #main .specs a {
+        text-decoration: none;
+        color: #6BB476;
+        font: normal 10px "Korolev";
+        display: block; }
+    #div_promo_pagina #main .info {
+      -webkit-flex-grow: 1;
+      -webkit-box-flex: 1;
+      -moz-flex-grow: 1;
+      -ms-flex-positive: 1;
+      flex-grow: 1;
+      -webkit-flex-shrink: 1;
+      -webkit-box-flex: 1;
+      -moz-flex-shrink: 1;
+      -ms-flex-negative: 1;
+      flex-shrink: 1;
+      -webkit-flex-basis: auto;
+      -moz-flex-basis: auto;
+      -ms-flex-preferred-size: auto;
+      flex-basis: auto;
+      padding-right: 10px; }
+      #div_promo_pagina #main .info .breadcrumbs {
+        margin: 10px 0;
+        color: #A7A9AC;
+        font: normal 9px "Korolev"; }
+        #div_promo_pagina #main .info .breadcrumbs a {
+          text-decoration: none;
+          color: #6BB476; }
+      #div_promo_pagina #main .info h1 {
+        color: #006838;
+        font: 500 16px "Korolev"; }
+      #div_promo_pagina #main .info h2 {
+        color: #6D6E71;
+        font: 300 14px "Korolev"; }
+      #div_promo_pagina #main .info .head {
+        border-top: 1px solid #D8EBED;
+        border-bottom: 1px solid #D8EBED;
+        height: 37px;
+        margin: 5px 0; }
+        #div_promo_pagina #main .info .head .medicos h1 {
+          font: normal 16px "Korolev";
+          color: white;
+          background-color: #6BB476;
+          padding: 2px 6px;
+          text-align: center;
+          display: inline-block; }
+        #div_promo_pagina #main .info .head .medicos h2 {
+          font: normal 10px "Korolev";
+          color: #006838;
+          display: inline-block; }
+        #div_promo_pagina #main .info .head .order {
+          font: 500 italic 9px "Korolev";
+          color: #6D6E71; }
+          #div_promo_pagina #main .info .head .order a {
+            color: #A7A9AC;
+            margin-left: 10px; }
+        #div_promo_pagina #main .info .head .checks {
+          font: 500 italic 9px "Korolev";
+          color: #A7A9AC;
+          line-height: 9px; }
+          #div_promo_pagina #main .info .head .checks .selectbox {
+            border: 1px solid #6BB476;
+            padding: 3px; }
+            #div_promo_pagina #main .info .head .checks .selectbox .sb-current {
+              border: 0; }
+      #div_promo_pagina #main .info .promo {
+        margin: 10px 0;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #D8EBED; }
+        #div_promo_pagina #main .info .promo .title h1 {
+          color: #006838;
+          font: 500 16px "Korolev"; }
+        #div_promo_pagina #main .info .promo .title h2 {
+          color: #6BB476;
+          font: 300 10px "Korolev"; }
+        #div_promo_pagina #main .info .promo .info .short {
+          margin-right: 10px;
+          color: #006838; }
+          #div_promo_pagina #main .info .promo .info .short h1 {
+            font: 500 30px "Korolev"; }
+          #div_promo_pagina #main .info .promo .info .short h2 {
+            font: 500 13px "Korolev";
+            color: #006838;
+            margin: 0;
+            padding: 0; }
+        #div_promo_pagina #main .info .promo .info .banner {
+          height: 150px; }
+        #div_promo_pagina #main .info .promo .description {
+          width: 630px;
+          padding-top: 10px;
+          color: #6D6E71;
+          font: 400 9px "Korolev";
+          text-align: justify; }
+      #div_promo_pagina #main .info .main-footer {
+        -webkit-flex-grow: 1;
+        -webkit-box-flex: 1;
+        -moz-flex-grow: 1;
+        -ms-flex-positive: 1;
+        flex-grow: 1;
+        -webkit-flex-shrink: 1;
+        -webkit-box-flex: 1;
+        -moz-flex-shrink: 1;
+        -ms-flex-negative: 1;
+        flex-shrink: 1;
+        -webkit-flex-basis: auto;
+        -moz-flex-basis: auto;
+        -ms-flex-preferred-size: auto;
+        flex-basis: auto; }
+        #div_promo_pagina #main .info .main-footer .pagination {
+          font: 700 14px "Korolev";
+          color: #6BB476; }
+          #div_promo_pagina #main .info .main-footer .pagination .first, #div_promo_pagina #main .info .main-footer .pagination .prev, #div_promo_pagina #main .info .main-footer .pagination .next, #div_promo_pagina #main .info .main-footer .pagination .last {
+            margin-left: 10px;
+            margin-right: 10px;
+            font: 500 9px "Korolev"; }
+          #div_promo_pagina #main .info .main-footer .pagination .page {
+            border: 2px solid #6BB476;
+            margin: 0 3px;
+            font: 700 14px "Korolev";
+            text-align: center;
+            height: 20px;
+            width: 20px;
+            line-height: 20px;
+            display: block;
+            cursor: pointer; }
+          #div_promo_pagina #main .info .main-footer .pagination .current {
+            background-color: #6BB476;
+            color: white; }
+        #div_promo_pagina #main .info .main-footer .bottom-text {
+          margin-top: 20px;
+          color: #6BB476;
+          text-align: center;
+          font: 500 12px "Korolev"; }
+
+#div_promocoes {
+  margin: 30px auto;
+  width: 850px;
+  -webkit-flex-grow: 1;
+  -webkit-box-flex: 1;
+  -moz-flex-grow: 1;
+  -ms-flex-positive: 1;
+  flex-grow: 1; }
+  #div_promocoes #menu {
+    width: 850px;
+    position: relative; }
+    #div_promocoes #menu a {
+      width: 179px;
+      height: 42px;
+      background: url(../images/menu-button.svg) no-repeat center center;
+      text-decoration: none;
+      font: 600 20px "Korolev";
+      color: #6BB476;
+      margin-left: -31px; }
+    #div_promocoes #menu a.current {
+      background-image: url(../images/menu-button-current.svg); }
+    #div_promocoes #menu a:first-child {
+      background-image: url(../images/menu-button-first.svg);
+      width: 253px;
+      margin: 0; }
+    #div_promocoes #menu a.current:first-child {
+      background-image: url(../images/menu-button-first-current.svg); }
+    #div_promocoes #menu .promocoes {
+      width: 120px;
+      height: 25px;
+      line-height: 25px;
+      text-align: center;
+      font: 700 20px "Korolev";
+      text-transform: uppercase;
+      text-decoration: none;
+      color: white;
+      background-color: #CE3D3B;
+      background-image: none;
+      display: block;
+      position: absolute;
+      bottom: 0;
+      right: 10px; }
+  #div_promocoes #content {
+    background: #D8EBED;
+    width: 808px;
+    margin: -1px auto 0 auto;
+    padding: 20px;
+    -webkit-flex-grow: 1;
+    -webkit-box-flex: 1;
+    -moz-flex-grow: 1;
+    -ms-flex-positive: 1;
+    flex-grow: 1; }
+    #div_promocoes #content .add-promo > div {
+      margin-top: 10px; }
+    #div_promocoes #content .add-promo .add {
+      color: black;
+      font: 500 16px "Korolev"; }
+      #div_promocoes #content .add-promo .add:before {
+        content: '';
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        margin-right: 2px;
+        background: url(../images/edit-icon.svg) no-repeat center center; }
+    #div_promocoes #content .add-promo .col2 label {
+      color: #006838;
+      font: 500 16px "Korolev";
+      display: block;
+      width: 144px; }
+    #div_promocoes #content .add-promo .col2 > input {
+      width: 300px;
+      margin-right: 20px; }
+    #div_promocoes #content .add-promo .col2 .date input {
+      width: 200px; }
+    #div_promocoes #content .add-promo .col2 .date input[name="day"], #div_promocoes #content .add-promo .col2 .date input[name="month"] {
+      width: 48px; }
+    #div_promocoes #content .add-promo .col2 .date input[name="year"] {
+      width: 78px; }
+    #div_promocoes #content .add-promo .col2 .selectbox {
+      width: 302px;
+      height: 33px;
+      background-color: white;
+      padding: 0;
+      margin-right: 20px; }
+      #div_promocoes #content .add-promo .col2 .selectbox .sb-current {
+        border: none;
+        height: 33px; }
+    #div_promocoes #content .add-promo .col2 .fill {
+      -webkit-flex-grow: 1;
+      -webkit-box-flex: 1;
+      -moz-flex-grow: 1;
+      -ms-flex-positive: 1;
+      flex-grow: 1;
+      -webkit-flex-shrink: 1;
+      -webkit-box-flex: 1;
+      -moz-flex-shrink: 1;
+      -ms-flex-negative: 1;
+      flex-shrink: 1;
+      -webkit-flex-basis: auto;
+      -moz-flex-basis: auto;
+      -ms-flex-preferred-size: auto;
+      flex-basis: auto;
+      color: #6BB476;
+      font: 300 12px "Korolev"; }
+    #div_promocoes #content .add-promo .col1 .fill {
+      -webkit-flex-grow: 1;
+      -webkit-box-flex: 1;
+      -moz-flex-grow: 1;
+      -ms-flex-positive: 1;
+      flex-grow: 1;
+      -webkit-flex-shrink: 1;
+      -webkit-box-flex: 1;
+      -moz-flex-shrink: 1;
+      -ms-flex-negative: 1;
+      flex-shrink: 1;
+      -webkit-flex-basis: auto;
+      -moz-flex-basis: auto;
+      -ms-flex-preferred-size: auto;
+      flex-basis: auto;
+      color: #6BB476;
+      font: 300 12px "Korolev"; }
+    #div_promocoes #content .add-promo .col1 label {
+      color: #006838;
+      font: 500 16px "Korolev";
+      display: block;
+      width: 144px; }
+    #div_promocoes #content .add-promo .col1 textarea {
+      width: 565px;
+      height: 65px; }
+    #div_promocoes #content .add-promo .col1 button {
+      border: none;
+      display: inline-block;
+      width: 149px;
+      height: 30px;
+      text-align: center;
+      font: 600 14px "Korolev";
+      color: white;
+      background: url(../images/button-bg.svg) no-repeat center center;
+      text-decoration: none;
+      line-height: 30px;
+      margin: 10px 0; }
+    #div_promocoes #content .promos .promo {
+      margin: 10px 0;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #6BB476; }
+      #div_promocoes #content .promos .promo .title h1 {
+        color: #006838;
+        font: 500 16px "Korolev"; }
+      #div_promocoes #content .promos .promo .title h2 {
+        color: #6BB476;
+        font: 300 10px "Korolev"; }
+      #div_promocoes #content .promos .promo .info .short {
+        width: 150px;
+        margin-right: 10px;
+        color: #006838; }
+        #div_promocoes #content .promos .promo .info .short h1 {
+          font: 500 30px "Korolev"; }
+        #div_promocoes #content .promos .promo .info .short h2 {
+          font: 500 13px "Korolev";
+          color: #006838;
+          margin: 0;
+          padding: 0; }
+      #div_promocoes #content .promos .promo .info .banner {
+        height: 150px; }
+      #div_promocoes #content .promos .promo .description {
+        padding-top: 10px;
+        color: #6D6E71;
+        font: 400 9px "Korolev";
+        text-align: justify; }
+    #div_promocoes #content .main-footer {
+      -webkit-flex-grow: 10;
+      -webkit-box-flex: 10;
+      -moz-flex-grow: 10;
+      -ms-flex-positive: 10;
+      flex-grow: 10;
+      -webkit-flex-shrink: 1;
+      -webkit-box-flex: 1;
+      -moz-flex-shrink: 1;
+      -ms-flex-negative: 1;
+      flex-shrink: 1;
+      -webkit-flex-basis: auto;
+      -moz-flex-basis: auto;
+      -ms-flex-preferred-size: auto;
+      flex-basis: auto; }
+      #div_promocoes #content .main-footer .pagination {
+        font: 700 14px "Korolev";
+        color: #6BB476; }
+        #div_promocoes #content .main-footer .pagination .first, #div_promocoes #content .main-footer .pagination .prev, #div_promocoes #content .main-footer .pagination .next, #div_promocoes #content .main-footer .pagination .last {
+          margin-left: 10px;
+          margin-right: 10px;
+          font: 500 9px "Korolev"; }
+        #div_promocoes #content .main-footer .pagination .page {
+          border: 2px solid #6BB476;
+          margin: 0 3px;
+          font: 700 14px "Korolev";
+          text-align: center;
+          height: 20px;
+          width: 20px;
+          line-height: 20px;
+          display: block;
+          cursor: pointer; }
+        #div_promocoes #content .main-footer .pagination .current {
+          background-color: #6BB476;
+          color: white; }
+
+#div_medicos {
+  margin: 30px auto;
+  width: 850px;
+  -webkit-flex-grow: 1;
+  -webkit-box-flex: 1;
+  -moz-flex-grow: 1;
+  -ms-flex-positive: 1;
+  flex-grow: 1; }
+  #div_medicos .fill {
+    -webkit-flex-grow: 1;
+    -webkit-box-flex: 1;
+    -moz-flex-grow: 1;
+    -ms-flex-positive: 1;
+    flex-grow: 1;
+    -webkit-flex-shrink: 1;
+    -webkit-box-flex: 1;
+    -moz-flex-shrink: 1;
+    -ms-flex-negative: 1;
+    flex-shrink: 1;
+    -webkit-flex-basis: auto;
+    -moz-flex-basis: auto;
+    -ms-flex-preferred-size: auto;
+    flex-basis: auto; }
+  #div_medicos #menu {
+    width: 850px;
+    position: relative; }
+    #div_medicos #menu a {
+      width: 179px;
+      height: 42px;
+      background: url(../images/menu-button.svg) no-repeat center center;
+      text-decoration: none;
+      font: 600 20px "Korolev";
+      color: #6BB476;
+      margin-left: -31px; }
+    #div_medicos #menu a.current {
+      background-image: url(../images/menu-button-current.svg); }
+    #div_medicos #menu a:first-child {
+      background-image: url(../images/menu-button-first.svg);
+      width: 253px;
+      margin: 0; }
+    #div_medicos #menu a.current:first-child {
+      background-image: url(../images/menu-button-first-current.svg); }
+    #div_medicos #menu .promocoes {
+      width: 120px;
+      height: 25px;
+      line-height: 25px;
+      text-align: center;
+      font: 700 20px "Korolev";
+      text-transform: uppercase;
+      text-decoration: none;
+      color: white;
+      background-color: #CE3D3B;
+      background-image: none;
+      display: block;
+      position: absolute;
+      bottom: 0;
+      right: 10px; }
+  #div_medicos #content {
+    background: #D8EBED;
+    width: 808px;
+    margin: -1px auto 0 auto;
+    padding: 20px;
+    -webkit-flex-grow: 1;
+    -webkit-box-flex: 1;
+    -moz-flex-grow: 1;
+    -ms-flex-positive: 1;
+    flex-grow: 1; }
+    #div_medicos #content > div {
+      margin-bottom: 10px; }
+    #div_medicos #content #header .row1 {
+      margin-bottom: 10px; }
+    #div_medicos #content #header .row2 {
+      background-color: red; }
+      #div_medicos #content #header .row2 #search-bar {
+        height: 50px;
+        background-color: white; }
+        #div_medicos #content #header .row2 #search-bar .specs {
+          width: 320px;
+          margin-top: 18px;
+          margin-left: 10px; }
+        #div_medicos #content #header .row2 #search-bar .location {
+          width: 320px;
+          margin-top: 18px;
+          margin-left: 10px; }
+        #div_medicos #content #header .row2 #search-bar .pesquisar {
+          font: 500 14px "Korolev";
+          color: #6BB476;
+          height: 28px;
+          padding-right: 35px;
+          line-height: 28px;
+          text-transform: uppercase;
+          border: 0;
+          /*background: none;*/
+          background: url(../images/pesquisar-icon.svg) no-repeat right center;
+          margin-top: 11px; }
+    #div_medicos #content .main button {
+      border: none;
+      display: inline-block;
+      width: 149px;
+      height: 30px;
+      text-align: center;
+      font: 600 14px "Korolev";
+      color: white;
+      background: url(../images/button-bg.svg) no-repeat center center;
+      text-decoration: none;
+      line-height: 30px;
+      margin: 10px 0; }
+    #div_medicos #content .main a.add {
+      color: black;
+      font: 500 16px "Korolev"; }
+      #div_medicos #content .main a.add:before {
+        content: '';
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        margin-right: 2px;
+        background: url(../images/edit-icon.svg) no-repeat center center; }
+    #div_medicos #content .main > form {
+      border-bottom: 1px solid #6BB476; }
+      #div_medicos #content .main > form > div {
+        margin-bottom: 10px; }
+        #div_medicos #content .main > form > div label {
+          display: block;
+          font: 500 16px "Korolev";
+          color: #006838;
+          width: 150px; }
+        #div_medicos #content .main > form > div input[type="text"] {
+          width: 315px; }
+        #div_medicos #content .main > form > div textarea {
+          width: 565px;
+          height: 65px;
+          color: #6D6E71;
+          font: 300 9px "Korolev"; }
+        #div_medicos #content .main > form > div .selectbox {
+          width: 315px;
+          margin-right: 20px;
+          height: 33px;
+          background-color: white;
+          border: 1px solid #6BB476; }
+          #div_medicos #content .main > form > div .selectbox .sb-current {
+            height: 33px;
+            line-height: 33px;
+            border: 0; }
+        #div_medicos #content .main > form > div .comment {
+          color: #6BB476;
+          font: 300 12px "Korolev"; }
+      #div_medicos #content .main > form .title .name {
+        color: #006838;
+        font: 600 16px "Korolev";
+        width: 150px; }
+      #div_medicos #content .main > form .title .edit {
+        text-decoration: none;
+        color: #6BB476;
+        font: 400 12px "Korolev"; }
+        #div_medicos #content .main > form .title .edit:before {
+          content: '';
+          display: inline-block;
+          width: 9px;
+          height: 10px;
+          margin-right: 1px;
+          background: url(../images/edit-icon-small.svg) no-repeat center center; }
+      #div_medicos #content .main > form .title .rating {
+        width: 100px; }
+        #div_medicos #content .main > form .title .rating .title {
+          font: 300 italic 8px "Korolev";
+          color: #6D6E71;
+          margin-top: 10px;
+          margin-right: 5px; }
+        #div_medicos #content .main > form .title .rating .value {
+          font: 500 italic 26px "Korolev";
+          color: #6D6E71;
+          right: 100px;
+          margin-right: 2px; }
+        #div_medicos #content .main > form .title .rating .total {
+          font: 500 14px "Korolev";
+          color: #6D6E71;
+          margin-top: 3px; }
+      #div_medicos #content .main > form .title .aval {
+        margin-left: 10px; }
+        #div_medicos #content .main > form .title .aval .title {
+          font: 300 italic 8px "Korolev";
+          color: #6D6E71;
+          margin-top: 10px;
+          margin-right: 5px; }
+        #div_medicos #content .main > form .title .aval .value {
+          font: 500 italic 26px "Korolev";
+          color: #6D6E71; }
+    #div_medicos #content .main .medic {
+      border-bottom: 1px solid #6BB476;
+      margin: 10px 0; }
+      #div_medicos #content .main .medic .info_container {
+        -webkit-flex-grow: 1;
+        -webkit-box-flex: 1;
+        -moz-flex-grow: 1;
+        -ms-flex-positive: 1;
+        flex-grow: 1;
+        -webkit-flex-shrink: 1;
+        -webkit-box-flex: 1;
+        -moz-flex-shrink: 1;
+        -ms-flex-negative: 1;
+        flex-shrink: 1;
+        -webkit-flex-basis: auto;
+        -moz-flex-basis: auto;
+        -ms-flex-preferred-size: auto;
+        flex-basis: auto; }
+        #div_medicos #content .main .medic .info_container > div {
+          margin-bottom: 10px; }
+        #div_medicos #content .main .medic .info_container .ratings .name {
+          -webkit-flex-grow: 1;
+          -webkit-box-flex: 1;
+          -moz-flex-grow: 1;
+          -ms-flex-positive: 1;
+          flex-grow: 1;
+          -webkit-flex-shrink: 1;
+          -webkit-box-flex: 1;
+          -moz-flex-shrink: 1;
+          -ms-flex-negative: 1;
+          flex-shrink: 1;
+          -webkit-flex-basis: auto;
+          -moz-flex-basis: auto;
+          -ms-flex-preferred-size: auto;
+          flex-basis: auto; }
+          #div_medicos #content .main .medic .info_container .ratings .name h1 {
+            color: #006838;
+            font: 500 16px "Korolev"; }
+          #div_medicos #content .main .medic .info_container .ratings .name h2 {
+            color: #6BB476;
+            font: 300 10px "Korolev"; }
+        #div_medicos #content .main .medic .info_container .ratings .rating {
+          width: 100px; }
+          #div_medicos #content .main .medic .info_container .ratings .rating .title {
+            font: 300 italic 8px "Korolev";
+            color: #6D6E71;
+            margin-top: 10px;
+            margin-right: 5px; }
+          #div_medicos #content .main .medic .info_container .ratings .rating .value {
+            font: 500 italic 26px "Korolev";
+            color: #6D6E71;
+            right: 100px;
+            margin-right: 2px; }
+          #div_medicos #content .main .medic .info_container .ratings .rating .total {
+            font: 500 14px "Korolev";
+            color: #6D6E71;
+            margin-top: 3px; }
+        #div_medicos #content .main .medic .info_container .ratings .aval {
+          margin-left: 10px; }
+          #div_medicos #content .main .medic .info_container .ratings .aval .title {
+            font: 300 italic 8px "Korolev";
+            color: #6D6E71;
+            margin-top: 10px;
+            margin-right: 5px; }
+          #div_medicos #content .main .medic .info_container .ratings .aval .value {
+            font: 500 italic 26px "Korolev";
+            color: #6D6E71; }
+        #div_medicos #content .main .medic .info_container .descr {
+          width: 800px;
+          text-align: justify;
+          color: #6D6E71;
+          font: 300 9px "Korolev"; }
+        #div_medicos #content .main .medic .info_container .buttons .exper {
+          color: #006838;
+          font: 600 10px "Korolev"; }
+        #div_medicos #content .main .medic .info_container .buttons .price {
+          margin-left: 30px; }
+          #div_medicos #content .main .medic .info_container .buttons .price .title {
+            font: 300 9px "Korolev";
+            color: #A7A9AC;
+            margin-top: 3px;
+            margin-right: 5px; }
+          #div_medicos #content .main .medic .info_container .buttons .price .value {
+            font: 400 14px "Korolev";
+            color: #A7A9AC; }
+        #div_medicos #content .main .medic .info_container .buttons .edit-medic {
+          text-decoration: none;
+          color: #6BB476;
+          font: 400 12px "Korolev"; }
+          #div_medicos #content .main .medic .info_container .buttons .edit-medic:before {
+            content: '';
+            display: inline-block;
+            width: 9px;
+            height: 10px;
+            margin-right: 1px;
+            background: url(../images/edit-icon-small.svg) no-repeat center center; }
+
+#div_registration_clinica {
+  background: white;
+  width: 850px;
+  margin: 30px auto; }
+  #div_registration_clinica > div {
+    margin: 10px; }
+  #div_registration_clinica .header div {
+    width: 150px; }
+  #div_registration_clinica .header .comment {
+    color: #006838;
+    font: 400 italic 9px "Korolev"; }
+  #div_registration_clinica .header .title {
+    color: #6BB476;
+    font: 900 20px "Korolev"; }
+  #div_registration_clinica .main .fill {
+    -webkit-flex-grow: 1;
+    -webkit-box-flex: 1;
+    -moz-flex-grow: 1;
+    -ms-flex-positive: 1;
+    flex-grow: 1;
+    -webkit-flex-shrink: 1;
+    -webkit-box-flex: 1;
+    -moz-flex-shrink: 1;
+    -ms-flex-negative: 1;
+    flex-shrink: 1;
+    -webkit-flex-basis: auto;
+    -moz-flex-basis: auto;
+    -ms-flex-preferred-size: auto;
+    flex-basis: auto; }
+  #div_registration_clinica .main button {
+    border: none;
+    display: inline-block;
+    width: 149px;
+    height: 30px;
+    text-align: center;
+    font: 600 14px "Korolev";
+    color: white;
+    background: url(../images/button-bg.svg) no-repeat center center;
+    text-decoration: none;
+    line-height: 30px; }
+  #div_registration_clinica .main > div {
+    padding: 10px 0; }
+    #div_registration_clinica .main > div > h1 {
+      color: #A7A9AC;
+      font: 600 18px "Korolev";
+      text-transform: uppercase; }
+      #div_registration_clinica .main > div > h1 > span {
+        text-transform: none;
+        font: 400 18px "Korolev"; }
+    #div_registration_clinica .main > div > * {
+      margin-left: 10px; }
+      #div_registration_clinica .main > div > *:first-child {
+        margin-left: 0; }
+    #div_registration_clinica .main > div label {
+      font: 300 12px "Korolev";
+      color: #6BB476;
+      display: block;
+      width: 120px;
+      line-height: 35px; }
+    #div_registration_clinica .main > div input[type="text"], #div_registration_clinica .main > div input[type="password"] {
+      width: 275px;
+      padding: 1px; }
+    #div_registration_clinica .main > div textarea {
+      width: 275px;
+      height: 80px;
+      padding: 1px; }
+    #div_registration_clinica .main > div .selectbox {
+      border: 1px solid #6BB476;
+      height: 33px;
+      width: 275px;
+      padding: 1px; }
+      #div_registration_clinica .main > div .selectbox .sb-current {
+        height: 33px;
+        border-bottom: 0;
+        line-height: 33px; }
+    #div_registration_clinica .main > div .width415 {
+      width: 415px; }
+    #div_registration_clinica .main > div .info {
+      width: 380px;
+      background-color: #D8EBED;
+      padding: 10px;
+      color: #6BB476;
+      font: 300 12px "Korolev"; }
+    #div_registration_clinica .main > div .col > div {
+      margin-top: 10px; }
+      #div_registration_clinica .main > div .col > div:first-child {
+        margin-top: 0; }
+      #div_registration_clinica .main > div .col > div input {
+        margin-left: 10px; }
+    #div_registration_clinica .main > div .captcha {
+      border: 1px solid #6BB476;
+      width: 180px;
+      height: 70px;
+      margin-left: 10px; }
+  #div_registration_clinica .agree div {
+    margin-bottom: 15px; }
+    #div_registration_clinica .agree div label {
+      font: 400 italic 9px "Korolev";
+      color: #006838; }
+      #div_registration_clinica .agree div label a {
+        color: #A7A9AC; }
+    #div_registration_clinica .agree div input[type="checkbox"] + label {
+      background-position: left center;
+      padding-left: 15px; }
+  #div_registration_clinica .agree button {
+    border: none;
+    background: url(../images/button-agree.svg) no-repeat center center;
+    width: 294px;
+    height: 43px;
+    color: white;
+    font: 700 19px "Korolev"; }
+
+#div_marcacoes {
+  margin: 30px auto;
+  width: 850px;
+  -webkit-flex-grow: 1;
+  -webkit-box-flex: 1;
+  -moz-flex-grow: 1;
+  -ms-flex-positive: 1;
+  flex-grow: 1; }
+  #div_marcacoes label {
+    display: block; }
+  #div_marcacoes .fill {
+    -webkit-flex-grow: 1;
+    -webkit-box-flex: 1;
+    -moz-flex-grow: 1;
+    -ms-flex-positive: 1;
+    flex-grow: 1;
+    -webkit-flex-shrink: 1;
+    -webkit-box-flex: 1;
+    -moz-flex-shrink: 1;
+    -ms-flex-negative: 1;
+    flex-shrink: 1;
+    -webkit-flex-basis: auto;
+    -moz-flex-basis: auto;
+    -ms-flex-preferred-size: auto;
+    flex-basis: auto; }
+  #div_marcacoes #menu {
+    width: 850px;
+    position: relative; }
+    #div_marcacoes #menu a {
+      width: 179px;
+      height: 42px;
+      background: url(../images/menu-button.svg) no-repeat center center;
+      text-decoration: none;
+      font: 600 20px "Korolev";
+      color: #6BB476;
+      margin-left: -31px; }
+    #div_marcacoes #menu a.current {
+      background-image: url(../images/menu-button-current.svg); }
+    #div_marcacoes #menu a:first-child {
+      background-image: url(../images/menu-button-first.svg);
+      width: 253px;
+      margin: 0; }
+    #div_marcacoes #menu a.current:first-child {
+      background-image: url(../images/menu-button-first-current.svg); }
+    #div_marcacoes #menu .promocoes {
+      width: 120px;
+      height: 25px;
+      line-height: 25px;
+      text-align: center;
+      font: 700 20px "Korolev";
+      text-transform: uppercase;
+      text-decoration: none;
+      color: white;
+      background-color: #CE3D3B;
+      background-image: none;
+      display: block;
+      position: absolute;
+      bottom: 0;
+      right: 10px; }
+  #div_marcacoes #content {
+    background: #D8EBED;
+    width: 808px;
+    margin: -1px auto 0 auto;
+    padding: 20px;
+    -webkit-flex-grow: 1;
+    -webkit-box-flex: 1;
+    -moz-flex-grow: 1;
+    -ms-flex-positive: 1;
+    flex-grow: 1; }
+    #div_marcacoes #content > div {
+      margin-bottom: 10px; }
+    #div_marcacoes #content #header .row1 {
+      margin-bottom: 10px; }
+      #div_marcacoes #content #header .row1 .search {
+        font: normal 14px "Korolev";
+        color: #6BB476;
+        text-decoration: none;
+        background: url(../images/search-icon.svg) no-repeat right center;
+        display: block;
+        height: 28px;
+        line-height: 28px;
+        width: 120px; }
+    #div_marcacoes #content #header .row2 {
+      background-color: red; }
+      #div_marcacoes #content #header .row2 #search-bar {
+        height: 50px;
+        background-color: white; }
+        #div_marcacoes #content #header .row2 #search-bar .specs {
+          width: 320px;
+          margin-top: 18px;
+          margin-left: 10px; }
+        #div_marcacoes #content #header .row2 #search-bar .location {
+          width: 320px;
+          margin-top: 18px;
+          margin-left: 10px; }
+        #div_marcacoes #content #header .row2 #search-bar .pesquisar {
+          font: 500 14px "Korolev";
+          color: #6BB476;
+          height: 28px;
+          padding-right: 35px;
+          line-height: 28px;
+          text-transform: uppercase;
+          border: 0;
+          /*background: none;*/
+          background: url(../images/pesquisar-icon.svg) no-repeat right center;
+          margin-top: 11px; }
+    #div_marcacoes #content .main button {
+      border: none;
+      display: inline-block;
+      width: 149px;
+      height: 30px;
+      text-align: center;
+      font: 600 14px "Korolev";
+      color: white;
+      background: url(../images/button-bg.svg) no-repeat center center;
+      text-decoration: none;
+      line-height: 30px; }
+    #div_marcacoes #content .main .green-header {
+      background-color: #6BB476;
+      color: white;
+      text-transform: uppercase;
+      text-align: center;
+      font: 800 23px "Korolev";
+      padding: 3px 0;
+      text-decoration: underline; }
+    #div_marcacoes #content .main h2 {
+      color: #A7A9AC;
+      font: 500 18px "Korolev";
+      margin: 10px 0; }
+      #div_marcacoes #content .main h2 b {
+        font: 900 18px "Korolev";
+        text-transform: uppercase; }
+    #div_marcacoes #content .main .fill {
+      display: block;
+      -webkit-flex-grow: 1;
+      -webkit-box-flex: 1;
+      -moz-flex-grow: 1;
+      -ms-flex-positive: 1;
+      flex-grow: 1;
+      -webkit-flex-shrink: 1;
+      -webkit-box-flex: 1;
+      -moz-flex-shrink: 1;
+      -ms-flex-negative: 1;
+      flex-shrink: 1;
+      -webkit-flex-basis: auto;
+      -moz-flex-basis: auto;
+      -ms-flex-preferred-size: auto;
+      flex-basis: auto; }
+    #div_marcacoes #content .main input[type="checkbox"] + label {
+      background: url(../images/checkbox-off.svg) no-repeat left center;
+      padding-left: 15px; }
+    #div_marcacoes #content .main input[type="checkbox"]:checked + label {
+      background: url(../images/checkbox-on.svg) no-repeat left center; }
+    #div_marcacoes #content .main .width310 {
+      width: 310px; }
+    #div_marcacoes #content .main .big-darkgreen {
+      color: #006838;
+      font: 500 23px "Korolev"; }
+    #div_marcacoes #content .main .calendar {
+      width: 300px;
+      color: #6BB476; }
+      #div_marcacoes #content .main .calendar > div {
+        width: 100%; }
+      #div_marcacoes #content .main .calendar .top {
+        margin-bottom: 15px; }
+        #div_marcacoes #content .main .calendar .top .title {
+          font: 300 12px "Korolev"; }
+        #div_marcacoes #content .main .calendar .top .outobro, #div_marcacoes #content .main .calendar .top .year {
+          font: 700 14px "Korolev";
+          position: relative; }
+        #div_marcacoes #content .main .calendar .top .year {
+          margin-right: 25px; }
+        #div_marcacoes #content .main .calendar .top .outobro:before, #div_marcacoes #content .main .calendar .top .year:before, #div_marcacoes #content .main .calendar .top .outobro:after, #div_marcacoes #content .main .calendar .top .year:after {
+          content: '';
+          width: 10px;
+          height: 10px;
+          position: absolute;
+          top: 4px; }
+        #div_marcacoes #content .main .calendar .top .outobro:before, #div_marcacoes #content .main .calendar .top .year:before {
+          left: -20px;
+          background: url(../images/arrow-left.svg) no-repeat center center; }
+        #div_marcacoes #content .main .calendar .top .outobro:after, #div_marcacoes #content .main .calendar .top .year:after {
+          right: -20px;
+          background: url(../images/arrow-right.svg) no-repeat center center; }
+      @supports not (flex-wrap: wrap) {
+        #div_marcacoes #content .main .calendar .days {
+          display: block !important; } }
+      #div_marcacoes #content .main .calendar .days .day {
+        -webkit-flex-grow: 0;
+        -webkit-box-flex: 0;
+        -moz-flex-grow: 0;
+        -ms-flex-positive: 0;
+        flex-grow: 0;
+        -webkit-flex-shrink: 0;
+        -webkit-box-flex: 0;
+        -moz-flex-shrink: 0;
+        -ms-flex-negative: 0;
+        flex-shrink: 0;
+        -webkit-flex-basis: auto;
+        -moz-flex-basis: auto;
+        -ms-flex-preferred-size: auto;
+        flex-basis: auto;
+        display: inline-block;
+        width: 35px;
+        height: 42px;
+        color: white;
+        font: 700 14px "Korolev";
+        background-color: #A7A9AC;
+        margin: 0 1px 1px 0;
+        line-height: 55px;
+        text-align: right;
+        padding-right: 6px;
+        cursor: pointer; }
+        #div_marcacoes #content .main .calendar .days .day.red {
+          background-color: #CE3D3B !important; }
+        #div_marcacoes #content .main .calendar .days .day.green {
+          background-color: #006838 !important; }
+      #div_marcacoes #content .main .calendar .times .title {
+        font: 300 12px "Korolev";
+        margin: 10px 0;
+        width: 100%; }
+      #div_marcacoes #content .main .calendar .times .times-container {
+        width: 100%; }
+        @supports not (flex-wrap: wrap) {
+          #div_marcacoes #content .main .calendar .times .times-container {
+            display: block !important; } }
+        #div_marcacoes #content .main .calendar .times .times-container .time {
+          -webkit-flex-grow: 0;
+          -webkit-box-flex: 0;
+          -moz-flex-grow: 0;
+          -ms-flex-positive: 0;
+          flex-grow: 0;
+          -webkit-flex-shrink: 0;
+          -webkit-box-flex: 0;
+          -moz-flex-shrink: 0;
+          -ms-flex-negative: 0;
+          flex-shrink: 0;
+          -webkit-flex-basis: auto;
+          -moz-flex-basis: auto;
+          -ms-flex-preferred-size: auto;
+          flex-basis: auto;
+          display: inline-block;
+          color: black;
+          font: 400 7px "Korolev";
+          width: 41px;
+          height: 32px;
+          line-height: 45px;
+          cursor: pointer;
+          position: relative;
+          margin: 0 1px 1px 0;
+          padding: 0 !important; }
+          #div_marcacoes #content .main .calendar .times .times-container .time:before {
+            content: '';
+            height: 16px;
+            width: 41px;
+            background-color: #A7A9AC;
+            position: absolute;
+            top: 0;
+            left: 0; }
+          #div_marcacoes #content .main .calendar .times .times-container .time.bred:before {
+            background-color: #CE3D3B !important; }
+      #div_marcacoes #content .main .calendar .legend {
+        margin-top: 10px;
+        text-align: right; }
+        #div_marcacoes #content .main .calendar .legend span {
+          font: 400 12px "Korolev";
+          margin-left: 25px;
+          position: relative;
+          padding-right: 15px; }
+        #div_marcacoes #content .main .calendar .legend span:after {
+          content: '';
+          position: absolute;
+          right: 0;
+          width: 7px;
+          height: 7px;
+          top: 5px; }
+        #div_marcacoes #content .main .calendar .legend .marca:after {
+          background-color: #006838; }
+        #div_marcacoes #content .main .calendar .legend .ocupado:after {
+          background-color: #CE3D3B; }
+        #div_marcacoes #content .main .calendar .legend .vasio:after {
+          background-color: #A7A9AC; }
+    #div_marcacoes #content .main .de-marcar {
+      color: #CE3D3B;
+      font: 300 12px "Korolev"; }
+      #div_marcacoes #content .main .de-marcar:before {
+        content: '';
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        background-image: url(../images/icon-demarcar.svg);
+        margin-right: 3px; }
+    #div_marcacoes #content .main .identificacao > div > div {
+      margin-bottom: 10px; }
+      #div_marcacoes #content .main .identificacao > div > div label {
+        margin-top: 4px;
+        color: #6BB476;
+        font: 400 12px "Korolev"; }
+    #div_marcacoes #content .main .identificacao .column1 {
+      width: 465px; }
+      #div_marcacoes #content .main .identificacao .column1 input {
+        width: 310px; }
+    #div_marcacoes #content .main .identificacao .column2 {
+      margin-left: 10px;
+      -webkit-flex-grow: 1;
+      -webkit-box-flex: 1;
+      -moz-flex-grow: 1;
+      -ms-flex-positive: 1;
+      flex-grow: 1;
+      -webkit-flex-shrink: 1;
+      -webkit-box-flex: 1;
+      -moz-flex-shrink: 1;
+      -ms-flex-negative: 1;
+      flex-shrink: 1;
+      -webkit-flex-basis: auto;
+      -moz-flex-basis: auto;
+      -ms-flex-preferred-size: auto;
+      flex-basis: auto; }
+      #div_marcacoes #content .main .identificacao .column2 input {
+        width: 200px; }
+      #div_marcacoes #content .main .identificacao .column2 .date input {
+        width: 200px; }
+      #div_marcacoes #content .main .identificacao .column2 .date input[name="day"], #div_marcacoes #content .main .identificacao .column2 .date input[name="month"] {
+        width: 48px; }
+      #div_marcacoes #content .main .identificacao .column2 .date input[name="year"] {
+        width: 78px; }
+      #div_marcacoes #content .main .identificacao .column2 .date .between {
+        line-height: 35px;
+        width: 11px;
+        text-align: center;
+        margin: 0;
+        padding: 0; }
+    #div_marcacoes #content .main .pedido .column1 {
+      width: 465px; }
+      #div_marcacoes #content .main .pedido .column1 > div {
+        margin-bottom: 10px; }
+        #div_marcacoes #content .main .pedido .column1 > div label {
+          margin-top: 4px;
+          color: #6BB476;
+          font: 400 12px "Korolev"; }
+        #div_marcacoes #content .main .pedido .column1 > div input {
+          width: 310px; }
+        #div_marcacoes #content .main .pedido .column1 > div textarea {
+          padding: 1px;
+          width: 308px;
+          height: 100px; }
+        #div_marcacoes #content .main .pedido .column1 > div .selectbox {
+          width: 312px;
+          background-color: white;
+          padding: 0; }
+          #div_marcacoes #content .main .pedido .column1 > div .selectbox .sb-current {
+            height: 30px; }
+          #div_marcacoes #content .main .pedido .column1 > div .selectbox .sb-items {
+            position: absolute;
+            width: calc(100% - 12px); }
+    #div_marcacoes #content .main .pedido .column2 {
+      margin-left: 10px;
+      -webkit-flex-grow: 1;
+      -webkit-box-flex: 1;
+      -moz-flex-grow: 1;
+      -ms-flex-positive: 1;
+      flex-grow: 1;
+      -webkit-flex-shrink: 1;
+      -webkit-box-flex: 1;
+      -moz-flex-shrink: 1;
+      -ms-flex-negative: 1;
+      flex-shrink: 1;
+      -webkit-flex-basis: auto;
+      -moz-flex-basis: auto;
+      -ms-flex-preferred-size: auto;
+      flex-basis: auto; }
+    #div_marcacoes #content .main .for-button {
+      padding: 10px 0; }
+    #div_marcacoes #content .main .medico .row.th {
+      color: #006838;
+      font: 500 16px "Korolev";
+      border-bottom: 1px solid white;
+      line-height: 30px; }
+    #div_marcacoes #content .main .medico .row.small-green {
+      color: #6BB476;
+      font: 300 10px "Korolev";
+      line-height: 20px; }
+    #div_marcacoes #content .main .medico .row b {
+      color: black;
+      font: 500 16px "Korolev"; }
+    #div_marcacoes #content .main .medico .row .sim {
+      color: #6BB476;
+      font: 500 16px "Korolev";
+      margin: 0 0 0 10px; }
+    #div_marcacoes #content .main .medico .row .nao {
+      color: #CE3D3B;
+      font: 500 16px "Korolev"; }
+    #div_marcacoes #content .main .medico .row > div {
+      width: 160px;
+      padding-left: 10px; }
+      #div_marcacoes #content .main .medico .row > div.count {
+        padding: 0;
+        width: 20px;
+        text-align: center; }
+      #div_marcacoes #content .main .medico .row > div:nth-child(3n) {
+        width: 240px; }
+    #div_marcacoes #content .main .medico .column-twice {
+      margin-top: 10px; }
+      #div_marcacoes #content .main .medico .column-twice > div > div {
+        margin-bottom: 10px; }
+        #div_marcacoes #content .main .medico .column-twice > div > div label {
+          margin-top: 4px;
+          color: #6BB476;
+          font: 400 12px "Korolev"; }
+      #div_marcacoes #content .main .medico .column-twice .column1 {
+        width: 465px; }
+      #div_marcacoes #content .main .medico .column-twice .column2 {
+        margin-left: 10px;
+        -webkit-flex-grow: 1;
+        -webkit-box-flex: 1;
+        -moz-flex-grow: 1;
+        -ms-flex-positive: 1;
+        flex-grow: 1;
+        -webkit-flex-shrink: 1;
+        -webkit-box-flex: 1;
+        -moz-flex-shrink: 1;
+        -ms-flex-negative: 1;
+        flex-shrink: 1;
+        -webkit-flex-basis: auto;
+        -moz-flex-basis: auto;
+        -ms-flex-preferred-size: auto;
+        flex-basis: auto; }
+    #div_marcacoes #content .main .main-footer {
+      margin-top: 10px;
+      -webkit-flex-grow: 10;
+      -webkit-box-flex: 10;
+      -moz-flex-grow: 10;
+      -ms-flex-positive: 10;
+      flex-grow: 10;
+      -webkit-flex-shrink: 1;
+      -webkit-box-flex: 1;
+      -moz-flex-shrink: 1;
+      -ms-flex-negative: 1;
+      flex-shrink: 1;
+      -webkit-flex-basis: auto;
+      -moz-flex-basis: auto;
+      -ms-flex-preferred-size: auto;
+      flex-basis: auto; }
+      #div_marcacoes #content .main .main-footer .pagination {
+        font: 700 14px "Korolev";
+        color: #6BB476; }
+        #div_marcacoes #content .main .main-footer .pagination .first, #div_marcacoes #content .main .main-footer .pagination .prev, #div_marcacoes #content .main .main-footer .pagination .next, #div_marcacoes #content .main .main-footer .pagination .last {
+          margin-left: 10px;
+          margin-right: 10px;
+          font: 500 9px "Korolev"; }
+        #div_marcacoes #content .main .main-footer .pagination .page {
+          border: 2px solid #6BB476;
+          margin: 0 3px;
+          font: 700 14px "Korolev";
+          text-align: center;
+          height: 20px;
+          width: 20px;
+          line-height: 20px;
+          display: block;
+          cursor: pointer; }
+        #div_marcacoes #content .main .main-footer .pagination .current {
+          background-color: #6BB476;
+          color: white; }
+
+/*# sourceMappingURL=full.css.map */

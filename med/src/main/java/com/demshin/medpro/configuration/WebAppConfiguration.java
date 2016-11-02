@@ -89,4 +89,19 @@ public class WebAppConfiguration extends WebMvcConfigurerAdapter
 		registry.addResourceHandler("/images/**")
 		        .addResourceLocations("/WEB-INF/resources/images/");
 	}
+
+	// @Bean
+	// public SimpleMappingExceptionResolver exceptionResolver() {
+	// SimpleMappingExceptionResolver exceptionResolver = new
+	// SimpleMappingExceptionResolver();
+	//
+	// Properties exceptionMappings = new Properties();
+	//
+	// exceptionMappings.put("java.lang.Exception", "error/500");
+	// exceptionMappings.put("java.lang.RuntimeException", "error/500");
+	//
+	// exceptionResolver.setExceptionMappings(exceptionMappings);
+	//
+	// return exceptionResolver;
+	// }
 }

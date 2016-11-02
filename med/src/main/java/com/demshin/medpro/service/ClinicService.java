@@ -5,6 +5,7 @@ import java.util.Map;
 
 import org.springframework.security.core.userdetails.UserDetails;
 
+import com.demshin.medpro.dto.ClinicShortDTO;
 import com.demshin.medpro.dto.ClinicUserDTO;
 import com.demshin.medpro.dto.Results;
 import com.demshin.medpro.entities.Clinic;
@@ -15,6 +16,12 @@ public interface ClinicService {
 	public Clinic create(final Clinic clinic) throws IllegalDataException;
 
 	public Clinic get(Long id);
+
+	/**
+	 * Returns ClinicDTO for showing details to user. Includes only fields
+	 * needed for showing + reviews list.
+	 */
+	public ClinicShortDTO getIncomplete(Long id);
 
 	public void delete(Long id, Long changedById) throws IllegalDataException;
 

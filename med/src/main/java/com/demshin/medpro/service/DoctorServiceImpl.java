@@ -14,6 +14,7 @@ import com.demshin.medpro.dao.SpecialityDescriptionDao;
 import com.demshin.medpro.dto.Results;
 import com.demshin.medpro.entities.Doctor;
 import com.demshin.medpro.entities.DoctorName;
+import com.demshin.medpro.entities.Review;
 import com.demshin.medpro.entities.SpecialityDescription;
 import com.demshin.medpro.util.Constants;
 
@@ -30,6 +31,12 @@ public class DoctorServiceImpl implements DoctorService {
 	@Autowired
 	SpecialityDescriptionDao specDescDao;
 
+	@Autowired
+	ReviewService reviewService;
+
+	@Autowired
+	SpecialityService specialityService;
+
 	public DoctorServiceImpl() {
 		super();
 		// TODO Auto-generated constructor stub
@@ -44,6 +51,8 @@ public class DoctorServiceImpl implements DoctorService {
 	@Override
 	public Doctor get(Long id) {
 		Doctor doctor = (Doctor) dao.find(id);
+		List<Review> reviews = reviewService.getByDoctorId(id);
+		doctor.setReviews(reviews);
 		return doctor;
 	}
 	
@@ -170,7 +179,9 @@ public class DoctorServiceImpl implements DoctorService {
 			params.put("home", true);
 		}
 		params.put("not d.doctor_id", doctor.getDoctor_id());
-		Long speciality_id = doctor.getSpecialities().iterator().next().getSpeciality_id();
+		List<Long> specialityIds = specialityService.getByDoctorId(doctor.getDoctor_id());
+
+		Long speciality_id = specialityIds.get(0);
 		return (List<Doctor>) dao.getListBySpeciality(params, speciality_id, 2, 1, Constants.ORDER_BY_RATING);
 	}
 

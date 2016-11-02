@@ -18,7 +18,6 @@
 		<hikaricp.version>2.4.1</hikaricp.version>
 		<thymeleaf.version>3.0.2.RELEASE</thymeleaf.version>
 		<jackson.version>2.3.4</jackson.version>
-		<appengine.app.version>1</appengine.app.version>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 	</properties>
 
@@ -296,14 +295,7 @@
 				<configuration>
 					<failOnMissingWebXml>false</failOnMissingWebXml>
 					<!-- <archiveClasses>true</archiveClasses> -->
-					<webResources>
-						<!-- in order to interpolate version from pom into appengine-web.xml -->
-						<resource>
-							<directory>${basedir}/src/main/webapp/WEB-INF</directory>
-							<filtering>false</filtering>
-							<targetPath>WEB-INF</targetPath>
-						</resource>
-					</webResources>
+					
 				</configuration>
 			</plugin>
 			<plugin>
