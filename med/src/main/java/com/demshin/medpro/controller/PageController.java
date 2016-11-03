@@ -451,7 +451,7 @@ public class PageController {
 		model.addAttribute("doctorProfile", doctorProfile);
 		model.addAttribute("appointmentId", appointment.getId());
 		model.addAttribute("date", Utils.dateToUTCString(appointment.getStartTime()));
-		return "leave-review";
+		return "user_rating";
 		// }
 		// }
 		// throw new HttpClientErrorException(HttpStatus.NOT_FOUND);

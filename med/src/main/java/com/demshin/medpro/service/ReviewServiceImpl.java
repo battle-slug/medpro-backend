@@ -72,7 +72,7 @@ public class ReviewServiceImpl implements ReviewService {
 
 		Review reviewDoctor = new Review();
 		reviewDoctor.setAuthorName(nameSplit[0]);
-		reviewDoctor.setReviewText(reviewDto.getDoctorReview());
+		reviewDoctor.setReviewText(reviewDto.getDoctorReviewText());
 		reviewDoctor.setScore(reviewDto.getDoctorScore());
 		save(reviewDoctor);
 

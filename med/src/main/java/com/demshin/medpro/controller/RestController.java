@@ -409,11 +409,11 @@ public class RestController {
 	// TODO(ademshin): add redirect to success and thank you page instead of
 	// main page.
 	@RequestMapping(value = "/api/saveReview", method = RequestMethod.POST, consumes = {
-	        "application/x-www-form-urlencoded;charset=UTF-8" })
-	public String saveReview(HttpServletRequest request, HttpServletResponse response,
-	        ReviewDTO reviewDto) {
+	        "application/json;charset=UTF-8" })
+	public ResponseEntity saveReview(HttpServletRequest request, HttpServletResponse response,
+	        @RequestBody ReviewDTO reviewDto) {
 		reviewService.save(reviewDto);
-		return "redirect:/";
+		return new ResponseEntity<>("", HttpStatus.OK);
 	}
 
 }
