@@ -19,6 +19,9 @@
 	th:href="@{/resources/css/fonts/Korolev_Condensed/stylesheet.css}" />
 <link rel="stylesheet" type="text/css"
 	th:href="@{/resources/css/fonts/Korolev_Compressed/stylesheet.css}" />
+	
+<link rel="stylesheet" type="text/css"
+	th:href="@{/resources/css/fonts/font-awesome/css/font-awesome.min.css}" />
 <link rel="stylesheet"
 	href="http://code.jquery.com/ui/1.11.4/themes/smoothness/jquery-ui.css">
 
@@ -354,7 +357,7 @@
 								console.log('Success', data);
 								hideSpinner();
 								showMessage('success', 'Success',
-										'Your comment was received. You will be redirected to the main page in 5 seconds.');
+										'Your comment was received. You will be redirected to the main page in 5 seconds. If you are not redirected automatically, then click <a href="/">here</a>.');
 								window.setTimeout(function(){
 							        window.location.href = "/";
 							    }, 5000);

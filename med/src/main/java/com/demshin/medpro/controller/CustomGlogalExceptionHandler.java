@@ -1,6 +1,8 @@
 package com.demshin.medpro.controller;
 
-//@ControllerAdvice
+import org.springframework.web.bind.annotation.ControllerAdvice;
+
+@ControllerAdvice
 public class CustomGlogalExceptionHandler {
 	public static final String DEFAULT_ERROR_VIEW = "/error/500";
 
@@ -16,7 +18,7 @@ public class CustomGlogalExceptionHandler {
 	// mav.setViewName(DEFAULT_ERROR_VIEW);
 	// return mav;
 	// }
-
+	//
 	// @ExceptionHandler(value = HibernateException.class)
 	// @ResponseStatus(value = HttpStatus.NOT_FOUND)
 	// public ModelAndView defaultHibernateHandler(HttpServletRequest req,

@@ -15,7 +15,6 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.demshin.medpro.dao.UserDao;
@@ -57,8 +56,10 @@ public class UserServiceImpl implements UserService {
 	@Autowired
 	EmailService emailService;
 	
-	@Autowired
-	PasswordEncoder passwordEncoder;
+	// @Autowired
+	// PasswordEncoder passwordEncoder;
+	// private static final BCryptPasswordEncoder passwordEncoder = new
+	// BCryptPasswordEncoder();
 
 	@Override
 	public User findById(Long id) {
@@ -178,7 +179,7 @@ public class UserServiceImpl implements UserService {
 			throw e;
 		}
 		String password = Utils.randomString(Constants.DEFAULT_PASSWORD_LENGTH);
-		String encodedPassword = passwordEncoder.encode(password);
+		String encodedPassword = hashPass(password);
 		User user = findByClinicId(clinicId);
 		// if there is a user associated with the clinic,
 		if (user != null) {
@@ -204,10 +205,7 @@ public class UserServiceImpl implements UserService {
 
 				}
 				user.setEmail(email);
-				user.setPassword(encodedPassword);
-				update(user);
 			}
-
 		}
 		else {
 			user = new User();
@@ -237,10 +235,10 @@ public class UserServiceImpl implements UserService {
 			Set<UserProfile> userProfiles = new HashSet<>();
 			userProfiles.add(userProfile);
 			user.setUserProfiles(userProfiles);
-			user.setPassword(encodedPassword);
-			update(user);
 		}
-		emailService.sendPasswordMail(user.getUsername(), password, email, "password-email",
+		user.setPassword(encodedPassword);
+		update(user);
+		emailService.sendPasswordMail(user.getUsername(), password, email, "password-reset",
 		        locale);
 
 	}

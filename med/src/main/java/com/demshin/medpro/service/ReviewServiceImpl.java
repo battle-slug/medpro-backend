@@ -78,6 +78,7 @@ public class ReviewServiceImpl implements ReviewService {
 
 		appointment.setClinicReview(reviewClinic);
 		appointment.setDoctorReview(reviewDoctor);
+		appointment.setToken(null);
 		try {
 			appointmentService.create(appointment);
 		} catch (IllegalDataException e) {

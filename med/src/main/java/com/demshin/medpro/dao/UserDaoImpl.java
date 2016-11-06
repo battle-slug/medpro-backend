@@ -35,7 +35,7 @@ public class UserDaoImpl extends GenericDaoImpl<User>implements UserDao {
 	
 	@Override
 	public Object create(Object t) {
-		this.em.merge(t);
+		t = this.em.merge(t);
 		return t;
 	}
 

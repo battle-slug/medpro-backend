@@ -12,6 +12,7 @@ import javax.servlet.http.HttpServletResponse;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -24,6 +25,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.NoHandlerFoundException;
 
 import com.demshin.medpro.dto.DoctorProfileDTO;
 import com.demshin.medpro.dto.InitialState;
@@ -439,23 +441,24 @@ public class PageController {
 	@RequestMapping(value = "/leaveReview", method = RequestMethod.GET)
 	public String leaveReview(Locale locale, Model model,
 	        @RequestParam(value = "id", defaultValue = "notId") String id,
-	        @RequestParam(value = "token", defaultValue = "-") String token) {
+	        @RequestParam(value = "t", defaultValue = "-") String token)
+	        throws NoHandlerFoundException {
 
-		// if (!id.matches("[0-9]+") || !token.matches("[0-9a-zA-Z]+")) {
-		Appointment appointment = appointmentService.get(Long.parseLong(id));
-		// if (token.equals(appointment.getToken())) {
-		DoctorProfileDTO doctorProfile = doctorProfileService
-		        .getDoctorProfileDetails(appointment.getDoctorProfileId().toString());
-		Clinic clinic = clinService.get(doctorProfile.getClinic_id());
-		model.addAttribute("clinic", clinic);
-		model.addAttribute("doctorProfile", doctorProfile);
-		model.addAttribute("appointmentId", appointment.getId());
-		model.addAttribute("date", Utils.dateToUTCString(appointment.getStartTime()));
-		return "user_rating";
-		// }
-		// }
-		// throw new HttpClientErrorException(HttpStatus.NOT_FOUND);
-		// }
+		 if (id.matches("[0-9]+") || !token.matches("[0-9a-zA-Z]+")) {
+			Appointment appointment = appointmentService.get(Long.parseLong(id));
+			if (appointment != null && token.equals(appointment.getToken())) {
+				DoctorProfileDTO doctorProfile = doctorProfileService
+				        .getDoctorProfileDetails(appointment.getDoctorProfileId().toString());
+				Clinic clinic = clinService.get(doctorProfile.getClinic_id());
+				model.addAttribute("clinic", clinic);
+				model.addAttribute("doctorProfile", doctorProfile);
+				model.addAttribute("appointmentId", appointment.getId());
+				model.addAttribute("date", Utils.dateToUTCString(appointment.getStartTime()));
+				return "user_rating";
+			}
+		}
+		throw new NoHandlerFoundException(HttpStatus.NOT_FOUND.getReasonPhrase(), "/leaveReview",
+		        null);
 	}
 
 }
