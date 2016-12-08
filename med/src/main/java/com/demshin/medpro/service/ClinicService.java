@@ -43,6 +43,9 @@ public interface ClinicService {
 
 	Clinic saveClinicUser(ClinicUserDTO dto, UserDetails userDetails, boolean isAdmin) throws IllegalDataException;
 
+	Clinic createClinicUser(ClinicUserDTO dto, UserDetails userDetails, boolean isAdmin)
+	        throws IllegalDataException;
+
 	public void changePackage(long clinicId, Long user_id, long accountTypeId, String validity)
 	        throws IllegalDataException;
 

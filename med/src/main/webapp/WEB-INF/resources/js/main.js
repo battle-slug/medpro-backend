@@ -62,31 +62,31 @@
 
 	var _clinicpage2 = _interopRequireDefault(_clinicpage);
 
-	var _doctorpage = __webpack_require__(390);
+	var _doctorpage = __webpack_require__(391);
 
 	var _doctorpage2 = _interopRequireDefault(_doctorpage);
 
-	var _clinicssearch = __webpack_require__(392);
+	var _clinicssearch = __webpack_require__(393);
 
 	var _clinicssearch2 = _interopRequireDefault(_clinicssearch);
 
-	var _doctorssearch = __webpack_require__(397);
+	var _doctorssearch = __webpack_require__(398);
 
 	var _doctorssearch2 = _interopRequireDefault(_doctorssearch);
 
-	var _promospage = __webpack_require__(401);
+	var _promospage = __webpack_require__(402);
 
 	var _promospage2 = _interopRequireDefault(_promospage);
 
-	var _register = __webpack_require__(402);
+	var _register = __webpack_require__(403);
 
 	var _register2 = _interopRequireDefault(_register);
 
-	var _registrationSuccessful = __webpack_require__(403);
+	var _registrationSuccessful = __webpack_require__(404);
 
 	var _registrationSuccessful2 = _interopRequireDefault(_registrationSuccessful);
 
-	var _schedulingSuccessful = __webpack_require__(404);
+	var _schedulingSuccessful = __webpack_require__(405);
 
 	var _schedulingSuccessful2 = _interopRequireDefault(_schedulingSuccessful);
 
@@ -100,15 +100,15 @@
 	var ReactDOM = __webpack_require__(176);
 	var Router = __webpack_require__(182).Router;
 	var Route = __webpack_require__(182).Route;
-	var createBrowserHistory = __webpack_require__(405);
+	var createBrowserHistory = __webpack_require__(406);
 	var Provider = __webpack_require__(233).Provider;
 
-	window.onload = init;
+	//import {setOptReducer} from './components/reducers.js'// comment when
+	//var createStore = require('redux').createStore;// served from tomcat
 
-	function init() {
-	    (0, _utils.loadRegionsFromServer)(_dispatchers.regDispatcher);
-	    (0, _utils.loadSpecialitiesFromServer)(_dispatchers.specDispatcher);
-	};
+	// uncomment when served from tomcat
+
+	window.onload = init;
 
 	var initialState = {
 	    location: {
@@ -167,6 +167,12 @@
 	    }
 	};
 
+	//const store = createStore(setOptReducer, initialState); // comment when served from tomcat
+
+	function init() {
+	    (0, _utils.loadRegionsFromServer)(_dispatchers.regDispatcher);
+	    (0, _utils.loadSpecialitiesFromServer)(_dispatchers.specDispatcher);
+	};
 	window.__INITIAL_STATE__ = initialState;
 
 	var history = createBrowserHistory();
@@ -191,7 +197,7 @@
 	        React.createElement(Route, { path: '/register', component: _register2.default }),
 	        React.createElement(Route, { path: '/registration_successful', component: _registrationSuccessful2.default })
 	    )
-	), document.getElementById("container"));
+	), document.getElementById("react_target"));
 
 /***/ },
 /* 1 */
@@ -220,7 +226,7 @@
 	});
 	exports.setOptReducer = setOptReducer;
 	function setOptReducer() {
-	    var state = arguments.length <= 0 || arguments[0] === undefined ? initialState : arguments[0];
+	    var state = arguments.length <= 0 || arguments[0] === undefined ? {} : arguments[0];
 	    var action = arguments.length <= 1 || arguments[1] === undefined ? {} : arguments[1];
 
 	    switch (action.type) {
@@ -42469,19 +42475,19 @@
 
 	var _clinic2 = _interopRequireDefault(_clinic);
 
-	var _doctor = __webpack_require__(384);
+	var _doctor = __webpack_require__(385);
 
 	var _doctor2 = _interopRequireDefault(_doctor);
 
-	var _similarsclins = __webpack_require__(386);
+	var _similarsclins = __webpack_require__(387);
 
 	var _similarsclins2 = _interopRequireDefault(_similarsclins);
 
-	var _rightbarspeclist = __webpack_require__(387);
+	var _rightbarspeclist = __webpack_require__(388);
 
 	var _rightbarspeclist2 = _interopRequireDefault(_rightbarspeclist);
 
-	var _reviews = __webpack_require__(388);
+	var _reviews = __webpack_require__(389);
 
 	var _reviews2 = _interopRequireDefault(_reviews);
 
@@ -42493,7 +42499,7 @@
 
 	var _footer2 = _interopRequireDefault(_footer);
 
-	var _promos = __webpack_require__(389);
+	var _promos = __webpack_require__(390);
 
 	var _promos2 = _interopRequireDefault(_promos);
 
@@ -42891,6 +42897,8 @@
 
 	var _specialitylist2 = _interopRequireDefault(_specialitylist);
 
+	var _env_variables = __webpack_require__(384);
+
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
 	var React = __webpack_require__(15);
@@ -42923,7 +42931,7 @@
 	                    Link,
 	                    { to: '/clinics/' + this.props.data.clinic_id },
 	                    React.createElement('img', {
-	                        src: '/resources/pics/' + this.props.data.image + '.png', className: 'photo_circular' })
+	                        src: _env_variables.PIC_PATH + this.props.data.image, className: 'photo_circular' })
 	                )
 	            ),
 	            React.createElement(
@@ -43037,11 +43045,22 @@
 
 /***/ },
 /* 384 */
+/***/ function(module, exports) {
+
+	'use strict';
+
+	Object.defineProperty(exports, "__esModule", {
+	  value: true
+	});
+	var PIC_PATH = exports.PIC_PATH = 'https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/pics/';
+
+/***/ },
+/* 385 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
 
-	var _doctorclinicslist = __webpack_require__(385);
+	var _doctorclinicslist = __webpack_require__(386);
 
 	var _doctorclinicslist2 = _interopRequireDefault(_doctorclinicslist);
 
@@ -43191,7 +43210,7 @@
 	module.exports = Doctor;
 
 /***/ },
-/* 385 */
+/* 386 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -43271,7 +43290,7 @@
 	module.exports = DoctorClinicsList;
 
 /***/ },
-/* 386 */
+/* 387 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -43357,7 +43376,7 @@
 	module.exports = ClinSimList;
 
 /***/ },
-/* 387 */
+/* 388 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -43464,7 +43483,7 @@
 	module.exports = SpecList;
 
 /***/ },
-/* 388 */
+/* 389 */
 /***/ function(module, exports, __webpack_require__) {
 
 	"use strict";
@@ -43534,7 +43553,7 @@
 	module.exports = ReviewList;
 
 /***/ },
-/* 389 */
+/* 390 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -43631,7 +43650,7 @@
 	module.exports = PromoList;
 
 /***/ },
-/* 390 */
+/* 391 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -43652,19 +43671,19 @@
 
 	var _searchfield2 = _interopRequireDefault(_searchfield);
 
-	var _doctor = __webpack_require__(384);
+	var _doctor = __webpack_require__(385);
 
 	var _doctor2 = _interopRequireDefault(_doctor);
 
-	var _similarsdocs = __webpack_require__(391);
+	var _similarsdocs = __webpack_require__(392);
 
 	var _similarsdocs2 = _interopRequireDefault(_similarsdocs);
 
-	var _rightbarspeclist = __webpack_require__(387);
+	var _rightbarspeclist = __webpack_require__(388);
 
 	var _rightbarspeclist2 = _interopRequireDefault(_rightbarspeclist);
 
-	var _reviews = __webpack_require__(388);
+	var _reviews = __webpack_require__(389);
 
 	var _reviews2 = _interopRequireDefault(_reviews);
 
@@ -43791,7 +43810,7 @@
 	module.exports = Doc;
 
 /***/ },
-/* 391 */
+/* 392 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -43917,7 +43936,7 @@
 	module.exports = DocSimList;
 
 /***/ },
-/* 392 */
+/* 393 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -43938,21 +43957,21 @@
 
 	var _searchfield2 = _interopRequireDefault(_searchfield);
 
-	var _clinicslist = __webpack_require__(393);
+	var _clinicslist = __webpack_require__(394);
 
 	var _clinicslist2 = _interopRequireDefault(_clinicslist);
 
-	var _summaryclinics = __webpack_require__(394);
+	var _summaryclinics = __webpack_require__(395);
 
 	var _summaryclinics2 = _interopRequireDefault(_summaryclinics);
 
-	var _rightbarspeclist = __webpack_require__(387);
+	var _rightbarspeclist = __webpack_require__(388);
 
 	var _rightbarspeclist2 = _interopRequireDefault(_rightbarspeclist);
 
 	var _mapstatetoprops = __webpack_require__(232);
 
-	var _pages = __webpack_require__(396);
+	var _pages = __webpack_require__(397);
 
 	var _pages2 = _interopRequireDefault(_pages);
 
@@ -44026,7 +44045,7 @@
 	module.exports = Clinics;
 
 /***/ },
-/* 393 */
+/* 394 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -44061,7 +44080,7 @@
 	module.exports = ClinicsList;
 
 /***/ },
-/* 394 */
+/* 395 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -44070,7 +44089,7 @@
 
 	var _utils = __webpack_require__(173);
 
-	var _radioclinics = __webpack_require__(395);
+	var _radioclinics = __webpack_require__(396);
 
 	var _radioclinics2 = _interopRequireDefault(_radioclinics);
 
@@ -44171,7 +44190,7 @@
 	module.exports = SummaryClinics;
 
 /***/ },
-/* 395 */
+/* 396 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -44248,7 +44267,7 @@
 	module.exports = RadioClinics;
 
 /***/ },
-/* 396 */
+/* 397 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -44545,7 +44564,7 @@
 	module.exports = PageList;
 
 /***/ },
-/* 397 */
+/* 398 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -44566,25 +44585,25 @@
 
 	var _searchfield2 = _interopRequireDefault(_searchfield);
 
-	var _doctor = __webpack_require__(384);
+	var _doctor = __webpack_require__(385);
 
 	var _doctor2 = _interopRequireDefault(_doctor);
 
-	var _rightbarspeclist = __webpack_require__(387);
+	var _rightbarspeclist = __webpack_require__(388);
 
 	var _rightbarspeclist2 = _interopRequireDefault(_rightbarspeclist);
 
 	var _mapstatetoprops = __webpack_require__(232);
 
-	var _summarymedicos = __webpack_require__(398);
+	var _summarymedicos = __webpack_require__(399);
 
 	var _summarymedicos2 = _interopRequireDefault(_summarymedicos);
 
-	var _doctorslist = __webpack_require__(400);
+	var _doctorslist = __webpack_require__(401);
 
 	var _doctorslist2 = _interopRequireDefault(_doctorslist);
 
-	var _pages = __webpack_require__(396);
+	var _pages = __webpack_require__(397);
 
 	var _pages2 = _interopRequireDefault(_pages);
 
@@ -44659,7 +44678,7 @@
 	module.exports = Doctors;
 
 /***/ },
-/* 398 */
+/* 399 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -44668,7 +44687,7 @@
 
 	var _utils = __webpack_require__(173);
 
-	var _checkdoctors = __webpack_require__(399);
+	var _checkdoctors = __webpack_require__(400);
 
 	var _checkdoctors2 = _interopRequireDefault(_checkdoctors);
 
@@ -44802,7 +44821,7 @@
 	module.exports = SummaryMedicos;
 
 /***/ },
-/* 399 */
+/* 400 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -44897,12 +44916,12 @@
 	module.exports = ChecksDoctors;
 
 /***/ },
-/* 400 */
+/* 401 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
 
-	var _doctor = __webpack_require__(384);
+	var _doctor = __webpack_require__(385);
 
 	var _doctor2 = _interopRequireDefault(_doctor);
 
@@ -44929,7 +44948,7 @@
 	module.exports = DoctorsList;
 
 /***/ },
-/* 401 */
+/* 402 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -44950,19 +44969,19 @@
 
 	var _searchfield2 = _interopRequireDefault(_searchfield);
 
-	var _doctor = __webpack_require__(384);
+	var _doctor = __webpack_require__(385);
 
 	var _doctor2 = _interopRequireDefault(_doctor);
 
-	var _similarsdocs = __webpack_require__(391);
+	var _similarsdocs = __webpack_require__(392);
 
 	var _similarsdocs2 = _interopRequireDefault(_similarsdocs);
 
-	var _rightbarspeclist = __webpack_require__(387);
+	var _rightbarspeclist = __webpack_require__(388);
 
 	var _rightbarspeclist2 = _interopRequireDefault(_rightbarspeclist);
 
-	var _reviews = __webpack_require__(388);
+	var _reviews = __webpack_require__(389);
 
 	var _reviews2 = _interopRequireDefault(_reviews);
 
@@ -44974,11 +44993,11 @@
 
 	var _footer2 = _interopRequireDefault(_footer);
 
-	var _pages = __webpack_require__(396);
+	var _pages = __webpack_require__(397);
 
 	var _pages2 = _interopRequireDefault(_pages);
 
-	var _promos = __webpack_require__(389);
+	var _promos = __webpack_require__(390);
 
 	var _promos2 = _interopRequireDefault(_promos);
 
@@ -45065,7 +45084,7 @@
 	module.exports = Promos;
 
 /***/ },
-/* 402 */
+/* 403 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -45820,7 +45839,7 @@
 	module.exports = Register;
 
 /***/ },
-/* 403 */
+/* 404 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -45888,7 +45907,7 @@
 	module.exports = RegistrationSuccessful;
 
 /***/ },
-/* 404 */
+/* 405 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -45957,7 +45976,7 @@
 	module.exports = SchedulingSuccessful;
 
 /***/ },
-/* 405 */
+/* 406 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {'use strict';

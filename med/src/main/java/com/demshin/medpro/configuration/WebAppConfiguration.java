@@ -16,6 +16,10 @@ import org.thymeleaf.spring4.SpringTemplateEngine;
 import org.thymeleaf.spring4.templateresolver.SpringResourceTemplateResolver;
 import org.thymeleaf.spring4.view.ThymeleafViewResolver;
 
+import com.amazonaws.auth.AWSCredentials;
+import com.amazonaws.auth.BasicAWSCredentials;
+import com.amazonaws.services.s3.AmazonS3;
+import com.amazonaws.services.s3.AmazonS3Client;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.hibernate4.Hibernate4Module;
 
@@ -25,7 +29,17 @@ import com.fasterxml.jackson.datatype.hibernate4.Hibernate4Module;
 public class WebAppConfiguration extends WebMvcConfigurerAdapter
 {
 
+	@Bean
+	public AWSCredentials credential() {
+		String awsId = System.getProperty("AWS_ACCESS_KEY_ID");
+		String awsKey = System.getProperty("AWS_SECRET_KEY");
+		return new BasicAWSCredentials(awsId, awsKey);
+	}
 
+	@Bean
+	public AmazonS3 s3client() {
+		return new AmazonS3Client(credential());
+	}
 
 	@Bean
 	public MappingJackson2HttpMessageConverter jacksonMessageConverter() {

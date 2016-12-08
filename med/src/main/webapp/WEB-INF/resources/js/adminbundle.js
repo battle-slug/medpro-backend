@@ -50,17 +50,17 @@
 
 	var _myDoctorsPage2 = _interopRequireDefault(_myDoctorsPage);
 
-	var _myInfo = __webpack_require__(358);
+	var _myInfo = __webpack_require__(360);
 
 	var _myInfo2 = _interopRequireDefault(_myInfo);
 
-	var _myAppointmentsPage = __webpack_require__(360);
+	var _myAppointmentsPage = __webpack_require__(362);
 
 	var _myAppointmentsPage2 = _interopRequireDefault(_myAppointmentsPage);
 
-	var _dispatchers = __webpack_require__(366);
+	var _dispatchers = __webpack_require__(368);
 
-	var _reducers = __webpack_require__(367);
+	var _reducers = __webpack_require__(369);
 
 	var _constants = __webpack_require__(4);
 
@@ -74,14 +74,14 @@
 	var ReactDOM = __webpack_require__(163);
 	var Router = __webpack_require__(169).Router;
 	var Route = __webpack_require__(169).Route;
-	var Provider = __webpack_require__(340).Provider;
-	var createBrowserHistory = __webpack_require__(368);
+	var Provider = __webpack_require__(342).Provider;
+	var createBrowserHistory = __webpack_require__(370);
 	//import { createHashHistory } from 'history';
 	var moment = __webpack_require__(220);
 	__webpack_require__(295);
-	__webpack_require__(369);
+	__webpack_require__(371);
 
-	var createStore = __webpack_require__(347).createStore;
+	var createStore = __webpack_require__(349).createStore;
 
 	window.onload = init;
 
@@ -152,7 +152,7 @@
 	    }, wrongFieldsInEditDoctor: {},
 	    myDoctors: { "maxPage": 12, currentPage: 4, queryParams: {}, "resultSet": [{
 	            vacations: [], "doctor_id": 2, "firstName": "2", "lastName": "Pereira",
-	            "startedWorking": 1962, "image": "test", "rating": 0, "services": "adfaf",
+	            "startedWorking": 1962, "image": "photo1", "rating": 0, "services": "adfaf",
 	            "courses": "al;kdfja;lkdfj", "reviewsNumber": 0,
 	            "description": "t is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is",
 	            "education": "adfadf", "kids": false, "home": false, "price": 100, "doctorprofile_id": 3,
@@ -164,7 +164,7 @@
 	            }], "state": "ACTIVE", "regions": null
 	        }, {
 	            vacations: [], "doctor_id": 3, "firstName": "3", "lastName": "Pereira",
-	            "startedWorking": 1962, "image": "test", "rating": 0, "services": "adfadfa",
+	            "startedWorking": 1962, "image": "photo1", "rating": 0, "services": "adfadfa",
 	            "courses": "al;kdfja;lkdfj", "reviewsNumber": 0,
 	            "description": "t is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is",
 	            "education": "sfgsfg", "kids": false, "home": true, "price": 132, "doctorprofile_id": 1,
@@ -176,7 +176,7 @@
 	            }], "state": "ACTIVE", "regions": null
 	        }, {
 	            vacations: [], "doctor_id": 1, "firstName": "1", "lastName": "Pereira",
-	            "startedWorking": 1962, "image": "test", "rating": 0, "services": "adfafd",
+	            "startedWorking": 1962, "image": "photo1", "rating": 0, "services": "adfafd",
 	            "courses": "al;kdfja;lkdfj", "reviewsNumber": 0,
 	            "description": "t is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is",
 	            "education": "adfaf", "kids": false, "home": false, "price": 100, "doctorprofile_id": 4,
@@ -207,7 +207,7 @@
 
 	    userInfo: { email: "" }, clinicInfo: {
 	        "clinic_id": null, "commercial_name": "",
-	        "address": "Braga,Avenida General Norton de Matos, 13-2º", "gps_coord": "", "image": null,
+	        "address": "Braga,Avenida General Norton de Matos, 13-2º", "gps_coord": "", "image": "clinic1",
 	        "rating": 0, "reviewsNumber": 0, "map": null, "network": true, "description": "",
 	        "schedule": "", "official_name": null, "nif": null, "cae": null, "postcode": null,
 	        "phone": null, "fax": null, "telemovel": null, "email": null, "web": null, "created": null,
@@ -406,19 +406,23 @@
 
 	var _myDoctorContainer2 = _interopRequireDefault(_myDoctorContainer);
 
-	var _myDoctorsList = __webpack_require__(336);
+	var _myDoctorsList = __webpack_require__(337);
 
 	var _myDoctorsList2 = _interopRequireDefault(_myDoctorsList);
 
-	var _myDoctorAddNew = __webpack_require__(337);
+	var _myDoctorAddNew = __webpack_require__(338);
 
 	var _myDoctorAddNew2 = _interopRequireDefault(_myDoctorAddNew);
 
-	var _PageList = __webpack_require__(338);
+	var _PageList = __webpack_require__(339);
 
 	var _PageList2 = _interopRequireDefault(_PageList);
 
-	var _mapstatetoprops = __webpack_require__(339);
+	var _mapstatetoprops = __webpack_require__(340);
+
+	var _Footer = __webpack_require__(341);
+
+	var _Footer2 = _interopRequireDefault(_Footer);
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
@@ -427,7 +431,7 @@
 	var Router = __webpack_require__(169).Router;
 	var Route = __webpack_require__(169).Route;
 	var Link = __webpack_require__(169).Link;
-	var connect = __webpack_require__(340).connect;
+	var connect = __webpack_require__(342).connect;
 
 	var MyDoctorsContainer = React.createClass({
 	    displayName: 'MyDoctorsContainer',
@@ -442,13 +446,13 @@
 	                { className: 'main' },
 	                React.createElement(
 	                    'section',
-	                    { className: 'main-header' },
-	                    React.createElement('a', { href: '#', className: 'logo-admin' }),
+	                    { className: 'main__header' },
+	                    React.createElement('a', { href: '#', className: 'logo' }),
 	                    React.createElement(_searchDoctorLine2.default, this.props)
 	                ),
 	                React.createElement(
 	                    'section',
-	                    { className: 'main-content' },
+	                    { className: 'main__content' },
 	                    React.createElement(_myDoctorAddNew2.default, this.props),
 	                    React.createElement(_myDoctorsList2.default, this.props),
 	                    React.createElement(_PageList2.default, { maxPage: this.props.myDoctors.maxPage,
@@ -456,7 +460,8 @@
 	                        queryParams: this.props.myDoctors.queryParams,
 	                        pathname: '/clinic_administration/doctors' })
 	                )
-	            )
+	            ),
+	            React.createElement(_Footer2.default, null)
 	        );
 	    }
 	});
@@ -26530,6 +26535,7 @@
 	exports.getAsyncSearchResults = getAsyncSearchResults;
 	exports.findNameById = findNameById;
 	exports.fetch = fetch;
+	exports.getBase64Image = getBase64Image;
 
 	var _actions = __webpack_require__(3);
 
@@ -26650,6 +26656,14 @@
 	    } else if (location.pathname.indexOf("doctors") > -1) {
 	        loadDataFromServer(url, store.dispatch, _actions.setMyDocsCreator);
 	    }
+	}
+
+	function getBase64Image(imgElem, callback) {
+	    var reader = new FileReader();
+	    reader.addEventListener("load", function () {
+	        callback(reader.result);
+	    }, false);
+	    reader.readAsDataURL(imgElem);
 	}
 
 /***/ },
@@ -40731,22 +40745,22 @@
 
 	    render: function render() {
 	        return React.createElement(
-	            'article',
+	            'li',
 	            { className: 'doctor' },
 	            React.createElement(
 	                'div',
 	                { className: 'doctor__image' },
-	                React.createElement('img', { src: '/resources/pics/' + this.props.data.image + '.png',
+	                React.createElement('img', { src: '/images/person/' + this.props.data.image + '.png',
 	                    alt: 'Doctor\'s name',
-	                    title: 'Doctor\'s name', width: '90',
-	                    height: '90' })
+	                    title: 'Doctor\'s name', width: '115',
+	                    height: '115' })
 	            ),
 	            React.createElement(
 	                'div',
-	                { className: 'doctor-block' },
+	                { className: 'doctor__block' },
 	                React.createElement(
 	                    'div',
-	                    { className: 'doctor-title' },
+	                    { className: 'doctor__title' },
 	                    React.createElement(
 	                        'h2',
 	                        { className: 'doctor__name' },
@@ -40763,7 +40777,7 @@
 	                        { className: 'rating' },
 	                        React.createElement(
 	                            'div',
-	                            { className: 'rating-block' },
+	                            { className: 'rating__block' },
 	                            React.createElement(
 	                                'span',
 	                                { className: 'rating__name' },
@@ -40782,7 +40796,7 @@
 	                        ),
 	                        React.createElement(
 	                            'div',
-	                            { className: 'rating-block' },
+	                            { className: 'rating__block' },
 	                            React.createElement(
 	                                'span',
 	                                { className: 'rating__name' },
@@ -40810,18 +40824,30 @@
 	                ),
 	                React.createElement(
 	                    'div',
-	                    { className: 'doctor__experience' },
-	                    'esperiência ',
-	                    new Date().getFullYear() - this.props.data.startedWorking,
-	                    ' anos'
-	                ),
-	                React.createElement(
-	                    'div',
-	                    { className: 'doctor__price' },
-	                    'Preço:',
+	                    { className: 'doctor__additional doctor__additional--experience' },
 	                    React.createElement(
 	                        'span',
 	                        null,
+	                        'Esperiência'
+	                    ),
+	                    React.createElement(
+	                        'span',
+	                        { className: 'doctor__additional-value' },
+	                        new Date().getFullYear() - this.props.data.startedWorking,
+	                        ' anos'
+	                    )
+	                ),
+	                React.createElement(
+	                    'div',
+	                    { className: 'doctor__additional' },
+	                    React.createElement(
+	                        'span',
+	                        null,
+	                        'Preço'
+	                    ),
+	                    React.createElement(
+	                        'span',
+	                        { className: 'doctor__additional-value' },
 	                        this.props.data.price.toFixed(2),
 	                        ' €'
 	                    )
@@ -40976,29 +41002,25 @@
 	                wrongFieldsInNewDoctor: this.props.wrongFieldsInNewDoctor },
 	            React.createElement(
 	                'div',
-	                { className: 'doctor-form__item doctor-form__name' },
+	                { className: 'form__item form__item--name' },
 	                React.createElement(
 	                    'label',
 	                    null,
+	                    'Nome do médico'
+	                ),
+	                React.createElement(
+	                    'span',
+	                    { className: 'form__value' },
 	                    this.props.data.firstName,
 	                    ' ',
 	                    this.props.data.lastName
-	                ),
-	                React.createElement(
-	                    'a',
-	                    { className: 'edit',
-	                        onClick: _utils.showMessage.bind(null, 'confirm', 'Eliminar medico?', 'Are you sure?') },
-	                    React.createElement('i', {
-	                        className: 'fa fa-trash',
-	                        'aria-hidden': 'true' }),
-	                    'Tirar médico'
 	                ),
 	                React.createElement(
 	                    'div',
 	                    { className: 'rating' },
 	                    React.createElement(
 	                        'div',
-	                        { className: 'rating-block' },
+	                        { className: 'rating__block' },
 	                        React.createElement(
 	                            'span',
 	                            { className: 'rating__name' },
@@ -41017,7 +41039,7 @@
 	                    ),
 	                    React.createElement(
 	                        'div',
-	                        { className: 'rating-block' },
+	                        { className: 'rating__block' },
 	                        React.createElement(
 	                            'span',
 	                            { className: 'rating__name' },
@@ -41044,11 +41066,13 @@
 
 	'use strict';
 
-	var _schedule = __webpack_require__(326);
+	var _env_variables = __webpack_require__(326);
+
+	var _schedule = __webpack_require__(327);
 
 	var _schedule2 = _interopRequireDefault(_schedule);
 
-	var _vacationsComponent = __webpack_require__(328);
+	var _vacationsComponent = __webpack_require__(329);
 
 	var _vacationsComponent2 = _interopRequireDefault(_vacationsComponent);
 
@@ -41192,21 +41216,20 @@
 	    },
 
 	    onFileChange: function onFileChange(e) {
-	        e.target.files[0].size > 200000 ? this.setState({
-	            logoName: "Sorry, file size should not exceed 200 kb"
-	        }) : this.setState({
-	            logoName: e.target.files[0].name, logoFile: e.target.files[0]
-	        });
+	        if (e.target.files[0].size > 200000) {
+	            this.setState({
+	                logoName: "Sorry, file size should not exceed 200 kb"
+	            });
+	        } else {
+	            this.setState({
+	                logoName: e.target.files[0].name
+	            });
+	            (0, _utils.getBase64Image)(e.target.files[0], this.setStateCallback);
+	        }
 	    },
 
-	    getBase64Image: function getBase64Image(imgElem) {
-	        var canvas = document.createElement("canvas");
-	        canvas.width = imgElem.clientWidth;
-	        canvas.height = imgElem.clientHeight;
-	        var ctx = canvas.getContext("2d");
-	        ctx.drawImage(imgElem, 0, 0);
-	        var dataURL = canvas.toDataURL("image/png");
-	        return dataURL.replace(/^data:image\/(png|jpg);base64,/, "");
+	    setStateCallback: function setStateCallback(object) {
+	        this.setState({ imageBase64: object });
 	    },
 
 	    addFieldToNewDoctor: function addFieldToNewDoctor(fieldName, event) {
@@ -41244,28 +41267,16 @@
 	            if (value == undefined || value.length === 0) {
 
 	                tempFieldsState[fieldName + 'Wrong'] = true;
-	                //this.setState({
-	                //    [fieldName + 'Wrong']: true
-	                //})
 	            } else {
-	                    tempFieldsState[fieldName + 'Wrong'] = false;
-	                    //this.setState({
-	                    //    [fieldName + 'Wrong']: false
-	                    //})
-	                }
-	        } else if (fieldName === 'price') {
-	                if (!/^(\d{1,3})?(,?\d{3})*(\.\d{2})?$/.test(value) || value.toString().length === 0) {
-	                    tempFieldsState[fieldName + 'Wrong'] = true;
-	                    //this.setState({
-	                    //    [fieldName + 'Wrong']: true
-	                    //})
-	                } else {
-	                        tempFieldsState[fieldName + 'Wrong'] = false;
-	                        //this.setState({
-	                        //    [fieldName + 'Wrong']: false
-	                        //})
-	                    }
+	                tempFieldsState[fieldName + 'Wrong'] = false;
 	            }
+	        } else if (fieldName === 'price') {
+	            if (!/^(\d{1,3})?(,?\d{3})*(\.\d{2})?$/.test(value) || value.toString().length === 0) {
+	                tempFieldsState[fieldName + 'Wrong'] = true;
+	            } else {
+	                tempFieldsState[fieldName + 'Wrong'] = false;
+	            }
+	        }
 	        if (this.props.data.doctorprofile_id == undefined) {
 	            this.props.dispatch((0, _actions.setWrongFieldsInNewDoctor)(tempFieldsState));
 	        } else {
@@ -41372,35 +41383,53 @@
 	    render: function render() {
 	        return React.createElement(
 	            'form',
-	            { className: 'doctor-form' },
+	            { className: 'form form--doctors-page' },
+	            React.createElement(
+	                'a',
+	                { className: 'cancel' },
+	                React.createElement('i', { className: 'fa fa-close', 'aria-hidden': 'true' }),
+	                React.createElement(
+	                    'span',
+	                    { onClick: this.props.handleShowClick },
+	                    this.props.hideFormSign
+	                )
+	            ),
 	            React.createElement(
 	                'fieldset',
 	                null,
 	                React.createElement(
-	                    'a',
-	                    { className: 'cancel' },
-	                    React.createElement('i', { className: 'fa fa-pencil', 'aria-hidden': 'true' }),
+	                    'legend',
+	                    { className: 'form__header' },
 	                    React.createElement(
 	                        'span',
-	                        { onClick: this.props.handleShowClick },
-	                        this.props.hideFormSign
+	                        null,
+	                        'Doctor information'
+	                    ),
+	                    React.createElement(
+	                        'a',
+	                        { className: 'edit edit--cancel',
+	                            onClick: _utils.showMessage.bind(null, 'confirm', 'Eliminar medico?', 'Are you sure?') },
+	                        React.createElement('i', {
+	                            className: 'fa fa-trash',
+	                            'aria-hidden': 'true' }),
+	                        'Tirar médico'
 	                    )
-	                ),
-	                React.createElement(
-	                    'legend',
-	                    { className: 'doctor-form__title header-form' },
-	                    'Doctor information'
 	                ),
 	                this.props.children,
 	                React.createElement(
 	                    'div',
-	                    { className: 'doctor-form__item doctor-form__image' },
+	                    { className: 'form__item form__item--image' },
 	                    React.createElement(
 	                        'label',
 	                        null,
 	                        'Imagem'
 	                    ),
-	                    React.createElement('img', { src: '/resources/pics/' + this.props.data.image + '.png', alt: 'Imagem',
+	                    React.createElement(
+	                        'span',
+	                        { className: 'no-image' },
+	                        React.createElement('i', { className: 'fa fa-camera', 'aria-hidden': 'true' })
+	                    ),
+	                    React.createElement('img', { className: 'invisible', src: _env_variables.PIC_PATH + this.props.data.image, alt: 'Imagem',
 	                        width: '70',
 	                        height: '70' }),
 	                    React.createElement(
@@ -41419,10 +41448,10 @@
 	                ),
 	                React.createElement(
 	                    'div',
-	                    { className: 'doctor-form-options' },
+	                    { className: 'form__options' },
 	                    React.createElement(
 	                        'div',
-	                        { className: 'doctor-form__item doctor-form-options__item' },
+	                        { className: 'form__item' },
 	                        React.createElement('input', { type: 'checkbox', id: "check1" + this.props.data.doctorprofile_id,
 	                            name: 'doctor-form-checkbox',
 	                            checked: this.props.data.home,
@@ -41435,7 +41464,7 @@
 	                    ),
 	                    React.createElement(
 	                        'div',
-	                        { className: 'doctor-form__item doctor-form-options__item' },
+	                        { className: 'form__item' },
 	                        React.createElement('input', { type: 'checkbox', id: "check22" + this.props.data.doctorprofile_id,
 	                            name: 'doctor-form-checkbox',
 	                            checked: this.props.data.kids,
@@ -41448,7 +41477,7 @@
 	                    ),
 	                    React.createElement(
 	                        'div',
-	                        { className: 'doctor-form__item doctor-form-options__item' },
+	                        { className: 'form__item' },
 	                        React.createElement('input', { type: 'checkbox', id: "check3" + this.props.data.doctorprofile_id,
 	                            name: 'doctor-form-checkbox',
 	                            checked: this.props.data.stateName === 'ACTIVE',
@@ -41463,7 +41492,7 @@
 	                React.createElement(
 	                    'div',
 	                    {
-	                        className: this.props.data.specialities === undefined || this.props.data.specialities === null || this.props.data.specialities.length == 0 ? "doctor-form__item invalid-input" : "doctor-form__item" },
+	                        className: this.props.data.specialities === undefined || this.props.data.specialities === null || this.props.data.specialities.length == 0 ? "form__item invalid-input" : "form__item" },
 	                    React.createElement(
 	                        'label',
 	                        null,
@@ -41482,7 +41511,7 @@
 	                React.createElement(
 	                    'div',
 	                    {
-	                        className: this.props.data.description.length == 0 ? "doctor-form__item invalid-input" : "doctor-form__item" },
+	                        className: this.props.data.description.length == 0 ? "form__item invalid-input" : "form__item" },
 	                    React.createElement(
 	                        'label',
 	                        { htmlFor: '3' },
@@ -41495,7 +41524,7 @@
 	                React.createElement(
 	                    'div',
 	                    {
-	                        className: this.props.data.startedWorking.toString().length == 0 ? "doctor-form__item invalid-input" : "doctor-form__item" },
+	                        className: this.props.data.startedWorking.toString().length == 0 ? "form__item invalid-input" : "form__item" },
 	                    React.createElement(
 	                        'label',
 	                        null,
@@ -41508,7 +41537,7 @@
 	                React.createElement(
 	                    'div',
 	                    {
-	                        className: this.props.data.services.length == 0 ? "doctor-form__item invalid-input" : "doctor-form__item" },
+	                        className: this.props.data.services.length == 0 ? "form__item invalid-input" : "form__item" },
 	                    React.createElement(
 	                        'label',
 	                        null,
@@ -41521,7 +41550,7 @@
 	                React.createElement(
 	                    'div',
 	                    {
-	                        className: this.props.data.education.length == 0 ? "doctor-form__item invalid-input" : "doctor-form__item" },
+	                        className: this.props.data.education.length == 0 ? "form__item invalid-input" : "form__item" },
 	                    React.createElement(
 	                        'label',
 	                        null,
@@ -41533,7 +41562,7 @@
 	                ),
 	                React.createElement(
 	                    'div',
-	                    { className: 'doctor-form__item' },
+	                    { className: 'form__item' },
 	                    React.createElement(
 	                        'label',
 	                        null,
@@ -41546,7 +41575,7 @@
 	                React.createElement(
 	                    'div',
 	                    {
-	                        className: !/^(\d{1,3})?(,?\d{3})*(\.\d{2})?$/.test(this.props.data.price) || this.props.data.price.length == 0 ? "doctor-form__item invalid-input" : "doctor-form__item" },
+	                        className: !/^(\d{1,3})?(,?\d{3})*(\.\d{2})?$/.test(this.props.data.price) || this.props.data.price.length == 0 ? "form__item invalid-input" : "form__item" },
 	                    React.createElement(
 	                        'label',
 	                        null,
@@ -41585,13 +41614,24 @@
 
 /***/ },
 /* 326 */
+/***/ function(module, exports) {
+
+	'use strict';
+
+	Object.defineProperty(exports, "__esModule", {
+	  value: true
+	});
+	var PIC_PATH = exports.PIC_PATH = 'https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/pics/';
+
+/***/ },
+/* 327 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
 
 	var _extends = Object.assign || function (target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i]; for (var key in source) { if (Object.prototype.hasOwnProperty.call(source, key)) { target[key] = source[key]; } } } return target; };
 
-	var _calendar = __webpack_require__(327);
+	var _calendar = __webpack_require__(328);
 
 	var _calendar2 = _interopRequireDefault(_calendar);
 
@@ -42341,7 +42381,7 @@
 	module.exports = Horario;
 
 /***/ },
-/* 327 */
+/* 328 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -42624,7 +42664,7 @@
 	module.exports = Calendar;
 
 /***/ },
-/* 328 */
+/* 329 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -42637,7 +42677,7 @@
 	var Select = __webpack_require__(162);
 	var moment = __webpack_require__(220);
 	__webpack_require__(295);
-	var Datetime = __webpack_require__(329);
+	var Datetime = __webpack_require__(330);
 
 	var AddedVacation = React.createClass({
 	    displayName: 'AddedVacation',
@@ -42954,24 +42994,24 @@
 	module.exports = VacationsComponent;
 
 /***/ },
-/* 329 */
+/* 330 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
 
-	var assign = __webpack_require__(330),
+	var assign = __webpack_require__(331),
 		React = __webpack_require__(5),
-		DaysView = __webpack_require__(331),
-		MonthsView = __webpack_require__(332),
-		YearsView = __webpack_require__(333),
-		TimeView = __webpack_require__(334),
+		DaysView = __webpack_require__(332),
+		MonthsView = __webpack_require__(333),
+		YearsView = __webpack_require__(334),
+		TimeView = __webpack_require__(335),
 		moment = __webpack_require__(220)
 	;
 
 	var TYPES = React.PropTypes;
 	var Datetime = React.createClass({
 		mixins: [
-			__webpack_require__(335)
+			__webpack_require__(336)
 		],
 		viewComponents: {
 			days: DaysView,
@@ -43351,7 +43391,7 @@
 
 
 /***/ },
-/* 330 */
+/* 331 */
 /***/ function(module, exports) {
 
 	'use strict';
@@ -43396,7 +43436,7 @@
 
 
 /***/ },
-/* 331 */
+/* 332 */
 /***/ function(module, exports, __webpack_require__) {
 
 	var React = __webpack_require__(5),
@@ -43536,7 +43576,7 @@
 
 
 /***/ },
-/* 332 */
+/* 333 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -43607,7 +43647,7 @@
 
 
 /***/ },
-/* 333 */
+/* 334 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -43680,7 +43720,7 @@
 
 
 /***/ },
-/* 334 */
+/* 335 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -43855,7 +43895,7 @@
 
 
 /***/ },
-/* 335 */
+/* 336 */
 /***/ function(module, exports, __webpack_require__) {
 
 	// This is extracted from https://github.com/Pomax/react-onclickoutside
@@ -43962,7 +44002,7 @@
 
 
 /***/ },
-/* 336 */
+/* 337 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -43996,7 +44036,7 @@
 	            });
 	        }
 	        return React.createElement(
-	            'div',
+	            'ul',
 	            null,
 	            doctorNodes
 	        );
@@ -44006,7 +44046,7 @@
 	module.exports = MyDoctorsList;
 
 /***/ },
-/* 337 */
+/* 338 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -44115,30 +44155,18 @@
 	            if (value == undefined || value.length === 0) {
 	                console.log(fieldName, true);
 	                tempFieldsState[fieldName + 'Wrong'] = true;
-	                //this.setState({
-	                //    [fieldName + 'Wrong']: true
-	                //})
 	            } else {
-	                    console.log(fieldName, false);
-	                    tempFieldsState[fieldName + 'Wrong'] = false;
-	                    //this.setState({
-	                    //    [fieldName + 'Wrong']: false
-	                    //})
-	                }
-	        } else if (fieldName === 'price') {
-	                var pattern = /^\d+(.\d{1,2})?$/;
-	                if (!/^(\d{1,3})?(,?\d{3})*(\.\d{2})?$/.test(value) || value.toString().length === 0) {
-	                    tempFieldsState[fieldName + 'Wrong'] = true;
-	                    //this.setState({
-	                    //    [fieldName + 'Wrong']: true
-	                    //})
-	                } else {
-	                        tempFieldsState[fieldName + 'Wrong'] = false;
-	                        //this.setState({
-	                        //    [fieldName + 'Wrong']: false
-	                        //})
-	                    }
+	                console.log(fieldName, false);
+	                tempFieldsState[fieldName + 'Wrong'] = false;
 	            }
+	        } else if (fieldName === 'price') {
+	            var pattern = /^\d+(.\d{1,2})?$/;
+	            if (!/^(\d{1,3})?(,?\d{3})*(\.\d{2})?$/.test(value) || value.toString().length === 0) {
+	                tempFieldsState[fieldName + 'Wrong'] = true;
+	            } else {
+	                tempFieldsState[fieldName + 'Wrong'] = false;
+	            }
+	        }
 	        if (this.props.newDoctor.doctorprofile_id == undefined) {
 	            this.props.dispatch((0, _actions.setWrongFieldsInNewDoctor)(tempFieldsState));
 	        } else {
@@ -44212,11 +44240,6 @@
 	            color: 'red'
 	        };
 
-	        var redBorder = {
-	            color: 'red',
-	            border: '1px solid red'
-
-	        };
 	        var isEditModule = false;
 	        return this.props.addDoctor ? React.createElement(
 	            _MyDoctorEditSharedComponent2.default,
@@ -44232,7 +44255,7 @@
 	                optionsDoctors: this.props.optionsDoctors }),
 	            React.createElement(
 	                'div',
-	                { className: 'doctor-form__item' },
+	                { className: 'form__item' },
 	                React.createElement(
 	                    'label',
 	                    null,
@@ -44251,7 +44274,7 @@
 	            ),
 	            React.createElement(
 	                'div',
-	                { className: 'doctor-form__item' },
+	                { className: 'form__item' },
 	                React.createElement(
 	                    'label',
 	                    null,
@@ -44260,7 +44283,7 @@
 	            ),
 	            React.createElement(
 	                'div',
-	                { className: 'doctor-form__item' },
+	                { className: 'form__item' },
 	                React.createElement(
 	                    'label',
 	                    {
@@ -44273,7 +44296,7 @@
 	            ),
 	            React.createElement(
 	                'div',
-	                { className: 'doctor-form__item' },
+	                { className: 'form__item' },
 	                React.createElement(
 	                    'label',
 	                    {
@@ -44286,7 +44309,7 @@
 	            ),
 	            React.createElement(
 	                'div',
-	                { className: 'doctor-form__item' },
+	                { className: 'form__item' },
 	                React.createElement(
 	                    'label',
 	                    {
@@ -44304,7 +44327,7 @@
 	module.exports = MyDoctorAddNew;
 
 /***/ },
-/* 338 */
+/* 339 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -44420,7 +44443,7 @@
 	module.exports = PageList;
 
 /***/ },
-/* 339 */
+/* 340 */
 /***/ function(module, exports) {
 
 	"use strict";
@@ -44470,18 +44493,122 @@
 	};
 
 /***/ },
-/* 340 */
+/* 341 */
+/***/ function(module, exports, __webpack_require__) {
+
+	"use strict";
+
+	var React = __webpack_require__(5);
+
+	var Footer = React.createClass({
+		displayName: "Footer",
+
+		render: function render() {
+			return React.createElement(
+				"footer",
+				{ className: "page-footer" },
+				React.createElement("a", { href: "/", className: "logo" }),
+				React.createElement(
+					"ul",
+					{ className: "page-footer__block" },
+					React.createElement(
+						"li",
+						{ className: "page-footer__item" },
+						React.createElement(
+							"a",
+							{ className: "page-footer__link", href: "#" },
+							"Sobre nos"
+						)
+					),
+					React.createElement(
+						"li",
+						{ className: "page-footer__item" },
+						React.createElement(
+							"a",
+							{ className: "page-footer__link", href: "#" },
+							"FAQ"
+						)
+					),
+					React.createElement(
+						"li",
+						{ className: "page-footer__item" },
+						React.createElement(
+							"a",
+							{ className: "page-footer__link", href: "#" },
+							"Termos e condições"
+						)
+					),
+					React.createElement(
+						"li",
+						{ className: "page-footer__item" },
+						React.createElement(
+							"a",
+							{ className: "page-footer__link", href: "#" },
+							"Programma dos parceiros"
+						)
+					),
+					React.createElement(
+						"li",
+						{ className: "page-footer__item" },
+						React.createElement(
+							"a",
+							{ className: "page-footer__link", href: "#" },
+							"Contatos"
+						)
+					)
+				),
+				React.createElement(
+					"ul",
+					{ className: "page-footer__block" },
+					React.createElement(
+						"li",
+						{ className: "page-footer__item" },
+						React.createElement("a", { className: "page-footer__social page-footer__social--facebook", href: "#" })
+					),
+					React.createElement(
+						"li",
+						{ className: "page-footer__item" },
+						React.createElement("a", { className: "page-footer__social page-footer__social--twitter", href: "#" })
+					),
+					React.createElement(
+						"li",
+						{ className: "page-footer__item" },
+						React.createElement("a", { className: "page-footer__social page-footer__social--linkedin", href: "#" })
+					),
+					React.createElement(
+						"li",
+						{ className: "page-footer__item" },
+						React.createElement("a", { className: "page-footer__social page-footer__social--google", href: "#" })
+					)
+				),
+				React.createElement(
+					"div",
+					{ className: "page-footer__block" },
+					React.createElement(
+						"span",
+						{ className: "page-footer__copyright" },
+						"All rights reserved. Copyright © 2016 — MedPRO LDA."
+					)
+				)
+			);
+		}
+	});
+
+	module.exports = Footer;
+
+/***/ },
+/* 342 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
 
-	var Provider = __webpack_require__(341);
-	var connect = __webpack_require__(343);
+	var Provider = __webpack_require__(343);
+	var connect = __webpack_require__(345);
 
 	module.exports = { Provider: Provider, connect: connect };
 
 /***/ },
-/* 341 */
+/* 343 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -44498,7 +44625,7 @@
 	var PropTypes = _require.PropTypes;
 	var Children = _require.Children;
 
-	var storeShape = __webpack_require__(342);
+	var storeShape = __webpack_require__(344);
 
 	var didWarnAboutReceivingStore = false;
 	function warnAboutReceivingStore() {
@@ -44556,7 +44683,7 @@
 	module.exports = Provider;
 
 /***/ },
-/* 342 */
+/* 344 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -44574,7 +44701,7 @@
 	module.exports = storeShape;
 
 /***/ },
-/* 343 */
+/* 345 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {'use strict';
@@ -44592,12 +44719,12 @@
 	var Component = _require.Component;
 	var createElement = _require.createElement;
 
-	var storeShape = __webpack_require__(342);
-	var shallowEqual = __webpack_require__(344);
-	var isPlainObject = __webpack_require__(345);
-	var wrapActionCreators = __webpack_require__(346);
-	var hoistStatics = __webpack_require__(356);
-	var invariant = __webpack_require__(357);
+	var storeShape = __webpack_require__(344);
+	var shallowEqual = __webpack_require__(346);
+	var isPlainObject = __webpack_require__(347);
+	var wrapActionCreators = __webpack_require__(348);
+	var hoistStatics = __webpack_require__(358);
+	var invariant = __webpack_require__(359);
 
 	var defaultMapStateToProps = function defaultMapStateToProps(state) {
 	  return {};
@@ -44846,7 +44973,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(8)))
 
 /***/ },
-/* 344 */
+/* 346 */
 /***/ function(module, exports) {
 
 	"use strict";
@@ -44877,7 +45004,7 @@
 	module.exports = shallowEqual;
 
 /***/ },
-/* 345 */
+/* 347 */
 /***/ function(module, exports) {
 
 	'use strict';
@@ -44911,12 +45038,12 @@
 	module.exports = isPlainObject;
 
 /***/ },
-/* 346 */
+/* 348 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
 
-	var _redux = __webpack_require__(347);
+	var _redux = __webpack_require__(349);
 
 	function wrapActionCreators(actionCreators) {
 	  return function (dispatch) {
@@ -44927,7 +45054,7 @@
 	module.exports = wrapActionCreators;
 
 /***/ },
-/* 347 */
+/* 349 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -44936,23 +45063,23 @@
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { 'default': obj }; }
 
-	var _createStore = __webpack_require__(348);
+	var _createStore = __webpack_require__(350);
 
 	var _createStore2 = _interopRequireDefault(_createStore);
 
-	var _utilsCombineReducers = __webpack_require__(350);
+	var _utilsCombineReducers = __webpack_require__(352);
 
 	var _utilsCombineReducers2 = _interopRequireDefault(_utilsCombineReducers);
 
-	var _utilsBindActionCreators = __webpack_require__(353);
+	var _utilsBindActionCreators = __webpack_require__(355);
 
 	var _utilsBindActionCreators2 = _interopRequireDefault(_utilsBindActionCreators);
 
-	var _utilsApplyMiddleware = __webpack_require__(354);
+	var _utilsApplyMiddleware = __webpack_require__(356);
 
 	var _utilsApplyMiddleware2 = _interopRequireDefault(_utilsApplyMiddleware);
 
-	var _utilsCompose = __webpack_require__(355);
+	var _utilsCompose = __webpack_require__(357);
 
 	var _utilsCompose2 = _interopRequireDefault(_utilsCompose);
 
@@ -44963,7 +45090,7 @@
 	exports.compose = _utilsCompose2['default'];
 
 /***/ },
-/* 348 */
+/* 350 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -44973,7 +45100,7 @@
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { 'default': obj }; }
 
-	var _utilsIsPlainObject = __webpack_require__(349);
+	var _utilsIsPlainObject = __webpack_require__(351);
 
 	var _utilsIsPlainObject2 = _interopRequireDefault(_utilsIsPlainObject);
 
@@ -45131,7 +45258,7 @@
 	}
 
 /***/ },
-/* 349 */
+/* 351 */
 /***/ function(module, exports) {
 
 	'use strict';
@@ -45167,7 +45294,7 @@
 	module.exports = exports['default'];
 
 /***/ },
-/* 350 */
+/* 352 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {'use strict';
@@ -45177,17 +45304,17 @@
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { 'default': obj }; }
 
-	var _createStore = __webpack_require__(348);
+	var _createStore = __webpack_require__(350);
 
-	var _isPlainObject = __webpack_require__(349);
+	var _isPlainObject = __webpack_require__(351);
 
 	var _isPlainObject2 = _interopRequireDefault(_isPlainObject);
 
-	var _mapValues = __webpack_require__(351);
+	var _mapValues = __webpack_require__(353);
 
 	var _mapValues2 = _interopRequireDefault(_mapValues);
 
-	var _pick = __webpack_require__(352);
+	var _pick = __webpack_require__(354);
 
 	var _pick2 = _interopRequireDefault(_pick);
 
@@ -45304,7 +45431,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(8)))
 
 /***/ },
-/* 351 */
+/* 353 */
 /***/ function(module, exports) {
 
 	/**
@@ -45329,7 +45456,7 @@
 	module.exports = exports["default"];
 
 /***/ },
-/* 352 */
+/* 354 */
 /***/ function(module, exports) {
 
 	/**
@@ -45356,7 +45483,7 @@
 	module.exports = exports["default"];
 
 /***/ },
-/* 353 */
+/* 355 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -45366,7 +45493,7 @@
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { 'default': obj }; }
 
-	var _mapValues = __webpack_require__(351);
+	var _mapValues = __webpack_require__(353);
 
 	var _mapValues2 = _interopRequireDefault(_mapValues);
 
@@ -45415,7 +45542,7 @@
 	module.exports = exports['default'];
 
 /***/ },
-/* 354 */
+/* 356 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -45428,7 +45555,7 @@
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { 'default': obj }; }
 
-	var _compose = __webpack_require__(355);
+	var _compose = __webpack_require__(357);
 
 	var _compose2 = _interopRequireDefault(_compose);
 
@@ -45481,7 +45608,7 @@
 	module.exports = exports['default'];
 
 /***/ },
-/* 355 */
+/* 357 */
 /***/ function(module, exports) {
 
 	/**
@@ -45511,7 +45638,7 @@
 	module.exports = exports["default"];
 
 /***/ },
-/* 356 */
+/* 358 */
 /***/ function(module, exports) {
 
 	/**
@@ -45553,7 +45680,7 @@
 
 
 /***/ },
-/* 357 */
+/* 359 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -45611,7 +45738,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(8)))
 
 /***/ },
-/* 358 */
+/* 360 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -45622,11 +45749,15 @@
 
 	var _tabs2 = _interopRequireDefault(_tabs);
 
-	var _myInfoComponent = __webpack_require__(359);
+	var _myInfoComponent = __webpack_require__(361);
 
 	var _myInfoComponent2 = _interopRequireDefault(_myInfoComponent);
 
-	var _mapstatetoprops = __webpack_require__(339);
+	var _Footer = __webpack_require__(341);
+
+	var _Footer2 = _interopRequireDefault(_Footer);
+
+	var _mapstatetoprops = __webpack_require__(340);
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
@@ -45635,7 +45766,7 @@
 	var Router = __webpack_require__(169).Router;
 	var Route = __webpack_require__(169).Route;
 	var Link = __webpack_require__(169).Link;
-	var connect = __webpack_require__(340).connect;
+	var connect = __webpack_require__(342).connect;
 
 	var MyInfoContainer = React.createClass({
 	    displayName: 'MyInfoContainer',
@@ -45650,15 +45781,16 @@
 	                { className: 'main' },
 	                React.createElement(
 	                    'section',
-	                    { className: 'main-header' },
-	                    React.createElement('a', { href: '#', className: 'logo-admin' })
+	                    { className: 'main__header' },
+	                    React.createElement('a', { href: '#', className: 'logo' })
 	                ),
 	                React.createElement(
 	                    'section',
-	                    { className: 'main-content' },
+	                    { className: 'main__content' },
 	                    React.createElement(_myInfoComponent2.default, this.props)
 	                )
-	            )
+	            ),
+	            React.createElement(_Footer2.default, null)
 	        );
 	    }
 	});
@@ -45668,7 +45800,7 @@
 	module.exports = MyInfo;
 
 /***/ },
-/* 359 */
+/* 361 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -45839,165 +45971,167 @@
 
 	        return React.createElement(
 	            'section',
-	            null,
+	            { className: 'form form--info-page' },
 	            React.createElement(
 	                'section',
-	                { className: 'info-clinic info-clinic-general-block' },
+	                null,
 	                React.createElement(
 	                    'h2',
-	                    { className: 'info-clinic__title header-form' },
+	                    { className: 'form__header' },
 	                    'General information'
 	                ),
 	                React.createElement(
 	                    'div',
-	                    { className: 'info-clinic__item' },
+	                    { className: 'form__item' },
 	                    React.createElement(
 	                        'span',
-	                        { className: 'info-clinic__label' },
-	                        'Nome completo'
+	                        { className: 'form__label' },
+	                        'Nome'
 	                    ),
 	                    React.createElement(
 	                        'span',
-	                        { className: 'info-clinic__value' },
+	                        { className: 'form__value' },
 	                        this.props.ClinicInfo.commercial_name
 	                    )
 	                ),
 	                React.createElement(
 	                    'div',
-	                    { className: 'info-clinic__item' },
+	                    { className: 'form__item' },
 	                    React.createElement(
 	                        'span',
-	                        { className: 'info-clinic__label' },
-	                        'Morada'
+	                        { className: 'form__label' },
+	                        'Endereço'
 	                    ),
 	                    React.createElement(
 	                        'span',
-	                        { className: 'info-clinic__value' },
+	                        { className: 'form__value' },
 	                        this.props.ClinicInfo.address
 	                    )
 	                ),
 	                React.createElement(
 	                    'div',
-	                    { className: 'info-clinic-contacts' },
+	                    { className: 'form__item' },
 	                    React.createElement(
-	                        'div',
-	                        { className: 'info-clinic__item' },
-	                        React.createElement(
-	                            'span',
-	                            { className: 'info-clinic__label' },
-	                            'Email'
-	                        ),
-	                        React.createElement(
-	                            'span',
-	                            { className: 'info-clinic__value' },
-	                            this.props.ClinicInfo.email
-	                        )
+	                        'span',
+	                        { className: 'form__label' },
+	                        'NIF'
 	                    ),
 	                    React.createElement(
-	                        'div',
-	                        { className: 'info-clinic__item' },
-	                        React.createElement(
-	                            'span',
-	                            { className: 'info-clinic__label' },
-	                            'NIF'
-	                        ),
-	                        React.createElement(
-	                            'span',
-	                            { className: 'info-clinic__value' },
-	                            this.props.ClinicInfo.nif
-	                        )
-	                    ),
-	                    React.createElement(
-	                        'div',
-	                        { className: 'info-clinic__item' },
-	                        React.createElement(
-	                            'span',
-	                            { className: 'info-clinic__label' },
-	                            'Contacto telefónico'
-	                        ),
-	                        React.createElement(
-	                            'span',
-	                            { className: 'info-clinic__value' },
-	                            this.props.ClinicInfo.phone
-	                        )
+	                        'span',
+	                        { className: 'form__value' },
+	                        this.props.ClinicInfo.nif
 	                    )
 	                ),
 	                React.createElement(
 	                    'div',
-	                    { className: 'info-clinic__item info-clinic__image' },
+	                    { className: 'form__item' },
 	                    React.createElement(
 	                        'span',
-	                        { className: 'info-clinic__label' },
+	                        { className: 'form__label' },
+	                        'Telefone'
+	                    ),
+	                    React.createElement(
+	                        'span',
+	                        { className: 'form__value' },
+	                        this.props.ClinicInfo.phone
+	                    )
+	                ),
+	                React.createElement(
+	                    'div',
+	                    { className: 'form__item' },
+	                    React.createElement(
+	                        'span',
+	                        { className: 'form__label' },
+	                        'Email'
+	                    ),
+	                    React.createElement(
+	                        'span',
+	                        { className: 'form__value' },
+	                        this.props.ClinicInfo.email
+	                    )
+	                ),
+	                React.createElement(
+	                    'div',
+	                    { className: 'form__item form__item--image form__item--image-logo' },
+	                    React.createElement(
+	                        'span',
+	                        { className: 'form__label' },
 	                        'Logotipo'
 	                    ),
-	                    React.createElement('img', { src: '/resources/pics/' + this.props.ClinicInfo.image + '.png', alt: 'Imagem', width: '70',
+	                    React.createElement(
+	                        'span',
+	                        { className: 'no-image' },
+	                        React.createElement('i', { className: 'fa fa-camera', 'aria-hidden': 'true' })
+	                    ),
+	                    React.createElement('img', { className: 'invisible', src: '/images/clinic/' + this.props.ClinicInfo.image + '.png', alt: 'Imagem', width: '70',
 	                        height: '70' })
 	                ),
 	                React.createElement(
 	                    'div',
-	                    { className: 'info-clinic__item' },
+	                    { className: 'form__item' },
 	                    React.createElement(
 	                        'span',
-	                        { className: 'info-clinic__label' },
+	                        { className: 'form__label' },
 	                        'Informação'
 	                    ),
 	                    React.createElement(
 	                        'p',
-	                        { className: 'info-clinic__value info-clinic__value--info' },
+	                        { className: 'form__value form__value--info' },
 	                        this.props.ClinicInfo.description
 	                    )
 	                ),
 	                React.createElement(
 	                    'div',
-	                    { className: 'info-clinic__item' },
+	                    { className: 'form__item' },
 	                    React.createElement(
 	                        'span',
-	                        { className: 'info-clinic__label' },
+	                        { className: 'form__label' },
 	                        'Hórario'
 	                    ),
 	                    React.createElement(
 	                        'span',
-	                        { className: 'info-clinic__value' },
+	                        { className: 'form__value' },
 	                        this.props.ClinicInfo.schedule
 	                    )
 	                ),
-	                React.createElement('iframe', {
-	                    width: '100%',
-	                    height: '265',
-	                    frameBorder: '1', style: { border: '1px solid #2BB673', color: '#2BB673' },
-	                    src: "https://www.google.com/maps/embed/v1/place?key=AIzaSyDZfQSO6WYiBPXi2ouQ6cmzu7JY8P95hQM&q=" + encodeURIComponent(this.props.ClinicInfo.address),
-	                    allowFullScreen: true })
+	                React.createElement(
+	                    'div',
+	                    { className: 'map' },
+	                    React.createElement('iframe', {
+	                        src: "https://www.google.com/maps/embed/v1/place?key=AIzaSyDZfQSO6WYiBPXi2ouQ6cmzu7JY8P95hQM&q=" + encodeURIComponent(this.props.ClinicInfo.address),
+	                        allowFullScreen: true })
+	                )
 	            ),
 	            React.createElement(
 	                'section',
-	                { className: 'info-clinic-additional-block' },
+	                null,
 	                React.createElement(
 	                    'div',
-	                    { className: 'info-clinic__item' },
+	                    { className: 'form__item' },
 	                    React.createElement(
 	                        'span',
-	                        { className: 'info-clinic__label' },
+	                        { className: 'form__label' },
 	                        'Liste das especialidades'
 	                    ),
 	                    React.createElement(
 	                        'span',
 	                        {
-	                            className: 'info-clinic__value' },
+	                            className: 'form__value' },
 	                        this.renderArrayToString(this.props.ClinicInfo.specialities, "specName")
 	                    )
 	                ),
 	                React.createElement(
 	                    'div',
-	                    { className: 'info-clinic__item' },
+	                    { className: 'form__item' },
 	                    React.createElement(
 	                        'span',
-	                        { className: 'info-clinic__label' },
+	                        { className: 'form__label' },
 	                        'Liste das seguradores'
 	                    ),
 	                    React.createElement(
 	                        'span',
 	                        {
-	                            className: 'info-clinic__value' },
+	                            className: 'form__value' },
 	                        this.renderArrayToString(this.props.ClinicInfo.insuranceCompanies, "name")
 	                    )
 	                )
@@ -46369,7 +46503,7 @@
 	        };
 	        return React.createElement(
 	            'form',
-	            { className: 'modal-form' },
+	            { className: 'form form--modal' },
 	            React.createElement(
 	                'a',
 	                { className: 'cancel', onClick: this.props.handleEditClick },
@@ -46385,25 +46519,25 @@
 	                null,
 	                React.createElement(
 	                    'legend',
-	                    { className: 'modal-form__title header-form' },
+	                    { className: 'form__header' },
 	                    'General information'
 	                ),
 	                React.createElement(
 	                    'div',
-	                    { className: 'modal-form__item full-width' },
+	                    { className: 'form__item form__item--full-width' },
 	                    React.createElement(
 	                        'label',
 	                        { htmlFor: '1',
 	                            style: this.props.wrongFieldsInMyClinicInfo.commercial_nameWrong ? redText : {} },
-	                        'Escreve o nome'
+	                        'Nome'
 	                    ),
 	                    React.createElement('input', { style: this.props.wrongFieldsInMyClinicInfo.commercial_nameWrong ? redBorder : {},
-	                        type: 'text', id: '1', placeholder: 'Nome', value: this.props.ClinicInfo.commercial_name,
+	                        type: 'text', id: '1', placeholder: 'Escreve o nome', value: this.props.ClinicInfo.commercial_name,
 	                        onChange: this.addFieldToInfo.bind(this, 'commercial_name', 'ClinicInfo') })
 	                ),
 	                React.createElement(
 	                    'div',
-	                    { className: 'modal-form__item full-width' },
+	                    { className: 'form__item form__item--full-width' },
 	                    React.createElement(
 	                        'label',
 	                        { htmlFor: '2', style: this.props.wrongFieldsInMyClinicInfo.addressWrong ? redText : {} },
@@ -46416,20 +46550,7 @@
 	                ),
 	                React.createElement(
 	                    'div',
-	                    { className: 'modal-form__item' },
-	                    React.createElement(
-	                        'label',
-	                        { htmlFor: '3', style: this.props.wrongFieldsInMyClinicInfo.phoneWrong ? redText : {} },
-	                        'Telefone'
-	                    ),
-	                    React.createElement('input', { style: this.props.wrongFieldsInMyClinicInfo.phoneWrong ? redBorder : {}, type: 'text',
-	                        id: '3', placeholder: 'Escreve o telefone',
-	                        value: this.props.ClinicInfo.phone,
-	                        onChange: this.addFieldToInfo.bind(this, 'phone', 'ClinicInfo') })
-	                ),
-	                React.createElement(
-	                    'div',
-	                    { className: 'modal-form__item' },
+	                    { className: 'form__item' },
 	                    React.createElement(
 	                        'label',
 	                        { htmlFor: '4',
@@ -46442,20 +46563,111 @@
 	                ),
 	                React.createElement(
 	                    'div',
-	                    { className: 'modal-form__item' },
+	                    { className: 'form__item' },
+	                    React.createElement(
+	                        'label',
+	                        { htmlFor: '3', style: this.props.wrongFieldsInMyClinicInfo.phoneWrong ? redText : {} },
+	                        'Telefone'
+	                    ),
+	                    React.createElement('input', { style: this.props.wrongFieldsInMyClinicInfo.phoneWrong ? redBorder : {}, type: 'text',
+	                        id: '3', placeholder: 'Escreve o telefone',
+	                        value: this.props.ClinicInfo.phone,
+	                        onChange: this.addFieldToInfo.bind(this, 'phone', 'ClinicInfo') }),
+	                    React.createElement(
+	                        'a',
+	                        { className: 'add-new-line' },
+	                        'Adicionar'
+	                    )
+	                ),
+	                React.createElement(
+	                    'ul',
+	                    { className: 'form__list invisible' },
+	                    React.createElement(
+	                        'li',
+	                        { className: 'form__item' },
+	                        React.createElement('label', null),
+	                        React.createElement(
+	                            'span',
+	                            null,
+	                            'Email'
+	                        ),
+	                        React.createElement(
+	                            'a',
+	                            { href: '', className: 'add-new-line' },
+	                            React.createElement('i', { className: 'fa fa-trash', 'aria-hidden': 'true' })
+	                        )
+	                    ),
+	                    React.createElement(
+	                        'li',
+	                        { className: 'form__item' },
+	                        React.createElement('label', null),
+	                        React.createElement(
+	                            'span',
+	                            null,
+	                            'Email'
+	                        ),
+	                        React.createElement(
+	                            'a',
+	                            { href: '', className: 'add-new-line' },
+	                            React.createElement('i', { className: 'fa fa-trash', 'aria-hidden': 'true' })
+	                        )
+	                    )
+	                ),
+	                React.createElement(
+	                    'div',
+	                    { className: 'form__item' },
 	                    React.createElement(
 	                        'label',
 	                        { htmlFor: '5', style: this.props.wrongFieldsInMyClinicInfo.emailWrong ? redText : {} },
-	                        'Contacto email'
+	                        'Email'
 	                    ),
 	                    React.createElement('input', { style: this.props.wrongFieldsInMyClinicInfo.emailWrong ? redBorder : {}, type: 'text',
 	                        id: '5', placeholder: 'Escreve o email principal',
 	                        value: this.props.ClinicInfo.email,
-	                        onChange: this.addFieldToInfo.bind(this, 'email', 'ClinicInfo') })
+	                        onChange: this.addFieldToInfo.bind(this, 'email', 'ClinicInfo') }),
+	                    React.createElement(
+	                        'a',
+	                        { className: 'add-new-line' },
+	                        'Adicionar'
+	                    )
+	                ),
+	                React.createElement(
+	                    'ul',
+	                    { className: 'form__list invisible' },
+	                    React.createElement(
+	                        'li',
+	                        { className: 'form__item' },
+	                        React.createElement('label', null),
+	                        React.createElement(
+	                            'span',
+	                            null,
+	                            'Email'
+	                        ),
+	                        React.createElement(
+	                            'a',
+	                            { href: '', className: 'add-new-line' },
+	                            React.createElement('i', { className: 'fa fa-trash', 'aria-hidden': 'true' })
+	                        )
+	                    ),
+	                    React.createElement(
+	                        'li',
+	                        { className: 'form__item' },
+	                        React.createElement('label', null),
+	                        React.createElement(
+	                            'span',
+	                            null,
+	                            'Email'
+	                        ),
+	                        React.createElement(
+	                            'a',
+	                            { href: '', className: 'add-new-line' },
+	                            React.createElement('i', { className: 'fa fa-trash', 'aria-hidden': 'true' })
+	                        )
+	                    )
 	                ),
 	                React.createElement(
 	                    'div',
-	                    { className: 'modal-form__item' },
+	                    { className: 'form__item' },
 	                    React.createElement(
 	                        'label',
 	                        null,
@@ -46471,13 +46683,18 @@
 	                ),
 	                React.createElement(
 	                    'div',
-	                    { className: 'modal-form__item modal-form__image' },
+	                    { className: 'form__item form__item--image form__item--image-logo' },
 	                    React.createElement(
 	                        'label',
 	                        null,
 	                        'Logotipo'
 	                    ),
-	                    React.createElement('img', { src: '/resources/pics/' + this.props.ClinicInfo.image + '.png', alt: 'Imagem', width: '70',
+	                    React.createElement(
+	                        'span',
+	                        { className: 'no-image' },
+	                        React.createElement('i', { className: 'fa fa-camera', 'aria-hidden': 'true' })
+	                    ),
+	                    React.createElement('img', { className: 'invisible', src: '/resources/pics/' + this.props.ClinicInfo.image + '.png', alt: 'Imagem', width: '70',
 	                        height: '70' }),
 	                    React.createElement(
 	                        'div',
@@ -46495,7 +46712,7 @@
 	                ),
 	                React.createElement(
 	                    'div',
-	                    { className: 'modal-form__item' },
+	                    { className: 'form__item' },
 	                    React.createElement(
 	                        'label',
 	                        null,
@@ -46515,7 +46732,7 @@
 	                ),
 	                React.createElement(
 	                    'div',
-	                    { className: 'modal-form__item' },
+	                    { className: 'form__item' },
 	                    React.createElement(
 	                        'label',
 	                        null,
@@ -46535,7 +46752,7 @@
 	                ),
 	                React.createElement(
 	                    'div',
-	                    { className: 'modal-form__item full-width' },
+	                    { className: 'form__item form__item--full-width' },
 	                    React.createElement(
 	                        'label',
 	                        { htmlFor: '7' },
@@ -46546,7 +46763,7 @@
 	                ),
 	                React.createElement(
 	                    'div',
-	                    { className: 'modal-form__item full-width' },
+	                    { className: 'form__item form__item--full-width' },
 	                    React.createElement(
 	                        'label',
 	                        { htmlFor: '8',
@@ -46564,12 +46781,12 @@
 	                null,
 	                React.createElement(
 	                    'legend',
-	                    { className: 'modal-form__title header-form' },
+	                    { className: 'form__header' },
 	                    'Аuthorization information'
 	                ),
 	                React.createElement(
 	                    'div',
-	                    { className: 'modal-form__item' },
+	                    { className: 'form__item' },
 	                    React.createElement(
 	                        'label',
 	                        { style: this.props.wrongFieldsInMyUserInfo.emailWrong ? redText : {}, htmlFor: '10' },
@@ -46586,7 +46803,7 @@
 	                ),
 	                React.createElement(
 	                    'div',
-	                    { className: 'modal-form__item' },
+	                    { className: 'form__item' },
 	                    React.createElement(
 	                        'label',
 	                        { style: this.props.wrongFieldsInMyUserInfo.emailRepeatWrong ? redText : {},
@@ -46605,7 +46822,7 @@
 	                ),
 	                React.createElement(
 	                    'div',
-	                    { className: 'modal-form__item' },
+	                    { className: 'form__item' },
 	                    React.createElement(
 	                        'label',
 	                        { htmlFor: '12' },
@@ -46616,7 +46833,7 @@
 	                ),
 	                React.createElement(
 	                    'div',
-	                    { className: 'modal-form__item' },
+	                    { className: 'form__item' },
 	                    React.createElement(
 	                        'label',
 	                        { style: this.props.wrongFieldsInMyUserInfo.passwordNewWrong ? redText : {},
@@ -46634,7 +46851,7 @@
 	                ),
 	                React.createElement(
 	                    'div',
-	                    { className: 'modal-form__item' },
+	                    { className: 'form__item' },
 	                    React.createElement(
 	                        'label',
 	                        { style: this.props.wrongFieldsInMyUserInfo.passwordNewRepeatWrong ? redText : {},
@@ -46672,7 +46889,7 @@
 	module.exports = MyInfoComponent;
 
 /***/ },
-/* 360 */
+/* 362 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -46683,23 +46900,27 @@
 
 	var _tabs2 = _interopRequireDefault(_tabs);
 
-	var _searchAppointmentsLine = __webpack_require__(361);
+	var _searchAppointmentsLine = __webpack_require__(363);
 
 	var _searchAppointmentsLine2 = _interopRequireDefault(_searchAppointmentsLine);
 
-	var _addNewAppointment = __webpack_require__(362);
+	var _addNewAppointment = __webpack_require__(364);
 
 	var _addNewAppointment2 = _interopRequireDefault(_addNewAppointment);
 
-	var _appointmentsList = __webpack_require__(364);
+	var _appointmentsList = __webpack_require__(366);
 
 	var _appointmentsList2 = _interopRequireDefault(_appointmentsList);
 
-	var _PageList = __webpack_require__(338);
+	var _PageList = __webpack_require__(339);
 
 	var _PageList2 = _interopRequireDefault(_PageList);
 
-	var _mapstatetoprops = __webpack_require__(339);
+	var _Footer = __webpack_require__(341);
+
+	var _Footer2 = _interopRequireDefault(_Footer);
+
+	var _mapstatetoprops = __webpack_require__(340);
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
@@ -46708,7 +46929,7 @@
 	var Router = __webpack_require__(169).Router;
 	var Route = __webpack_require__(169).Route;
 	var Link = __webpack_require__(169).Link;
-	var connect = __webpack_require__(340).connect;
+	var connect = __webpack_require__(342).connect;
 
 	var MyAppointmentsContainer = React.createClass({
 	    displayName: 'MyAppointmentsContainer',
@@ -46724,7 +46945,7 @@
 	                React.createElement(_searchAppointmentsLine2.default, this.props),
 	                React.createElement(
 	                    'section',
-	                    { className: 'main-content' },
+	                    { className: 'main__content' },
 	                    React.createElement(_addNewAppointment2.default, this.props),
 	                    React.createElement(_appointmentsList2.default, this.props),
 	                    React.createElement(_PageList2.default, { maxPage: this.props.appointments.maxPage,
@@ -46732,7 +46953,8 @@
 	                        queryParams: this.props.appointments.queryParams,
 	                        pathname: '/clinic_administration/appointments' })
 	                )
-	            )
+	            ),
+	            React.createElement(_Footer2.default, null)
 	        );
 	    }
 	});
@@ -46742,7 +46964,7 @@
 	module.exports = MyAppointments;
 
 /***/ },
-/* 361 */
+/* 363 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -46757,7 +46979,7 @@
 
 	var moment = __webpack_require__(220);
 	__webpack_require__(295);
-	var Datetime = __webpack_require__(329);
+	var Datetime = __webpack_require__(330);
 
 	var HeaderWithSearchAppointmentsLine = React.createClass({
 	    displayName: 'HeaderWithSearchAppointmentsLine',
@@ -46830,8 +47052,8 @@
 	        console.log('patientFoundName', this.state.patientFoundName);
 	        return React.createElement(
 	            'section',
-	            { className: 'main-header' },
-	            React.createElement('a', { href: '#', className: 'logo-admin' }),
+	            { className: 'main__header' },
+	            React.createElement('a', { href: '#', className: 'logo' }),
 	            React.createElement(
 	                'div',
 	                { className: 'select-search' },
@@ -46916,7 +47138,7 @@
 	module.exports = HeaderWithSearchAppointmentsLine;
 
 /***/ },
-/* 362 */
+/* 364 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -46925,11 +47147,11 @@
 
 	var _actions = __webpack_require__(3);
 
-	var _appointmentEditSharedComponent = __webpack_require__(363);
+	var _appointmentEditSharedComponent = __webpack_require__(365);
 
 	var _appointmentEditSharedComponent2 = _interopRequireDefault(_appointmentEditSharedComponent);
 
-	var _mapstatetoprops = __webpack_require__(339);
+	var _mapstatetoprops = __webpack_require__(340);
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
@@ -46972,12 +47194,12 @@
 	module.exports = AddNewAppointment;
 
 /***/ },
-/* 363 */
+/* 365 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
 
-	var _calendar = __webpack_require__(327);
+	var _calendar = __webpack_require__(328);
 
 	var _calendar2 = _interopRequireDefault(_calendar);
 
@@ -47552,11 +47774,11 @@
 	        //console.log('current state', this.state);
 	        return React.createElement(
 	            'form',
-	            { className: 'appointment-form' },
+	            { className: 'form form--appointments-page' },
 	            React.createElement(
 	                'a',
 	                { className: 'cancel', onClick: this.props.handleAddClick },
-	                React.createElement('i', { className: 'fa fa-plus', 'aria-hidden': 'true' }),
+	                React.createElement('i', { className: 'fa fa-close', 'aria-hidden': 'true' }),
 	                React.createElement(
 	                    'span',
 	                    null,
@@ -47568,30 +47790,28 @@
 	                null,
 	                React.createElement(
 	                    'legend',
-	                    { className: 'appointment-form__title header-form' },
+	                    { className: 'form__header' },
 	                    React.createElement(
 	                        'span',
 	                        null,
-	                        'Identificação'
-	                    ),
-	                    ' ',
-	                    React.createElement(
-	                        'span',
-	                        {
-	                            className: 'header-form--lower' },
-	                        'pessoal e contactos'
+	                        'Identificação ',
+	                        React.createElement(
+	                            'span',
+	                            { className: 'form__header--lower' },
+	                            'pessoal e contactos'
+	                        )
 	                    )
 	                ),
 	                React.createElement(
 	                    'div',
-	                    { className: 'appointment-form-container' },
+	                    { className: 'form__container' },
 	                    React.createElement(
 	                        'div',
-	                        { className: 'appointment-form-block appointment-form-block-left' },
+	                        { className: 'form__block form__block--left' },
 	                        React.createElement(
 	                            'div',
 	                            {
-	                                className: this.state.wrongFields['patient.name'] ? 'appointment-form__item invalid-input' : 'appointment-form__item' },
+	                                className: this.state.wrongFields['patient.name'] ? 'form__item invalid-input' : 'form__item' },
 	                            React.createElement(
 	                                'label',
 	                                { htmlFor: '1' },
@@ -47608,7 +47828,7 @@
 	                        React.createElement(
 	                            'div',
 	                            {
-	                                className: this.state.wrongFields['patient.address'] ? 'appointment-form__item invalid-input' : 'appointment-form__item' },
+	                                className: this.state.wrongFields['patient.address'] ? 'form__item invalid-input' : 'form__item' },
 	                            React.createElement(
 	                                'label',
 	                                { htmlFor: '2' },
@@ -47626,7 +47846,7 @@
 	                        React.createElement(
 	                            'div',
 	                            {
-	                                className: this.state.wrongFields['patient.nif'] ? 'appointment-form__item invalid-input' : 'appointment-form__item' },
+	                                className: this.state.wrongFields['patient.nif'] ? 'form__item invalid-input' : 'form__item' },
 	                            React.createElement(
 	                                'label',
 	                                { htmlFor: '31' },
@@ -47643,7 +47863,7 @@
 	                        React.createElement(
 	                            'div',
 	                            {
-	                                className: this.state.wrongFields['patient.insuranceNumber'] ? 'appointment-form__item invalid-input' : 'appointment-form__item' },
+	                                className: this.state.wrongFields['patient.insuranceNumber'] ? 'form__item invalid-input' : 'form__item' },
 	                            React.createElement(
 	                                'label',
 	                                { htmlFor: '3' },
@@ -47663,11 +47883,11 @@
 	                    ),
 	                    React.createElement(
 	                        'div',
-	                        { className: 'appointment-form-block appointment-form-block-right' },
+	                        { className: 'form__block form__block--right' },
 	                        React.createElement(
 	                            'div',
 	                            {
-	                                className: this.state.wrongFields['patient.birthDate'] ? 'appointment-form__item invalid-input' : 'appointment-form__item' },
+	                                className: this.state.wrongFields['patient.birthDate'] ? 'form__item invalid-input' : 'form__item' },
 	                            React.createElement(
 	                                'label',
 	                                { htmlFor: '4' },
@@ -47685,7 +47905,7 @@
 	                        React.createElement(
 	                            'div',
 	                            {
-	                                className: this.state.wrongFields['patient.phone'] ? 'appointment-form__item invalid-input' : 'appointment-form__item' },
+	                                className: this.state.wrongFields['patient.phone'] ? 'form__item invalid-input' : 'form__item' },
 	                            React.createElement(
 	                                'label',
 	                                { htmlFor: '5' },
@@ -47702,7 +47922,7 @@
 	                        React.createElement(
 	                            'div',
 	                            {
-	                                className: this.state.wrongFields['patient.email'] ? 'appointment-form__item invalid-input' : 'appointment-form__item' },
+	                                className: this.state.wrongFields['patient.email'] ? 'form__item invalid-input' : 'form__item' },
 	                            React.createElement(
 	                                'label',
 	                                { htmlFor: '6' },
@@ -47724,32 +47944,31 @@
 	                null,
 	                React.createElement(
 	                    'legend',
-	                    { className: 'appointment-form__title header-form' },
+	                    { className: 'form__header' },
 	                    React.createElement(
 	                        'span',
 	                        null,
-	                        'Pedido de marcação'
-	                    ),
-	                    ' ',
-	                    React.createElement(
-	                        'span',
-	                        {
-	                            className: 'header-form--lower' },
-	                        '(consulta, exame)'
+	                        'Pedido de marcação ',
+	                        React.createElement(
+	                            'span',
+	                            {
+	                                className: 'form__header--lower' },
+	                            '(consulta, exame)'
+	                        )
 	                    )
 	                ),
 	                React.createElement(
 	                    'div',
-	                    { className: 'appointment-form-container' },
+	                    { className: 'form__container' },
 	                    React.createElement(
 	                        'div',
-	                        { className: 'appointment-form-block appointment-form-block-left' },
+	                        { className: 'form__block form__block--left' },
 	                        React.createElement(
 	                            'div',
-	                            { className: 'form-options form-options-radio form-options--appointments' },
+	                            { className: 'form__options form__options--radio' },
 	                            React.createElement(
 	                                'div',
-	                                { className: 'appointment-form__item' },
+	                                { className: 'form__item' },
 	                                React.createElement('input', { type: 'radio', id: 'radio4' + this.props.data.id + 'n1',
 	                                    name: 'appointment-form-radio',
 	                                    checked: this.props.data.firstConsultation,
@@ -47762,7 +47981,7 @@
 	                            ),
 	                            React.createElement(
 	                                'div',
-	                                { className: 'appointment-form__item' },
+	                                { className: 'form__item' },
 	                                React.createElement('input', { type: 'radio', id: 'radio5' + this.props.data.id + 'n2',
 	                                    name: 'appointment-form-radio',
 	                                    checked: !this.props.data.firstConsultation,
@@ -47778,7 +47997,7 @@
 	                        React.createElement(
 	                            'div',
 	                            {
-	                                className: this.state.wrongFields.doctorProfileId ? 'appointment-form__item invalid-input' : 'appointment-form__item' },
+	                                className: this.state.wrongFields.doctorProfileId ? 'form__item invalid-input' : 'form__item' },
 	                            React.createElement(
 	                                'label',
 	                                null,
@@ -47800,7 +48019,7 @@
 	                        ),
 	                        React.createElement(
 	                            'div',
-	                            { className: 'appointment-form__item' },
+	                            { className: 'form__item' },
 	                            React.createElement(
 	                                'label',
 	                                { htmlFor: '7' },
@@ -47811,7 +48030,7 @@
 	                        ),
 	                        React.createElement(
 	                            'div',
-	                            { className: 'appointment-form__item' },
+	                            { className: 'form__item' },
 	                            React.createElement(
 	                                'label',
 	                                null,
@@ -47833,7 +48052,7 @@
 	                        ),
 	                        React.createElement(
 	                            'div',
-	                            { className: 'appointment-form__item' },
+	                            { className: 'form__item' },
 	                            React.createElement(
 	                                'label',
 	                                { htmlFor: '9' },
@@ -47848,12 +48067,21 @@
 	                        ),
 	                        React.createElement(
 	                            'div',
-	                            { className: 'appointment-form__item' },
-	                            'Once you choose that a patient came, a message inviting them to leave a review for a doctor and your clinic will be automatically sent. There is no way to cancel this operation.'
+	                            { className: 'form__item' },
+	                            React.createElement(
+	                                'p',
+	                                { className: 'warning-text' },
+	                                React.createElement('i', { className: 'fa fa-exclamation-triangle', 'aria-hidden': 'true' }),
+	                                React.createElement(
+	                                    'span',
+	                                    null,
+	                                    'Once you choose that a patient came, a message inviting them to leave a review for a doctor and your clinic will be automatically sent. There is no way to cancel this operation.'
+	                                )
+	                            )
 	                        ),
 	                        React.createElement(
 	                            'div',
-	                            { className: 'appointment-form__item' },
+	                            { className: 'form__item' },
 	                            React.createElement(
 	                                'label',
 	                                null,
@@ -47861,10 +48089,10 @@
 	                            ),
 	                            React.createElement(
 	                                'div',
-	                                { className: 'form-options form-options-radio form-options--appointments' },
+	                                { className: 'form__options form__options--radio' },
 	                                React.createElement(
 	                                    'div',
-	                                    { className: 'appointment-form__item' },
+	                                    { className: 'form__item' },
 	                                    React.createElement('input', { type: 'radio',
 	                                        id: 'radio41' + this.props.data.id + 'n1',
 	                                        name: 'appointment-form-checkbox',
@@ -47879,7 +48107,7 @@
 	                                ),
 	                                React.createElement(
 	                                    'div',
-	                                    { className: 'appointment-form__item' },
+	                                    { className: 'form__item' },
 	                                    React.createElement('input', { type: 'radio',
 	                                        id: 'radio41' + this.props.data.id + 'n2',
 	                                        name: 'appointment-form-checkbox',
@@ -47906,7 +48134,7 @@
 	                    ),
 	                    React.createElement(
 	                        'div',
-	                        { className: 'appointment-form-block appointment-form-block-right' },
+	                        { className: 'form__block form__block--right' },
 	                        React.createElement(_calendar2.default, { selectDate: this.selectDate,
 	                            nextMonth: this.nextMonth,
 	                            previousMonth: this.previousMonth,
@@ -47942,18 +48170,18 @@
 	module.exports = AppointmentEditSharedComponent;
 
 /***/ },
-/* 364 */
+/* 366 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
 
 	var _actions = __webpack_require__(3);
 
-	var _existingAppointment = __webpack_require__(365);
+	var _existingAppointment = __webpack_require__(367);
 
 	var _existingAppointment2 = _interopRequireDefault(_existingAppointment);
 
-	var _mapstatetoprops = __webpack_require__(339);
+	var _mapstatetoprops = __webpack_require__(340);
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
@@ -48024,7 +48252,7 @@
 	module.exports = AppointmentsList;
 
 /***/ },
-/* 365 */
+/* 367 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -48033,13 +48261,13 @@
 
 	var _actions = __webpack_require__(3);
 
-	var _appointmentEditSharedComponent = __webpack_require__(363);
+	var _appointmentEditSharedComponent = __webpack_require__(365);
 
 	var _appointmentEditSharedComponent2 = _interopRequireDefault(_appointmentEditSharedComponent);
 
 	var _constants = __webpack_require__(4);
 
-	var _mapstatetoprops = __webpack_require__(339);
+	var _mapstatetoprops = __webpack_require__(340);
 
 	var _utils = __webpack_require__(219);
 
@@ -48162,7 +48390,7 @@
 	module.exports = ExistingAppointmentContainer;
 
 /***/ },
-/* 366 */
+/* 368 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -48201,7 +48429,7 @@
 	};
 
 /***/ },
-/* 367 */
+/* 369 */
 /***/ function(module, exports) {
 
 	'use strict';
@@ -48391,7 +48619,7 @@
 	}
 
 /***/ },
-/* 368 */
+/* 370 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {'use strict';
@@ -48575,16 +48803,16 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(8)))
 
 /***/ },
-/* 369 */
+/* 371 */
 /***/ function(module, exports, __webpack_require__) {
 
 	// style-loader: Adds some css to the DOM by adding a <style> tag
 
 	// load the styles
-	var content = __webpack_require__(370);
+	var content = __webpack_require__(372);
 	if(typeof content === 'string') content = [[module.id, content, '']];
 	// add the styles to the DOM
-	var update = __webpack_require__(393)(content, {});
+	var update = __webpack_require__(386)(content, {});
 	if(content.locals) module.exports = content.locals;
 	// Hot Module Replacement
 	if(false) {
@@ -48601,21 +48829,21 @@
 	}
 
 /***/ },
-/* 370 */
+/* 372 */
 /***/ function(module, exports, __webpack_require__) {
 
-	exports = module.exports = __webpack_require__(371)();
+	exports = module.exports = __webpack_require__(373)();
 	// imports
 
 
 	// module
-	exports.push([module.id, "@charset \"UTF-8\";\n/**\n* SassFlexbox\n* Manage Flexbox in Sass easily.\n*\n* @author     Samuel Marchal (zessx)\n* @version    0.1\n*/\n/*\n    Display\n */\n#header, #header .wrapper, .main-header .select-search, #search #search-container, #search #search-container .buttons, .form-options, .form__title, .form__header, .form__item, .modal-form__item, .info-clinic__item, .doctor-form__item, .appointment-form__item, .score-points, .Select-control, .Select-noresults, .Select-option, form .Select-search-prompt, .shadow-layer, .alert, .alert-info-block, .header-nav, .header-nav__list, .select-period, .calendar, .calendar-week, .calendar-times, .calendar-legend, .chosen-specs, .show-input--vacation:checked ~ .vacation, .show-input--schedule:checked ~ .schedule, .page-nav, .admin-list-line, .admin-list-block, .admin-list--appointments .admin-list-block:nth-of-type(3) > *, .rating-line, .promotion__item, .promotion__block, .doctor, .doctor-title, .doctor__name, .doctor--user-rating .doctor__block, #footer-container, #footer-container > div, .info-clinic-contacts, .info-clinic-contacts > *, .doctor-form__title, .doctor-form-options, .schedule, .schedule-info, .schedule-block-day, .schedule-block-labels, .schedule-block-time__line, .appointment-form-container, .appointment-form__item .date-block, .appointment-form-options, .consult, .consult-block, .stats, .stats-graph .stats-rating, .review .rating, .review-controls, .review-controls-options, .legend, .legend-list, #div_marcar_consulta, #div_marcar_consulta .header, #div_marcar_consulta .header .logo-container, #div_marcar_consulta .identificacao .container, #div_marcar_consulta .pedido .container, #div_marcar_consulta .identificacao .container .column1 > div, #div_marcar_consulta .identificacao .container .column2 > div, #div_marcar_consulta .pedido .container .column1 > div, #div_marcar_consulta .pedido .container .column2 > div, #div_marcar_consulta .identificacao .container .column1 > div > div, #div_marcar_consulta .pedido .container .column1 > div > div, #div_marcar_consulta .identificacao .container .column2 > div > div, #div_marcar_consulta .pedido .container .column2 > div > div, #div_marcar_consulta .identificacao .clinica-container, #div_marcar_consulta .pedido .clinica-container, #div_marcar_consulta .identificacao .clinica-container .row, #div_marcar_consulta .pedido .clinica-container .row, #div_marcar_consulta .confirmacao .person, #div_marcar_consulta .confirmacao .person > div, #div_marcar_consulta .confirmacao .person .additional, #div_marcar_consulta .confirmacao .person .additional > div, #div_marcar_consulta .agree, #div_login, #div_login .header, #div_login .header .logo-container, #div_login .inputs, #div_login .agree, #div_especialistas #header, #div_especialistas #main, #div_especialistas #main .info, #div_especialistas #main .info .head, #div_especialistas #main .info .person, #div_especialistas #main .info .person .photo_container, #div_especialistas #main .info .person .info_container, #div_especialistas #main .info .person .info_container .ratings, #div_especialistas #main .info .person .info_container .ratings .rating, #div_especialistas #main .info .person .info_container .ratings .aval, #div_especialistas #main .info .person .info_container .buttons, #div_especialistas #main .info .person .info_container .buttons .price, #div_especialistas #main .info .person .info_container .list .row, #div_especialistas #main .info .main-footer, #div_especialistas #main .info .main-footer .pagination, #div_classificacao, #div_classificacao .header, #div_classificacao .header .logo-container, #div_classificacao .identificacao > div, #div_classificacao .comment, #div_classificacao .agree, #div_index, #div_especialistas_completo #header, #div_especialistas_completo #main, #div_especialistas_completo #main .info, #div_especialistas_completo #main .info .person, #div_especialistas_completo #main .info .person .photo_container, #div_especialistas_completo #main .info .person .info_container, #div_especialistas_completo #main .info .person .info_container .ratings, #div_especialistas_completo #main .info .person .info_container .ratings .rating, #div_especialistas_completo #main .info .person .info_container .ratings .aval, #div_especialistas_completo #main .info .person .info_container .buttons, #div_especialistas_completo #main .info .person .info_container .buttons .price, #div_especialistas_completo #main .info .person .info_container .list .row, #div_especialistas_completo #main .info .especialidades, #div_especialistas_completo #main .info .especialidades > div, #div_especialistas_completo #main .info .avaliacoes, #div_especialistas_completo #main .info .avaliacoes > div, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2), #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) > div:nth-child(n+2), #div_especialistas_completo #main .info .similars, #div_especialistas_completo #main .info .similars > div, #div_especialistas_completo #main .info .similars > div > div:first-child, #div_especialistas_completo #main .info .similars > div > div:last-child, #div_especialistas_completo #main .info .similars > div > div:last-child .rating, #div_especialistas_completo #main .info .similars > div > div:last-child .aval, #div_especialistas_completo #main .info .main-footer, #div_clinicas #header, #div_clinicas #main, #div_clinicas #main .info, #div_clinicas #main .info .head, #div_clinicas #main .info .clinica, #div_clinicas #main .info .clinica .photo_container, #div_clinicas #main .info .clinica .info_container, #div_clinicas #main .info .clinica .info_container .ratings, #div_clinicas #main .info .clinica .info_container .ratings .rating, #div_clinicas #main .info .clinica .info_container .ratings .aval, #div_clinicas #main .info .clinica .info_container .buttons, #div_clinicas #main .info .clinica .info_container .list .row, #div_clinicas #main .info .completa, #div_clinicas #main .info .completa .buttons, #div_clinicas #main .info .completa .buttons a, #div_clinicas #main .info .persons .person, #div_clinicas #main .info .persons .person .photo_container, #div_clinicas #main .info .persons .person .info_container, #div_clinicas #main .info .persons .person .info_container .ratings, #div_clinicas #main .info .persons .person .info_container .ratings .rating, #div_clinicas #main .info .persons .person .info_container .ratings .aval, #div_clinicas #main .info .persons .person .info_container .buttons, #div_clinicas #main .info .persons .person .info_container .buttons .price, #div_clinicas #main .info .similars, #div_clinicas #main .info .similars > div, #div_clinicas #main .info .promo, #div_clinicas #main .info .promo .info, #div_clinicas #main .info .promo .info .short, #div_clinicas #main .info .main-footer, #div_clinicas #main .info .main-footer .pagination, #div_promo_pagina #header, #div_promo_pagina #main, #div_promo_pagina #main .info, #div_promo_pagina #main .info .head, #div_promo_pagina #main .info .promo, #div_promo_pagina #main .info .promo .info, #div_promo_pagina #main .info .promo .info .short, #div_promo_pagina #main .info .main-footer, #div_promo_pagina #main .info .main-footer .pagination, #div_registration_clinica, #div_registration_clinica .header, #div_registration_clinica .header .logo-container, #div_registration_clinica .main > div, #div_registration_clinica .main > div .col, #div_registration_clinica .main > div .col > div, #div_registration_clinica .agree {\n  display: -webkit-box;\n  display: -moz-box;\n  display: -webkit-flexbox;\n  display: -ms-flexbox;\n  display: -webkit-flex;\n  display: flex; }\n\n/*\n    Flex direction\n */\n#search #search-container .buttons, #footer-container > div, .schedule, #div_marcar_consulta .header, #div_marcar_consulta .header .logo-container, #div_marcar_consulta .identificacao .container, #div_marcar_consulta .pedido .container, #div_marcar_consulta .identificacao .container .column1 > div, #div_marcar_consulta .identificacao .container .column2 > div, #div_marcar_consulta .pedido .container .column1 > div, #div_marcar_consulta .pedido .container .column2 > div, #div_marcar_consulta .identificacao .container .column1 > div > div, #div_marcar_consulta .pedido .container .column1 > div > div, #div_marcar_consulta .identificacao .container .column2 > div > div, #div_marcar_consulta .pedido .container .column2 > div > div, #div_marcar_consulta .identificacao .clinica-container .row, #div_marcar_consulta .pedido .clinica-container .row, #div_marcar_consulta .confirmacao .person, #div_marcar_consulta .confirmacao .person .additional > div, #div_login .header, #div_login .header .logo-container, #div_login .inputs, #div_especialistas #header, #div_especialistas #main, #div_especialistas #main .info .head, #div_especialistas #main .info .person, #div_especialistas #main .info .person .info_container .ratings, #div_especialistas #main .info .person .info_container .ratings .rating, #div_especialistas #main .info .person .info_container .ratings .aval, #div_especialistas #main .info .person .info_container .buttons, #div_especialistas #main .info .person .info_container .buttons .price, #div_especialistas #main .info .main-footer .pagination, #div_classificacao .header, #div_classificacao .header .logo-container, #div_classificacao .identificacao > div, #div_classificacao .comment, #div_especialistas_completo #header, #div_especialistas_completo #main, #div_especialistas_completo #main .info .person, #div_especialistas_completo #main .info .person .info_container .ratings, #div_especialistas_completo #main .info .person .info_container .ratings .rating, #div_especialistas_completo #main .info .person .info_container .ratings .aval, #div_especialistas_completo #main .info .person .info_container .buttons, #div_especialistas_completo #main .info .person .info_container .buttons .price, #div_especialistas_completo #main .info .especialidades > div, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2), #div_especialistas_completo #main .info .similars, #div_especialistas_completo #main .info .similars > div > div:first-child, #div_especialistas_completo #main .info .similars > div > div:last-child, #div_especialistas_completo #main .info .similars > div > div:last-child .rating, #div_especialistas_completo #main .info .similars > div > div:last-child .aval, #div_clinicas #header, #div_clinicas #main, #div_clinicas #main .info .head, #div_clinicas #main .info .clinica, #div_clinicas #main .info .clinica .info_container .ratings, #div_clinicas #main .info .clinica .info_container .ratings .rating, #div_clinicas #main .info .clinica .info_container .ratings .aval, #div_clinicas #main .info .clinica .info_container .buttons, #div_clinicas #main .info .completa .buttons, #div_clinicas #main .info .completa .buttons a, #div_clinicas #main .info .persons .person, #div_clinicas #main .info .persons .person .info_container .ratings, #div_clinicas #main .info .persons .person .info_container .ratings .rating, #div_clinicas #main .info .persons .person .info_container .ratings .aval, #div_clinicas #main .info .persons .person .info_container .buttons, #div_clinicas #main .info .persons .person .info_container .buttons .price, #div_clinicas #main .info .similars, #div_clinicas #main .info .similars > div, #div_clinicas #main .info .promo .info, #div_clinicas #main .info .main-footer .pagination, #div_promo_pagina #header, #div_promo_pagina #main, #div_promo_pagina #main .info .head, #div_promo_pagina #main .info .promo .info, #div_promo_pagina #main .info .main-footer .pagination, #div_registration_clinica .header, #div_registration_clinica .header .logo-container, #div_registration_clinica .main > div, #div_registration_clinica .main > div .col > div {\n  -webkit-box-orient: horizontal;\n  -moz-box-orient: horizontal;\n  -webkit-flex-direction: row;\n  -moz-flex-direction: row;\n  -ms-flex-direction: row;\n  flex-direction: row; }\n\n#search #search-container, .calendar, .admin-list-block, .promotion__block, #footer-container, .consult-block, #div_marcar_consulta, #div_marcar_consulta .identificacao .clinica-container, #div_marcar_consulta .pedido .clinica-container, #div_marcar_consulta .confirmacao .person > div, #div_marcar_consulta .confirmacao .person .additional, #div_marcar_consulta .agree, #div_login, #div_login .agree, #div_especialistas #main .info, #div_especialistas #main .info .person .photo_container, #div_especialistas #main .info .person .info_container, #div_especialistas #main .info .person .info_container .list .row, #div_especialistas #main .info .main-footer, #div_classificacao, #div_classificacao .agree, #div_index, #div_especialistas_completo #main .info, #div_especialistas_completo #main .info .person .photo_container, #div_especialistas_completo #main .info .person .info_container, #div_especialistas_completo #main .info .person .info_container .list .row, #div_especialistas_completo #main .info .especialidades, #div_especialistas_completo #main .info .avaliacoes, #div_especialistas_completo #main .info .avaliacoes > div, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) > div:nth-child(n+2), #div_especialistas_completo #main .info .similars > div, #div_especialistas_completo #main .info .main-footer, #div_clinicas #main .info, #div_clinicas #main .info .clinica .photo_container, #div_clinicas #main .info .clinica .info_container, #div_clinicas #main .info .clinica .info_container .list .row, #div_clinicas #main .info .completa, #div_clinicas #main .info .persons .person .photo_container, #div_clinicas #main .info .persons .person .info_container, #div_clinicas #main .info .promo, #div_clinicas #main .info .promo .info .short, #div_clinicas #main .info .main-footer, #div_promo_pagina #main .info, #div_promo_pagina #main .info .promo, #div_promo_pagina #main .info .promo .info .short, #div_promo_pagina #main .info .main-footer, #div_registration_clinica, #div_registration_clinica .main > div .col, #div_registration_clinica .agree {\n  -webkit-box-orient: vertical;\n  -moz-box-orient: vertical;\n  -webkit-flex-direction: column;\n  -moz-flex-direction: column;\n  -ms-flex-direction: column;\n  flex-direction: column; }\n\n/*\n    Flex wrap\n */\n.admin-list--registered-clinics .admin-list-line {\n  -webkit-flex-wrap: nowrap;\n  -moz-flex-wrap: nowrap;\n  -ms-flex-wrap: none;\n  flex-wrap: nowrap; }\n\n.form--promo-page .form__item--image, .calendar-week, .calendar-times, .chosen-specs, .admin-list-line, .promotion__item, .doctor--user-rating .doctor__block, .schedule, .legend-list, #div_classificacao .identificacao > div {\n  -webkit-flex-wrap: wrap;\n  -moz-flex-wrap: wrap;\n  -ms-flex-wrap: wrap;\n  flex-wrap: wrap; }\n\n/*\n    Flex flow\n */\n/*\n    Order\n */\n/*\n    Flex grow\n */\n/*\n    Flex shrink\n */\n/*\n    Flex basis\n */\n/*\n    Flex\n */\n/*\n    Justify content\n */\n#search #search-container .buttons, #footer-container, #div_marcar_consulta, #div_marcar_consulta .identificacao .clinica-container, #div_marcar_consulta .pedido .clinica-container, #div_marcar_consulta .confirmacao .person, #div_marcar_consulta .confirmacao .person .additional, #div_marcar_consulta .confirmacao .person .additional > div, #div_marcar_consulta .agree, #div_login, #div_login .inputs, #div_login .agree, #div_especialistas #main .info .person, #div_especialistas #main .info .person .photo_container, #div_especialistas #main .info .person .info_container, #div_especialistas #main .info .person .info_container .buttons, #div_especialistas #main .info .person .info_container .buttons .price, #div_classificacao, #div_classificacao .agree, #div_especialistas_completo #main .info .person, #div_especialistas_completo #main .info .person .photo_container, #div_especialistas_completo #main .info .person .info_container, #div_especialistas_completo #main .info .person .info_container .buttons, #div_especialistas_completo #main .info .person .info_container .buttons .price, #div_especialistas_completo #main .info .especialidades, #div_especialistas_completo #main .info .especialidades > div, #div_especialistas_completo #main .info .avaliacoes, #div_especialistas_completo #main .info .avaliacoes > div, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2), #div_especialistas_completo #main .info .similars, #div_clinicas #main .info .clinica, #div_clinicas #main .info .clinica .photo_container, #div_clinicas #main .info .clinica .info_container, #div_clinicas #main .info .clinica .info_container .buttons, #div_clinicas #main .info .completa, #div_clinicas #main .info .completa .buttons, #div_clinicas #main .info .persons .person, #div_clinicas #main .info .persons .person .photo_container, #div_clinicas #main .info .persons .person .info_container, #div_clinicas #main .info .persons .person .info_container .buttons, #div_clinicas #main .info .persons .person .info_container .buttons .price, #div_clinicas #main .info .similars, #div_clinicas #main .info .similars > div, #div_clinicas #main .info .promo, #div_promo_pagina #main .info .promo, #div_registration_clinica, #div_registration_clinica .main > div, #div_registration_clinica .main > div .col, #div_registration_clinica .main > div .col > div, #div_registration_clinica .agree {\n  -webkit-box-pack: start;\n  -moz-box-pack: start;\n  -webkit-flex-pack: start;\n  -ms-flex-pack: start;\n  -moz-justify-content: flex-start;\n  -webkit-justify-content: flex-start;\n  justify-content: flex-start; }\n\n.calendar-legend, .chosen-specs, #div_marcar_consulta .header .logo-container, #div_login .header .logo-container, #div_especialistas #main .info .person .info_container .ratings .rating, #div_especialistas #main .info .person .info_container .ratings .aval, #div_especialistas #main .info .main-footer, #div_classificacao .header .logo-container, #div_especialistas_completo #main .info .person .info_container .ratings, #div_especialistas_completo #main .info .person .info_container .ratings .rating, #div_especialistas_completo #main .info .person .info_container .ratings .aval, #div_especialistas_completo #main .info .similars > div > div:last-child .rating, #div_especialistas_completo #main .info .similars > div > div:last-child .aval, #div_especialistas_completo #main .info .main-footer, #div_clinicas #main .info .clinica .info_container .ratings .rating, #div_clinicas #main .info .clinica .info_container .ratings .aval, #div_clinicas #main .info .persons .person .info_container .ratings .rating, #div_clinicas #main .info .persons .person .info_container .ratings .aval, #div_clinicas #main .info .main-footer, #div_promo_pagina #main .info .main-footer, #div_registration_clinica .header .logo-container {\n  -webkit-box-pack: end;\n  -moz-box-pack: end;\n  -webkit-flex-pack: end;\n  -ms-flex-pack: end;\n  -moz-justify-content: flex-end;\n  -webkit-justify-content: flex-end;\n  justify-content: flex-end; }\n\n#search #search-container, .form__title, .shadow-layer, .alert, .calendar-times, .page-nav, .admin-list-block, #footer-container > div, .consult-block, #div_marcar_consulta .confirmacao .person > div, #div_especialistas #main .info .main-footer .pagination, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) > div:nth-child(n+2), #div_especialistas_completo #main .info .similars > div > div:first-child, #div_especialistas_completo #main .info .similars > div > div:last-child, #div_clinicas #main .info .completa .buttons a, #div_clinicas #main .info .promo .info .short, #div_clinicas #main .info .main-footer .pagination, #div_promo_pagina #main .info .promo .info .short, #div_promo_pagina #main .info .main-footer .pagination {\n  -webkit-box-pack: center;\n  -moz-box-pack: center;\n  -webkit-flex-pack: center;\n  -ms-flex-pack: center;\n  -moz-justify-content: center;\n  -webkit-justify-content: center;\n  justify-content: center; }\n\n#header .wrapper, .main-header .select-search, .form__header, .score-points, .calendar, .calendar-week, .rating-line, .promotion__block, .doctor-title, .doctor__name, .doctor--user-rating, .doctor--user-rating .doctor__block, .info-clinic-contacts > *, .doctor-form__title, .doctor-form-options, .schedule-info, .appointment-form-container, .appointment-form__item, .appointment-form__item .date-block, .stats, .legend, .legend-list, #div_marcar_consulta .header, #div_marcar_consulta .identificacao .container .column1 > div, #div_marcar_consulta .identificacao .container .column2 > div, #div_marcar_consulta .pedido .container .column1 > div, #div_marcar_consulta .pedido .container .column2 > div, #div_marcar_consulta .identificacao .container .column1 > div > div, #div_marcar_consulta .pedido .container .column1 > div > div, #div_marcar_consulta .identificacao .container .column2 > div > div, #div_marcar_consulta .pedido .container .column2 > div > div, #div_marcar_consulta .identificacao .clinica-container .row, #div_marcar_consulta .pedido .clinica-container .row, #div_login .header, #div_especialistas #header, #div_especialistas #main, #div_especialistas #main .info, #div_especialistas #main .info .head, #div_especialistas #main .info .person .info_container .ratings, #div_especialistas #main .info .person .info_container .list .row, #div_classificacao .header, #div_classificacao .identificacao > div, #div_classificacao .comment, #div_index, #div_especialistas_completo #header, #div_especialistas_completo #main, #div_especialistas_completo #main .info, #div_especialistas_completo #main .info .person .info_container .list .row, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child, #div_especialistas_completo #main .info .similars > div, #div_clinicas #header, #div_clinicas #main, #div_clinicas #main .info, #div_clinicas #main .info .head, #div_clinicas #main .info .clinica .info_container .ratings, #div_clinicas #main .info .clinica .info_container .list .row, #div_clinicas #main .info .persons .person .info_container .ratings, #div_clinicas #main .info .promo .info, #div_promo_pagina #header, #div_promo_pagina #main, #div_promo_pagina #main .info, #div_promo_pagina #main .info .head, #div_promo_pagina #main .info .promo .info, #div_registration_clinica .header {\n  -webkit-box-pack: justify;\n  -moz-box-pack: justify;\n  -webkit-flex-pack: justify;\n  -ms-flex-pack: justify;\n  -moz-justify-content: space-between;\n  -webkit-justify-content: space-between;\n  justify-content: space-between; }\n\n.admin-list--appointments .admin-list-block:nth-of-type(3) > *, .info-clinic-contacts > *:not(:first-child) {\n  -moz-justify-content: space-around;\n  -webkit-justify-content: space-around;\n  justify-content: space-around; }\n\n/*\n    Align items\n */\n.schedule-block-labels, #div_login .inputs, #div_especialistas #main .info .person, #div_especialistas #main .info .person .info_container .ratings .rating, #div_especialistas #main .info .person .info_container .ratings .aval, #div_especialistas #main .info .person .info_container .buttons .price, #div_especialistas #main .info .person .info_container .list .row, #div_classificacao .comment, #div_especialistas_completo #main .info .person, #div_especialistas_completo #main .info .person .info_container .ratings .rating, #div_especialistas_completo #main .info .person .info_container .ratings .aval, #div_especialistas_completo #main .info .person .info_container .buttons .price, #div_especialistas_completo #main .info .person .info_container .list .row, #div_especialistas_completo #main .info .especialidades, #div_especialistas_completo #main .info .especialidades > div, #div_especialistas_completo #main .info .avaliacoes, #div_especialistas_completo #main .info .avaliacoes > div, #div_especialistas_completo #main .info .similars, #div_especialistas_completo #main .info .similars > div, #div_especialistas_completo #main .info .similars > div > div:last-child, #div_especialistas_completo #main .info .similars > div > div:last-child .rating, #div_especialistas_completo #main .info .similars > div > div:last-child .aval, #div_clinicas #main .info .clinica, #div_clinicas #main .info .clinica .info_container .ratings .rating, #div_clinicas #main .info .clinica .info_container .ratings .aval, #div_clinicas #main .info .clinica .info_container .list .row, #div_clinicas #main .info .completa, #div_clinicas #main .info .persons .person, #div_clinicas #main .info .persons .person .info_container .ratings .rating, #div_clinicas #main .info .persons .person .info_container .ratings .aval, #div_clinicas #main .info .persons .person .info_container .buttons .price, #div_registration_clinica .main > div, #div_registration_clinica .main > div .col, #div_registration_clinica .main > div .col > div {\n  -webkit-box-align: start;\n  -ms-flex-align: start;\n  -webkit-align-items: flex-start;\n  -moz-align-items: flex-start;\n  align-items: flex-start; }\n\n.header-nav {\n  -webkit-box-align: end;\n  -ms-flex-align: end;\n  -webkit-align-items: flex-end;\n  -moz-align-items: flex-end;\n  align-items: flex-end; }\n\n#header, .form__header, .Select-noresults, .Select-option, form .Select-search-prompt, .shadow-layer, .alert, .modal-form__image, .page-nav, .doctor, .doctor__name, #footer-container > div, .doctor-form__title, .doctor-form__image, .schedule-block-day, .schedule-block-labels, .schedule-block-time__line, .review-controls, .legend, #div_marcar_consulta .identificacao .container .column1 > div, #div_marcar_consulta .identificacao .container .column2 > div, #div_marcar_consulta .pedido .container .column1 > div, #div_marcar_consulta .pedido .container .column2 > div, #div_marcar_consulta .identificacao .container .column1 > div > div, #div_marcar_consulta .pedido .container .column1 > div > div, #div_marcar_consulta .identificacao .container .column2 > div > div, #div_marcar_consulta .pedido .container .column2 > div > div, #div_marcar_consulta .identificacao .clinica-container .row, #div_marcar_consulta .pedido .clinica-container .row, #div_marcar_consulta .confirmacao .person, #div_marcar_consulta .confirmacao .person .additional, #div_marcar_consulta .agree, #div_login .agree, #div_especialistas #header, #div_especialistas #main .info .head, #div_especialistas #main .info .person .photo_container, #div_especialistas #main .info .person .info_container .buttons, #div_especialistas #main .info .main-footer, #div_especialistas #main .info .main-footer .pagination, #div_classificacao .identificacao > div, #div_classificacao .agree, #div_especialistas_completo #header, #div_especialistas_completo #main .info .person .photo_container, #div_especialistas_completo #main .info .person .info_container .buttons, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2), #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) > div:nth-child(n+2), #div_especialistas_completo #main .info .similars > div > div:first-child, #div_especialistas_completo #main .info .main-footer, #div_clinicas #header, #div_clinicas #main .info .head, #div_clinicas #main .info .clinica .photo_container, #div_clinicas #main .info .clinica .info_container .ratings, #div_clinicas #main .info .clinica .info_container .buttons, #div_clinicas #main .info .completa .buttons a, #div_clinicas #main .info .persons .person .photo_container, #div_clinicas #main .info .persons .person .info_container .buttons, #div_clinicas #main .info .similars, #div_clinicas #main .info .similars > div, #div_clinicas #main .info .promo .info, #div_clinicas #main .info .promo .info .short, #div_clinicas #main .info .main-footer, #div_clinicas #main .info .main-footer .pagination, #div_promo_pagina #header, #div_promo_pagina #main .info .head, #div_promo_pagina #main .info .promo .info, #div_promo_pagina #main .info .promo .info .short, #div_promo_pagina #main .info .main-footer, #div_promo_pagina #main .info .main-footer .pagination, #div_registration_clinica .agree {\n  -webkit-box-align: center;\n  -ms-flex-align: center;\n  -webkit-align-items: center;\n  -moz-align-items: center;\n  align-items: center; }\n\n/*\n    Align self\n */\n.admin-list-block:first-of-type, .admin-list-block:nth-of-type(2), .consult-block:first-of-type {\n  -ms-flex-item-align: start;\n  -webkit-align-self: flex-start;\n  -moz-align-self: flex-start;\n  align-self: flex-start; }\n\n#div_classificacao {\n  -ms-flex-item-align: center;\n  -webkit-align-self: center;\n  -moz-align-self: center;\n  align-self: center; }\n\n/*\n    Align content\n */\n/*Normalize*/\n/**\n * 1. Set default font family to sans-serif.\n * 2. Prevent iOS text size adjust after orientation change, without disabling\n *    user zoom.\n */\nhtml {\n  font-family: sans-serif;\n  /* 1 */\n  -ms-text-size-adjust: 100%;\n  /* 2 */\n  -webkit-text-size-adjust: 100%;\n  /* 2 */\n  box-sizing: border-box; }\n\n*, *:before, *:after {\n  box-sizing: border-box; }\n\n/**\n * Remove default margin.\n */\nbody {\n  margin: 0;\n  padding: 0; }\n\n/* HTML5 display definitions\n   ========================================================================== */\n/**\n * Correct `block` display not defined for any HTML5 element in IE 8/9.\n * Correct `block` display not defined for `details` or `summary` in IE 10/11\n * and Firefox.\n * Correct `block` display not defined for `main` in IE 11.\n */\narticle,\naside,\ndetails,\nfigcaption,\nfigure,\nfooter,\nheader,\nhgroup,\nmain,\nmenu,\nnav,\nsection,\nsummary {\n  display: block; }\n\n/**\n * 1. Correct `inline-block` display not defined in IE 8/9.\n * 2. Normalize vertical alignment of `progress` in Chrome, Firefox, and Opera.\n */\naudio,\ncanvas,\nprogress,\nvideo {\n  display: inline-block;\n  /* 1 */\n  vertical-align: baseline;\n  /* 2 */ }\n\n/**\n * Prevent modern browsers from displaying `audio` without controls.\n * Remove excess height in iOS 5 devices.\n */\naudio:not([controls]) {\n  display: none;\n  height: 0; }\n\n/**\n * Address `[hidden]` styling not present in IE 8/9/10.\n * Hide the `template` element in IE 8/9/11, Safari, and Firefox < 22.\n */\n[hidden],\ntemplate {\n  display: none; }\n\n/* Links\n   ========================================================================== */\n/**\n * Remove the gray background color from active links in IE 10.\n */\na {\n  text-decoration: underline;\n  cursor: pointer;\n  background-color: transparent; }\n\n/**\n * Improve readability when focused and also mouse hovered in all browsers.\n */\na:active,\na:hover {\n  outline: 0; }\n\n/* Text-level semantics\n   ========================================================================== */\n/**\n * Address styling not present in IE 8/9/10/11, Safari, and Chrome.\n */\nabbr[title] {\n  border-bottom: 1px dotted; }\n\n/**\n * Address style set to `bolder` in Firefox 4+, Safari, and Chrome.\n */\nb,\nstrong {\n  font-weight: bold; }\n\n/**\n * Address styling not present in Safari and Chrome.\n */\ndfn {\n  font-style: italic; }\n\n/**\n * Address variable `h1` font-size and margin within `section` and `article`\n * contexts in Firefox 4+, Safari, and Chrome.\n */\nh1 {\n  /*font-size: 2em;\n  margin: 0.67em 0;*/ }\n\nh1, h2, h3, h4, p, ul {\n  padding: 0;\n  margin: 0;\n  font-weight: normal; }\n\nul {\n  list-style: none; }\n\n/**\n * Address styling not present in IE 8/9.\n */\nmark {\n  background: #ff0;\n  color: #000; }\n\n/**\n * Address inconsistent and variable font size in all browsers.\n */\nsmall {\n  font-size: 80%; }\n\n/**\n * Prevent `sub` and `sup` affecting `line-height` in all browsers.\n */\nsub,\nsup {\n  font-size: 75%;\n  line-height: 0;\n  position: relative;\n  vertical-align: baseline; }\n\nsub {\n  bottom: -0.25em; }\n\n/* Embedded content\n   ========================================================================== */\n/**\n * Remove border when inside `a` element in IE 8/9/10.\n */\nimg {\n  max-width: 100%;\n  height: auto;\n  border: 0;\n  vertical-align: bottom; }\n\n/**\n * Correct overflow not hidden in IE 9/10/11.\n */\nsvg:not(:root) {\n  overflow: hidden; }\n\n/* Grouping content\n   ========================================================================== */\n/**\n * Address margin not present in IE 8/9 and Safari.\n */\n/**\n * Address differences between Firefox and other browsers.\n */\nhr {\n  box-sizing: content-box;\n  height: 0; }\n\n/**\n * Contain overflow in all browsers.\n */\npre {\n  overflow: auto; }\n\n/**\n * Address odd `em`-unit font size rendering in all browsers.\n */\ncode,\nkbd,\npre,\nsamp {\n  font-family: monospace, monospace;\n  font-size: 1em; }\n\n/* Forms\n   ========================================================================== */\n/**\n * Known limitation: by default, Chrome and Safari on OS X allow very limited\n * styling of `select`, unless a `border` property is set.\n */\n/**\n * 1. Correct color not being inherited.\n *    Known issue: affects color of disabled elements.\n * 2. Correct font properties not being inherited.\n * 3. Address margins set differently in Firefox 4+, Safari, and Chrome.\n */\nbutton,\ninput,\noptgroup,\nselect,\ntextarea {\n  color: inherit;\n  /* 1 */\n  font: inherit;\n  /* 2 */\n  margin: 0;\n  /* 3 */\n  padding: 0;\n  outline: none; }\n\n/**\n * Address `overflow` set to `hidden` in IE 8/9/10/11.\n */\nbutton {\n  overflow: visible; }\n\n/**\n * Address inconsistent `text-transform` inheritance for `button` and `select`.\n * All other form control elements do not inherit `text-transform` values.\n * Correct `button` style inheritance in Firefox, IE 8/9/10/11, and Opera.\n * Correct `select` style inheritance in Firefox.\n */\nbutton,\nselect {\n  text-transform: none; }\n\n/**\n * 1. Avoid the WebKit bug in Android 4.0.* where (2) destroys native `audio`\n *    and `video` controls.\n * 2. Correct inability to style clickable `input` types in iOS.\n * 3. Improve usability and consistency of cursor style between image-type\n *    `input` and others.\n */\nbutton,\nhtml input[type=\"button\"],\ninput[type=\"reset\"],\ninput[type=\"submit\"] {\n  -webkit-appearance: button;\n  /* 2 */\n  cursor: pointer;\n  /* 3 */ }\n\n/**\n * Re-set default cursor for disabled elements.\n */\nbutton[disabled],\nhtml input[disabled] {\n  cursor: default; }\n\n/**\n * Remove inner padding and border in Firefox 4+.\n */\nbutton::-moz-focus-inner,\ninput::-moz-focus-inner {\n  border: 0;\n  padding: 0;\n  outline: none; }\n\n/**\n * Address Firefox 4+ setting `line-height` on `input` using `!important` in\n * the UA stylesheet.\n */\ninput {\n  line-height: normal; }\n\n/**\n * It's recommended that you don't attempt to style these elements.\n * Firefox's implementation doesn't respect box-sizing, padding, or width.\n *\n * 1. Address box sizing set to `content-box` in IE 8/9/10.\n * 2. Remove excess padding in IE 8/9/10.\n */\ninput[type=\"checkbox\"],\ninput[type=\"radio\"] {\n  box-sizing: border-box;\n  /* 1 */\n  padding: 0;\n  /* 2 */ }\n\n/**\n * Fix the cursor style for Chrome's increment/decrement buttons. For certain\n * `font-size` values of the `input`, it causes the cursor style of the\n * decrement button to change from `default` to `text`.\n */\ninput[type=\"number\"]::-webkit-inner-spin-button,\ninput[type=\"number\"]::-webkit-outer-spin-button {\n  height: auto; }\n\n/**\n * 1. Address `appearance` set to `searchfield` in Safari and Chrome.\n * 2. Address `box-sizing` set to `border-box` in Safari and Chrome\n *    (include `-moz` to future-proof).\n */\ninput[type=\"search\"] {\n  -webkit-appearance: textfield;\n  /* 1 */\n  /* 2 */\n  box-sizing: border-box; }\n\n/**\n * Remove inner padding and search cancel button in Safari and Chrome on OS X.\n * Safari (but not Chrome) clips the cancel button when the search input has\n * padding (and `textfield` appearance).\n */\ninput[type=\"search\"]::-webkit-search-cancel-button,\ninput[type=\"search\"]::-webkit-search-decoration {\n  -webkit-appearance: none; }\n\n/**\n * Define consistent border, margin, and padding.\n */\nfieldset {\n  margin: 0;\n  padding: 0;\n  border: 0; }\n\n/**\n * 1. Correct `color` not being inherited in IE 8/9/10/11.\n * 2. Remove padding so people aren't caught out if they zero out fieldsets.\n */\nlegend {\n  border: 0;\n  /* 1 */\n  padding: 0;\n  /* 2 */ }\n\n/**\n * Remove default vertical scrollbar in IE 8/9/10/11.\n */\ntextarea {\n  overflow: auto; }\n\n/**\n * Don't inherit the `font-weight` (applied by a rule above).\n * NOTE: the default cannot safely be changed in Chrome and Safari on OS X.\n */\noptgroup {\n  font-weight: bold; }\n\n/* Tables\n   ========================================================================== */\n/**\n * Remove most spacing between table cells.\n */\ntable {\n  border-collapse: collapse;\n  border-spacing: 0; }\n\ntd,\nth {\n  padding: 0; }\n\n.mixin-pseudo, #header .search:after, .form__item input[type=\"checkbox\"] + label:before, .modal-form__item input[type=\"checkbox\"] + label:before, .info-clinic__item input[type=\"checkbox\"] + label:before, .doctor-form__item input[type=\"checkbox\"] + label:before, .appointment-form__item input[type=\"checkbox\"] + label:before, .form__item input[type=\"checkbox\"]:checked + label:after, .modal-form__item input[type=\"checkbox\"]:checked + label:after, .info-clinic__item input[type=\"checkbox\"]:checked + label:after, .doctor-form__item input[type=\"checkbox\"]:checked + label:after, .appointment-form__item input[type=\"checkbox\"]:checked + label:after, .header-nav--promo-active:after, .calendar-legend span:after, .admin-list-line.disabled:before, .schedule:before, .schedule-block-left:before, .schedule-block-left:after {\n  content: \"\";\n  display: block;\n  position: absolute; }\n\n.mixin-inline-block, .cancel, .form__item input[type=\"checkbox\"] + label, .modal-form__item input[type=\"checkbox\"] + label, .info-clinic__item input[type=\"checkbox\"] + label, .doctor-form__item input[type=\"checkbox\"] + label, .appointment-form__item input[type=\"checkbox\"] + label, .doctor--user-rating .doctor__fields > * {\n  display: inline-block;\n  vertical-align: baseline; }\n\nhtml {\n  overflow-y: scroll; }\n\nbody {\n  position: relative;\n  background-color: #FFF;\n  background-image: url(" + __webpack_require__(372) + "); }\n\n* {\n  font-family: \"Korolev\", Tahoma, Arial, sans-serif; }\n\n#header {\n  min-height: 100px;\n  background: #FFF; }\n  #header .wrapper {\n    width: 900px;\n    margin: 0 auto; }\n  #header .search {\n    position: relative;\n    font-weight: 500;\n    font-size: 14px;\n    color: #2BB673;\n    line-height: 28px;\n    text-decoration: none; }\n    #header .search:after {\n      background: url(" + __webpack_require__(373) + ") no-repeat right center;\n      width: 28px;\n      height: 28px;\n      top: 0;\n      right: -35px; }\n  #header .lang {\n    font-weight: 300;\n    font-size: 14px;\n    color: #D1ECEE; }\n    #header .lang a {\n      color: #2BB673;\n      text-decoration: none; }\n\n.container {\n  margin: 30px auto;\n  width: 900px;\n  -webkit-flex-grow: 1;\n  -webkit-box-flex: 1;\n  -moz-flex-grow: 1;\n  -ms-flex-positive: 1;\n  flex-grow: 1; }\n  .container--error {\n    margin: 0 auto;\n    background: #FFF; }\n    .container--error .main, .container--error .form, .container--error .modal-form, .container--error .doctor-form, .container--error .appointment-form {\n      background: #FFF; }\n    .container--error .main {\n      box-shadow: none; }\n  .container--user {\n    margin: 0 auto; }\n    .container--user #header {\n      background: #D1ECEE;\n      padding: 20px 25px; }\n      .container--user #header .logo-admin {\n        margin-left: 0;\n        margin-right: auto;\n        margin-bottom: 0; }\n    .container--user .main, .container--user .form, .container--user .modal-form, .container--user .doctor-form, .container--user .appointment-form {\n      background: #FFF; }\n    .container--user .main {\n      box-shadow: none; }\n\n.main {\n  padding: 20px 25px;\n  background: #D1ECEE; }\n  .main-header {\n    margin-bottom: 10px; }\n    .main-header .select-search {\n      background: #FFF;\n      box-shadow: 0 0 0 1px #2BB673;\n      padding: 15px 10px; }\n      .main-header .select-search .Select {\n        min-width: 10%;\n        line-height: 1.5;\n        margin-right: 5px; }\n        .main-header .select-search .Select:first-child, .main-header .select-search .Select:nth-child(2) {\n          -webkit-flex-basis: 50%;\n          -moz-flex-basis: 50%;\n          -ms-flex-preferred-size: 50%;\n          flex-basis: 50%; }\n        .main-header .select-search .Select:last-child {\n          margin-right: 0; }\n          .main-header .select-search .Select:last-child .Select-menu-outer {\n            width: 200%;\n            right: 0; }\n        .main-header .select-search .Select-control {\n          box-shadow: 0 1px 0 0 #D1ECEE; }\n          .main-header .select-search .Select-control:hover {\n            box-shadow: 0 1px 0 0 #2BB673; }\n        .main-header .select-search .Select-placeholder, .main-header .select-search .Select-value {\n          max-width: 90%;\n          overflow: hidden;\n          text-overflow: ellipsis;\n          white-space: nowrap; }\n        .main-header .select-search .Select-arrow-zone {\n          padding-top: 2px; }\n        .main-header .select-search .Select-clear-zone:before {\n          top: 0; }\n        .main-header .select-search .Select-menu-outer {\n          width: 150%; }\n\n.brd, .main, .tip__text, input[type=\"password\"],\ninput[type=\"text\"],\ntextarea, .form__item input[type=\"radio\"] + label, .modal-form__item input[type=\"radio\"] + label, .info-clinic__item input[type=\"radio\"] + label, .doctor-form__item input[type=\"radio\"] + label, .appointment-form__item input[type=\"radio\"] + label, form .Select, .chosen-specs__item, .page-nav__item > *, .info-clinic__map, .stats__graph {\n  box-shadow: inset 0 0 0 1px #2BB673; }\n  .brd-top, .form, .modal-form, .doctor-form, .appointment-form, .modal-form-auth-block, .promotion__item, .doctor {\n    box-shadow: inset 0 1px 0 0 #2BB673; }\n  .brd-bottom, .modal-form fieldset:not(:last-of-type), .modal-form-list__item span, .vacation .schedule-block-time__line div, .info-clinic-general-block, .schedule-block-time__line div:not(:first-child), .stats {\n    box-shadow: inset 0 -1px 0 0 #2BB673; }\n  .brd-left {\n    box-shadow: inset 1px 0 0 0 #2BB673; }\n  .brd-right {\n    box-shadow: inset -1px 0 0 0 #2BB673; }\n\n.brd-cyan {\n  box-shadow: inset 0 0 0 1px #D1ECEE; }\n  .brd-cyan-top {\n    box-shadow: inset 0 1px 0 0 #D1ECEE; }\n  .brd-cyan-bottom {\n    box-shadow: inset 0 -1px 0 0 #D1ECEE; }\n  .brd-cyan-left {\n    box-shadow: inset 1px 0 0 0 #D1ECEE; }\n  .brd-cyan-right {\n    box-shadow: inset -1px 0 0 0 #D1ECEE; }\n\n.text-darkgreen {\n  color: #006737; }\n\n.text-green {\n  color: #2BB673; }\n\n.bg-lightgreen {\n  background-color: #C6E5CF; }\n\n.add-edit {\n  display: block;\n  font-weight: 500;\n  font-size: 24px;\n  color: #FFF;\n  margin-bottom: 10px;\n  background: #2BB673;\n  line-height: 40px;\n  text-align: center;\n  text-transform: uppercase;\n  text-decoration: none;\n  transition: background 0.5s ease; }\n  .add-edit:hover {\n    background: #006737; }\n  .add-edit:active {\n    background: #acdde0; }\n  .add-edit i {\n    margin-right: 5px; }\n\n.add-new-line, .schedule-block__btn {\n  font-weight: 300;\n  font-size: 14px;\n  color: #2BB673;\n  text-align: center; }\n  .add-new-line:hover, .schedule-block__btn:hover {\n    color: #006737; }\n  .add-new-line:active, .schedule-block__btn:active {\n    color: #acdde0; }\n  .add-new-line i:hover, .schedule-block__btn i:hover {\n    color: #EE1D24; }\n  .add-new-line i:active, .schedule-block__btn i:active {\n    color: #acdde0; }\n\n.cancel {\n  margin-bottom: 10px;\n  padding: 0 10px;\n  line-height: 33px;\n  border-radius: 3px;\n  background: #EE1D24;\n  font-weight: 500;\n  font-size: 16px;\n  color: #FFF;\n  text-decoration: none;\n  transition: background 0.5s ease; }\n  .cancel i {\n    margin-right: 3px; }\n  .cancel:hover, .cancel:active {\n    background: #c90f15; }\n\n.break {\n  height: 0;\n  clear: both; }\n\n.invisible, input[type=\"checkbox\"],\ninput[type=\"radio\"] {\n  display: none; }\n\n.disabled {\n  opacity: 0.5; }\n  .disabled * {\n    cursor: default; }\n  .disabled a {\n    visibility: hidden; }\n\n.edit, .upload-image input[type=\"file\"] + label {\n  font-weight: 300;\n  font-size: 14px;\n  color: #2BB673;\n  transition: all 0.5s ease;\n  cursor: pointer; }\n  .edit:hover, .upload-image input[type=\"file\"] + label:hover {\n    color: #006737; }\n  .edit:active, .upload-image input[type=\"file\"] + label:active {\n    color: #acdde0; }\n  .edit i, .upload-image input[type=\"file\"] + label i {\n    margin-right: 2px; }\n  .edit--cancel {\n    color: #EE1D24; }\n    .edit--cancel:hover {\n      color: #c90f15; }\n    .edit--cancel:active {\n      color: #acdde0; }\n\n.logo, .logo-admin {\n  display: block;\n  width: 95px;\n  height: 21px; }\n\n.logo-admin, .logo-superuser {\n  margin-left: auto;\n  margin-bottom: 10px; }\n\n.logo {\n  background: url(" + __webpack_require__(374) + ") no-repeat center center; }\n\n.logo-admin {\n  background: url(" + __webpack_require__(375) + ") no-repeat center center; }\n\n.invalid-input input[type=\"text\"], .invalid-input input[type=\"password\"], .invalid-input .Select {\n  color: #EE1D24;\n  box-shadow: inset 0 0 0 1px #EE1D24; }\n  .invalid-input input[type=\"text\"]:hover, .invalid-input input[type=\"password\"]:hover, .invalid-input .Select:hover {\n    color: #EE1D24; }\n  .invalid-input input[type=\"text\"]:active, .invalid-input input[type=\"password\"]:active, .invalid-input .Select:active {\n    color: #acdde0; }\n  .invalid-input input[type=\"text\"]:hover, .invalid-input input[type=\"password\"]:hover, .invalid-input .Select:hover {\n    box-shadow: inset 0 0 0 2px #EE1D24; }\n  .invalid-input input[type=\"text\"]:focus, .invalid-input input[type=\"password\"]:focus, .invalid-input .Select:focus {\n    color: #EE1D24;\n    box-shadow: inset 0 0 0 2px #EE1D24; }\n\n.invalid-input .Select input {\n  box-shadow: inset 0 1px 0 0 #EE1D24, inset 0 -1px 0 0 #EE1D24; }\n\n.invalid-input .Select:hover .Select-input > input {\n  box-shadow: inset 0 2px 0 0 #EE1D24, inset 0 -2px 0 0 #EE1D24; }\n\n.invalid-input.calendar {\n  box-shadow: inset 0 0 0 1px #EE1D24; }\n\n.upload-image i {\n  margin-right: 2px; }\n\n.upload-image input[type=\"file\"] {\n  display: none; }\n\n.upload-image label {\n  text-decoration: underline;\n  margin-right: 65px; }\n\n.upload-image__file-name {\n  font-weight: 300;\n  font-size: 14px;\n  color: #2BB673;\n  white-space: nowrap;\n  cursor: default; }\n\n.tip {\n  position: relative; }\n  .tip i {\n    position: relative;\n    z-index: 110;\n    color: #acdde0;\n    cursor: pointer;\n    margin-left: 5px; }\n    .tip i:hover {\n      color: #2BB673; }\n  .tip__text {\n    display: none;\n    position: absolute;\n    z-index: 100;\n    width: 250px;\n    padding: 20px 12px 15px;\n    top: 0;\n    left: 0;\n    background: #FFF;\n    border-radius: 5px;\n    line-height: 1.5;\n    font-weight: 300;\n    font-size: 13px;\n    color: #6D6E71; }\n  .tip:focus {\n    outline: none; }\n    .tip:focus i {\n      color: #2BB673; }\n    .tip:focus .tip__text {\n      display: block; }\n\n.warning-text {\n  font-weight: 300;\n  font-size: 14px;\n  color: #6D6E71; }\n  .warning-text i {\n    color: #EE1D24;\n    margin-right: 5px; }\n\n.full-width input,\n.full-width textarea {\n  -webkit-flex-grow: 1;\n  -webkit-box-flex: 1;\n  -moz-flex-grow: 1;\n  -ms-flex-positive: 1;\n  flex-grow: 1;\n  width: 100%; }\n\n.header-form {\n  font-weight: 500;\n  font-size: 20px;\n  color: #A6A9AB;\n  text-transform: uppercase;\n  margin-bottom: 10px; }\n  .header-form--lower {\n    text-transform: lowercase; }\n\n.terms {\n  position: absolute;\n  bottom: 0;\n  font-weight: 300;\n  font-size: 12px;\n  color: #006737;\n  font-style: italic; }\n  .terms:hover {\n    color: #2BB673; }\n  .terms:active {\n    color: #acdde0; }\n\n.icon-paid {\n  color: #FFCC66; }\n\n.icon-in-search, .icon-edit {\n  color: #2BB673; }\n\n.icon-not-in-search {\n  color: #EE1D24; }\n\n.status--paid:before {\n  font-family: \"FontAwesome\";\n  content: \"\\F153\";\n  display: block;\n  position: absolute;\n  color: #FFCC66; }\n\n.status--in-search:before {\n  font-family: \"FontAwesome\";\n  content: \"\\F00C\";\n  display: block;\n  position: absolute;\n  color: #2BB673; }\n\n.status--not-in-search:before {\n  font-family: \"FontAwesome\";\n  content: \"\\F00D\";\n  display: block;\n  position: absolute;\n  color: #EE1D24; }\n\n.status--paid:before, .status--in-search:before, .status--not-in-search:before {\n  position: static; }\n\n.status-clinic > * {\n  width: 16px;\n  height: 16px;\n  margin: 0 auto; }\n\n.status-clinic--inactive > * {\n  background: url(" + __webpack_require__(376) + "); }\n\n.status-clinic--completed > * {\n  background: url(" + __webpack_require__(377) + "); }\n\n.status-clinic--registered > * {\n  background: url(" + __webpack_require__(378) + "); }\n\n.status-clinic--visited > * {\n  background: url(" + __webpack_require__(379) + "); }\n\n#search {\n  width: 100%;\n  height: 230px;\n  background-image: url(" + __webpack_require__(372) + "); }\n  #search #search-container {\n    width: 850px;\n    height: 100%;\n    margin-left: auto;\n    margin-right: auto;\n    position: relative;\n    padding-top: 1px; }\n    #search #search-container .promocoes {\n      width: 120px;\n      height: 25px;\n      line-height: 25px;\n      text-align: center;\n      font: 700 20px \"Korolev\", Tahoma, Arial, sans-serif;\n      text-transform: uppercase;\n      text-decoration: none;\n      color: white;\n      background-color: #EE1D24;\n      display: block;\n      position: absolute;\n      top: 0;\n      right: 0; }\n    #search #search-container .buttons a {\n      display: block;\n      height: 30px;\n      font: 300 12px \"Korolev\", Tahoma, Arial, sans-serif;\n      text-decoration: none;\n      line-height: 30px;\n      text-align: center;\n      cursor: default; }\n    #search #search-container .buttons a.first {\n      width: 94px;\n      background: url(" + __webpack_require__(380) + ");\n      color: #2BB673; }\n      #search #search-container .buttons a.first.current {\n        background: url(" + __webpack_require__(381) + ");\n        color: white;\n        cursor: pointer; }\n    #search #search-container .buttons a.other {\n      width: 111px;\n      background: url(" + __webpack_require__(382) + ");\n      color: #2BB673;\n      margin-left: -21px; }\n      #search #search-container .buttons a.other.current {\n        background: url(" + __webpack_require__(383) + ");\n        color: white;\n        cursor: pointer; }\n    #search #search-container .buttons span {\n      font: 700 17px \"Korolev\", Tahoma, Arial, sans-serif;\n      color: #006737;\n      line-height: 30px;\n      margin: 0 20px; }\n    #search #search-container .buttons img {\n      margin-right: 3px;\n      margin-top: 12px;\n      width: 7px;\n      height: 8px; }\n    #search #search-container #search-bar {\n      height: 50px;\n      border: 1px solid #2BB673;\n      background-color: white; }\n      #search #search-container #search-bar .specs {\n        width: 345px;\n        margin-top: 18px;\n        margin-left: 10px; }\n      #search #search-container #search-bar .location {\n        width: 345px;\n        margin-top: 18px;\n        margin-left: 10px; }\n      #search #search-container #search-bar .pesquisar {\n        font-weight: 500;\n        font-size: 14px;\n        color: #2BB673;\n        height: 28px;\n        padding-right: 35px;\n        line-height: 28px;\n        text-transform: uppercase;\n        border: 0;\n        /*background: none;*/\n        background: url(" + __webpack_require__(384) + ") no-repeat right center;\n        margin-top: 11px; }\n\nbutton {\n  cursor: pointer; }\n\ninput,\ntextarea {\n  display: block; }\n\ninput[type=\"password\"],\ninput[type=\"text\"],\ntextarea {\n  background: #FFF;\n  border: 0;\n  transition: box-shadow 0.5s ease;\n  font-weight: 300;\n  font-size: 13px;\n  color: #6D6E71; }\n  input[type=\"password\"]:hover,\n  input[type=\"text\"]:hover,\n  textarea:hover {\n    box-shadow: inset 0 0 0 2px #2BB673; }\n  input[type=\"password\"]:focus,\n  input[type=\"text\"]:focus,\n  textarea:focus {\n    box-shadow: inset 0 0 0 2px #2BB673; }\n\ninput[type=\"password\"],\ninput[type=\"text\"] {\n  height: 33px;\n  line-height: 33px;\n  text-align: center; }\n\ntextarea {\n  resize: vertical;\n  margin: 0;\n  padding: 10px;\n  line-height: 1.5; }\n\nimg.photo_circular {\n  width: 130px;\n  height: 130px;\n  border-radius: 50%;\n  border: 1px solid #006737; }\n\nimg.photo_small {\n  width: 70px;\n  height: 70px; }\n\n.form, .modal-form, .doctor-form, .appointment-form {\n  width: 100%;\n  padding: 10px 0;\n  background: #D1ECEE; }\n  .form-options-radio {\n    width: 315px; }\n    .form-options-radio .form__item, .form-options-radio .modal-form__item, .form-options-radio .info-clinic__item, .form-options-radio .doctor-form__item, .form-options-radio .appointment-form__item {\n      flex-grow: 1;\n      margin-bottom: 0;\n      transition: all 0.5s ease; }\n  .form-options--appointments {\n    margin-left: auto;\n    margin-bottom: 10px; }\n  .form__title {\n    text-transform: uppercase;\n    font-weight: 20px;\n    font-size: 600;\n    color: #2BB673; }\n  .form__header {\n    width: 100%;\n    font-weight: 500;\n    font-size: 20px;\n    color: #A6A9AB;\n    text-transform: uppercase;\n    margin-bottom: 10px; }\n    .form__header--lower {\n      text-transform: lowercase; }\n    .form__header .edit, .form__header .upload-image input[type=\"file\"] + label, .upload-image .form__header input[type=\"file\"] + label {\n      text-transform: none; }\n  .form__item, .modal-form__item, .info-clinic__item, .doctor-form__item, .appointment-form__item {\n    line-height: 33px;\n    margin-bottom: 10px; }\n    .form__item label, .modal-form__item label, .info-clinic__item label, .doctor-form__item label, .appointment-form__item label {\n      min-width: 20%;\n      font-weight: 500;\n      font-size: 16px;\n      color: #006737; }\n    .form__item input[type=\"text\"], .modal-form__item input[type=\"text\"], .info-clinic__item input[type=\"text\"], .doctor-form__item input[type=\"text\"], .appointment-form__item input[type=\"text\"], .form__item input[type=\"password\"], .modal-form__item input[type=\"password\"], .info-clinic__item input[type=\"password\"], .doctor-form__item input[type=\"password\"], .appointment-form__item input[type=\"password\"] {\n      width: 315px;\n      max-height: 33px;\n      padding: 0 10px; }\n    .form__item textarea, .modal-form__item textarea, .info-clinic__item textarea, .doctor-form__item textarea, .appointment-form__item textarea {\n      -webkit-flex-grow: 1;\n      -webkit-box-flex: 1;\n      -moz-flex-grow: 1;\n      -ms-flex-positive: 1;\n      flex-grow: 1;\n      width: 100%;\n      min-height: 150px; }\n    .form__item sup, .modal-form__item sup, .info-clinic__item sup, .doctor-form__item sup, .appointment-form__item sup {\n      top: -5px;\n      color: #EE1D24; }\n    .form__item input[type=\"checkbox\"] + label, .modal-form__item input[type=\"checkbox\"] + label, .info-clinic__item input[type=\"checkbox\"] + label, .doctor-form__item input[type=\"checkbox\"] + label, .appointment-form__item input[type=\"checkbox\"] + label {\n      position: relative;\n      padding-right: 20px;\n      cursor: pointer; }\n      .form__item input[type=\"checkbox\"] + label:before, .modal-form__item input[type=\"checkbox\"] + label:before, .info-clinic__item input[type=\"checkbox\"] + label:before, .doctor-form__item input[type=\"checkbox\"] + label:before, .appointment-form__item input[type=\"checkbox\"] + label:before {\n        top: 9px;\n        right: 0;\n        width: 15px;\n        height: 15px;\n        box-shadow: inset 0 0 0 1px #2BB673; }\n    .form__item input[type=\"checkbox\"]:checked + label:after, .modal-form__item input[type=\"checkbox\"]:checked + label:after, .info-clinic__item input[type=\"checkbox\"]:checked + label:after, .doctor-form__item input[type=\"checkbox\"]:checked + label:after, .appointment-form__item input[type=\"checkbox\"]:checked + label:after {\n      top: 13px;\n      right: 4px;\n      width: 7px;\n      height: 7px;\n      background: #2BB673; }\n    .form__item input[type=\"radio\"] + label, .modal-form__item input[type=\"radio\"] + label, .info-clinic__item input[type=\"radio\"] + label, .doctor-form__item input[type=\"radio\"] + label, .appointment-form__item input[type=\"radio\"] + label {\n      width: 100%;\n      transition: box-shadow 0.5s ease;\n      font-weight: 300;\n      font-size: 13px;\n      color: #6D6E71;\n      background: #FFF;\n      text-align: center;\n      cursor: pointer; }\n    .form__item input[type=\"radio\"]:checked + label, .modal-form__item input[type=\"radio\"]:checked + label, .info-clinic__item input[type=\"radio\"]:checked + label, .doctor-form__item input[type=\"radio\"]:checked + label, .appointment-form__item input[type=\"radio\"]:checked + label {\n      background: #2BB673;\n      color: #FFF; }\n    .form__item input[type=\"radio\"] + label:before, .modal-form__item input[type=\"radio\"] + label:before, .info-clinic__item input[type=\"radio\"] + label:before, .doctor-form__item input[type=\"radio\"] + label:before, .appointment-form__item input[type=\"radio\"] + label:before {\n      border-radius: 50%; }\n    .form__item input[type=\"radio\"]:checked + label:after, .modal-form__item input[type=\"radio\"]:checked + label:after, .info-clinic__item input[type=\"radio\"]:checked + label:after, .doctor-form__item input[type=\"radio\"]:checked + label:after, .appointment-form__item input[type=\"radio\"]:checked + label:after {\n      border-radius: 50%; }\n    .form__item .tip:hover, .modal-form__item .tip:hover, .info-clinic__item .tip:hover, .doctor-form__item .tip:hover, .appointment-form__item .tip:hover {\n      outline: none; }\n      .form__item .tip:hover i, .modal-form__item .tip:hover i, .info-clinic__item .tip:hover i, .doctor-form__item .tip:hover i, .appointment-form__item .tip:hover i {\n        color: #2BB673; }\n      .form__item .tip:hover .tip__text, .modal-form__item .tip:hover .tip__text, .info-clinic__item .tip:hover .tip__text, .doctor-form__item .tip:hover .tip__text, .appointment-form__item .tip:hover .tip__text {\n        display: block; }\n  .form__btn {\n    margin: 0 auto; }\n  .form--promo-page .form__item .rdt input[type=\"text\"], .form--promo-page .modal-form__item .rdt input[type=\"text\"], .form--promo-page .info-clinic__item .rdt input[type=\"text\"], .form--promo-page .doctor-form__item .rdt input[type=\"text\"], .form--promo-page .appointment-form__item .rdt input[type=\"text\"] {\n    width: 157.5px; }\n  .form--promo-page .form__item--image img {\n    width: 520px;\n    height: 150px; }\n  .form--promo-page .form__item--image .upload-image {\n    margin-left: 20%; }\n  .form--user-rating {\n    box-shadow: none; }\n\n.score-points {\n  width: 30%; }\n  .score-points > input[type=\"radio\"] + label {\n    display: block;\n    min-width: 0;\n    width: 38px;\n    height: 38px;\n    background: #2BB673;\n    border-radius: 50%;\n    cursor: pointer;\n    box-shadow: none; }\n  .score-points > input[type=\"radio\"]:checked ~ label {\n    background: #FFF;\n    border: 1px solid #2BB673; }\n  .score-points > input[type=\"radio\"]:checked + label {\n    background: #2BB673; }\n\n.Select {\n  position: relative;\n  background: #FFF;\n  font-weight: 600;\n  font-size: 13px;\n  color: #2BB673;\n  cursor: pointer; }\n  .Select-control {\n    position: relative; }\n  .Select > .Select-control .Select-value, .Select-placeholder {\n    position: absolute;\n    bottom: 0;\n    left: 0;\n    right: 0; }\n  .Select-placeholder {\n    color: #939598; }\n  .Select-input {\n    width: 96%;\n    outline: none; }\n    .Select-input > input {\n      max-width: 96%;\n      border: 0;\n      box-shadow: none; }\n  .Select-arrow-zone, .Select-clear-zone {\n    position: relative;\n    text-align: center; }\n  .Select-clear-zone {\n    width: 15px; }\n    .Select-clear-zone:hover:before {\n      color: #EE1D24; }\n    .Select-clear-zone:before {\n      font-family: \"FontAwesome\";\n      content: \"\\F00D\";\n      display: block;\n      position: absolute;\n      font-weight: 300;\n      font-size: 12px;\n      line-height: 1;\n      color: #939598;\n      top: 10px;\n      left: 0;\n      transition: all 0.5s ease; }\n  .Select-clear {\n    display: none; }\n  .Select-arrow {\n    display: block;\n    width: 0;\n    height: 0;\n    border-top: 8px solid #2BB673;\n    border-left: 4px solid transparent;\n    border-right: 4px solid transparent; }\n  .Select-menu-outer {\n    position: absolute;\n    margin-top: -1px;\n    top: 100%;\n    width: 100%;\n    z-index: 100;\n    border: 1px solid #2BB673;\n    border-top: 1px solid #D1ECEE;\n    background: #FFF; }\n  .Select-menu {\n    max-height: 300px;\n    overflow-y: auto; }\n  .Select-noresults, .Select-option, form .Select-search-prompt {\n    min-height: 33px;\n    padding: 5px 7px;\n    line-height: 1.5;\n    color: #6D6E71; }\n  .Select-option, form .Select-search-prompt {\n    cursor: pointer; }\n    .Select-option.is-selected, form .is-selected.Select-search-prompt {\n      color: #2BB673; }\n    .Select-option.is-focused, form .is-focused.Select-search-prompt {\n      background-color: #2BB673;\n      color: #FFF; }\n  .Select-noresults {\n    color: #adafb1;\n    cursor: default; }\n\n.has-value.is-pseudo-focused .Select-input {\n  opacity: 0; }\n\nform .Select {\n  width: 315px;\n  height: 33px;\n  min-width: 315px;\n  line-height: 33px;\n  margin-bottom: 10px;\n  padding: 0 10px;\n  transition: box-shadow 0.5s ease; }\n  form .Select-placeholder {\n    font-weight: 300;\n    font-size: 13px;\n    color: #6D6E71; }\n  form .Select-input > input {\n    height: 33px;\n    line-height: inherit;\n    box-shadow: inset 0 1px 0 0 #2BB673, inset 0 -1px 0 0 #2BB673;\n    transition: box-shadow 0.5s ease; }\n  form .Select-arrow-zone {\n    padding-top: 12.5px; }\n  form .Select-menu-outer {\n    left: 0;\n    margin-top: -2px; }\n  form .Select:hover {\n    box-shadow: inset 0 0 0 2px #2BB673; }\n    form .Select:hover .Select-input > input {\n      box-shadow: inset 0 2px 0 0 #2BB673, inset 0 -2px 0 0 #2BB673; }\n\n.shadow-layer {\n  position: fixed;\n  z-index: 99999;\n  top: 0;\n  width: 100%;\n  height: 100%;\n  background: rgba(255, 255, 255, 0.8); }\n  .shadow-layer i {\n    margin: 30% 50%;\n    color: #2BB673;\n    font-size: 100px; }\n\n.alert {\n  position: fixed;\n  z-index: 1000;\n  top: 0;\n  width: 100%;\n  height: 100%;\n  background: rgba(0, 0, 0, 0.6); }\n  .alert-block {\n    position: relative;\n    min-width: 500px;\n    padding: 20px 25px 20px;\n    font-weight: 500;\n    font-size: 16px;\n    color: #221E1F;\n    line-height: 1.5;\n    text-align: center;\n    background: #FFF;\n    font-size: 0; }\n    .alert-block .alert__title {\n      font-weight: 600;\n      font-size: 44px;\n      text-transform: uppercase; }\n      .alert-block .alert__title .thin {\n        font-weight: 300; }\n    .alert-block--success {\n      box-shadow: 0 0 0 2px #2BB673; }\n      .alert-block--success .alert__title {\n        color: #2BB673; }\n    .alert-block--fail, .alert-block--confirm {\n      box-shadow: 0 0 0 2px #EE1D24; }\n      .alert-block--fail .alert__title, .alert-block--confirm .alert__title {\n        color: #EE1D24; }\n  .alert__status {\n    font-weight: 300;\n    font-size: 18px;\n    color: #6D6E71; }\n  .alert__text {\n    font-weight: 300;\n    font-size: 14px;\n    color: #6D6E71;\n    text-align: justify; }\n    .alert__text--additional {\n      margin: 20px 0 20px;\n      text-align: center;\n      text-transform: uppercase;\n      font-size: 18px; }\n    .alert__text--error {\n      margin-top: 20px;\n      color: #EE1D24; }\n      .alert__text--error a {\n        font-weight: 600; }\n    .alert__text--warning {\n      text-align: center; }\n      .alert__text--warning .attention {\n        font-weight: 600;\n        color: #EE1D24; }\n  .alert__close {\n    position: absolute;\n    top: 5px;\n    right: 5px;\n    font-size: 16px;\n    line-height: 1; }\n    .alert__close:hover {\n      color: #EE1D24; }\n    .alert__close:active {\n      color: #acdde0; }\n  .alert-info {\n    margin: 0 -25px;\n    margin-bottom: 20px;\n    padding: 10px 25px;\n    background: #D1ECEE; }\n    .alert-info-block {\n      text-align: left; }\n    .alert-info__label, .alert-info__value {\n      width: 50%;\n      line-height: 2; }\n    .alert-info__label {\n      font-weight: 500;\n      font-size: 16px;\n      color: #006737; }\n    .alert-info__value {\n      font-weight: 500;\n      font-size: 16px;\n      color: #6D6E71; }\n    .alert-info__main:first-of-type {\n      margin-right: 15px; }\n    .alert-info__additional {\n      font-weight: 300;\n      font-size: 12px;\n      color: #6D6E71;\n      line-height: 1.5;\n      display: block; }\n  .alert .btn {\n    display: inline-block;\n    min-width: 35%;\n    margin-top: 20px; }\n    .alert .btn--center {\n      margin: auto;\n      margin-top: 20px; }\n    .alert .btn--yes {\n      margin-right: 20px; }\n    .alert .btn--no {\n      background: #EE1D24; }\n      .alert .btn--no:hover {\n        background: #c90f15; }\n      .alert .btn--no:active {\n        background: #acdde0; }\n\n.header-nav {\n  padding-right: 10px; }\n  .header-nav--promo-active {\n    position: relative; }\n    .header-nav--promo-active:after {\n      width: 100%;\n      height: 8px;\n      left: 0;\n      bottom: -8px;\n      background: #EE1D24; }\n  .header-nav__list {\n    -webkit-flex-grow: 1;\n    -webkit-box-flex: 1;\n    -moz-flex-grow: 1;\n    -ms-flex-positive: 1;\n    flex-grow: 1; }\n  .header-nav__item {\n    max-width: 130px; }\n    .header-nav__item:first-of-type {\n      padding-left: 12px;\n      background: #FFF;\n      box-shadow: inset 1px 0 0 0 #2BB673;\n      max-width: 220px; }\n      .header-nav__item:first-of-type:hover {\n        color: #FFF;\n        background: #006737;\n        cursor: pointer;\n        box-shadow: inset 1px 0 0 0 #2BB673, 1px 1px 0 0 #006737; }\n        .header-nav__item:first-of-type:hover .header-nav__link {\n          color: inherit;\n          background: inherit;\n          box-shadow: inset -1px 0 0 0 #2BB673, inset 0 1px 0 0 #2BB673, 0 1px 0 0 #006737; }\n      .header-nav__item:first-of-type:active {\n        color: #2BB673;\n        background: #D1ECEE;\n        cursor: pointer;\n        box-shadow: inset 1px 0 0 0 #2BB673, 1px 1px 0 0 #2BB673; }\n        .header-nav__item:first-of-type:active .header-nav__link {\n          color: inherit;\n          background: inherit;\n          box-shadow: inset -1px 0 0 0 #2BB673, inset 0 1px 0 0 #2BB673, 0 1px 0 0 #2BB673; }\n    .header-nav__item--active .header-nav__link {\n      background: #D1ECEE;\n      box-shadow: inset -1px 0 0 0 #2BB673, inset 0 1px 0 0 #2BB673, 0 1px 0 0 #D1ECEE; }\n      .header-nav__item--active .header-nav__link:hover {\n        background: #006737;\n        box-shadow: inset -1px 0 0 0 #2BB673, inset 0 1px 0 0 #2BB673, 0 1px 0 0 #006737; }\n      .header-nav__item--active .header-nav__link:active {\n        background: #D1ECEE;\n        box-shadow: inset -1px 0 0 0 #2BB673, inset 0 1px 0 0 #2BB673, 0 1px 0 0 #2BB673; }\n    .header-nav__item--active:first-of-type {\n      background: #D1ECEE;\n      box-shadow: inset 1px 0 0 0 #2BB673, 1px 1px 0 0 #D1ECEE; }\n  .header-nav__link {\n    display: block;\n    width: 100%;\n    padding: 0 15px;\n    line-height: 40px;\n    background: #FFF;\n    box-shadow: inset -1px 0 0 0 #2BB673, inset 0 1px 0 0 #2BB673;\n    font-weight: 600;\n    font-size: 20px;\n    color: #2BB673;\n    text-decoration: none;\n    transform: skewX(30deg); }\n    .header-nav__link-text {\n      display: block;\n      transform: skewX(-30deg);\n      max-width: 100%;\n      overflow: hidden;\n      text-overflow: ellipsis;\n      white-space: nowrap;\n      text-overflow: clip; }\n    .header-nav__link:hover {\n      color: #FFF;\n      background: #006737; }\n    .header-nav__link:active {\n      color: #2BB673;\n      background: #D1ECEE; }\n  .header-nav__promo {\n    padding: 0 10px;\n    background: #EE1D24;\n    font-weight: 600;\n    font-size: 20px;\n    color: #FFF;\n    text-align: center;\n    text-transform: uppercase;\n    text-decoration: none;\n    transition: background 0.5s ease; }\n    .header-nav__promo:hover {\n      background: #2BB673; }\n    .header-nav__promo:active {\n      background: #D1ECEE; }\n  .header-nav__sign-out {\n    margin-left: 20px;\n    font-size: 26px;\n    line-height: 1;\n    color: #2BB673;\n    cursor: pointer; }\n\n.select {\n  position: relative; }\n  .select-search {\n    margin-bottom: 10px; }\n  .select-period__label {\n    display: inline-block;\n    line-height: 33px;\n    font-weight: 500;\n    font-size: 16px;\n    color: #006737; }\n  .select-period .rdt input[type=\"text\"] {\n    width: 145px;\n    margin-left: 15px; }\n  .select-period .rdt:first-of-type .rdtPicker {\n    left: 15px; }\n  .select-period .rdt:last-of-type .rdtPicker {\n    right: 0; }\n  .select .cancel {\n    position: absolute;\n    margin: 0;\n    bottom: 0;\n    right: 0; }\n\n.btn {\n  display: block;\n  max-width: 30%;\n  line-height: 44px;\n  padding: 0 30px;\n  background: #2BB673;\n  transform: skewX(30deg);\n  font-weight: 600;\n  font-size: 19px;\n  color: #FFF;\n  border: 0;\n  transition: background 0.5s ease; }\n  .btn > * {\n    display: block;\n    transform: skewX(-30deg);\n    max-width: 100%;\n    overflow: hidden;\n    text-overflow: ellipsis;\n    white-space: nowrap;\n    text-overflow: clip; }\n  .btn:hover {\n    background: #006737; }\n  .btn:active {\n    background: #acdde0; }\n  .btn--right {\n    margin-left: auto;\n    margin-right: 10px;\n    font-weight: 300;\n    font-size: 14px;\n    line-height: 33px; }\n\n.calendar {\n  width: 360px;\n  padding: 10px;\n  font-weight: 600;\n  font-size: 14px;\n  box-shadow: 0 0 0 1px #acdde0; }\n  .calendar .today {\n    box-shadow: inset 0 0 0 2px #727679; }\n  .calendar .busy, .calendar .calendar-times__time .status.busy, .calendar-times__time .calendar .status.busy {\n    background-color: #EE1D24;\n    cursor: default; }\n    .calendar .busy.today {\n      box-shadow: inset 0 0 0 2px #990c10; }\n  .calendar .chosen, .calendar .calendar-times__time .status.chosen, .calendar-times__time .calendar .status.chosen {\n    background-color: #006737; }\n    .calendar .chosen.today {\n      box-shadow: inset 0 0 0 2px #00341c; }\n  .calendar .another-month {\n    opacity: 0.5;\n    cursor: default; }\n  .calendar__title {\n    font-weight: 500;\n    font-size: 16px;\n    color: #006737;\n    text-transform: uppercase;\n    text-align: center; }\n    .calendar__title .tip {\n      text-transform: none;\n      text-align: left; }\n  .calendar-legend > span, .calendar-month, .calendar__caption {\n    color: #2BB673; }\n  .calendar-legend > span, .calendar__caption {\n    font-weight: 300;\n    font-size: 12px; }\n  .calendar-month {\n    position: relative;\n    min-width: 40%;\n    margin: 0 auto;\n    text-align: center;\n    line-height: 3;\n    cursor: pointer; }\n    .calendar-month__arrow-left, .calendar-month__arrow-right {\n      position: absolute;\n      width: 0;\n      height: 0;\n      top: 15px;\n      border-top: 6px solid transparent;\n      border-bottom: 6px solid transparent;\n      cursor: pointer; }\n    .calendar-month__arrow-left {\n      left: 0;\n      border-right: 7px solid #2BB673; }\n    .calendar-month__arrow-right {\n      right: 0;\n      border-left: 7px solid #2BB673; }\n  .calendar-week__day {\n    width: 47px;\n    height: 40px;\n    margin-bottom: 1.83333px;\n    padding-right: 5px;\n    padding-top: 21px;\n    text-align: right;\n    color: #FFF;\n    background: #A6A9AB;\n    cursor: pointer; }\n  .calendar__caption {\n    text-align: center;\n    line-height: 3; }\n  .calendar-times__time {\n    margin-bottom: 5px;\n    margin-right: 1.83333px; }\n    .calendar-times__time .status {\n      width: 47px;\n      height: 15px;\n      background: #A6A9AB; }\n    .calendar-times__time .period {\n      font-weight: 300;\n      font-size: 8px;\n      color: #221E1F;\n      line-height: 2; }\n  .calendar-legend {\n    margin-top: 10px;\n    text-align: right; }\n    .calendar-legend span {\n      margin-left: 25px;\n      position: relative;\n      padding-right: 15px; }\n    .calendar-legend__chosen {\n      color: #006737; }\n    .calendar-legend__busy {\n      color: #EE1D24; }\n    .calendar-legend__empty {\n      color: #A6A9AB; }\n    .calendar-legend span:after {\n      right: 0;\n      width: 7px;\n      height: 7px;\n      top: 5px; }\n    .calendar-legend__chosen:after {\n      background-color: #006737; }\n    .calendar-legend__busy:after {\n      background-color: #EE1D24; }\n    .calendar-legend__empty:after {\n      background-color: #A6A9AB; }\n\n.chosen-specs {\n  font-weight: 300;\n  font-size: 12px;\n  color: #2BB673;\n  -webkit-flex-grow: 1;\n  -webkit-box-flex: 1;\n  -moz-flex-grow: 1;\n  -ms-flex-positive: 1;\n  flex-grow: 1; }\n  .chosen-specs__item {\n    line-height: 33px;\n    padding-left: 8px;\n    padding-right: 15px;\n    margin-left: 10px;\n    margin-bottom: 10px;\n    transition: all 0.5s ease;\n    cursor: pointer; }\n    .chosen-specs__item:last-child {\n      margin-right: 0; }\n    .chosen-specs__item:hover {\n      box-shadow: inset 0 0 0 1px #EE1D24;\n      color: #EE1D24; }\n      .chosen-specs__item:hover .Select-clear-zone:before {\n        color: #EE1D24; }\n    .chosen-specs__item span:not(.Select-clear-zone) {\n      padding-right: 5px; }\n    .chosen-specs__item .Select-clear-zone:before {\n      color: #2BB673;\n      top: 2px; }\n\n.modal-info-clinic {\n  margin: 0 auto; }\n\n.modal-form {\n  position: relative; }\n  .modal-form .add-edit {\n    margin-bottom: 10px; }\n  .modal-form fieldset:not(:last-of-type) {\n    margin-bottom: 10px;\n    padding-bottom: 10px; }\n  .modal-form-list {\n    margin-top: -10px; }\n    .modal-form-list .modal-form__item {\n      margin-bottom: 0; }\n    .modal-form-list__item span {\n      width: 315px;\n      font-weight: 300;\n      font-size: 13px;\n      color: #6D6E71;\n      text-align: center; }\n    .modal-form-list__item:last-of-type span {\n      box-shadow: none; }\n  .modal-form__item .add-new-line, .modal-form__item .schedule-block__btn {\n    width: 60px;\n    margin-left: 10px; }\n  .modal-form__image img {\n    margin-right: 20px; }\n  .modal-form-auth-block {\n    margin-top: 15px;\n    margin-bottom: 30px;\n    padding-top: 25px; }\n  .modal-form .form__btn {\n    margin-top: 30px; }\n\n.rdt {\n  position: relative;\n  color: #006737; }\n\n.rdtPicker {\n  display: none;\n  position: absolute;\n  width: 250px;\n  padding: 4px;\n  margin-top: 1px;\n  z-index: 99999 !important;\n  background: #fff;\n  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);\n  border: 1px solid #f9f9f9; }\n\n.rdtOpen .rdtPicker {\n  display: block; }\n\n.rdtStatic .rdtPicker {\n  box-shadow: none;\n  position: static; }\n\n.rdtPicker .rdtTimeToggle {\n  text-align: center;\n  display: none; }\n\n.rdtPicker table {\n  width: 100%;\n  margin: 0; }\n\n.rdtPicker td, .rdtPicker th {\n  text-align: center;\n  height: 28px; }\n\n.rdtPicker td {\n  cursor: pointer; }\n  .rdtPicker td.rdtDay:hover, .rdtPicker td.rdtToday:hover, .rdtPicker td.rdtHour:hover, .rdtPicker td.rdtMinute:hover, .rdtPicker td.rdtSecond:hover {\n    background: #eeeeee;\n    cursor: pointer; }\n\n.rdtPicker .rdtTimeToggle:hover {\n  background: #eeeeee;\n  cursor: pointer; }\n\n.rdtPicker td.rdtOld, .rdtPicker td.rdtNew {\n  color: #999999; }\n\n.rdtPicker td.rdtToday {\n  position: relative; }\n  .rdtPicker td.rdtToday:before {\n    content: '';\n    display: inline-block;\n    border-left: 8px solid transparent;\n    border-bottom: 8px solid #2BB673;\n    border-top-color: rgba(0, 0, 0, 0.2);\n    position: absolute;\n    bottom: 4px;\n    right: 4px; }\n\n.rdtPicker td.rdtActive {\n  background-color: #2BB673;\n  color: #fff;\n  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.25); }\n  .rdtPicker td.rdtActive:hover {\n    background-color: #2BB673;\n    color: #fff;\n    text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.25); }\n  .rdtPicker td.rdtActive.rdtToday:before {\n    border-bottom-color: #fff; }\n\n.rdtPicker td.rdtDisabled {\n  background: none;\n  color: #999999;\n  cursor: not-allowed; }\n  .rdtPicker td.rdtDisabled:hover {\n    background: none;\n    color: #999999;\n    cursor: not-allowed; }\n\n.rdtPicker td span.rdtOld {\n  color: #999999; }\n\n.rdtPicker td span.rdtDisabled {\n  background: none;\n  color: #999999;\n  cursor: not-allowed; }\n  .rdtPicker td span.rdtDisabled:hover {\n    background: none;\n    color: #999999;\n    cursor: not-allowed; }\n\n.rdtPicker th {\n  border-bottom: 1px solid #f9f9f9; }\n\n.rdtPicker .dow {\n  width: 14.2857%;\n  border-bottom: none; }\n\n.rdtPicker th.rdtSwitch {\n  width: 100px; }\n\n.rdtPicker th.rdtNext, .rdtPicker th.rdtPrev {\n  font-size: 21px;\n  vertical-align: top; }\n\n.rdtPrev span, .rdtNext span {\n  display: block; }\n\n.rdtPicker th.rdtDisabled {\n  background: none;\n  color: #999999;\n  cursor: not-allowed; }\n  .rdtPicker th.rdtDisabled:hover {\n    background: none;\n    color: #999999;\n    cursor: not-allowed; }\n\n.rdtPicker thead tr:first-child th {\n  cursor: pointer; }\n  .rdtPicker thead tr:first-child th:hover {\n    background: #eeeeee; }\n\n.rdtPicker tfoot {\n  border-top: 1px solid #f9f9f9; }\n\n.rdtPicker button {\n  border: none;\n  background: none;\n  cursor: pointer; }\n  .rdtPicker button:hover {\n    background-color: #eee; }\n\n.rdtPicker thead button {\n  width: 100%;\n  height: 100%; }\n\ntd.rdtMonth, td.rdtYear {\n  height: 50px;\n  width: 25%;\n  cursor: pointer; }\n\ntd.rdtMonth:hover, td.rdtYear:hover {\n  background: #eee; }\n\n.rdtCounters {\n  display: inline-block; }\n  .rdtCounters > div {\n    float: left; }\n\n.rdtCounter {\n  height: 100px;\n  width: 40px; }\n\n.rdtCounterSeparator {\n  line-height: 100px; }\n\n.rdtCounter .rdtBtn {\n  height: 40%;\n  line-height: 40px;\n  cursor: pointer;\n  display: block;\n  -webkit-touch-callout: none;\n  /* iOS Safari */ }\n  .rdtCounter .rdtBtn:hover {\n    background: #eee; }\n\n.rdtCounter .rdtCount {\n  height: 20%;\n  font-size: 1.2em; }\n\n.rdtMilli {\n  vertical-align: middle;\n  padding-left: 8px;\n  width: 48px; }\n  .rdtMilli input {\n    width: 100%;\n    font-size: 1.2em;\n    margin-top: 37px; }\n\n.rdtDayPart {\n  margin-top: 43px; }\n\n.vacation {\n  width: 50%;\n  padding-bottom: 10px; }\n  .vacation.schedule:before {\n    width: 95%; }\n  .vacation .schedule-block {\n    width: 100%; }\n    .vacation .schedule-block-day div:after {\n      display: none; }\n    .vacation .schedule-block__item {\n      width: 150px; }\n      .vacation .schedule-block__item input[type=\"text\"] {\n        width: inherit; }\n    .vacation .schedule-block-time__line:last-of-type div {\n      box-shadow: none; }\n  .vacation .rdtPicker {\n    width: 250px; }\n  .vacation .rdtDays {\n    width: auto; }\n\n.show-label {\n  display: block;\n  min-width: 20%;\n  width: 0;\n  margin-bottom: 10px;\n  font-weight: 500;\n  font-size: 16px;\n  color: #006737; }\n  .show-label--vacation:after, .show-label--schedule:after {\n    border-bottom: 1px dashed #006737;\n    cursor: pointer; }\n  .show-label--vacation:after {\n    content: \"Choose vacation\"; }\n  .show-label--schedule:after {\n    content: \"Mostrar h\\F3rario\"; }\n  .show-label:hover {\n    color: #2BB673; }\n\n.show-input {\n  display: none; }\n  .show-input:not(checked) ~ .schedule, .show-input:not(checked) ~ .vacation {\n    display: none; }\n  .show-input--vacation:checked ~ .show-label--vacation:after {\n    content: \"Hide vacation\"; }\n  .show-input--schedule:checked ~ .show-label--schedule:after {\n    content: \"Fechar h\\F3rario\"; }\n\n.page-nav {\n  margin-top: 50px; }\n  .page-nav__item {\n    margin: 0 2.5px; }\n    .page-nav__item > * {\n      display: block;\n      width: 100%;\n      min-width: 30px;\n      height: 30px;\n      text-align: center;\n      background: #FFF;\n      font-weight: 600;\n      font-size: 14px;\n      color: #2BB673;\n      line-height: 30px;\n      text-decoration: none;\n      transition: all 0.5s ease; }\n    .page-nav__item:hover > * {\n      background: #006737;\n      box-shadow: inset 0 0 0 1px #006737;\n      color: #FFF; }\n    .page-nav__item:active > * {\n      background: none;\n      box-shadow: inset 0 0 0 1px #acdde0;\n      color: #acdde0; }\n    .page-nav__item--active > * {\n      background: #2BB673;\n      color: #FFF;\n      cursor: default; }\n    .page-nav__item--active:hover > * {\n      background: #2BB673;\n      box-shadow: none;\n      color: #FFF; }\n    .page-nav__item--skip > * {\n      font-size: 20px;\n      box-shadow: none;\n      background: none;\n      cursor: default; }\n    .page-nav__item--skip:hover > *, .page-nav__item--skip:active > * {\n      box-shadow: none;\n      background: none;\n      color: #2BB673; }\n  .page-nav__switch-page {\n    margin: 0 5px; }\n    .page-nav__switch-page > * {\n      position: relative;\n      font-weight: 300;\n      font-size: 14px;\n      color: #2BB673;\n      text-decoration: none;\n      transition: all 0.5s ease; }\n      .page-nav__switch-page > *:hover {\n        color: #006737; }\n      .page-nav__switch-page > *:active {\n        color: #acdde0; }\n    .page-nav__switch-page--prev > *:before, .page-nav__switch-page--next > *:after {\n      font-size: 18px;\n      top: 0;\n      cursor: pointer; }\n    .page-nav__switch-page--prev > *:before {\n      font-family: \"FontAwesome\";\n      content: \"\\F104\";\n      display: block;\n      position: absolute;\n      left: -10px; }\n    .page-nav__switch-page--next > *:after {\n      font-family: \"FontAwesome\";\n      content: \"\\F105\";\n      display: block;\n      position: absolute;\n      right: -10px; }\n\n.admin-list {\n  margin-bottom: 10px; }\n  .admin-list-line {\n    background: #FFF;\n    border-bottom: 1px solid #D1ECEE; }\n    .admin-list-line.disabled {\n      position: relative;\n      opacity: 1; }\n      .admin-list-line.disabled:before {\n        content: \"Eliminado\";\n        transform: rotate(-90deg);\n        transform-origin: top left;\n        top: 68px;\n        left: -18px;\n        text-transform: uppercase;\n        opacity: 0.5;\n        font-weight: 500;\n        font-size: 12px;\n        color: #6D6E71; }\n      .admin-list-line.disabled > *:not(:last-of-type) {\n        opacity: 0.5; }\n      .admin-list-line.disabled > * a {\n        visibility: visible;\n        font-weight: 300;\n        font-size: 14px;\n        color: #2BB673; }\n    .admin-list-line--labels {\n      background: #D1ECEE;\n      border-top: 1px solid #2BB673; }\n  .admin-list-block {\n    -webkit-flex-grow: 1;\n    -webkit-box-flex: 1;\n    -moz-flex-grow: 1;\n    -ms-flex-positive: 1;\n    flex-grow: 1;\n    text-align: center;\n    width: 20%;\n    border-left: 1px solid #D1ECEE; }\n    .admin-list-block:first-of-type, .admin-list-block:nth-of-type(2) {\n      text-align: left; }\n      .admin-list-block:first-of-type .admin-list__item, .admin-list-block:nth-of-type(2) .admin-list__item {\n        margin-top: 10px;\n        margin-bottom: 5px; }\n    .admin-list-block:first-of-type {\n      padding-left: 10px;\n      border-left: 0; }\n    .admin-list-block:nth-of-type(2) > * {\n      padding: 0 10px; }\n    .admin-list-block .edit, .admin-list-block .upload-image input[type=\"file\"] + label, .upload-image .admin-list-block input[type=\"file\"] + label {\n      font-size: 16px; }\n  .admin-list--reviews .admin-list-block:nth-of-type(3) {\n    max-width: 10%; }\n  .admin-list--reviews .admin-list-block:nth-of-type(4) {\n    min-width: 25%; }\n    .admin-list--reviews .admin-list-block:nth-of-type(4) > * {\n      padding: 0 10px; }\n  .admin-list--reviews .admin-list-block:last-of-type {\n    min-width: 20%; }\n  .admin-list--appointments .admin-list-block:nth-of-type(2) {\n    min-width: 30%; }\n  .admin-list--appointments .admin-list-block:nth-of-type(3) {\n    min-width: 15%; }\n    .admin-list--appointments .admin-list-block:nth-of-type(3) > * span:last-of-type {\n      color: #221E1F; }\n  .admin-list--appointments .admin-list-block:last-of-type {\n    max-width: 20%; }\n  .admin-list--registered-clinics .admin-list-line--labels {\n    border-bottom: 0; }\n  .admin-list--registered-clinics .admin-list-block:first-of-type {\n    width: 30%;\n    border-right: 1px solid #D1ECEE; }\n  .admin-list--registered-clinics .admin-list-block:nth-of-type(2) {\n    width: 20%;\n    border-left: 0; }\n  .admin-list--registered-clinics .admin-list-block:nth-of-type(3), .admin-list--registered-clinics .admin-list-block:nth-of-type(4), .admin-list--registered-clinics .admin-list-block:nth-of-type(5) {\n    width: 15%; }\n  .admin-list--registered-clinics .admin-list-block.status {\n    max-width: 5%;\n    padding: 0 5px; }\n  .admin-list--registered-clinics .admin-list-block:last-of-type {\n    width: 5%; }\n  .admin-list__title {\n    height: 32px;\n    background: #D1ECEE;\n    font-weight: 500;\n    font-size: 16px;\n    color: #006737;\n    line-height: 2; }\n  .admin-list__item {\n    font-weight: 500;\n    font-size: 16px;\n    color: #6D6E71;\n    line-height: 1.2;\n    max-width: 100%;\n    overflow: hidden;\n    text-overflow: ellipsis; }\n  .admin-list__additional {\n    font-weight: 300;\n    font-size: 12px;\n    color: #6D6E71;\n    line-height: 1.5; }\n    .admin-list__additional:last-of-type {\n      margin-bottom: 10px; }\n\n.rating-line {\n  color: #2BB673; }\n  .rating-line__title {\n    font-weight: 300;\n    font-size: 10px; }\n  .rating-line__value {\n    text-align: center;\n    font-weight: 500;\n    font-size: 24px;\n    font-style: italic; }\n\n.promotion__item {\n  padding: 10px 0; }\n\n.promotion__block {\n  min-width: 20%; }\n\n.promotion__title {\n  font-weight: 500;\n  font-size: 16px;\n  color: #006737;\n  text-transform: uppercase; }\n\n.promotion__specs {\n  font-weight: 300;\n  font-size: 12px;\n  color: #2BB673;\n  text-transform: lowercase; }\n\n.promotion__valid {\n  font-weight: 500;\n  font-size: 14px;\n  color: #006737; }\n  .promotion__valid-text {\n    display: block; }\n\n.promotion__describe {\n  margin-top: 10px;\n  font-weight: 300;\n  font-size: 12px;\n  color: #6D6E71; }\n\n.promotion:last-of-type {\n  box-shadow: inset 0 -1px 0 0 #2BB673, inset 0 1px 0 0 #2BB673; }\n\n.doctor {\n  position: relative;\n  padding: 10px;\n  line-height: 1;\n  background: #FFF; }\n  .doctor__image img {\n    max-width: 90px;\n    margin-right: 20px;\n    border-radius: 50%; }\n  .doctor-block {\n    position: relative;\n    -webkit-flex-grow: 1;\n    -webkit-box-flex: 1;\n    -moz-flex-grow: 1;\n    -ms-flex-positive: 1;\n    flex-grow: 1; }\n    .doctor-block .edit, .doctor-block .upload-image input[type=\"file\"] + label, .upload-image .doctor-block input[type=\"file\"] + label {\n      position: absolute;\n      bottom: 0;\n      right: 0; }\n  .doctor__name {\n    font-weight: 500;\n    font-size: 16px;\n    color: #006737; }\n  .doctor__experience, .doctor__specs {\n    font-size: 12px; }\n  .doctor__specs {\n    width: 50%;\n    line-height: 1.5;\n    color: #2BB673; }\n  .doctor__describe, .doctor__price {\n    font-weight: 300;\n    font-size: 14px; }\n  .doctor__describe {\n    margin: 10px 0;\n    color: #6D6E71;\n    line-height: 1.5; }\n  .doctor__experience, .doctor__price {\n    display: inline; }\n  .doctor__experience {\n    margin-right: 100px;\n    color: #006737; }\n  .doctor__price {\n    color: #939598; }\n    .doctor__price span {\n      font-size: 14px;\n      margin-left: 5px; }\n  .doctor--user-rating {\n    margin-bottom: 10px;\n    box-shadow: inset 0 1px 0 0 #2BB673, inset 0 -1px 0 0 #2BB673; }\n    .doctor--user-rating .doctor__image img {\n      max-width: 115px;\n      border: 1px solid #2BB673; }\n    .doctor--user-rating .doctor__image--clinic-image img {\n      border-radius: 0; }\n    .doctor--user-rating .doctor__block {\n      -webkit-flex-grow: 1;\n      -webkit-box-flex: 1;\n      -moz-flex-grow: 1;\n      -ms-flex-positive: 1;\n      flex-grow: 1; }\n    .doctor--user-rating .doctor__data {\n      width: 25%;\n      margin-right: 10px; }\n    .doctor--user-rating .doctor__name {\n      margin-bottom: 10px;\n      font-weight: 600;\n      font-size: 20px; }\n    .doctor--user-rating .doctor__specs {\n      width: 100%;\n      font-size: 14px; }\n    .doctor--user-rating .doctor__contacts {\n      -webkit-flex-grow: 1;\n      -webkit-box-flex: 1;\n      -moz-flex-grow: 1;\n      -ms-flex-positive: 1;\n      flex-grow: 1; }\n    .doctor--user-rating .doctor__fields {\n      font-weight: \"Korolev\", Tahoma, Arial, sans-serif;\n      font-size: 14px;\n      line-height: 2; }\n      .doctor--user-rating .doctor__fields-title {\n        width: 20%;\n        margin-right: 10px;\n        text-align: right;\n        color: #2BB673; }\n      .doctor--user-rating .doctor__fields-data {\n        color: #6D6E71; }\n\n.rating {\n  font-style: italic;\n  color: #939598;\n  cursor: pointer; }\n  .rating-block {\n    display: inline-block; }\n    .rating-block:last-child {\n      margin-left: 20px; }\n  .rating__value {\n    font-size: 26px; }\n  .rating__name, .rating__overall {\n    position: relative; }\n  .rating__name {\n    top: -12px;\n    font-size: 8px; }\n  .rating__overall {\n    top: -8px;\n    font-size: 15px; }\n  .rating:hover {\n    color: #2BB673; }\n  .rating:active {\n    color: #acdde0; }\n\n#footer-container {\n  width: 100%;\n  padding-top: 20px;\n  padding-bottom: 30px;\n  color: white;\n  background: #D1ECEE; }\n  #footer-container .logo {\n    display: block;\n    width: 95px;\n    height: 21px;\n    margin: 20px auto; }\n  #footer-container > div {\n    height: 30px;\n    line-height: 30px; }\n    #footer-container > div.links {\n      font-weight: 300;\n      font-size: 12px;\n      color: #2BB673;\n      margin-bottom: 20px;\n      text-align: center; }\n      #footer-container > div.links a {\n        font-weight: 300;\n        font-size: 12px;\n        color: #2BB673;\n        text-decoration: none;\n        margin: 0 10px; }\n    #footer-container > div.socials {\n      margin-bottom: 10px;\n      text-align: center; }\n      #footer-container > div.socials a {\n        margin: 0 10px; }\n    #footer-container > div.copyright {\n      font-weight: 300;\n      font-size: 12px;\n      color: #FFF;\n      text-align: center; }\n\n.info-clinic-general-block {\n  padding-bottom: 10px;\n  margin-bottom: 10px; }\n\n.info-clinic__item img {\n  width: 70px;\n  height: 70px; }\n\n.info-clinic__label {\n  display: inline-block;\n  min-width: 20%;\n  font-weight: 500;\n  font-size: 16px;\n  color: #006737; }\n\n.info-clinic__value {\n  font-weight: 300;\n  font-size: 16px;\n  color: #6D6E71; }\n  .info-clinic__value--info {\n    line-height: 1.5; }\n\n.info-clinic__map {\n  width: 100%;\n  line-height: 265px;\n  font-weight: 500;\n  font-size: 74px;\n  color: #D1ECEE;\n  text-transform: uppercase;\n  text-align: center;\n  background: #FFF; }\n\n.info-clinic-contacts > * {\n  -webkit-flex-grow: 1;\n  -webkit-box-flex: 1;\n  -moz-flex-grow: 1;\n  -ms-flex-positive: 1;\n  flex-grow: 1; }\n\n.info-clinic-additional-block .info-clinic__item, .info-clinic-additional-block .info-clinic__value {\n  display: block; }\n\n.doctor-form {\n  position: relative; }\n  .doctor-form .add-edit {\n    margin-bottom: 10px; }\n  .doctor-form__title {\n    width: 100%; }\n    .doctor-form__title .edit, .doctor-form__title .upload-image input[type=\"file\"] + label, .upload-image .doctor-form__title input[type=\"file\"] + label {\n      text-transform: none; }\n  .doctor-form__item label.or {\n    text-transform: uppercase;\n    color: #2BB673; }\n  .doctor-form__item .comment {\n    margin-left: 40px; }\n  .doctor-form__image img {\n    margin-right: 20px;\n    border-radius: 50%; }\n  .doctor-form__name {\n    position: relative; }\n    .doctor-form__name .edit:hover, .doctor-form__name .upload-image input[type=\"file\"] + label:hover, .upload-image .doctor-form__name input[type=\"file\"] + label:hover {\n      color: #EE1D24; }\n    .doctor-form__name .edit:active, .doctor-form__name .upload-image input[type=\"file\"] + label:active, .upload-image .doctor-form__name input[type=\"file\"] + label:active {\n      color: #acdde0; }\n    .doctor-form__name .rating {\n      margin-left: auto; }\n  .doctor-form__value {\n    font-weight: 300;\n    font-size: 16px;\n    color: #6D6E71; }\n  .doctor-form .calendar {\n    margin: 50px auto 15px; }\n\n.schedule {\n  position: relative;\n  margin: 0 -15px 10px;\n  background: #fff; }\n  .schedule > div:not(.calendar) {\n    padding-left: 15px;\n    padding-right: 10px; }\n  .schedule:before {\n    width: 97%;\n    height: 2px;\n    left: 15px;\n    top: 70px;\n    background: #2BB673; }\n  .schedule-info {\n    -webkit-flex-grow: 1;\n    -webkit-box-flex: 1;\n    -moz-flex-grow: 1;\n    -ms-flex-positive: 1;\n    flex-grow: 1;\n    -webkit-flex-shrink: 0;\n    -webkit-box-flex: 0;\n    -moz-flex-shrink: 0;\n    -ms-flex-negative: 0;\n    flex-shrink: 0;\n    -webkit-flex-basis: 100%;\n    -moz-flex-basis: 100%;\n    -ms-flex-preferred-size: 100%;\n    flex-basis: 100%;\n    font-size: 16px;\n    line-height: 32px;\n    background: #2BB673;\n    color: #FFF; }\n    .schedule-info__text {\n      font-size: 12px; }\n  .schedule-block {\n    width: 50%;\n    color: #006737; }\n    .schedule-block-left {\n      position: relative; }\n      .schedule-block-left:before {\n        right: 0;\n        width: 2px;\n        height: 100%;\n        background: #2BB673; }\n      .schedule-block-left:after {\n        top: 100%;\n        right: -5px;\n        width: 0;\n        height: 0;\n        border-top: 20px solid #2BB673;\n        border-left: 6px solid transparent;\n        border-right: 6px solid transparent; }\n    .schedule-block-right {\n      padding-left: 10px !important; }\n    .schedule-block-title {\n      font-size: 16px;\n      line-height: 3; }\n    .schedule-block-labels {\n      font-size: 8px; }\n    .schedule-block-day {\n      height: 40px; }\n      .schedule-block-day__title {\n        width: 8%;\n        text-transform: uppercase; }\n    .schedule-block-time__line {\n      text-align: center;\n      font-size: 9px;\n      line-height: 25px;\n      height: 25px; }\n      .schedule-block-time__line:last-of-type div {\n        box-shadow: none; }\n    .schedule-block__btn, .schedule-block__item {\n      width: 60px;\n      flex-grow: 1; }\n    .schedule-block__item div,\n    .schedule-block__item input[type=\"text\"] {\n      width: inherit;\n      margin: auto; }\n    .schedule-block__item input[type=\"text\"] {\n      line-height: 30px; }\n    .schedule-block__item-interval {\n      width: 30px; }\n      .schedule-block__item-interval input[type=\"text\"] {\n        width: inherit; }\n\n.appointment-form fieldset {\n  margin-bottom: 10px; }\n\n.appointment-form-block {\n  -webkit-flex-grow: 1;\n  -webkit-box-flex: 1;\n  -moz-flex-grow: 1;\n  -ms-flex-positive: 1;\n  flex-grow: 1; }\n  .appointment-form-block-left {\n    margin-right: 4%; }\n  .appointment-form-block-right input[type=\"text\"] {\n    max-width: 205px; }\n  .appointment-form-block .calendar {\n    margin-left: auto; }\n    .appointment-form-block .calendar-times__time .status {\n      cursor: pointer; }\n\n.appointment-form__item .date-block {\n  min-width: 205px; }\n  .appointment-form__item .date-block input[type=\"text\"] {\n    width: 50px; }\n    .appointment-form__item .date-block input[type=\"text\"]:last-child {\n      width: 80px; }\n\n.appointment-form__item textarea {\n  width: 315px;\n  min-height: 125px;\n  -webkit-flex-grow: 0;\n  -webkit-box-flex: 0;\n  -moz-flex-grow: 0;\n  -ms-flex-positive: 0;\n  flex-grow: 0; }\n\n.appointment-form__item .negative {\n  color: #EE1D24; }\n\n.appointment-form-options {\n  width: 315px;\n  margin-left: auto; }\n  .appointment-form-options .appointment-form__item:first-of-type {\n    margin-right: 20px; }\n\n.consult {\n  border-bottom: 1px solid #2BB673;\n  line-height: 2; }\n  .consult-labels {\n    border-top: 1px solid #2BB673;\n    border-bottom: 1px solid #F0F8F8; }\n    .consult-labels .consult-block {\n      padding-bottom: 0; }\n  .consult-block {\n    width: 25%; }\n    .consult-block--client {\n      width: 30%;\n      padding-bottom: 10px; }\n    .consult-block--edit {\n      -webkit-flex-grow: 1;\n      -webkit-box-flex: 1;\n      -moz-flex-grow: 1;\n      -ms-flex-positive: 1;\n      flex-grow: 1;\n      width: 20%; }\n    .consult-block:nth-of-type(2n) {\n      background: #F0F8F8; }\n    .consult-block:not(:first-of-type) > * {\n      padding-left: 25px; }\n  .consult__title {\n    height: 32px;\n    background: #D1ECEE;\n    font-weight: 500;\n    font-size: 16px;\n    color: #006737; }\n  .consult__item {\n    font-weight: 500;\n    font-size: 16px;\n    color: #6D6E71; }\n  .consult__additional {\n    line-height: 1;\n    font-weight: 300;\n    font-size: 12px;\n    color: #6D6E71; }\n  .consult__time {\n    margin-left: 45px;\n    font-weight: 500;\n    font-size: 16px;\n    color: #221E1F; }\n\n.stats {\n  padding: 20px 0;\n  padding-right: 20px;\n  line-height: 1; }\n  .stats:last-of-type {\n    box-shadow: none; }\n  .stats-block-name {\n    margin-left: 60px;\n    line-height: 1.2; }\n  .stats__title {\n    margin-bottom: 50px;\n    font-weight: 500;\n    font-size: 22px;\n    color: #2BB673;\n    text-transform: uppercase; }\n    .stats__title .usual-font {\n      color: #221E1F; }\n  .stats__name {\n    font-weight: 500;\n    font-size: 16px;\n    color: #006737; }\n  .stats__spec {\n    font-weight: 300;\n    font-size: 12px;\n    color: #2BB673; }\n  .stats__current-month {\n    font-weight: 500;\n    font-size: 45px;\n    color: #2BB673; }\n  .stats__graph {\n    height: 360px;\n    line-height: 360px;\n    margin-right: -20px;\n    text-align: center;\n    font-weight: 500;\n    font-size: 50px;\n    color: #006737; }\n  .stats-rating {\n    font-style: italic; }\n    .stats-rating > * {\n      position: relative; }\n    .stats-rating__title, .stats-rating__value, .stats-rating__overall, .stats-rating__period {\n      color: #006737; }\n    .stats-rating__title {\n      font-weight: 300;\n      font-size: 18px;\n      bottom: 20px; }\n    .stats-rating__value {\n      font-weight: 500;\n      font-size: 110px; }\n    .stats-rating__overall, .stats-rating__period {\n      font-weight: 300;\n      font-size: 34px;\n      bottom: 50px; }\n    .stats-rating__reviews-title {\n      font-weight: 300;\n      font-size: 8px;\n      color: #939598;\n      bottom: 70px;\n      margin-left: 15px; }\n    .stats-rating__reviews-number {\n      font-weight: 500;\n      font-size: 26px;\n      color: #939598;\n      bottom: 60px; }\n  .stats-graph {\n    display: block; }\n    .stats-graph .stats__title {\n      margin-bottom: 10px; }\n    .stats-graph .stats-rating {\n      align-items: baseline; }\n    .stats-graph .stats__current-month {\n      flex-grow: 1; }\n\n.review {\n  background: #D1ECEE;\n  padding-left: 10px; }\n  .review-block {\n    padding: 10px 0; }\n    .review-block:first-of-type {\n      box-shadow: 0 1px 0 0 #adafb1; }\n  .review__title {\n    font-weight: 500;\n    font-size: 16px;\n    color: #006737;\n    line-height: 1.5; }\n  .review__describe {\n    font-weight: 300;\n    font-size: 14px;\n    color: #6D6E71; }\n  .review .rating {\n    cursor: default; }\n    .review .rating:hover {\n      color: #939598; }\n    .review .rating:active {\n      color: #acdde0; }\n    .review .rating-block {\n      display: block;\n      margin-right: 50px; }\n      .review .rating-block--total {\n        margin-left: auto;\n        margin-right: 0; }\n    .review .rating__item {\n      margin-right: 10px;\n      font-weight: 500;\n      font-size: 16px;\n      color: #006737;\n      font-style: normal; }\n    .review .rating__value {\n      font-weight: 500;\n      font-size: 24px;\n      color: #939598; }\n  .review-controls {\n    padding: 0;\n    box-shadow: none; }\n    .review-controls-options {\n      width: 200px; }\n      .review-controls-options .review-controls__item {\n        flex-grow: 1; }\n        .review-controls-options .review-controls__item:first-of-type {\n          margin-right: 0; }\n    .review-controls__item {\n      margin-bottom: 0; }\n      .review-controls__item span {\n        margin-right: 30px;\n        font-weight: 500;\n        font-size: 16px;\n        color: #6D6E71; }\n      .review-controls__item:first-of-type {\n        margin-right: 50px; }\n\n.legend {\n  margin-bottom: 10px;\n  padding: 0 10px;\n  background: #FFF;\n  font-weight: 300;\n  font-size: 16px;\n  color: #6D6E71; }\n  .legend-list {\n    font-weight: 300;\n    font-size: 12px; }\n    .legend-list__item {\n      -webkit-flex-grow: 1;\n      -webkit-box-flex: 1;\n      -moz-flex-grow: 1;\n      -ms-flex-positive: 1;\n      flex-grow: 1;\n      width: 25%;\n      line-height: 3; }\n      .legend-list__item:last-of-type {\n        line-height: 33px; }\n      .legend-list__item img {\n        vertical-align: middle; }\n      .legend-list__item i {\n        width: 16px;\n        text-align: center;\n        font-weight: 300;\n        font-size: 16px; }\n      .legend-list__item span {\n        margin-left: 2px; }\n      .legend-list__item .form__item, .legend-list__item .modal-form__item, .legend-list__item .info-clinic__item, .legend-list__item .doctor-form__item, .legend-list__item .appointment-form__item {\n        margin-bottom: 0; }\n        .legend-list__item .form__item input[type=\"checkbox\"] + label, .legend-list__item .modal-form__item input[type=\"checkbox\"] + label, .legend-list__item .info-clinic__item input[type=\"checkbox\"] + label, .legend-list__item .doctor-form__item input[type=\"checkbox\"] + label, .legend-list__item .appointment-form__item input[type=\"checkbox\"] + label {\n          font-weight: 300;\n          font-size: 12px;\n          color: #6D6E71; }\n\n.error {\n  padding-top: 250px;\n  padding-bottom: 200px;\n  background: #FFF;\n  text-align: center; }\n  .error__title {\n    font-weight: 500;\n    font-size: 40px;\n    color: #2BB673;\n    text-transform: uppercase; }\n  .error__text {\n    font-weight: 300;\n    font-size: 16px;\n    color: #6D6E71; }\n\n#div_marcar_consulta {\n  background: white;\n  width: 850px;\n  margin: 30px auto; }\n  #div_marcar_consulta > div {\n    margin: 20px; }\n    #div_marcar_consulta > div h2 {\n      color: #A6A9AB;\n      font: 500 18px \"Korolev\", Tahoma, Arial, sans-serif; }\n      #div_marcar_consulta > div h2 b {\n        font: 900 18px \"Korolev\", Tahoma, Arial, sans-serif;\n        text-transform: uppercase; }\n  #div_marcar_consulta h3 {\n    color: #A6A9AB;\n    font: 300 14px \"Korolev\", Tahoma, Arial, sans-serif; }\n    #div_marcar_consulta h3 b {\n      color: #006737;\n      font-weight: 600; }\n  #div_marcar_consulta .header div {\n    width: 150px; }\n  #div_marcar_consulta .header .comment {\n    color: #006737;\n    font: 400 italic 9px \"Korolev\", Tahoma, Arial, sans-serif; }\n  #div_marcar_consulta .header .title {\n    color: #2BB673;\n    font: 900 20px \"Korolev\", Tahoma, Arial, sans-serif; }\n  #div_marcar_consulta .identificacao, #div_marcar_consulta .pedido {\n    border-bottom: 1px solid #D1ECEE;\n    padding-bottom: 15px; }\n    #div_marcar_consulta .identificacao .container .column1 > div, #div_marcar_consulta .identificacao .container .column2 > div, #div_marcar_consulta .pedido .container .column1 > div, #div_marcar_consulta .pedido .container .column2 > div {\n      margin-top: 5px; }\n      #div_marcar_consulta .identificacao .container .column1 > div label, #div_marcar_consulta .identificacao .container .column2 > div label, #div_marcar_consulta .pedido .container .column1 > div label, #div_marcar_consulta .pedido .container .column2 > div label {\n        color: #2BB673;\n        font: 400 12px \"Korolev\", Tahoma, Arial, sans-serif; }\n    #div_marcar_consulta .identificacao .container .column1, #div_marcar_consulta .pedido .container .column1 {\n      width: 465px;\n      padding-right: 10px; }\n      #div_marcar_consulta .identificacao .container .column1 > div > div, #div_marcar_consulta .pedido .container .column1 > div > div {\n        width: 302px;\n        margin: 0;\n        padding: 0;\n        color: #2BB673;\n        font: 400 12px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_marcar_consulta .identificacao .container .column1 > div > div .clinica, #div_marcar_consulta .pedido .container .column1 > div > div .clinica {\n          width: 100%; }\n          #div_marcar_consulta .identificacao .container .column1 > div > div .clinica .sb-current, #div_marcar_consulta .pedido .container .column1 > div > div .clinica .sb-current {\n            height: 30px; }\n          #div_marcar_consulta .identificacao .container .column1 > div > div .clinica .sb-items, #div_marcar_consulta .pedido .container .column1 > div > div .clinica .sb-items {\n            position: absolute;\n            width: calc(100% - 12px); }\n      #div_marcar_consulta .identificacao .container .column1 > div .especialidade, #div_marcar_consulta .pedido .container .column1 > div .especialidade {\n        color: #006737;\n        font: 500 23px \"Korolev\", Tahoma, Arial, sans-serif; }\n      #div_marcar_consulta .identificacao .container .column1 > div .price, #div_marcar_consulta .pedido .container .column1 > div .price {\n        color: #A6A9AB;\n        font: 500 23px \"Korolev\", Tahoma, Arial, sans-serif; }\n      #div_marcar_consulta .identificacao .container .column1 > div input, #div_marcar_consulta .pedido .container .column1 > div input {\n        width: 300px; }\n      #div_marcar_consulta .identificacao .container .column1 > div textarea, #div_marcar_consulta .pedido .container .column1 > div textarea {\n        padding: 1px;\n        width: 300px;\n        height: 60px; }\n      #div_marcar_consulta .identificacao .container .column1 > div input[type=\"checkbox\"] + label, #div_marcar_consulta .pedido .container .column1 > div input[type=\"checkbox\"] + label {\n        background: url(" + __webpack_require__(385) + ") no-repeat left center;\n        padding-left: 15px; }\n      #div_marcar_consulta .identificacao .container .column1 > div input[type=\"checkbox\"]:checked + label, #div_marcar_consulta .pedido .container .column1 > div input[type=\"checkbox\"]:checked + label {\n        background: url(" + __webpack_require__(386) + ") no-repeat left center; }\n    #div_marcar_consulta .identificacao .container .column2, #div_marcar_consulta .pedido .container .column2 {\n      -webkit-flex-grow: 1;\n      -webkit-box-flex: 1;\n      -moz-flex-grow: 1;\n      -ms-flex-positive: 1;\n      flex-grow: 1;\n      -webkit-flex-shrink: 1;\n      -webkit-box-flex: 1;\n      -moz-flex-shrink: 1;\n      -ms-flex-negative: 1;\n      flex-shrink: 1;\n      -webkit-flex-basis: auto;\n      -moz-flex-basis: auto;\n      -ms-flex-preferred-size: auto;\n      flex-basis: auto; }\n      #div_marcar_consulta .identificacao .container .column2 > div > div, #div_marcar_consulta .pedido .container .column2 > div > div {\n        width: 204px;\n        box-sizing: content-box;\n        margin: 0;\n        color: #2BB673;\n        font: 400 12px \"Korolev\", Tahoma, Arial, sans-serif; }\n      #div_marcar_consulta .identificacao .container .column2 > div input, #div_marcar_consulta .pedido .container .column2 > div input {\n        width: 200px; }\n      #div_marcar_consulta .identificacao .container .column2 > div input[name=\"day\"], #div_marcar_consulta .identificacao .container .column2 > div input[name=\"month\"], #div_marcar_consulta .pedido .container .column2 > div input[name=\"day\"], #div_marcar_consulta .pedido .container .column2 > div input[name=\"month\"] {\n        width: 48px; }\n      #div_marcar_consulta .identificacao .container .column2 > div input[name=\"year\"], #div_marcar_consulta .pedido .container .column2 > div input[name=\"year\"] {\n        width: 78px; }\n    #div_marcar_consulta .identificacao .clinica-container, #div_marcar_consulta .pedido .clinica-container {\n      color: #2BB673;\n      font: 400 12px \"Korolev\", Tahoma, Arial, sans-serif;\n      height: 70px; }\n      #div_marcar_consulta .identificacao .clinica-container .row > div input[type=\"checkbox\"] + label, #div_marcar_consulta .pedido .clinica-container .row > div input[type=\"checkbox\"] + label {\n        background-position: left center;\n        padding-left: 15px; }\n      #div_marcar_consulta .identificacao .clinica-container .row > div input[type=\"radio\"] + label, #div_marcar_consulta .pedido .clinica-container .row > div input[type=\"radio\"] + label {\n        background-position: left center;\n        padding-left: 15px; }\n      #div_marcar_consulta .identificacao .clinica-container .row > div:nth-child(even), #div_marcar_consulta .pedido .clinica-container .row > div:nth-child(even) {\n        text-align: right; }\n  #div_marcar_consulta .confirmacao {\n    -webkit-flex-grow: 1;\n    -webkit-box-flex: 1;\n    -moz-flex-grow: 1;\n    -ms-flex-positive: 1;\n    flex-grow: 1;\n    -webkit-flex-shrink: 1;\n    -webkit-box-flex: 1;\n    -moz-flex-shrink: 1;\n    -ms-flex-negative: 1;\n    flex-shrink: 1;\n    -webkit-flex-basis: auto;\n    -moz-flex-basis: auto;\n    -ms-flex-preferred-size: auto;\n    flex-basis: auto; }\n    #div_marcar_consulta .confirmacao .person {\n      background-color: #D1ECEE;\n      margin: 10px -20px;\n      padding: 5px 20px; }\n      #div_marcar_consulta .confirmacao .person img {\n        width: 113px;\n        height: 113px; }\n      #div_marcar_consulta .confirmacao .person > div {\n        width: 150px;\n        margin-left: 30px; }\n        #div_marcar_consulta .confirmacao .person > div > div {\n          margin: 5px 0; }\n        #div_marcar_consulta .confirmacao .person > div .name {\n          color: #006737;\n          font: 600 20px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_marcar_consulta .confirmacao .person > div .specs {\n          color: #2BB673;\n          font: 300 12px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_marcar_consulta .confirmacao .person > div .price {\n          color: #2BB673;\n          font: 300 12px \"Korolev\", Tahoma, Arial, sans-serif; }\n          #div_marcar_consulta .confirmacao .person > div .price span {\n            color: #A6A9AB;\n            font: 600 23px \"Korolev\", Tahoma, Arial, sans-serif; }\n      #div_marcar_consulta .confirmacao .person .additional {\n        -webkit-flex-grow: 1;\n        -webkit-box-flex: 1;\n        -moz-flex-grow: 1;\n        -ms-flex-positive: 1;\n        flex-grow: 1;\n        -webkit-flex-shrink: 1;\n        -webkit-box-flex: 1;\n        -moz-flex-shrink: 1;\n        -ms-flex-negative: 1;\n        flex-shrink: 1;\n        -webkit-flex-basis: auto;\n        -moz-flex-basis: auto;\n        -ms-flex-preferred-size: auto;\n        flex-basis: auto; }\n        #div_marcar_consulta .confirmacao .person .additional > div {\n          width: 100%; }\n          #div_marcar_consulta .confirmacao .person .additional > div div {\n            height: 20px;\n            font: 400 12px \"Korolev\", Tahoma, Arial, sans-serif;\n            margin: 0; }\n            #div_marcar_consulta .confirmacao .person .additional > div div:nth-child(odd) {\n              color: #2BB673;\n              width: 100px;\n              text-align: right;\n              padding-right: 10px; }\n            #div_marcar_consulta .confirmacao .person .additional > div div:nth-child(even) {\n              color: #6D6E71; }\n  #div_marcar_consulta .agree div {\n    margin-bottom: 15px; }\n    #div_marcar_consulta .agree div label {\n      font: 400 italic 9px \"Korolev\", Tahoma, Arial, sans-serif;\n      color: #006737; }\n      #div_marcar_consulta .agree div label a {\n        color: #A6A9AB; }\n    #div_marcar_consulta .agree div input[type=\"checkbox\"] + label {\n      background-position: left center;\n      padding-left: 15px; }\n  #div_marcar_consulta .agree button {\n    border: none;\n    background: url(" + __webpack_require__(387) + ") no-repeat center center;\n    width: 294px;\n    height: 43px;\n    color: white;\n    font: 700 19px \"Korolev\", Tahoma, Arial, sans-serif; }\n\n#div_login {\n  background: white;\n  width: 650px;\n  margin: 50px auto;\n  padding: 20px; }\n  #div_login .header {\n    border: none;\n    padding: 0; }\n    #div_login .header div {\n      width: 150px; }\n    #div_login .header .comment {\n      color: #006737;\n      font: 400 italic 9px \"Korolev\", Tahoma, Arial, sans-serif; }\n    #div_login .header .title {\n      color: #2BB673;\n      font: 900 20px \"Korolev\", Tahoma, Arial, sans-serif; }\n  #div_login > div {\n    padding: 20px 0; }\n    #div_login > div h2 {\n      color: #A6A9AB;\n      font: 500 18px \"Korolev\", Tahoma, Arial, sans-serif;\n      width: 100%;\n      margin-bottom: 20px; }\n      #div_login > div h2 b {\n        font: 900 18px \"Korolev\", Tahoma, Arial, sans-serif;\n        text-transform: uppercase; }\n  #div_login .inputs {\n    margin-bottom: 10px; }\n    #div_login .inputs label {\n      width: 200px;\n      color: #2BB673;\n      font: 400 12px \"Korolev\", Tahoma, Arial, sans-serif;\n      margin-top: 8px; }\n    #div_login .inputs input {\n      width: 310px; }\n    #div_login .inputs .comment {\n      text-align: center;\n      text-decoration: underline;\n      color: #006737;\n      font: 300 italic 9px \"Korolev\", Tahoma, Arial, sans-serif;\n      margin: 0 auto; }\n    #div_login .inputs .captcha {\n      width: 180px;\n      height: 72px;\n      margin: 10px auto 0 auto; }\n  #div_login .agree {\n    padding: 0; }\n    #div_login .agree button {\n      border: none;\n      background: url(" + __webpack_require__(387) + ") no-repeat center center;\n      width: 294px;\n      height: 43px;\n      color: white;\n      font: 700 19px \"Korolev\", Tahoma, Arial, sans-serif;\n      margin: 0 auto; }\n\n#div_especialistas {\n  background-color: white; }\n  #div_especialistas #header {\n    width: 850px;\n    margin: 0 auto;\n    height: 100px;\n    -webkit-flex-shrink: 0;\n    -webkit-box-flex: 0;\n    -moz-flex-shrink: 0;\n    -ms-flex-negative: 0;\n    flex-shrink: 0; }\n    #div_especialistas #header .search {\n      font: normal 14px \"Korolev\", Tahoma, Arial, sans-serif;\n      color: #2BB673;\n      text-decoration: none;\n      background: url(" + __webpack_require__(373) + ") no-repeat right center;\n      display: block;\n      height: 28px;\n      line-height: 28px;\n      width: 120px; }\n    #div_especialistas #header .lang {\n      width: 120px;\n      text-align: right;\n      font: lighter 14px \"Korolev\", Tahoma, Arial, sans-serif;\n      color: #D1ECEE; }\n      #div_especialistas #header .lang a {\n        color: #2BB673;\n        text-decoration: none; }\n  #div_especialistas #main {\n    width: 850px;\n    margin: 0 auto;\n    -webkit-flex-grow: 1;\n    -webkit-box-flex: 1;\n    -moz-flex-grow: 1;\n    -ms-flex-positive: 1;\n    flex-grow: 1;\n    -webkit-flex-shrink: 1;\n    -webkit-box-flex: 1;\n    -moz-flex-shrink: 1;\n    -ms-flex-negative: 1;\n    flex-shrink: 1;\n    -webkit-flex-basis: auto;\n    -moz-flex-basis: auto;\n    -ms-flex-preferred-size: auto;\n    flex-basis: auto; }\n    #div_especialistas #main .info {\n      -webkit-flex-grow: 1;\n      -webkit-box-flex: 1;\n      -moz-flex-grow: 1;\n      -ms-flex-positive: 1;\n      flex-grow: 1;\n      -webkit-flex-shrink: 1;\n      -webkit-box-flex: 1;\n      -moz-flex-shrink: 1;\n      -ms-flex-negative: 1;\n      flex-shrink: 1;\n      -webkit-flex-basis: auto;\n      -moz-flex-basis: auto;\n      -ms-flex-preferred-size: auto;\n      flex-basis: auto;\n      padding-right: 10px; }\n      #div_especialistas #main .info .breadcrumbs {\n        margin: 10px 0;\n        color: #A6A9AB;\n        font: normal 9px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_especialistas #main .info .breadcrumbs a {\n          text-decoration: none;\n          color: #2BB673; }\n      #div_especialistas #main .info .note {\n        font: normal 9px \"Korolev\", Tahoma, Arial, sans-serif;\n        color: #6D6E71; }\n        #div_especialistas #main .info .note h1 {\n          font: normal 16px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: #006737; }\n      #div_especialistas #main .info .head {\n        border-top: 1px solid #D1ECEE;\n        border-bottom: 1px solid #D1ECEE;\n        height: 37px;\n        margin: 5px 0; }\n        #div_especialistas #main .info .head .medicos h1 {\n          font: normal 16px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: white;\n          background-color: #2BB673;\n          padding: 2px 6px;\n          text-align: center;\n          display: inline-block; }\n        #div_especialistas #main .info .head .medicos h2 {\n          font: normal 10px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: #006737;\n          display: inline-block; }\n        #div_especialistas #main .info .head .order {\n          font: 500 italic 9px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: #6D6E71; }\n          #div_especialistas #main .info .head .order a {\n            color: #A6A9AB;\n            margin-left: 10px; }\n        #div_especialistas #main .info .head .checks {\n          font: 500 italic 9px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: #A6A9AB;\n          line-height: 9px; }\n          #div_especialistas #main .info .head .checks label {\n            margin-left: 10px; }\n      #div_especialistas #main .info .person .photo_container > div {\n        color: #006737;\n        font: 600 10px \"Korolev\", Tahoma, Arial, sans-serif; }\n      #div_especialistas #main .info .person .info_container {\n        margin-left: 20px;\n        -webkit-flex-grow: 1;\n        -webkit-box-flex: 1;\n        -moz-flex-grow: 1;\n        -ms-flex-positive: 1;\n        flex-grow: 1;\n        -webkit-flex-shrink: 1;\n        -webkit-box-flex: 1;\n        -moz-flex-shrink: 1;\n        -ms-flex-negative: 1;\n        flex-shrink: 1;\n        -webkit-flex-basis: auto;\n        -moz-flex-basis: auto;\n        -ms-flex-preferred-size: auto;\n        flex-basis: auto; }\n        #div_especialistas #main .info .person .info_container > div {\n          margin-bottom: 10px; }\n        #div_especialistas #main .info .person .info_container .ratings .name {\n          -webkit-flex-grow: 1;\n          -webkit-box-flex: 1;\n          -moz-flex-grow: 1;\n          -ms-flex-positive: 1;\n          flex-grow: 1;\n          -webkit-flex-shrink: 1;\n          -webkit-box-flex: 1;\n          -moz-flex-shrink: 1;\n          -ms-flex-negative: 1;\n          flex-shrink: 1;\n          -webkit-flex-basis: auto;\n          -moz-flex-basis: auto;\n          -ms-flex-preferred-size: auto;\n          flex-basis: auto; }\n          #div_especialistas #main .info .person .info_container .ratings .name h1 {\n            color: #006737;\n            font: 500 16px \"Korolev\", Tahoma, Arial, sans-serif; }\n          #div_especialistas #main .info .person .info_container .ratings .name h2 {\n            color: #2BB673;\n            font: 300 10px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_especialistas #main .info .person .info_container .ratings .rating {\n          width: 100px; }\n          #div_especialistas #main .info .person .info_container .ratings .rating .title {\n            font: 300 italic 8px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #6D6E71;\n            margin-top: 10px;\n            margin-right: 5px; }\n          #div_especialistas #main .info .person .info_container .ratings .rating .value {\n            font: 500 italic 26px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #6D6E71;\n            right: 100px;\n            margin-right: 2px; }\n          #div_especialistas #main .info .person .info_container .ratings .rating .total {\n            font: 500 14px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #6D6E71;\n            margin-top: 3px; }\n        #div_especialistas #main .info .person .info_container .ratings .aval {\n          margin-left: 10px; }\n          #div_especialistas #main .info .person .info_container .ratings .aval .title {\n            font: 300 italic 8px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #6D6E71;\n            margin-top: 10px;\n            margin-right: 5px; }\n          #div_especialistas #main .info .person .info_container .ratings .aval .value {\n            font: 500 italic 26px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #6D6E71; }\n        #div_especialistas #main .info .person .info_container .descr {\n          width: 480px;\n          text-align: justify;\n          color: #6D6E71;\n          font: 300 9px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_especialistas #main .info .person .info_container .buttons .button {\n          display: inline-block;\n          width: 149px;\n          height: 30px;\n          text-align: center;\n          font: 600 14px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: white;\n          background: url(" + __webpack_require__(388) + ") no-repeat center center;\n          text-decoration: none;\n          line-height: 30px;\n          margin: 10px 0; }\n        #div_especialistas #main .info .person .info_container .buttons .price {\n          margin-left: 30px; }\n          #div_especialistas #main .info .person .info_container .buttons .price .title {\n            font: 300 9px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #A6A9AB;\n            margin-top: 3px;\n            margin-right: 5px; }\n          #div_especialistas #main .info .person .info_container .buttons .price .value {\n            font: 400 14px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #A6A9AB; }\n        #div_especialistas #main .info .person .info_container .list .row {\n          border-bottom: 1px solid #D1ECEE;\n          font: 300 12px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: #6D6E71;\n          white-space: nowrap;\n          padding: 5px 0; }\n          #div_especialistas #main .info .person .info_container .list .row a {\n            font: 300 12px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #2BB673;\n            text-decoration: none; }\n          #div_especialistas #main .info .person .info_container .list .row .price {\n            color: #2BB673; }\n          #div_especialistas #main .info .person .info_container .list .row label {\n            font: 300 10px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #6D6E71;\n            white-space: nowrap;\n            background: none;\n            cursor: pointer; }\n          #div_especialistas #main .info .person .info_container .list .row input[type=\"checkbox\"]:checked ~ div.map {\n            display: block; }\n          #div_especialistas #main .info .person .info_container .list .row .map {\n            display: none; }\n          #div_especialistas #main .info .person .info_container .list .row:last-child {\n            border-bottom: none; }\n      #div_especialistas #main .info .main-footer {\n        -webkit-flex-grow: 10;\n        -webkit-box-flex: 10;\n        -moz-flex-grow: 10;\n        -ms-flex-positive: 10;\n        flex-grow: 10;\n        -webkit-flex-shrink: 1;\n        -webkit-box-flex: 1;\n        -moz-flex-shrink: 1;\n        -ms-flex-negative: 1;\n        flex-shrink: 1;\n        -webkit-flex-basis: auto;\n        -moz-flex-basis: auto;\n        -ms-flex-preferred-size: auto;\n        flex-basis: auto; }\n        #div_especialistas #main .info .main-footer .pagination {\n          font: 700 14px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: #2BB673; }\n          #div_especialistas #main .info .main-footer .pagination .first, #div_especialistas #main .info .main-footer .pagination .prev, #div_especialistas #main .info .main-footer .pagination .next, #div_especialistas #main .info .main-footer .pagination .last {\n            margin-left: 10px;\n            margin-right: 10px;\n            font: 500 9px \"Korolev\", Tahoma, Arial, sans-serif; }\n          #div_especialistas #main .info .main-footer .pagination .page {\n            border: 2px solid #2BB673;\n            margin: 0 3px;\n            font: 700 14px \"Korolev\", Tahoma, Arial, sans-serif;\n            text-align: center;\n            height: 20px;\n            width: 20px;\n            line-height: 20px;\n            display: block;\n            cursor: pointer; }\n          #div_especialistas #main .info .main-footer .pagination .current {\n            background-color: #2BB673;\n            color: white; }\n        #div_especialistas #main .info .main-footer .bottom-text {\n          margin-top: 20px;\n          color: #2BB673;\n          text-align: center;\n          font: 500 12px \"Korolev\", Tahoma, Arial, sans-serif; }\n    #div_especialistas #main .specs {\n      border-left: 2px solid #2BB673;\n      margin: 10px 0;\n      width: 185px;\n      padding-left: 15px; }\n      #div_especialistas #main .specs h1 {\n        font: normal 10px \"Korolev\", Tahoma, Arial, sans-serif;\n        color: #006737;\n        margin-bottom: 5px; }\n      #div_especialistas #main .specs a {\n        text-decoration: none;\n        color: #2BB673;\n        font: normal 10px \"Korolev\", Tahoma, Arial, sans-serif;\n        display: block; }\n\n#div_classificacao {\n  background: white;\n  width: 850px;\n  padding: 20px;\n  margin: auto; }\n  #div_classificacao .header {\n    border: none;\n    padding: 0; }\n    #div_classificacao .header .comment {\n      color: #006737;\n      font: 400 italic 9px \"Korolev\", Tahoma, Arial, sans-serif; }\n    #div_classificacao .header .title {\n      color: #2BB673;\n      font: 900 20px \"Korolev\", Tahoma, Arial, sans-serif; }\n  #div_classificacao > div {\n    border-bottom: 1px solid #D1ECEE;\n    padding: 20px 0; }\n    #div_classificacao > div h2 {\n      color: #A6A9AB;\n      font: 500 18px \"Korolev\", Tahoma, Arial, sans-serif;\n      width: 100%;\n      margin-bottom: 20px; }\n      #div_classificacao > div h2 b {\n        font: 900 18px \"Korolev\", Tahoma, Arial, sans-serif;\n        text-transform: uppercase; }\n    #div_classificacao > div:last-child {\n      border: none; }\n  #div_classificacao .identificacao > div label {\n    color: #2BB673;\n    font: 400 12px \"Korolev\", Tahoma, Arial, sans-serif; }\n  #div_classificacao .identificacao > div input[name=\"name\"] {\n    width: 310px; }\n  #div_classificacao .identificacao > div input[name=\"email\"] {\n    width: 205px; }\n  #div_classificacao .rating-stars {\n    margin: 0 auto; }\n  #div_classificacao .comment {\n    margin-top: 20px; }\n    #div_classificacao .comment label {\n      margin-top: 10px;\n      color: #2BB673;\n      font: 400 12px \"Korolev\", Tahoma, Arial, sans-serif;\n      margin-right: 20px; }\n    #div_classificacao .comment textarea {\n      -webkit-flex-grow: 1;\n      -webkit-box-flex: 1;\n      -moz-flex-grow: 1;\n      -ms-flex-positive: 1;\n      flex-grow: 1;\n      -webkit-flex-shrink: 1;\n      -webkit-box-flex: 1;\n      -moz-flex-shrink: 1;\n      -ms-flex-negative: 1;\n      flex-shrink: 1;\n      -webkit-flex-basis: auto;\n      -moz-flex-basis: auto;\n      -ms-flex-preferred-size: auto;\n      flex-basis: auto;\n      height: 95px;\n      padding: 10px; }\n  #div_classificacao .agree button {\n    border: none;\n    background: url(" + __webpack_require__(387) + ") no-repeat center center;\n    width: 294px;\n    height: 43px;\n    color: white;\n    font: 700 19px \"Korolev\", Tahoma, Arial, sans-serif; }\n  #div_classificacao .agree h1 {\n    margin-top: 10px;\n    color: #2BB673;\n    font: 700 29px \"Korolev\", Tahoma, Arial, sans-serif; }\n\n#div_index {\n  background-color: white;\n  -webkit-flex-grow: 1;\n  -webkit-box-flex: 1;\n  -moz-flex-grow: 1;\n  -ms-flex-positive: 1;\n  flex-grow: 1;\n  height: 100vh; }\n  #div_index #counters {\n    width: 800px;\n    height: 100px;\n    margin: 0 auto;\n    padding: 10px 0; }\n    #div_index #counters div {\n      width: 25%;\n      height: 100%;\n      display: block;\n      float: left;\n      text-align: right; }\n      #div_index #counters div h1 {\n        font: 300 57px \"Korolev Compressed\", Tahoma, Arial, sans-serif;\n        color: #D1ECEE;\n        line-height: 57px; }\n      #div_index #counters div h2 {\n        font: 100 15px \"Korolev Condensed\", Tahoma, Arial, sans-serif;\n        color: #D1ECEE;\n        line-height: 15px; }\n  #div_index #search {\n    height: 270px; }\n\n#div_especialistas_completo {\n  background-color: white; }\n  #div_especialistas_completo #header {\n    width: 850px;\n    margin: 0 auto;\n    height: 100px;\n    -webkit-flex-grow: 0;\n    -webkit-box-flex: 0;\n    -moz-flex-grow: 0;\n    -ms-flex-positive: 0;\n    flex-grow: 0;\n    -webkit-flex-shrink: 0;\n    -webkit-box-flex: 0;\n    -moz-flex-shrink: 0;\n    -ms-flex-negative: 0;\n    flex-shrink: 0;\n    -webkit-flex-basis: auto;\n    -moz-flex-basis: auto;\n    -ms-flex-preferred-size: auto;\n    flex-basis: auto; }\n    #div_especialistas_completo #header .search {\n      font: normal 14px \"Korolev\", Tahoma, Arial, sans-serif;\n      color: #2BB673;\n      text-decoration: none;\n      background: url(" + __webpack_require__(373) + ") no-repeat right center;\n      display: block;\n      height: 28px;\n      line-height: 28px;\n      width: 120px; }\n    #div_especialistas_completo #header .lang {\n      width: 120px;\n      text-align: right;\n      font: lighter 14px \"Korolev\", Tahoma, Arial, sans-serif;\n      color: #D1ECEE; }\n      #div_especialistas_completo #header .lang a {\n        color: #2BB673;\n        text-decoration: none; }\n  #div_especialistas_completo #main {\n    width: 850px;\n    margin: 0 auto; }\n    #div_especialistas_completo #main .info {\n      -webkit-flex-grow: 1;\n      -webkit-box-flex: 1;\n      -moz-flex-grow: 1;\n      -ms-flex-positive: 1;\n      flex-grow: 1;\n      -webkit-flex-shrink: 1;\n      -webkit-box-flex: 1;\n      -moz-flex-shrink: 1;\n      -ms-flex-negative: 1;\n      flex-shrink: 1;\n      -webkit-flex-basis: auto;\n      -moz-flex-basis: auto;\n      -ms-flex-preferred-size: auto;\n      flex-basis: auto;\n      padding-right: 10px; }\n      #div_especialistas_completo #main .info .breadcrumbs {\n        margin: 10px 0;\n        color: #A6A9AB;\n        font: normal 9px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_especialistas_completo #main .info .breadcrumbs a {\n          text-decoration: none;\n          color: #2BB673; }\n      #div_especialistas_completo #main .info h1 {\n        color: #006737;\n        font: 500 16px \"Korolev\", Tahoma, Arial, sans-serif; }\n      #div_especialistas_completo #main .info h2 {\n        color: #2BB673;\n        font: 300 10px \"Korolev\", Tahoma, Arial, sans-serif; }\n      #div_especialistas_completo #main .info .person, #div_especialistas_completo #main .info .especialidades, #div_especialistas_completo #main .info .avaliacoes, #div_especialistas_completo #main .info .similars {\n        margin-top: 10px;\n        padding: 10px 0; }\n      #div_especialistas_completo #main .info .person .photo_container > div {\n        color: #006737;\n        font: 600 10px \"Korolev\", Tahoma, Arial, sans-serif; }\n      #div_especialistas_completo #main .info .person .info_container {\n        margin-left: 20px;\n        -webkit-flex-grow: 1;\n        -webkit-box-flex: 1;\n        -moz-flex-grow: 1;\n        -ms-flex-positive: 1;\n        flex-grow: 1;\n        -webkit-flex-shrink: 1;\n        -webkit-box-flex: 1;\n        -moz-flex-shrink: 1;\n        -ms-flex-negative: 1;\n        flex-shrink: 1;\n        -webkit-flex-basis: auto;\n        -moz-flex-basis: auto;\n        -ms-flex-preferred-size: auto;\n        flex-basis: auto; }\n        #div_especialistas_completo #main .info .person .info_container > div {\n          margin-bottom: 10px; }\n        #div_especialistas_completo #main .info .person .info_container .ratings .rating {\n          width: 100px; }\n          #div_especialistas_completo #main .info .person .info_container .ratings .rating .title {\n            font: 300 italic 8px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #6D6E71;\n            margin-top: 10px;\n            margin-right: 5px; }\n          #div_especialistas_completo #main .info .person .info_container .ratings .rating .value {\n            font: 500 italic 26px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #6D6E71;\n            right: 100px;\n            margin-right: 2px; }\n          #div_especialistas_completo #main .info .person .info_container .ratings .rating .total {\n            font: 500 14px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #6D6E71;\n            margin-top: 3px; }\n        #div_especialistas_completo #main .info .person .info_container .ratings .aval {\n          margin-left: 10px; }\n          #div_especialistas_completo #main .info .person .info_container .ratings .aval .title {\n            font: 300 italic 8px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #6D6E71;\n            margin-top: 10px;\n            margin-right: 5px; }\n          #div_especialistas_completo #main .info .person .info_container .ratings .aval .value {\n            font: 500 italic 26px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #6D6E71; }\n        #div_especialistas_completo #main .info .person .info_container .descr {\n          width: 480px;\n          text-align: justify;\n          color: #6D6E71;\n          font: 300 9px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_especialistas_completo #main .info .person .info_container .buttons .button {\n          display: inline-block;\n          width: 149px;\n          height: 30px;\n          text-align: center;\n          font: 600 14px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: white;\n          background: url(" + __webpack_require__(388) + ") no-repeat center center;\n          text-decoration: none;\n          line-height: 30px;\n          margin: 10px 0; }\n        #div_especialistas_completo #main .info .person .info_container .buttons .price {\n          margin-left: 30px; }\n          #div_especialistas_completo #main .info .person .info_container .buttons .price .title {\n            font: 300 9px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #A6A9AB;\n            margin-top: 3px;\n            margin-right: 5px; }\n          #div_especialistas_completo #main .info .person .info_container .buttons .price .value {\n            font: 400 14px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #A6A9AB; }\n        #div_especialistas_completo #main .info .person .info_container .list .row {\n          border-bottom: 1px solid #D1ECEE;\n          font: 300 12px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: #6D6E71;\n          white-space: nowrap;\n          padding: 5px 0; }\n          #div_especialistas_completo #main .info .person .info_container .list .row a {\n            font: 300 12px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #2BB673;\n            text-decoration: none; }\n          #div_especialistas_completo #main .info .person .info_container .list .row .price {\n            color: #2BB673; }\n          #div_especialistas_completo #main .info .person .info_container .list .row label {\n            font: 300 10px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #6D6E71;\n            white-space: nowrap;\n            background: none;\n            cursor: pointer; }\n          #div_especialistas_completo #main .info .person .info_container .list .row input[type=\"checkbox\"]:checked ~ div.map {\n            display: block; }\n          #div_especialistas_completo #main .info .person .info_container .list .row .map {\n            display: none; }\n          #div_especialistas_completo #main .info .person .info_container .list .row:last-child {\n            border-bottom: none; }\n      #div_especialistas_completo #main .info .especialidades > div {\n        margin-bottom: 10px; }\n        #div_especialistas_completo #main .info .especialidades > div > div:first-child {\n          -webkit-flex-grow: 0;\n          -webkit-box-flex: 0;\n          -moz-flex-grow: 0;\n          -ms-flex-positive: 0;\n          flex-grow: 0;\n          -webkit-flex-shrink: 0;\n          -webkit-box-flex: 0;\n          -moz-flex-shrink: 0;\n          -ms-flex-negative: 0;\n          flex-shrink: 0;\n          -webkit-flex-basis: auto;\n          -moz-flex-basis: auto;\n          -ms-flex-preferred-size: auto;\n          flex-basis: auto;\n          width: 150px;\n          color: #006737;\n          font: 600 16px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_especialistas_completo #main .info .especialidades > div > div:last-child {\n          color: #6D6E71;\n          font: 300 9px \"Korolev\", Tahoma, Arial, sans-serif;\n          text-align: justify;\n          width: 480px; }\n        #div_especialistas_completo #main .info .especialidades > div:last-child {\n          margin: 0; }\n      #div_especialistas_completo #main .info .avaliacoes h1 {\n        text-transform: uppercase; }\n      #div_especialistas_completo #main .info .avaliacoes > div {\n        padding: 10px; }\n        #div_especialistas_completo #main .info .avaliacoes > div:nth-child(even) {\n          background-color: #D1ECEE; }\n        #div_especialistas_completo #main .info .avaliacoes > div > div:first-child {\n          width: 100%; }\n          #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div {\n            width: 100px; }\n          #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:first-child {\n            color: #006737;\n            font: 600 12px \"Korolev\", Tahoma, Arial, sans-serif;\n            -webkit-flex-grow: 1;\n            -webkit-box-flex: 1;\n            -moz-flex-grow: 1;\n            -ms-flex-positive: 1;\n            flex-grow: 1;\n            -webkit-flex-shrink: 1;\n            -webkit-box-flex: 1;\n            -moz-flex-shrink: 1;\n            -ms-flex-negative: 1;\n            flex-shrink: 1;\n            -webkit-flex-basis: auto;\n            -moz-flex-basis: auto;\n            -ms-flex-preferred-size: auto;\n            flex-basis: auto; }\n          #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) {\n            color: #2BB673; }\n            #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) > div:first-child {\n              font: 500 italic 26px \"Korolev\", Tahoma, Arial, sans-serif; }\n            #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) > div:nth-child(n+2) {\n              padding-left: 5px;\n              -webkit-flex-grow: 0;\n              -webkit-box-flex: 0;\n              -moz-flex-grow: 0;\n              -ms-flex-positive: 0;\n              flex-grow: 0;\n              -webkit-flex-shrink: 0;\n              -webkit-box-flex: 0;\n              -moz-flex-shrink: 0;\n              -ms-flex-negative: 0;\n              flex-shrink: 0;\n              -webkit-flex-basis: auto;\n              -moz-flex-basis: auto;\n              -ms-flex-preferred-size: auto;\n              flex-basis: auto;\n              font: 400 9px \"Korolev\", Tahoma, Arial, sans-serif;\n              text-align: center; }\n            #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating-static {\n              content: '';\n              height: 10px;\n              width: 57px;\n              background-image: url(" + __webpack_require__(389) + ");\n              background-repeat: no-repeat; }\n            #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating10 > .rating-static, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating9 > .rating-static {\n              background-position: -2px 0; }\n            #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating8 > .rating-static, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating7 > .rating-static {\n              background-position: -14px 0; }\n            #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating6 > .rating-static, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating5 > .rating-static {\n              background-position: -25px 0; }\n            #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating4 > .rating-static, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating3 > .rating-static {\n              background-position: -36px 0; }\n            #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating2 > .rating-static, #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating1 > .rating-static {\n              background-position: -48px 0; }\n        #div_especialistas_completo #main .info .avaliacoes > div > div:last-child {\n          color: #6D6E71;\n          font: 400 9px \"Korolev\", Tahoma, Arial, sans-serif;\n          text-align: justify;\n          width: 610px; }\n      #div_especialistas_completo #main .info .similars > div:first-child {\n        color: #006737;\n        font: 600 16px \"Korolev\", Tahoma, Arial, sans-serif;\n        padding-top: 55px; }\n      #div_especialistas_completo #main .info .similars a {\n        color: #006737;\n        font: 600 12px \"Korolev\", Tahoma, Arial, sans-serif;\n        text-decoration: none; }\n      #div_especialistas_completo #main .info .similars > div {\n        margin-left: 10px; }\n        #div_especialistas_completo #main .info .similars > div > div:first-child > div:last-child {\n          padding-left: 10px; }\n          #div_especialistas_completo #main .info .similars > div > div:first-child > div:last-child > div:first-child {\n            color: #006737;\n            font: 600 12px \"Korolev\", Tahoma, Arial, sans-serif; }\n          #div_especialistas_completo #main .info .similars > div > div:first-child > div:last-child > div:last-child {\n            color: #2BB673;\n            font: 300 8px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_especialistas_completo #main .info .similars > div > div:last-child {\n          width: 100%; }\n          #div_especialistas_completo #main .info .similars > div > div:last-child .rating .title {\n            font: 300 italic 8px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #6D6E71;\n            margin-top: 10px;\n            margin-right: 5px; }\n          #div_especialistas_completo #main .info .similars > div > div:last-child .rating .value {\n            font: 500 italic 26px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #6D6E71;\n            right: 100px;\n            margin-right: 2px; }\n          #div_especialistas_completo #main .info .similars > div > div:last-child .rating .total {\n            font: 500 14px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #6D6E71;\n            margin-top: 3px; }\n          #div_especialistas_completo #main .info .similars > div > div:last-child .aval {\n            margin-left: 10px; }\n            #div_especialistas_completo #main .info .similars > div > div:last-child .aval .title {\n              font: 300 italic 8px \"Korolev\", Tahoma, Arial, sans-serif;\n              color: #6D6E71;\n              margin-top: 10px;\n              margin-right: 5px; }\n            #div_especialistas_completo #main .info .similars > div > div:last-child .aval .value {\n              font: 500 italic 26px \"Korolev\", Tahoma, Arial, sans-serif;\n              color: #6D6E71; }\n      #div_especialistas_completo #main .info .main-footer {\n        -webkit-flex-grow: 10;\n        -webkit-box-flex: 10;\n        -moz-flex-grow: 10;\n        -ms-flex-positive: 10;\n        flex-grow: 10;\n        -webkit-flex-shrink: 1;\n        -webkit-box-flex: 1;\n        -moz-flex-shrink: 1;\n        -ms-flex-negative: 1;\n        flex-shrink: 1;\n        -webkit-flex-basis: auto;\n        -moz-flex-basis: auto;\n        -ms-flex-preferred-size: auto;\n        flex-basis: auto; }\n        #div_especialistas_completo #main .info .main-footer .bottom-text {\n          margin-top: 20px;\n          color: #2BB673;\n          text-align: center;\n          font: 500 12px \"Korolev\", Tahoma, Arial, sans-serif; }\n    #div_especialistas_completo #main .specs {\n      border-left: 2px solid #2BB673;\n      margin: 10px 0;\n      width: 185px;\n      padding-left: 15px; }\n      #div_especialistas_completo #main .specs h1 {\n        font: normal 10px \"Korolev\", Tahoma, Arial, sans-serif;\n        color: #006737;\n        margin-bottom: 5px; }\n      #div_especialistas_completo #main .specs a {\n        text-decoration: none;\n        color: #2BB673;\n        font: normal 10px \"Korolev\", Tahoma, Arial, sans-serif;\n        display: block; }\n\n#div_clinicas {\n  background-color: white; }\n  #div_clinicas #header {\n    width: 850px;\n    margin: 0 auto;\n    height: 100px;\n    -webkit-flex-grow: 0;\n    -webkit-box-flex: 0;\n    -moz-flex-grow: 0;\n    -ms-flex-positive: 0;\n    flex-grow: 0;\n    -webkit-flex-shrink: 0;\n    -webkit-box-flex: 0;\n    -moz-flex-shrink: 0;\n    -ms-flex-negative: 0;\n    flex-shrink: 0;\n    -webkit-flex-basis: auto;\n    -moz-flex-basis: auto;\n    -ms-flex-preferred-size: auto;\n    flex-basis: auto; }\n    #div_clinicas #header .search {\n      font: normal 14px \"Korolev\", Tahoma, Arial, sans-serif;\n      color: #2BB673;\n      text-decoration: none;\n      background: url(" + __webpack_require__(373) + ") no-repeat right center;\n      display: block;\n      height: 28px;\n      line-height: 28px;\n      width: 120px; }\n    #div_clinicas #header .lang {\n      width: 120px;\n      text-align: right;\n      font: lighter 14px \"Korolev\", Tahoma, Arial, sans-serif;\n      color: #D1ECEE; }\n      #div_clinicas #header .lang a {\n        color: #2BB673;\n        text-decoration: none; }\n  #div_clinicas #main {\n    width: 850px;\n    margin: 0 auto; }\n    #div_clinicas #main .info {\n      -webkit-flex-grow: 1;\n      -webkit-box-flex: 1;\n      -moz-flex-grow: 1;\n      -ms-flex-positive: 1;\n      flex-grow: 1;\n      -webkit-flex-shrink: 1;\n      -webkit-box-flex: 1;\n      -moz-flex-shrink: 1;\n      -ms-flex-negative: 1;\n      flex-shrink: 1;\n      -webkit-flex-basis: auto;\n      -moz-flex-basis: auto;\n      -ms-flex-preferred-size: auto;\n      flex-basis: auto;\n      padding-right: 10px; }\n      #div_clinicas #main .info .breadcrumbs {\n        margin: 10px 0;\n        color: #A6A9AB;\n        font: normal 9px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_clinicas #main .info .breadcrumbs a {\n          text-decoration: none;\n          color: #2BB673; }\n      #div_clinicas #main .info h1 {\n        color: #006737;\n        font: 500 16px \"Korolev\", Tahoma, Arial, sans-serif; }\n      #div_clinicas #main .info h2 {\n        color: #6D6E71;\n        font: 300 14px \"Korolev\", Tahoma, Arial, sans-serif;\n        padding-bottom: 10px; }\n      #div_clinicas #main .info .note {\n        font: normal 9px \"Korolev\", Tahoma, Arial, sans-serif;\n        color: #6D6E71; }\n        #div_clinicas #main .info .note h1 {\n          font: normal 16px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: #006737; }\n      #div_clinicas #main .info .head {\n        border-top: 1px solid #D1ECEE;\n        border-bottom: 1px solid #D1ECEE;\n        height: 37px;\n        margin: 5px 0; }\n        #div_clinicas #main .info .head .medicos h1 {\n          font: normal 16px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: white;\n          background-color: #2BB673;\n          padding: 2px 6px;\n          text-align: center;\n          display: inline-block; }\n        #div_clinicas #main .info .head .medicos h2 {\n          font: normal 10px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: #006737;\n          display: inline-block; }\n        #div_clinicas #main .info .head .order {\n          font: 500 italic 9px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: #6D6E71; }\n          #div_clinicas #main .info .head .order a {\n            color: #A6A9AB;\n            margin-left: 10px; }\n        #div_clinicas #main .info .head .checks {\n          font: 500 italic 9px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: #A6A9AB;\n          line-height: 9px; }\n          #div_clinicas #main .info .head .checks label {\n            margin-left: 10px; }\n      #div_clinicas #main .info .clinica {\n        border-bottom: 1px solid #D1ECEE;\n        margin-top: 10px; }\n        #div_clinicas #main .info .clinica .photo_container > div {\n          color: #006737;\n          font: 600 10px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_clinicas #main .info .clinica .info_container {\n          margin-left: 20px;\n          -webkit-flex-grow: 1;\n          -webkit-box-flex: 1;\n          -moz-flex-grow: 1;\n          -ms-flex-positive: 1;\n          flex-grow: 1;\n          -webkit-flex-shrink: 1;\n          -webkit-box-flex: 1;\n          -moz-flex-shrink: 1;\n          -ms-flex-negative: 1;\n          flex-shrink: 1;\n          -webkit-flex-basis: auto;\n          -moz-flex-basis: auto;\n          -ms-flex-preferred-size: auto;\n          flex-basis: auto; }\n          #div_clinicas #main .info .clinica .info_container > div {\n            margin-bottom: 10px; }\n          #div_clinicas #main .info .clinica .info_container .ratings .name {\n            -webkit-flex-grow: 1;\n            -webkit-box-flex: 1;\n            -moz-flex-grow: 1;\n            -ms-flex-positive: 1;\n            flex-grow: 1;\n            -webkit-flex-shrink: 1;\n            -webkit-box-flex: 1;\n            -moz-flex-shrink: 1;\n            -ms-flex-negative: 1;\n            flex-shrink: 1;\n            -webkit-flex-basis: auto;\n            -moz-flex-basis: auto;\n            -ms-flex-preferred-size: auto;\n            flex-basis: auto; }\n            #div_clinicas #main .info .clinica .info_container .ratings .name h1 {\n              color: #006737;\n              font: 500 16px \"Korolev\", Tahoma, Arial, sans-serif; }\n            #div_clinicas #main .info .clinica .info_container .ratings .name h2 {\n              color: #2BB673;\n              font: 300 10px \"Korolev\", Tahoma, Arial, sans-serif; }\n          #div_clinicas #main .info .clinica .info_container .ratings .rating {\n            width: 100px; }\n            #div_clinicas #main .info .clinica .info_container .ratings .rating .title {\n              font: 300 italic 8px \"Korolev\", Tahoma, Arial, sans-serif;\n              color: #6D6E71;\n              margin-top: 10px;\n              margin-right: 5px; }\n            #div_clinicas #main .info .clinica .info_container .ratings .rating .value {\n              font: 500 italic 26px \"Korolev\", Tahoma, Arial, sans-serif;\n              color: #6D6E71;\n              right: 100px;\n              margin-right: 2px; }\n            #div_clinicas #main .info .clinica .info_container .ratings .rating .total {\n              font: 500 14px \"Korolev\", Tahoma, Arial, sans-serif;\n              color: #6D6E71;\n              margin-top: 3px; }\n          #div_clinicas #main .info .clinica .info_container .ratings .aval {\n            margin-left: 10px; }\n            #div_clinicas #main .info .clinica .info_container .ratings .aval .title {\n              font: 300 italic 8px \"Korolev\", Tahoma, Arial, sans-serif;\n              color: #6D6E71;\n              margin-top: 10px;\n              margin-right: 5px; }\n            #div_clinicas #main .info .clinica .info_container .ratings .aval .value {\n              font: 500 italic 26px \"Korolev\", Tahoma, Arial, sans-serif;\n              color: #6D6E71; }\n          #div_clinicas #main .info .clinica .info_container .descr {\n            width: 480px;\n            text-align: justify;\n            color: #6D6E71;\n            font: 300 9px \"Korolev\", Tahoma, Arial, sans-serif; }\n          #div_clinicas #main .info .clinica .info_container .buttons .button {\n            display: inline-block;\n            width: 149px;\n            height: 30px;\n            text-align: center;\n            font: 600 14px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: white;\n            background: url(" + __webpack_require__(388) + ") no-repeat center center;\n            text-decoration: none;\n            line-height: 30px;\n            margin: 10px 0; }\n          #div_clinicas #main .info .clinica .info_container .buttons .worktime {\n            margin-left: 30px;\n            font: 300 9px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #A6A9AB;\n            margin-top: 3px;\n            margin-right: 5px; }\n          #div_clinicas #main .info .clinica .info_container .list .row {\n            border-bottom: 1px solid #D1ECEE;\n            font: 300 12px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #6D6E71;\n            white-space: nowrap;\n            padding: 5px 0; }\n            #div_clinicas #main .info .clinica .info_container .list .row a {\n              font: 300 12px \"Korolev\", Tahoma, Arial, sans-serif;\n              color: #2BB673;\n              text-decoration: none; }\n            #div_clinicas #main .info .clinica .info_container .list .row .price {\n              color: #2BB673; }\n            #div_clinicas #main .info .clinica .info_container .list .row label {\n              font: 300 10px \"Korolev\", Tahoma, Arial, sans-serif;\n              color: #6D6E71;\n              white-space: nowrap;\n              background: none;\n              cursor: pointer; }\n            #div_clinicas #main .info .clinica .info_container .list .row input[type=\"checkbox\"]:checked ~ div.map {\n              display: block; }\n            #div_clinicas #main .info .clinica .info_container .list .row .map {\n              display: none; }\n            #div_clinicas #main .info .clinica .info_container .list .row:last-child {\n              border-bottom: none; }\n      #div_clinicas #main .info .completa .buttons {\n        margin: 10px 0; }\n        #div_clinicas #main .info .completa .buttons a {\n          width: 110px;\n          height: 29px;\n          color: white;\n          font: 400 12px \"Korolev\", Tahoma, Arial, sans-serif;\n          text-decoration: none; }\n          #div_clinicas #main .info .completa .buttons a.green {\n            background: url(" + __webpack_require__(390) + ") no-repeat center center; }\n          #div_clinicas #main .info .completa .buttons a.cyan {\n            background: url(" + __webpack_require__(391) + ") no-repeat center center;\n            color: #2BB673; }\n          #div_clinicas #main .info .completa .buttons a.red {\n            background: url(" + __webpack_require__(392) + ") no-repeat center center; }\n          #div_clinicas #main .info .completa .buttons a:nth-child(n+2) {\n            margin-left: -20px; }\n      #div_clinicas #main .info .persons .person {\n        border-bottom: 1px solid #D1ECEE;\n        margin: 10px 0; }\n        #div_clinicas #main .info .persons .person .photo_container > div {\n          color: #006737;\n          font: 600 10px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_clinicas #main .info .persons .person .info_container {\n          margin-left: 20px;\n          -webkit-flex-grow: 1;\n          -webkit-box-flex: 1;\n          -moz-flex-grow: 1;\n          -ms-flex-positive: 1;\n          flex-grow: 1;\n          -webkit-flex-shrink: 1;\n          -webkit-box-flex: 1;\n          -moz-flex-shrink: 1;\n          -ms-flex-negative: 1;\n          flex-shrink: 1;\n          -webkit-flex-basis: auto;\n          -moz-flex-basis: auto;\n          -ms-flex-preferred-size: auto;\n          flex-basis: auto; }\n          #div_clinicas #main .info .persons .person .info_container > div {\n            margin-bottom: 10px; }\n          #div_clinicas #main .info .persons .person .info_container .ratings .name {\n            -webkit-flex-grow: 1;\n            -webkit-box-flex: 1;\n            -moz-flex-grow: 1;\n            -ms-flex-positive: 1;\n            flex-grow: 1;\n            -webkit-flex-shrink: 1;\n            -webkit-box-flex: 1;\n            -moz-flex-shrink: 1;\n            -ms-flex-negative: 1;\n            flex-shrink: 1;\n            -webkit-flex-basis: auto;\n            -moz-flex-basis: auto;\n            -ms-flex-preferred-size: auto;\n            flex-basis: auto; }\n            #div_clinicas #main .info .persons .person .info_container .ratings .name h1 {\n              color: #006737;\n              font: 500 16px \"Korolev\", Tahoma, Arial, sans-serif; }\n            #div_clinicas #main .info .persons .person .info_container .ratings .name h2 {\n              color: #2BB673;\n              font: 300 10px \"Korolev\", Tahoma, Arial, sans-serif; }\n          #div_clinicas #main .info .persons .person .info_container .ratings .rating {\n            width: 100px; }\n            #div_clinicas #main .info .persons .person .info_container .ratings .rating .title {\n              font: 300 italic 8px \"Korolev\", Tahoma, Arial, sans-serif;\n              color: #6D6E71;\n              margin-top: 10px;\n              margin-right: 5px; }\n            #div_clinicas #main .info .persons .person .info_container .ratings .rating .value {\n              font: 500 italic 26px \"Korolev\", Tahoma, Arial, sans-serif;\n              color: #6D6E71;\n              right: 100px;\n              margin-right: 2px; }\n            #div_clinicas #main .info .persons .person .info_container .ratings .rating .total {\n              font: 500 14px \"Korolev\", Tahoma, Arial, sans-serif;\n              color: #6D6E71;\n              margin-top: 3px; }\n          #div_clinicas #main .info .persons .person .info_container .ratings .aval {\n            margin-left: 10px; }\n            #div_clinicas #main .info .persons .person .info_container .ratings .aval .title {\n              font: 300 italic 8px \"Korolev\", Tahoma, Arial, sans-serif;\n              color: #6D6E71;\n              margin-top: 10px;\n              margin-right: 5px; }\n            #div_clinicas #main .info .persons .person .info_container .ratings .aval .value {\n              font: 500 italic 26px \"Korolev\", Tahoma, Arial, sans-serif;\n              color: #6D6E71; }\n          #div_clinicas #main .info .persons .person .info_container .descr {\n            width: 480px;\n            text-align: justify;\n            color: #6D6E71;\n            font: 300 9px \"Korolev\", Tahoma, Arial, sans-serif; }\n          #div_clinicas #main .info .persons .person .info_container .buttons .button {\n            display: inline-block;\n            width: 149px;\n            height: 30px;\n            text-align: center;\n            font: 600 14px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: white;\n            background: url(" + __webpack_require__(388) + ") no-repeat center center;\n            text-decoration: none;\n            line-height: 30px;\n            margin: 10px 0; }\n          #div_clinicas #main .info .persons .person .info_container .buttons .price {\n            margin-left: 30px; }\n            #div_clinicas #main .info .persons .person .info_container .buttons .price .title {\n              font: 300 9px \"Korolev\", Tahoma, Arial, sans-serif;\n              color: #A6A9AB;\n              margin-top: 3px;\n              margin-right: 5px; }\n            #div_clinicas #main .info .persons .person .info_container .buttons .price .value {\n              font: 400 14px \"Korolev\", Tahoma, Arial, sans-serif;\n              color: #A6A9AB; }\n      #div_clinicas #main .info .similars {\n        color: #006737; }\n        #div_clinicas #main .info .similars a {\n          color: #006737;\n          font: 600 12px \"Korolev\", Tahoma, Arial, sans-serif;\n          text-decoration: none; }\n        #div_clinicas #main .info .similars > div:first-child {\n          font: 600 16px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_clinicas #main .info .similars > div {\n          margin-left: 10px; }\n          #div_clinicas #main .info .similars > div > div {\n            margin-left: 10px;\n            font: 500 10px \"Korolev\", Tahoma, Arial, sans-serif; }\n      #div_clinicas #main .info .promo {\n        margin: 10px 0;\n        padding-bottom: 10px;\n        border-bottom: 1px solid #D1ECEE; }\n        #div_clinicas #main .info .promo .title h1 {\n          color: #006737;\n          font: 500 16px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_clinicas #main .info .promo .title h2 {\n          color: #2BB673;\n          font: 300 10px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_clinicas #main .info .promo .info .short {\n          margin-right: 10px;\n          color: #006737; }\n          #div_clinicas #main .info .promo .info .short h1 {\n            font: 500 30px \"Korolev\", Tahoma, Arial, sans-serif; }\n          #div_clinicas #main .info .promo .info .short h2 {\n            font: 500 13px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #006737;\n            margin: 0;\n            padding: 0; }\n        #div_clinicas #main .info .promo .description {\n          width: 630px;\n          padding-top: 10px;\n          color: #6D6E71;\n          font: 400 9px \"Korolev\", Tahoma, Arial, sans-serif;\n          text-align: justify; }\n      #div_clinicas #main .info .main-footer {\n        -webkit-flex-grow: 10;\n        -webkit-box-flex: 10;\n        -moz-flex-grow: 10;\n        -ms-flex-positive: 10;\n        flex-grow: 10;\n        -webkit-flex-shrink: 1;\n        -webkit-box-flex: 1;\n        -moz-flex-shrink: 1;\n        -ms-flex-negative: 1;\n        flex-shrink: 1;\n        -webkit-flex-basis: auto;\n        -moz-flex-basis: auto;\n        -ms-flex-preferred-size: auto;\n        flex-basis: auto; }\n        #div_clinicas #main .info .main-footer .pagination {\n          font: 700 14px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: #2BB673; }\n          #div_clinicas #main .info .main-footer .pagination .first, #div_clinicas #main .info .main-footer .pagination .prev, #div_clinicas #main .info .main-footer .pagination .next, #div_clinicas #main .info .main-footer .pagination .last {\n            margin-left: 10px;\n            margin-right: 10px;\n            font: 500 9px \"Korolev\", Tahoma, Arial, sans-serif; }\n          #div_clinicas #main .info .main-footer .pagination .page {\n            border: 2px solid #2BB673;\n            margin: 0 3px;\n            font: 700 14px \"Korolev\", Tahoma, Arial, sans-serif;\n            text-align: center;\n            height: 20px;\n            width: 20px;\n            line-height: 20px;\n            display: block;\n            cursor: pointer; }\n          #div_clinicas #main .info .main-footer .pagination .current {\n            background-color: #2BB673;\n            color: white; }\n        #div_clinicas #main .info .main-footer .bottom-text {\n          margin-top: 20px;\n          color: #2BB673;\n          text-align: center;\n          font: 500 12px \"Korolev\", Tahoma, Arial, sans-serif; }\n    #div_clinicas #main .specs {\n      border-left: 2px solid #2BB673;\n      margin: 10px 0;\n      width: 185px;\n      padding-left: 15px; }\n      #div_clinicas #main .specs h1 {\n        font: normal 10px \"Korolev\", Tahoma, Arial, sans-serif;\n        color: #006737;\n        margin-bottom: 5px; }\n      #div_clinicas #main .specs a {\n        text-decoration: none;\n        color: #2BB673;\n        font: normal 10px \"Korolev\", Tahoma, Arial, sans-serif;\n        display: block; }\n\n#div_promo_pagina {\n  background-color: white; }\n  #div_promo_pagina #header {\n    width: 850px;\n    margin: 0 auto;\n    height: 100px;\n    -webkit-flex-grow: 0;\n    -webkit-box-flex: 0;\n    -moz-flex-grow: 0;\n    -ms-flex-positive: 0;\n    flex-grow: 0;\n    -webkit-flex-shrink: 0;\n    -webkit-box-flex: 0;\n    -moz-flex-shrink: 0;\n    -ms-flex-negative: 0;\n    flex-shrink: 0;\n    -webkit-flex-basis: auto;\n    -moz-flex-basis: auto;\n    -ms-flex-preferred-size: auto;\n    flex-basis: auto; }\n    #div_promo_pagina #header .search {\n      font: normal 14px \"Korolev\", Tahoma, Arial, sans-serif;\n      color: #2BB673;\n      text-decoration: none;\n      background: url(" + __webpack_require__(373) + ") no-repeat right center;\n      display: block;\n      height: 28px;\n      line-height: 28px;\n      width: 120px; }\n    #div_promo_pagina #header .lang {\n      width: 120px;\n      text-align: right;\n      font: lighter 14px \"Korolev\", Tahoma, Arial, sans-serif;\n      color: #D1ECEE; }\n      #div_promo_pagina #header .lang a {\n        color: #2BB673;\n        text-decoration: none; }\n  #div_promo_pagina #main {\n    width: 850px;\n    margin: 0 auto; }\n    #div_promo_pagina #main .specs {\n      border-left: 2px solid #2BB673;\n      margin: 10px 0;\n      width: 185px;\n      padding-left: 15px; }\n      #div_promo_pagina #main .specs h1 {\n        font: normal 10px \"Korolev\", Tahoma, Arial, sans-serif;\n        color: #006737;\n        margin-bottom: 5px; }\n      #div_promo_pagina #main .specs a {\n        text-decoration: none;\n        color: #2BB673;\n        font: normal 10px \"Korolev\", Tahoma, Arial, sans-serif;\n        display: block; }\n    #div_promo_pagina #main .info {\n      -webkit-flex-grow: 1;\n      -webkit-box-flex: 1;\n      -moz-flex-grow: 1;\n      -ms-flex-positive: 1;\n      flex-grow: 1;\n      -webkit-flex-shrink: 1;\n      -webkit-box-flex: 1;\n      -moz-flex-shrink: 1;\n      -ms-flex-negative: 1;\n      flex-shrink: 1;\n      -webkit-flex-basis: auto;\n      -moz-flex-basis: auto;\n      -ms-flex-preferred-size: auto;\n      flex-basis: auto;\n      padding-right: 10px; }\n      #div_promo_pagina #main .info .breadcrumbs {\n        margin: 10px 0;\n        color: #A6A9AB;\n        font: normal 9px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_promo_pagina #main .info .breadcrumbs a {\n          text-decoration: none;\n          color: #2BB673; }\n      #div_promo_pagina #main .info h1 {\n        color: #006737;\n        font: 500 16px \"Korolev\", Tahoma, Arial, sans-serif; }\n      #div_promo_pagina #main .info h2 {\n        color: #6D6E71;\n        font: 300 14px \"Korolev\", Tahoma, Arial, sans-serif; }\n      #div_promo_pagina #main .info .head {\n        border-top: 1px solid #D1ECEE;\n        border-bottom: 1px solid #D1ECEE;\n        height: 37px;\n        margin: 5px 0; }\n        #div_promo_pagina #main .info .head .medicos h1 {\n          font: normal 16px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: white;\n          background-color: #2BB673;\n          padding: 2px 6px;\n          text-align: center;\n          display: inline-block; }\n        #div_promo_pagina #main .info .head .medicos h2 {\n          font: normal 10px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: #006737;\n          display: inline-block; }\n        #div_promo_pagina #main .info .head .order {\n          font: 500 italic 9px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: #6D6E71; }\n          #div_promo_pagina #main .info .head .order a {\n            color: #A6A9AB;\n            margin-left: 10px; }\n        #div_promo_pagina #main .info .head .checks {\n          font: 500 italic 9px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: #A6A9AB;\n          line-height: 9px; }\n          #div_promo_pagina #main .info .head .checks .selectbox {\n            border: 1px solid #2BB673;\n            padding: 3px; }\n            #div_promo_pagina #main .info .head .checks .selectbox .sb-current {\n              border: 0; }\n      #div_promo_pagina #main .info .promo {\n        margin: 10px 0;\n        padding-bottom: 10px;\n        border-bottom: 1px solid #D1ECEE; }\n        #div_promo_pagina #main .info .promo .title h1 {\n          color: #006737;\n          font: 500 16px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_promo_pagina #main .info .promo .title h2 {\n          color: #2BB673;\n          font: 300 10px \"Korolev\", Tahoma, Arial, sans-serif; }\n        #div_promo_pagina #main .info .promo .info .short {\n          margin-right: 10px;\n          color: #006737; }\n          #div_promo_pagina #main .info .promo .info .short h1 {\n            font: 500 30px \"Korolev\", Tahoma, Arial, sans-serif; }\n          #div_promo_pagina #main .info .promo .info .short h2 {\n            font: 500 13px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #006737;\n            margin: 0;\n            padding: 0; }\n        #div_promo_pagina #main .info .promo .info .banner {\n          height: 150px; }\n        #div_promo_pagina #main .info .promo .description {\n          width: 630px;\n          padding-top: 10px;\n          color: #6D6E71;\n          font: 400 9px \"Korolev\", Tahoma, Arial, sans-serif;\n          text-align: justify; }\n      #div_promo_pagina #main .info .main-footer {\n        -webkit-flex-grow: 1;\n        -webkit-box-flex: 1;\n        -moz-flex-grow: 1;\n        -ms-flex-positive: 1;\n        flex-grow: 1;\n        -webkit-flex-shrink: 1;\n        -webkit-box-flex: 1;\n        -moz-flex-shrink: 1;\n        -ms-flex-negative: 1;\n        flex-shrink: 1;\n        -webkit-flex-basis: auto;\n        -moz-flex-basis: auto;\n        -ms-flex-preferred-size: auto;\n        flex-basis: auto; }\n        #div_promo_pagina #main .info .main-footer .pagination {\n          font: 700 14px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: #2BB673; }\n          #div_promo_pagina #main .info .main-footer .pagination .first, #div_promo_pagina #main .info .main-footer .pagination .prev, #div_promo_pagina #main .info .main-footer .pagination .next, #div_promo_pagina #main .info .main-footer .pagination .last {\n            margin-left: 10px;\n            margin-right: 10px;\n            font: 500 9px \"Korolev\", Tahoma, Arial, sans-serif; }\n          #div_promo_pagina #main .info .main-footer .pagination .page {\n            border: 2px solid #2BB673;\n            margin: 0 3px;\n            font: 700 14px \"Korolev\", Tahoma, Arial, sans-serif;\n            text-align: center;\n            height: 20px;\n            width: 20px;\n            line-height: 20px;\n            display: block;\n            cursor: pointer; }\n          #div_promo_pagina #main .info .main-footer .pagination .current {\n            background-color: #2BB673;\n            color: white; }\n        #div_promo_pagina #main .info .main-footer .bottom-text {\n          margin-top: 20px;\n          color: #2BB673;\n          text-align: center;\n          font: 500 12px \"Korolev\", Tahoma, Arial, sans-serif; }\n\n#div_registration_clinica {\n  background: white;\n  width: 850px;\n  margin: 30px auto; }\n  #div_registration_clinica > div {\n    margin: 10px; }\n  #div_registration_clinica .header div {\n    width: 150px; }\n  #div_registration_clinica .header .comment {\n    color: #006737;\n    font: 400 italic 9px \"Korolev\", Tahoma, Arial, sans-serif; }\n  #div_registration_clinica .header .title {\n    color: #2BB673;\n    font: 900 20px \"Korolev\", Tahoma, Arial, sans-serif; }\n  #div_registration_clinica .main .fill {\n    -webkit-flex-grow: 1;\n    -webkit-box-flex: 1;\n    -moz-flex-grow: 1;\n    -ms-flex-positive: 1;\n    flex-grow: 1;\n    -webkit-flex-shrink: 1;\n    -webkit-box-flex: 1;\n    -moz-flex-shrink: 1;\n    -ms-flex-negative: 1;\n    flex-shrink: 1;\n    -webkit-flex-basis: auto;\n    -moz-flex-basis: auto;\n    -ms-flex-preferred-size: auto;\n    flex-basis: auto; }\n  #div_registration_clinica .main button {\n    border: none;\n    display: inline-block;\n    width: 149px;\n    height: 30px;\n    text-align: center;\n    font: 600 14px \"Korolev\", Tahoma, Arial, sans-serif;\n    color: white;\n    background: url(" + __webpack_require__(388) + ") no-repeat center center;\n    text-decoration: none;\n    line-height: 30px; }\n  #div_registration_clinica .main > div {\n    padding: 10px 0; }\n    #div_registration_clinica .main > div > h1 {\n      color: #A6A9AB;\n      font: 600 18px \"Korolev\", Tahoma, Arial, sans-serif;\n      text-transform: uppercase; }\n      #div_registration_clinica .main > div > h1 > span {\n        text-transform: none;\n        font: 400 18px \"Korolev\", Tahoma, Arial, sans-serif; }\n    #div_registration_clinica .main > div > * {\n      margin-left: 10px; }\n      #div_registration_clinica .main > div > *:first-child {\n        margin-left: 0; }\n    #div_registration_clinica .main > div label {\n      font: 300 12px \"Korolev\", Tahoma, Arial, sans-serif;\n      color: #2BB673;\n      display: block;\n      width: 120px;\n      line-height: 35px; }\n    #div_registration_clinica .main > div input[type=\"text\"], #div_registration_clinica .main > div input[type=\"password\"] {\n      width: 275px;\n      padding: 1px; }\n    #div_registration_clinica .main > div textarea {\n      width: 275px;\n      height: 80px;\n      padding: 1px; }\n    #div_registration_clinica .main > div .selectbox {\n      border: 1px solid #2BB673;\n      height: 33px;\n      width: 275px;\n      padding: 1px; }\n      #div_registration_clinica .main > div .selectbox .sb-current {\n        height: 33px;\n        border-bottom: 0;\n        line-height: 33px; }\n    #div_registration_clinica .main > div .width415 {\n      width: 415px; }\n    #div_registration_clinica .main > div .info {\n      width: 380px;\n      background-color: #D1ECEE;\n      padding: 10px;\n      color: #2BB673;\n      font: 300 12px \"Korolev\", Tahoma, Arial, sans-serif; }\n    #div_registration_clinica .main > div .col > div {\n      margin-top: 10px; }\n      #div_registration_clinica .main > div .col > div:first-child {\n        margin-top: 0; }\n      #div_registration_clinica .main > div .col > div input {\n        margin-left: 10px; }\n    #div_registration_clinica .main > div .captcha {\n      border: 1px solid #2BB673;\n      width: 180px;\n      height: 70px;\n      margin-left: 10px; }\n  #div_registration_clinica .agree div {\n    margin-bottom: 15px; }\n    #div_registration_clinica .agree div label {\n      font: 400 italic 9px \"Korolev\", Tahoma, Arial, sans-serif;\n      color: #006737; }\n      #div_registration_clinica .agree div label a {\n        color: #A6A9AB; }\n    #div_registration_clinica .agree div input[type=\"checkbox\"] + label {\n      background-position: left center;\n      padding-left: 15px; }\n  #div_registration_clinica .agree button {\n    border: none;\n    background: url(" + __webpack_require__(387) + ") no-repeat center center;\n    width: 294px;\n    height: 43px;\n    color: white;\n    font: 700 19px \"Korolev\", Tahoma, Arial, sans-serif; }\n", ""]);
+	exports.push([module.id, "@charset \"UTF-8\";\n/*Normalize*/\n/**\n * 1. Set default font family to sans-serif.\n * 2. Prevent iOS text size adjust after orientation change, without disabling\n *    user zoom.\n */\nhtml {\n  box-sizing: border-box;\n  font-family: sans-serif;\n  /* 1 */\n  -webkit-text-size-adjust: 100%;\n  /* 2 */\n  -ms-text-size-adjust: 100%;\n  /* 2 */ }\n\n*,\n*:before,\n*:after {\n  box-sizing: border-box; }\n\n* {\n  margin: 0;\n  padding: 0; }\n\n/**\n * Remove default margin.\n */\nbody {\n  margin: 0;\n  padding: 0; }\n\n/* HTML5 display definitions\n   ========================================================================== */\n/**\n * Correct `block` display not defined for any HTML5 element in IE 8/9.\n * Correct `block` display not defined for `details` or `summary` in IE 10/11\n * and Firefox.\n * Correct `block` display not defined for `main` in IE 11.\n */\narticle,\naside,\ndetails,\nfigcaption,\nfigure,\nfooter,\nheader,\nhgroup,\nmain,\nmenu,\nnav,\nsection,\nsummary {\n  display: block; }\n\n/**\n * 1. Correct `inline-block` display not defined in IE 8/9.\n * 2. Normalize vertical alignment of `progress` in Chrome, Firefox, and Opera.\n */\naudio,\ncanvas,\nprogress,\nvideo {\n  display: inline-block;\n  /* 1 */\n  vertical-align: baseline;\n  /* 2 */ }\n\n/**\n * Prevent modern browsers from displaying `audio` without controls.\n * Remove excess height in iOS 5 devices.\n */\naudio:not([controls]) {\n  display: none;\n  height: 0; }\n\n/**\n * Address `[hidden]` styling not present in IE 8/9/10.\n * Hide the `template` element in IE 8/9/11, Safari, and Firefox < 22.\n */\n[hidden],\ntemplate {\n  display: none; }\n\n/* Links\n   ========================================================================== */\n/**\n * Remove the gray background color from active links in IE 10.\n */\na {\n  text-decoration: underline;\n  background-color: transparent;\n  cursor: pointer; }\n\n/**\n * Improve readability when focused and also mouse hovered in all browsers.\n */\na:active,\na:hover {\n  outline: 0; }\n\n/* Text-level semantics\n   ========================================================================== */\n/**\n * Address styling not present in IE 8/9/10/11, Safari, and Chrome.\n */\nabbr[title] {\n  border-bottom: 1px dotted; }\n\n/**\n * Address style set to `bolder` in Firefox 4+, Safari, and Chrome.\n */\nb,\nstrong {\n  font-weight: bold; }\n\n/**\n * Address styling not present in Safari and Chrome.\n */\ndfn {\n  font-style: italic; }\n\n/**\n * Address variable `h1` font-size and margin within `section` and `article`\n * contexts in Firefox 4+, Safari, and Chrome.\n */\nh1 {\n  /*font-size: 2em;\n  margin: 0.67em 0;*/ }\n\nh1,\nh2,\nh3,\nh4,\np,\nul {\n  margin: 0;\n  padding: 0;\n  font-weight: normal; }\n\nul {\n  list-style: none; }\n\n/**\n * Address styling not present in IE 8/9.\n */\nmark {\n  color: #000000;\n  background: #ffff00; }\n\n/**\n * Address inconsistent and variable font size in all browsers.\n */\nsmall {\n  font-size: 80%; }\n\n/**\n * Prevent `sub` and `sup` affecting `line-height` in all browsers.\n */\nsub,\nsup {\n  position: relative;\n  font-size: 75%;\n  line-height: 0;\n  vertical-align: baseline; }\n\nsub {\n  bottom: -0.25em; }\n\n/* Embedded content\n   ========================================================================== */\n/**\n * Remove border when inside `a` element in IE 8/9/10.\n */\nimg {\n  max-width: 100%;\n  height: auto;\n  vertical-align: bottom;\n  border: 0; }\n\n/**\n * Correct overflow not hidden in IE 9/10/11.\n */\nsvg:not(:root) {\n  overflow: hidden; }\n\n/* Grouping content\n   ========================================================================== */\n/**\n * Address margin not present in IE 8/9 and Safari.\n */\n/**\n * Address differences between Firefox and other browsers.\n */\nhr {\n  box-sizing: content-box;\n  height: 0; }\n\n/**\n * Contain overflow in all browsers.\n */\npre {\n  overflow: auto; }\n\n/**\n * Address odd `em`-unit font size rendering in all browsers.\n */\ncode,\nkbd,\npre,\nsamp {\n  font-size: 1em;\n  font-family: monospace, monospace; }\n\n/* Forms\n   ========================================================================== */\n/**\n * Known limitation: by default, Chrome and Safari on OS X allow very limited\n * styling of `select`, unless a `border` property is set.\n */\n/**\n * 1. Correct color not being inherited.\n *    Known issue: affects color of disabled elements.\n * 2. Correct font properties not being inherited.\n * 3. Address margins set differently in Firefox 4+, Safari, and Chrome.\n */\nbutton,\ninput,\noptgroup,\nselect,\ntextarea {\n  margin: 0;\n  /* 3 */\n  padding: 0;\n  font: inherit;\n  /* 2 */\n  color: inherit;\n  /* 1 */\n  outline: none; }\n\n/**\n * Address `overflow` set to `hidden` in IE 8/9/10/11.\n */\nbutton {\n  overflow: visible; }\n\n/**\n * Address inconsistent `text-transform` inheritance for `button` and `select`.\n * All other form control elements do not inherit `text-transform` values.\n * Correct `button` style inheritance in Firefox, IE 8/9/10/11, and Opera.\n * Correct `select` style inheritance in Firefox.\n */\nbutton,\nselect {\n  text-transform: none; }\n\n/**\n * 1. Avoid the WebKit bug in Android 4.0.* where (2) destroys native `audio`\n *    and `video` controls.\n * 2. Correct inability to style clickable `input` types in iOS.\n * 3. Improve usability and consistency of cursor style between image-type\n *    `input` and others.\n */\nbutton,\nhtml input[type=\"button\"],\ninput[type=\"reset\"],\ninput[type=\"submit\"] {\n  cursor: pointer;\n  /* 3 */\n  -webkit-appearance: button;\n  /* 2 */ }\n\n/**\n * Re-set default cursor for disabled elements.\n */\nbutton[disabled],\nhtml input[disabled] {\n  cursor: default; }\n\n/**\n * Remove inner padding and border in Firefox 4+.\n */\nbutton::-moz-focus-inner,\ninput::-moz-focus-inner {\n  padding: 0;\n  border: 0;\n  outline: none; }\n\n/**\n * Address Firefox 4+ setting `line-height` on `input` using `!important` in\n * the UA stylesheet.\n */\ninput {\n  line-height: normal; }\n\n/**\n * It's recommended that you don't attempt to style these elements.\n * Firefox's implementation doesn't respect box-sizing, padding, or width.\n *\n * 1. Address box sizing set to `content-box` in IE 8/9/10.\n * 2. Remove excess padding in IE 8/9/10.\n */\ninput[type=\"checkbox\"],\ninput[type=\"radio\"] {\n  box-sizing: border-box;\n  /* 1 */\n  padding: 0;\n  /* 2 */ }\n\n/**\n * Fix the cursor style for Chrome's increment/decrement buttons. For certain\n * `font-size` values of the `input`, it causes the cursor style of the\n * decrement button to change from `default` to `text`.\n */\ninput[type=\"number\"]::-webkit-inner-spin-button,\ninput[type=\"number\"]::-webkit-outer-spin-button {\n  height: auto; }\n\n/**\n * 1. Address `appearance` set to `searchfield` in Safari and Chrome.\n * 2. Address `box-sizing` set to `border-box` in Safari and Chrome\n *    (include `-moz` to future-proof).\n */\ninput[type=\"search\"] {\n  box-sizing: border-box;\n  -webkit-appearance: textfield;\n  /* 1 */\n  /* 2 */ }\n\n/**\n * Remove inner padding and search cancel button in Safari and Chrome on OS X.\n * Safari (but not Chrome) clips the cancel button when the search input has\n * padding (and `textfield` appearance).\n */\ninput[type=\"search\"]::-webkit-search-cancel-button,\ninput[type=\"search\"]::-webkit-search-decoration {\n  -webkit-appearance: none; }\n\n/**\n * Define consistent border, margin, and padding.\n */\nfieldset {\n  margin: 0;\n  padding: 0;\n  border: 0; }\n\n/**\n * 1. Correct `color` not being inherited in IE 8/9/10/11.\n * 2. Remove padding so people aren't caught out if they zero out fieldsets.\n */\nlegend {\n  padding: 0;\n  /* 2 */\n  border: 0;\n  /* 1 */ }\n\n/**\n * Remove default vertical scrollbar in IE 8/9/10/11.\n */\ntextarea {\n  overflow: auto; }\n\n/**\n * Don't inherit the `font-weight` (applied by a rule above).\n * NOTE: the default cannot safely be changed in Chrome and Safari on OS X.\n */\noptgroup {\n  font-weight: bold; }\n\n/* Tables\n   ========================================================================== */\n/**\n * Remove most spacing between table cells.\n */\ntable {\n  border-collapse: collapse;\n  border-spacing: 0; }\n\ntd,\nth {\n  padding: 0; }\n\n.mixin-pseudo, .form__item input[type=\"checkbox\"] + label:before, .form__item input[type=\"checkbox\"]:checked + label:after, .header-nav--promo-active:after, .breadcrumbs__item:not(:last-of-type):after, .filters__sort-item--active:after, .filters__sort-item:hover:after, .filters__type-item input[type=\"radio\"] + label:before, .filters__type-item input[type=\"radio\"]:checked + label:after, .schedule:before, .schedule-block-left:before, .schedule-block-left:after, .calendar-legend span:after, .admin-list-line.disabled:before {\n  content: \"\";\n  position: absolute;\n  display: block; }\n\n.mixin-inline-block, .cancel, .form__item input[type=\"checkbox\"] + label, .filters__type-item input[type=\"radio\"] + label {\n  display: inline-block;\n  vertical-align: baseline; }\n\n.mixin-image-forms, .no-image, .form__item--image img,\n.form__item--image .no-image {\n  width: 70px;\n  height: 70px;\n  margin-right: 20px; }\n\n.brd, .tip__text, .no-image, .captcha, .map, .form__item input[type=\"radio\"] + label, .chosen-specs__item, .page-nav__item > *, .stats__graph {\n  box-shadow: inset 0 0 0 1px #2bb673; }\n  .brd-top, .form {\n    box-shadow: inset 0 1px 0 0 #2bb673; }\n  .brd-bottom, .form__list .form__item span, .form--info-page section:first-of-type, .form--modal fieldset:not(:last-of-type), .schedule-block-time__line div:not(:first-child), .vacation .schedule-block-time__line div, .stats__item {\n    box-shadow: inset 0 -1px 0 0 #2bb673; }\n  .brd-left {\n    box-shadow: inset 1px 0 0 0 #2bb673; }\n  .brd-right {\n    box-shadow: inset -1px 0 0 0 #2bb673; }\n\n.brd-cyan {\n  box-shadow: inset 0 0 0 1px #d1ecee; }\n  .brd-cyan-top {\n    box-shadow: inset 0 1px 0 0 #d1ecee; }\n  .brd-cyan-bottom {\n    box-shadow: inset 0 -1px 0 0 #d1ecee; }\n  .brd-cyan-left {\n    box-shadow: inset 1px 0 0 0 #d1ecee; }\n  .brd-cyan-right {\n    box-shadow: inset -1px 0 0 0 #d1ecee; }\n\nhtml {\n  min-height: 100vh;\n  overflow-y: scroll; }\n\nbody {\n  position: relative;\n  height: 100vh;\n  background-color: #ffffff;\n  background-image: url(" + __webpack_require__(374) + "); }\n\n* {\n  font-family: \"Korolev\", Tahoma, Arial, sans-serif; }\n\nbutton {\n  cursor: pointer; }\n\ninput,\ntextarea {\n  display: block; }\n\ninput[type=\"password\"],\ninput[type=\"text\"],\ntextarea {\n  background: #ffffff;\n  border: 1px solid #2bb673;\n  font-weight: 300;\n  font-size: 13px;\n  color: #6d6e71;\n  transition: box-shadow 0.5s ease; }\n  input[type=\"password\"]:hover,\n  input[type=\"text\"]:hover,\n  textarea:hover {\n    box-shadow: inset 0 0 0 1px #2bb673; }\n  input[type=\"password\"]:focus,\n  input[type=\"text\"]:focus,\n  textarea:focus {\n    box-shadow: inset 0 0 0 1px #2bb673; }\n\ninput[type=\"password\"],\ninput[type=\"text\"] {\n  height: 33px;\n  line-height: 33px;\n  text-align: center; }\n\ntextarea {\n  margin: 0;\n  padding: 10px;\n  line-height: 1.5;\n  resize: vertical; }\n\n.container {\n  flex-grow: 1;\n  width: 900px;\n  margin: 30px auto; }\n  .container .page-header {\n    border-bottom: 1px solid #2bb673; }\n  .container .main,\n  .container .page-footer {\n    padding: 20px 25px;\n    border-right: 1px solid #2bb673;\n    border-left: 1px solid #2bb673; }\n  .container .page-footer {\n    background: #bee4e7;\n    border-bottom: 1px solid #2bb673; }\n  .container--user {\n    display: flex;\n    flex-direction: column;\n    min-height: 100vh;\n    margin: 0 auto;\n    background: #ffffff; }\n    .container--user .page-header {\n      display: flex;\n      align-items: center;\n      min-height: 100px;\n      padding: 20px 25px;\n      border: 0; }\n    .container--user .page-header,\n    .container--user .page-footer {\n      background: #d1ecee; }\n    .container--user .main,\n    .container--user .form {\n      background: #ffffff; }\n    .container--user .main,\n    .container--user .page-footer {\n      border: 0;\n      box-shadow: none; }\n    .container--user .main {\n      flex-grow: 1; }\n      .container--user .main__content {\n        display: flex; }\n        .container--user .main__content-header {\n          margin-bottom: 10px;\n          text-transform: uppercase;\n          font-weight: 500;\n          font-size: 30px;\n          color: #2bb673; }\n        .container--user .main__content-block {\n          flex-grow: 1;\n          flex-basis: 75%; }\n      .container--user .main__side-block {\n        flex-basis: 20%;\n        margin-left: 10px;\n        padding-left: 10px;\n        border-left: 1px solid #2bb673; }\n      .container--user .main .select {\n        margin-top: 30px;\n        margin-bottom: 50px; }\n      .container--user .main .promotion__item,\n      .container--user .main .doctor {\n        border-top: 1px solid #99d5d9; }\n        .container--user .main .promotion__item:last-of-type,\n        .container--user .main .doctor:last-of-type {\n          border-bottom: 1px solid #99d5d9; }\n\n.main {\n  position: relative;\n  background: #d1ecee; }\n  .main__header {\n    margin-bottom: 10px; }\n    .main__header .logo {\n      margin-bottom: 10px;\n      margin-left: auto; }\n  .main .promo-btn, .main .header-nav__promo {\n    position: absolute;\n    top: 0;\n    right: 25px; }\n\n.promo-btn, .header-nav__promo {\n  padding: 0 10px;\n  text-align: center;\n  text-transform: uppercase;\n  text-decoration: none;\n  background: #ee1d24;\n  transition: background 0.5s ease;\n  font-weight: 600;\n  font-size: 20px;\n  color: #ffffff; }\n  .promo-btn:hover, .header-nav__promo:hover {\n    background: #2bb673; }\n  .promo-btn:active, .header-nav__promo:active {\n    background: #d1ecee; }\n\n.index-header {\n  margin-top: 20px;\n  margin-bottom: 50px; }\n  .index-header__item {\n    text-align: center;\n    text-transform: uppercase;\n    font-weight: 300;\n    font-size: 40px;\n    color: #2bb673; }\n    .index-header__item:last-of-type {\n      font-size: 30px; }\n\n.text-darkgreen {\n  color: #38673d; }\n\n.text-green {\n  color: #2bb673; }\n\n.bg-lightgreen {\n  background-color: #c6e5cf; }\n\n.add-edit {\n  display: block;\n  margin-bottom: 10px;\n  line-height: 40px;\n  text-align: center;\n  text-transform: uppercase;\n  text-decoration: none;\n  background: #2bb673;\n  transition: background 0.5s ease;\n  font-weight: 500;\n  font-size: 24px;\n  color: #ffffff; }\n  .add-edit:hover {\n    background: #38673d; }\n  .add-edit:active {\n    background: #acdde0; }\n  .add-edit i {\n    margin-right: 5px; }\n\n.add-new-line, .schedule-block__btn {\n  text-align: center;\n  font-weight: 300;\n  font-size: 14px;\n  color: #2bb673; }\n  .add-new-line:hover, .schedule-block__btn:hover {\n    color: #38673d; }\n  .add-new-line:active, .schedule-block__btn:active {\n    color: #acdde0; }\n  .add-new-line i:hover, .schedule-block__btn i:hover {\n    color: #ee1d24; }\n  .add-new-line i:active, .schedule-block__btn i:active {\n    color: #acdde0; }\n\n.cancel {\n  margin-bottom: 10px;\n  padding: 0 10px;\n  line-height: 33px;\n  text-decoration: none;\n  background: #ee1d24;\n  border-radius: 3px;\n  transition: background 0.5s ease;\n  font-weight: 500;\n  font-size: 16px;\n  color: #ffffff; }\n  .cancel i {\n    margin-right: 3px; }\n  .cancel:hover, .cancel:active {\n    background: #c90f15; }\n\n.invisible, input[type=\"checkbox\"],\ninput[type=\"radio\"], .shadow-layer.invisible, .alert.invisible {\n  display: none; }\n\n.disabled {\n  opacity: 0.5; }\n  .disabled * {\n    cursor: default; }\n  .disabled a {\n    visibility: hidden; }\n\n.edit, .upload-image input[type=\"file\"] + label {\n  cursor: pointer;\n  transition: all 0.5s ease;\n  font-weight: 300;\n  font-size: 14px;\n  color: #2bb673; }\n  .edit:hover, .upload-image input[type=\"file\"] + label:hover {\n    color: #38673d; }\n  .edit:active, .upload-image input[type=\"file\"] + label:active {\n    color: #acdde0; }\n  .edit i, .upload-image input[type=\"file\"] + label i {\n    margin-right: 2px; }\n  .edit--cancel {\n    color: #ee1d24; }\n    .edit--cancel:hover {\n      color: #c90f15; }\n    .edit--cancel:active {\n      color: #acdde0; }\n\n.logo {\n  display: block;\n  width: 100px;\n  height: 30px;\n  background: url(" + __webpack_require__(375) + ") no-repeat center center;\n  background-size: contain; }\n\n.invalid-input input[type=\"text\"],\n.invalid-input input[type=\"password\"],\n.invalid-input .Select {\n  color: #ee1d24;\n  border: 1px solid #ee1d24; }\n  .invalid-input input[type=\"text\"]:hover,\n  .invalid-input input[type=\"password\"]:hover,\n  .invalid-input .Select:hover {\n    color: #ee1d24; }\n  .invalid-input input[type=\"text\"]:active,\n  .invalid-input input[type=\"password\"]:active,\n  .invalid-input .Select:active {\n    color: #acdde0; }\n  .invalid-input input[type=\"text\"]:hover,\n  .invalid-input input[type=\"password\"]:hover,\n  .invalid-input .Select:hover {\n    box-shadow: inset 0 0 0 1px #ee1d24; }\n  .invalid-input input[type=\"text\"]:focus,\n  .invalid-input input[type=\"password\"]:focus,\n  .invalid-input .Select:focus {\n    color: #ee1d24;\n    box-shadow: inset 0 0 0 1px #ee1d24; }\n\n.invalid-input .Select input {\n  border-top: 1px solid #ee1d24;\n  border-bottom: 1px solid #ee1d24; }\n\n.invalid-input .Select:hover .Select-input > input {\n  box-shadow: inset 0 1px 0 0 #ee1d24, inset 0 -1px 0 0 #ee1d24; }\n\n.invalid-input.calendar {\n  box-shadow: inset 0 0 0 1px #ee1d24; }\n\n.upload-image i {\n  margin-right: 2px; }\n\n.upload-image input[type=\"file\"] {\n  display: none; }\n\n.upload-image label {\n  margin-right: 65px;\n  text-decoration: underline; }\n\n.upload-image__file-name {\n  white-space: nowrap;\n  cursor: default;\n  font-weight: 300;\n  font-size: 14px;\n  color: #2bb673; }\n\n.tip {\n  position: relative; }\n  .tip i {\n    position: relative;\n    z-index: 110;\n    margin-left: 5px;\n    color: #acdde0;\n    cursor: pointer; }\n    .tip i:hover {\n      color: #2bb673; }\n  .tip__text {\n    position: absolute;\n    top: 0;\n    left: 0;\n    z-index: 100;\n    display: none;\n    width: 250px;\n    padding: 20px 12px 15px;\n    line-height: 1.5;\n    background: #ffffff;\n    border-radius: 5px;\n    font-weight: 300;\n    font-size: 13px;\n    color: #6d6e71; }\n  .tip:focus {\n    outline: none; }\n    .tip:focus i {\n      color: #2bb673; }\n    .tip:focus .tip__text {\n      display: block; }\n\n.no-image {\n  display: flex;\n  justify-content: center;\n  align-items: center; }\n  .no-image > * {\n    font-weight: 500;\n    font-size: 30px;\n    color: #2bb673; }\n\n.captcha {\n  width: 185px;\n  height: 75px;\n  margin: 0 auto;\n  line-height: 75px;\n  text-align: center; }\n\n.warning-text {\n  display: flex;\n  align-items: baseline;\n  padding: 10px;\n  line-height: 1.5;\n  border: 1px solid #ee1d24;\n  font-weight: 300;\n  font-size: 14px;\n  color: #6d6e71; }\n  .warning-text i {\n    margin-right: 5px;\n    color: #ee1d24; }\n\n.terms {\n  position: absolute;\n  bottom: 0;\n  text-decoration: none;\n  font-style: italic;\n  border-bottom: 1px dashed #38673d;\n  font-weight: 300;\n  font-size: 12px;\n  color: #38673d; }\n  .terms:hover {\n    color: #2bb673; }\n  .terms:active {\n    color: #acdde0; }\n  .terms:hover {\n    border-color: #2bb673; }\n\n.map {\n  width: 100%;\n  height: 260px;\n  line-height: 260px;\n  text-align: center; }\n  .map > * {\n    width: 100%;\n    height: 100%;\n    border: 0; }\n\n.icon-paid {\n  color: #ffcc66; }\n\n.icon-in-search, .icon-edit {\n  color: #2bb673; }\n\n.icon-not-in-search {\n  color: #ee1d24; }\n\n.status--paid:before {\n  color: #ffcc66;\n  content: \"\\F153\";\n  position: absolute;\n  display: block;\n  font-family: \"FontAwesome\"; }\n\n.status--in-search:before {\n  color: #2bb673;\n  content: \"\\F00C\";\n  position: absolute;\n  display: block;\n  font-family: \"FontAwesome\"; }\n\n.status--not-in-search:before {\n  color: #ee1d24;\n  content: \"\\F00D\";\n  position: absolute;\n  display: block;\n  font-family: \"FontAwesome\"; }\n\n.status--paid:before, .status--in-search:before, .status--not-in-search:before {\n  position: static; }\n\n.status-clinic > * {\n  width: 16px;\n  height: 16px;\n  margin: 0 auto; }\n\n.status-clinic--inactive > * {\n  background: url(" + __webpack_require__(376) + "); }\n\n.status-clinic--completed > * {\n  background: url(" + __webpack_require__(377) + "); }\n\n.status-clinic--registered > * {\n  background: url(" + __webpack_require__(378) + "); }\n\n.status-clinic--visited > * {\n  background: url(" + __webpack_require__(379) + "); }\n\n#search {\n  width: 100%;\n  height: 230px;\n  background-image: url(" + __webpack_require__(374) + "); }\n  #search #search-container {\n    position: relative;\n    display: flex;\n    flex-direction: column;\n    justify-content: center;\n    width: 850px;\n    height: 100%;\n    margin-right: auto;\n    margin-left: auto;\n    padding-top: 1px; }\n    #search #search-container .promocoes {\n      position: absolute;\n      top: 0;\n      right: 0;\n      display: block;\n      width: 120px;\n      height: 25px;\n      font: 700 20px \"Korolev\", Tahoma, Arial, sans-serif;\n      line-height: 25px;\n      text-align: center;\n      color: white;\n      text-transform: uppercase;\n      text-decoration: none;\n      background-color: #ee1d24; }\n    #search #search-container .buttons {\n      display: flex;\n      flex-direction: row;\n      justify-content: flex-start; }\n      #search #search-container .buttons a {\n        display: block;\n        height: 30px;\n        font: 300 12px \"Korolev\", Tahoma, Arial, sans-serif;\n        line-height: 30px;\n        text-align: center;\n        text-decoration: none;\n        cursor: default; }\n      #search #search-container .buttons a.first {\n        width: 94px;\n        color: #2bb673; }\n        #search #search-container .buttons a.first.current {\n          color: white;\n          cursor: pointer; }\n      #search #search-container .buttons a.other {\n        width: 111px;\n        margin-left: -21px;\n        color: #2bb673; }\n        #search #search-container .buttons a.other.current {\n          color: white;\n          cursor: pointer; }\n      #search #search-container .buttons span {\n        margin: 0 20px;\n        font: 700 17px \"Korolev\", Tahoma, Arial, sans-serif;\n        line-height: 30px;\n        color: #38673d; }\n      #search #search-container .buttons img {\n        width: 7px;\n        height: 8px;\n        margin-top: 12px;\n        margin-right: 3px; }\n    #search #search-container #search-bar {\n      height: 50px;\n      background-color: white;\n      border: 1px solid #2bb673; }\n      #search #search-container #search-bar .specs {\n        width: 345px;\n        margin-top: 18px;\n        margin-left: 10px; }\n      #search #search-container #search-bar .location {\n        width: 345px;\n        margin-top: 18px;\n        margin-left: 10px; }\n      #search #search-container #search-bar .pesquisar {\n        height: 28px;\n        margin-top: 11px;\n        padding-right: 35px;\n        line-height: 28px;\n        text-transform: uppercase;\n        /*background: none;*/\n        border: 0;\n        font-weight: 500;\n        font-size: 14px;\n        color: #2bb673; }\n\n.form {\n  width: 100%;\n  padding: 10px 0;\n  background: #d1ecee; }\n  .form fieldset {\n    margin-bottom: 10px; }\n  .form__options {\n    display: flex; }\n    .form__options--radio {\n      width: 315px; }\n      .form__options--radio .form__item {\n        flex-grow: 1;\n        margin-bottom: 0;\n        transition: all 0.5s ease; }\n  .form__title {\n    display: flex;\n    justify-content: center;\n    margin-bottom: 20px;\n    line-height: 2;\n    text-transform: uppercase;\n    font-weight: 500;\n    font-size: 20px;\n    color: #2bb673; }\n  .form__header {\n    position: relative;\n    display: block;\n    width: 100%;\n    margin-bottom: 10px;\n    text-transform: uppercase;\n    font-weight: 500;\n    font-size: 20px;\n    color: #a6a9ab; }\n    .form__header--lower {\n      text-transform: lowercase; }\n    .form__header .edit, .form__header .upload-image input[type=\"file\"] + label, .upload-image .form__header input[type=\"file\"] + label {\n      position: absolute;\n      top: 4px;\n      right: 0;\n      text-transform: none; }\n  .form__label, .form__item label {\n    min-width: 20%;\n    font-weight: 500;\n    font-size: 16px;\n    color: #38673d; }\n  .form__item {\n    display: flex;\n    margin-bottom: 10px;\n    line-height: 33px; }\n    .form__item input[type=\"text\"],\n    .form__item input[type=\"password\"] {\n      width: 315px;\n      max-height: 33px;\n      padding: 0 10px; }\n    .form__item textarea {\n      flex-grow: 1;\n      width: 100%;\n      min-height: 150px; }\n    .form__item sup {\n      top: -5px;\n      color: #ee1d24; }\n    .form__item input[type=\"checkbox\"] + label {\n      position: relative;\n      padding-left: 20px;\n      cursor: pointer; }\n      .form__item input[type=\"checkbox\"] + label:before {\n        top: 9px;\n        left: 0;\n        width: 15px;\n        height: 15px;\n        box-shadow: inset 0 0 0 1px #2bb673; }\n    .form__item input[type=\"checkbox\"]:checked + label:after {\n      top: 13px;\n      left: 4px;\n      width: 7px;\n      height: 7px;\n      background: #2bb673; }\n    .form__item input[type=\"radio\"] + label {\n      width: 100%;\n      text-align: center;\n      background: #ffffff;\n      cursor: pointer;\n      transition: box-shadow 0.5s ease;\n      font-weight: 300;\n      font-size: 14px;\n      color: #6d6e71; }\n    .form__item input[type=\"radio\"]:checked + label {\n      color: #ffffff;\n      background: #2bb673; }\n    .form__item input[type=\"radio\"] + label:before {\n      border-radius: 50%; }\n    .form__item input[type=\"radio\"]:checked + label:after {\n      border-radius: 50%; }\n    .form__item .tip:hover {\n      outline: none; }\n      .form__item .tip:hover i {\n        color: #2bb673; }\n      .form__item .tip:hover .tip__text {\n        display: block; }\n    .form__item--notice {\n      line-height: 1.2;\n      color: #a6a9ab; }\n    .form__item--image {\n      align-items: center; }\n      .form__item--image img,\n      .form__item--image .no-image {\n        border-radius: 50%; }\n      .form__item--image-logo img,\n      .form__item--image-logo .no-image {\n        border-radius: 0; }\n    .form__item--full-width input,\n    .form__item--full-width input[type=\"text\"],\n    .form__item--full-width textarea {\n      flex-grow: 1;\n      width: 100%; }\n    .form__item--terms-checkbox {\n      justify-content: center;\n      margin: 20px 0;\n      font-style: italic;\n      font-weight: 300;\n      font-size: 16px; }\n      .form__item--terms-checkbox a {\n        color: inherit;\n        text-decoration: none;\n        border-bottom: 1px dashed #38673d; }\n        .form__item--terms-checkbox a:hover, .form__item--terms-checkbox a:active {\n          color: #2bb673;\n          border-color: #2bb673; }\n  .form__value {\n    font-weight: 300;\n    font-size: 16px;\n    color: #6d6e71; }\n    .form__value--info {\n      line-height: 1.5; }\n  .form__upload-promo-image {\n    margin-bottom: 10px; }\n    .form__upload-promo-image .upload-image {\n      margin-left: 20%; }\n    .form__upload-promo-image .no-image {\n      flex-grow: 1;\n      height: 150px;\n      margin-right: 0;\n      border-radius: 0; }\n      .form__upload-promo-image .no-image > * {\n        font-size: 100px; }\n  .form__list {\n    margin-top: -10px; }\n    .form__list .form__item {\n      margin-bottom: 0; }\n      .form__list .form__item span {\n        width: 315px;\n        text-align: center;\n        font-weight: 300;\n        font-size: 14px;\n        color: #6d6e71; }\n      .form__list .form__item:last-of-type span {\n        box-shadow: none; }\n  .form__login-help-block {\n    display: flex;\n    justify-content: space-between;\n    margin-top: 20px;\n    font-style: italic; }\n    .form__login-help-block > * {\n      font-weight: 300;\n      font-size: 14px;\n      color: #38673d; }\n  .form__btn {\n    margin: 0 auto; }\n  .form--user-login {\n    width: 50%;\n    margin: 0 auto;\n    box-shadow: none; }\n    .form--user-login .form__item {\n      display: block; }\n  .form--doctors-page .form__item label.or {\n    color: #2bb673;\n    text-transform: uppercase; }\n  .form--doctors-page .form__item--name .rating {\n    margin-left: auto; }\n  .form--doctors-page .form__options {\n    justify-content: space-between; }\n  .form--doctors-page .calendar {\n    margin: 50px auto 15px; }\n  .form--info-page section:first-of-type {\n    margin-bottom: 10px;\n    padding-bottom: 10px; }\n  .form--modal {\n    position: relative; }\n    .form--modal .form__item .add-new-line, .form--modal .form__item .schedule-block__btn {\n      width: 60px;\n      margin-left: 10px; }\n    .form--modal .form__login-help-block {\n      justify-content: flex-end;\n      margin-bottom: 10px; }\n  .form--promo-page .form__item .rdt input[type=\"text\"] {\n    width: 157.5px; }\n  .form--promo-page .form__item--image img {\n    flex-grow: 1;\n    height: 150px;\n    margin-right: 0;\n    border-radius: 0; }\n  .form--promo-page .form__item--image .upload-image {\n    margin-left: 20%; }\n  .form--user-rating {\n    box-shadow: none; }\n  .form--appointments-page .form__container {\n    display: flex;\n    justify-content: space-between; }\n  .form--appointments-page .form__block--left {\n    width: 55%; }\n  .form--appointments-page .form__block--right {\n    width: 360px; }\n    .form--appointments-page .form__block--right input[type=\"text\"] {\n      max-width: 205px; }\n  .form--appointments-page .form__block .calendar {\n    margin-left: auto; }\n    .form--appointments-page .form__block .calendar-times__time .status {\n      cursor: pointer; }\n  .form--appointments-page .form__item {\n    justify-content: space-between; }\n    .form--appointments-page .form__item textarea {\n      max-width: 315px;\n      min-height: 125px; }\n  .form--appointments-page .form__options {\n    margin-bottom: 10px;\n    margin-left: auto; }\n\n.score-points {\n  display: flex;\n  justify-content: space-between;\n  width: 30%; }\n  .score-points > input[type=\"radio\"] + label {\n    display: block;\n    width: 38px;\n    min-width: 0;\n    height: 38px;\n    background: #2bb673;\n    border-radius: 50%;\n    box-shadow: none;\n    cursor: pointer; }\n  .score-points > input[type=\"radio\"]:checked ~ label {\n    background: #ffffff;\n    border: 1px solid #2bb673; }\n  .score-points > input[type=\"radio\"]:checked + label {\n    background: #2bb673; }\n\n.Select {\n  position: relative;\n  background: #ffffff;\n  cursor: pointer;\n  font-weight: 600;\n  font-size: 13px;\n  color: #2bb673; }\n  .Select-control {\n    position: relative;\n    display: flex; }\n  .Select > .Select-control .Select-value, .Select-placeholder {\n    position: absolute;\n    right: 0;\n    bottom: 0;\n    left: 0; }\n  .Select-placeholder {\n    color: #939598; }\n  .Select-input {\n    width: 96%;\n    outline: none; }\n    .Select-input > input {\n      box-sizing: border-box !important;\n      max-width: 96%;\n      margin-top: -1px;\n      border: 0;\n      box-shadow: none; }\n  .Select-arrow-zone, .Select-clear-zone {\n    position: relative;\n    text-align: center; }\n  .Select-clear-zone {\n    width: 15px; }\n    .Select-clear-zone:hover:before {\n      color: #ee1d24; }\n    .Select-clear-zone:before {\n      top: 10px;\n      left: 0;\n      line-height: 1;\n      color: #939598;\n      transition: all 0.5s ease;\n      font-weight: 300;\n      font-size: 12px;\n      content: \"\\F00D\";\n      position: absolute;\n      display: block;\n      font-family: \"FontAwesome\"; }\n  .Select-clear {\n    display: none; }\n  .Select-arrow {\n    display: block;\n    width: 0;\n    height: 0;\n    border-top: 8px solid #2bb673;\n    border-right: 4px solid transparent;\n    border-left: 4px solid transparent; }\n  .Select-menu-outer {\n    position: absolute;\n    top: 100%;\n    z-index: 100;\n    width: 100%;\n    margin-top: -1px;\n    background: #ffffff;\n    border: 1px solid #2bb673;\n    border-top: 1px solid #d1ecee; }\n  .Select-menu {\n    max-height: 300px;\n    overflow-y: auto; }\n  .Select-noresults, .Select-option, form .Select-search-prompt {\n    display: flex;\n    align-items: center;\n    min-height: 33px;\n    padding: 5px 7px;\n    line-height: 1.5;\n    color: #6d6e71; }\n  .Select-option, form .Select-search-prompt {\n    cursor: pointer; }\n    .Select-option.is-selected, form .is-selected.Select-search-prompt {\n      color: #2bb673; }\n    .Select-option.is-focused, form .is-focused.Select-search-prompt {\n      color: #ffffff;\n      background-color: #2bb673; }\n  .Select-noresults {\n    color: #adafb1;\n    cursor: default; }\n\n.has-value.is-pseudo-focused .Select-input {\n  opacity: 0; }\n\nform .Select {\n  width: 315px;\n  min-width: 315px;\n  height: 33px;\n  margin-bottom: 10px;\n  padding: 0 10px;\n  line-height: 33px;\n  border: 1px solid #2bb673;\n  transition: box-shadow 0.5s ease; }\n  form .Select-placeholder {\n    font-weight: 300;\n    font-size: 13px;\n    color: #6d6e71; }\n  form .Select-input > input {\n    height: 33px;\n    line-height: inherit;\n    border-top: 1px solid #2bb673;\n    border-bottom: 1px solid #2bb673;\n    transition: box-shadow 0.5s ease; }\n  form .Select-arrow-zone {\n    padding-top: 12.5px; }\n  form .Select-menu-outer {\n    left: 0;\n    margin-top: -2px; }\n  form .Select:hover {\n    box-shadow: inset 0 0 0 1px #2bb673; }\n    form .Select:hover .Select-input > input {\n      box-shadow: inset 0 1px 0 0 #2bb673, inset 0 -1px 0 0 #2bb673; }\n\n.shadow-layer {\n  position: fixed;\n  top: 0;\n  z-index: 99999;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  width: 100%;\n  height: 100%;\n  background: rgba(255, 255, 255, 0.8); }\n  .shadow-layer i {\n    margin: 30% 50%;\n    font-size: 100px;\n    color: #2bb673; }\n\n.alert {\n  position: fixed;\n  top: 0;\n  z-index: 1000;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  width: 100%;\n  height: 100%;\n  background: rgba(0, 0, 0, 0.6); }\n  .alert-block {\n    position: relative;\n    width: 500px;\n    padding: 20px 25px 20px;\n    font-size: 0;\n    line-height: 1.5;\n    text-align: center;\n    background: #ffffff;\n    font-weight: 500;\n    font-size: 16px;\n    color: #221e1f; }\n    .alert-block .alert__title {\n      text-transform: uppercase;\n      font-weight: 600;\n      font-size: 44px; }\n      .alert-block .alert__title .thin {\n        font-weight: 300; }\n    .alert-block--success {\n      box-shadow: 0 0 0 2px #2bb673; }\n      .alert-block--success .alert__title {\n        color: #2bb673; }\n    .alert-block--fail, .alert-block--confirm {\n      box-shadow: 0 0 0 2px #ee1d24; }\n      .alert-block--fail .alert__title, .alert-block--confirm .alert__title {\n        color: #ee1d24; }\n  .alert__status {\n    font-weight: 300;\n    font-size: 18px;\n    color: #6d6e71; }\n  .alert__text {\n    text-align: justify;\n    font-weight: 300;\n    font-size: 14px;\n    color: #6d6e71; }\n    .alert__text--additional {\n      margin: 20px 0 20px;\n      font-size: 18px;\n      text-align: center;\n      text-transform: uppercase; }\n    .alert__text--error {\n      margin-top: 20px;\n      color: #ee1d24; }\n      .alert__text--error a {\n        font-weight: 600; }\n    .alert__text--warning {\n      text-align: center; }\n      .alert__text--warning .attention {\n        font-weight: 600;\n        color: #ee1d24; }\n  .alert__close {\n    position: absolute;\n    top: 5px;\n    right: 5px;\n    font-size: 16px;\n    line-height: 1; }\n    .alert__close:hover {\n      color: #ee1d24; }\n    .alert__close:active {\n      color: #acdde0; }\n  .alert-info {\n    margin: 0 -25px;\n    margin-bottom: 20px;\n    padding: 10px 25px;\n    background: #d1ecee; }\n    .alert-info-block {\n      display: flex;\n      text-align: left; }\n    .alert-info__label, .alert-info__value {\n      width: 50%;\n      line-height: 2; }\n    .alert-info__label {\n      font-weight: 500;\n      font-size: 16px;\n      color: #38673d; }\n    .alert-info__value {\n      font-weight: 500;\n      font-size: 16px;\n      color: #6d6e71; }\n    .alert-info__main:first-of-type {\n      margin-right: 15px; }\n    .alert-info__additional {\n      display: block;\n      line-height: 1.5;\n      font-weight: 300;\n      font-size: 12px;\n      color: #6d6e71; }\n  .alert .btn {\n    display: inline-block;\n    min-width: 35%;\n    margin-top: 20px; }\n    .alert .btn--center {\n      margin: auto;\n      margin-top: 20px; }\n    .alert .btn--yes {\n      margin-right: 20px; }\n    .alert .btn--no {\n      background: #ee1d24; }\n      .alert .btn--no:hover {\n        background: #c90f15; }\n      .alert .btn--no:active {\n        background: #acdde0; }\n\n.header-nav {\n  display: flex;\n  align-items: flex-end;\n  padding-right: 25px; }\n  .header-nav--promo-active {\n    position: relative; }\n    .header-nav--promo-active:after {\n      bottom: -8px;\n      left: 0;\n      z-index: 10;\n      width: 100%;\n      height: 8px;\n      background: #ee1d24; }\n  .header-nav__list {\n    display: flex;\n    flex-grow: 1; }\n  .header-nav__item {\n    max-width: 130px; }\n    .header-nav__item:first-of-type {\n      max-width: 230px;\n      padding-left: 12px;\n      background: #ffffff;\n      border-left: 1px solid #2bb673;\n      transition: background 0.5s ease; }\n      .header-nav__item:first-of-type:hover {\n        background: #38673d;\n        cursor: pointer; }\n        .header-nav__item:first-of-type:hover .header-nav__link {\n          color: #ffffff;\n          background: #38673d; }\n      .header-nav__item:first-of-type:active {\n        color: #2bb673;\n        background: #d1ecee;\n        cursor: pointer; }\n        .header-nav__item:first-of-type:active .header-nav__link {\n          color: #2bb673;\n          background: #d1ecee; }\n    .header-nav__item--active .header-nav__link {\n      background: #d1ecee;\n      box-shadow: 0 1px 0 0 #d1ecee;\n      cursor: default; }\n      .header-nav__item--active .header-nav__link:hover, .header-nav__item--active .header-nav__link:active {\n        color: #2bb673;\n        background: #d1ecee; }\n    .header-nav__item--active:first-of-type {\n      background: #d1ecee;\n      box-shadow: 0 1px 0 0 #d1ecee;\n      cursor: default; }\n      .header-nav__item--active:first-of-type:hover {\n        color: #2bb673;\n        background: #d1ecee;\n        cursor: default; }\n        .header-nav__item--active:first-of-type:hover .header-nav__link {\n          color: #2bb673;\n          background: #d1ecee; }\n  .header-nav__link {\n    display: block;\n    width: 100%;\n    padding: 0 15px;\n    line-height: 40px;\n    text-decoration: none;\n    background: #ffffff;\n    border-top: 1px solid #2bb673;\n    border-right: 1px solid #2bb673;\n    transform: skewX(30deg);\n    transition: all 0.5s ease;\n    font-weight: 600;\n    font-size: 20px;\n    color: #2bb673; }\n    .header-nav__link-text {\n      display: block;\n      text-overflow: clip;\n      transform: skewX(-30deg);\n      max-width: 100%;\n      overflow: hidden;\n      white-space: nowrap;\n      text-overflow: ellipsis; }\n    .header-nav__link:hover {\n      color: #ffffff;\n      background: #38673d; }\n    .header-nav__link:active {\n      color: #2bb673;\n      background: #d1ecee; }\n  .header-nav__sign-out {\n    margin-left: 15px;\n    font-size: 26px;\n    line-height: 1;\n    color: #2bb673;\n    cursor: pointer; }\n\n.select {\n  position: relative; }\n  .select-tabs {\n    display: flex;\n    margin-bottom: 1px;\n    box-shadow: -1px 0 0 0 #2bb673; }\n    .select-tabs__item:first-of-type {\n      padding-left: 8px;\n      background: #2bb673;\n      cursor: pointer;\n      transition: all 0.5s ease; }\n      .select-tabs__item:first-of-type .select-tabs__link {\n        border-right: 2px solid #ffffff; }\n      .select-tabs__item:first-of-type:hover {\n        background: #38673d;\n        box-shadow: -1px 0 0 0 #38673d; }\n        .select-tabs__item:first-of-type:hover .select-tabs__link {\n          background: #38673d; }\n      .select-tabs__item:first-of-type:active {\n        background: #d1ecee;\n        box-shadow: -1px 0 0 0 #d1ecee; }\n        .select-tabs__item:first-of-type:active .select-tabs__link {\n          color: #2bb673;\n          background: #d1ecee; }\n    .select-tabs__item--active .select-tabs__link {\n      color: #2bb673;\n      background: #d1ecee; }\n      .select-tabs__item--active .select-tabs__link:hover, .select-tabs__item--active .select-tabs__link:active {\n        color: #2bb673;\n        background: #d1ecee;\n        cursor: default; }\n    .select-tabs__item--active:first-of-type {\n      background: #d1ecee;\n      box-shadow: -1px 0 0 0 #d1ecee;\n      cursor: default; }\n      .select-tabs__item--active:first-of-type:hover, .select-tabs__item--active:first-of-type:active {\n        background: #d1ecee;\n        box-shadow: -1px 0 0 0 #d1ecee; }\n        .select-tabs__item--active:first-of-type:hover .select-tabs__link, .select-tabs__item--active:first-of-type:active .select-tabs__link {\n          color: #2bb673;\n          background: #d1ecee; }\n    .select-tabs__link {\n      display: block;\n      width: 100%;\n      padding: 0 20px;\n      line-height: 30px;\n      text-decoration: none;\n      background: #2bb673;\n      transform: skewX(30deg);\n      transition: all 0.5s ease;\n      font-weight: 300;\n      font-size: 16px;\n      color: #ffffff; }\n      .select-tabs__link-text {\n        display: block;\n        transform: skewX(-30deg); }\n      .select-tabs__link:hover {\n        background: #38673d; }\n      .select-tabs__link:active {\n        color: #2bb673;\n        background: #d1ecee; }\n  .select-search {\n    display: flex;\n    justify-content: space-between;\n    margin-bottom: 10px;\n    padding: 15px 10px;\n    background: #ffffff;\n    box-shadow: 0 0 0 1px #2bb673; }\n    .select-search .Select {\n      min-width: 10%;\n      margin-right: 5px;\n      line-height: 1.5; }\n      .select-search .Select:first-child, .select-search .Select:nth-child(2) {\n        flex-basis: 50%; }\n      .select-search .Select:last-child {\n        margin-right: 0; }\n        .select-search .Select:last-child .Select-menu-outer {\n          right: 0;\n          width: 200%; }\n      .select-search .Select-control {\n        box-shadow: 0 1px 0 0 #d1ecee; }\n        .select-search .Select-control:hover {\n          box-shadow: 0 1px 0 0 #2bb673; }\n      .select-search .Select-placeholder, .select-search .Select-value {\n        max-width: 90%;\n        overflow: hidden;\n        white-space: nowrap;\n        text-overflow: ellipsis; }\n      .select-search .Select-arrow-zone {\n        padding-top: 2px; }\n      .select-search .Select-clear-zone:before {\n        top: 0; }\n      .select-search .Select-menu-outer {\n        width: 150%; }\n  .select-period {\n    display: flex; }\n    .select-period__label {\n      display: inline-block;\n      line-height: 33px;\n      font-weight: 500;\n      font-size: 16px;\n      color: #38673d; }\n    .select-period .rdt input[type=\"text\"] {\n      width: 145px;\n      margin-left: 15px; }\n    .select-period .rdt:first-of-type .rdtPicker {\n      left: 15px; }\n    .select-period .rdt:last-of-type .rdtPicker {\n      right: 0; }\n  .select .cancel {\n    position: absolute;\n    right: 0;\n    bottom: 0;\n    margin: 0; }\n\n.breadcrumbs {\n  margin-bottom: 10px;\n  line-height: 2;\n  font-weight: 300;\n  font-size: 12px; }\n  .breadcrumbs__list {\n    display: flex; }\n  .breadcrumbs__item {\n    position: relative;\n    color: #2bb673; }\n    .breadcrumbs__item:not(:last-of-type) {\n      margin-right: 10px; }\n      .breadcrumbs__item:not(:last-of-type) .breadcrumbs__link {\n        padding-right: 10px; }\n      .breadcrumbs__item:not(:last-of-type):after {\n        content: \"/\";\n        top: 0;\n        right: 0; }\n    .breadcrumbs__item:last-of-type .breadcrumbs__link {\n      color: #a6a9ab;\n      cursor: default; }\n  .breadcrumbs__link {\n    display: block;\n    color: #2bb673;\n    text-decoration: none; }\n\n.filters {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  padding: 10px 0;\n  line-height: 33px;\n  border-top: 1px solid #99d5d9;\n  font-weight: 300;\n  font-size: 13px; }\n  .filters__found-items {\n    font-weight: 500; }\n    .filters__found-items > * {\n      display: inline-block; }\n  .filters__number {\n    margin-right: 5px;\n    padding: 0 5px;\n    font-size: 20px;\n    color: #ffffff;\n    background: #2bb673;\n    border-radius: 3px; }\n  .filters__value {\n    color: #38673d; }\n  .filters__sort, .filters__type {\n    font-style: italic; }\n    .filters__sort > *, .filters__type > * {\n      margin-right: 5px; }\n      .filters__sort > *:last-child, .filters__type > *:last-child {\n        margin-right: 0; }\n    .filters__sort-item, .filters__type-item {\n      color: #939598; }\n  .filters__sort-item {\n    position: relative;\n    text-decoration: none; }\n    .filters__sort-item--active {\n      color: #2bb673; }\n    .filters__sort-item--active:after, .filters__sort-item:hover:after {\n      right: 0;\n      bottom: -20px;\n      width: 100%;\n      height: 3px;\n      background: #2bb673; }\n  .filters__label {\n    font-weight: 500;\n    color: #6d6e71; }\n  .filters__search {\n    width: 30%; }\n    .filters__search .Select {\n      height: 33px;\n      padding: 0 10px;\n      line-height: 33px;\n      border: 1px solid #2bb673;\n      transition: box-shadow 0.5s ease; }\n      .filters__search .Select-placeholder {\n        font-weight: 300;\n        font-size: 14px;\n        color: #38673d; }\n      .filters__search .Select-input > input {\n        height: 33px;\n        line-height: inherit;\n        border-top: 1px solid #2bb673;\n        border-bottom: 1px solid #2bb673;\n        transition: box-shadow 0.5s ease; }\n      .filters__search .Select-arrow-zone {\n        padding-top: 12.5px; }\n      .filters__search .Select:hover {\n        box-shadow: inset 0 0 0 1px #2bb673; }\n        .filters__search .Select:hover .Select-input > input {\n          box-shadow: inset 0 1px 0 0 #2bb673, inset 0 -1px 0 0 #2bb673; }\n  .filters__type {\n    display: flex; }\n    .filters__type-item input[type=\"radio\"] + label {\n      position: relative;\n      padding-left: 20px;\n      cursor: pointer; }\n      .filters__type-item input[type=\"radio\"] + label:before {\n        top: 9px;\n        left: 0;\n        width: 15px;\n        height: 15px;\n        border-radius: 50%;\n        box-shadow: inset 0 0 0 1px #2bb673; }\n    .filters__type-item input[type=\"radio\"]:checked + label:after {\n      top: 13px;\n      left: 4px;\n      width: 7px;\n      height: 7px;\n      background: #2bb673;\n      border-radius: 50%; }\n\n.side-filters {\n  font-weight: 500;\n  font-size: 14px; }\n  .side-filters__header {\n    margin-bottom: 10px;\n    font-size: 14px;\n    color: #38673d; }\n  .side-filters__item {\n    margin-bottom: 5px; }\n  .side-filters__link {\n    line-height: 1.5;\n    color: #2bb673;\n    text-decoration: none; }\n    .side-filters__link:hover {\n      color: #38673d; }\n    .side-filters__link:active {\n      color: #acdde0; }\n\n.btn {\n  display: block;\n  max-width: 30%;\n  line-height: 44px;\n  color: #ffffff;\n  background: #2bb673;\n  border: 0;\n  transform: skewX(30deg);\n  transition: background 0.5s ease;\n  font-weight: 600;\n  font-size: 19px; }\n  .btn > * {\n    display: block;\n    padding: 0 30px;\n    text-overflow: clip;\n    transform: skewX(-30deg);\n    max-width: 100%;\n    overflow: hidden;\n    white-space: nowrap;\n    text-overflow: ellipsis; }\n  .btn:hover {\n    background: #38673d; }\n  .btn:active {\n    background: #acdde0; }\n  .btn--small {\n    line-height: 33px;\n    font-weight: 300;\n    font-size: 14px; }\n  .btn--right {\n    margin-right: 10px;\n    margin-left: auto;\n    line-height: 33px;\n    font-weight: 300;\n    font-size: 14px; }\n  .btn--center {\n    margin: 0 auto; }\n\n.schedule {\n  position: relative;\n  display: flex;\n  flex-flow: row wrap;\n  margin: 0 -15px 10px;\n  background: #ffffff; }\n  .schedule > div:not(.calendar) {\n    padding-right: 10px;\n    padding-left: 15px; }\n  .schedule:before {\n    top: 70px;\n    left: 15px;\n    width: 97%;\n    height: 2px;\n    background: #2bb673; }\n  .schedule-info {\n    display: flex;\n    flex: 1 0 100%;\n    justify-content: space-between;\n    font-size: 16px;\n    line-height: 32px;\n    color: #ffffff;\n    background: #2bb673; }\n    .schedule-info__text {\n      font-size: 12px; }\n  .schedule-block {\n    width: 50%;\n    color: #38673d; }\n    .schedule-block-left {\n      position: relative; }\n      .schedule-block-left:before {\n        right: 0;\n        width: 2px;\n        height: 100%;\n        background: #2bb673; }\n      .schedule-block-left:after {\n        top: 100%;\n        right: -5px;\n        width: 0;\n        height: 0;\n        border-top: 20px solid #2bb673;\n        border-right: 6px solid transparent;\n        border-left: 6px solid transparent; }\n    .schedule-block-right {\n      padding-left: 10px !important; }\n    .schedule-block-title {\n      font-size: 16px;\n      line-height: 3; }\n    .schedule-block-day, .schedule-block-labels, .schedule-block-time__line {\n      display: flex;\n      align-items: center; }\n    .schedule-block-labels {\n      align-items: flex-start;\n      font-size: 8px; }\n    .schedule-block-day {\n      height: 40px; }\n      .schedule-block-day__title {\n        width: 8%;\n        text-transform: uppercase; }\n    .schedule-block-time__line {\n      height: 25px;\n      font-size: 9px;\n      line-height: 25px;\n      text-align: center; }\n      .schedule-block-time__line:last-of-type div {\n        box-shadow: none; }\n    .schedule-block__btn, .schedule-block__item {\n      flex-grow: 1;\n      width: 60px; }\n    .schedule-block__item div,\n    .schedule-block__item input[type=\"text\"] {\n      width: inherit;\n      margin: auto; }\n    .schedule-block__item input[type=\"text\"] {\n      line-height: 30px; }\n    .schedule-block__item-interval {\n      width: 30px; }\n      .schedule-block__item-interval input[type=\"text\"] {\n        width: inherit; }\n\n.calendar {\n  display: flex;\n  flex-direction: column;\n  justify-content: space-between;\n  width: 360px;\n  padding: 10px;\n  box-shadow: 0 0 0 1px #acdde0;\n  font-weight: 600;\n  font-size: 14px; }\n  .calendar .today {\n    box-shadow: inset 0 0 0 2px #727679; }\n  .calendar .busy, .calendar .calendar-times__time .status.busy, .calendar-times__time .calendar .status.busy {\n    background-color: #ee1d24;\n    cursor: default; }\n    .calendar .busy.today {\n      box-shadow: inset 0 0 0 2px #990c10; }\n  .calendar .chosen, .calendar .calendar-times__time .status.chosen, .calendar-times__time .calendar .status.chosen {\n    background-color: #38673d; }\n    .calendar .chosen.today {\n      box-shadow: inset 0 0 0 2px #264629; }\n  .calendar .another-month {\n    cursor: default;\n    opacity: 0.5; }\n  .calendar__title {\n    text-align: center;\n    text-transform: uppercase;\n    font-weight: 500;\n    font-size: 16px;\n    color: #38673d; }\n    .calendar__title .tip {\n      text-align: left;\n      text-transform: none; }\n  .calendar-legend > span, .calendar-month, .calendar__caption {\n    color: #2bb673; }\n  .calendar-legend > span, .calendar__caption {\n    font-weight: 300;\n    font-size: 12px; }\n  .calendar-month {\n    position: relative;\n    min-width: 40%;\n    margin: 0 auto;\n    line-height: 3;\n    text-align: center;\n    cursor: pointer; }\n    .calendar-month__arrow-left, .calendar-month__arrow-right {\n      position: absolute;\n      top: 15px;\n      width: 0;\n      height: 0;\n      border-top: 6px solid transparent;\n      border-bottom: 6px solid transparent;\n      cursor: pointer; }\n    .calendar-month__arrow-left {\n      left: 0;\n      border-right: 7px solid #2bb673; }\n    .calendar-month__arrow-right {\n      right: 0;\n      border-left: 7px solid #2bb673; }\n  .calendar-week {\n    display: flex;\n    flex-wrap: wrap;\n    justify-content: space-between; }\n    .calendar-week__day {\n      width: 47px;\n      height: 40px;\n      margin-bottom: 1.83333px;\n      padding-top: 21px;\n      padding-right: 5px;\n      text-align: right;\n      color: #ffffff;\n      background: #a6a9ab;\n      cursor: pointer; }\n  .calendar__caption {\n    line-height: 3;\n    text-align: center; }\n  .calendar-times {\n    display: flex;\n    flex-wrap: wrap;\n    justify-content: center; }\n    .calendar-times__time {\n      margin-right: 1.83333px;\n      margin-bottom: 5px; }\n      .calendar-times__time .status {\n        width: 47px;\n        height: 15px;\n        background: #a6a9ab; }\n      .calendar-times__time .period {\n        line-height: 2;\n        font-weight: 300;\n        font-size: 8px;\n        color: #221e1f; }\n  .calendar-legend {\n    display: flex;\n    justify-content: flex-end;\n    margin-top: 10px;\n    text-align: right; }\n    .calendar-legend span {\n      position: relative;\n      margin-left: 25px;\n      padding-right: 15px; }\n    .calendar-legend__chosen {\n      color: #38673d; }\n    .calendar-legend__busy {\n      color: #ee1d24; }\n    .calendar-legend__empty {\n      color: #a6a9ab; }\n    .calendar-legend span:after {\n      top: 5px;\n      right: 0;\n      width: 7px;\n      height: 7px; }\n    .calendar-legend__chosen:after {\n      background-color: #38673d; }\n    .calendar-legend__busy:after {\n      background-color: #ee1d24; }\n    .calendar-legend__empty:after {\n      background-color: #a6a9ab; }\n\n.chosen-specs {\n  display: flex;\n  flex-grow: 1;\n  flex-wrap: wrap;\n  justify-content: flex-end;\n  font-weight: 300;\n  font-size: 12px;\n  color: #2bb673; }\n  .chosen-specs__item {\n    margin-bottom: 10px;\n    margin-left: 10px;\n    padding-right: 15px;\n    padding-left: 8px;\n    line-height: 33px;\n    cursor: pointer;\n    transition: all 0.5s ease; }\n    .chosen-specs__item:last-child {\n      margin-right: 0; }\n    .chosen-specs__item:hover {\n      color: #ee1d24;\n      box-shadow: inset 0 0 0 1px #ee1d24; }\n      .chosen-specs__item:hover .Select-clear-zone:before {\n        color: #ee1d24; }\n    .chosen-specs__item span:not(.Select-clear-zone) {\n      padding-right: 5px; }\n    .chosen-specs__item .Select-clear-zone:before {\n      top: 2px;\n      color: #2bb673; }\n\n.rdt {\n  position: relative;\n  color: #38673d; }\n\n.rdtPicker {\n  position: absolute;\n  z-index: 99999 !important;\n  display: none;\n  width: 250px;\n  margin-top: 1px;\n  padding: 4px;\n  background: #ffffff;\n  border: 1px solid #f9f9f9;\n  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); }\n\n.rdtOpen .rdtPicker {\n  display: block; }\n\n.rdtStatic .rdtPicker {\n  position: static;\n  box-shadow: none; }\n\n.rdtPicker .rdtTimeToggle {\n  display: none;\n  text-align: center; }\n\n.rdtPicker table {\n  width: 100%;\n  margin: 0; }\n\n.rdtPicker td,\n.rdtPicker th {\n  height: 28px;\n  text-align: center; }\n\n.rdtPicker td {\n  cursor: pointer; }\n  .rdtPicker td.rdtDay:hover, .rdtPicker td.rdtToday:hover, .rdtPicker td.rdtHour:hover, .rdtPicker td.rdtMinute:hover, .rdtPicker td.rdtSecond:hover {\n    background: #eeeeee;\n    cursor: pointer; }\n\n.rdtPicker .rdtTimeToggle:hover {\n  background: #eeeeee;\n  cursor: pointer; }\n\n.rdtPicker td.rdtOld, .rdtPicker td.rdtNew {\n  color: #999999; }\n\n.rdtPicker td.rdtToday {\n  position: relative; }\n  .rdtPicker td.rdtToday:before {\n    content: \"\";\n    position: absolute;\n    right: 4px;\n    bottom: 4px;\n    display: inline-block;\n    border-top-color: rgba(0, 0, 0, 0.2);\n    border-bottom: 8px solid #2bb673;\n    border-left: 8px solid transparent; }\n\n.rdtPicker td.rdtActive {\n  color: #ffffff;\n  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.25);\n  background-color: #2bb673; }\n  .rdtPicker td.rdtActive:hover {\n    color: #ffffff;\n    text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.25);\n    background-color: #2bb673; }\n  .rdtPicker td.rdtActive.rdtToday:before {\n    border-bottom-color: #ffffff; }\n\n.rdtPicker td.rdtDisabled {\n  color: #999999;\n  background: none;\n  cursor: not-allowed; }\n  .rdtPicker td.rdtDisabled:hover {\n    color: #999999;\n    background: none;\n    cursor: not-allowed; }\n\n.rdtPicker td span.rdtOld {\n  color: #999999; }\n\n.rdtPicker td span.rdtDisabled {\n  color: #999999;\n  background: none;\n  cursor: not-allowed; }\n  .rdtPicker td span.rdtDisabled:hover {\n    color: #999999;\n    background: none;\n    cursor: not-allowed; }\n\n.rdtPicker th {\n  border-bottom: 1px solid #f9f9f9; }\n\n.rdtPicker .dow {\n  width: 14.2857%;\n  border-bottom: none; }\n\n.rdtPicker th.rdtSwitch {\n  width: 100px; }\n\n.rdtPicker th.rdtNext, .rdtPicker th.rdtPrev {\n  font-size: 21px;\n  vertical-align: top; }\n\n.rdtPrev span,\n.rdtNext span {\n  display: block; }\n\n.rdtPicker th.rdtDisabled {\n  color: #999999;\n  background: none;\n  cursor: not-allowed; }\n  .rdtPicker th.rdtDisabled:hover {\n    color: #999999;\n    background: none;\n    cursor: not-allowed; }\n\n.rdtPicker thead tr:first-child th {\n  cursor: pointer; }\n  .rdtPicker thead tr:first-child th:hover {\n    background: #eeeeee; }\n\n.rdtPicker tfoot {\n  border-top: 1px solid #f9f9f9; }\n\n.rdtPicker button {\n  background: none;\n  border: none;\n  cursor: pointer; }\n  .rdtPicker button:hover {\n    background-color: #eeeeee; }\n\n.rdtPicker thead button {\n  width: 100%;\n  height: 100%; }\n\ntd.rdtMonth, td.rdtYear {\n  width: 25%;\n  height: 50px;\n  cursor: pointer; }\n\ntd.rdtMonth:hover, td.rdtYear:hover {\n  background: #eeeeee; }\n\n.rdtCounters {\n  display: inline-block; }\n  .rdtCounters > div {\n    float: left; }\n\n.rdtCounter {\n  width: 40px;\n  height: 100px; }\n\n.rdtCounterSeparator {\n  line-height: 100px; }\n\n.rdtCounter .rdtBtn {\n  display: block;\n  height: 40%;\n  line-height: 40px;\n  cursor: pointer;\n  -webkit-touch-callout: none;\n  /* iOS Safari */ }\n  .rdtCounter .rdtBtn:hover {\n    background: #eeeeee; }\n\n.rdtCounter .rdtCount {\n  height: 20%;\n  font-size: 1.2em; }\n\n.rdtMilli {\n  width: 48px;\n  padding-left: 8px;\n  vertical-align: middle; }\n  .rdtMilli input {\n    width: 100%;\n    margin-top: 37px;\n    font-size: 1.2em; }\n\n.rdtDayPart {\n  margin-top: 43px; }\n\n.vacation {\n  width: 50%;\n  padding-bottom: 10px; }\n  .vacation.schedule:before {\n    width: 95%; }\n  .vacation .schedule-block {\n    width: 100%; }\n    .vacation .schedule-block-day div:after {\n      display: none; }\n    .vacation .schedule-block__item {\n      width: 150px; }\n      .vacation .schedule-block__item input[type=\"text\"] {\n        width: inherit; }\n    .vacation .schedule-block-time__line:last-of-type div {\n      box-shadow: none; }\n  .vacation .rdtPicker {\n    width: 250px; }\n  .vacation .rdtDays {\n    width: auto; }\n\n.show-label {\n  display: block;\n  width: 20%;\n  margin-bottom: 10px;\n  cursor: pointer;\n  font-weight: 500;\n  font-size: 16px;\n  color: #38673d; }\n  .show-label:after {\n    border-bottom: 1px dashed #38673d; }\n  .show-label:hover:after {\n    border-bottom: 1px dashed #2bb673; }\n  .show-label--vacation:after {\n    content: \"Choose vacation\"; }\n  .show-label--schedule:after {\n    content: \"Mostrar h\\F3rario\"; }\n  .show-label--map:after {\n    content: \"Show map\"; }\n  .show-label:hover {\n    color: #2bb673; }\n\n.show-input {\n  display: none; }\n  .show-input:not(checked) ~ .schedule,\n  .show-input:not(checked) ~ .vacation,\n  .show-input:not(checked) ~ .map {\n    display: none; }\n  .show-input--vacation:checked ~ .vacation {\n    display: flex; }\n  .show-input--vacation:checked ~ .show-label--vacation:after {\n    content: \"Hide vacation\"; }\n  .show-input--schedule:checked ~ .schedule {\n    display: flex; }\n  .show-input--schedule:checked ~ .show-label--schedule:after {\n    content: \"Fechar h\\F3rario\"; }\n  .show-input--map:checked ~ .map {\n    display: block; }\n  .show-input--map:checked ~ .show-label--map:after {\n    content: \"Hide map\"; }\n\n.admin-list {\n  margin-bottom: 10px; }\n  .admin-list-line {\n    display: flex;\n    flex-wrap: wrap;\n    background: #ffffff;\n    border-bottom: 1px solid #d1ecee; }\n    .admin-list-line.disabled {\n      position: relative;\n      opacity: 1; }\n      .admin-list-line.disabled:before {\n        content: \"Eliminado\";\n        top: 68px;\n        left: -18px;\n        text-transform: uppercase;\n        transform: rotate(-90deg);\n        transform-origin: top left;\n        opacity: 0.5;\n        font-weight: 500;\n        font-size: 12px;\n        color: #6d6e71; }\n      .admin-list-line.disabled > *:not(:last-of-type) {\n        opacity: 0.5; }\n      .admin-list-line.disabled > * a {\n        visibility: visible;\n        font-weight: 300;\n        font-size: 14px;\n        color: #2bb673; }\n      .admin-list-line.disabled--expired:before {\n        content: \"Pasado\";\n        top: 60px; }\n    .admin-list-line--labels {\n      background: #d1ecee;\n      border-top: 1px solid #2bb673; }\n  .admin-list-block {\n    display: flex;\n    flex-grow: 1;\n    flex-direction: column;\n    justify-content: center;\n    width: 20%;\n    text-align: center;\n    border-left: 1px solid #d1ecee; }\n    .admin-list-block:first-of-type, .admin-list-block:nth-of-type(2) {\n      align-self: flex-start;\n      text-align: left; }\n      .admin-list-block:first-of-type .admin-list__item, .admin-list-block:nth-of-type(2) .admin-list__item {\n        margin-top: 10px;\n        margin-bottom: 5px; }\n    .admin-list-block:first-of-type {\n      padding-left: 10px;\n      border-left: 0; }\n    .admin-list-block:nth-of-type(2) > * {\n      padding: 0 10px; }\n  .admin-list--reviews .admin-list-block:nth-of-type(3) {\n    max-width: 10%; }\n  .admin-list--reviews .admin-list-block:nth-of-type(4) {\n    min-width: 25%; }\n    .admin-list--reviews .admin-list-block:nth-of-type(4) > * {\n      padding: 0 10px; }\n  .admin-list--reviews .admin-list-block:last-of-type {\n    min-width: 20%; }\n  .admin-list--appointments .admin-list-block:nth-of-type(2) {\n    min-width: 30%; }\n  .admin-list--appointments .admin-list-block:nth-of-type(3) {\n    min-width: 15%; }\n    .admin-list--appointments .admin-list-block:nth-of-type(3) > * {\n      display: flex;\n      justify-content: space-around; }\n      .admin-list--appointments .admin-list-block:nth-of-type(3) > * span:last-of-type {\n        color: #221e1f; }\n  .admin-list--appointments .admin-list-block:last-of-type {\n    max-width: 20%; }\n  .admin-list--registered-clinics .admin-list-line {\n    flex-wrap: nowrap; }\n    .admin-list--registered-clinics .admin-list-line--labels {\n      border-bottom: 0; }\n  .admin-list--registered-clinics .admin-list-block:first-of-type {\n    width: 30%;\n    border-right: 1px solid #d1ecee; }\n  .admin-list--registered-clinics .admin-list-block:nth-of-type(2) {\n    width: 20%;\n    border-left: 0; }\n  .admin-list--registered-clinics .admin-list-block:nth-of-type(3), .admin-list--registered-clinics .admin-list-block:nth-of-type(4), .admin-list--registered-clinics .admin-list-block:nth-of-type(5) {\n    width: 15%; }\n  .admin-list--registered-clinics .admin-list-block.status {\n    max-width: 5%;\n    padding: 0 5px; }\n  .admin-list--registered-clinics .admin-list-block:last-of-type {\n    width: 5%; }\n  .admin-list__title {\n    height: 32px;\n    line-height: 2;\n    background: #d1ecee;\n    font-weight: 500;\n    font-size: 16px;\n    color: #38673d; }\n  .admin-list__item {\n    max-width: 100%;\n    overflow: hidden;\n    line-height: 1.2;\n    text-overflow: ellipsis;\n    font-weight: 500;\n    font-size: 16px;\n    color: #6d6e71; }\n  .admin-list__additional {\n    line-height: 1.5;\n    font-weight: 300;\n    font-size: 12px;\n    color: #6d6e71; }\n    .admin-list__additional:last-of-type {\n      margin-bottom: 10px; }\n\n.rating-line {\n  display: flex;\n  justify-content: space-between;\n  color: #2bb673; }\n  .rating-line__title {\n    font-weight: 300;\n    font-size: 10px; }\n  .rating-line__value {\n    text-align: center;\n    font-style: italic;\n    font-weight: 500;\n    font-size: 24px; }\n\n.promotion__item {\n  padding: 10px 0;\n  border-top: 1px solid #2bb673; }\n  .promotion__item:last-of-type {\n    border-bottom: 1px solid #2bb673; }\n\n.promotion__block {\n  display: flex; }\n\n.promotion__valid {\n  align-self: center;\n  min-width: 20%;\n  margin-right: 10px;\n  font-weight: 500;\n  font-size: 16px;\n  color: #38673d; }\n  .promotion__valid-text {\n    display: block;\n    text-align: center; }\n    .promotion__valid-text--date {\n      font-size: 30px; }\n\n.promotion__banner img {\n  height: 150px; }\n\n.promotion__header {\n  width: 100%;\n  margin-bottom: 10px; }\n\n.promotion__title {\n  text-transform: uppercase;\n  font-weight: 500;\n  font-size: 20px;\n  color: #38673d; }\n\n.promotion__specs {\n  text-transform: lowercase;\n  font-weight: 300;\n  font-size: 14px;\n  color: #2bb673; }\n\n.promotion__describe {\n  margin-top: 10px;\n  font-weight: 300;\n  font-size: 14px;\n  color: #6d6e71; }\n\n.doctor {\n  position: relative;\n  display: flex;\n  padding: 10px;\n  line-height: 1;\n  background: #ffffff;\n  border-top: 1px solid #2bb673;\n  font-weight: 300;\n  font-size: 14px;\n  color: #6d6e71; }\n  .doctor:last-of-type {\n    border-bottom: 1px solid #2bb673; }\n  .doctor__image img {\n    max-width: 115px;\n    margin-right: 20px;\n    border: 1px solid #d1ecee;\n    border-radius: 50%; }\n  .doctor__image--clinic-image img {\n    border-radius: 0; }\n  .doctor__block {\n    position: relative;\n    flex-grow: 1;\n    width: 100%; }\n    .doctor__block .edit, .doctor__block .upload-image input[type=\"file\"] + label, .upload-image .doctor__block input[type=\"file\"] + label {\n      position: absolute;\n      right: 0;\n      bottom: 0; }\n  .doctor__title {\n    display: flex;\n    justify-content: space-between; }\n  .doctor__name, .doctor__contacts-clinic {\n    display: flex;\n    justify-content: space-between;\n    align-items: center;\n    font-weight: 600;\n    font-size: 18px;\n    color: #38673d; }\n  .doctor__contacts {\n    font-weight: 500; }\n    .doctor__contacts-clinic {\n      margin-bottom: 10px;\n      font-size: 16px; }\n    .doctor__contacts-item {\n      display: flex;\n      flex-wrap: wrap; }\n      .doctor__contacts-item > * {\n        margin-bottom: 10px; }\n      .doctor__contacts-item .show-label {\n        width: 15%;\n        margin-left: auto;\n        text-align: right; }\n    .doctor__contacts-title {\n      width: 10%;\n      margin-right: 10px;\n      color: #2bb673; }\n    .doctor__contacts-data {\n      max-width: 70%; }\n  .doctor__specs {\n    width: 50%;\n    line-height: 1.5;\n    color: #2bb673; }\n  .doctor__describe {\n    margin: 10px 0;\n    font-weight: 300;\n    line-height: 1.5; }\n  .doctor__additional {\n    display: inline-block; }\n    .doctor__additional-value {\n      margin-left: 5px;\n      font-weight: 600;\n      color: #2bb673; }\n    .doctor__additional--experience {\n      margin-right: 20%; }\n  .doctor__clinics-list {\n    margin-top: 10px; }\n  .doctor .btn > * {\n    padding: 0 20px; }\n  .doctor--user-rating {\n    justify-content: space-between;\n    margin-bottom: 10px;\n    border-top: 1px solid #2bb673;\n    border-bottom: 1px solid #2bb673; }\n    .doctor--user-rating .doctor__block {\n      display: flex;\n      flex-grow: 1;\n      flex-wrap: wrap;\n      justify-content: space-between; }\n    .doctor--user-rating .doctor__data {\n      flex-basis: 25%;\n      margin-right: 10px; }\n    .doctor--user-rating .doctor__name, .doctor--user-rating .doctor__contacts-clinic {\n      margin-bottom: 10px; }\n    .doctor--user-rating .doctor__specs {\n      width: 100%; }\n    .doctor--user-rating .doctor__contacts {\n      flex-grow: 1;\n      flex-basis: 70%; }\n      .doctor--user-rating .doctor__contacts-title {\n        width: 20%;\n        text-align: right; }\n\n.rating {\n  font-weight: 500;\n  color: #939598;\n  font-style: italic;\n  cursor: pointer; }\n  .rating:hover {\n    color: #2bb673; }\n  .rating:active {\n    color: #acdde0; }\n  .rating__block {\n    display: inline-block; }\n    .rating__block:last-child {\n      margin-left: 20px; }\n  .rating__value {\n    font-size: 26px; }\n  .rating__name, .rating__overall {\n    position: relative; }\n  .rating__name {\n    top: -12px;\n    font-size: 8px; }\n  .rating__overall {\n    top: -8px;\n    font-size: 15px; }\n\n.review {\n  padding-left: 10px;\n  background: #d1ecee; }\n  .review__block {\n    padding: 10px 0; }\n    .review__block:first-of-type {\n      box-shadow: 0 1px 0 0 #adafb1; }\n  .review__title {\n    line-height: 1.5;\n    font-weight: 500;\n    font-size: 16px;\n    color: #38673d; }\n  .review__describe {\n    font-weight: 300;\n    font-size: 14px;\n    color: #6d6e71; }\n  .review .rating {\n    display: flex;\n    cursor: default; }\n    .review .rating:hover {\n      color: #939598; }\n    .review .rating:active {\n      color: #acdde0; }\n    .review .rating__block {\n      display: block;\n      margin-right: 50px; }\n      .review .rating__block--total {\n        margin-right: 0;\n        margin-left: auto; }\n    .review .rating__item {\n      margin-right: 10px;\n      font-style: normal;\n      font-weight: 500;\n      font-size: 16px;\n      color: #38673d; }\n    .review .rating__value {\n      font-weight: 500;\n      font-size: 24px;\n      color: #939598; }\n  .review-controls {\n    display: flex;\n    align-items: center;\n    padding: 0;\n    box-shadow: none; }\n    .review-controls-options {\n      display: flex;\n      width: 200px; }\n      .review-controls-options .review-controls__item {\n        flex-grow: 1; }\n        .review-controls-options .review-controls__item:first-of-type {\n          margin-right: 0; }\n    .review-controls__item {\n      margin-bottom: 0; }\n      .review-controls__item span {\n        margin-right: 30px;\n        font-weight: 500;\n        font-size: 16px;\n        color: #6d6e71; }\n      .review-controls__item:first-of-type {\n        margin-right: 50px; }\n\n.counter {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  min-height: 150px;\n  margin-top: 50px; }\n  .counter__item {\n    text-align: right;\n    color: #99d5d9; }\n  .counter__number {\n    font-family: \"Korolev Compressed\", Tahoma, Arial, sans-serif;\n    font-weight: 300;\n    font-size: 57px; }\n  .counter__value {\n    display: inline-block;\n    padding: 0 5px;\n    line-height: 1.5;\n    font-family: \"Korolev Condensed\", Tahoma, Arial, sans-serif;\n    border-radius: 3px;\n    font-weight: 300;\n    font-size: 16px; }\n    .counter__value:hover {\n      color: #ffffff;\n      text-decoration: none;\n      background: #99d5d9; }\n    .counter__value:active {\n      background: #d1ecee; }\n\n.page-nav {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  margin-top: 50px; }\n  .page-nav__item {\n    margin: 0 2.5px; }\n    .page-nav__item > * {\n      display: block;\n      width: 100%;\n      min-width: 30px;\n      height: 30px;\n      line-height: 30px;\n      text-align: center;\n      text-decoration: none;\n      background: #ffffff;\n      transition: all 0.5s ease;\n      font-weight: 600;\n      font-size: 14px;\n      color: #2bb673; }\n    .page-nav__item:hover > * {\n      color: #ffffff;\n      background: #38673d;\n      box-shadow: inset 0 0 0 1px #38673d; }\n    .page-nav__item:active > * {\n      color: #acdde0;\n      background: none;\n      box-shadow: inset 0 0 0 1px #acdde0; }\n    .page-nav__item--active > * {\n      color: #ffffff;\n      background: #2bb673;\n      cursor: default; }\n    .page-nav__item--active:hover > * {\n      color: #ffffff;\n      background: #2bb673;\n      box-shadow: none; }\n    .page-nav__item--skip > * {\n      font-size: 20px;\n      background: none;\n      box-shadow: none;\n      cursor: default; }\n    .page-nav__item--skip:hover > *,\n    .page-nav__item--skip:active > * {\n      color: #2bb673;\n      background: none;\n      box-shadow: none; }\n  .page-nav__switch-page {\n    margin: 0 5px; }\n    .page-nav__switch-page > * {\n      position: relative;\n      text-decoration: none;\n      transition: all 0.5s ease;\n      font-weight: 300;\n      font-size: 14px;\n      color: #2bb673; }\n      .page-nav__switch-page > *:hover {\n        color: #38673d; }\n      .page-nav__switch-page > *:active {\n        color: #acdde0; }\n    .page-nav__switch-page--prev > *:before,\n    .page-nav__switch-page--next > *:after {\n      top: 0;\n      font-size: 18px;\n      cursor: pointer; }\n    .page-nav__switch-page--prev > *:before {\n      left: -10px;\n      content: \"\\F104\";\n      position: absolute;\n      display: block;\n      font-family: \"FontAwesome\"; }\n    .page-nav__switch-page--next > *:after {\n      right: -10px;\n      content: \"\\F105\";\n      position: absolute;\n      display: block;\n      font-family: \"FontAwesome\"; }\n\n.page-footer {\n  font-size: 0; }\n  .page-footer .logo {\n    margin: 0 auto;\n    margin-bottom: 50px; }\n  .page-footer__block {\n    text-align: center; }\n    .page-footer__block > * {\n      font-weight: 300;\n      font-size: 16px; }\n    .page-footer__block:not(:last-child) {\n      margin-bottom: 20px; }\n  .page-footer__item {\n    display: inline-block; }\n    .page-footer__item:not(:last-of-type) .page-footer__link {\n      border-right: 1px solid #2bb673; }\n  .page-footer__link {\n    padding: 0 10px;\n    color: #2bb673;\n    text-decoration: none;\n    transition: all 0.5s ease; }\n    .page-footer__link:hover {\n      color: #ffffff;\n      background: #2bb673;\n      border-radius: 3px; }\n  .page-footer__social {\n    display: inline-block;\n    width: 30px;\n    height: 30px;\n    margin: 0 10px;\n    background-repeat: no-repeat;\n    background-size: contain; }\n    .page-footer__social--facebook {\n      background-image: url(" + __webpack_require__(380) + "); }\n    .page-footer__social--twitter {\n      background-image: url(" + __webpack_require__(381) + "); }\n    .page-footer__social--linkedin {\n      background-image: url(" + __webpack_require__(382) + "); }\n    .page-footer__social--google {\n      background-image: url(" + __webpack_require__(383) + "); }\n  .page-footer__copyright {\n    color: #ffffff; }\n\n.stats__item {\n  display: flex;\n  justify-content: space-between;\n  padding: 20px 0;\n  padding-right: 20px;\n  line-height: 1; }\n  .stats__item:last-of-type {\n    box-shadow: none; }\n  .stats__item--graph {\n    display: block; }\n    .stats__item--graph .stats__title {\n      margin-bottom: 10px; }\n    .stats__item--graph .stats-rating {\n      display: flex;\n      align-items: baseline; }\n    .stats__item--graph .stats__current-month {\n      flex-grow: 1; }\n\n.stats__block-name {\n  margin-left: 60px;\n  line-height: 1.2; }\n\n.stats__title {\n  margin-bottom: 50px;\n  text-transform: uppercase;\n  font-weight: 500;\n  font-size: 22px;\n  color: #2bb673; }\n  .stats__title .usual-font {\n    color: #221e1f; }\n\n.stats__name {\n  font-weight: 500;\n  font-size: 16px;\n  color: #38673d; }\n\n.stats__spec {\n  font-weight: 300;\n  font-size: 12px;\n  color: #2bb673; }\n\n.stats__current-month {\n  font-weight: 500;\n  font-size: 45px;\n  color: #2bb673; }\n\n.stats__graph {\n  height: 360px;\n  margin-right: -20px;\n  line-height: 360px;\n  text-align: center;\n  font-weight: 500;\n  font-size: 50px;\n  color: #38673d; }\n\n.stats-rating {\n  font-style: italic; }\n  .stats-rating > * {\n    position: relative; }\n  .stats-rating__title, .stats-rating__value, .stats-rating__overall, .stats-rating__period {\n    color: #38673d; }\n  .stats-rating__title {\n    bottom: 20px;\n    font-weight: 300;\n    font-size: 18px; }\n  .stats-rating__value {\n    font-weight: 500;\n    font-size: 110px; }\n  .stats-rating__overall, .stats-rating__period {\n    bottom: 50px;\n    font-weight: 300;\n    font-size: 34px; }\n  .stats-rating__reviews-title {\n    bottom: 70px;\n    margin-left: 15px;\n    font-weight: 300;\n    font-size: 8px;\n    color: #939598; }\n  .stats-rating__reviews-number {\n    bottom: 60px;\n    font-weight: 500;\n    font-size: 26px;\n    color: #939598; }\n\n.legend {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  margin-bottom: 10px;\n  padding: 0 10px;\n  background: #ffffff;\n  font-weight: 300;\n  font-size: 16px;\n  color: #6d6e71; }\n  .legend-list {\n    display: flex;\n    flex-wrap: wrap;\n    justify-content: space-between;\n    font-weight: 300;\n    font-size: 12px; }\n    .legend-list__item {\n      flex-grow: 1;\n      width: 25%;\n      line-height: 3; }\n      .legend-list__item:last-of-type {\n        line-height: 33px; }\n      .legend-list__item img {\n        vertical-align: middle; }\n      .legend-list__item i {\n        width: 16px;\n        text-align: center;\n        font-weight: 300;\n        font-size: 16px; }\n      .legend-list__item span {\n        margin-left: 2px; }\n      .legend-list__item .form__item {\n        margin-bottom: 0; }\n        .legend-list__item .form__item input[type=\"checkbox\"] + label {\n          font-weight: 300;\n          font-size: 12px;\n          color: #6d6e71; }\n\n.error {\n  padding: 150px 0;\n  text-align: center; }\n  .error__image {\n    display: block;\n    width: 480px;\n    height: 210px;\n    margin: 0 auto;\n    background-repeat: no-repeat;\n    background-size: contain; }\n    .error__image--404 {\n      background-image: url(" + __webpack_require__(384) + "); }\n    .error__image--500 {\n      background-image: url(" + __webpack_require__(385) + "); }\n  .error__title {\n    text-transform: uppercase;\n    font-weight: 500;\n    font-size: 40px;\n    color: #2bb673; }\n  .error__text {\n    font-weight: 300;\n    font-size: 16px;\n    color: #6d6e71; }\n\n#div_marcar_consulta {\n  display: flex;\n  flex-direction: column;\n  justify-content: flex-start;\n  width: 850px;\n  margin: 30px auto;\n  background: white; }\n  #div_marcar_consulta > div {\n    margin: 20px; }\n    #div_marcar_consulta > div h2 {\n      font: 500 18px \"Korolev\", Tahoma, Arial, sans-serif;\n      color: #a6a9ab; }\n      #div_marcar_consulta > div h2 b {\n        font: 900 18px \"Korolev\", Tahoma, Arial, sans-serif;\n        text-transform: uppercase; }\n  #div_marcar_consulta h3 {\n    font: 300 14px \"Korolev\", Tahoma, Arial, sans-serif;\n    color: #a6a9ab; }\n    #div_marcar_consulta h3 b {\n      font-weight: 600;\n      color: #38673d; }\n  #div_marcar_consulta .header {\n    display: flex;\n    flex-direction: row;\n    justify-content: space-between; }\n    #div_marcar_consulta .header div {\n      width: 150px; }\n    #div_marcar_consulta .header .comment {\n      font: 400 italic 9px \"Korolev\", Tahoma, Arial, sans-serif;\n      color: #38673d; }\n    #div_marcar_consulta .header .title {\n      font: 900 20px \"Korolev\", Tahoma, Arial, sans-serif;\n      color: #2bb673; }\n    #div_marcar_consulta .header .logo-container {\n      display: flex;\n      flex-direction: row;\n      justify-content: flex-end; }\n  #div_marcar_consulta .identificacao,\n  #div_marcar_consulta .pedido {\n    padding-bottom: 15px;\n    border-bottom: 1px solid #d1ecee; }\n    #div_marcar_consulta .identificacao .container,\n    #div_marcar_consulta .pedido .container {\n      display: flex;\n      flex-direction: row; }\n      #div_marcar_consulta .identificacao .container .column1 > div,\n      #div_marcar_consulta .identificacao .container .column2 > div,\n      #div_marcar_consulta .pedido .container .column1 > div,\n      #div_marcar_consulta .pedido .container .column2 > div {\n        display: flex;\n        flex-direction: row;\n        justify-content: space-between;\n        align-items: center;\n        margin-top: 5px; }\n        #div_marcar_consulta .identificacao .container .column1 > div label,\n        #div_marcar_consulta .identificacao .container .column2 > div label,\n        #div_marcar_consulta .pedido .container .column1 > div label,\n        #div_marcar_consulta .pedido .container .column2 > div label {\n          font: 400 12px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: #2bb673; }\n      #div_marcar_consulta .identificacao .container .column1,\n      #div_marcar_consulta .pedido .container .column1 {\n        width: 465px;\n        padding-right: 10px; }\n        #div_marcar_consulta .identificacao .container .column1 > div > div,\n        #div_marcar_consulta .pedido .container .column1 > div > div {\n          display: flex;\n          flex-direction: row;\n          justify-content: space-between;\n          align-items: center;\n          width: 302px;\n          margin: 0;\n          padding: 0;\n          font: 400 12px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: #2bb673; }\n          #div_marcar_consulta .identificacao .container .column1 > div > div .clinica,\n          #div_marcar_consulta .pedido .container .column1 > div > div .clinica {\n            width: 100%; }\n            #div_marcar_consulta .identificacao .container .column1 > div > div .clinica .sb-current,\n            #div_marcar_consulta .pedido .container .column1 > div > div .clinica .sb-current {\n              height: 30px; }\n            #div_marcar_consulta .identificacao .container .column1 > div > div .clinica .sb-items,\n            #div_marcar_consulta .pedido .container .column1 > div > div .clinica .sb-items {\n              position: absolute;\n              width: calc(100% - 12px); }\n        #div_marcar_consulta .identificacao .container .column1 > div .especialidade,\n        #div_marcar_consulta .pedido .container .column1 > div .especialidade {\n          font: 500 23px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: #38673d; }\n        #div_marcar_consulta .identificacao .container .column1 > div .price,\n        #div_marcar_consulta .pedido .container .column1 > div .price {\n          font: 500 23px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: #a6a9ab; }\n        #div_marcar_consulta .identificacao .container .column1 > div input,\n        #div_marcar_consulta .pedido .container .column1 > div input {\n          width: 300px; }\n        #div_marcar_consulta .identificacao .container .column1 > div textarea,\n        #div_marcar_consulta .pedido .container .column1 > div textarea {\n          width: 300px;\n          height: 60px;\n          padding: 1px; }\n        #div_marcar_consulta .identificacao .container .column1 > div input[type=\"checkbox\"] + label,\n        #div_marcar_consulta .pedido .container .column1 > div input[type=\"checkbox\"] + label {\n          padding-left: 15px; }\n      #div_marcar_consulta .identificacao .container .column2,\n      #div_marcar_consulta .pedido .container .column2 {\n        flex: 1; }\n        #div_marcar_consulta .identificacao .container .column2 > div > div,\n        #div_marcar_consulta .pedido .container .column2 > div > div {\n          display: flex;\n          flex-direction: row;\n          justify-content: space-between;\n          align-items: center;\n          box-sizing: content-box;\n          width: 204px;\n          margin: 0;\n          font: 400 12px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: #2bb673; }\n        #div_marcar_consulta .identificacao .container .column2 > div input,\n        #div_marcar_consulta .pedido .container .column2 > div input {\n          width: 200px; }\n        #div_marcar_consulta .identificacao .container .column2 > div input[name=\"day\"],\n        #div_marcar_consulta .identificacao .container .column2 > div input[name=\"month\"],\n        #div_marcar_consulta .pedido .container .column2 > div input[name=\"day\"],\n        #div_marcar_consulta .pedido .container .column2 > div input[name=\"month\"] {\n          width: 48px; }\n        #div_marcar_consulta .identificacao .container .column2 > div input[name=\"year\"],\n        #div_marcar_consulta .pedido .container .column2 > div input[name=\"year\"] {\n          width: 78px; }\n    #div_marcar_consulta .identificacao .clinica-container,\n    #div_marcar_consulta .pedido .clinica-container {\n      display: flex;\n      flex-direction: column;\n      justify-content: flex-start;\n      height: 70px;\n      font: 400 12px \"Korolev\", Tahoma, Arial, sans-serif;\n      color: #2bb673; }\n      #div_marcar_consulta .identificacao .clinica-container .row,\n      #div_marcar_consulta .pedido .clinica-container .row {\n        display: flex;\n        flex-direction: row;\n        justify-content: space-between;\n        align-items: center; }\n        #div_marcar_consulta .identificacao .clinica-container .row > div input[type=\"checkbox\"] + label,\n        #div_marcar_consulta .pedido .clinica-container .row > div input[type=\"checkbox\"] + label {\n          padding-left: 15px;\n          background-position: left center; }\n        #div_marcar_consulta .identificacao .clinica-container .row > div input[type=\"radio\"] + label,\n        #div_marcar_consulta .pedido .clinica-container .row > div input[type=\"radio\"] + label {\n          padding-left: 15px;\n          background-position: left center; }\n        #div_marcar_consulta .identificacao .clinica-container .row > div:nth-child(even),\n        #div_marcar_consulta .pedido .clinica-container .row > div:nth-child(even) {\n          text-align: right; }\n  #div_marcar_consulta .confirmacao {\n    flex: 1; }\n    #div_marcar_consulta .confirmacao .person {\n      display: flex;\n      flex-direction: row;\n      justify-content: flex-start;\n      align-items: center;\n      margin: 10px -20px;\n      padding: 5px 20px;\n      background-color: #d1ecee; }\n      #div_marcar_consulta .confirmacao .person img {\n        width: 113px;\n        height: 113px; }\n      #div_marcar_consulta .confirmacao .person > div {\n        display: flex;\n        flex-direction: column;\n        justify-content: center;\n        width: 150px;\n        margin-left: 30px; }\n        #div_marcar_consulta .confirmacao .person > div > div {\n          margin: 5px 0; }\n        #div_marcar_consulta .confirmacao .person > div .name {\n          font: 600 20px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: #38673d; }\n        #div_marcar_consulta .confirmacao .person > div .specs {\n          font: 300 12px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: #2bb673; }\n        #div_marcar_consulta .confirmacao .person > div .price {\n          font: 300 12px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: #2bb673; }\n          #div_marcar_consulta .confirmacao .person > div .price span {\n            font: 600 23px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #a6a9ab; }\n      #div_marcar_consulta .confirmacao .person .additional {\n        display: flex;\n        flex: 1;\n        flex-direction: column;\n        justify-content: flex-start;\n        align-items: center; }\n        #div_marcar_consulta .confirmacao .person .additional > div {\n          display: flex;\n          flex-direction: row;\n          justify-content: flex-start;\n          width: 100%; }\n          #div_marcar_consulta .confirmacao .person .additional > div div {\n            height: 20px;\n            margin: 0;\n            font: 400 12px \"Korolev\", Tahoma, Arial, sans-serif; }\n            #div_marcar_consulta .confirmacao .person .additional > div div:nth-child(odd) {\n              width: 100px;\n              padding-right: 10px;\n              text-align: right;\n              color: #2bb673; }\n            #div_marcar_consulta .confirmacao .person .additional > div div:nth-child(even) {\n              color: #6d6e71; }\n  #div_marcar_consulta .agree {\n    display: flex;\n    flex-direction: column;\n    justify-content: flex-start;\n    align-items: center; }\n    #div_marcar_consulta .agree div {\n      margin-bottom: 15px; }\n      #div_marcar_consulta .agree div label {\n        font: 400 italic 9px \"Korolev\", Tahoma, Arial, sans-serif;\n        color: #38673d; }\n        #div_marcar_consulta .agree div label a {\n          color: #a6a9ab; }\n      #div_marcar_consulta .agree div input[type=\"checkbox\"] + label {\n        padding-left: 15px;\n        background-position: left center; }\n    #div_marcar_consulta .agree button {\n      width: 294px;\n      height: 43px;\n      font: 700 19px \"Korolev\", Tahoma, Arial, sans-serif;\n      color: white;\n      border: none; }\n\n#div_especialistas_completo {\n  background-color: white; }\n  #div_especialistas_completo #header {\n    display: flex;\n    flex: 0 0 auto;\n    flex-direction: row;\n    justify-content: space-between;\n    align-items: center;\n    width: 850px;\n    height: 100px;\n    margin: 0 auto; }\n    #div_especialistas_completo #header .search {\n      display: block;\n      width: 120px;\n      height: 28px;\n      font: normal 14px \"Korolev\", Tahoma, Arial, sans-serif;\n      line-height: 28px;\n      color: #2bb673;\n      text-decoration: none; }\n    #div_especialistas_completo #header .lang {\n      width: 120px;\n      font: lighter 14px \"Korolev\", Tahoma, Arial, sans-serif;\n      text-align: right;\n      color: #d1ecee; }\n      #div_especialistas_completo #header .lang a {\n        color: #2bb673;\n        text-decoration: none; }\n  #div_especialistas_completo #main {\n    display: flex;\n    flex-direction: row;\n    justify-content: space-between;\n    width: 850px;\n    margin: 0 auto; }\n    #div_especialistas_completo #main .info {\n      display: flex;\n      flex: 1;\n      flex-direction: column;\n      justify-content: space-between;\n      padding-right: 10px; }\n      #div_especialistas_completo #main .info .breadcrumbs {\n        margin: 10px 0;\n        font: normal 9px \"Korolev\", Tahoma, Arial, sans-serif;\n        color: #a6a9ab; }\n        #div_especialistas_completo #main .info .breadcrumbs a {\n          color: #2bb673;\n          text-decoration: none; }\n      #div_especialistas_completo #main .info h1 {\n        font: 500 16px \"Korolev\", Tahoma, Arial, sans-serif;\n        color: #38673d; }\n      #div_especialistas_completo #main .info h2 {\n        font: 300 10px \"Korolev\", Tahoma, Arial, sans-serif;\n        color: #2bb673; }\n      #div_especialistas_completo #main .info .person,\n      #div_especialistas_completo #main .info .especialidades,\n      #div_especialistas_completo #main .info .avaliacoes,\n      #div_especialistas_completo #main .info .similars {\n        margin-top: 10px;\n        padding: 10px 0; }\n      #div_especialistas_completo #main .info .person {\n        display: flex;\n        flex-direction: row;\n        justify-content: flex-start;\n        align-items: flex-start; }\n        #div_especialistas_completo #main .info .person .photo_container {\n          display: flex;\n          flex-direction: column;\n          justify-content: flex-start;\n          align-items: center; }\n          #div_especialistas_completo #main .info .person .photo_container > div {\n            font: 600 10px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #38673d; }\n        #div_especialistas_completo #main .info .person .info_container {\n          display: flex;\n          flex: 1;\n          flex-direction: column;\n          justify-content: flex-start;\n          margin-left: 20px; }\n          #div_especialistas_completo #main .info .person .info_container > div {\n            margin-bottom: 10px; }\n          #div_especialistas_completo #main .info .person .info_container .ratings {\n            display: flex;\n            flex-direction: row;\n            justify-content: flex-end; }\n            #div_especialistas_completo #main .info .person .info_container .ratings .rating {\n              display: flex;\n              flex-direction: row;\n              justify-content: flex-end;\n              align-items: flex-start;\n              width: 100px; }\n              #div_especialistas_completo #main .info .person .info_container .ratings .rating .title {\n                margin-top: 10px;\n                margin-right: 5px;\n                font: 300 italic 8px \"Korolev\", Tahoma, Arial, sans-serif;\n                color: #6d6e71; }\n              #div_especialistas_completo #main .info .person .info_container .ratings .rating .value {\n                right: 100px;\n                margin-right: 2px;\n                font: 500 italic 26px \"Korolev\", Tahoma, Arial, sans-serif;\n                color: #6d6e71; }\n              #div_especialistas_completo #main .info .person .info_container .ratings .rating .total {\n                margin-top: 3px;\n                font: 500 14px \"Korolev\", Tahoma, Arial, sans-serif;\n                color: #6d6e71; }\n            #div_especialistas_completo #main .info .person .info_container .ratings .aval {\n              display: flex;\n              flex-direction: row;\n              justify-content: flex-end;\n              align-items: flex-start;\n              margin-left: 10px; }\n              #div_especialistas_completo #main .info .person .info_container .ratings .aval .title {\n                margin-top: 10px;\n                margin-right: 5px;\n                font: 300 italic 8px \"Korolev\", Tahoma, Arial, sans-serif;\n                color: #6d6e71; }\n              #div_especialistas_completo #main .info .person .info_container .ratings .aval .value {\n                font: 500 italic 26px \"Korolev\", Tahoma, Arial, sans-serif;\n                color: #6d6e71; }\n          #div_especialistas_completo #main .info .person .info_container .descr {\n            width: 480px;\n            font: 300 9px \"Korolev\", Tahoma, Arial, sans-serif;\n            text-align: justify;\n            color: #6d6e71; }\n          #div_especialistas_completo #main .info .person .info_container .buttons {\n            display: flex;\n            flex-direction: row;\n            justify-content: flex-start;\n            align-items: center; }\n            #div_especialistas_completo #main .info .person .info_container .buttons .button {\n              display: inline-block;\n              width: 149px;\n              height: 30px;\n              margin: 10px 0;\n              font: 600 14px \"Korolev\", Tahoma, Arial, sans-serif;\n              line-height: 30px;\n              text-align: center;\n              color: white;\n              text-decoration: none; }\n            #div_especialistas_completo #main .info .person .info_container .buttons .price {\n              display: flex;\n              flex-direction: row;\n              justify-content: flex-start;\n              align-items: flex-start;\n              margin-left: 30px; }\n              #div_especialistas_completo #main .info .person .info_container .buttons .price .title {\n                margin-top: 3px;\n                margin-right: 5px;\n                font: 300 9px \"Korolev\", Tahoma, Arial, sans-serif;\n                color: #a6a9ab; }\n              #div_especialistas_completo #main .info .person .info_container .buttons .price .value {\n                font: 400 14px \"Korolev\", Tahoma, Arial, sans-serif;\n                color: #a6a9ab; }\n          #div_especialistas_completo #main .info .person .info_container .list .row {\n            display: flex;\n            flex-direction: column;\n            justify-content: space-between;\n            align-items: flex-start;\n            padding: 5px 0;\n            font: 300 12px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #6d6e71;\n            white-space: nowrap;\n            border-bottom: 1px solid #d1ecee; }\n            #div_especialistas_completo #main .info .person .info_container .list .row a {\n              font: 300 12px \"Korolev\", Tahoma, Arial, sans-serif;\n              color: #2bb673;\n              text-decoration: none; }\n            #div_especialistas_completo #main .info .person .info_container .list .row .price {\n              color: #2bb673; }\n            #div_especialistas_completo #main .info .person .info_container .list .row label {\n              font: 300 10px \"Korolev\", Tahoma, Arial, sans-serif;\n              color: #6d6e71;\n              white-space: nowrap;\n              background: none;\n              cursor: pointer; }\n            #div_especialistas_completo #main .info .person .info_container .list .row input[type=\"checkbox\"]:checked ~ div.map {\n              display: block; }\n            #div_especialistas_completo #main .info .person .info_container .list .row .map {\n              display: none; }\n            #div_especialistas_completo #main .info .person .info_container .list .row:last-child {\n              border-bottom: none; }\n      #div_especialistas_completo #main .info .especialidades {\n        display: flex;\n        flex-direction: column;\n        justify-content: flex-start;\n        align-items: flex-start; }\n        #div_especialistas_completo #main .info .especialidades > div {\n          display: flex;\n          flex-direction: row;\n          justify-content: flex-start;\n          align-items: flex-start;\n          margin-bottom: 10px; }\n          #div_especialistas_completo #main .info .especialidades > div > div:first-child {\n            flex: 0 0 auto;\n            width: 150px;\n            font: 600 16px \"Korolev\", Tahoma, Arial, sans-serif;\n            color: #38673d; }\n          #div_especialistas_completo #main .info .especialidades > div > div:last-child {\n            width: 480px;\n            font: 300 9px \"Korolev\", Tahoma, Arial, sans-serif;\n            text-align: justify;\n            color: #6d6e71; }\n          #div_especialistas_completo #main .info .especialidades > div:last-child {\n            margin: 0; }\n      #div_especialistas_completo #main .info .avaliacoes {\n        display: flex;\n        flex-direction: column;\n        justify-content: flex-start;\n        align-items: flex-start; }\n        #div_especialistas_completo #main .info .avaliacoes h1 {\n          text-transform: uppercase; }\n        #div_especialistas_completo #main .info .avaliacoes > div {\n          display: flex;\n          flex-direction: column;\n          justify-content: flex-start;\n          align-items: flex-start;\n          padding: 10px; }\n          #div_especialistas_completo #main .info .avaliacoes > div:nth-child(even) {\n            background-color: #d1ecee; }\n          #div_especialistas_completo #main .info .avaliacoes > div > div:first-child {\n            display: flex;\n            flex-direction: row;\n            justify-content: space-between;\n            width: 100%; }\n            #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div {\n              width: 100px; }\n            #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:first-child {\n              flex: 1;\n              font: 600 12px \"Korolev\", Tahoma, Arial, sans-serif;\n              color: #38673d; }\n            #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) {\n              display: flex;\n              flex-direction: row;\n              justify-content: flex-start;\n              align-items: center;\n              color: #2bb673; }\n              #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) > div:first-child {\n                font: 500 italic 26px \"Korolev\", Tahoma, Arial, sans-serif; }\n              #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) > div:nth-child(n+2) {\n                display: flex;\n                flex: 0 0 auto;\n                flex-direction: column;\n                justify-content: center;\n                align-items: center;\n                padding-left: 5px;\n                font: 400 9px \"Korolev\", Tahoma, Arial, sans-serif;\n                text-align: center; }\n              #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating-static {\n                content: \"\";\n                width: 57px;\n                height: 10px;\n                background-repeat: no-repeat; }\n              #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating10 > .rating-static,\n              #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating9 > .rating-static {\n                background-position: -2px 0; }\n              #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating8 > .rating-static,\n              #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating7 > .rating-static {\n                background-position: -14px 0; }\n              #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating6 > .rating-static,\n              #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating5 > .rating-static {\n                background-position: -25px 0; }\n              #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating4 > .rating-static,\n              #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating3 > .rating-static {\n                background-position: -36px 0; }\n              #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating2 > .rating-static,\n              #div_especialistas_completo #main .info .avaliacoes > div > div:first-child > div:nth-child(n+2) .rating1 > .rating-static {\n                background-position: -48px 0; }\n          #div_especialistas_completo #main .info .avaliacoes > div > div:last-child {\n            width: 610px;\n            font: 400 9px \"Korolev\", Tahoma, Arial, sans-serif;\n            text-align: justify;\n            color: #6d6e71; }\n      #div_especialistas_completo #main .info .similars {\n        display: flex;\n        flex-direction: row;\n        justify-content: flex-start;\n        align-items: flex-start; }\n        #div_especialistas_completo #main .info .similars > div:first-child {\n          padding-top: 55px;\n          font: 600 16px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: #38673d; }\n        #div_especialistas_completo #main .info .similars a {\n          font: 600 12px \"Korolev\", Tahoma, Arial, sans-serif;\n          color: #38673d;\n          text-decoration: none; }\n        #div_especialistas_completo #main .info .similars > div {\n          display: flex;\n          flex-direction: column;\n          justify-content: space-between;\n          align-items: flex-start;\n          margin-left: 10px; }\n          #div_especialistas_completo #main .info .similars > div > div:first-child {\n            display: flex;\n            flex-direction: row;\n            justify-content: center;\n            align-items: center; }\n            #div_especialistas_completo #main .info .similars > div > div:first-child > div:last-child {\n              padding-left: 10px; }\n              #div_especialistas_completo #main .info .similars > div > div:first-child > div:last-child > div:first-child {\n                font: 600 12px \"Korolev\", Tahoma, Arial, sans-serif;\n                color: #38673d; }\n              #div_especialistas_completo #main .info .similars > div > div:first-child > div:last-child > div:last-child {\n                font: 300 8px \"Korolev\", Tahoma, Arial, sans-serif;\n                color: #2bb673; }\n          #div_especialistas_completo #main .info .similars > div > div:last-child {\n            display: flex;\n            flex-direction: row;\n            justify-content: center;\n            align-items: flex-start;\n            width: 100%; }\n            #div_especialistas_completo #main .info .similars > div > div:last-child .rating {\n              display: flex;\n              flex-direction: row;\n              justify-content: flex-end;\n              align-items: flex-start; }\n              #div_especialistas_completo #main .info .similars > div > div:last-child .rating .title {\n                margin-top: 10px;\n                margin-right: 5px;\n                font: 300 italic 8px \"Korolev\", Tahoma, Arial, sans-serif;\n                color: #6d6e71; }\n              #div_especialistas_completo #main .info .similars > div > div:last-child .rating .value {\n                right: 100px;\n                margin-right: 2px;\n                font: 500 italic 26px \"Korolev\", Tahoma, Arial, sans-serif;\n                color: #6d6e71; }\n              #div_especialistas_completo #main .info .similars > div > div:last-child .rating .total {\n                margin-top: 3px;\n                font: 500 14px \"Korolev\", Tahoma, Arial, sans-serif;\n                color: #6d6e71; }\n            #div_especialistas_completo #main .info .similars > div > div:last-child .aval {\n              display: flex;\n              flex-direction: row;\n              justify-content: flex-end;\n              align-items: flex-start;\n              margin-left: 10px; }\n              #div_especialistas_completo #main .info .similars > div > div:last-child .aval .title {\n                margin-top: 10px;\n                margin-right: 5px;\n                font: 300 italic 8px \"Korolev\", Tahoma, Arial, sans-serif;\n                color: #6d6e71; }\n              #div_especialistas_completo #main .info .similars > div > div:last-child .aval .value {\n                font: 500 italic 26px \"Korolev\", Tahoma, Arial, sans-serif;\n                color: #6d6e71; }\n      #div_especialistas_completo #main .info .main-footer {\n        display: flex;\n        flex: 10;\n        flex-direction: column;\n        justify-content: flex-end;\n        align-items: center; }\n        #div_especialistas_completo #main .info .main-footer .bottom-text {\n          margin-top: 20px;\n          font: 500 12px \"Korolev\", Tahoma, Arial, sans-serif;\n          text-align: center;\n          color: #2bb673; }\n    #div_especialistas_completo #main .specs {\n      width: 185px;\n      margin: 10px 0;\n      padding-left: 15px;\n      border-left: 2px solid #2bb673; }\n      #div_especialistas_completo #main .specs h1 {\n        margin-bottom: 5px;\n        font: normal 10px \"Korolev\", Tahoma, Arial, sans-serif;\n        color: #38673d; }\n      #div_especialistas_completo #main .specs a {\n        display: block;\n        font: normal 10px \"Korolev\", Tahoma, Arial, sans-serif;\n        color: #2bb673;\n        text-decoration: none; }\n", ""]);
 
 	// exports
 
 
 /***/ },
-/* 371 */
+/* 373 */
 /***/ function(module, exports) {
 
 	/*
@@ -48671,28 +48899,16 @@
 
 
 /***/ },
-/* 372 */
+/* 374 */
 /***/ function(module, exports, __webpack_require__) {
 
 	module.exports = __webpack_require__.p + "/resources/images/main_bg.png";
 
 /***/ },
-/* 373 */
-/***/ function(module, exports, __webpack_require__) {
-
-	module.exports = __webpack_require__.p + "/resources/images/search-icon.svg";
-
-/***/ },
-/* 374 */
-/***/ function(module, exports, __webpack_require__) {
-
-	module.exports = __webpack_require__.p + "/resources/images/logo.svg";
-
-/***/ },
 /* 375 */
 /***/ function(module, exports, __webpack_require__) {
 
-	module.exports = __webpack_require__.p + "/resources/images/logo2.svg";
+	module.exports = __webpack_require__.p + "/resources/images/logo.svg";
 
 /***/ },
 /* 376 */
@@ -48722,82 +48938,40 @@
 /* 380 */
 /***/ function(module, exports, __webpack_require__) {
 
-	module.exports = __webpack_require__.p + "/resources/images/search-button-first.svg";
+	module.exports = __webpack_require__.p + "/resources/images/icon-facebook.svg";
 
 /***/ },
 /* 381 */
 /***/ function(module, exports, __webpack_require__) {
 
-	module.exports = __webpack_require__.p + "/resources/images/search-button-first-current.svg";
+	module.exports = __webpack_require__.p + "/resources/images/icon-twitter.svg";
 
 /***/ },
 /* 382 */
 /***/ function(module, exports, __webpack_require__) {
 
-	module.exports = __webpack_require__.p + "/resources/images/search-button-other.svg";
+	module.exports = __webpack_require__.p + "/resources/images/icon-linkedin.svg";
 
 /***/ },
 /* 383 */
 /***/ function(module, exports, __webpack_require__) {
 
-	module.exports = __webpack_require__.p + "/resources/images/search-button-other-current.svg";
+	module.exports = __webpack_require__.p + "/resources/images/icon-google.svg";
 
 /***/ },
 /* 384 */
 /***/ function(module, exports, __webpack_require__) {
 
-	module.exports = __webpack_require__.p + "/resources/images/pesquisar-icon.svg";
+	module.exports = __webpack_require__.p + "/resources/images/img-error-404.svg";
 
 /***/ },
 /* 385 */
 /***/ function(module, exports, __webpack_require__) {
 
-	module.exports = __webpack_require__.p + "/resources/images/checkbox-off.svg";
+	module.exports = __webpack_require__.p + "/resources/images/img-error-500.svg";
 
 /***/ },
 /* 386 */
-/***/ function(module, exports, __webpack_require__) {
-
-	module.exports = __webpack_require__.p + "/resources/images/checkbox-on.svg";
-
-/***/ },
-/* 387 */
-/***/ function(module, exports, __webpack_require__) {
-
-	module.exports = __webpack_require__.p + "/resources/images/button-agree.svg";
-
-/***/ },
-/* 388 */
-/***/ function(module, exports, __webpack_require__) {
-
-	module.exports = __webpack_require__.p + "/resources/images/button-bg.svg";
-
-/***/ },
-/* 389 */
-/***/ function(module, exports, __webpack_require__) {
-
-	module.exports = __webpack_require__.p + "/resources/images/rating-static-bg.svg";
-
-/***/ },
-/* 390 */
-/***/ function(module, exports, __webpack_require__) {
-
-	module.exports = __webpack_require__.p + "/resources/images/button-green-bg.svg";
-
-/***/ },
-/* 391 */
-/***/ function(module, exports, __webpack_require__) {
-
-	module.exports = __webpack_require__.p + "/resources/images/button-cyan-bg.svg";
-
-/***/ },
-/* 392 */
-/***/ function(module, exports, __webpack_require__) {
-
-	module.exports = __webpack_require__.p + "/resources/images/button-red-bg.svg";
-
-/***/ },
-/* 393 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/*

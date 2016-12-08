@@ -1,5 +1,6 @@
 package com.demshin.medpro.service;
 
+import java.io.IOException;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -47,6 +48,9 @@ public class DoctorProfileServiceImpl implements DoctorProfileService {
 	DoctorService doctorService;
 	@Autowired
 	DayDao dayDao;
+
+	@Autowired
+	AWSUploadingService awsService;
 
 	@Override
 	public void delete(String doctorProfile_id, String currentClinicId) {
@@ -108,6 +112,23 @@ public class DoctorProfileServiceImpl implements DoctorProfileService {
 			doctorProfileDTO.setState(state);
 			doctorProfileDTO.setSpecialitiesInString(getSpecialitiesString(doctorProfileDTO.getSpecialities()));
 			DoctorProfile doctorProfile = new DoctorProfile(doctorProfileDTO);
+
+			if (doctorProfileDTO.getImageBase64() != null
+			    && !doctorProfileDTO.getImageBase64().isEmpty()) {
+				String imageKey;
+				String imageBase64 = doctorProfileDTO.getImageBase64();
+				try {
+					imageKey = awsService.upload(imageBase64);
+					doctorProfileDTO.setImage(imageKey);
+				} catch (IOException e) {
+					logger.info("Error saving image {} for doctor",
+					        imageBase64.substring(0, Math.max(100, imageBase64.length())));
+					IllegalDataException ie = new IllegalDataException();
+					ie.addCause("Error saving image for doctor.");
+					throw ie;
+				}
+			}
+
 			dao.save(doctorProfile);
 			Schedule schedule = doctorProfileDTO.getSchedule();
 
@@ -214,6 +235,24 @@ public class DoctorProfileServiceImpl implements DoctorProfileService {
 			doctorProfileDTO.setState(state);
 			doctorProfileDTO.setSpecialitiesInString(getSpecialitiesString(doctorProfileDTO.getSpecialities()));
 			DoctorProfile doctorProfile = new DoctorProfile(doctorProfileDTO);
+
+			if (doctorProfileDTO.getImageBase64() != null
+			    && !doctorProfileDTO.getImageBase64().isEmpty()) {
+				String imageKey;
+				String imageBase64 = doctorProfileDTO.getImageBase64();
+				try {
+					imageKey = awsService.upload(imageBase64);
+					doctorProfileDTO.setImage(imageKey);
+				} catch (IOException e) {
+					logger.info("Error saving image {} for doctor",
+					        imageBase64.substring(0, Math.max(100, imageBase64.length())));
+					IllegalDataException ie = new IllegalDataException();
+					ie.addCause("Error saving image for doctor.");
+					throw ie;
+				}
+
+			}
+
 			doctorProfile = dao.save(doctorProfile);
 			Schedule schedule = doctorProfileDTO.getSchedule();
 			schedule.setDoctorProfile(doctorProfile);

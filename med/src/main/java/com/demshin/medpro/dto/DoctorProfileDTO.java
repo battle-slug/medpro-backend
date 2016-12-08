@@ -2,7 +2,6 @@ package com.demshin.medpro.dto;
 
 import java.util.List;
 
-import com.demshin.medpro.entities.Day;
 import com.demshin.medpro.entities.DayEnriched;
 import com.demshin.medpro.entities.DoctorProfile;
 import com.demshin.medpro.entities.Schedule;
@@ -24,6 +23,8 @@ public class DoctorProfileDTO extends DoctorProfile {
 	private String stateName;
 
 	private String name;
+
+	private String imageBase64;
 
 	private Long region_id;
 
@@ -114,6 +115,14 @@ public class DoctorProfileDTO extends DoctorProfile {
 
 	public void setAllIntervals(List<DayEnriched> allIntervals) {
 		this.allIntervals = allIntervals;
+	}
+
+	public String getImageBase64() {
+		return imageBase64;
+	}
+
+	public void setImageBase64(String imageBase64) {
+		this.imageBase64 = imageBase64;
 	}
 
 }

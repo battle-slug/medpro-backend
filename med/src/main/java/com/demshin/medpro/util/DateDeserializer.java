@@ -20,7 +20,6 @@ public class DateDeserializer extends JsonDeserializer<Date> {
 		String date = jp.getText();
 		try {
 			formatter.setTimeZone(TimeZone.getTimeZone("GMT"));
-			Date date1 = formatter.parse(date);
 			return formatter.parse(date);
 		} catch (ParseException e) {
 			throw new RuntimeException(e);

@@ -46,10 +46,10 @@ public class MySQLconfiguration {
 
 		hikariConfig.setDriverClassName("com.mysql.jdbc.Driver");
 		hikariConfig.setJdbcUrl(
-		        "jdbc:mysql://192.168.56.101:3306/test");
+		        "jdbc:mysql://medpdb.cx0vvbycmqco.us-west-2.rds.amazonaws.com:3306/mpsdlktdp34");
 
-		hikariConfig.setUsername("medprouser");
-		hikariConfig.setPassword("medprouser");
+		hikariConfig.setUsername("daf1daf45h");
+		hikariConfig.setPassword("7q7=nfy!#qyecf");
 
 	    hikariConfig.setMaximumPoolSize(5);
 	    hikariConfig.setMaxLifetime(30000);
@@ -83,7 +83,7 @@ public class MySQLconfiguration {
 	 
 	   Properties additionalProperties() {
 	      Properties properties = new Properties();
-	      properties.setProperty("hibernate.hbm2ddl.auto", "update");
+		properties.setProperty("hibernate.hbm2ddl.auto", "update");
 		properties.setProperty("hibernate.dialect", "org.hibernate.dialect.MySQL5InnoDBDialect");
 	      properties.setProperty("hibernate.archive.autodetection", "class");
 	      properties.setProperty("hibernate.show_sql", "true");

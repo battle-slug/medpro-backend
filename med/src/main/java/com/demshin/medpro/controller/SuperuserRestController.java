@@ -50,10 +50,6 @@ public class SuperuserRestController {
 
 	private static final Logger logger = LoggerFactory.getLogger(SuperuserRestController.class);
 
-	/**
-	 * Simply selects the home view to render by returning its name.
-	 */
-
 	@Autowired
 	DoctorService docService;
 
@@ -151,6 +147,53 @@ public class SuperuserRestController {
 
 			} else {
 				logger.info("User {} is not authorized to alter this clinic", username);
+			}
+
+		} else {
+			logger.warn("Principal is anonimous, not autorized");
+		}
+		return new ResponseEntity<>(HttpStatus.FORBIDDEN);
+	}
+
+	@ResponseBody
+	@RequestMapping(value = "/api/createClinic", method = RequestMethod.POST, consumes = {
+	        "application/json" }, produces = { "application/json" })
+	public ResponseEntity createClinicUser(HttpServletRequest request, HttpServletResponse response,
+	        @RequestBody ClinicUserDTO clinicUserDTO) {
+		Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+		if (principal instanceof UserDetails) {
+			UserDetails userDetails = (UserDetails) principal;
+
+			String username = userDetails.getUsername();
+			logger.info("Clinic creating requested by logged in user {}", username);
+			boolean isAdmin = false;
+			Collection<? extends GrantedAuthority> authorities = userDetails.getAuthorities();
+			for (GrantedAuthority grantedAuthority : authorities) {
+				if (grantedAuthority.getAuthority().equals("ROLE_ADMIN")) {
+					isAdmin = true;
+					break;
+				}
+			}
+
+			Map<String, Object> clinics = new HashMap<>();
+			if (isAdmin) {
+				try {
+					Clinic saved = clinicService.createClinicUser(clinicUserDTO, userDetails, true);
+					clinics = clinicService.getListForSuperuser(saved.getClinic_id(), -1L, -1L, -1L,
+					        "all", "all", "all", "all", "all", "all", "commercial_name", 1, "all",
+					        "all");
+					List<ClinicSuperuser> resultList = (List<ClinicSuperuser>) clinics
+					        .get("resultSet");
+					ClinicSuperuser result = resultList.get(0);
+					logger.info("Successfully created Clinic by logged in user {}", username);
+					return new ResponseEntity<>(result, HttpStatus.OK);
+				} catch (IllegalDataException e) {
+					logger.info("Unable to create Clinic by logged in user {}", username);
+					return new ResponseEntity<>(e.getCauses(), HttpStatus.UNPROCESSABLE_ENTITY);
+				}
+
+			} else {
+				logger.info("User {} is not authorized to create this clinic", username);
 			}
 
 		} else {

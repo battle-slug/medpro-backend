@@ -1,5 +1,8 @@
 package com.demshin.medpro.service;
 
+import java.io.IOException;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
@@ -35,10 +38,12 @@ import com.demshin.medpro.entities.Review;
 import com.demshin.medpro.entities.SpecialityDescription;
 import com.demshin.medpro.entities.State;
 import com.demshin.medpro.entities.User;
+import com.demshin.medpro.entities.UserProfile;
 import com.demshin.medpro.exception.IllegalDataException;
 import com.demshin.medpro.util.AccountTypeEnum;
 import com.demshin.medpro.util.Constants;
 import com.demshin.medpro.util.StateType;
+import com.demshin.medpro.util.UserProfileType;
 import com.demshin.medpro.validation.ValidationService;
 
 @Service
@@ -70,6 +75,12 @@ public class ClinicServiceImpl implements ClinicService {
 
 	@Autowired
 	SpecialityService specialityService;
+
+	@Autowired
+	private UserProfileService userProfileService;
+
+	@Autowired
+	AWSUploadingService awsService;
 
 	private BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
@@ -328,16 +339,36 @@ public class ClinicServiceImpl implements ClinicService {
 			throw e;
 		}
 		AccountType accountType = null;
+		if (clinicChanged.getImageBase64() != null && !clinicChanged.getImageBase64().isEmpty()) {
+			String imageKey;
+			String imageBase64 = clinicChanged.getImageBase64();
+			try {
+				imageKey = awsService.upload(imageBase64);
+				clinicChanged.setImage(imageKey);
+			} catch (IOException e) {
+				logger.info("Error saving image {} for clinic",
+				        imageBase64.substring(0, Math.max(100, imageBase64.length())));
+				errors.add("Error saving image for clinic.");
+				IllegalDataException ie = new IllegalDataException();
+				ie.setCauses(errors);
+				throw ie;
+			}
+
+		}
 		if (clinicChanged.getClinic_id() == null) {
 			if (userDetails == null) {
 				logger.info("Saving new clinic registered by anonimous user");
 				user.setPassword(passwordEncoder.encode(userDTO.getPasswordNew()));
+
 			} else {
 				logger.info("Saving new clinic registered by user {} ", userDetails.getUsername());
 				// Setting account type to requested by admin.
 				AccountType requestedAccountType = clinicChanged.getAccountType();
 				if (requestedAccountType != null && requestedAccountType.getId() != null) {
 					accountType = accountTypeService.findById(requestedAccountType.getId());
+					LocalDate paidTill = LocalDate.now();
+					clinicChanged.setPaidTill(Date.from(
+					        paidTill.plusMonths(1).atStartOfDay(ZoneId.of("UTC")).toInstant()));
 				}
 			}
 
@@ -345,17 +376,31 @@ public class ClinicServiceImpl implements ClinicService {
 				// Setting account type to default free account if not set
 				// before.
 				accountType = accountTypeService.findByName(AccountTypeEnum.FREE.getName());
+				SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd");
+				try {
+					clinicChanged.setPaidTill(formatter.parse("2036-12-31"));
+				} catch (ParseException e) {
+					logger.info("Error parsing default date 2036-12-31");
+				}
 			}
 
-			State newState = stateService.getByType(StateType.INACTIVE.getName());
+			State newUserState = stateService.getByType(StateType.ACTIVE.getName());
+			State newClinicState = stateService.getByType(StateType.INACTIVE.getName());
+
+			UserProfile userProfile = userProfileService.getByType(UserProfileType.CLINIC.name());
+			Set<UserProfile> userProfiles = new HashSet<>();
+			userProfiles.add(userProfile);
+			user.setUserProfiles(userProfiles);
 
 			user.setEmail(userDTO.getEmail());
 			user.setUsername(userDTO.getEmail());
-			user.setState(newState);
+			user.setState(newUserState);
 			user = userService.update(user);
-			clinicChanged.setState(newState);
-			clinicChanged.setChangedBy(user);
+			clinicChanged.setState(newClinicState);
+
 			clinicChanged.setCreatedBy(user);
+			clinicChanged.setChangedBy(user);
+
 			clinicChanged.setChanged(new Date());
 
 			clinicChanged.setAccountType(accountType);
@@ -393,6 +438,131 @@ public class ClinicServiceImpl implements ClinicService {
 		return clinicChanged;
 	}
 
+	@Override
+	public Clinic createClinicUser(ClinicUserDTO dto, UserDetails userDetails, boolean isAdmin)
+	        throws IllegalDataException {
+		Clinic clinicChanged = dto.getClinic();
+		List<String> errors = new ArrayList<>();
+
+		if (clinicChanged == null) {
+			errors.add("Clinic is null");
+			IllegalDataException e = new IllegalDataException();
+			e.setCauses(errors);
+			throw e;
+		} else {
+			errors.addAll(validateClinicFields(clinicChanged));
+		}
+
+		// If a user tries to alter a clinic using this method, throw an
+		// exception.
+		if (clinicChanged.getClinic_id() != null) {
+			logger.info("Saving existing clinic with id {} not authorized for user {}",
+			        clinicChanged.getClinic_id(), userDetails.getUsername());
+			IllegalDataException e = new IllegalDataException();
+			e.setCauses(errors);
+			throw e;
+		}
+
+		UserDTO userDTO = dto.getUser();
+		User user = new User();
+
+		if (userDTO == null) {
+			errors.add("User is null");
+		} else {
+			errors.addAll(validateUserFields(userDTO, user, isAdmin));
+		}
+
+		if (!errors.isEmpty()) {
+			logger.info("Found errors during ClinicUserDTO validation: {}", errors.toArray());
+			IllegalDataException e = new IllegalDataException();
+			e.setCauses(errors);
+			throw e;
+		}
+
+		if (clinicChanged.getImageBase64() != null && !clinicChanged.getImageBase64().isEmpty()) {
+			String imageKey;
+			String imageBase64 = clinicChanged.getImageBase64();
+			try {
+				imageKey = awsService.upload(imageBase64);
+				clinicChanged.setImage(imageKey);
+			} catch (IOException e) {
+				logger.info("Error saving image {} for clinic",
+				        imageBase64.substring(0, Math.max(100, imageBase64.length())));
+				errors.add("Error saving image for clinic.");
+				IllegalDataException ie = new IllegalDataException();
+				ie.setCauses(errors);
+				throw ie;
+			}
+
+		}
+
+		AccountType accountType = null;
+
+		if (userDetails == null) {
+			logger.info("Saving new clinic registered by anonimous user");
+			user.setPassword(passwordEncoder.encode(userDTO.getPasswordNew()));
+		} else if (isAdmin) {
+			logger.info("Saving new clinic registered by user {} ", userDetails.getUsername());
+			// Setting account type to requested by admin.
+			AccountType requestedAccountType = clinicChanged.getAccountType();
+			if (requestedAccountType != null && requestedAccountType.getId() != null) {
+				accountType = accountTypeService.findById(requestedAccountType.getId());
+				LocalDate paidTill = LocalDate.now();
+				clinicChanged.setPaidTill(Date
+				        .from(paidTill.plusMonths(1).atStartOfDay(ZoneId.of("UTC")).toInstant()));
+			}
+		} else {
+			IllegalDataException ie = new IllegalDataException();
+			ie.addCause("Saving new clinic by registered user of other clinic not allowed.");
+			throw ie;
+		}
+
+		if (accountType == null) {
+			// Setting account type to default free account if not set
+			// before.
+			accountType = accountTypeService.findByName(AccountTypeEnum.FREE.getName());
+			SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd");
+			try {
+				clinicChanged.setPaidTill(formatter.parse("2036-12-31"));
+			} catch (ParseException e) {
+				logger.info("Error parsing default date 2036-12-31");
+			}
+		}
+
+		State newUserState = stateService.getByType(StateType.ACTIVE.getName());
+		State newClinicState = stateService.getByType(StateType.INACTIVE.getName());
+
+		UserProfile userProfile = userProfileService.getByType(UserProfileType.CLINIC.name());
+		Set<UserProfile> userProfiles = new HashSet<>();
+		userProfiles.add(userProfile);
+		user.setUserProfiles(userProfiles);
+
+		user.setEmail(userDTO.getEmail());
+		user.setUsername(userDTO.getEmail());
+		user.setState(newUserState);
+		user = userService.update(user);
+		clinicChanged.setState(newClinicState);
+
+		if (userDetails == null) {
+		clinicChanged.setCreatedBy(user);
+			clinicChanged.setChangedBy(user);
+		} else {
+			clinicChanged.setCreatedBy((User) userDetails);
+			clinicChanged.setChangedBy((User) userDetails);
+		}
+
+		clinicChanged.setChanged(new Date());
+
+		clinicChanged.setAccountType(accountType);
+		clinicChanged = (Clinic) dao.update(clinicChanged);
+		user.setClinic(clinicChanged);
+		user = userService.update(user);
+		logger.info("Saved new clinic, new id {} ", clinicChanged.getClinic_id());
+
+		return clinicChanged;
+
+	}
+
 	private void copyClinic(Clinic existing, Clinic changed) {
 		existing.setAddress(changed.getAddress());
 		existing.setCae(changed.getCae());
@@ -411,10 +581,9 @@ public class ClinicServiceImpl implements ClinicService {
 
 	@Override
 	public Map<String, Object> getListForSuperuser(Long clinicId, Long specialityId, Long regionId,
-	        Long accountTypeId, String state,
-	        String createdBy, String inactiveForLast10Days, String editedProfile,
-	        String visitedProfile, String paidPackage,
-	        String orderBy, int pageNumber, String beginning, String end) {
+	        Long accountTypeId, String state, String createdBy, String inactiveForLast10Days,
+	        String editedProfile, String visitedProfile, String paidPackage, String orderBy,
+	        int pageNumber, String beginning, String end) {
 
 		Map params = new HashMap<String, Object>();
 
@@ -488,8 +657,7 @@ public class ClinicServiceImpl implements ClinicService {
 		        .parseDefaulting(ChronoField.MINUTE_OF_HOUR, 0)
 		        .parseDefaulting(ChronoField.SECOND_OF_MINUTE, 0).toFormatter();
 		LocalDate dateTime = LocalDate.parse(validity, formatter);
-		clinic.setPaidTill(
-		        Date.from(dateTime.atStartOfDay(ZoneId.of("UTC")).toInstant()));
+		clinic.setPaidTill(Date.from(dateTime.atStartOfDay(ZoneId.of("UTC")).toInstant()));
 		clinic.setAccountType(accountType);
 		clinic.setChangedBy(changedBy);
 		dao.update(clinic);

@@ -13,6 +13,7 @@ import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.JoinTable;
+import javax.persistence.Lob;
 import javax.persistence.ManyToMany;
 import javax.persistence.ManyToOne;
 import javax.persistence.OneToMany;
@@ -24,6 +25,7 @@ import javax.persistence.Transient;
 import com.fasterxml.jackson.annotation.JsonIdentityInfo;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.ObjectIdGenerators;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 
 @Entity
 @Table(name = "clinic")
@@ -65,11 +67,16 @@ public class Clinic implements Serializable {
 	private String distanceWalk;
 
 	@Transient
+	@JsonDeserialize
+	private String imageBase64;
+
+	@Transient
 	private String distanceCar;
 
 	@Column(name = "network")
 	private boolean network;
 
+	@Lob
 	@Column(name = "description")
 	private String description;
 
@@ -449,6 +456,14 @@ public class Clinic implements Serializable {
 
 	public void setPaidTill(Date paidTill) {
 		this.paidTill = paidTill;
+	}
+
+	public String getImageBase64() {
+		return imageBase64;
+	}
+
+	public void setImageBase64(String imageBase64) {
+		this.imageBase64 = imageBase64;
 	}
 
 }
