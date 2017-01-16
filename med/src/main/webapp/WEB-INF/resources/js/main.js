@@ -42931,7 +42931,7 @@
 	                    Link,
 	                    { to: '/clinics/' + this.props.data.clinic_id },
 	                    React.createElement('img', {
-	                        src: _env_variables.PIC_PATH + this.props.data.image, className: 'photo_circular' })
+	                        src: this.props.data.image ? _env_variables.PIC_PATH + this.props.data.image : '/resources/pics/no_logo.png', className: 'photo_circular' })
 	                )
 	            ),
 	            React.createElement(
@@ -43070,6 +43070,8 @@
 
 	var _dispatchers = __webpack_require__(174);
 
+	var _env_variables = __webpack_require__(384);
+
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
 	var React = __webpack_require__(15);
@@ -43083,7 +43085,6 @@
 	    },
 
 	    render: function render() {
-	        console.log("Doctor in Doctor is ", this.props.data);
 	        return React.createElement(
 	            'div',
 	            { className: 'person' },
@@ -43095,7 +43096,7 @@
 	                    Link,
 	                    { to: '/doctors/' + this.props.data.doctor_id },
 	                    React.createElement('img', {
-	                        src: '/resources/pics/' + this.props.data.image + '.png',
+	                        src: this.props.data.image ? _env_variables.PIC_PATH + this.props.data.image : '/resources/pics/no_photo.png',
 	                        className: 'photo_circular' })
 	                ),
 	                React.createElement(

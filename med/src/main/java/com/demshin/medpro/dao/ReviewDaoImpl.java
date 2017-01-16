@@ -8,7 +8,6 @@ import javax.persistence.EntityManager;
 import javax.persistence.NoResultException;
 import javax.persistence.PersistenceContext;
 import javax.persistence.Query;
-import javax.persistence.TypedQuery;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -52,8 +51,9 @@ public class ReviewDaoImpl implements ReviewDao {
 	public List<Review> getByDoctorProfileId(Long id) {
 		logger.info("Getting List of reviews for doctorProfile_id {}", id);
 		List<Review> reviews = new LinkedList<Review>();
-		TypedQuery<Review> query = em.createQuery(
-				"select distinct r from Review r where r.doctorProfileId = :doctorProfile_id", Review.class);
+		Query query = em.createNativeQuery(
+		        "select review.* from review join appointment on review_id = doctorreviewid where appointment.doctorprofile_id=:doctorProfile_id",
+		        Review.class);
 		query.setParameter("doctorProfile_id", id);
 		try {
 			reviews = query.getResultList();

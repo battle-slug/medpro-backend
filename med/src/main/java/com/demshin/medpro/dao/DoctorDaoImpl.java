@@ -272,7 +272,12 @@ public class DoctorDaoImpl extends GenericDaoImpl<Doctor> implements DoctorDao {
 			queryString.append(SqlQueries.DOCTORS_BY_CLINIC_SEARCH_SPECIALITY_CONDITION_3);
 		}
 
+		queryString.append(" where clinic_id=:" + Constants.PARAM_CLINIC_ID);
+
 		Query query = em.createNativeQuery(queryString.toString());
+		
+		query.setParameter(Constants.PARAM_CLINIC_ID, clinicId);
+		
 		if (speciality_id != null) {
 			query.setParameter(Constants.PARAM_SPECIALITY_ID, speciality_id);
 		}

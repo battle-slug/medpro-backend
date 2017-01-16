@@ -229,6 +229,7 @@ public class UserServiceImpl implements UserService {
 			}
 			user.setClinic(clinic);
 			State state = stateService.getByType(StateType.ACTIVE.getName());
+
 			user.setState(state);
 			user.setUsername(email);
 			UserProfile userProfile = userProfileService.getByType(UserProfileType.CLINIC.name());
@@ -237,10 +238,9 @@ public class UserServiceImpl implements UserService {
 			user.setUserProfiles(userProfiles);
 		}
 		user.setPassword(encodedPassword);
-		update(user);
 		emailService.sendPasswordMail(user.getUsername(), password, email, "password-reset",
 		        locale);
-
+		update(user);
 	}
 
 }
