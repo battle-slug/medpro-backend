@@ -386,7 +386,7 @@ public class RestController {
 			try {
 				logger.info("Creation of new clinic requested {} with login {}",
 				        clinicReg.getClinic().getCommercial_name(), clinicReg.getUser().getEmail());
-				userService.create(clinicReg);
+				clinicService.createClinicUser(clinicReg, null, false);
 			} catch (IllegalDataException e) {
 				logger.warn("Wrong data received: {}", e.getCauses().toArray());
 				return new ResponseEntity<>(e.getCauses(), HttpStatus.UNPROCESSABLE_ENTITY);

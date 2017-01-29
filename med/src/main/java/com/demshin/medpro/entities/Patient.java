@@ -35,6 +35,8 @@ public class Patient {
 	@Column(name = "insurancenumber")
 	private String insuranceNumber;
 	@Column(name="nif")
+	private String cardNumber;
+	@Column(name = "cardnumber")
 	private String nif;
 	@Column(name = "birthdate")
 	@JsonDeserialize(using = DateDeserializer.class)
@@ -137,6 +139,14 @@ public class Patient {
 	public String toString() {
 		return "Patient [id=" + id + ", email=" + email + ", name=" + name + ", phone=" + phone + ", address=" + address
 				+ ", insuranceNumber=" + insuranceNumber + ", nif=" + nif + ", birthDate=" + birthDate + "]";
+	}
+
+	public String getCardNumber() {
+		return cardNumber;
+	}
+
+	public void setCardNumber(String cardNumber) {
+		this.cardNumber = cardNumber;
 	}
 
 }

@@ -24,14 +24,17 @@ import com.demshin.medpro.entities.Appointment;
 import com.demshin.medpro.entities.Day;
 import com.demshin.medpro.entities.DoctorProfile;
 import com.demshin.medpro.entities.InsuranceCompany;
+import com.demshin.medpro.entities.Patient;
 import com.demshin.medpro.entities.Span;
 import com.demshin.medpro.entities.State;
 import com.demshin.medpro.exception.IllegalDataException;
 import com.demshin.medpro.mail.EmailService;
 import com.demshin.medpro.util.Constants;
+import com.demshin.medpro.util.ErrorMessages;
 import com.demshin.medpro.util.StateType;
 import com.demshin.medpro.util.Utils;
 import com.demshin.medpro.validation.ValidationService;
+import com.google.common.base.Strings;
 
 @Service
 @Transactional
@@ -55,6 +58,54 @@ public class AppointmentServiceImpl implements AppointmentService {
 	StateService stateService;
 	@Autowired
 	EmailService emailService;
+	@Autowired
+	NoHtmlSanitizer noHtmlSanitizer;
+
+	private List<String> sanitizeAllFields(Appointment appointment) {
+		List<String> errors = new ArrayList<>();
+		int errorsCounter = 0;
+		String comments = Strings.nullToEmpty(appointment.getComments());
+		if (!noHtmlSanitizer.sanitize(comments).equals(comments)) {
+			errorsCounter++;
+		}
+		Patient patient = appointment.getPatient();
+
+		String name = Strings.nullToEmpty(patient.getName());
+		if (!noHtmlSanitizer.sanitize(name).equals(name)) {
+			errorsCounter++;
+		}
+		String address = Strings.nullToEmpty(patient.getAddress());
+		if (!noHtmlSanitizer.sanitize(address).equals(address)) {
+			errorsCounter++;
+		}
+		// Replace '+' since the sanitizer escapes it and equality check fails.
+		String phone = Strings.nullToEmpty(patient.getPhone()).replace("+", "");
+		if (!noHtmlSanitizer.sanitize(phone).equals(phone)) {
+			errorsCounter++;
+		}
+		// Replace '@' since the sanitizer escapes it and equality check fails.
+		String email = Strings.nullToEmpty(patient.getEmail()).replace("@", "");
+		if (!noHtmlSanitizer.sanitize(email).equals(email)) {
+			errorsCounter++;
+		}
+		String nif = Strings.nullToEmpty(patient.getNif());
+		if (!noHtmlSanitizer.sanitize(nif).equals(nif)) {
+			errorsCounter++;
+		}
+		String insuranceNumber = Strings.nullToEmpty(patient.getInsuranceNumber());
+		if (!noHtmlSanitizer.sanitize(insuranceNumber).equals(insuranceNumber)) {
+			errorsCounter++;
+		}
+		String cardNumber = Strings.nullToEmpty(patient.getCardNumber());
+		if (!noHtmlSanitizer.sanitize(cardNumber).equals(cardNumber)) {
+			errorsCounter++;
+		}
+
+		if (errorsCounter > 0) {
+			errors.add(ErrorMessages.HTML_SANITIZING_ERROR);
+		}
+		return errors;
+	}
 
 	private boolean isDateTimeInScheduleAndFree(Long doctorProfileId, Date startDate, Date endDate,
 	        Long currentAppointmentId) {
@@ -97,15 +148,24 @@ public class AppointmentServiceImpl implements AppointmentService {
 		List<String> errors = new ArrayList<>();
 		errors.addAll(validationService.validateNotEmptyField(appointment.getStartTime(),
 		        "Appointment time"));
-		errors.addAll(validationService
-		        .validateNotEmptyField(appointment.getPatient().getBirthDate(), "Birth Date"));
-		errors.addAll(validationService.validateNotEmptyField(appointment.getPatient().getAddress(),
-		        "Address"));
 		errors.addAll(validationService.validateNotEmptyField(
 		        appointment.getPatient().getInsuranceNumber(), "Insurance number"));
 		errors.addAll(validationService.validateEmail(appointment.getPatient().getEmail()));
 		errors.addAll(validationService.validatePhone(appointment.getPatient().getPhone()));
 		logger.info("Returning errors list size {} after validating Appointment}", errors.size());
+		return errors;
+	}
+
+	private List<String> validateAdditionalAppointmentFields(Appointment appointment) {
+		logger.info("Validating additional Appointment fields.");
+		List<String> errors = new ArrayList<>();
+
+		errors.addAll(validationService
+		        .validateNotEmptyField(appointment.getPatient().getBirthDate(), "Birth Date"));
+		errors.addAll(validationService.validateNotEmptyField(appointment.getPatient().getAddress(),
+		        "Address"));
+		logger.info("Returning errors list size {} after validating additional Appointment fields.",
+		        errors.size());
 		return errors;
 	}
 
@@ -138,9 +198,8 @@ public class AppointmentServiceImpl implements AppointmentService {
 			insuranceCompany = insuranceCompanyService.get(appointment.getInsuranceCompanyId());
 		}
 
-		if (insuranceCompany == null) {
-			errors.add(String.format("Insurance company not found with id: %s",
-			        appointment.getInsuranceCompanyId()));
+		if (insuranceCompany != null) {
+			appointment.setInsuranceCompany(insuranceCompany);
 		}
 		if (doctorProfileId != null && !isDateTimeInScheduleAndFree(doctorProfileId,
 		        appointment.getStartTime(),
@@ -148,15 +207,18 @@ public class AppointmentServiceImpl implements AppointmentService {
 			errors.add("Chosen time is busy");
 		}
 		errors.addAll(validateAppointmentFields(appointment));
+		errors.addAll(sanitizeAllFields(appointment));
 		if (!errors.isEmpty()) {
 			logger.info("Found {} errors while validating appointmet {}", errors.size(), errors);
 			IllegalDataException e = new IllegalDataException();
-			e.addCauses(errors);
+			e.setCauses(errors);
 			throw e;
 		}
 		State state = stateService.getByType(StateType.CREATED.getName());
 		appointment.setState(state);
-		appointment.setInsuranceCompany(insuranceCompany);
+		if (appointment.getFirstConsultation() == null) {
+			appointment.setFirstConsultation(true);
+		}
 		appointment = dao.save(appointment);
 		logger.info("Created new appointmet, new id: {}", appointment.getId());
 		return appointment;
