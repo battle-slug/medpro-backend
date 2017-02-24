@@ -548,7 +548,7 @@ public class ClinicAdminRestController {
 				} catch (IllegalDataException e) {
 					return new ResponseEntity<>(e.getCauses(), HttpStatus.UNPROCESSABLE_ENTITY);
 				}
-				return new ResponseEntity<>(HttpStatus.OK);
+				return new ResponseEntity<>("Reported.", HttpStatus.OK);
 			}
 		} else {
 			logger.warn("Principal is anonimous, not autorized");
