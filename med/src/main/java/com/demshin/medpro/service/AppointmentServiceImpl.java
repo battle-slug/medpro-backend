@@ -379,4 +379,10 @@ public class AppointmentServiceImpl implements AppointmentService {
 		}
 	}
 
+	@Override
+	public long getClinicIdForAppointment(Long id) throws IllegalDataException {
+
+		return dao.getClinicIdForAppointment(id);
+	}
+
 }

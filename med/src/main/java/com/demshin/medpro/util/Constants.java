@@ -36,11 +36,13 @@ public class Constants {
 	public static final int SIMILARS_NUMBER = 2;
 	public static final int SIMILARS_SCHEDULES_NUMBER = 4;
 	public static final int SIMILARS_SCHEDULES_PERIOD = 30;
+	public static final int LIMIT_REVIEWS_DOCTOR_OR_CLINIC_PAGE = 10;
 	public static final String GOOGLE = "https://www.google.com/maps/embed/v1/place?key=AIzaSyDZfQSO6WYiBPXi2ouQ6cmzu7JY8P95hQM&q=";
 	public static final String ENCODING = "UTF-16";
 	public static final String SHA256 = "SHA-256";
 	public static final int FIRST_PAGE = 1;
 	public static final String PARAM_SPECIALITY_ID = "speciality_id";
+	public static final String PARAM_APPOINTMENT_ID = "appointmentId";
 	public static final String PARAM_CLINIC_ID = "clinic_id";
 	public static final String PARAM_STATE = "state";
 	public static final String PARAM_HOME = "home";

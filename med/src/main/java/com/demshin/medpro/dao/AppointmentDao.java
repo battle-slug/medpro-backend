@@ -20,4 +20,6 @@ public interface AppointmentDao {
 	public List<AppointmentShort> getByFilter(Map params);
 
 	public int getCountByFilter(Map params);
+
+	public long getClinicIdForAppointment(Long id);
 }

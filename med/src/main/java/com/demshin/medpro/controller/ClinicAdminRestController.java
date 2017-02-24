@@ -43,6 +43,7 @@ import com.demshin.medpro.service.ClinicService;
 import com.demshin.medpro.service.DoctorProfileService;
 import com.demshin.medpro.service.DoctorService;
 import com.demshin.medpro.service.PatientService;
+import com.demshin.medpro.service.ReviewService;
 import com.demshin.medpro.service.ScheduleService;
 import com.demshin.medpro.service.SpecialityService;
 import com.demshin.medpro.util.Constants;
@@ -80,6 +81,9 @@ public class ClinicAdminRestController {
 
 	@Autowired
 	PatientService patientService;
+
+	@Autowired
+	ReviewService reviewService;
 
 	/*
 	 * returns ordered list of clinic doctors filtered with parameters
@@ -159,11 +163,48 @@ public class ClinicAdminRestController {
 			return new ResponseEntity<>(HttpStatus.FORBIDDEN);
 		}
 	}
+	
+	/**
+	 * Returns list of reviews for current clinic using specified parameters.
+	 */
+	
+	@ResponseBody
+	@RequestMapping(value = "/api/clinic_administration/reviews", method = RequestMethod.GET, produces = {
+	        "application/json" })
+	public ResponseEntity getMyReviews(HttpServletRequest request,
+	        HttpServletResponse response,
+	        @RequestParam(value = "doctorprofileId", defaultValue = "-1") String doctorprofileId,
+	        @RequestParam(value = "specialityId", defaultValue = "-1") String specialityId,
+	        @RequestParam(value = "page", defaultValue = "1") int page,
+	        @RequestParam(value = "orderBy", defaultValue = "date") String orderBy,
+	        @RequestParam(value = "beginning", defaultValue = "all") String beginning,
+	        @RequestParam(value = "end", defaultValue = "all") String end) {
+		Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+		if (principal instanceof UserDetails) {
+			String username = ((UserDetails) principal).getUsername();
+			logger.info("List of reviews requested by clinic admin panel with logged in user "
+			    + "{}", username);
+			Map<String, Object> reviews = reviewService.getByFilter(
+			        ((User) principal).getClinic_id(), Long.parseLong(doctorprofileId),
+			        Long.parseLong(specialityId), orderBy, page, beginning, end);
+			Map<String, Object> queryParams = new HashMap<>();
+			queryParams.put("doctorprofileId", doctorprofileId);
+			queryParams.put("specialityId", specialityId);
+			queryParams.put("orderBy", orderBy);
+			queryParams.put("beginning", beginning);
+			queryParams.put("end", end);
+			reviews.put("queryParams", queryParams);
+			logger.info("Returning reviews list requested by logged in user {}", username);
+			return new ResponseEntity<>(reviews, HttpStatus.OK);
+		} else {
+			logger.info("Principal is anonimous, not autorized");
+			return new ResponseEntity<>(HttpStatus.FORBIDDEN);
+		}
+	}
 
 	/*
 	 * returns list of doctor specialities to show in the doctor edit form
 	 */
-
 	@ResponseBody
 	@RequestMapping(value = "/api/getDoctorSpecialitiesList", method = RequestMethod.GET, produces = {
 	        "application/json" })
@@ -470,6 +511,52 @@ public class ClinicAdminRestController {
 	}
 
 	@ResponseBody
+	@RequestMapping(value = "/api/clinic_administration/reportReview", method = RequestMethod.POST, produces = {
+	        "application/json" })
+	public ResponseEntity reportReview(HttpServletRequest request,
+	        HttpServletResponse response,
+	        @RequestParam(value = "id", defaultValue = "-1") String appointmentId) {
+		Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+		if (principal instanceof UserDetails) {
+			String username = ((UserDetails) principal).getUsername();
+			logger.info(
+			        "Review for appointment with id {} report to moderator requested by logged in user {}",
+			        appointmentId, username);
+			if (appointmentId.equals(-1)) {
+				logger.info(
+				        "Review for appointment with id {} report to moderator requested by logged in user {} "
+				            + "is wrong, returning",
+				        appointmentId, username);
+				return new ResponseEntity<>("This appointment doesn't exist",
+				        HttpStatus.UNPROCESSABLE_ENTITY);
+			} else {
+				long clinicId = ((User) principal).getClinic_id();
+				Long appointmentIdParsed = Long.parseLong(appointmentId);
+				try {
+					long appointmentClinicId = appointmentService
+					        .getClinicIdForAppointment(appointmentIdParsed);
+					if (clinicId != appointmentClinicId) {
+						logger.info(
+						        "Appointment with id {} cannot be changed by the clinic id {} and user {} "
+						            + "because it's the appontment of another clinic",
+						        appointmentId, clinicId, username);
+						return new ResponseEntity<>("Wrong id", HttpStatus.UNPROCESSABLE_ENTITY);
+					}
+					reviewService.report(appointmentIdParsed);
+				} catch (NumberFormatException e) {
+					return new ResponseEntity<>("Wrong id", HttpStatus.UNPROCESSABLE_ENTITY);
+				} catch (IllegalDataException e) {
+					return new ResponseEntity<>(e.getCauses(), HttpStatus.UNPROCESSABLE_ENTITY);
+				}
+				return new ResponseEntity<>(HttpStatus.OK);
+			}
+		} else {
+			logger.warn("Principal is anonimous, not autorized");
+			return new ResponseEntity<>(HttpStatus.FORBIDDEN);
+		}
+	}
+
+	@ResponseBody
 	@RequestMapping(value = "/api/deleteDoctor", method = RequestMethod.DELETE, produces = {
 	        "application/json" })
 	public ResponseEntity deleteDoctor(HttpServletRequest request, HttpServletResponse response,
@@ -662,7 +749,8 @@ public class ClinicAdminRestController {
 				}
 			}
 			try {
-				appointmentService.markAsVisitedAndSendReviewRequest(((User) userDetails).getClinic_id(), id);
+				appointmentService
+				        .markAsVisitedAndSendReviewRequest(((User) userDetails).getClinic_id(), id);
 			} catch (IllegalDataException e) {
 				logger.info(
 				        "Unable to mark appointment {} as visited by the patient by logged in user {}",

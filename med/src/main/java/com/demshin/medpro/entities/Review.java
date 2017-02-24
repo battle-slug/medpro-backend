@@ -25,34 +25,42 @@ public class Review {
 	@GeneratedValue(strategy = GenerationType.AUTO)
 	private Long review_id;
 
+	// This field is not supposed to be used except for the transfering to the
+	// frontend. It represent the appointment ID with which the review is
+	// associated and used for fetching joint
+	// clinic-doctor review pair.
+	@Column(name = "id", insertable = false, updatable = false)
+	private Long id;
+
+	// This field is not supposed to be used except for the transfering to the
+	// frontend. It represent the doctor's nameh with which the review is
+	// associated and used for fetching joint
+	// clinic-doctor review pair.
+	@Column(name = "doctorName")
+	private String doctorName;
+
 	@Column(name = "score")
 	private int score;
+
+	@Column(name = "reported")
+	private Boolean reported;
+
+	@Column(name = "clinic_id", insertable = false, updatable = false)
+	private Long clinicId;
+
+	@Column(name = "doctorprofile_id", insertable = false, updatable = false)
+	private Long doctorProfileId;
 
 	@Column(name = "created", columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP", insertable = false, updatable = false)
 	@Temporal(TemporalType.TIMESTAMP)
 	@JsonDeserialize(using = DateDeserializer.class)
 	private Date created;
 
-	@Column(name = "score_atent")
-	private int scoreAtent;
-
-	@Column(name = "score_price")
-	private int scorePrice;
-
-	@Column(name = "score_prof")
-	private int scoreProf;
-
 	@Column(name = "review_text")
 	private String reviewText;
 
 	@Column(name = "author_name")
 	private String authorName;
-
-	@Column(name = "author_phone")
-	private String authorPhone;
-
-	@Column(name = "author_email")
-	private String authorEmail;
 
 	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "patient_id")
@@ -71,30 +79,6 @@ public class Review {
 		this.review_id = review_id;
 	}
 
-	public int getScoreAtent() {
-		return scoreAtent;
-	}
-
-	public void setScoreAtent(int scoreAtent) {
-		this.scoreAtent = scoreAtent;
-	}
-
-	public int getScorePrice() {
-		return scorePrice;
-	}
-
-	public void setScorePrice(int scorePrice) {
-		this.scorePrice = scorePrice;
-	}
-
-	public int getScoreProf() {
-		return scoreProf;
-	}
-
-	public void setScoreProf(int scoreProf) {
-		this.scoreProf = scoreProf;
-	}
-
 	public String getReviewText() {
 		return reviewText;
 	}
@@ -109,22 +93,6 @@ public class Review {
 
 	public void setAuthorName(String authorName) {
 		this.authorName = authorName;
-	}
-
-	public String getAuthorPhone() {
-		return authorPhone;
-	}
-
-	public void setAuthorPhone(String authorPhone) {
-		this.authorPhone = authorPhone;
-	}
-
-	public String getAuthorEmail() {
-		return authorEmail;
-	}
-
-	public void setAuthorEmail(String authorEmail) {
-		this.authorEmail = authorEmail;
 	}
 
 	public Patient getPatient() {
@@ -149,6 +117,46 @@ public class Review {
 
 	public void setCreated(Date created) {
 		this.created = created;
+	}
+
+	public Long getId() {
+		return id;
+	}
+
+	public void setId(Long id) {
+		this.id = id;
+	}
+
+	public Long getClinicId() {
+		return clinicId;
+	}
+
+	public void setClinicId(Long clinicId) {
+		this.clinicId = clinicId;
+	}
+
+	public Long getDoctorProfileId() {
+		return doctorProfileId;
+	}
+
+	public void setDoctorProfileId(Long doctorProfileId) {
+		this.doctorProfileId = doctorProfileId;
+	}
+
+	public String getDoctorName() {
+		return doctorName;
+	}
+
+	public void setDoctorName(String doctorName) {
+		this.doctorName = doctorName;
+	}
+
+	public Boolean getReported() {
+		return reported;
+	}
+
+	public void setReported(Boolean reported) {
+		this.reported = reported;
 	}
 
 }

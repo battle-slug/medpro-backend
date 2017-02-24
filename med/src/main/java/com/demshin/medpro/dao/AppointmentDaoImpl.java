@@ -190,4 +190,24 @@ public class AppointmentDaoImpl implements AppointmentDao {
 		return count.intValue();
 	}
 
+	@Override
+	public long getClinicIdForAppointment(Long id) {
+		logger.info("Getting clinic id of appointment {}", id);
+
+		Query query = em.createNativeQuery(SqlQueries.CLINIC_ID_BY_APPOINTMENT);
+		if (id != null) {
+			query.setParameter(Constants.PARAM_APPOINTMENT_ID, id);
+		}
+
+		long clinicId = 0L;
+		try {
+			BigInteger result = (BigInteger) query.getSingleResult();
+			clinicId = result.longValue();
+			logger.info("Found clinic id {} for appointment {}.", clinicId, id);
+		} catch (NoResultException | NonUniqueResultException e) {
+			logger.info("Error, wrong number of rows found.");
+		}
+		return clinicId;
+	}
+
 }

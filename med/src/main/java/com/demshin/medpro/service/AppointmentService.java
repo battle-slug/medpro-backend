@@ -23,4 +23,6 @@ public interface AppointmentService {
 
 	public void markAsVisitedAndSendReviewRequest(Long currentClinicId, Long id)
 	        throws IllegalDataException;
+
+	public long getClinicIdForAppointment(Long id) throws IllegalDataException;
 }

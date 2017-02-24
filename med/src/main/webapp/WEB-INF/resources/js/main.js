@@ -32920,7 +32920,7 @@
 	            data: JSON.stringify(this.prepareForSaving(JSON.parse(JSON.stringify(this.state.scheduleFields)))),
 	            cache: false, success: function (data) {
 	                (0, _utils.hideSpinner)();
-	                (0, _utils.showMessage)('success', 'Success', ['Appointment saved successfully']);
+	                this.context.history.pushState(null, '/scheduling_successful');
 	            }.bind(this), error: function (xhr, status, err) {
 	                (0, _utils.hideSpinner)();
 	                console.log("xhr.responseJSON:", xhr.responseJSON, 'xhr.status', xhr.status, "status:", status, "err:", err);
@@ -53931,7 +53931,7 @@
 	                'X-CSRF-TOKEN': tokenValue
 	            }, type: 'POST', data: JSON.stringify(this.state.clinic), cache: false, success: function (data) {
 	                (0, _utils.hideSpinner)();
-	                (0, _utils.showMessage)('success', 'Success', ['Clinic saved successfully']);
+	                this.context.history.pushState(null, '/registration_successful');
 	            }.bind(this), error: function (xhr, status, err) {
 	                (0, _utils.hideSpinner)();
 	                console.log("xhr.responseJSON:", xhr.responseJSON, 'xhr.status', xhr.status, "status:", status, "err:", err);
@@ -54392,20 +54392,6 @@
 	                    'p',
 	                    { id: 'success-text', className: 'alert__text' },
 	                    'Please check your email for appointment confirmation. You will be redirected to main page shortly.'
-	                ),
-	                React.createElement(
-	                    'button',
-	                    { id: 'success-alert-closeButton', className: 'btn btn--center' },
-	                    React.createElement(
-	                        'span',
-	                        null,
-	                        'Fechar'
-	                    )
-	                ),
-	                React.createElement(
-	                    'a',
-	                    { id: 'success-alert-close', className: 'alert__close' },
-	                    React.createElement('i', { className: 'fa fa-close', 'aria-hidden': 'true' })
 	                )
 	            )
 	        )

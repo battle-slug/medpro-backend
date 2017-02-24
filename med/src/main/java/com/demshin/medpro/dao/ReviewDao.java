@@ -2,6 +2,7 @@ package com.demshin.medpro.dao;
 
 import java.util.List;
 
+import com.demshin.medpro.dto.ClinicDoctorReviewPair;
 import com.demshin.medpro.entities.Review;
 
 public interface ReviewDao {
@@ -11,5 +12,12 @@ public interface ReviewDao {
 
 	List<Review> getByDoctorProfileId(Long id);
 
-	List<Review> getByClinicIdI(Long id);
+	List<Review> getByClinicId(Long id);
+
+	List<Review> getByAppointmentId(Long id);
+
+	List<ClinicDoctorReviewPair> getByFilter(Long doctorProfileId, String startDate, String endDate,
+	        String orderBy, Integer pageNumber, Integer pageSize);
+
+	long countForFilter(Long doctorProfileId, String beginning, String end);
 }
