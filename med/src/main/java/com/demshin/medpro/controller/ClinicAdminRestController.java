@@ -34,6 +34,7 @@ import com.demshin.medpro.entities.Day;
 import com.demshin.medpro.entities.Doctor;
 import com.demshin.medpro.entities.DoctorName;
 import com.demshin.medpro.entities.Option;
+import com.demshin.medpro.entities.Promo;
 import com.demshin.medpro.entities.Schedule;
 import com.demshin.medpro.entities.Speciality;
 import com.demshin.medpro.entities.User;
@@ -43,6 +44,7 @@ import com.demshin.medpro.service.ClinicService;
 import com.demshin.medpro.service.DoctorProfileService;
 import com.demshin.medpro.service.DoctorService;
 import com.demshin.medpro.service.PatientService;
+import com.demshin.medpro.service.PromoService;
 import com.demshin.medpro.service.ReviewService;
 import com.demshin.medpro.service.ScheduleService;
 import com.demshin.medpro.service.SpecialityService;
@@ -84,6 +86,9 @@ public class ClinicAdminRestController {
 
 	@Autowired
 	ReviewService reviewService;
+
+	@Autowired
+	PromoService promoService;
 
 	/*
 	 * returns ordered list of clinic doctors filtered with parameters
@@ -171,7 +176,7 @@ public class ClinicAdminRestController {
 	@ResponseBody
 	@RequestMapping(value = "/api/clinic_administration/reviews", method = RequestMethod.GET, produces = {
 	        "application/json" })
-	public ResponseEntity getMyReviews(HttpServletRequest request,
+	public ResponseEntity getReviews(HttpServletRequest request,
 	        HttpServletResponse response,
 	        @RequestParam(value = "doctorprofileId", defaultValue = "-1") String doctorprofileId,
 	        @RequestParam(value = "specialityId", defaultValue = "-1") String specialityId,
@@ -200,6 +205,105 @@ public class ClinicAdminRestController {
 			logger.info("Principal is anonimous, not autorized");
 			return new ResponseEntity<>(HttpStatus.FORBIDDEN);
 		}
+	}
+
+	@ResponseBody
+	@RequestMapping(value = "/api/clinic_administration/discounts", method = RequestMethod.GET, produces = {
+	        "application/json" })
+	public ResponseEntity getDiscounts(HttpServletRequest request, HttpServletResponse response,
+	        @RequestParam(value = "specialityId", defaultValue = "-1") String specialityId,
+	        @RequestParam(value = "discountState", defaultValue = "all") String state,
+	        @RequestParam(value = "page", defaultValue = "1") int page,
+	        @RequestParam(value = "orderBy", defaultValue = "validTo") String orderBy,
+	        @RequestParam(value = "beginning", defaultValue = "all") String beginning,
+	        @RequestParam(value = "end", defaultValue = "all") String end) {
+		Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+		if (principal instanceof UserDetails) {
+			String username = ((UserDetails) principal).getUsername();
+			logger.info(
+			        "List of discounts requested by clinic admin panel with logged in user " + "{}",
+			        username);
+			Map<String, Object> reviews = promoService.getByFilter(Long.parseLong(specialityId),
+			        beginning, end, state, orderBy, page);
+			Map<String, Object> queryParams = new HashMap<>();
+			queryParams.put("specialityId", specialityId);
+			queryParams.put("orderBy", orderBy);
+			queryParams.put("beginning", beginning);
+			queryParams.put("end", end);
+			queryParams.put("state", end);
+			reviews.put("queryParams", queryParams);
+			logger.info("Returning discounts list requested by logged in user {}", username);
+			return new ResponseEntity<>(reviews, HttpStatus.OK);
+		} else {
+			logger.info("Principal is anonimous, not autorized");
+			return new ResponseEntity<>(HttpStatus.FORBIDDEN);
+		}
+	}
+
+	@ResponseBody
+	@RequestMapping(value = "/api/clinic_administration/createDiscount", method = RequestMethod.POST, consumes = {
+	        "application/json" }, produces = { "application/json" })
+	public ResponseEntity createDiscount(HttpServletRequest request, HttpServletResponse response,
+	        @RequestBody Promo promo) {
+		Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+		if (principal instanceof UserDetails) {
+			String username = ((UserDetails) principal).getUsername();
+			logger.info("Discount saving requested by logged in user {}", username);
+			Long clinic_id = ((User) principal).getClinic_id();
+			try {
+				promoService.create(promo, clinic_id);
+			} catch (IllegalDataException e) {
+				logger.info("Unable to save Discount by logged in user {}", username);
+				return new ResponseEntity<>(e.getCauses(), HttpStatus.UNPROCESSABLE_ENTITY);
+			}
+			logger.info("Successfully saved doctor by logged in user {}", username);
+			return new ResponseEntity<>(Arrays.asList("Saved successfully"), HttpStatus.OK);
+		} else {
+			logger.warn("Principal is anonimous, not autorized");
+			return new ResponseEntity<>(HttpStatus.FORBIDDEN);
+		}
+	}
+
+	@ResponseBody
+	@RequestMapping(value = "/api/clinic_administration/saveDiscount", method = RequestMethod.POST, consumes = {
+	        "application/json" }, produces = { "application/json" })
+	public ResponseEntity saveDiscount(HttpServletRequest request, HttpServletResponse response,
+	        @RequestBody Promo promo) {
+		Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+		if (principal instanceof UserDetails) {
+			String username = ((UserDetails) principal).getUsername();
+			logger.info("Discount saving requested by logged in user {}", username);
+			Long clinic_id = ((User) principal).getClinic_id();
+			try {
+				promoService.save(promo, clinic_id);
+			} catch (IllegalDataException e) {
+				logger.info("Unable to save Discount by logged in user {}", username);
+				return new ResponseEntity<>(e.getCauses(), HttpStatus.UNPROCESSABLE_ENTITY);
+			}
+			logger.info("Successfully saved doctor by logged in user {}", username);
+			return new ResponseEntity<>(Arrays.asList("Saved successfully"), HttpStatus.OK);
+		} else {
+			logger.warn("Principal is anonimous, not autorized");
+			return new ResponseEntity<>(HttpStatus.FORBIDDEN);
+		}
+	}
+
+	@ResponseBody
+	@RequestMapping(value = "/api/clinic_administration/getDiscount", method = RequestMethod.GET, produces = {
+	        "application/json" })
+	public ResponseEntity getDiscount(HttpServletRequest request, HttpServletResponse response,
+	        @RequestParam(value = "id", defaultValue = "-1") String id) {
+		Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+		if (principal instanceof UserDetails) {
+			String username = ((UserDetails) principal).getUsername();
+			logger.info("Discount {} requested by logged in user {}", id, username);
+		} else {
+			logger.warn("Discount {} requested by anonimous user.");
+		}
+		Long clinic_id = ((User) principal).getClinic_id();
+		Promo promo = promoService.get(Long.parseLong(id));
+		logger.info("Returning discount with id {}", id);
+		return new ResponseEntity<>(promo, HttpStatus.OK);
 	}
 
 	/*

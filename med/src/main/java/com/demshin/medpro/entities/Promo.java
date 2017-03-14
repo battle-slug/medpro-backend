@@ -17,27 +17,34 @@ import javax.persistence.Table;
 import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
 
+import com.demshin.medpro.util.DateDeserializer;
 import com.fasterxml.jackson.annotation.JsonIdentityInfo;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.ObjectIdGenerators;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 
 @Entity
 @Table(name = "promo")
-@JsonIdentityInfo(generator=ObjectIdGenerators.PropertyGenerator.class, property="promo_id")
+@JsonIdentityInfo(generator = ObjectIdGenerators.PropertyGenerator.class, property = "id")
 public class Promo {
 	@Id
-	@Column(name = "promo_id")
+	@Column(name = "id")
 	@GeneratedValue(strategy = GenerationType.AUTO)
-	private Long promo_id;
+	private Long id;
 	
 	@Column(name = "clinic_id", insertable=false, updatable=false)
 	private Long clinic_id;
 
+	@Column(name = "created", columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP", insertable = false, updatable = false)
+	@Temporal(TemporalType.TIMESTAMP)
+	@JsonDeserialize(using = DateDeserializer.class)
+	private Date created;
+
 	@Column(name = "image")
 	private String image;
 
-	@Column(name = "name")
-	private String name;
+	@Column(name = "title")
+	private String title;
 
 	@Column(name = "text")
 	private String text;
@@ -50,12 +57,21 @@ public class Promo {
 	@Temporal(TemporalType.DATE)
 	private Date validTo;
 
-	@Column(name = "shown", columnDefinition = "boolean default true")
-	private boolean shown;
+	@JsonIgnore
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "state_id")
+	private State state = new State();
 
-	@ManyToMany(fetch = FetchType.EAGER)
-	@JoinTable(name = "promo_speciality", joinColumns = @JoinColumn(name = "promo_id") , inverseJoinColumns = @JoinColumn(name = "speciality_id") )
+	// Used only for DTO, not for storing anything.
+	@Column(name = "stateName", insertable = false, updatable = false)
+	private State stateName;
+
+	@ManyToMany(fetch = FetchType.LAZY)
+	@JoinTable(name = "promo_speciality", joinColumns = @JoinColumn(name = "promo_id"), inverseJoinColumns = @JoinColumn(name = "speciality_id"))
 	private Set<Speciality> specialities;
+
+	@Column(name = "specialitiesInString")
+	private String specialitiesInString;
 
 	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "clinic_id")
@@ -107,22 +123,6 @@ public class Promo {
 		this.validTo = validTo;
 	}
 
-	public boolean isShown() {
-		return shown;
-	}
-
-	public void setShown(boolean shown) {
-		this.shown = shown;
-	}
-
-	public String getName() {
-		return name;
-	}
-
-	public void setName(String name) {
-		this.name = name;
-	}
-
 	public Set<Speciality> getSpecialities() {
 		return specialities;
 	}
@@ -131,20 +131,60 @@ public class Promo {
 		this.specialities = specialities;
 	}
 
-	public Long getPromo_id() {
-		return promo_id;
-	}
-
-	public void setPromo_id(Long promo_id) {
-		this.promo_id = promo_id;
-	}
-
 	public Long getClinic_id() {
 		return clinic_id;
 	}
 
 	public void setClinic_id(Long clinic_id) {
 		this.clinic_id = clinic_id;
+	}
+
+	public Long getId() {
+		return id;
+	}
+
+	public void setId(Long id) {
+		this.id = id;
+	}
+
+	public Date getCreated() {
+		return created;
+	}
+
+	public void setCreated(Date created) {
+		this.created = created;
+	}
+
+	public String getTitle() {
+		return title;
+	}
+
+	public void setTitle(String title) {
+		this.title = title;
+	}
+
+	public State getState() {
+		return state;
+	}
+
+	public void setState(State state) {
+		this.state = state;
+	}
+
+	public String getSpecialitiesInString() {
+		return specialitiesInString;
+	}
+
+	public void setSpecialitiesInString(String specialitiesInString) {
+		this.specialitiesInString = specialitiesInString;
+	}
+
+	public State getStateName() {
+		return stateName;
+	}
+
+	public void setStateName(State stateName) {
+		this.stateName = stateName;
 	}
 
 }

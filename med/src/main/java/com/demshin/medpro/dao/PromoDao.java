@@ -5,13 +5,21 @@ import java.util.List;
 import com.demshin.medpro.entities.Promo;
 
 public interface PromoDao {
-	public List<Promo> getByClinicAndSpeciality(Long clinic_id, Long speciality_id);
+	List<Promo> getByClinicAndSpeciality(Long clinic_id, Long speciality_id);
 
-	public List<Promo> getBySpecialityAndRegion(Long speciality_id, Long region_id, int pageSize, int pageNumber);
+	Promo get(Long id);
 
-	public Promo create(Promo promo);
+	List<Promo> getBySpecialityAndRegion(Long speciality_id, Long region_id, int pageSize,
+	        int pageNumber);
 
-	public Promo edit(Promo promo);
+	Promo create(Promo promo);
 
-	public long countBySpecialityAndRegion(Long speciality_id, Long region_id);
+	Promo edit(Promo promo);
+
+	long countBySpecialityAndRegion(Long speciality_id, Long region_id);
+
+	List<Promo> getByFilter(Long specialityId, String beginning, String end, String state,
+	        String orderBy, Integer pageNumber, Integer pageSize);
+
+	long countByFilter(Long specialityId, String beginning, String end, String state);
 }

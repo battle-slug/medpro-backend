@@ -1,19 +1,42 @@
 package com.demshin.medpro.dao;
 
 import java.math.BigInteger;
+import java.text.DateFormat;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.List;
 
 import javax.persistence.EntityManager;
+import javax.persistence.NoResultException;
+import javax.persistence.NonUniqueResultException;
 import javax.persistence.PersistenceContext;
 import javax.persistence.Query;
+import javax.persistence.TemporalType;
 import javax.persistence.TypedQuery;
+import javax.transaction.Transactional;
 
+import org.hibernate.Hibernate;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Repository;
 
 import com.demshin.medpro.entities.Promo;
+import com.demshin.medpro.util.Constants;
+import com.demshin.medpro.util.SqlQueries;
+import com.google.common.base.Strings;
 
 @Repository
+@Transactional
 public class PromoDaoImpl implements PromoDao {
+
+	private static final Logger logger = LoggerFactory.getLogger(PromoDaoImpl.class);
+
+	private static DateFormat DATE_FORMAT_BEGINNING = new SimpleDateFormat("yyyy-MM-dd");
+	private static DateFormat DATE_FORMAT_END = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+	private static String END_OF_THE_DAY = "%s 23:59:59";
+
 	@PersistenceContext
 	protected EntityManager em;
 
@@ -47,12 +70,14 @@ public class PromoDaoImpl implements PromoDao {
 	@Override
 	public Promo create(Promo promo) {
 		em.persist(promo);
+		em.flush();
 		return promo;
 	}
 
 	@Override
 	public Promo edit(Promo promo) {
-		em.merge(promo);
+		promo = em.merge(promo);
+		em.flush();
 		return promo;
 	}
 
@@ -102,6 +127,175 @@ public class PromoDaoImpl implements PromoDao {
 		}
 		BigInteger count = (BigInteger) query.getSingleResult();
 		return count.longValue();
+	}
+
+	@Override
+	public List<Promo> getByFilter(Long specialityId, String beginning, String end, String state,
+	        String orderBy, Integer pageNumber, Integer pageSize) {
+		StringBuilder queryString = buildRequestForFilter(specialityId, beginning, end, state);
+		logger.info(
+		        "Fetching discounts for filter: specialityId {}, beginning: {}, end: {}, state: {}, page: {}, orderBy: {}",
+		        specialityId, beginning, end, state, pageNumber, orderBy);
+
+		List<Promo> promos = new ArrayList<>();
+
+		if ("validToAsc".equals(orderBy)) {
+			queryString.append(SqlQueries.CLINIC_ADMIN_DISCOUNTS_ORDER_BY_VALID_TO_CLAUSE_ASC);
+		} else if ("validToDesc".equals(orderBy)) {
+			queryString.append(SqlQueries.CLINIC_ADMIN_DISCOUNTS_ORDER_BY_VALID_TO_CLAUSE_DESC);
+		}
+
+		Query query = em.createNativeQuery(queryString.toString(), Promo.class);
+
+		if (specialityId != null && specialityId > -1) {
+			query.setParameter("specialityId", specialityId);
+		}
+
+		if (!Strings.isNullOrEmpty(beginning) && !Constants.ALL.equals(beginning)) {
+			Calendar cal = Calendar.getInstance();
+			try {
+				cal.setTime(DATE_FORMAT_BEGINNING.parse(beginning));
+			} catch (ParseException e) {
+				logger.error("Start date {} for filter cannot be parsed.", beginning);
+				e.printStackTrace();
+			}
+			query.setParameter("startDate", cal, TemporalType.DATE);
+		}
+
+		if (!Strings.isNullOrEmpty(end) && !Constants.ALL.equals(end)) {
+			Calendar cal = Calendar.getInstance();
+
+			try {
+				cal.setTime(DATE_FORMAT_END.parse(String.format(END_OF_THE_DAY, end)));
+			} catch (ParseException e) {
+				logger.error("End date {} for filter cannot be parsed.", end);
+				e.printStackTrace();
+			}
+			query.setParameter("endDate", cal, TemporalType.TIMESTAMP);
+		}
+
+		if (!Strings.isNullOrEmpty(state) && !Constants.ALL.equals(state)) {
+			query.setParameter("state", state);
+		}
+
+		if (pageSize != null && pageNumber != null) {
+			int startRow = pageSize * (pageNumber - 1);
+			query.setFirstResult(startRow);
+			query.setMaxResults(pageSize);
+		}
+
+		try {
+			promos = query.getResultList();
+
+			logger.info(
+			        "Returning {} discounts for filter: specialityId {}, beginning: {}, end: {}, state: {}, page: {}, orderBy: {}",
+			        promos.size(), specialityId, beginning, end, state, pageNumber, orderBy);
+		} catch (NoResultException e) {
+			logger.info(
+			        "No discounts for filter: specialityId {}, beginning: {}, end: {}, state: {}, page: {}, orderBy: {}",
+			        specialityId, beginning, end, state, pageNumber, orderBy);
+		}
+		return promos;
+	}
+
+	@Override
+	public long countByFilter(Long specialityId, String beginning, String end, String state) {
+		StringBuilder queryBuilder = new StringBuilder("select count(*) from (")
+		        .append(buildRequestForFilter(specialityId, beginning, end, state)).append(") lsr");
+		Query query = em.createNativeQuery(queryBuilder.toString());
+		if (specialityId != null && specialityId > -1) {
+			query.setParameter("specialityId", specialityId);
+		}
+
+		if (!Strings.isNullOrEmpty(beginning) && !Constants.ALL.equals(beginning)) {
+			Calendar cal = Calendar.getInstance();
+			try {
+				cal.setTime(DATE_FORMAT_BEGINNING.parse(beginning));
+			} catch (ParseException e) {
+				logger.error("Start date {} for filter cannot be parsed.", beginning);
+				e.printStackTrace();
+			}
+			query.setParameter("startDate", cal, TemporalType.DATE);
+		}
+
+		if (!Strings.isNullOrEmpty(end) && !Constants.ALL.equals(end)) {
+			Calendar cal = Calendar.getInstance();
+			try {
+				cal.setTime(DATE_FORMAT_END.parse(String.format(END_OF_THE_DAY, end)));
+			} catch (ParseException e) {
+				logger.error("End date {} for filter cannot be parsed.", end);
+				e.printStackTrace();
+			}
+			query.setParameter("endDate", cal, TemporalType.TIMESTAMP);
+		}
+
+		if (!Strings.isNullOrEmpty(state) && !Constants.ALL.equals(state)) {
+			query.setParameter("state", state);
+		}
+
+		BigInteger count = BigInteger.valueOf(0L);
+		try {
+			count = (BigInteger) query.getSingleResult();
+			logger.info("Counted {} reviews for filter.", count);
+		} catch (NoResultException | NonUniqueResultException e) {
+			logger.info("Error, wrong number of rows found.");
+		}
+		return count.intValue();
+	}
+
+	private StringBuilder buildRequestForFilter(Long specialityId, String beginning, String end,
+	        String state) {
+
+		StringBuilder discountQueryBuilder = new StringBuilder(
+		        SqlQueries.CLINIC_ADMIN_DISCOUNTS);
+
+		boolean whereSet = false;
+
+		if (specialityId != null && specialityId > -1) {
+			discountQueryBuilder.append(" where ")
+			        .append(SqlQueries.CLINIC_ADMIN_DISCOUNTS_SPECIALITY_CLAUSE);
+			whereSet = true;
+		}
+
+		if (!Strings.isNullOrEmpty(state) && !Constants.ALL.equals(state)) {
+			if (whereSet) {
+				discountQueryBuilder.append(" and ");
+			} else {
+				discountQueryBuilder.append(" where ");
+				whereSet = true;
+			}
+			discountQueryBuilder.append(SqlQueries.CLINIC_ADMIN_DISCOUNTS_STATE_CONDITION);
+		}
+
+		if (!Strings.isNullOrEmpty(beginning) && !Constants.ALL.equals(beginning)) {
+			if (whereSet) {
+				discountQueryBuilder.append(" and ");
+			} else {
+				discountQueryBuilder.append(" where ");
+				whereSet = true;
+			}
+			discountQueryBuilder
+			        .append(SqlQueries.CLINIC_ADMIN_DISCOUNTS_START_VALID_TO_DATE_CLAUSE);
+		}
+
+		if (!Strings.isNullOrEmpty(end) && !Constants.ALL.equals(end)) {
+			if (whereSet) {
+				discountQueryBuilder.append(" and ");
+
+			} else {
+				discountQueryBuilder.append(" where ");
+				whereSet = true;
+			}
+			discountQueryBuilder.append(SqlQueries.CLINIC_ADMIN_DISCOUNTS_END_VALID_TO_DATE_CLAUSE);
+		}
+		return discountQueryBuilder;
+	}
+
+	@Override
+	public Promo get(Long id) {
+		Promo promo = em.find(Promo.class, id);
+		Hibernate.initialize(promo.getSpecialities());
+		return promo;
 	}
 
 }
