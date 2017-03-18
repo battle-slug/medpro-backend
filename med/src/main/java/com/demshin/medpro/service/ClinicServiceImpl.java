@@ -293,7 +293,8 @@ public class ClinicServiceImpl implements ClinicService {
 		// If a non-admin user tries to alter a clinic which is not the one they
 		// are associated with, throw an exception.
 		if (!isAdmin && userDetails != null
-		    && ((User) userDetails).getClinic().getClinic_id() != clinicChanged.getClinic_id()) {
+		    && !((User) userDetails).getClinic().getClinic_id()
+		            .equals(clinicChanged.getClinic_id())) {
 			errors.add("User is not authorized");
 			logger.info("Saving existing clinic with id {} not authorized for user {}",
 			        clinicChanged.getClinic_id(), userDetails.getUsername());

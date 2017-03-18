@@ -18,8 +18,10 @@ public interface PromoDao {
 
 	long countBySpecialityAndRegion(Long speciality_id, Long region_id);
 
-	List<Promo> getByFilter(Long specialityId, String beginning, String end, String state,
+	List<Promo> getByFilter(Long clinicId, Long specialityId, String beginning, String end,
+	        String state,
 	        String orderBy, Integer pageNumber, Integer pageSize);
 
-	long countByFilter(Long specialityId, String beginning, String end, String state);
+	long countByFilter(Long clinicId, Long specialityId, String beginning, String end,
+	        String state);
 }

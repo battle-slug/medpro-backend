@@ -41,12 +41,14 @@ public class PromoDaoImpl implements PromoDao {
 	protected EntityManager em;
 
 	@Override
-	public List<Promo> getBySpecialityAndRegion(Long speciality_id, Long region_id, int pageSize, int pageNumber) {
+	public List<Promo> getBySpecialityAndRegion(Long speciality_id, Long region_id, int pageSize,
+	        int pageNumber) {
 
 		final StringBuilder queryString = new StringBuilder(
-				"select distinct p from Promo p join p.specialities ps join p.clinic pc join pc.regions pcr left outer join fetch p.specialities");
+		        "select distinct p from Promo p join p.specialities ps join p.clinic pc join pc.regions pcr left outer join fetch p.specialities");
 		if (region_id != null && speciality_id != null) {
-			queryString.append(" where pcr.region_id=:region_id and ps.speciality_id=:speciality_id");
+			queryString
+			        .append(" where pcr.region_id=:region_id and ps.speciality_id=:speciality_id");
 		} else if (region_id != null && speciality_id == null) {
 			queryString.append(" where pcr.region_id=:region_id");
 		} else if (region_id == null && speciality_id != null) {
@@ -84,9 +86,10 @@ public class PromoDaoImpl implements PromoDao {
 	@Override
 	public List<Promo> getByClinicAndSpeciality(Long clinic_id, Long speciality_id) {
 		final StringBuilder queryString = new StringBuilder(
-				"select distinct p from Promo p join p.specialities ps join p.clinic pc left outer join fetch p.specialities");
+		        "select distinct p from Promo p join p.specialities ps join p.clinic pc left outer join fetch p.specialities");
 		if (clinic_id != null && speciality_id != null) {
-			queryString.append(" where pc.clinic_id=:clinic_id and ps.speciality_id=:speciality_id");
+			queryString
+			        .append(" where pc.clinic_id=:clinic_id and ps.speciality_id=:speciality_id");
 		} else if (clinic_id != null && speciality_id == null) {
 			queryString.append(" where pc.clinic_id=:clinic_id");
 		} else if (clinic_id == null && speciality_id != null) {
@@ -107,7 +110,7 @@ public class PromoDaoImpl implements PromoDao {
 	@Override
 	public long countBySpecialityAndRegion(Long speciality_id, Long region_id) {
 		final StringBuilder queryString = new StringBuilder(
-				"select count(*) from (select distinct promo.promo_id from promo join promo_speciality on promo.promo_id=promo_speciality.promo_id join clinic on promo.clinic_id=clinic.clinic_id join clinic_region on clinic.clinic_id=clinic_region.clinic_id");
+		        "select count(*) from (select distinct promo.promo_id from promo join promo_speciality on promo.promo_id=promo_speciality.promo_id join clinic on promo.clinic_id=clinic.clinic_id join clinic_region on clinic.clinic_id=clinic_region.clinic_id");
 		if (region_id != null && speciality_id != null) {
 			queryString.append("  where speciality_id=:speciality_id and region_id=:region_id");
 		} else if (region_id != null && speciality_id == null) {
@@ -130,9 +133,11 @@ public class PromoDaoImpl implements PromoDao {
 	}
 
 	@Override
-	public List<Promo> getByFilter(Long specialityId, String beginning, String end, String state,
+	public List<Promo> getByFilter(Long clinicId, Long specialityId, String beginning, String end,
+	        String state,
 	        String orderBy, Integer pageNumber, Integer pageSize) {
-		StringBuilder queryString = buildRequestForFilter(specialityId, beginning, end, state);
+		StringBuilder queryString = buildRequestForFilter(clinicId, specialityId, beginning, end,
+		        state);
 		logger.info(
 		        "Fetching discounts for filter: specialityId {}, beginning: {}, end: {}, state: {}, page: {}, orderBy: {}",
 		        specialityId, beginning, end, state, pageNumber, orderBy);
@@ -146,6 +151,10 @@ public class PromoDaoImpl implements PromoDao {
 		}
 
 		Query query = em.createNativeQuery(queryString.toString(), Promo.class);
+
+		if (clinicId != null && clinicId > -1) {
+			query.setParameter("clinicId", clinicId);
+		}
 
 		if (specialityId != null && specialityId > -1) {
 			query.setParameter("specialityId", specialityId);
@@ -199,10 +208,17 @@ public class PromoDaoImpl implements PromoDao {
 	}
 
 	@Override
-	public long countByFilter(Long specialityId, String beginning, String end, String state) {
+	public long countByFilter(Long clinicId, Long specialityId, String beginning, String end,
+	        String state) {
 		StringBuilder queryBuilder = new StringBuilder("select count(*) from (")
-		        .append(buildRequestForFilter(specialityId, beginning, end, state)).append(") lsr");
+		        .append(buildRequestForFilter(clinicId, specialityId, beginning, end, state))
+		        .append(") lsr");
 		Query query = em.createNativeQuery(queryBuilder.toString());
+		
+		if (clinicId != null && clinicId > -1) {
+			query.setParameter("clinicId", clinicId);
+		}
+		
 		if (specialityId != null && specialityId > -1) {
 			query.setParameter("specialityId", specialityId);
 		}
@@ -243,18 +259,18 @@ public class PromoDaoImpl implements PromoDao {
 		return count.intValue();
 	}
 
-	private StringBuilder buildRequestForFilter(Long specialityId, String beginning, String end,
+	private StringBuilder buildRequestForFilter(Long clinicId, Long specialityId, String beginning,
+	        String end,
 	        String state) {
 
-		StringBuilder discountQueryBuilder = new StringBuilder(
-		        SqlQueries.CLINIC_ADMIN_DISCOUNTS);
+		StringBuilder discountQueryBuilder = new StringBuilder(SqlQueries.CLINIC_ADMIN_DISCOUNTS);
 
 		boolean whereSet = false;
 
-		if (specialityId != null && specialityId > -1) {
-			discountQueryBuilder.append(" where ")
-			        .append(SqlQueries.CLINIC_ADMIN_DISCOUNTS_SPECIALITY_CLAUSE);
+		if (clinicId != null && clinicId > -1) {
+			discountQueryBuilder.append(" where ");
 			whereSet = true;
+			discountQueryBuilder.append(SqlQueries.CLINIC_ADMIN_DISCOUNTS_CLINIC_ID_CONDITION);
 		}
 
 		if (!Strings.isNullOrEmpty(state) && !Constants.ALL.equals(state)) {
@@ -265,6 +281,23 @@ public class PromoDaoImpl implements PromoDao {
 				whereSet = true;
 			}
 			discountQueryBuilder.append(SqlQueries.CLINIC_ADMIN_DISCOUNTS_STATE_CONDITION);
+		} else {
+			if (whereSet) {
+				discountQueryBuilder.append(" and ");
+			} else {
+				discountQueryBuilder.append(" where ");
+				whereSet = true;
+			}
+			discountQueryBuilder.append(SqlQueries.CLINIC_ADMIN_DISCOUNTS_NO_STATE_CONDITION);
+		}
+		if (specialityId != null && specialityId > -1) {
+			if (whereSet) {
+				discountQueryBuilder.append(" and ");
+			} else {
+				discountQueryBuilder.append(" where ");
+				whereSet = true;
+			}
+			discountQueryBuilder.append(SqlQueries.CLINIC_ADMIN_DISCOUNTS_SPECIALITY_CLAUSE);
 		}
 
 		if (!Strings.isNullOrEmpty(beginning) && !Constants.ALL.equals(beginning)) {

@@ -130,7 +130,7 @@ public class Clinic implements Serializable {
 	@JoinColumn(name = "clinic_id")
 	private Set<Review> reviews;
 
-	@OneToMany(fetch = FetchType.LAZY, mappedBy = "clinic")
+	@OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
 	private Set<Promo> promos;
 
 	@JoinTable(name = "doctor_clinic", joinColumns = @JoinColumn(name = "clinic_id") , inverseJoinColumns = @JoinColumn(name = "doctor_id") )

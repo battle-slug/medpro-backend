@@ -223,7 +223,8 @@ public class ClinicAdminRestController {
 			logger.info(
 			        "List of discounts requested by clinic admin panel with logged in user " + "{}",
 			        username);
-			Map<String, Object> reviews = promoService.getByFilter(Long.parseLong(specialityId),
+			Map<String, Object> reviews = promoService.getByFilter(
+			        ((User) principal).getClinic_id(), Long.parseLong(specialityId),
 			        beginning, end, state, orderBy, page);
 			Map<String, Object> queryParams = new HashMap<>();
 			queryParams.put("specialityId", specialityId);
@@ -250,14 +251,15 @@ public class ClinicAdminRestController {
 			String username = ((UserDetails) principal).getUsername();
 			logger.info("Discount saving requested by logged in user {}", username);
 			Long clinic_id = ((User) principal).getClinic_id();
+			Promo createdPromo = null;
 			try {
-				promoService.create(promo, clinic_id);
+				createdPromo = promoService.create(promo, clinic_id);
 			} catch (IllegalDataException e) {
 				logger.info("Unable to save Discount by logged in user {}", username);
 				return new ResponseEntity<>(e.getCauses(), HttpStatus.UNPROCESSABLE_ENTITY);
 			}
-			logger.info("Successfully saved doctor by logged in user {}", username);
-			return new ResponseEntity<>(Arrays.asList("Saved successfully"), HttpStatus.OK);
+			logger.info("Successfully created new discount by logged in user {}", username);
+			return new ResponseEntity<>(createdPromo, HttpStatus.OK);
 		} else {
 			logger.warn("Principal is anonimous, not autorized");
 			return new ResponseEntity<>(HttpStatus.FORBIDDEN);
@@ -274,14 +276,48 @@ public class ClinicAdminRestController {
 			String username = ((UserDetails) principal).getUsername();
 			logger.info("Discount saving requested by logged in user {}", username);
 			Long clinic_id = ((User) principal).getClinic_id();
+			Promo savedPromo = null;
 			try {
-				promoService.save(promo, clinic_id);
+				savedPromo = promoService.save(promo, clinic_id);
 			} catch (IllegalDataException e) {
 				logger.info("Unable to save Discount by logged in user {}", username);
 				return new ResponseEntity<>(e.getCauses(), HttpStatus.UNPROCESSABLE_ENTITY);
 			}
-			logger.info("Successfully saved doctor by logged in user {}", username);
-			return new ResponseEntity<>(Arrays.asList("Saved successfully"), HttpStatus.OK);
+			logger.info("Successfully saved discount by logged in user {}", username);
+			return new ResponseEntity<>(savedPromo, HttpStatus.OK);
+		} else {
+			logger.warn("Principal is anonimous, not autorized");
+			return new ResponseEntity<>(HttpStatus.FORBIDDEN);
+		}
+	}
+
+	@ResponseBody
+	@RequestMapping(value = "/api/clinic_administration/deleteDiscount", method = RequestMethod.DELETE, produces = {
+	        "application/json" })
+	public ResponseEntity deleteDiscount(HttpServletRequest request, HttpServletResponse response,
+	        @RequestParam(value = "id", defaultValue = "-1") String promoId) {
+		Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+		if (principal instanceof UserDetails) {
+			String username = ((UserDetails) principal).getUsername();
+			logger.info("Promo with id {} deleting requested by logged in user {}", promoId,
+			        username);
+			if (promoId.equals(-1)) {
+				logger.info("Promo id {} requested by logged in user {} is wrong, returning",
+				        promoId, username);
+				return new ResponseEntity<>("This profile doesn't exist",
+				        HttpStatus.UNPROCESSABLE_ENTITY);
+			} else {
+				Long clinic_id = ((User) principal).getClinic_id();
+
+				try {
+					Long promoIdParsed = Long.parseLong(promoId);
+					promoService.delete(promoIdParsed, clinic_id);
+				} catch (IllegalDataException e) {
+					logger.info("Unable to delete Discount by logged in user {}", username);
+					return new ResponseEntity<>(e.getCauses(), HttpStatus.UNPROCESSABLE_ENTITY);
+				}
+				return new ResponseEntity<>(Arrays.asList("Deleted successfully"), HttpStatus.OK);
+			}
 		} else {
 			logger.warn("Principal is anonimous, not autorized");
 			return new ResponseEntity<>(HttpStatus.FORBIDDEN);
@@ -812,8 +848,8 @@ public class ClinicAdminRestController {
 					break;
 				}
 			}
-			if (isClinic && ((User) userDetails).getClinic_id() == clinicUserDTO.getClinic()
-			        .getClinic_id()) {
+			if (isClinic && ((User) userDetails).getClinic_id()
+			        .equals(clinicUserDTO.getClinic().getClinic_id())) {
 				try {
 					clinicService.saveClinicUser(clinicUserDTO, userDetails, false);
 				} catch (IllegalDataException e) {

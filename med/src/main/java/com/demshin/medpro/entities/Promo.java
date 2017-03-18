@@ -17,11 +17,11 @@ import javax.persistence.Table;
 import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
 
-import com.demshin.medpro.util.DateDeserializer;
+import com.demshin.medpro.util.DateSerializer;
 import com.fasterxml.jackson.annotation.JsonIdentityInfo;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.ObjectIdGenerators;
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 
 @Entity
 @Table(name = "promo")
@@ -37,7 +37,6 @@ public class Promo {
 
 	@Column(name = "created", columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP", insertable = false, updatable = false)
 	@Temporal(TemporalType.TIMESTAMP)
-	@JsonDeserialize(using = DateDeserializer.class)
 	private Date created;
 
 	@Column(name = "image")
@@ -49,10 +48,12 @@ public class Promo {
 	@Column(name = "text")
 	private String text;
 
+	@JsonSerialize(using = DateSerializer.class)
 	@Column(name = "validfrom")
 	@Temporal(TemporalType.DATE)
 	private Date validFrom;
 
+	@JsonSerialize(using = DateSerializer.class)
 	@Column(name = "validTo")
 	@Temporal(TemporalType.DATE)
 	private Date validTo;
@@ -77,6 +78,9 @@ public class Promo {
 	@JoinColumn(name = "clinic_id")
 	@JsonIgnore
 	private Clinic clinic;
+
+	// Only used to pass image base 64 encoded string from front end.
+	private String imageBase64;
 
 	public Promo() {
 		super();
@@ -185,6 +189,14 @@ public class Promo {
 
 	public void setStateName(State stateName) {
 		this.stateName = stateName;
+	}
+
+	public String getImageBase64() {
+		return imageBase64;
+	}
+
+	public void setImageBase64(String imageBase64) {
+		this.imageBase64 = imageBase64;
 	}
 
 }

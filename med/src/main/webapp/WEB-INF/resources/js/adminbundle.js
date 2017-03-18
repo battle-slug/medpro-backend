@@ -60,13 +60,17 @@
 
 	var _AppointmentsPage2 = _interopRequireDefault(_AppointmentsPage);
 
-	var _DiscountsPage = __webpack_require__(412);
+	var _ReviewsPage = __webpack_require__(412);
+
+	var _ReviewsPage2 = _interopRequireDefault(_ReviewsPage);
+
+	var _Dispatchers = __webpack_require__(417);
+
+	var _DiscountsPage = __webpack_require__(418);
 
 	var _DiscountsPage2 = _interopRequireDefault(_DiscountsPage);
 
-	var _Dispatchers = __webpack_require__(420);
-
-	var _Reducers = __webpack_require__(421);
+	var _Reducers = __webpack_require__(426);
 
 	var _Constants = __webpack_require__(140);
 
@@ -83,11 +87,11 @@
 	var Router = __webpack_require__(313).Router;
 	var Route = __webpack_require__(313).Route;
 	var Provider = __webpack_require__(378).Provider;
-	var createBrowserHistory = __webpack_require__(422);
+	var createBrowserHistory = __webpack_require__(427);
 	//import { createHashHistory } from 'history';
 	var moment = __webpack_require__(36);
 	__webpack_require__(111);
-	__webpack_require__(436);
+	__webpack_require__(441);
 
 	var createStore = __webpack_require__(385).createStore;
 
@@ -245,7 +249,47 @@
 	        "patientName": "sdDsd", "patientPhone": "1234567890",
 	        "patientEmail": "demchine@mail.ru", "state": "deleted"
 	    }]
-	}), _defineProperty(_initialState, 'editAppointmentFlag', -1), _defineProperty(_initialState, 'discounts', {
+	}), _defineProperty(_initialState, 'editAppointmentFlag', -1), _defineProperty(_initialState, 'reviews', {
+	    'totalFound': 2,
+	    'currentPage': 55,
+	    'maxPage': 100,
+	    'queryParams': {},
+	    'resultSet': [{
+	        'clinicReview': {
+	            'review_id': 1,
+	            'score': 4,
+	            'created': '12/12/2016',
+	            'reviewText': 'kafdsjkhfajlkajklfjklaajkljkvjkalfacfjkljlkfcjkladfcvajjklavfjkafvjkavfjkajkasdfvajlajkalfmlaklkajflaafdkjvlkjamvjafmkalvajdfa'
+	        },
+	        'doctorReview': {
+	            'review_id': 2,
+	            'score': 5,
+	            'created': '12/12/2016',
+	            'doctorProfileId': 15,
+	            'doctorName': 'Tiago Jose Maria Pereira',
+	            'doctorSpeciality': 'Cirurgião',
+	            'authorName': 'Alex Demchine',
+	            'reviewText': 'kafdsjkhfajlkajklfjklaajkljkvjkalfacfjkljlkfcjkladfcvajjklavfjkafvjkavfjkajkasdfvajlajkalfmlaklkajflaafdkjvlkjamvjafmkalvajdfa'
+	        }
+	    }, {
+	        'clinicReview': {
+	            'review_id': 3,
+	            'score': 1,
+	            'created': '18/12/2016',
+	            'reviewText': 'bla bla bla bla bla about clinic'
+	        },
+	        'doctorReview': {
+	            'review_id': 4,
+	            'score': 2,
+	            'created': '18/12/2016',
+	            'doctorProfileId': 20,
+	            'doctorName': 'iBolit',
+	            'doctorSpeciality': 'Cirurgião',
+	            'authorName': 'Stupid animal',
+	            'reviewText': 'a lot of bla bla bla bla bla about doctor'
+	        }
+	    }]
+	}), _defineProperty(_initialState, 'reviewsFilter', {}), _defineProperty(_initialState, 'discounts', {
 	    "queryParams": {
 	        "beginning": "2016-11-01",
 	        "orderBy": "date",
@@ -393,6 +437,21 @@
 	//   });
 	// }
 
+	function loadReviewsFromServer(callback1) {
+
+	    $.ajax({
+	        url: '/api/clinic_administration/reviews',
+	        dataType: 'json',
+	        cache: false,
+	        success: function (data) {
+	            callback1(data);
+	        }.bind(this),
+	        error: function (xhr, status, err) {
+	            console.error(this.props.url, status, err.toString());
+	        }.bind(this)
+	    });
+	}
+
 	window.__INITIAL_STATE__ = initialState;
 
 	var store = createStore(_Reducers.setTabReducer, window.__INITIAL_STATE__);
@@ -423,6 +482,7 @@
 	    loadDoctorsOptionsFromServer(store.dispatch, _Actions.setDocOptionsCreator);
 	    loadMyAppointmentsFromServer(_Dispatchers.appointmentsDispatcher.bind(null, store));
 	    getInsuranceCompanies(_Dispatchers.insDispatcher.bind(null, store));
+	    loadReviewsFromServer(_Dispatchers.reviewsDispatcher.bind(null, store));
 	}
 
 	var history = createBrowserHistory();
@@ -442,6 +502,7 @@
 	        React.createElement(Route, { path: '/clinic_administration/doctors', component: _DoctorsPage2.default }),
 	        React.createElement(Route, { path: '/clinic_administration/info', component: _InfoPage2.default }),
 	        React.createElement(Route, { path: '/clinic_administration/appointments', component: _AppointmentsPage2.default }),
+	        React.createElement(Route, { path: '/clinic_administration/reviews', component: _ReviewsPage2.default }),
 	        React.createElement(Route, { path: '/clinic_administration/discounts', component: _DiscountsPage2.default })
 	    )
 	), document.getElementById("react_target"));
@@ -617,6 +678,20 @@
 	                                'Marca\xE7\xF5es'
 	                            )
 	                        )
+	                    ),
+	                    React.createElement(
+	                        'li',
+	                        { className: this.props.tab === _Constants.URL_REVIEWS ? "header-nav__item header-nav__item--active" : "header-nav__item" },
+	                        React.createElement(
+	                            'a',
+	                            { onClick: this.handleTab.bind(this, _Constants.URL_REVIEWS),
+	                                className: 'header-nav__link' },
+	                            React.createElement(
+	                                'span',
+	                                { className: 'header-nav__link-text' },
+	                                'Avalia\xE7oes'
+	                            )
+	                        )
 	                    )
 	                ),
 	                React.createElement(
@@ -680,6 +755,8 @@
 	exports.setEditAppointmentFlag = setEditAppointmentFlag;
 	exports.setWrongFieldsInNewAppointment = setWrongFieldsInNewAppointment;
 	exports.setWrongFieldsInEditAppointment = setWrongFieldsInEditAppointment;
+	exports.setReviews = setReviews;
+	exports.setReviewsFilter = setReviewsFilter;
 	exports.setDiscounts = setDiscounts;
 	exports.setDiscountsFilter = setDiscountsFilter;
 	exports.setNewDiscount = setNewDiscount;
@@ -924,6 +1001,18 @@
 	    };
 	};
 
+	function setReviews(reviews) {
+	    return {
+	        type: 'REVIEWS',
+	        data: reviews
+	    };
+	};
+
+	function setReviewsFilter(reviewsFilter) {
+	    return {
+	        type: 'REVIEWS_FILTER', data: reviewsFilter
+	    };
+	}
 	function setDiscounts(discounts) {
 	    // console.log('we set discounts', discounts);
 	    return {
@@ -967,6 +1056,7 @@
 	    return {
 	        type: 'WRONG_FIELDS_IN_EDIT_DISCOUNT',
 	        data: fields
+
 	    };
 	};
 
@@ -1128,6 +1218,8 @@
 	        loadDataFromServer(url, store.dispatch, _Actions.setAppointments);
 	    } else if (location.pathname.indexOf("doctors") > -1) {
 	        loadDataFromServer(url, store.dispatch, _Actions.setMyDocsCreator);
+	    } else if (location.pathname.indexOf("discounts") > -1) {
+	        loadDataFromServer(url, store.dispatch, _Actions.setDiscounts);
 	    }
 	}
 
@@ -19271,7 +19363,11 @@
 	var URL_ROOT = exports.URL_ROOT = '/clinic_administration/';
 	var URL_DOCTORS = exports.URL_DOCTORS = '/clinic_administration/doctors';
 	var URL_APPOINTMENTS = exports.URL_APPOINTMENTS = '/clinic_administration/appointments';
+
+	var URL_REVIEWS = exports.URL_REVIEWS = '/clinic_administration/reviews';
+
 	var URL_DISCOUNTS = exports.URL_DISCOUNTS = '/clinic_administration/discounts';
+
 	var EMPTY_SCHEDULE = exports.EMPTY_SCHEDULE = [{ "day_id": null, "dayNumber": 0, "intervals": [], "spans": [] }, {
 	    "day_id": null, "dayNumber": 0, "intervals": [], "spans": []
 	}, { "day_id": null, "dayNumber": 0, "intervals": [], "spans": [] }, {
@@ -19303,6 +19399,7 @@
 	}, { "day_id": null, "dayNumber": 0, "intervals": [], "spans": [] }, {
 	    "day_id": null, "dayNumber": 0, "intervals": [], "spans": []
 	}, { "day_id": null, "dayNumber": 0, "intervals": [], "spans": [] }];
+
 	var EMPTY_EDIT_APPOINTMENT = exports.EMPTY_EDIT_APPOINTMENT = {
 	    "id": null, "comments": null, "confirmed": null, "cancelTime": null, "cancelledByPatient": null,
 	    "occuredByClinic": null, "doctorProfileId": null, "patient": {
@@ -38471,7 +38568,7 @@
 	                data: this.props.doctorEdit,
 	                dispatch: this.props.dispatch,
 	                doctorEditFlag: this.props.doctorEditFlag,
-	                optionsSpec: this.props.optionsSpec,
+	                specialitiesOptions: this.props.specialitiesOptions,
 	                saveButtonName: 'Guardar',
 	                hideFormSign: 'Hide form and reset changes',
 	                isEditModule: true,
@@ -38647,7 +38744,7 @@
 	        var tempSpecialities = JSON.parse(JSON.stringify(this.props.specialitiesOptions));
 	        for (var i = tempSpecialities.length - 1; i > -1; i--) {
 	            for (var j = 0; j < this.props.data.specialities.length; j++) {
-	                if (tempSpecialities[i].value == this.state.clinic.clinic.specialities[j].speciality_id) {
+	                if (tempSpecialities[i].value == this.props.data.specialities[j].speciality_id) {
 	                    tempSpecialities.splice(i, 1);
 	                    break;
 	                }
@@ -38978,7 +39075,7 @@
 	    },
 
 	    render: function render() {
-	        console.log('wrong fields in doctor: ', this.props.wrongFields);
+	        console.log("This props in doctor: ", this.props);
 
 	        return React.createElement(
 	            'form',
@@ -41743,8 +41840,12 @@
 	        return this.notEmptyString(value) ? 'Title' + _ValidationErrors.NOT_EMPTY_TEMPLATE : false;
 	    },
 
+	    text: function text(value) {
+	        return this.returnValid();
+	    },
+
 	    validFrom: function validFrom(value) {
-	        var parsedDate = moment.utc(value, 'DD/MM/YYYY', true);
+	        var parsedDate = moment.utc(value, 'YYYY-MM-DD', true);
 	        if (!parsedDate.isValid()) {
 	            return 'Beginning' + _ValidationErrors.DATE_INVALID_TEMPLATE;
 	        }
@@ -41752,7 +41853,7 @@
 	    },
 
 	    validTo: function validTo(value) {
-	        var parsedDate = moment.utc(value, 'DD/MM/YYYY', true);
+	        var parsedDate = moment.utc(value, 'YYYY-MM-DD', true);
 	        if (!parsedDate.isValid()) {
 	            return 'Expiration' + _ValidationErrors.DATE_INVALID_TEMPLATE;
 	        }
@@ -42692,7 +42793,7 @@
 	        if (this.props.myDoctors != undefined) {
 	            var doctorNodes = this.props.myDoctors.resultSet.map(function (doctor) {
 	                return React.createElement(_DoctorEditExisting2.default, { key: doctor.doctor_id, data: doctor,
-	                    optionsSpec: _this.props.optionsSpec,
+	                    specialitiesOptions: _this.props.specialitiesOptions,
 	                    dispatch: _this.props.dispatch,
 	                    doctorEditFlag: _this.props.doctorEditFlag,
 	                    newDoctor: _this.props.newDoctor,
@@ -48792,6 +48893,8 @@
 	        editAppointmentFlag: state.editAppointmentFlag,
 	        wrongFieldsInEditAppointment: state.wrongFieldsInEditAppointment,
 	        wrongFieldsInNewAppointment: state.wrongFieldsInNewAppointment,
+	        reviews: state.reviews,
+	        reviewsFilter: state.reviewsFilter,
 	        discounts: state.discounts,
 	        discountsFilter: state.discountsFilter,
 	        newDiscount: state.newDiscount,
@@ -51255,6 +51358,7 @@
 	            }.bind(this),
 	            error: function (xhr, status, err) {
 	                console.log("Error", xhr, status, err);
+	                (0, _Utils.hideSpinner)();
 	                switch (err.toString) {
 	                    case 'Forbidden':
 	                        (0, _Utils.showMessage)('fail', 'Error', ['Please login first']);
@@ -52755,7 +52859,7 @@
 	                    React.createElement(Select, { ref: 'stateSelect',
 	                        options: this.props.optionsDoctors,
 	                        optionRenderer: _Utils.renderOption.bind(this),
-	                        value: this.props.data.doctorProfileId,
+	                        value: this.props.data.doctorProfileId + '',
 	                        onChange: this.onChangeSelect.bind(this, "doctorProfileId"),
 	                        valueRenderer: _Utils.renderValue.bind(this),
 	                        searchable: this.state.searchable,
@@ -53100,19 +53204,614 @@
 
 	var _Tabs2 = _interopRequireDefault(_Tabs);
 
-	var _SearchDiscountsLine = __webpack_require__(413);
+	var _SearchReviewsLine = __webpack_require__(413);
+
+	var _SearchReviewsLine2 = _interopRequireDefault(_SearchReviewsLine);
+
+	var _ReviewsList = __webpack_require__(414);
+
+	var _ReviewsList2 = _interopRequireDefault(_ReviewsList);
+
+	var _PageList = __webpack_require__(312);
+
+	var _PageList2 = _interopRequireDefault(_PageList);
+
+	var _Footer = __webpack_require__(377);
+
+	var _Footer2 = _interopRequireDefault(_Footer);
+
+	var _Mapstatetoprops = __webpack_require__(376);
+
+	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
+
+	var React = __webpack_require__(5);
+
+	var Router = __webpack_require__(313).Router;
+	var Route = __webpack_require__(313).Route;
+	var Link = __webpack_require__(313).Link;
+	var connect = __webpack_require__(378).connect;
+
+	var ReviewsPageContainer = React.createClass({
+	  displayName: 'ReviewsPageContainer',
+
+
+	  render: function render() {
+	    return React.createElement(
+	      'div',
+	      { className: 'container container--admin' },
+	      React.createElement(_Tabs2.default, _extends({ history: this.context.history }, this.props)),
+	      React.createElement(
+	        'section',
+	        { className: 'main' },
+	        React.createElement(
+	          'section',
+	          { className: 'main__header' },
+	          React.createElement('a', { href: '#', className: 'logo' }),
+	          React.createElement(_SearchReviewsLine2.default, this.props)
+	        ),
+	        React.createElement(
+	          'section',
+	          { className: 'main__content' },
+	          React.createElement(_ReviewsList2.default, { reviews: this.props.reviews }),
+	          React.createElement(_PageList2.default, { maxPage: this.props.reviews.maxPage,
+	            currentPage: this.props.reviews.currentPage,
+	            queryParams: this.props.reviews.queryParams,
+	            pathname: '/clinic_administration/reviews' })
+	        )
+	      ),
+	      React.createElement(_Footer2.default, null)
+	    );
+	  }
+	});
+
+	var ReviewsPage = connect(_Mapstatetoprops.mapStateToProps)(ReviewsPageContainer);
+
+	module.exports = ReviewsPage;
+
+/***/ },
+/* 413 */
+/***/ function(module, exports, __webpack_require__) {
+
+	'use strict';
+
+	var _Utils = __webpack_require__(4);
+
+	var _Actions = __webpack_require__(3);
+
+	var React = __webpack_require__(5);
+	var Select = __webpack_require__(142);
+	var Datetime = __webpack_require__(299);
+
+
+	var SearchReviewsLine = React.createClass({
+	    displayName: 'SearchReviewsLine',
+
+
+	    getInitialState: function getInitialState() {
+	        return {
+	            searchable: true,
+	            doctorprofileId: this.props.reviewsFilter.doctorprofileId,
+	            orderBy: this.props.reviewsFilter.orderBy,
+	            beginning: this.props.reviewsFilter.beginning,
+	            end: this.props.reviewsFilter.end,
+
+	            orderOptions: [{ value: 'date', label: 'by date' }, { value: 'doctor', label: 'by doctor' }]
+	        };
+	    },
+
+	    componentWillUnmount: function componentWillUnmount() {
+	        this.props.dispatch((0, _Actions.setReviewsFilter)({
+	            doctorprofileId: this.state.doctorprofileId,
+	            orderBy: this.state.orderBy,
+	            beginning: this.state.beginning,
+	            end: this.state.end
+	        }));
+	    },
+
+	    componentDidUpdate: function componentDidUpdate(prevProps, prevState) {
+	        if (JSON.stringify(prevState) != JSON.stringify(this.state)) {
+	            var url = (0, _Utils.formUrl)('/api/clinic_administration/reviews', [{
+	                name: 'doctorprofileId',
+	                value: this.state.doctorprofileId
+	            }, {
+	                name: 'orderBy',
+	                value: this.state.orderBy
+	            }, {
+	                name: 'beginning', value: this.state.beginning == undefined ? undefined : this.state.beginning.format("YYYY-MM-DD")
+	            }, {
+	                name: 'end',
+	                value: this.state.end == undefined ? undefined : this.state.end.format("YYYY-MM-DD")
+	            }]);
+	            (0, _Utils.loadDataFromServer)(url, this.props.dispatch, _Actions.setReviews);
+	        }
+	    },
+
+	    render: function render() {
+	        return React.createElement(
+	            'div',
+	            null,
+	            React.createElement(
+	                'div',
+	                { className: 'select__search' },
+	                React.createElement(Select, { ref: 'stateSelect',
+	                    options: this.props.optionsDoctors,
+	                    onChange: _Utils.setValueToState.bind(this, 'doctorprofileId'),
+	                    value: this.state.doctorprofileId,
+	                    valueRenderer: _Utils.renderValue.bind(this),
+	                    searchable: this.state.searchable,
+	                    placeholder: 'Enter doctor name' }),
+	                React.createElement(Select, { ref: 'stateSelect',
+	                    options: this.state.orderOptions,
+	                    onChange: _Utils.setValueToState.bind(this, 'orderBy'),
+	                    value: this.state.orderBy,
+	                    valueRenderer: _Utils.renderValue.bind(this),
+	                    searchable: this.state.searchable,
+	                    placeholder: 'Order by' })
+	            ),
+	            React.createElement(
+	                'div',
+	                { className: 'select__period' },
+	                React.createElement(
+	                    'span',
+	                    { className: 'select__period-label' },
+	                    'Choose period'
+	                ),
+	                React.createElement(Datetime, { onChange: _Utils.setValueToState.bind(this, 'beginning'),
+	                    timeFormat: false,
+	                    value: this.state.beginning,
+	                    input: true,
+	                    closeOnSelect: true,
+	                    locale: 'pt-pt' }),
+	                React.createElement(Datetime, { onChange: _Utils.setValueToState.bind(this, 'end'),
+	                    timeFormat: false,
+	                    value: this.state.end,
+	                    input: true,
+	                    closeOnSelect: true,
+	                    locale: 'pt-pt' })
+	            )
+	        );
+	    }
+	});
+
+	module.exports = SearchReviewsLine;
+
+/***/ },
+/* 414 */
+/***/ function(module, exports, __webpack_require__) {
+
+	'use strict';
+
+	var _ReviewsItem = __webpack_require__(415);
+
+	var _ReviewsItem2 = _interopRequireDefault(_ReviewsItem);
+
+	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
+
+	var React = __webpack_require__(5);
+
+	var ReviewsList = React.createClass({
+	  displayName: 'ReviewsList',
+
+	  render: function render() {
+	    var reviewsItemsNodes = this.props.reviews.resultSet.map(function (review) {
+	      return React.createElement(_ReviewsItem2.default, { key: review.clinicReview.review_id,
+	        data: review });
+	    });
+
+	    return React.createElement(
+	      'ul',
+	      { className: 'admin-list admin-list--reviews' },
+	      React.createElement(
+	        'li',
+	        { className: 'admin-list__line admin-list__line--labels' },
+	        React.createElement(
+	          'div',
+	          { className: 'admin-list__block' },
+	          React.createElement(
+	            'div',
+	            { className: 'admin-list__title' },
+	            'Nome do m\xE9dico'
+	          )
+	        ),
+	        React.createElement(
+	          'div',
+	          { className: 'admin-list__block' },
+	          React.createElement(
+	            'div',
+	            { className: 'admin-list__title' },
+	            'Nome do cliente'
+	          )
+	        ),
+	        React.createElement(
+	          'div',
+	          { className: 'admin-list__block', style: { maxWidth: '15%' } },
+	          React.createElement(
+	            'div',
+	            { className: 'admin-list__title' },
+	            'Data'
+	          )
+	        ),
+	        React.createElement(
+	          'div',
+	          { className: 'admin-list__block' },
+	          React.createElement(
+	            'div',
+	            { className: 'admin-list__title' },
+	            'Avalia\xE7\xE3o'
+	          )
+	        ),
+	        React.createElement(
+	          'div',
+	          { className: 'admin-list__block' },
+	          React.createElement('div', { className: 'admin-list__title' })
+	        )
+	      ),
+	      reviewsItemsNodes
+	    );
+	  }
+	});
+
+	module.exports = ReviewsList;
+
+/***/ },
+/* 415 */
+/***/ function(module, exports, __webpack_require__) {
+
+	'use strict';
+
+	var _ReviewExpanded = __webpack_require__(416);
+
+	var _ReviewExpanded2 = _interopRequireDefault(_ReviewExpanded);
+
+	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
+
+	var React = __webpack_require__(5);
+	var moment = __webpack_require__(36);
+
+	var ReviewsItem = React.createClass({
+	  displayName: 'ReviewsItem',
+
+
+	  getInitialState: function getInitialState() {
+	    return {
+	      hideReview: true
+	    };
+	  },
+
+	  handleShowReviewClick: function handleShowReviewClick() {
+	    var newState = this.state.hideReview === true ? false : true;
+	    this.setState({
+	      hideReview: newState
+	    });
+	  },
+
+	  render: function render() {
+	    var ratingTitleStyle = {
+	      fontSize: '12px'
+	    };
+	    return React.createElement(
+	      'li',
+	      { className: 'admin-list__line' },
+	      React.createElement(
+	        'div',
+	        { className: 'admin-list__block' },
+	        React.createElement(
+	          'div',
+	          { className: 'admin-list__item' },
+	          this.props.data.doctorReview.doctorName
+	        ),
+	        React.createElement(
+	          'div',
+	          { className: 'admin-list__additional' },
+	          this.props.data.doctorReview.doctorSpeciality
+	        )
+	      ),
+	      React.createElement(
+	        'div',
+	        { className: 'admin-list__block' },
+	        React.createElement(
+	          'div',
+	          { className: 'admin-list__item' },
+	          this.props.data.doctorReview.authorName
+	        )
+	      ),
+	      React.createElement(
+	        'div',
+	        { className: 'admin-list__block', style: { maxWidth: '15%' } },
+	        React.createElement(
+	          'div',
+	          { className: 'admin-list__item' },
+	          moment.utc(this.props.data.doctorReview.created).format('DD/MM/YYYY')
+	        )
+	      ),
+	      React.createElement(
+	        'div',
+	        { className: 'admin-list__block' },
+	        React.createElement(
+	          'div',
+	          { className: 'rating', style: { display: 'flex', justifyContent: 'space-around' } },
+	          React.createElement(
+	            'div',
+	            { className: 'rating__block' },
+	            React.createElement(
+	              'div',
+	              { className: 'rating__title', style: ratingTitleStyle },
+	              'M\xE9dico'
+	            ),
+	            React.createElement(
+	              'span',
+	              { className: 'rating__value' },
+	              this.props.data.doctorReview.score
+	            ),
+	            React.createElement(
+	              'span',
+	              { className: 'rating__overall' },
+	              '5'
+	            )
+	          ),
+	          React.createElement(
+	            'div',
+	            { className: 'rating__block' },
+	            React.createElement(
+	              'div',
+	              { className: 'rating__title', style: ratingTitleStyle },
+	              'Cl\xEDnica'
+	            ),
+	            React.createElement(
+	              'span',
+	              { className: 'rating__value' },
+	              this.props.data.clinicReview.score
+	            ),
+	            React.createElement(
+	              'span',
+	              { className: 'rating__overall' },
+	              '5'
+	            )
+	          )
+	        )
+	      ),
+	      React.createElement(
+	        'div',
+	        { className: 'admin-list__block' },
+	        React.createElement(
+	          'a',
+	          { className: 'edit', onClick: this.handleShowReviewClick },
+	          React.createElement('i', { className: 'fa fa-pencil', 'aria-hidden': 'true' }),
+	          'Ver comentario completo'
+	        )
+	      ),
+	      this.state.hideReview ? '' : React.createElement(_ReviewExpanded2.default, { handleShowReviewClick: this.handleShowReviewClick,
+	        data: this.props.data })
+	    );
+	  }
+	});
+
+	module.exports = ReviewsItem;
+
+/***/ },
+/* 416 */
+/***/ function(module, exports, __webpack_require__) {
+
+	'use strict';
+
+	var _Utils = __webpack_require__(4);
+
+	var React = __webpack_require__(5);
+
+	var ReviewExpanded = React.createClass({
+	  displayName: 'ReviewExpanded',
+
+
+	  showSpinner: function showSpinner() {
+	    var el = document.getElementById('spinner');
+	    el.classList.remove('invisible');
+	  },
+
+	  hideSpinner: function hideSpinner() {
+	    var el = document.getElementById('spinner');
+	    el.classList.add('invisible');
+	  },
+
+	  reportReview: function reportReview(event) {
+	    event.preventDefault();
+	    this.showSpinner();
+	    var tokenValue = $("meta[name='_csrf']").attr('content');
+
+	    $.ajax({
+	      url: '/api/clinic_administration/reportReview?id=' + this.props.data.id,
+	      dataType: 'json', headers: {
+	        'Accept': 'application/json', 'Content-Type': 'application/json',
+	        'X-CSRF-TOKEN': tokenValue
+	      }, type: 'POST', cache: false, success: function (data) {
+	        this.hideSpinner();
+	        (0, _Utils.showMessage)('success', 'Success', 'Your report was received');
+	      }.bind(this), error: function (xhr, status, err) {
+	        this.hideSpinner();
+	        (0, _Utils.showMessage)('fail', 'Error', 'Your report could not be sent');
+	      }.bind(this)
+	    });
+	  },
+
+	  render: function render() {
+	    return React.createElement(
+	      'section',
+	      { className: 'review', style: { flexGrow: '1' } },
+	      React.createElement(
+	        'div',
+	        { className: 'review-block' },
+	        React.createElement(
+	          'a',
+	          { className: 'cancel', onClick: this.props.handleShowReviewClick },
+	          React.createElement('i', { className: 'fa fa-close', 'aria-hidden': 'true' }),
+	          React.createElement(
+	            'span',
+	            null,
+	            'Fechar'
+	          )
+	        ),
+	        React.createElement(
+	          'h2',
+	          { className: 'review__title' },
+	          'Classifica\xE7\xE3o do m\xE9dico'
+	        ),
+	        React.createElement(
+	          'p',
+	          { className: 'review__describe', style: { margin: '10px 0' } },
+	          this.props.data.doctorReview.reviewText
+	        ),
+	        React.createElement(
+	          'div',
+	          { className: 'rating' },
+	          React.createElement(
+	            'div',
+	            { className: 'rating-block', style: { marginLeft: '0' } },
+	            React.createElement(
+	              'span',
+	              { className: 'rating__item' },
+	              'Rating'
+	            ),
+	            React.createElement(
+	              'span',
+	              { className: 'rating__value' },
+	              this.props.data.doctorReview.score
+	            ),
+	            React.createElement(
+	              'span',
+	              { className: 'rating__overall' },
+	              '/5'
+	            )
+	          )
+	        )
+	      ),
+	      React.createElement(
+	        'div',
+	        { className: 'review-block' },
+	        React.createElement(
+	          'h2',
+	          { className: 'review__title' },
+	          'Classifica\xE7\xE3o do clinica'
+	        ),
+	        React.createElement(
+	          'p',
+	          { className: 'review__describe', style: { margin: '10px 0' } },
+	          this.props.data.clinicReview.reviewText
+	        ),
+	        React.createElement(
+	          'form',
+	          { className: 'review-controls form' },
+	          React.createElement(
+	            'div',
+	            { className: 'rating' },
+	            React.createElement(
+	              'div',
+	              { className: 'rating-block', style: { marginLeft: '0' } },
+	              React.createElement(
+	                'span',
+	                { className: 'rating__item' },
+	                'Rating'
+	              ),
+	              React.createElement(
+	                'span',
+	                { className: 'rating__value' },
+	                this.props.data.clinicReview.score
+	              ),
+	              React.createElement(
+	                'span',
+	                { className: 'rating__overall' },
+	                '/5'
+	              )
+	            )
+	          ),
+	          React.createElement(
+	            'button',
+	            { className: 'btn btn--right', onClick: this.reportReview },
+	            React.createElement(
+	              'span',
+	              null,
+	              'Enviar para o moderador'
+	            )
+	          )
+	        )
+	      )
+	    );
+	  }
+	});
+
+	module.exports = ReviewExpanded;
+
+/***/ },
+/* 417 */
+/***/ function(module, exports, __webpack_require__) {
+
+	'use strict';
+
+	Object.defineProperty(exports, "__esModule", {
+	    value: true
+	});
+	exports.specDispatcher = specDispatcher;
+	exports.docOptionsDispatcher = docOptionsDispatcher;
+	exports.myDocsDispatcher = myDocsDispatcher;
+	exports.insDispatcher = insDispatcher;
+	exports.appointmentsDispatcher = appointmentsDispatcher;
+	exports.reviewsDispatcher = reviewsDispatcher;
+	exports.discountsDispatcher = discountsDispatcher;
+
+	var _Actions = __webpack_require__(3);
+
+	function specDispatcher(store, optionsSpec) {
+	    store.dispatch((0, _Actions.setSpecCreator)(optionsSpec));
+	};
+
+	function docOptionsDispatcher(store, optionsDoctors) {
+	    console.log('options doctors in docOptionsDispatcher: ', optionsDoctors);
+	    store.dispatch((0, _Actions.setDocOptionsCreator)(optionsDoctors));
+	};
+
+	function myDocsDispatcher(store, doctors) {
+	    store.dispatch((0, _Actions.setMyDocsCreator)(doctors));
+	};
+
+	function insDispatcher(store, insuranceCompanies) {
+	    store.dispatch((0, _Actions.setOptionsIns)(insuranceCompanies));
+	};
+
+	function appointmentsDispatcher(store, appointments) {
+	    store.dispatch((0, _Actions.setAppointments)(appointments));
+	};
+
+	function reviewsDispatcher(store, reviews) {
+	    store.dispatch((0, _Actions.setReviews)(reviews));
+	};
+	function discountsDispatcher(store, discounts) {
+
+	    store.dispatch((0, _Actions.setDiscounts)(discounts));
+	};
+
+/***/ },
+/* 418 */
+/***/ function(module, exports, __webpack_require__) {
+
+	'use strict';
+
+	var _extends = Object.assign || function (target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i]; for (var key in source) { if (Object.prototype.hasOwnProperty.call(source, key)) { target[key] = source[key]; } } } return target; };
+
+	var _Tabs = __webpack_require__(2);
+
+	var _Tabs2 = _interopRequireDefault(_Tabs);
+
+	var _SearchDiscountsLine = __webpack_require__(419);
 
 	var _SearchDiscountsLine2 = _interopRequireDefault(_SearchDiscountsLine);
 
-	var _AddDiscountClinicButton = __webpack_require__(414);
+	var _AddDiscountClinicButton = __webpack_require__(420);
 
 	var _AddDiscountClinicButton2 = _interopRequireDefault(_AddDiscountClinicButton);
 
-	var _DiscountsList = __webpack_require__(415);
+	var _DiscountsList = __webpack_require__(421);
 
 	var _DiscountsList2 = _interopRequireDefault(_DiscountsList);
 
-	var _DiscountExpanded = __webpack_require__(417);
+	var _DiscountExpanded = __webpack_require__(423);
 
 	var _DiscountExpanded2 = _interopRequireDefault(_DiscountExpanded);
 
@@ -53124,9 +53823,9 @@
 
 	var _Footer2 = _interopRequireDefault(_Footer);
 
-	var _dispatchers = __webpack_require__(418);
+	var _dispatchers = __webpack_require__(424);
 
-	var _mapstatetoprops = __webpack_require__(419);
+	var _mapstatetoprops = __webpack_require__(425);
 
 	var _Actions = __webpack_require__(3);
 
@@ -53234,7 +53933,7 @@
 	module.exports = DiscountsPage;
 
 /***/ },
-/* 413 */
+/* 419 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -53273,29 +53972,16 @@
 	    return {
 	      searchable: true,
 	      specialityId: this.props.discountsFilter.specialityId,
-	      stateName: this.props.discountsFilter.stateName,
 	      orderBy: this.props.discountsFilter.orderBy,
 	      beginning: this.props.discountsFilter.beginning,
 	      end: this.props.discountsFilter.end,
-	      discountStateOptions: [{ value: 'ACTIVE', label: 'Active' }, { value: 'INACTIVE', label: 'Inactive' }],
-	      orderOptions: [{ value: 'date', label: 'by date' }, { value: 'speciality', label: 'by speciality' }]
+	      orderOptions: [{ value: 'validToAsc', label: 'valid to date ascending order' }, { value: 'validToDesc', label: 'valid to date descending order' }]
 	    };
 	  },
-
-	  // componentWillUnmount: function() {
-	  //   this.props.dispatch(setDiscountsFilter({
-	  //     specialityId: this.state.specialityId,
-	  //     stateName: this.state.stateName,
-	  //     orderBy: this.state.orderBy,
-	  //     beginning: this.state.beginning,
-	  //     end: this.state.end
-	  //   }))
-	  // },
 
 	  saveFiltersInState: function saveFiltersInState() {
 	    this.props.dispatch((0, _Actions.setDiscountsFilter)({
 	      specialityId: this.state.specialityId,
-	      stateName: this.state.stateName,
 	      orderBy: this.state.orderBy,
 	      beginning: this.state.beginning,
 	      end: this.state.end
@@ -53307,9 +53993,6 @@
 	      var url = (0, _Utils.formUrl)('/api/clinic_administration/discounts', [{
 	        name: 'specialityId',
 	        value: this.state.specialityId
-	      }, {
-	        name: 'state',
-	        value: this.state.stateName
 	      }, {
 	        name: 'orderBy',
 	        value: this.state.orderBy
@@ -53374,10 +54057,6 @@
 	  },
 
 	  render: function render() {
-	    // console.log('discountsFilterEmpty', this.discountsFilterEmpty());
-	    // console.log('keysInObject', this.keysInObject());
-	    // console.log('this state date from', this.state.beginning);
-	    // console.log('this state date to', this.state.end);
 	    return React.createElement(
 	      'div',
 	      { className: 'select' },
@@ -53391,13 +54070,6 @@
 	          valueRenderer: _Utils.renderValue.bind(this),
 	          searchable: this.state.searchable,
 	          placeholder: 'Enter speciality' }),
-	        React.createElement(Select, { ref: 'stateSelect',
-	          options: this.state.discountStateOptions,
-	          onChange: _Utils.setValueToState.bind(this, 'stateName'),
-	          value: this.state.stateName,
-	          valueRenderer: _Utils.renderValue.bind(this),
-	          searchable: this.state.searchable,
-	          placeholder: 'State' }),
 	        React.createElement(Select, { ref: 'stateSelect',
 	          options: this.state.orderOptions,
 	          onChange: _Utils.setValueToState.bind(this, 'orderBy'),
@@ -53437,7 +54109,7 @@
 	module.exports = SearchDiscountsLine;
 
 /***/ },
-/* 414 */
+/* 420 */
 /***/ function(module, exports, __webpack_require__) {
 
 	"use strict";
@@ -53464,12 +54136,12 @@
 	module.exports = AddDiscountClinicButton;
 
 /***/ },
-/* 415 */
+/* 421 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
 
-	var _DiscountsItem = __webpack_require__(416);
+	var _DiscountsItem = __webpack_require__(422);
 
 	var _DiscountsItem2 = _interopRequireDefault(_DiscountsItem);
 
@@ -53506,14 +54178,14 @@
 	module.exports = DiscountsList;
 
 /***/ },
-/* 416 */
+/* 422 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
 
 	var _extends = Object.assign || function (target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i]; for (var key in source) { if (Object.prototype.hasOwnProperty.call(source, key)) { target[key] = source[key]; } } } return target; };
 
-	var _DiscountExpanded = __webpack_require__(417);
+	var _DiscountExpanded = __webpack_require__(423);
 
 	var _DiscountExpanded2 = _interopRequireDefault(_DiscountExpanded);
 
@@ -53663,19 +54335,19 @@
 	  removeDeletedFromList: function removeDeletedFromList(id) {
 	    var tempDiscounts = JSON.parse(JSON.stringify(this.props.discounts));
 	    for (var i = tempDiscounts.resultSet.length - 1; i >= 0; i--) {
-	      if (tempDiscounts[i].id == id) {
-	        tempDiscounts.splice(i, 1);
+	      if (tempDiscounts.resultSet[i].id == id) {
+	        tempDiscounts.resultSet.splice(i, 1);
 	        break;
 	      }
 	    }
-	    this.props.dispatch(setDiscounts(this.props.discounts));
+	    this.props.dispatch((0, _Actions.setDiscounts)(tempDiscounts));
 	  },
 
 	  handleDeleteClick: function handleDeleteClick(id) {
 	    (0, _Utils.showSpinner)();
 	    var tokenValue = $("meta[name='_csrf']").attr('content');
 	    $.ajax({
-	      url: '/api/deleteDiscount?id=' + id,
+	      url: '/api/clinic_administration/deleteDiscount?id=' + id,
 	      dataType: 'json',
 	      headers: {
 	        'Accept': 'application/json', 'X-CSRF-TOKEN': tokenValue
@@ -53685,13 +54357,7 @@
 	      success: function (data) {
 	        (0, _Utils.hideSpinner)();
 	        (0, _Utils.hideMessage)('confirm');
-	        this.props.dispatch((0, _Actions.setEditDiscount)({
-	          title: '',
-	          validTo: '',
-	          specialities: [],
-	          text: '',
-	          image: ''
-	        }));
+	        this.props.dispatch((0, _Actions.setEditDiscount)(this.props.cleanedObject(this.props.data)));
 	        this.removeDeletedFromList(id);
 	      }.bind(this),
 	      error: function (xhr, status, err) {
@@ -53721,7 +54387,7 @@
 	module.exports = DiscountsItem;
 
 /***/ },
-/* 417 */
+/* 423 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -54060,8 +54726,8 @@
 	  },
 
 	  sanitizeAllFieldsBeforeSaving: function sanitizeAllFieldsBeforeSaving(errors, tempWrongFields) {
-	    // console.log('sanitizeAllFieldsBeforeSaving');
-	    var fieldsToSanitize = ['title', 'description'];
+	    //  console.log('this.props.data', this.props.data);
+	    var fieldsToSanitize = ['title', 'text'];
 	    var sanitizingErrors = [];
 	    for (var i = 0; i < fieldsToSanitize.length; i++) {
 	      var fieldName = fieldsToSanitize[i];
@@ -54093,6 +54759,17 @@
 	  },
 
 
+	  updateExistingDiscountAfterSaving: function updateExistingDiscountAfterSaving(data) {
+	    var tempDiscounts = JSON.parse(JSON.stringify(this.props.discounts));
+	    for (var i = 0; i < tempDiscounts.resultSet.length; i++) {
+	      if (tempDiscounts.resultSet[i].id == data.id) {
+	        tempDiscounts.resultSet[i] = data;
+	        break;
+	      }
+	    }
+	    this.props.dispatch((0, _Actions.setDiscounts)(tempDiscounts));
+	  },
+
 	  handleSaveButtonClick: function handleSaveButtonClick(event) {
 	    event.preventDefault();
 
@@ -54122,7 +54799,7 @@
 
 	    (0, _Utils.showSpinner)();
 
-	    var tokenValue = $('meta[name=`_csrf`]').attr('content');
+	    var tokenValue = $("meta[name='_csrf']").attr('content');
 
 	    $.ajax({
 	      url: this.props.data.id == undefined ? '/api/clinic_administration/createDiscount' : '/api/clinic_administration/saveDiscount',
@@ -54137,9 +54814,8 @@
 	      success: function (data) {
 	        (0, _Utils.hideSpinner)();
 	        (0, _Utils.showMessage)('success', 'Success', ['Discount was saved successfully']);
-	        if (this.props.data.id == undefined) {
-	          this.updateDiscountsAfterSavingNew(data);
-	        }
+	        this.props.data.id == undefined ? this.updateDiscountsAfterSavingNew(data) : this.updateExistingDiscountAfterSaving(data);
+	        this.props.handleEditDiscount();
 	      }.bind(this), error: function (xhr, status, err) {
 	        (0, _Utils.hideSpinner)();
 	        switch (err.toString) {
@@ -54151,10 +54827,11 @@
 	        }
 	      }.bind(this)
 	    });
-	    this.props.handleEditDiscount();
 	  },
 
 	  render: function render() {
+	    console.log('valid From', this.props.data.validFrom);
+	    console.log('formatted date', moment(this.props.data.validFrom).format('DD/MM/YYYY'));
 	    return React.createElement(
 	      'form',
 	      { className: 'form form--promo-page' },
@@ -54221,14 +54898,14 @@
 	            )
 	          ),
 	          React.createElement(Datetime, { onChange: this.updateDate.bind(this, 'validFrom'),
-	            value: this.props.data.validFrom,
+	            value: this.props.data.validFrom == undefined ? '' : moment(this.props.data.validFrom).format('DD/MM/YYYY'),
 	            isValidDate: this.validDatesFrom,
 	            timeFormat: false,
 	            input: true,
 	            closeOnSelect: true,
 	            locale: 'pt-pt' }),
 	          React.createElement(Datetime, { onChange: this.updateDate.bind(this, 'validTo'),
-	            value: this.props.data.validTo,
+	            value: this.props.data.validTo == undefined ? '' : moment(this.props.data.validTo).format('DD/MM/YYYY'),
 	            isValidDate: this.validDatesTo,
 	            timeFormat: false,
 	            input: true,
@@ -54261,7 +54938,7 @@
 	          React.createElement('textarea', { id: '4',
 	            placeholder: 'Do something',
 	            value: this.props.data.text,
-	            onChange: this.checkAndAddFieldToDiscount.bind(this, 'description') })
+	            onChange: this.checkAndAddFieldToDiscount.bind(this, 'text') })
 	        ),
 	        React.createElement(
 	          'div',
@@ -54313,7 +54990,7 @@
 	module.exports = DiscountExpanded;
 
 /***/ },
-/* 418 */
+/* 424 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -54326,6 +55003,7 @@
 	exports.myDocsDispatcher = myDocsDispatcher;
 	exports.insDispatcher = insDispatcher;
 	exports.appointmentsDispatcher = appointmentsDispatcher;
+	exports.reviewsDispatcher = reviewsDispatcher;
 	exports.discountsDispatcher = discountsDispatcher;
 
 	var _Actions = __webpack_require__(3);
@@ -54348,17 +55026,19 @@
 	};
 
 	function appointmentsDispatcher(store, appointments) {
-
 	    store.dispatch((0, _Actions.setAppointments)(appointments));
 	};
 
+	function reviewsDispatcher(store, reviews) {
+	    store.dispatch((0, _Actions.setReviews)(reviews));
+	};
 	function discountsDispatcher(store, discounts) {
 
 	    store.dispatch((0, _Actions.setDiscounts)(discounts));
 	};
 
 /***/ },
-/* 419 */
+/* 425 */
 /***/ function(module, exports) {
 
 	"use strict";
@@ -54404,6 +55084,8 @@
 	        editAppointmentFlag: state.editAppointmentFlag,
 	        wrongFieldsInEditAppointment: state.wrongFieldsInEditAppointment,
 	        wrongFieldsInNewAppointment: state.wrongFieldsInNewAppointment,
+	        reviews: state.reviews,
+	        reviewsFilter: state.reviewsFilter,
 	        discounts: state.discounts,
 	        discountsFilter: state.discountsFilter,
 	        newDiscount: state.newDiscount,
@@ -54414,52 +55096,7 @@
 	};
 
 /***/ },
-/* 420 */
-/***/ function(module, exports, __webpack_require__) {
-
-	'use strict';
-
-	Object.defineProperty(exports, "__esModule", {
-	    value: true
-	});
-	exports.specDispatcher = specDispatcher;
-	exports.docOptionsDispatcher = docOptionsDispatcher;
-	exports.myDocsDispatcher = myDocsDispatcher;
-	exports.insDispatcher = insDispatcher;
-	exports.appointmentsDispatcher = appointmentsDispatcher;
-	exports.discountsDispatcher = discountsDispatcher;
-
-	var _Actions = __webpack_require__(3);
-
-	function specDispatcher(store, optionsSpec) {
-	    store.dispatch((0, _Actions.setSpecCreator)(optionsSpec));
-	};
-
-	function docOptionsDispatcher(store, optionsDoctors) {
-	    console.log('options doctors in docOptionsDispatcher: ', optionsDoctors);
-	    store.dispatch((0, _Actions.setDocOptionsCreator)(optionsDoctors));
-	};
-
-	function myDocsDispatcher(store, doctors) {
-	    store.dispatch((0, _Actions.setMyDocsCreator)(doctors));
-	};
-
-	function insDispatcher(store, insuranceCompanies) {
-	    store.dispatch((0, _Actions.setOptionsIns)(insuranceCompanies));
-	};
-
-	function appointmentsDispatcher(store, appointments) {
-
-	    store.dispatch((0, _Actions.setAppointments)(appointments));
-	};
-
-	function discountsDispatcher(store, discounts) {
-
-	    store.dispatch((0, _Actions.setDiscounts)(discounts));
-	};
-
-/***/ },
-/* 421 */
+/* 426 */
 /***/ function(module, exports) {
 
 	'use strict';
@@ -54644,6 +55281,15 @@
 	                wrongFieldsInEditAppointment: action.data
 	            });
 
+	        case 'REVIEWS':
+	            return _extends({}, state, {
+	                reviews: action.data
+	            });
+
+	        case 'REVIEWS_FILTER':
+	            return _extends({}, state, {
+	                reviewsFilter: action.data
+	            });
 	        case 'DISCOUNTS':
 	            // console.log('reducer discounts', action.data);
 	            return _extends({}, state, {
@@ -54684,7 +55330,7 @@
 	}
 
 /***/ },
-/* 422 */
+/* 427 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {'use strict';
@@ -54699,19 +55345,19 @@
 
 	var _invariant2 = _interopRequireDefault(_invariant);
 
-	var _Actions = __webpack_require__(423);
+	var _Actions = __webpack_require__(428);
 
-	var _ExecutionEnvironment = __webpack_require__(424);
+	var _ExecutionEnvironment = __webpack_require__(429);
 
-	var _DOMUtils = __webpack_require__(425);
+	var _DOMUtils = __webpack_require__(430);
 
-	var _DOMStateStorage = __webpack_require__(426);
+	var _DOMStateStorage = __webpack_require__(431);
 
-	var _createDOMHistory = __webpack_require__(428);
+	var _createDOMHistory = __webpack_require__(433);
 
 	var _createDOMHistory2 = _interopRequireDefault(_createDOMHistory);
 
-	var _parsePath = __webpack_require__(432);
+	var _parsePath = __webpack_require__(437);
 
 	var _parsePath2 = _interopRequireDefault(_parsePath);
 
@@ -54868,7 +55514,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 423 */
+/* 428 */
 /***/ function(module, exports) {
 
 	/**
@@ -54904,7 +55550,7 @@
 	};
 
 /***/ },
-/* 424 */
+/* 429 */
 /***/ function(module, exports) {
 
 	'use strict';
@@ -54914,7 +55560,7 @@
 	exports.canUseDOM = canUseDOM;
 
 /***/ },
-/* 425 */
+/* 430 */
 /***/ function(module, exports) {
 
 	'use strict';
@@ -54999,7 +55645,7 @@
 	}
 
 /***/ },
-/* 426 */
+/* 431 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/*eslint-disable no-empty */
@@ -55011,7 +55657,7 @@
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { 'default': obj }; }
 
-	var _warning = __webpack_require__(427);
+	var _warning = __webpack_require__(432);
 
 	var _warning2 = _interopRequireDefault(_warning);
 
@@ -55073,7 +55719,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 427 */
+/* 432 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -55140,7 +55786,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 428 */
+/* 433 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {'use strict';
@@ -55155,11 +55801,11 @@
 
 	var _invariant2 = _interopRequireDefault(_invariant);
 
-	var _ExecutionEnvironment = __webpack_require__(424);
+	var _ExecutionEnvironment = __webpack_require__(429);
 
-	var _DOMUtils = __webpack_require__(425);
+	var _DOMUtils = __webpack_require__(430);
 
-	var _createHistory = __webpack_require__(429);
+	var _createHistory = __webpack_require__(434);
 
 	var _createHistory2 = _interopRequireDefault(_createHistory);
 
@@ -55186,7 +55832,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 429 */
+/* 434 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//import warning from 'warning'
@@ -55202,23 +55848,23 @@
 
 	var _deepEqual2 = _interopRequireDefault(_deepEqual);
 
-	var _AsyncUtils = __webpack_require__(430);
+	var _AsyncUtils = __webpack_require__(435);
 
-	var _Actions = __webpack_require__(423);
+	var _Actions = __webpack_require__(428);
 
-	var _createLocation2 = __webpack_require__(431);
+	var _createLocation2 = __webpack_require__(436);
 
 	var _createLocation3 = _interopRequireDefault(_createLocation2);
 
-	var _runTransitionHook = __webpack_require__(434);
+	var _runTransitionHook = __webpack_require__(439);
 
 	var _runTransitionHook2 = _interopRequireDefault(_runTransitionHook);
 
-	var _parsePath = __webpack_require__(432);
+	var _parsePath = __webpack_require__(437);
 
 	var _parsePath2 = _interopRequireDefault(_parsePath);
 
-	var _deprecate = __webpack_require__(435);
+	var _deprecate = __webpack_require__(440);
 
 	var _deprecate2 = _interopRequireDefault(_deprecate);
 
@@ -55482,7 +56128,7 @@
 	module.exports = exports['default'];
 
 /***/ },
-/* 430 */
+/* 435 */
 /***/ function(module, exports) {
 
 	"use strict";
@@ -55513,7 +56159,7 @@
 	}
 
 /***/ },
-/* 431 */
+/* 436 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//import warning from 'warning'
@@ -55525,9 +56171,9 @@
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { 'default': obj }; }
 
-	var _Actions = __webpack_require__(423);
+	var _Actions = __webpack_require__(428);
 
-	var _parsePath = __webpack_require__(432);
+	var _parsePath = __webpack_require__(437);
 
 	var _parsePath2 = _interopRequireDefault(_parsePath);
 
@@ -55572,7 +56218,7 @@
 	module.exports = exports['default'];
 
 /***/ },
-/* 432 */
+/* 437 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {'use strict';
@@ -55581,11 +56227,11 @@
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { 'default': obj }; }
 
-	var _warning = __webpack_require__(427);
+	var _warning = __webpack_require__(432);
 
 	var _warning2 = _interopRequireDefault(_warning);
 
-	var _extractPath = __webpack_require__(433);
+	var _extractPath = __webpack_require__(438);
 
 	var _extractPath2 = _interopRequireDefault(_extractPath);
 
@@ -55622,7 +56268,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 433 */
+/* 438 */
 /***/ function(module, exports) {
 
 	"use strict";
@@ -55640,7 +56286,7 @@
 	module.exports = exports["default"];
 
 /***/ },
-/* 434 */
+/* 439 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {'use strict';
@@ -55649,7 +56295,7 @@
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { 'default': obj }; }
 
-	var _warning = __webpack_require__(427);
+	var _warning = __webpack_require__(432);
 
 	var _warning2 = _interopRequireDefault(_warning);
 
@@ -55670,7 +56316,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 435 */
+/* 440 */
 /***/ function(module, exports) {
 
 	//import warning from 'warning'
@@ -55690,16 +56336,16 @@
 	module.exports = exports["default"];
 
 /***/ },
-/* 436 */
+/* 441 */
 /***/ function(module, exports, __webpack_require__) {
 
 	// style-loader: Adds some css to the DOM by adding a <style> tag
 
 	// load the styles
-	var content = __webpack_require__(437);
+	var content = __webpack_require__(442);
 	if(typeof content === 'string') content = [[module.id, content, '']];
 	// add the styles to the DOM
-	var update = __webpack_require__(439)(content, {});
+	var update = __webpack_require__(444)(content, {});
 	if(content.locals) module.exports = content.locals;
 	// Hot Module Replacement
 	if(false) {
@@ -55716,10 +56362,10 @@
 	}
 
 /***/ },
-/* 437 */
+/* 442 */
 /***/ function(module, exports, __webpack_require__) {
 
-	exports = module.exports = __webpack_require__(438)();
+	exports = module.exports = __webpack_require__(443)();
 	// imports
 
 
@@ -55730,7 +56376,7 @@
 
 
 /***/ },
-/* 438 */
+/* 443 */
 /***/ function(module, exports) {
 
 	/*
@@ -55786,7 +56432,7 @@
 
 
 /***/ },
-/* 439 */
+/* 444 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/*

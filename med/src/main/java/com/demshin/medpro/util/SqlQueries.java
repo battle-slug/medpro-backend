@@ -53,10 +53,12 @@ public class SqlQueries {
 	public static final String CLINIC_ADMIN_REVIEW_BY_APPOINTMENT_ID = "select a.id, review.review_id, review.reported, review.created, review.review_text, review.score, review.author_name, review.clinic_id, review.doctorprofile_id, review.patient_id, concat(`doctor`.`firstname`,' ',`doctor`.`lastname`) as doctorName from review left join appointment a on doctorreviewid=review_id join doctorprofile on review.doctorprofile_id=doctorprofile.doctorprofile_id join doctor on doctorprofile.doctorBase_doctor_id=doctor.doctor_id  where a.id=:appointmentId union all select a.id, review.review_id, review.reported, review.created, review.review_text, review.score, review.author_name, review.clinic_id, review.doctorprofile_id, review.patient_id, NULL doctorName from appointment a join (select * from review where clinic_id is not null) as review on a.clinicreviewid=review.review_id where a.id=:appointmentId";
 	public static final String CLINIC_ID_BY_APPOINTMENT = "select doctorprofile.clinic_id from appointment join doctorprofile on appointment.doctorprofile_id=doctorprofile.doctorprofile_id where appointment.id=:appointmentId";
 	public static final String CLINIC_ADMIN_DISCOUNTS = "select distinct promo.*, state.TYPE state from promo join state on promo.state_id=state.state_id join promo_speciality on promo.id=promo_speciality.promo_id";
-	public static final String CLINIC_ADMIN_DISCOUNTS_SPECIALITY_CLAUSE = " where speciality_id=:specialityId ";
+	public static final String CLINIC_ADMIN_DISCOUNTS_SPECIALITY_CLAUSE = " speciality_id=:specialityId ";
 	public static final String CLINIC_ADMIN_DISCOUNTS_START_VALID_TO_DATE_CLAUSE = " validTo >= :startDate ";
 	public static final String CLINIC_ADMIN_DISCOUNTS_END_VALID_TO_DATE_CLAUSE = " validTo <= :endDate ";
-	public static final String CLINIC_ADMIN_DISCOUNTS_STATE_CONDITION = " = state=:state ";
+	public static final String CLINIC_ADMIN_DISCOUNTS_CLINIC_ID_CONDITION = " clinic_id =:clinicId ";
+	public static final String CLINIC_ADMIN_DISCOUNTS_STATE_CONDITION = " state.TYPE =:state ";
+	public static final String CLINIC_ADMIN_DISCOUNTS_NO_STATE_CONDITION = " state.TYPE != 'deleted' ";
 	public static final String CLINIC_ADMIN_DISCOUNTS_ORDER_BY_VALID_TO_CLAUSE_DESC = " order by validTo desc ";
 	public static final String CLINIC_ADMIN_DISCOUNTS_ORDER_BY_VALID_TO_CLAUSE_ASC = " order by validTo asc ";
 }
