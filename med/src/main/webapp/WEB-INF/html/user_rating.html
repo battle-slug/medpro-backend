@@ -41,6 +41,7 @@
 
 	<div class="container container--user">
 	<input type="hidden" id="appointmentId" th:value="${appointmentId}"/>
+	<input type="hidden" id="t" th:value="${t}"/>
 				
 		<!-- Header -->
 		<header id="header">
@@ -183,23 +184,8 @@
 				</form>
 			</section>
 		</section>
-		<!-- Footer -->
-		<footer id="footer-container">
-			<div class="links">
-				<a href="#">Sobre nos</a> | <a href="#">FAQ</a> | <a href="#">Termos
-					e condições</a> | <a href="#">Programma dos parceiros</a> | <a href="#">Contatos</a>
-			</div>
-
-			<div class="socials">
-				<a href="#"><img src="../images/facebook31.svg"></a> <a
-					href="#"><img src="../images/twitter21.svg"></a> <a href="#"><img
-					src="../images/linkedin24.svg"></a> <a href="#"><img
-					src="../images/google120.svg"></a>
-			</div>
-
-			<div class="copyright">All rights reserved. Copyright © 2016 -
-				MedPRO LDA.</div>
-		</footer>
+			<!-- Footer -->
+		<footer class="page-footer" th:include="fragments :: footer" ></footer>
 	</div>
 
 	<!-- Alert_success -->

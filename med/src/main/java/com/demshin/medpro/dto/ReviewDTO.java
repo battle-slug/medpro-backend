@@ -6,6 +6,7 @@ public class ReviewDTO {
 	String clinicReviewText;
 	int doctorScore;
 	String doctorReviewText;
+	String t;
 
 	public int getClinicScore() {
 		return clinicScore;
@@ -45,6 +46,14 @@ public class ReviewDTO {
 
 	public void setAppointmentId(Long appointmentId) {
 		this.appointmentId = appointmentId;
+	}
+
+	public String getT() {
+		return t;
+	}
+
+	public void setT(String t) {
+		this.t = t;
 	}
 
 }

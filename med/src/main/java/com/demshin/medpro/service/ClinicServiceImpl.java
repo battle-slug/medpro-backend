@@ -699,8 +699,8 @@ public class ClinicServiceImpl implements ClinicService {
 		result.setEmail(clinic.getEmail());
 		result.setPhone(clinic.getPhone());
 		result.setImage(clinic.getImage());
-		result.setInsuranceCompanies(clinic.getInsuranceCompanies());
-		result.setPromos(clinic.getPromos());
+		// result.setInsuranceCompanies(clinic.getInsuranceCompanies());
+		// result.setPromos(clinic.getPromos());
 		result.setNetwork(clinic.isNetwork());
 		result.setRating(clinic.getRating());
 		result.setRegions(clinic.getRegions());

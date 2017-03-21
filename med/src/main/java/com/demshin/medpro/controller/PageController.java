@@ -213,7 +213,27 @@ public class PageController {
 
 	@RequestMapping(value = "/register", method = RequestMethod.GET)
 	public String register(Locale locale, Model model) throws JsonProcessingException {
-		return "register";
+		return showIndex(locale, model);
+	}
+
+	@RequestMapping(value = "/about", method = RequestMethod.GET)
+	public String about(Locale locale, Model model) {
+		return "about";
+	}
+
+	@RequestMapping(value = "/faq", method = RequestMethod.GET)
+	public String faq(Locale locale, Model model) {
+		return "faq";
+	}
+
+	@RequestMapping(value = "/terms", method = RequestMethod.GET)
+	public String terms(Locale locale, Model model) {
+		return "terms";
+	}
+
+	@RequestMapping(value = "/prices", method = RequestMethod.GET)
+	public String prices(Locale locale, Model model) {
+		return "prices";
 	}
 
 	@RequestMapping(value = "/search/doctors", method = RequestMethod.GET)
@@ -453,6 +473,7 @@ public class PageController {
 				model.addAttribute("clinic", clinic);
 				model.addAttribute("doctorProfile", doctorProfile);
 				model.addAttribute("appointmentId", appointment.getId());
+				model.addAttribute("t", appointment.getToken());
 				model.addAttribute("date", Utils.dateToUTCString(appointment.getStartTime()));
 				return "user_rating";
 			}

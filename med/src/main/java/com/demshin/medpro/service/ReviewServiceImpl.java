@@ -62,26 +62,37 @@ public class ReviewServiceImpl implements ReviewService {
 	@Override
 	public void save(ReviewDTO reviewDto) {
 		if (reviewDto == null) {
+			logger.info("Review is null, nothing to save");
 			return;
 		}
 		Appointment appointment = appointmentService.get(reviewDto.getAppointmentId());
 		if (appointment == null) {
+			logger.info("Appointment with id {} doesn't exist.", reviewDto.getAppointmentId());
+			return;
+		}
+		if (appointment.getToken() == null || !appointment.getToken().equals(reviewDto.getT())) {
+			logger.info("Token {} doesn't coincide with the appointment's token", reviewDto.getT());
 			return;
 		}
 
 		Patient patient = appointment.getPatient();
-		String[] nameSplit = patient.getName().split(" ");
 
 		Review reviewClinic = new Review();
-		reviewClinic.setAuthorName(nameSplit[0]);
 		reviewClinic.setReviewText(reviewDto.getClinicReviewText());
 		reviewClinic.setScore(reviewDto.getClinicScore());
-		save(reviewClinic);
 
 		Review reviewDoctor = new Review();
-		reviewDoctor.setAuthorName(nameSplit[0]);
 		reviewDoctor.setReviewText(reviewDto.getDoctorReviewText());
 		reviewDoctor.setScore(reviewDto.getDoctorScore());
+
+		if (patient.getName() != null) {
+			String[] nameSplit = patient.getName().split(" ");
+			String authorName = nameSplit.length > 1 ? nameSplit[0] : "Anonimous";
+			reviewClinic.setAuthorName(authorName);
+			reviewDoctor.setAuthorName(authorName);
+		}
+
+		save(reviewClinic);
 		save(reviewDoctor);
 
 		appointment.setClinicReview(reviewClinic);
