@@ -302,9 +302,9 @@ public class RestController {
 	}
 
 	@ResponseBody
-	@RequestMapping(value = "/api/promos", method = RequestMethod.GET, produces = {
+	@RequestMapping(value = "/api/search/promos", method = RequestMethod.GET, produces = {
 	        "application/json" })
-	public Results getAlikeSchedules(HttpServletRequest request, HttpServletResponse response,
+	public Results getDiscounts(HttpServletRequest request, HttpServletResponse response,
 	        @RequestParam(value = "clinic", defaultValue = "all") String clinic_id,
 	        @RequestParam(value = "speciality", defaultValue = "all") String speciality_id,
 	        @RequestParam(value = "region", defaultValue = "all") String region_id,

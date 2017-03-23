@@ -201,7 +201,7 @@
 	        React.createElement(Route, { path: '/doctors/:doctor_id', component: _DoctorPage2.default }),
 	        React.createElement(Route, { path: '/schedule', component: _MakeAppointmentPage2.default }),
 	        React.createElement(Route, { path: '/scheduling_successful', component: _MakeAppointmentModalWindow2.default }),
-	        React.createElement(Route, { path: '/promos', component: _promospage2.default }),
+	        React.createElement(Route, { path: '/search/promos', component: _promospage2.default }),
 	        React.createElement(Route, { path: '/register', component: _RegisterClinicPage2.default }),
 	        React.createElement(Route, { path: '/registration_successful', component: _RegistrationModalWindow2.default })
 	    )
@@ -339,17 +339,20 @@
 	    } else if (location.pathname.indexOf("search/clinics") > -1) {
 	        loadResultsFromServer(url, _dispatchers.clinDispatcher);
 	        (0, _dispatchers.searchTypeDispatcher)('clinics');
+	    } else if (location.pathname.indexOf("search/promos") > -1) {
+	        loadResultsFromServer(url, _dispatchers.promosDispatcher);
+	        (0, _dispatchers.searchTypeDispatcher)('promos');
 	    } else if (location.pathname.indexOf("/doctors/") == 0) {
 	        loadResultsFromServer(url, _dispatchers.docIndDispatcher);
 	        (0, _dispatchers.searchTypeDispatcher)('doctors');
 	    } else if (location.pathname.indexOf("/clinics/") == 0) {
 	        loadResultsFromServer(url, _dispatchers.clinIndDispatcher);
 	        (0, _dispatchers.searchTypeDispatcher)('clinics');
-	    } else if (location.pathname.indexOf("/schedule/") == 0) {
-	        loadResultsFromServer("/api/doctors/" + location.pathname.substring(10, location.pathname.length), _dispatchers.docIndDispatcher);
-	    } else if (location.pathname.indexOf("/promos") == 0) {
+	    } else if (location.pathname.indexOf("/promos/") == 0) {
 	        loadResultsFromServer(url, _dispatchers.promosDispatcher);
 	        (0, _dispatchers.searchTypeDispatcher)('promos');
+	    } else if (location.pathname.indexOf("/schedule/") == 0) {
+	        loadResultsFromServer("/api/doctors/" + location.pathname.substring(10, location.pathname.length), _dispatchers.docIndDispatcher);
 	    }
 	}
 
@@ -2008,7 +2011,7 @@
 	        { className: 'main' },
 	        React.createElement(
 	          Link,
-	          { to: '/promos', className: 'promo-btn' },
+	          { to: '/search/promos', className: 'promo-btn' },
 	          'Promo\xE7\xF5es'
 	        ),
 	        React.createElement(
@@ -11872,7 +11875,7 @@
 	            }]);
 	            this.props.history.pushState(null, url);
 	        } else {
-	            var url = (0, _utils.formUrl)('/promos', [{
+	            var url = (0, _utils.formUrl)('/search/promos', [{
 	                name: 'speciality',
 	                value: tempValue
 	            }, {
@@ -11932,12 +11935,12 @@
 	            }]);
 	            this.props.history.pushState(null, url);
 	        } else {
-	            var url = (0, _utils.formUrl)('/promos', [{
+	            var url = (0, _utils.formUrl)('/search/promos', [{
 	                name: 'speciality',
-	                value: tempValue
+	                value: this.props.specialityId
 	            }, {
 	                name: 'region',
-	                value: this.props.regionId
+	                value: tempValue
 	            }, {
 	                name: 'page',
 	                value: 1
@@ -30802,7 +30805,7 @@
 	          { className: 'page-footer__item' },
 	          React.createElement(
 	            'a',
-	            { href: 'login', className: 'page-footer__link' },
+	            { href: '/login', className: 'page-footer__link' },
 	            'Login'
 	          )
 	        ),
@@ -30811,7 +30814,7 @@
 	          { className: 'page-footer__item' },
 	          React.createElement(
 	            'a',
-	            { href: 'about', className: 'page-footer__link' },
+	            { href: '/about', className: 'page-footer__link' },
 	            'Sobre n\xF3s'
 	          )
 	        ),
@@ -30820,7 +30823,7 @@
 	          { className: 'page-footer__item' },
 	          React.createElement(
 	            'a',
-	            { href: 'faq', className: 'page-footer__link' },
+	            { href: '/faq', className: 'page-footer__link' },
 	            'FAQ'
 	          )
 	        ),
@@ -30829,7 +30832,7 @@
 	          { className: 'page-footer__item' },
 	          React.createElement(
 	            'a',
-	            { href: 'terms', className: 'page-footer__link' },
+	            { href: '/terms', className: 'page-footer__link' },
 	            'Termos e condi\xE7\xF5es'
 	          )
 	        ),
@@ -30838,7 +30841,7 @@
 	          { className: 'page-footer__item' },
 	          React.createElement(
 	            'a',
-	            { href: 'prices', className: 'page-footer__link' },
+	            { href: '/prices', className: 'page-footer__link' },
 	            'Programa de Parceiros'
 	          )
 	        ),
@@ -32042,7 +32045,7 @@
 
 
 	// module
-	exports.push([module.id, "@charset \"UTF-8\";\n/*Normalize*/\n/**\n * 1. Set default font family to sans-serif.\n * 2. Prevent iOS text size adjust after orientation change, without disabling\n *    user zoom.\n */\nhtml {\n  box-sizing: border-box;\n  font-family: sans-serif;\n  /* 1 */\n  -webkit-text-size-adjust: 100%;\n  /* 2 */\n  -ms-text-size-adjust: 100%;\n  /* 2 */ }\n\n*,\n*:before,\n*:after {\n  box-sizing: border-box; }\n\n* {\n  margin: 0;\n  padding: 0; }\n\n/**\n * Remove default margin.\n */\nbody {\n  margin: 0;\n  padding: 0; }\n\n/* HTML5 display definitions\n   ========================================================================== */\n/**\n * Correct `block` display not defined for any HTML5 element in IE 8/9.\n * Correct `block` display not defined for `details` or `summary` in IE 10/11\n * and Firefox.\n * Correct `block` display not defined for `main` in IE 11.\n */\narticle,\naside,\ndetails,\nfigcaption,\nfigure,\nfooter,\nheader,\nhgroup,\nmain,\nmenu,\nnav,\nsection,\nsummary {\n  display: block; }\n\n/**\n * 1. Correct `inline-block` display not defined in IE 8/9.\n * 2. Normalize vertical alignment of `progress` in Chrome, Firefox, and Opera.\n */\naudio,\ncanvas,\nprogress,\nvideo {\n  display: inline-block;\n  /* 1 */\n  vertical-align: baseline;\n  /* 2 */ }\n\n/**\n * Prevent modern browsers from displaying `audio` without controls.\n * Remove excess height in iOS 5 devices.\n */\naudio:not([controls]) {\n  display: none;\n  height: 0; }\n\n/**\n * Address `[hidden]` styling not present in IE 8/9/10.\n * Hide the `template` element in IE 8/9/11, Safari, and Firefox < 22.\n */\n[hidden],\ntemplate {\n  display: none; }\n\n/* Links\n   ========================================================================== */\n/**\n * Remove the gray background color from active links in IE 10.\n */\na {\n  text-decoration: underline;\n  background-color: transparent;\n  cursor: pointer; }\n\n/**\n * Improve readability when focused and also mouse hovered in all browsers.\n */\na:active,\na:hover {\n  outline: 0; }\n\n/* Text-level semantics\n   ========================================================================== */\n/**\n * Address styling not present in IE 8/9/10/11, Safari, and Chrome.\n */\nabbr[title] {\n  border-bottom: 1px dotted; }\n\n/**\n * Address style set to `bolder` in Firefox 4+, Safari, and Chrome.\n */\nb,\nstrong {\n  font-weight: bold; }\n\n/**\n * Address styling not present in Safari and Chrome.\n */\ndfn {\n  font-style: italic; }\n\n/**\n * Address variable `h1` font-size and margin within `section` and `article`\n * contexts in Firefox 4+, Safari, and Chrome.\n */\nh1 {\n  /*font-size: 2em;\n  margin: 0.67em 0;*/ }\n\nh1,\nh2,\nh3,\nh4,\np,\nul {\n  margin: 0;\n  padding: 0; }\n\nul {\n  list-style: none; }\n\n/**\n * Address styling not present in IE 8/9.\n */\nmark {\n  color: #000000;\n  background: #ffff00; }\n\n/**\n * Address inconsistent and variable font size in all browsers.\n */\nsmall {\n  font-size: 80%; }\n\n/**\n * Prevent `sub` and `sup` affecting `line-height` in all browsers.\n */\nsub,\nsup {\n  position: relative;\n  font-size: 75%;\n  line-height: 0;\n  vertical-align: baseline; }\n\nsub {\n  bottom: -0.25em; }\n\n/* Embedded content\n   ========================================================================== */\n/**\n * Remove border when inside `a` element in IE 8/9/10.\n */\nimg {\n  max-width: 100%;\n  height: auto;\n  vertical-align: bottom;\n  border: 0; }\n\n/**\n * Correct overflow not hidden in IE 9/10/11.\n */\nsvg:not(:root) {\n  overflow: hidden; }\n\n/* Grouping content\n   ========================================================================== */\n/**\n * Address margin not present in IE 8/9 and Safari.\n */\n/**\n * Address differences between Firefox and other browsers.\n */\nhr {\n  box-sizing: content-box;\n  height: 0; }\n\n/**\n * Contain overflow in all browsers.\n */\npre {\n  overflow: auto; }\n\n/**\n * Address odd `em`-unit font size rendering in all browsers.\n */\ncode,\nkbd,\npre,\nsamp {\n  font-size: 1em;\n  font-family: monospace, monospace; }\n\n/* Forms\n   ========================================================================== */\n/**\n * Known limitation: by default, Chrome and Safari on OS X allow very limited\n * styling of `select`, unless a `border` property is set.\n */\n/**\n * 1. Correct color not being inherited.\n *    Known issue: affects color of disabled elements.\n * 2. Correct font properties not being inherited.\n * 3. Address margins set differently in Firefox 4+, Safari, and Chrome.\n */\nbutton,\ninput,\noptgroup,\nselect,\ntextarea {\n  margin: 0;\n  /* 3 */\n  padding: 0;\n  font: inherit;\n  /* 2 */\n  color: inherit;\n  /* 1 */\n  outline: none; }\n\n/**\n * Address `overflow` set to `hidden` in IE 8/9/10/11.\n */\nbutton {\n  overflow: visible;\n  border: 0; }\n\n/**\n * Address inconsistent `text-transform` inheritance for `button` and `select`.\n * All other form control elements do not inherit `text-transform` values.\n * Correct `button` style inheritance in Firefox, IE 8/9/10/11, and Opera.\n * Correct `select` style inheritance in Firefox.\n */\nbutton,\nselect {\n  text-transform: none; }\n\n/**\n * 1. Avoid the WebKit bug in Android 4.0.* where (2) destroys native `audio`\n *    and `video` controls.\n * 2. Correct inability to style clickable `input` types in iOS.\n * 3. Improve usability and consistency of cursor style between image-type\n *    `input` and others.\n */\nbutton,\nhtml input[type=\"button\"],\ninput[type=\"reset\"],\ninput[type=\"submit\"] {\n  cursor: pointer;\n  /* 3 */\n  -webkit-appearance: button;\n  /* 2 */ }\n\n/**\n * Re-set default cursor for disabled elements.\n */\nbutton[disabled],\nhtml input[disabled] {\n  cursor: default; }\n\n/**\n * Remove inner padding and border in Firefox 4+.\n */\nbutton::-moz-focus-inner,\ninput::-moz-focus-inner {\n  padding: 0;\n  border: 0;\n  outline: none; }\n\n/**\n * Address Firefox 4+ setting `line-height` on `input` using `!important` in\n * the UA stylesheet.\n */\ninput {\n  line-height: normal; }\n\n/**\n * It's recommended that you don't attempt to style these elements.\n * Firefox's implementation doesn't respect box-sizing, padding, or width.\n *\n * 1. Address box sizing set to `content-box` in IE 8/9/10.\n * 2. Remove excess padding in IE 8/9/10.\n */\ninput[type=\"checkbox\"],\ninput[type=\"radio\"] {\n  box-sizing: border-box;\n  /* 1 */\n  padding: 0;\n  /* 2 */ }\n\n/**\n * Fix the cursor style for Chrome's increment/decrement buttons. For certain\n * `font-size` values of the `input`, it causes the cursor style of the\n * decrement button to change from `default` to `text`.\n */\ninput[type=\"number\"]::-webkit-inner-spin-button,\ninput[type=\"number\"]::-webkit-outer-spin-button {\n  height: auto; }\n\n/**\n * 1. Address `appearance` set to `searchfield` in Safari and Chrome.\n * 2. Address `box-sizing` set to `border-box` in Safari and Chrome\n *    (include `-moz` to future-proof).\n */\ninput[type=\"search\"] {\n  box-sizing: border-box;\n  -webkit-appearance: textfield;\n  /* 1 */\n  /* 2 */ }\n\n/**\n * Remove inner padding and search cancel button in Safari and Chrome on OS X.\n * Safari (but not Chrome) clips the cancel button when the search input has\n * padding (and `textfield` appearance).\n */\ninput[type=\"search\"]::-webkit-search-cancel-button,\ninput[type=\"search\"]::-webkit-search-decoration {\n  -webkit-appearance: none; }\n\n/**\n * Define consistent border, margin, and padding.\n */\nfieldset {\n  margin: 0;\n  padding: 0;\n  border: 0; }\n\n/**\n * 1. Correct `color` not being inherited in IE 8/9/10/11.\n * 2. Remove padding so people aren't caught out if they zero out fieldsets.\n */\nlegend {\n  padding: 0;\n  /* 2 */\n  border: 0;\n  /* 1 */ }\n\n/**\n * Remove default vertical scrollbar in IE 8/9/10/11.\n */\ntextarea {\n  overflow: auto; }\n\n/**\n * Don't inherit the `font-weight` (applied by a rule above).\n * NOTE: the default cannot safely be changed in Chrome and Safari on OS X.\n */\noptgroup {\n  font-weight: bold; }\n\n/* Tables\n   ========================================================================== */\n/**\n * Remove most spacing between table cells.\n */\ntable {\n  border-collapse: collapse;\n  border-spacing: 0; }\n\ntd,\nth {\n  padding: 0; }\n\n.invisible, input[type=\"checkbox\"],\ninput[type=\"radio\"], .shadow-layer.invisible, .alert.invisible {\n  display: none; }\n\n.mixin-pseudo, .form__item input[type=\"checkbox\"] + label:before, .form__item input[type=\"checkbox\"]:checked + label:after, .form--make-appointment .suggestion__item input[type=\"radio\"] + label:before, .form--make-appointment .suggestion__item input[type=\"radio\"]:checked + label:after, .header-nav--promo-active:after, .breadcrumbs__item:not(:last-of-type):after, .filters__sort-item--active:after, .filters__sort-item:hover:after, .filters__type-item input[type=\"radio\"] + label:before, .filters__type-item input[type=\"radio\"]:checked + label:after, .filters__type-item input[type=\"checkbox\"] + label:before, .filters__type-item input[type=\"checkbox\"]:checked + label:after, .schedule:before, .schedule__block--left:before, .schedule__block--left:after, .calendar-legend span:after, .admin-list__line.disabled:before, .rating__overall:before, .price__block--for-free:before {\n  content: \"\";\n  position: absolute;\n  display: block; }\n\n.mixin-inline-block, .cancel, .form__item input[type=\"checkbox\"] + label, .form--make-appointment .suggestion__item input[type=\"radio\"] + label, .filters__type-item input[type=\"radio\"] + label, .filters__type-item input[type=\"checkbox\"] + label {\n  display: inline-block;\n  vertical-align: baseline; }\n\n.mixin-image-forms, .no-image, .form__item--image img,\n.form__item--image .no-image {\n  width: 70px;\n  height: 70px;\n  margin-right: 20px; }\n\nhtml {\n  min-height: 100vh;\n  overflow-y: scroll; }\n\nbody {\n  position: relative;\n  height: 100vh;\n  background-color: #ffffff;\n  background-image: url(\"https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/main_bg.png\"); }\n\n* {\n  font-family: \"Korolev\", Tahoma, Arial, sans-serif; }\n\np {\n  line-height: normal; }\n\nbutton {\n  background: none;\n  cursor: pointer; }\n\ninput,\ntextarea {\n  display: block; }\n\ninput[type=\"password\"],\ninput[type=\"text\"],\ntextarea {\n  background: #ffffff;\n  border: 1px solid #2bb673;\n  font-weight: 300;\n  font-size: 14px;\n  color: #6d6e71;\n  transition: box-shadow 0.5s ease; }\n  input[type=\"password\"]:hover,\n  input[type=\"text\"]:hover,\n  textarea:hover {\n    box-shadow: inset 0 0 0 1px #2bb673; }\n  input[type=\"password\"]:focus,\n  input[type=\"text\"]:focus,\n  textarea:focus {\n    box-shadow: inset 0 0 0 1px #2bb673; }\n\ninput[type=\"password\"],\ninput[type=\"text\"] {\n  height: 33px;\n  line-height: 33px;\n  text-align: center; }\n\ntextarea {\n  margin: 0;\n  padding: 10px;\n  line-height: 1.5;\n  resize: vertical; }\n\n.container {\n  width: 900px; }\n  .container .main,\n  .container .page-footer {\n    padding: 20px 25px; }\n  .container--user {\n    display: flex;\n    flex-direction: column;\n    min-height: 100vh;\n    margin: 0 auto;\n    box-shadow: 0 0 10px 0 #a6a9ab;\n    background: #ffffff; }\n    .container--user .page-header {\n      display: flex;\n      align-items: center;\n      min-height: 100px;\n      padding: 20px 25px; }\n    .container--user .page-header,\n    .container--user .page-footer {\n      background: #d1ecee; }\n    .container--user .main {\n      position: relative;\n      flex-grow: 1; }\n      .container--user .main__content {\n        display: flex; }\n        .container--user .main__content-wrapper {\n          display: flex;\n          justify-content: space-between;\n          align-items: center; }\n        .container--user .main__content-header {\n          max-width: 75%;\n          text-transform: uppercase;\n          font-weight: 500;\n          font-size: 30px;\n          color: #2bb673; }\n        .container--user .main__content-additional > * {\n          font-weight: 300;\n          font-size: 16px;\n          color: #2bb673; }\n        .container--user .main__content-block {\n          flex-grow: 1;\n          flex-basis: 75%; }\n      .container--user .main__side-block {\n        flex-basis: 20%;\n        margin-left: 10px;\n        padding-left: 10px;\n        border-left: 1px solid #2bb673; }\n      .container--user .main__page-title {\n        display: flex;\n        align-items: center;\n        text-transform: uppercase;\n        font-weight: 500;\n        font-size: 76px;\n        color: #2bb673; }\n        .container--user .main__page-title--lower {\n          margin-left: 10px;\n          font-size: 24px; }\n        .container--user .main__page-title--none {\n          text-transform: none; }\n      .container--user .main .select {\n        margin-top: 30px;\n        margin-bottom: 50px; }\n    .container--user .promo-btn, .container--user .header-nav__promo {\n      position: absolute;\n      top: 0;\n      right: 25px; }\n  .container--admin {\n    margin: 30px auto; }\n    .container--admin .main {\n      background: #d1ecee; }\n      .container--admin .main__header {\n        margin-bottom: 10px; }\n        .container--admin .main__header .logo {\n          margin-bottom: 10px;\n          margin-left: auto; }\n    .container--admin .page-footer {\n      background: #bee4e7; }\n\n.promo-btn, .header-nav__promo {\n  padding: 0 10px;\n  text-align: center;\n  text-transform: uppercase;\n  text-decoration: none;\n  background: #ee1d24;\n  transition: background 0.5s ease;\n  font-weight: 600;\n  font-size: 20px;\n  color: #ffffff; }\n  .promo-btn:hover, .header-nav__promo:hover {\n    background: #2bb673; }\n  .promo-btn:active, .header-nav__promo:active {\n    background: #d1ecee; }\n\n.index-header {\n  margin-top: 20px;\n  margin-bottom: 50px; }\n  .index-header__item {\n    text-align: center;\n    text-transform: uppercase;\n    font-weight: 300;\n    font-size: 40px;\n    color: #2bb673; }\n    .index-header__item:last-of-type {\n      font-size: 30px; }\n\n.add-edit {\n  display: block;\n  margin-bottom: 10px;\n  line-height: 40px;\n  text-align: center;\n  text-transform: uppercase;\n  text-decoration: none;\n  background: #2bb673;\n  transition: background 0.5s ease;\n  font-weight: 500;\n  font-size: 24px;\n  color: #ffffff; }\n  .add-edit:hover {\n    background: #3a673d; }\n  .add-edit:active {\n    background: #acdde0; }\n  .add-edit i {\n    margin-right: 5px; }\n\n.add-new-line, .schedule__btn {\n  text-align: center;\n  font-weight: 300;\n  font-size: 14px;\n  color: #2bb673; }\n  .add-new-line:hover, .schedule__btn:hover {\n    color: #3a673d; }\n  .add-new-line:active, .schedule__btn:active {\n    color: #acdde0; }\n  .add-new-line i:hover, .schedule__btn i:hover {\n    color: #ee1d24; }\n  .add-new-line i:active, .schedule__btn i:active {\n    color: #acdde0; }\n\n.cancel {\n  margin-bottom: 10px;\n  padding: 0 10px;\n  line-height: 33px;\n  text-decoration: none;\n  background: #ee1d24;\n  border-radius: 3px;\n  transition: background 0.5s ease;\n  font-weight: 500;\n  font-size: 16px;\n  color: #ffffff; }\n  .cancel i {\n    margin-right: 3px; }\n  .cancel:hover, .cancel:active {\n    background: #c90f15; }\n\n.disabled {\n  opacity: 0.5; }\n  .disabled * {\n    cursor: default; }\n  .disabled a {\n    visibility: hidden; }\n\n.edit, .upload-image input[type=\"file\"] + label {\n  cursor: pointer;\n  transition: all 0.5s ease;\n  font-weight: 300;\n  font-size: 14px;\n  color: #2bb673; }\n  .edit:hover, .upload-image input[type=\"file\"] + label:hover {\n    color: #3a673d; }\n  .edit:active, .upload-image input[type=\"file\"] + label:active {\n    color: #acdde0; }\n  .edit i, .upload-image input[type=\"file\"] + label i {\n    margin-right: 2px; }\n  .edit--cancel {\n    color: #ee1d24; }\n    .edit--cancel:hover {\n      color: #c90f15; }\n    .edit--cancel:active {\n      color: #acdde0; }\n\n.logo {\n  display: block;\n  width: 100px;\n  height: 30px;\n  background: url(\"https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/logo.svg\") no-repeat center center;\n  background-size: contain; }\n\n.invalid-input input[type=\"text\"],\n.invalid-input input[type=\"password\"],\n.invalid-input textarea,\n.invalid-input .Select {\n  color: #ee1d24;\n  border: 1px solid #ee1d24; }\n  .invalid-input input[type=\"text\"]:hover,\n  .invalid-input input[type=\"password\"]:hover,\n  .invalid-input textarea:hover,\n  .invalid-input .Select:hover {\n    color: #ee1d24; }\n  .invalid-input input[type=\"text\"]:active,\n  .invalid-input input[type=\"password\"]:active,\n  .invalid-input textarea:active,\n  .invalid-input .Select:active {\n    color: #acdde0; }\n  .invalid-input input[type=\"text\"]:hover,\n  .invalid-input input[type=\"password\"]:hover,\n  .invalid-input textarea:hover,\n  .invalid-input .Select:hover {\n    box-shadow: inset 0 0 0 1px #ee1d24; }\n  .invalid-input input[type=\"text\"]:focus,\n  .invalid-input input[type=\"password\"]:focus,\n  .invalid-input textarea:focus,\n  .invalid-input .Select:focus {\n    color: #ee1d24;\n    box-shadow: inset 0 0 0 1px #ee1d24; }\n\n.invalid-input .Select input {\n  border-top: 1px solid #ee1d24;\n  border-bottom: 1px solid #ee1d24; }\n\n.invalid-input .Select:hover .Select-input > input {\n  box-shadow: inset 0 1px 0 0 #ee1d24, inset 0 -1px 0 0 #ee1d24; }\n\n.invalid-input.calendar {\n  box-shadow: inset 0 0 0 1px #ee1d24; }\n\n.upload-image i {\n  margin-right: 2px; }\n\n.upload-image input[type=\"file\"] {\n  display: none; }\n\n.upload-image label {\n  margin-right: 65px;\n  text-decoration: underline; }\n\n.upload-image__file-name {\n  white-space: nowrap;\n  cursor: default;\n  font-weight: 300;\n  font-size: 14px;\n  color: #2bb673; }\n\n.tip {\n  position: relative; }\n  .tip i {\n    position: relative;\n    z-index: 110;\n    margin-left: 5px;\n    color: #acdde0;\n    cursor: pointer; }\n    .tip i:hover {\n      color: #2bb673; }\n  .tip__text {\n    position: absolute;\n    top: 0;\n    left: 0;\n    z-index: 100;\n    display: none;\n    width: 250px;\n    padding: 20px 12px 15px;\n    line-height: 1.5;\n    background: #ffffff;\n    border-radius: 3px;\n    box-shadow: inset 0 0 0 1px #2bb673;\n    font-weight: 300;\n    font-size: 13px;\n    color: #6d6e71; }\n  .tip:focus {\n    outline: none; }\n    .tip:focus i {\n      color: #2bb673; }\n    .tip:focus .tip__text {\n      display: block; }\n\n.no-image {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  border: 1px solid #2bb673; }\n  .no-image > * {\n    font-weight: 500;\n    font-size: 30px;\n    color: #2bb673; }\n\n.captcha {\n  width: 185px;\n  height: 75px;\n  margin: 0 auto;\n  line-height: 75px;\n  text-align: center;\n  box-shadow: inset 0 0 0 1px #2bb673; }\n\n.warning-text {\n  display: flex;\n  align-items: baseline;\n  margin-bottom: 10px;\n  padding: 10px;\n  line-height: 1.5;\n  border: 1px solid #ee1d24;\n  font-weight: 300;\n  font-size: 14px;\n  color: #6d6e71; }\n  .warning-text i {\n    margin-right: 5px;\n    color: #ee1d24; }\n\n.terms {\n  position: absolute;\n  bottom: 0;\n  text-decoration: none;\n  font-style: italic;\n  border-bottom: 1px dashed #3a673d;\n  font-weight: 300;\n  font-size: 12px;\n  color: #3a673d; }\n  .terms:hover {\n    color: #2bb673; }\n  .terms:active {\n    color: #acdde0; }\n  .terms:hover {\n    border-color: #2bb673; }\n\n.map {\n  width: 100%;\n  height: 260px;\n  line-height: 260px;\n  text-align: center;\n  box-shadow: inset 0 0 0 1px #2bb673; }\n  .map > * {\n    width: 100%;\n    height: 100%;\n    border: 0; }\n\n.icon-paid {\n  color: #ffcc66; }\n\n.icon-in-search, .icon-edit {\n  color: #2bb673; }\n\n.icon-not-in-search {\n  color: #ee1d24; }\n\n.status--paid:before {\n  color: #ffcc66;\n  content: \"\\F153\";\n  position: absolute;\n  display: block;\n  font-family: \"FontAwesome\"; }\n\n.status--in-search:before {\n  color: #2bb673;\n  content: \"\\F00C\";\n  position: absolute;\n  display: block;\n  font-family: \"FontAwesome\"; }\n\n.status--not-in-search:before {\n  color: #ee1d24;\n  content: \"\\F00D\";\n  position: absolute;\n  display: block;\n  font-family: \"FontAwesome\"; }\n\n.status--paid:before, .status--in-search:before, .status--not-in-search:before {\n  position: static; }\n\n.status-clinic > * {\n  width: 16px;\n  height: 16px;\n  margin: 0 auto; }\n\n.status-clinic--inactive > * {\n  background: url(\"https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-status-inactive.svg\"); }\n\n.status-clinic--completed > * {\n  background: url(\"https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-status-completed.svg\"); }\n\n.status-clinic--registered > * {\n  background: url(\"https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-status-registered.svg\"); }\n\n.status-clinic--visited > * {\n  background: url(\"https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-status-visited.svg\"); }\n\n.form {\n  width: 100%;\n  padding: 10px 0; }\n  .form fieldset {\n    padding: 10px 0; }\n    .form fieldset > *:not(:last-child) {\n      margin-bottom: 10px; }\n  .form__options {\n    display: flex; }\n    .form__options--radio {\n      width: 315px; }\n      .form__options--radio .form__item {\n        flex-grow: 1;\n        margin-bottom: 0;\n        transition: all 0.5s ease; }\n  .form__title {\n    display: flex;\n    justify-content: center;\n    margin-bottom: 10px;\n    text-transform: uppercase;\n    font-weight: 500;\n    font-size: 20px;\n    color: #2bb673; }\n  .form__header {\n    position: relative;\n    display: block;\n    width: 100%;\n    text-transform: uppercase;\n    font-weight: 500;\n    font-size: 20px;\n    color: #a6a9ab; }\n    .form__header--lower {\n      text-transform: lowercase; }\n    .form__header .edit, .form__header .upload-image input[type=\"file\"] + label, .upload-image .form__header input[type=\"file\"] + label {\n      position: absolute;\n      top: 4px;\n      right: 0;\n      text-transform: none; }\n  .form__label, .form__item label {\n    min-width: 20%;\n    font-weight: 500;\n    font-size: 16px;\n    color: #3a673d; }\n  .form__item {\n    display: flex;\n    line-height: 33px; }\n    .form__item input[type=\"text\"],\n    .form__item input[type=\"password\"] {\n      width: 315px;\n      max-height: 33px;\n      padding: 0 10px; }\n    .form__item textarea {\n      flex-grow: 1;\n      width: 100%;\n      min-height: 150px; }\n    .form__item sup {\n      top: -5px;\n      color: #ee1d24; }\n    .form__item input[type=\"checkbox\"] + label {\n      position: relative;\n      padding-left: 20px;\n      cursor: pointer; }\n      .form__item input[type=\"checkbox\"] + label:before {\n        top: 9px;\n        left: 0;\n        width: 15px;\n        height: 15px;\n        box-shadow: inset 0 0 0 1px #2bb673; }\n    .form__item input[type=\"checkbox\"]:checked + label:after {\n      top: 13px;\n      left: 4px;\n      width: 7px;\n      height: 7px;\n      background: #2bb673; }\n    .form__item input[type=\"radio\"] + label {\n      width: 100%;\n      text-align: center;\n      background: #ffffff;\n      box-shadow: inset 0 0 0 1px #2bb673;\n      cursor: pointer;\n      transition: box-shadow 0.5s ease;\n      font-weight: 300;\n      font-size: 14px;\n      color: #6d6e71; }\n    .form__item input[type=\"radio\"]:checked + label {\n      color: #ffffff;\n      background: #2bb673; }\n    .form__item input[type=\"radio\"] + label:before {\n      border-radius: 50%; }\n    .form__item input[type=\"radio\"]:checked + label:after {\n      border-radius: 50%; }\n    .form__item .tip:hover {\n      outline: none; }\n      .form__item .tip:hover i {\n        color: #2bb673; }\n      .form__item .tip:hover .tip__text {\n        display: block; }\n    .form__item--notice {\n      line-height: 1.2;\n      color: #a6a9ab; }\n    .form__item--image {\n      align-items: center; }\n      .form__item--image img,\n      .form__item--image .no-image {\n        border-radius: 50%; }\n      .form__item--image-logo img,\n      .form__item--image-logo .no-image {\n        border-radius: 0; }\n    .form__item--full-width input,\n    .form__item--full-width input[type=\"text\"],\n    .form__item--full-width input[type=\"password\"],\n    .form__item--full-width textarea {\n      flex-grow: 1;\n      width: 100%; }\n    .form__item--terms-checkbox {\n      justify-content: center;\n      margin: 20px 0;\n      font-style: italic;\n      font-weight: 300;\n      font-size: 16px; }\n      .form__item--terms-checkbox a {\n        color: inherit;\n        text-decoration: none;\n        border-bottom: 1px dashed #3a673d; }\n        .form__item--terms-checkbox a:hover, .form__item--terms-checkbox a:active {\n          color: #2bb673;\n          border-color: #2bb673; }\n  .form__value {\n    font-weight: 300;\n    font-size: 16px;\n    color: #6d6e71; }\n    .form__value--info {\n      line-height: 1.5; }\n  .form__upload-promo-image {\n    margin-bottom: 10px; }\n    .form__upload-promo-image .upload-image {\n      margin-left: 20%; }\n    .form__upload-promo-image .no-image {\n      flex-grow: 1;\n      height: 150px;\n      margin-right: 0;\n      border-radius: 0; }\n      .form__upload-promo-image .no-image > * {\n        font-size: 100px; }\n  .form__list {\n    margin-top: -10px; }\n    .form__list .form__item {\n      margin-bottom: 0; }\n      .form__list .form__item span {\n        width: 315px;\n        text-align: center;\n        border-bottom: 1px solid #2bb673;\n        font-weight: 300;\n        font-size: 14px;\n        color: #6d6e71; }\n      .form__list .form__item:last-of-type span {\n        border: 0; }\n  .form__login-help-block {\n    display: flex;\n    justify-content: space-between;\n    margin-top: 20px;\n    font-style: italic; }\n    .form__login-help-block > * {\n      font-weight: 300;\n      font-size: 14px;\n      color: #3a673d; }\n  .form__btn {\n    margin: 0 auto; }\n  .form--user-login {\n    width: 50%;\n    margin: 0 auto;\n    border-top: 0; }\n    .form--user-login .form__item {\n      display: block;\n      margin-bottom: 10px; }\n  .form--doctors-page {\n    border-top: 1px solid #2bb673; }\n    .form--doctors-page .form__item label.or {\n      color: #2bb673;\n      text-transform: uppercase; }\n    .form--doctors-page .form__item--name .rating {\n      margin-left: auto; }\n    .form--doctors-page .form__options {\n      justify-content: space-between; }\n    .form--doctors-page .calendar {\n      margin: 50px auto 15px; }\n  .form--info-page section:first-of-type {\n    margin-bottom: 10px;\n    padding-bottom: 10px;\n    border-bottom: 1px solid #2bb673; }\n  .form--info-page .form__item {\n    margin-bottom: 10px; }\n  .form--modal {\n    position: relative;\n    border-top: 0; }\n    .form--modal fieldset:not(:last-of-type) {\n      border-bottom: 1px solid #2bb673; }\n    .form--modal .form__item .add-new-line, .form--modal .form__item .schedule__btn {\n      width: 60px;\n      margin-left: 10px; }\n    .form--modal .form__login-help-block {\n      justify-content: flex-end;\n      margin-bottom: 10px; }\n  .form--promo-page .form__item .rdt input[type=\"text\"] {\n    width: 157.5px; }\n  .form--promo-page .form__item--image img {\n    flex-grow: 1;\n    height: 150px;\n    margin-right: 0;\n    border-radius: 0; }\n  .form--promo-page .form__item--image .upload-image {\n    margin-left: 20%; }\n  .form--appointments-page {\n    background: #d1ecee;\n    border-top: 1px solid #2bb673; }\n    .form--appointments-page .calendar {\n      margin: 0 auto; }\n      .form--appointments-page .calendar-times__time .status {\n        cursor: pointer; }\n  .form--make-appointment .calendar {\n    margin: 0 auto;\n    margin-bottom: 10px; }\n  .form--make-appointment .suggestion {\n    padding: 10px;\n    border: 1px dotted #2bb673;\n    font-weight: 500;\n    font-size: 16px; }\n    .form--make-appointment .suggestion__title {\n      margin-bottom: 10px;\n      color: #3a673d; }\n    .form--make-appointment .suggestion__item {\n      display: flex;\n      margin-bottom: 10px;\n      line-height: 1.5;\n      color: #6d6e71; }\n      .form--make-appointment .suggestion__item label {\n        max-width: 85%; }\n        .form--make-appointment .suggestion__item label > * {\n          display: inline-block;\n          color: #6d6e71; }\n          .form--make-appointment .suggestion__item label > *:hover {\n            color: #2bb673; }\n          .form--make-appointment .suggestion__item label > *:active {\n            color: #acdde0; }\n      .form--make-appointment .suggestion__item input[type=\"radio\"] + label {\n        position: relative;\n        padding-left: 20px;\n        cursor: pointer; }\n        .form--make-appointment .suggestion__item input[type=\"radio\"] + label:before {\n          top: 79996.5px;\n          left: 0;\n          width: 15px;\n          height: 15px;\n          border-radius: 50%;\n          box-shadow: inset 0 0 0 1px #2bb673; }\n      .form--make-appointment .suggestion__item input[type=\"radio\"]:checked + label:after {\n        top: 80000.5px;\n        left: 4px;\n        width: 7px;\n        height: 7px;\n        background: #2bb673;\n        border-radius: 50%; }\n    .form--make-appointment .suggestion__clinic {\n      margin-right: 10px; }\n    .form--make-appointment .suggestion__info {\n      display: flex;\n      flex-grow: 1;\n      justify-content: flex-end;\n      text-align: right; }\n    .form--make-appointment .suggestion__time {\n      margin-left: 10px; }\n\n.score-points {\n  display: flex;\n  justify-content: space-between;\n  width: 30%; }\n  .score-points > input[type=\"radio\"] + label {\n    display: block;\n    width: 38px;\n    min-width: 0;\n    height: 38px;\n    background: #2bb673;\n    border-radius: 50%;\n    box-shadow: none;\n    cursor: pointer; }\n  .score-points > input[type=\"radio\"]:checked ~ label {\n    background: #ffffff;\n    border: 1px solid #2bb673; }\n  .score-points > input[type=\"radio\"]:checked + label {\n    background: #2bb673; }\n\n.Select {\n  position: relative;\n  background: #ffffff;\n  cursor: pointer;\n  font-weight: 600;\n  font-size: 13px;\n  color: #2bb673; }\n  .Select-control {\n    position: relative;\n    display: flex; }\n  .Select > .Select-control .Select-value, .Select-placeholder {\n    position: absolute;\n    right: 0;\n    bottom: 0;\n    left: 0; }\n  .Select-placeholder {\n    color: #939598; }\n  .Select-input {\n    width: 96%;\n    outline: none; }\n    .Select-input > input {\n      box-sizing: border-box !important;\n      max-width: 96%;\n      margin-top: -1px;\n      border: 0;\n      box-shadow: none; }\n  .Select-arrow-zone, .Select-clear-zone {\n    position: relative;\n    text-align: center; }\n  .Select-clear-zone {\n    width: 15px; }\n    .Select-clear-zone:hover:before {\n      color: #ee1d24; }\n    .Select-clear-zone:before {\n      top: 10px;\n      left: 0;\n      line-height: 1;\n      color: #939598;\n      transition: all 0.5s ease;\n      font-weight: 300;\n      font-size: 12px;\n      content: \"\\F00D\";\n      position: absolute;\n      display: block;\n      font-family: \"FontAwesome\"; }\n  .Select-clear {\n    display: none; }\n  .Select-arrow {\n    display: block;\n    width: 0;\n    height: 0;\n    border-top: 8px solid #2bb673;\n    border-right: 4px solid transparent;\n    border-left: 4px solid transparent; }\n  .Select-menu-outer {\n    position: absolute;\n    top: 100%;\n    left: 0;\n    z-index: 100;\n    width: 100%;\n    margin-top: -1px;\n    background: #ffffff;\n    border: 1px solid #2bb673;\n    border-top: 1px solid #d1ecee; }\n  .Select-menu {\n    max-height: 300px;\n    overflow-y: auto; }\n  .Select-noresults, .Select-option, form .Select-search-prompt {\n    display: flex;\n    align-items: center;\n    min-height: 33px;\n    padding: 5px 7px;\n    line-height: 1.5;\n    color: #6d6e71; }\n  .Select-option, form .Select-search-prompt {\n    cursor: pointer; }\n    .Select-option.is-selected, form .is-selected.Select-search-prompt {\n      color: #2bb673; }\n    .Select-option.is-focused, form .is-focused.Select-search-prompt {\n      color: #ffffff;\n      background-color: #2bb673; }\n  .Select-noresults {\n    color: #adafb1;\n    cursor: default; }\n\n.has-value.is-pseudo-focused .Select-input {\n  opacity: 0; }\n\nform .Select {\n  width: 315px;\n  min-width: 315px;\n  height: 33px;\n  margin-bottom: 10px;\n  padding: 0 10px;\n  line-height: 33px;\n  border: 1px solid #2bb673;\n  transition: box-shadow 0.5s ease; }\n  form .Select-placeholder {\n    font-weight: 300;\n    font-size: 14px;\n    color: #6d6e71; }\n  form .Select-input > input {\n    height: 33px;\n    line-height: inherit;\n    border-top: 1px solid #2bb673;\n    border-bottom: 1px solid #2bb673;\n    transition: box-shadow 0.5s ease; }\n  form .Select-arrow-zone {\n    padding-top: 12.5px; }\n  form .Select-menu-outer {\n    left: 0;\n    margin-top: -2px; }\n  form .Select:hover {\n    box-shadow: inset 0 0 0 1px #2bb673; }\n    form .Select:hover .Select-input > input {\n      box-shadow: inset 0 1px 0 0 #2bb673, inset 0 -1px 0 0 #2bb673; }\n\n.shadow-layer {\n  position: fixed;\n  top: 0;\n  z-index: 99999;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  width: 100%;\n  height: 100%;\n  background: rgba(255, 255, 255, 0.8); }\n  .shadow-layer i {\n    margin: 30% 50%;\n    font-size: 100px;\n    color: #2bb673; }\n\n.alert {\n  position: fixed;\n  top: 0;\n  z-index: 1000;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  width: 100%;\n  height: 100%;\n  background: rgba(0, 0, 0, 0.6); }\n  .alert-block {\n    position: relative;\n    width: 500px;\n    padding: 20px 25px 20px;\n    font-size: 0;\n    line-height: 1.5;\n    text-align: center;\n    background: #ffffff;\n    font-weight: 500;\n    font-size: 16px;\n    color: #221e1f; }\n    .alert-block .alert__title {\n      text-transform: uppercase;\n      font-weight: 600;\n      font-size: 44px; }\n      .alert-block .alert__title .thin {\n        font-weight: 300; }\n    .alert-block--success {\n      box-shadow: 0 0 0 2px #2bb673; }\n      .alert-block--success .alert__title {\n        color: #2bb673; }\n    .alert-block--fail, .alert-block--confirm {\n      box-shadow: 0 0 0 2px #ee1d24; }\n      .alert-block--fail .alert__title, .alert-block--confirm .alert__title {\n        color: #ee1d24; }\n  .alert__status {\n    font-weight: 300;\n    font-size: 18px;\n    color: #6d6e71; }\n  .alert__text {\n    text-align: justify;\n    font-weight: 300;\n    font-size: 14px;\n    color: #6d6e71; }\n    .alert__text--additional {\n      margin: 20px 0 20px;\n      font-size: 18px;\n      text-align: center;\n      text-transform: uppercase; }\n    .alert__text--error {\n      margin-top: 20px;\n      color: #ee1d24; }\n      .alert__text--error a {\n        font-weight: 600; }\n    .alert__text--warning {\n      text-align: center; }\n      .alert__text--warning .attention {\n        font-weight: 600;\n        color: #ee1d24; }\n  .alert__close {\n    position: absolute;\n    top: 5px;\n    right: 5px;\n    font-size: 16px;\n    line-height: 1; }\n    .alert__close:hover {\n      color: #ee1d24; }\n    .alert__close:active {\n      color: #acdde0; }\n  .alert-info {\n    margin: 0 -25px;\n    margin-bottom: 20px;\n    padding: 10px 25px;\n    background: #d1ecee; }\n    .alert-info-block {\n      display: flex;\n      text-align: left; }\n    .alert-info__label, .alert-info__value {\n      width: 50%;\n      line-height: 2; }\n    .alert-info__label {\n      font-weight: 500;\n      font-size: 16px;\n      color: #3a673d; }\n    .alert-info__value {\n      font-weight: 500;\n      font-size: 16px;\n      color: #6d6e71; }\n    .alert-info__main:first-of-type {\n      margin-right: 15px; }\n    .alert-info__additional {\n      display: block;\n      line-height: 1.5;\n      font-weight: 300;\n      font-size: 12px;\n      color: #6d6e71; }\n  .alert .btn {\n    display: inline-block;\n    min-width: 35%;\n    margin-top: 20px; }\n    .alert .btn--center {\n      margin: auto;\n      margin-top: 20px; }\n    .alert .btn--yes {\n      margin-right: 20px; }\n    .alert .btn--no {\n      background: #ee1d24; }\n      .alert .btn--no:hover {\n        background: #c90f15; }\n      .alert .btn--no:active {\n        background: #acdde0; }\n\n.header-nav {\n  display: flex;\n  align-items: flex-end;\n  padding-right: 25px; }\n  .header-nav--promo-active {\n    position: relative; }\n    .header-nav--promo-active:after {\n      bottom: -8px;\n      left: 0;\n      z-index: 10;\n      width: 100%;\n      height: 8px;\n      background: #ee1d24; }\n  .header-nav__list {\n    display: flex;\n    flex-grow: 1; }\n  .header-nav__item {\n    max-width: 30%; }\n    .header-nav__item:first-of-type {\n      padding-left: 12px;\n      background: #ffffff;\n      border-left: 1px solid #99d5d9;\n      transition: background 0.5s ease; }\n      .header-nav__item:first-of-type:hover {\n        background: #3a673d;\n        cursor: pointer; }\n        .header-nav__item:first-of-type:hover .header-nav__link {\n          color: #ffffff;\n          background: #3a673d; }\n      .header-nav__item:first-of-type:active {\n        color: #2bb673;\n        background: #d1ecee;\n        cursor: pointer; }\n        .header-nav__item:first-of-type:active .header-nav__link {\n          color: #2bb673;\n          background: #d1ecee; }\n    .header-nav__item--active .header-nav__link {\n      background: #d1ecee;\n      box-shadow: 0 1px 0 0 #d1ecee;\n      cursor: default; }\n      .header-nav__item--active .header-nav__link:hover, .header-nav__item--active .header-nav__link:active {\n        color: #2bb673;\n        background: #d1ecee; }\n    .header-nav__item--active:first-of-type {\n      background: #d1ecee;\n      box-shadow: 0 1px 0 0 #d1ecee;\n      cursor: default; }\n      .header-nav__item--active:first-of-type:hover {\n        color: #2bb673;\n        background: #d1ecee;\n        cursor: default; }\n        .header-nav__item--active:first-of-type:hover .header-nav__link {\n          color: #2bb673;\n          background: #d1ecee; }\n  .header-nav__link {\n    display: block;\n    width: 100%;\n    padding: 0 15px;\n    line-height: 40px;\n    text-decoration: none;\n    background: #ffffff;\n    border-top: 1px solid #99d5d9;\n    border-right: 1px solid #99d5d9;\n    transform: skewX(30deg);\n    transition: all 0.5s ease;\n    font-weight: 600;\n    font-size: 20px;\n    color: #2bb673; }\n    .header-nav__link-text {\n      display: block;\n      text-overflow: clip;\n      transform: skewX(-30deg);\n      max-width: 100%;\n      overflow: hidden;\n      white-space: nowrap;\n      text-overflow: ellipsis; }\n    .header-nav__link:hover {\n      color: #ffffff;\n      background: #3a673d; }\n    .header-nav__link:active {\n      color: #2bb673;\n      background: #d1ecee; }\n  .header-nav__sign-out {\n    margin-left: 15px;\n    font-size: 26px;\n    line-height: 1;\n    color: #2bb673;\n    cursor: pointer; }\n\n.select {\n  position: relative; }\n  .select__tabs {\n    display: flex;\n    margin-bottom: 1px;\n    box-shadow: -1px 0 0 0 #2bb673; }\n    .select__tabs-item:first-of-type {\n      padding-left: 8px;\n      background: #2bb673;\n      cursor: pointer;\n      transition: all 0.5s ease; }\n      .select__tabs-item:first-of-type .select__tabs-link {\n        border-right: 2px solid #ffffff; }\n      .select__tabs-item:first-of-type:hover {\n        background: #3a673d;\n        box-shadow: -1px 0 0 0 #3a673d; }\n        .select__tabs-item:first-of-type:hover .select__tabs-link {\n          background: #3a673d; }\n      .select__tabs-item:first-of-type:active {\n        background: #d1ecee;\n        box-shadow: -1px 0 0 0 #d1ecee; }\n        .select__tabs-item:first-of-type:active .select__tabs-link {\n          color: #2bb673;\n          background: #d1ecee; }\n    .select__tabs-item--active .select__tabs-link {\n      color: #2bb673;\n      background: #d1ecee; }\n      .select__tabs-item--active .select__tabs-link:hover, .select__tabs-item--active .select__tabs-link:active {\n        color: #2bb673;\n        background: #d1ecee;\n        cursor: default; }\n    .select__tabs-item--active:first-of-type {\n      background: #d1ecee;\n      box-shadow: -1px 0 0 0 #d1ecee;\n      cursor: default; }\n      .select__tabs-item--active:first-of-type:hover, .select__tabs-item--active:first-of-type:active {\n        background: #d1ecee;\n        box-shadow: -1px 0 0 0 #d1ecee; }\n        .select__tabs-item--active:first-of-type:hover .select__tabs-link, .select__tabs-item--active:first-of-type:active .select__tabs-link {\n          color: #2bb673;\n          background: #d1ecee; }\n    .select__tabs-link {\n      display: block;\n      width: 100%;\n      padding: 0 20px;\n      line-height: 30px;\n      text-decoration: none;\n      background: #2bb673;\n      transform: skewX(30deg);\n      transition: all 0.5s ease;\n      font-weight: 300;\n      font-size: 16px;\n      color: #ffffff; }\n      .select__tabs-link-text {\n        display: block;\n        transform: skewX(-30deg); }\n      .select__tabs-link:hover {\n        background: #3a673d; }\n      .select__tabs-link:active {\n        color: #2bb673;\n        background: #d1ecee; }\n  .select__search {\n    display: flex;\n    justify-content: space-between;\n    align-items: center;\n    margin-bottom: 10px;\n    padding: 15px 10px;\n    line-height: 2;\n    background: #ffffff;\n    box-shadow: 0 0 0 1px #2bb673; }\n    .select__search .Select {\n      min-width: 10%;\n      margin-right: 5px;\n      line-height: 1.5; }\n      .select__search .Select:first-child, .select__search .Select:nth-child(2) {\n        flex-basis: 50%; }\n      .select__search .Select:last-child {\n        margin-right: 0; }\n        .select__search .Select:last-child .Select-menu-outer {\n          right: 0;\n          width: 100%; }\n      .select__search .Select-control {\n        box-shadow: 0 1px 0 0 #d1ecee; }\n        .select__search .Select-control:hover {\n          box-shadow: 0 1px 0 0 #2bb673; }\n      .select__search .Select-placeholder, .select__search .Select-value {\n        max-width: 90%;\n        overflow: hidden;\n        white-space: nowrap;\n        text-overflow: ellipsis; }\n      .select__search .Select-arrow-zone {\n        padding-top: 2px; }\n      .select__search .Select-clear-zone:before {\n        top: 0; }\n      .select__search .Select-menu-outer {\n        width: 150%; }\n    .select__search-btn {\n      min-width: 15%;\n      text-align: center;\n      text-decoration: none;\n      background: #2bb673;\n      border-radius: 3px;\n      font-weight: 300;\n      font-size: 16px;\n      color: #ffffff;\n      transition: background 0.5s ease; }\n      .select__search-btn i {\n        margin-right: 2px; }\n      .select__search-btn:hover {\n        background: #3a673d; }\n      .select__search-btn:active {\n        background: #d1ecee; }\n    .select__search--index .select__form {\n      display: flex;\n      justify-content: space-between;\n      align-items: center;\n      width: 100%;\n      line-height: 2; }\n  .select__period {\n    display: flex; }\n    .select__period-label {\n      display: inline-block;\n      line-height: 33px;\n      font-weight: 500;\n      font-size: 16px;\n      color: #3a673d; }\n    .select__period .rdt input[type=\"text\"] {\n      width: 145px;\n      margin-left: 15px; }\n    .select__period .rdt:first-of-type .rdtPicker {\n      left: 15px; }\n    .select__period .rdt:last-of-type .rdtPicker {\n      right: 0; }\n  .select .cancel {\n    position: absolute;\n    right: 0;\n    bottom: 0;\n    margin: 0; }\n\n.breadcrumbs {\n  margin-bottom: 10px;\n  line-height: 2;\n  font-weight: 300;\n  font-size: 12px; }\n  .breadcrumbs__list {\n    display: flex; }\n  .breadcrumbs__item {\n    position: relative;\n    color: #2bb673; }\n    .breadcrumbs__item:not(:last-of-type) {\n      margin-right: 10px; }\n      .breadcrumbs__item:not(:last-of-type) .breadcrumbs__link {\n        padding-right: 10px; }\n      .breadcrumbs__item:not(:last-of-type):after {\n        content: \"/\";\n        top: 0;\n        right: 0; }\n    .breadcrumbs__item:last-of-type .breadcrumbs__link {\n      color: #a6a9ab;\n      cursor: default; }\n  .breadcrumbs__link {\n    display: block;\n    color: #2bb673;\n    text-decoration: none; }\n    .breadcrumbs__link:hover {\n      color: #3a673d; }\n    .breadcrumbs__link:active {\n      color: #acdde0; }\n\n.filters {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  padding: 10px 0;\n  line-height: 33px;\n  border-top: 1px solid #99d5d9;\n  font-weight: 300;\n  font-size: 13px; }\n  .filters__found-items {\n    font-weight: 500; }\n    .filters__found-items > * {\n      display: inline-block; }\n  .filters__number {\n    margin-right: 5px;\n    padding: 0 5px;\n    font-size: 20px;\n    color: #ffffff;\n    background: #2bb673;\n    border-radius: 3px; }\n  .filters__value {\n    color: #3a673d; }\n  .filters__sort, .filters__type {\n    font-style: italic; }\n    .filters__sort > *, .filters__type > * {\n      margin-right: 5px; }\n      .filters__sort > *:last-child, .filters__type > *:last-child {\n        margin-right: 0; }\n    .filters__sort-item, .filters__type-item {\n      color: #939598; }\n  .filters__sort-item {\n    position: relative;\n    text-decoration: none; }\n    .filters__sort-item--active {\n      color: #2bb673; }\n    .filters__sort-item--active:after, .filters__sort-item:hover:after {\n      right: 0;\n      bottom: -20px;\n      width: 100%;\n      height: 3px;\n      background: #2bb673; }\n  .filters__label {\n    font-weight: 500;\n    color: #6d6e71; }\n  .filters__search {\n    width: 30%; }\n    .filters__search .Select {\n      height: 33px;\n      padding: 0 10px;\n      line-height: 33px;\n      border: 1px solid #2bb673;\n      transition: box-shadow 0.5s ease; }\n      .filters__search .Select-placeholder {\n        font-weight: 300;\n        font-size: 14px;\n        color: #3a673d; }\n      .filters__search .Select-input > input {\n        height: 33px;\n        line-height: inherit;\n        border-top: 1px solid #2bb673;\n        border-bottom: 1px solid #2bb673;\n        transition: box-shadow 0.5s ease; }\n      .filters__search .Select-arrow-zone {\n        padding-top: 12.5px; }\n      .filters__search .Select:hover {\n        box-shadow: inset 0 0 0 1px #2bb673; }\n        .filters__search .Select:hover .Select-input > input {\n          box-shadow: inset 0 1px 0 0 #2bb673, inset 0 -1px 0 0 #2bb673; }\n  .filters__type {\n    display: flex; }\n    .filters__type-item input[type=\"radio\"] + label {\n      position: relative;\n      padding-left: 20px;\n      cursor: pointer; }\n      .filters__type-item input[type=\"radio\"] + label:before {\n        top: 9px;\n        left: 0;\n        width: 15px;\n        height: 15px;\n        border-radius: 50%;\n        box-shadow: inset 0 0 0 1px #2bb673; }\n    .filters__type-item input[type=\"radio\"]:checked + label:after {\n      top: 13px;\n      left: 4px;\n      width: 7px;\n      height: 7px;\n      background: #2bb673;\n      border-radius: 50%; }\n    .filters__type-item input[type=\"checkbox\"] + label {\n      position: relative;\n      padding-left: 20px;\n      cursor: pointer; }\n      .filters__type-item input[type=\"checkbox\"] + label:before {\n        top: 9px;\n        left: 0;\n        width: 15px;\n        height: 15px;\n        box-shadow: inset 0 0 0 1px #2bb673; }\n    .filters__type-item input[type=\"checkbox\"]:checked + label:after {\n      top: 13px;\n      left: 4px;\n      width: 7px;\n      height: 7px;\n      background: #2bb673; }\n\n.side-filters {\n  font-weight: 500;\n  font-size: 14px; }\n  .side-filters__header {\n    margin-bottom: 10px;\n    font-size: 14px;\n    color: #3a673d; }\n  .side-filters__item {\n    margin-bottom: 5px; }\n  .side-filters__link {\n    line-height: 1.5;\n    color: #2bb673;\n    text-decoration: none; }\n    .side-filters__link:hover {\n      color: #3a673d; }\n    .side-filters__link:active {\n      color: #acdde0; }\n    .side-filters__link--no-link {\n      color: #6d6e71; }\n      .side-filters__link--no-link:hover, .side-filters__link--no-link:active {\n        color: #6d6e71; }\n\n.btn {\n  display: block;\n  max-width: 30%;\n  line-height: 44px;\n  color: #ffffff;\n  background: #2bb673;\n  border: 0;\n  transform: skewX(30deg);\n  transition: background 0.5s ease;\n  font-weight: 600;\n  font-size: 19px; }\n  .btn > * {\n    display: block;\n    padding: 0 30px;\n    text-overflow: clip;\n    transform: skewX(-30deg);\n    max-width: 100%;\n    overflow: hidden;\n    white-space: nowrap;\n    text-overflow: ellipsis; }\n  .btn:hover {\n    background: #3a673d; }\n  .btn:active {\n    background: #acdde0; }\n  .btn--small {\n    line-height: 33px;\n    font-weight: 300;\n    font-size: 14px; }\n  .btn--right {\n    margin-right: 10px;\n    margin-left: auto;\n    line-height: 33px;\n    font-weight: 300;\n    font-size: 14px; }\n  .btn--center {\n    margin: 0 auto; }\n\n.schedule {\n  position: relative;\n  display: flex;\n  flex-flow: row wrap;\n  margin: 0 -15px 10px;\n  background: #ffffff; }\n  .schedule > div:not(.calendar) {\n    padding-right: 10px;\n    padding-left: 15px; }\n  .schedule:before {\n    top: 70px;\n    left: 15px;\n    width: 97%;\n    height: 2px;\n    background: #2bb673; }\n  .schedule__info {\n    display: flex;\n    flex: 1 0 100%;\n    justify-content: space-between;\n    font-size: 16px;\n    line-height: 32px;\n    color: #ffffff;\n    background: #2bb673; }\n    .schedule__info-text {\n      font-size: 12px; }\n  .schedule__block {\n    width: 50%;\n    color: #3a673d; }\n    .schedule__block--left {\n      position: relative; }\n      .schedule__block--left:before {\n        right: 0;\n        width: 2px;\n        height: 100%;\n        background: #2bb673; }\n      .schedule__block--left:after {\n        top: 100%;\n        right: -5px;\n        width: 0;\n        height: 0;\n        border-top: 20px solid #2bb673;\n        border-right: 6px solid transparent;\n        border-left: 6px solid transparent; }\n    .schedule__block--right {\n      padding-left: 10px !important; }\n    .schedule__block-title {\n      font-size: 16px;\n      line-height: 3; }\n  .schedule__labels {\n    display: flex;\n    align-items: center;\n    align-items: flex-start;\n    font-size: 8px; }\n  .schedule__day {\n    display: flex;\n    align-items: center;\n    height: 40px; }\n    .schedule__day-title {\n      width: 8%;\n      text-transform: uppercase; }\n  .schedule__time-line {\n    display: flex;\n    align-items: center;\n    height: 25px;\n    font-size: 9px;\n    line-height: 25px;\n    text-align: center; }\n    .schedule__time-line *:not(:first-child) {\n      border-bottom: 1px solid #2bb673; }\n    .schedule__time-line:last-of-type * {\n      border: 0; }\n  .schedule__item {\n    flex-grow: 1;\n    width: 60px; }\n    .schedule__item div,\n    .schedule__item input[type=\"text\"] {\n      width: inherit;\n      margin: auto; }\n    .schedule__item input[type=\"text\"] {\n      line-height: 30px; }\n    .schedule__item--interval {\n      width: 30px; }\n      .schedule__item--interval input[type=\"text\"] {\n        width: inherit; }\n  .schedule__btn {\n    flex-grow: 1;\n    width: 60px; }\n\n.calendar {\n  display: flex;\n  flex-direction: column;\n  justify-content: space-between;\n  width: 360px;\n  padding: 10px;\n  box-shadow: 0 0 0 1px #acdde0;\n  font-weight: 600;\n  font-size: 14px; }\n  .calendar .today {\n    box-shadow: inset 0 0 0 2px #727679; }\n  .calendar .busy, .calendar .calendar-times__time .status.busy, .calendar-times__time .calendar .status.busy {\n    background-color: #ee1d24;\n    cursor: default; }\n    .calendar .busy.today {\n      box-shadow: inset 0 0 0 2px #990c10; }\n  .calendar .chosen, .calendar .calendar-times__time .status.chosen, .calendar-times__time .calendar .status.chosen {\n    background-color: #3a673d; }\n    .calendar .chosen.today {\n      box-shadow: inset 0 0 0 2px #28462a; }\n  .calendar .another-month {\n    cursor: default;\n    opacity: 0.5; }\n  .calendar__title {\n    text-align: center;\n    text-transform: uppercase;\n    font-weight: 500;\n    font-size: 16px;\n    color: #3a673d; }\n    .calendar__title .tip {\n      text-align: left;\n      text-transform: none; }\n  .calendar-legend > span, .calendar-month, .calendar__caption {\n    color: #2bb673; }\n  .calendar-legend > span, .calendar__caption {\n    font-weight: 300;\n    font-size: 12px; }\n  .calendar-month {\n    position: relative;\n    min-width: 40%;\n    margin: 0 auto;\n    line-height: 3;\n    text-align: center;\n    cursor: pointer; }\n    .calendar-month__arrow-left, .calendar-month__arrow-right {\n      position: absolute;\n      top: 15px;\n      width: 0;\n      height: 0;\n      border-top: 6px solid transparent;\n      border-bottom: 6px solid transparent;\n      cursor: pointer; }\n    .calendar-month__arrow-left {\n      left: 0;\n      border-right: 7px solid #2bb673; }\n    .calendar-month__arrow-right {\n      right: 0;\n      border-left: 7px solid #2bb673; }\n  .calendar-week {\n    display: flex;\n    flex-wrap: wrap;\n    justify-content: space-between; }\n    .calendar-week__day {\n      width: 47px;\n      height: 40px;\n      margin-bottom: 1.83333px;\n      padding-top: 21px;\n      padding-right: 5px;\n      text-align: right;\n      color: #ffffff;\n      background: #a6a9ab;\n      cursor: pointer; }\n  .calendar__caption {\n    line-height: 3;\n    text-align: center; }\n  .calendar-times {\n    display: flex;\n    flex-wrap: wrap;\n    justify-content: center; }\n    .calendar-times__time {\n      margin-right: 1.83333px;\n      margin-bottom: 5px; }\n      .calendar-times__time .status {\n        width: 47px;\n        height: 15px;\n        background: #a6a9ab;\n        cursor: pointer; }\n      .calendar-times__time .period {\n        line-height: 2;\n        font-weight: 300;\n        font-size: 8px;\n        color: #221e1f; }\n  .calendar-legend {\n    display: flex;\n    justify-content: flex-end;\n    margin-top: 10px;\n    text-align: right; }\n    .calendar-legend span {\n      position: relative;\n      margin-left: 25px;\n      padding-right: 15px; }\n    .calendar-legend__chosen {\n      color: #3a673d; }\n    .calendar-legend__busy {\n      color: #ee1d24; }\n    .calendar-legend__empty {\n      color: #a6a9ab; }\n    .calendar-legend span:after {\n      top: 5px;\n      right: 0;\n      width: 7px;\n      height: 7px; }\n    .calendar-legend__chosen:after {\n      background-color: #3a673d; }\n    .calendar-legend__busy:after {\n      background-color: #ee1d24; }\n    .calendar-legend__empty:after {\n      background-color: #a6a9ab; }\n\n.chosen-specs {\n  display: flex;\n  flex-grow: 1;\n  flex-wrap: wrap;\n  justify-content: flex-end;\n  font-weight: 300;\n  font-size: 12px;\n  color: #2bb673; }\n  .chosen-specs__item {\n    margin-bottom: 10px;\n    margin-left: 10px;\n    padding-right: 15px;\n    padding-left: 8px;\n    line-height: 33px;\n    box-shadow: inset 0 0 0 1px #2bb673;\n    cursor: pointer;\n    transition: all 0.5s ease; }\n    .chosen-specs__item:last-child {\n      margin-right: 0; }\n    .chosen-specs__item:hover {\n      color: #ee1d24;\n      box-shadow: inset 0 0 0 1px #ee1d24; }\n      .chosen-specs__item:hover .Select-clear-zone:before {\n        color: #ee1d24; }\n    .chosen-specs__item span:not(.Select-clear-zone) {\n      padding-right: 5px; }\n    .chosen-specs__item .Select-clear-zone:before {\n      top: 2px;\n      color: #2bb673; }\n\n.rdt {\n  position: relative;\n  color: #3a673d; }\n\n.rdtPicker {\n  position: absolute;\n  z-index: 99999 !important;\n  display: none;\n  width: 250px;\n  margin-top: 1px;\n  padding: 4px;\n  background: #ffffff;\n  border: 1px solid #f9f9f9;\n  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); }\n\n.rdtOpen .rdtPicker {\n  display: block; }\n\n.rdtStatic .rdtPicker {\n  position: static;\n  box-shadow: none; }\n\n.rdtPicker .rdtTimeToggle {\n  display: none;\n  text-align: center; }\n\n.rdtPicker table {\n  width: 100%;\n  margin: 0; }\n\n.rdtPicker td,\n.rdtPicker th {\n  height: 28px;\n  text-align: center; }\n\n.rdtPicker td {\n  cursor: pointer; }\n  .rdtPicker td.rdtDay:hover, .rdtPicker td.rdtToday:hover, .rdtPicker td.rdtHour:hover, .rdtPicker td.rdtMinute:hover, .rdtPicker td.rdtSecond:hover {\n    background: #eeeeee;\n    cursor: pointer; }\n\n.rdtPicker .rdtTimeToggle:hover {\n  background: #eeeeee;\n  cursor: pointer; }\n\n.rdtPicker td.rdtOld, .rdtPicker td.rdtNew {\n  color: #999999; }\n\n.rdtPicker td.rdtToday {\n  position: relative; }\n  .rdtPicker td.rdtToday:before {\n    content: \"\";\n    position: absolute;\n    right: 4px;\n    bottom: 4px;\n    display: inline-block;\n    border-top-color: rgba(0, 0, 0, 0.2);\n    border-bottom: 8px solid #2bb673;\n    border-left: 8px solid transparent; }\n\n.rdtPicker td.rdtActive {\n  color: #ffffff;\n  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.25);\n  background-color: #2bb673; }\n  .rdtPicker td.rdtActive:hover {\n    color: #ffffff;\n    text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.25);\n    background-color: #2bb673; }\n  .rdtPicker td.rdtActive.rdtToday:before {\n    border-bottom-color: #ffffff; }\n\n.rdtPicker td.rdtDisabled {\n  color: #999999;\n  background: none;\n  cursor: not-allowed; }\n  .rdtPicker td.rdtDisabled:hover {\n    color: #999999;\n    background: none;\n    cursor: not-allowed; }\n\n.rdtPicker td span.rdtOld {\n  color: #999999; }\n\n.rdtPicker td span.rdtDisabled {\n  color: #999999;\n  background: none;\n  cursor: not-allowed; }\n  .rdtPicker td span.rdtDisabled:hover {\n    color: #999999;\n    background: none;\n    cursor: not-allowed; }\n\n.rdtPicker th {\n  border-bottom: 1px solid #f9f9f9; }\n\n.rdtPicker .dow {\n  width: 14.2857%;\n  border-bottom: none; }\n\n.rdtPicker th.rdtSwitch {\n  width: 100px; }\n\n.rdtPicker th.rdtNext, .rdtPicker th.rdtPrev {\n  font-size: 21px;\n  vertical-align: top; }\n\n.rdtPrev span,\n.rdtNext span {\n  display: block; }\n\n.rdtPicker th.rdtDisabled {\n  color: #999999;\n  background: none;\n  cursor: not-allowed; }\n  .rdtPicker th.rdtDisabled:hover {\n    color: #999999;\n    background: none;\n    cursor: not-allowed; }\n\n.rdtPicker thead tr:first-child th {\n  cursor: pointer; }\n  .rdtPicker thead tr:first-child th:hover {\n    background: #eeeeee; }\n\n.rdtPicker tfoot {\n  border-top: 1px solid #f9f9f9; }\n\n.rdtPicker button {\n  background: none;\n  border: none;\n  cursor: pointer; }\n  .rdtPicker button:hover {\n    background-color: #eeeeee; }\n\n.rdtPicker thead button {\n  width: 100%;\n  height: 100%; }\n\ntd.rdtMonth, td.rdtYear {\n  width: 25%;\n  height: 50px;\n  cursor: pointer; }\n\ntd.rdtMonth:hover, td.rdtYear:hover {\n  background: #eeeeee; }\n\n.rdtCounters {\n  display: inline-block; }\n  .rdtCounters > div {\n    float: left; }\n\n.rdtCounter {\n  width: 40px;\n  height: 100px; }\n\n.rdtCounterSeparator {\n  line-height: 100px; }\n\n.rdtCounter .rdtBtn {\n  display: block;\n  height: 40%;\n  line-height: 40px;\n  cursor: pointer;\n  -webkit-touch-callout: none;\n  /* iOS Safari */ }\n  .rdtCounter .rdtBtn:hover {\n    background: #eeeeee; }\n\n.rdtCounter .rdtCount {\n  height: 20%;\n  font-size: 1.2em; }\n\n.rdtMilli {\n  width: 48px;\n  padding-left: 8px;\n  vertical-align: middle; }\n  .rdtMilli input {\n    width: 100%;\n    margin-top: 37px;\n    font-size: 1.2em; }\n\n.rdtDayPart {\n  margin-top: 43px; }\n\n.vacation {\n  width: 50%; }\n  .vacation.schedule:before {\n    width: 95%; }\n  .vacation .schedule__block {\n    width: 100%; }\n  .vacation .schedule__day div:after {\n    display: none; }\n  .vacation .schedule__item {\n    width: 150px; }\n    .vacation .schedule__item input[type=\"text\"] {\n      width: inherit; }\n  .vacation .schedule__time-line * {\n    border-bottom: 1px solid #2bb673; }\n  .vacation .schedule__time-line:last-of-type * {\n    border: 0; }\n  .vacation .rdtPicker {\n    width: 250px; }\n  .vacation .rdtDays {\n    width: auto; }\n\n.show-label {\n  display: block;\n  width: 20%;\n  margin-bottom: 10px;\n  cursor: pointer;\n  font-weight: 500;\n  font-size: 16px;\n  color: #3a673d; }\n  .show-label:after {\n    border-bottom: 1px dashed #3a673d; }\n  .show-label:hover:after {\n    border-bottom: 1px dashed #2bb673; }\n  .show-label--vacation:after {\n    content: \"Choose vacation\"; }\n  .show-label--schedule:after {\n    content: \"Mostrar h\\F3rario\"; }\n  .show-label--map:after {\n    content: \"Show map\"; }\n  .show-label--question {\n    width: 100%;\n    color: #6d6e71;\n    text-decoration: underline; }\n  .show-label:hover {\n    color: #2bb673; }\n\n.show-input {\n  display: none; }\n  .show-input:not(checked) ~ .schedule,\n  .show-input:not(checked) ~ .vacation,\n  .show-input:not(checked) ~ .map {\n    display: none; }\n  .show-input--vacation:checked ~ .vacation {\n    display: flex; }\n  .show-input--vacation:checked ~ .show-label--vacation:after {\n    content: \"Hide vacation\"; }\n  .show-input--schedule:checked ~ .schedule {\n    display: flex; }\n  .show-input--schedule:checked ~ .show-label--schedule:after {\n    content: \"Fechar h\\F3rario\"; }\n  .show-input--map:checked ~ .map {\n    display: block; }\n  .show-input--map:checked ~ .show-label--map:after {\n    content: \"Hide map\"; }\n\n.admin-list {\n  margin-bottom: 10px; }\n  .admin-list__line {\n    display: flex;\n    flex-wrap: wrap;\n    background: #ffffff;\n    border-bottom: 1px solid #d1ecee; }\n    .admin-list__line.disabled {\n      position: relative;\n      opacity: 1; }\n      .admin-list__line.disabled:before {\n        content: \"Eliminado\";\n        top: 68px;\n        left: -18px;\n        text-transform: uppercase;\n        transform: rotate(-90deg);\n        transform-origin: top left;\n        opacity: 0.5;\n        font-weight: 500;\n        font-size: 12px;\n        color: #6d6e71; }\n      .admin-list__line.disabled > *:not(:last-of-type) {\n        opacity: 0.5; }\n      .admin-list__line.disabled > * a {\n        visibility: visible;\n        font-weight: 300;\n        font-size: 14px;\n        color: #2bb673; }\n      .admin-list__line.disabled--expired:before {\n        content: \"Pasado\";\n        top: 60px; }\n    .admin-list__line--labels {\n      background: #d1ecee;\n      border-top: 1px solid #2bb673; }\n  .admin-list__block {\n    display: flex;\n    flex-grow: 1;\n    flex-direction: column;\n    justify-content: center;\n    width: 20%;\n    padding: 0 10px;\n    text-align: center;\n    border-left: 1px solid #d1ecee; }\n    .admin-list__block:first-of-type, .admin-list__block:nth-of-type(2) {\n      align-self: flex-start;\n      text-align: left; }\n      .admin-list__block:first-of-type .admin-list__item, .admin-list__block:nth-of-type(2) .admin-list__item {\n        margin-top: 10px;\n        margin-bottom: 5px; }\n    .admin-list__block:first-of-type {\n      border-left: 0; }\n  .admin-list--reviews .admin-list__block:nth-of-type(3) {\n    max-width: 10%; }\n  .admin-list--reviews .admin-list__block:nth-of-type(4) {\n    max-width: 15%; }\n  .admin-list--reviews .admin-list__block:last-of-type {\n    min-width: 20%; }\n  .admin-list--reviews .admin-list__block .rating__block {\n    margin-left: 0;\n    color: #2bb673;\n    font-style: italic; }\n  .admin-list--appointments .admin-list__block:nth-of-type(2) {\n    min-width: 30%; }\n  .admin-list--appointments .admin-list__block:nth-of-type(3) {\n    min-width: 15%; }\n    .admin-list--appointments .admin-list__block:nth-of-type(3) > * {\n      display: flex;\n      justify-content: space-around; }\n      .admin-list--appointments .admin-list__block:nth-of-type(3) > * span:last-of-type {\n        color: #221e1f; }\n  .admin-list--appointments .admin-list__block:last-of-type {\n    max-width: 20%; }\n  .admin-list--registered-clinics .admin-list__line {\n    flex-wrap: nowrap; }\n    .admin-list--registered-clinics .admin-list__line--labels {\n      border-bottom: 0; }\n  .admin-list--registered-clinics .admin-list__block:first-of-type {\n    width: 30%;\n    border-right: 1px solid #d1ecee; }\n  .admin-list--registered-clinics .admin-list__block:nth-of-type(2) {\n    width: 20%;\n    border-left: 0; }\n  .admin-list--registered-clinics .admin-list__block:nth-of-type(3), .admin-list--registered-clinics .admin-list__block:nth-of-type(4), .admin-list--registered-clinics .admin-list__block:nth-of-type(5) {\n    width: 15%; }\n  .admin-list--registered-clinics .admin-list__block.status {\n    max-width: 5%;\n    padding: 0 5px; }\n  .admin-list--registered-clinics .admin-list__block:last-of-type {\n    width: 5%; }\n  .admin-list__title {\n    height: 32px;\n    line-height: 2;\n    background: #d1ecee;\n    font-weight: 500;\n    font-size: 16px;\n    color: #3a673d; }\n  .admin-list__item {\n    max-width: 100%;\n    overflow: hidden;\n    line-height: 1.2;\n    text-overflow: ellipsis;\n    font-weight: 500;\n    font-size: 16px;\n    color: #6d6e71; }\n  .admin-list__additional {\n    line-height: 1.5;\n    font-weight: 300;\n    font-size: 12px;\n    color: #6d6e71; }\n    .admin-list__additional:last-of-type {\n      margin-bottom: 10px; }\n\n.promotion__item {\n  padding: 10px 0; }\n\n.promotion__block {\n  display: flex; }\n\n.promotion__valid {\n  align-self: center;\n  min-width: 20%;\n  margin-right: 10px;\n  font-weight: 500;\n  font-size: 16px;\n  color: #3a673d; }\n  .promotion__valid-text {\n    display: block;\n    text-align: center; }\n    .promotion__valid-text--date {\n      font-size: 30px; }\n\n.promotion__banner {\n  width: 100%;\n  text-align: right; }\n  .promotion__banner img {\n    width: 100%;\n    height: 150px; }\n\n.promotion__header {\n  width: 100%;\n  margin-bottom: 10px; }\n\n.promotion__title {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  text-transform: uppercase;\n  font-weight: 500;\n  font-size: 20px;\n  color: #3a673d; }\n  .promotion__title span {\n    max-width: 90%; }\n\n.promotion__specs {\n  text-transform: lowercase;\n  font-weight: 300;\n  font-size: 14px;\n  color: #2bb673; }\n\n.promotion__describe {\n  margin-top: 10px;\n  font-weight: 300;\n  font-size: 14px;\n  color: #6d6e71; }\n\n.promotion--user .promotion__item {\n  border-top: 1px solid #99d5d9; }\n  .promotion--user .promotion__item:last-of-type {\n    border-bottom: 1px solid #99d5d9; }\n\n.promotion--admin .promotion__item {\n  border-top: 1px solid #2bb673; }\n  .promotion--admin .promotion__item:last-of-type {\n    border-bottom: 1px solid #2bb673; }\n\n.doctor__item {\n  position: relative;\n  display: flex;\n  flex-wrap: wrap;\n  background: #ffffff;\n  font-weight: 300;\n  font-size: 14px;\n  color: #6d6e71; }\n\n.doctor__section {\n  width: 100%; }\n  .doctor__section:first-of-type {\n    margin-top: 10px;\n    border-top: 1px solid #d1ecee; }\n  .doctor__section:not(:last-of-type) {\n    border-bottom: 1px solid #d1ecee; }\n\n.doctor__image {\n  width: 20%; }\n  .doctor__image img {\n    max-width: 115px;\n    height: 115px;\n    border: 1px solid #d1ecee;\n    border-radius: 50%; }\n  .doctor__image--clinic-image img {\n    border-radius: 0; }\n\n.doctor__block {\n  position: relative;\n  flex-grow: 1;\n  width: 75%; }\n  .doctor__block .edit, .doctor__block .upload-image input[type=\"file\"] + label, .upload-image .doctor__block input[type=\"file\"] + label {\n    position: absolute;\n    right: 0;\n    bottom: 0; }\n\n.doctor__header {\n  line-height: 2;\n  text-transform: uppercase;\n  font-weight: 500;\n  font-size: 18px;\n  color: #3a673d; }\n\n.doctor__title {\n  display: flex;\n  justify-content: space-between; }\n\n.doctor__name, .doctor__contacts-clinic {\n  display: flex;\n  justify-content: space-between;\n  align-items: center; }\n  .doctor__name > *, .doctor__contacts-clinic > * {\n    text-decoration: none;\n    font-weight: 600;\n    font-size: 18px;\n    color: #3a673d; }\n\n.doctor__contacts {\n  font-weight: 500; }\n  .doctor__contacts-clinic {\n    margin-bottom: 10px;\n    font-size: 16px; }\n  .doctor__contacts-item {\n    display: flex;\n    flex-wrap: wrap; }\n    .doctor__contacts-item > * {\n      margin-bottom: 10px; }\n    .doctor__contacts-item .show-label {\n      width: 15%;\n      margin-left: auto;\n      text-align: right; }\n  .doctor__contacts-title {\n    width: 10%;\n    margin-right: 10px;\n    color: #2bb673; }\n  .doctor__contacts-data {\n    max-width: 70%; }\n\n.doctor__specs {\n  width: 50%;\n  line-height: 1.5;\n  color: #2bb673; }\n\n.doctor__describe {\n  margin: 10px 0;\n  font-weight: 300; }\n\n.doctor__additional {\n  display: inline-block; }\n  .doctor__additional-value {\n    margin-left: 5px;\n    font-weight: 600;\n    color: #2bb673; }\n  .doctor__additional--experience {\n    margin-right: 20%; }\n\n.doctor__clinics-list {\n  margin-top: 10px; }\n\n.doctor .btn > * {\n  padding: 0 20px; }\n\n.doctor__extra-block {\n  flex-grow: 1;\n  width: 100%;\n  margin: 0 -10px;\n  padding: 10px;\n  line-height: 1.2; }\n  .doctor__extra-block-item {\n    display: flex; }\n    .doctor__extra-block-item:not(:last-of-type) {\n      margin-bottom: 10px; }\n    .doctor__extra-block-item-label {\n      min-width: 20%;\n      font-weight: 500;\n      font-size: 16px;\n      color: #3a673d; }\n  .doctor__extra-block-list {\n    font-weight: 300;\n    font-size: 16px;\n    color: #6d6e71; }\n    .doctor__extra-block-list-item:not(:last-of-type) {\n      margin-bottom: 5px; }\n\n.doctor__tabs {\n  display: flex;\n  margin-left: 10px; }\n  .doctor__tabs-item {\n    margin-right: 2px; }\n    .doctor__tabs-item--active .doctor__tabs-link {\n      color: #2bb673;\n      background: #ffffff; }\n      .doctor__tabs-item--active .doctor__tabs-link:hover, .doctor__tabs-item--active .doctor__tabs-link:active {\n        color: #2bb673;\n        background: #ffffff;\n        cursor: default; }\n  .doctor__tabs-link {\n    display: block;\n    width: 100%;\n    padding: 0 20px;\n    line-height: 30px;\n    text-decoration: none;\n    background: #2bb673;\n    transform: skewX(30deg);\n    transition: all 0.5s ease;\n    font-weight: 300;\n    font-size: 16px;\n    color: #ffffff; }\n    .doctor__tabs-link-text {\n      display: block;\n      transform: skewX(-30deg); }\n    .doctor__tabs-link:hover {\n      background: #3a673d; }\n    .doctor__tabs-link:active {\n      color: #2bb673;\n      background: #d1ecee; }\n\n.doctor .admin-list__block {\n  padding: 0;\n  border-left: 0; }\n  .doctor .admin-list__block:nth-of-type(2) {\n    align-self: stretch;\n    max-width: 20%;\n    text-align: center; }\n  .doctor .admin-list__block:last-of-type .admin-list__item {\n    text-align: right; }\n\n.doctor .admin-list__line {\n  border-bottom: 0; }\n  .doctor .admin-list__line:not(:last-of-type) {\n    border-bottom: 1px dashed #e1e2e3; }\n\n.doctor .admin-list__line--labels, .doctor .admin-list__title,\n.doctor .admin-list .review {\n  background: #ffffff; }\n\n.doctor .admin-list .review {\n  padding: 0; }\n  .doctor .admin-list .review__block {\n    border: 0; }\n\n.doctor--user .doctor__item {\n  padding: 10px 0;\n  border-top: 1px solid #99d5d9; }\n  .doctor--user .doctor__item:last-of-type {\n    border-bottom: 1px solid #99d5d9; }\n\n.doctor--user .doctor__name, .doctor--user .doctor__contacts-clinic {\n  max-width: 70%; }\n\n.doctor--user .doctor__image a {\n  text-decoration: none; }\n\n.doctor--user .doctor__image .no-image {\n  width: 115px;\n  height: 115px;\n  border-radius: 50%; }\n  .doctor--user .doctor__image .no-image > * {\n    font-size: 60px; }\n\n.doctor--user .doctor__image--clinic-image .no-image {\n  border-radius: 0; }\n\n.doctor--admin .doctor__item {\n  padding: 10px;\n  border-top: 1px solid #2bb673; }\n  .doctor--admin .doctor__item:last-of-type {\n    border-bottom: 1px solid #2bb673; }\n\n.doctor--user-rating .doctor__title, .doctor--user-rating .doctor__specs {\n  margin-bottom: 10px; }\n\n.doctor--doctor-page {\n  margin-top: 10px; }\n  .doctor--doctor-page .rating {\n    text-align: right; }\n  .doctor--doctor-page .doctor__describe {\n    margin: 0;\n    margin-bottom: 10px; }\n  .doctor--doctor-page .promotion__item {\n    border: 0;\n    border-bottom: 1px dashed #e1e2e3; }\n    .doctor--doctor-page .promotion__item:last-of-type {\n      border: 0; }\n  .doctor--doctor-page .Select {\n    height: 33px;\n    margin: 10px 0;\n    padding: 0 10px;\n    line-height: 33px;\n    border: 1px solid #2bb673;\n    transition: box-shadow 0.5s ease; }\n    .doctor--doctor-page .Select-input {\n      width: 100%; }\n      .doctor--doctor-page .Select-input > input {\n        height: 33px;\n        line-height: inherit;\n        border-top: 1px solid #2bb673;\n        border-bottom: 1px solid #2bb673;\n        transition: box-shadow 0.5s ease; }\n    .doctor--doctor-page .Select-value, .doctor--doctor-page .Select-placeholder {\n      top: 0; }\n    .doctor--doctor-page .Select-placeholder {\n      height: 33px;\n      line-height: inherit; }\n    .doctor--doctor-page .Select-arrow-zone {\n      padding-top: 12.5px; }\n    .doctor--doctor-page .Select:hover {\n      box-shadow: inset 0 0 0 1px #2bb673; }\n      .doctor--doctor-page .Select:hover .Select-input > input {\n        box-shadow: inset 0 1px 0 0 #2bb673, inset 0 -1px 0 0 #2bb673; }\n\n.doctor--recommend .doctor__item {\n  border-top: 1px dashed #e1e2e3; }\n  .doctor--recommend .doctor__item:last-of-type {\n    border-bottom: 0; }\n  .doctor--recommend .doctor__item:last-of-type {\n    margin-bottom: -10px; }\n\n.doctor--recommend .doctor__specs {\n  margin-bottom: 10px; }\n\n.doctor--recommend .doctor__image img,\n.doctor--recommend .doctor__image .no-image {\n  max-width: 90px;\n  max-height: 90px; }\n\n.doctor--recommend .doctor__image .no-image > * {\n  font-size: 45px; }\n\n.doctor--clinic-page .doctor__item {\n  border-bottom: 1px dashed #e1e2e3; }\n  .doctor--clinic-page .doctor__item:last-of-type {\n    margin-bottom: -10px;\n    border: 0; }\n\n.doctor--clinic-page .btn {\n  margin-top: 10px; }\n\n.rating {\n  font-weight: 500;\n  color: #939598;\n  font-style: italic; }\n  .rating__block {\n    display: inline-block; }\n    .rating__block:last-child {\n      margin-left: 20px; }\n  .rating__value {\n    margin-right: 2px;\n    font-size: 26px; }\n  .rating__name, .rating__overall {\n    position: relative; }\n  .rating__name {\n    top: -10px;\n    margin-right: 2px;\n    font-size: 10px; }\n  .rating__overall {\n    top: -10px;\n    left: 4px;\n    font-size: 12px; }\n    .rating__overall:before {\n      content: \"/\";\n      top: 0;\n      left: -4px;\n      line-height: normal; }\n\n.review {\n  padding-left: 10px;\n  background: #d1ecee; }\n  .review__block {\n    padding: 10px 0; }\n    .review__block:first-of-type {\n      border-bottom: 1px solid #e1e2e3; }\n  .review__title {\n    line-height: 1.5;\n    font-weight: 500;\n    font-size: 16px;\n    color: #3a673d; }\n  .review__describe {\n    font-weight: 300;\n    font-size: 14px;\n    color: #6d6e71; }\n  .review .rating {\n    display: flex;\n    cursor: default; }\n    .review .rating:hover {\n      color: #939598; }\n    .review .rating:active {\n      color: #acdde0; }\n    .review .rating__block {\n      display: block;\n      margin-right: 50px; }\n      .review .rating__block--total {\n        margin-right: 0;\n        margin-left: auto; }\n    .review .rating__item {\n      margin-right: 10px;\n      font-style: normal;\n      font-weight: 500;\n      font-size: 16px;\n      color: #3a673d; }\n    .review .rating__value {\n      font-weight: 500;\n      font-size: 24px;\n      color: #939598; }\n  .review-controls {\n    display: flex;\n    align-items: center;\n    padding: 0;\n    box-shadow: none; }\n    .review-controls-options {\n      display: flex;\n      width: 200px; }\n      .review-controls-options .review-controls__item {\n        flex-grow: 1; }\n        .review-controls-options .review-controls__item:first-of-type {\n          margin-right: 0; }\n    .review-controls__item {\n      margin-bottom: 0; }\n      .review-controls__item span {\n        margin-right: 30px;\n        font-weight: 500;\n        font-size: 16px;\n        color: #6d6e71; }\n      .review-controls__item:first-of-type {\n        margin-right: 50px; }\n\n.counter {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  min-height: 150px;\n  margin-top: 50px; }\n  .counter__item {\n    text-align: center;\n    color: #99d5d9; }\n  .counter__number {\n    font-family: \"Korolev Compressed\", Tahoma, Arial, sans-serif;\n    font-weight: 300;\n    font-size: 60px; }\n  .counter__value {\n    display: inline-block;\n    padding: 0 5px;\n    line-height: 1.5;\n    font-family: \"Korolev Condensed\", Tahoma, Arial, sans-serif;\n    border-radius: 3px;\n    font-weight: 300;\n    font-size: 16px; }\n    .counter__value:hover {\n      color: #ffffff;\n      text-decoration: none;\n      background: #99d5d9; }\n    .counter__value:active {\n      background: #d1ecee; }\n\n.additional-page {\n  font-weight: 300;\n  font-size: 16px;\n  color: #6d6e71; }\n  .additional-page__header {\n    margin-bottom: 10px;\n    font-weight: 500;\n    font-size: 20px;\n    color: #3a673d; }\n  .additional-page__list-item {\n    margin-bottom: 30px; }\n    .additional-page__list-item-header {\n      text-decoration: underline;\n      font-weight: 300;\n      font-size: 18px; }\n  .additional-page__question-list {\n    margin-left: 70px; }\n  .additional-page__text {\n    margin-bottom: 10px; }\n  .additional-page__last-paragraph {\n    text-transform: uppercase; }\n\n.price {\n  font-weight: 500;\n  font-size: 16px;\n  color: #3a673d; }\n  .price__line {\n    display: flex;\n    background: #d1ecee; }\n    .price__line:not(:last-of-type) {\n      margin-bottom: 10px; }\n  .price__block {\n    display: flex;\n    flex-direction: column;\n    padding: 15px 0; }\n    .price__block:first-of-type {\n      width: 15%;\n      background: #2bb673; }\n    .price__block:nth-of-type(2), .price__block:nth-of-type(3) {\n      width: 35%; }\n    .price__block:nth-of-type(2) {\n      padding-left: 30px; }\n    .price__block:last-of-type {\n      width: 25%;\n      padding-right: 30px;\n      text-align: right;\n      text-transform: uppercase; }\n      .price__block:last-of-type .price__item > *:first-of-type {\n        margin-bottom: 20px;\n        font-size: 24px; }\n      .price__block:last-of-type .price__item > *:nth-of-type(2) {\n        margin-bottom: 10px;\n        font-weight: 600;\n        font-size: 30px; }\n      .price__block:last-of-type .price__item > *:last-of-type {\n        font-size: 20px; }\n    .price__block:not(:first-of-type) .price__item {\n      height: 100%; }\n      .price__block:not(:first-of-type) .price__item:not(:last-of-type) {\n        margin-bottom: 10px; }\n    .price__block--title {\n      position: relative;\n      min-height: 150px;\n      text-transform: uppercase;\n      font-weight: 500;\n      font-size: 30px;\n      color: #ffffff; }\n      .price__block--title .price__item {\n        position: absolute;\n        top: 50%;\n        left: 50%;\n        display: flex;\n        min-width: 110%;\n        transform: translateX(-50%) translateY(-50%) rotate(-90deg); }\n    .price__block--for-free {\n      position: relative; }\n      .price__block--for-free:before {\n        top: 25%;\n        right: 0;\n        width: 250px;\n        height: 0;\n        border-top: 80px solid #2bb673;\n        border-left: 40px solid transparent; }\n      .price__block--for-free:after {\n        content: \"Gr\\E1tis\";\n        position: absolute;\n        top: 27.5%;\n        right: 30px;\n        display: block;\n        font-weight: 500;\n        font-size: 60px;\n        color: #ffffff; }\n  .price__item > * {\n    display: block; }\n  .price__small-text {\n    font-size: 12px; }\n\n.page-nav {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  margin-top: 50px; }\n  .page-nav__item {\n    margin: 0 2.5px; }\n    .page-nav__item > * {\n      display: block;\n      width: 100%;\n      min-width: 30px;\n      height: 30px;\n      line-height: 30px;\n      text-align: center;\n      text-decoration: none;\n      background: #ffffff;\n      box-shadow: inset 0 0 0 1px #2bb673;\n      transition: all 0.5s ease;\n      font-weight: 600;\n      font-size: 14px;\n      color: #2bb673; }\n    .page-nav__item:hover > * {\n      color: #ffffff;\n      background: #3a673d;\n      box-shadow: inset 0 0 0 1px #3a673d; }\n    .page-nav__item:active > * {\n      color: #acdde0;\n      background: none;\n      box-shadow: inset 0 0 0 1px #acdde0; }\n    .page-nav__item--active > * {\n      color: #ffffff;\n      background: #2bb673;\n      cursor: default; }\n    .page-nav__item--active:hover > * {\n      color: #ffffff;\n      background: #2bb673;\n      box-shadow: none; }\n    .page-nav__item--skip > * {\n      font-size: 20px;\n      background: none;\n      box-shadow: none;\n      cursor: default; }\n    .page-nav__item--skip:hover > *,\n    .page-nav__item--skip:active > * {\n      color: #2bb673;\n      background: none;\n      box-shadow: none; }\n  .page-nav__switch-page {\n    margin: 0 5px; }\n    .page-nav__switch-page > * {\n      position: relative;\n      text-decoration: none;\n      transition: all 0.5s ease;\n      font-weight: 300;\n      font-size: 14px;\n      color: #2bb673; }\n      .page-nav__switch-page > *:hover {\n        color: #3a673d; }\n      .page-nav__switch-page > *:active {\n        color: #acdde0; }\n    .page-nav__switch-page--prev > *:before,\n    .page-nav__switch-page--next > *:after {\n      top: 0;\n      font-size: 18px;\n      cursor: pointer; }\n    .page-nav__switch-page--prev > *:before {\n      left: -10px;\n      content: \"\\F104\";\n      position: absolute;\n      display: block;\n      font-family: \"FontAwesome\"; }\n    .page-nav__switch-page--next > *:after {\n      right: -10px;\n      content: \"\\F105\";\n      position: absolute;\n      display: block;\n      font-family: \"FontAwesome\"; }\n\n.page-footer {\n  font-size: 0; }\n  .page-footer .logo {\n    margin: 0 auto;\n    margin-bottom: 50px; }\n  .page-footer__block {\n    text-align: center; }\n    .page-footer__block > * {\n      font-weight: 300;\n      font-size: 16px; }\n    .page-footer__block:not(:last-child) {\n      margin-bottom: 20px; }\n  .page-footer__item {\n    display: inline-block; }\n    .page-footer__item:not(:last-of-type) .page-footer__link {\n      border-right: 1px solid #2bb673; }\n  .page-footer__link {\n    padding: 0 10px;\n    color: #2bb673;\n    text-decoration: none;\n    transition: all 0.5s ease; }\n    .page-footer__link:hover {\n      color: #ffffff;\n      background: #2bb673;\n      border-radius: 3px; }\n  .page-footer__social {\n    display: inline-block;\n    width: 30px;\n    height: 30px;\n    margin: 0 10px;\n    background-repeat: no-repeat;\n    background-size: contain; }\n    .page-footer__social--facebook {\n      background-image: url(\"https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/\") \"icon-facebook.svg\"; }\n    .page-footer__social--twitter {\n      background-image: url(\"https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/\") \"icon-twitter.svg\"; }\n    .page-footer__social--linkedin {\n      background-image: url(\"https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/\") \"icon-linkedin.svg\"; }\n    .page-footer__social--google {\n      background-image: url(\"https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/\") \"icon-google.svg\"; }\n  .page-footer__copyright {\n    color: #ffffff; }\n\n.error {\n  padding: 150px 0;\n  text-align: center; }\n  .error__image {\n    display: block;\n    width: 480px;\n    height: 210px;\n    margin: 0 auto;\n    background-repeat: no-repeat;\n    background-size: contain; }\n    .error__image--404 {\n      background-image: url(\"https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/\") \"img-error-404.svg\"; }\n    .error__image--500 {\n      background-image: url(\"https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/\") \"img-error-500.svg\"; }\n  .error__title {\n    text-transform: uppercase;\n    font-weight: 500;\n    font-size: 40px;\n    color: #2bb673; }\n  .error__text {\n    font-weight: 300;\n    font-size: 16px;\n    color: #6d6e71; }\n\n.stats__item {\n  display: flex;\n  justify-content: space-between;\n  padding: 20px 0;\n  padding-right: 20px;\n  line-height: 1;\n  border-bottom: 1px solid #2bb673; }\n  .stats__item:last-of-type {\n    box-shadow: none; }\n  .stats__item--graph {\n    display: block; }\n    .stats__item--graph .stats__title {\n      margin-bottom: 10px; }\n    .stats__item--graph .stats-rating {\n      display: flex;\n      align-items: baseline; }\n    .stats__item--graph .stats__current-month {\n      flex-grow: 1; }\n\n.stats__block-name {\n  margin-left: 60px;\n  line-height: 1.2; }\n\n.stats__title {\n  margin-bottom: 50px;\n  text-transform: uppercase;\n  font-weight: 500;\n  font-size: 22px;\n  color: #2bb673; }\n  .stats__title .usual-font {\n    color: #221e1f; }\n\n.stats__name {\n  font-weight: 500;\n  font-size: 16px;\n  color: #3a673d; }\n\n.stats__spec {\n  font-weight: 300;\n  font-size: 12px;\n  color: #2bb673; }\n\n.stats__current-month {\n  font-weight: 500;\n  font-size: 45px;\n  color: #2bb673; }\n\n.stats__graph {\n  height: 360px;\n  margin-right: -20px;\n  line-height: 360px;\n  text-align: center;\n  box-shadow: inset 0 0 0 1px #2bb673;\n  font-weight: 500;\n  font-size: 50px;\n  color: #3a673d; }\n\n.stats-rating {\n  font-style: italic; }\n  .stats-rating > * {\n    position: relative; }\n  .stats-rating__title, .stats-rating__value, .stats-rating__overall, .stats-rating__period {\n    color: #3a673d; }\n  .stats-rating__title {\n    bottom: 20px;\n    font-weight: 300;\n    font-size: 18px; }\n  .stats-rating__value {\n    font-weight: 500;\n    font-size: 110px; }\n  .stats-rating__overall, .stats-rating__period {\n    bottom: 50px;\n    font-weight: 300;\n    font-size: 34px; }\n  .stats-rating__reviews-title {\n    bottom: 70px;\n    margin-left: 15px;\n    font-weight: 300;\n    font-size: 8px;\n    color: #939598; }\n  .stats-rating__reviews-number {\n    bottom: 60px;\n    font-weight: 500;\n    font-size: 26px;\n    color: #939598; }\n\n.legend {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  margin-bottom: 10px;\n  padding: 0 10px;\n  background: #ffffff;\n  font-weight: 300;\n  font-size: 16px;\n  color: #6d6e71; }\n  .legend__list {\n    display: flex;\n    flex-wrap: wrap;\n    justify-content: space-between;\n    font-weight: 300;\n    font-size: 12px; }\n  .legend__item {\n    flex-grow: 1;\n    width: 25%;\n    line-height: 3; }\n    .legend__item:last-of-type {\n      line-height: 33px; }\n    .legend__item img {\n      vertical-align: middle; }\n    .legend__item i {\n      width: 16px;\n      text-align: center;\n      font-weight: 300;\n      font-size: 16px; }\n    .legend__item span {\n      margin-left: 2px; }\n    .legend__item .form__item {\n      margin-bottom: 0; }\n      .legend__item .form__item input[type=\"checkbox\"] + label {\n        font-weight: 300;\n        font-size: 12px;\n        color: #6d6e71; }\n", ""]);
+	exports.push([module.id, "@charset \"UTF-8\";\n/*Normalize*/\n/**\n * 1. Set default font family to sans-serif.\n * 2. Prevent iOS text size adjust after orientation change, without disabling\n *    user zoom.\n */\nhtml {\n  box-sizing: border-box;\n  font-family: sans-serif;\n  /* 1 */\n  -webkit-text-size-adjust: 100%;\n  /* 2 */\n  -ms-text-size-adjust: 100%;\n  /* 2 */ }\n\n*,\n*:before,\n*:after {\n  box-sizing: border-box; }\n\n* {\n  margin: 0;\n  padding: 0; }\n\n/**\n * Remove default margin.\n */\nbody {\n  margin: 0;\n  padding: 0; }\n\n/* HTML5 display definitions\n   ========================================================================== */\n/**\n * Correct `block` display not defined for any HTML5 element in IE 8/9.\n * Correct `block` display not defined for `details` or `summary` in IE 10/11\n * and Firefox.\n * Correct `block` display not defined for `main` in IE 11.\n */\narticle,\naside,\ndetails,\nfigcaption,\nfigure,\nfooter,\nheader,\nhgroup,\nmain,\nmenu,\nnav,\nsection,\nsummary {\n  display: block; }\n\n/**\n * 1. Correct `inline-block` display not defined in IE 8/9.\n * 2. Normalize vertical alignment of `progress` in Chrome, Firefox, and Opera.\n */\naudio,\ncanvas,\nprogress,\nvideo {\n  display: inline-block;\n  /* 1 */\n  vertical-align: baseline;\n  /* 2 */ }\n\n/**\n * Prevent modern browsers from displaying `audio` without controls.\n * Remove excess height in iOS 5 devices.\n */\naudio:not([controls]) {\n  display: none;\n  height: 0; }\n\n/**\n * Address `[hidden]` styling not present in IE 8/9/10.\n * Hide the `template` element in IE 8/9/11, Safari, and Firefox < 22.\n */\n[hidden],\ntemplate {\n  display: none; }\n\n/* Links\n   ========================================================================== */\n/**\n * Remove the gray background color from active links in IE 10.\n */\na {\n  text-decoration: underline;\n  background-color: transparent;\n  cursor: pointer; }\n\n/**\n * Improve readability when focused and also mouse hovered in all browsers.\n */\na:active,\na:hover {\n  outline: 0; }\n\n/* Text-level semantics\n   ========================================================================== */\n/**\n * Address styling not present in IE 8/9/10/11, Safari, and Chrome.\n */\nabbr[title] {\n  border-bottom: 1px dotted; }\n\n/**\n * Address style set to `bolder` in Firefox 4+, Safari, and Chrome.\n */\nb,\nstrong {\n  font-weight: bold; }\n\n/**\n * Address styling not present in Safari and Chrome.\n */\ndfn {\n  font-style: italic; }\n\n/**\n * Address variable `h1` font-size and margin within `section` and `article`\n * contexts in Firefox 4+, Safari, and Chrome.\n */\nh1 {\n  /*font-size: 2em;\n  margin: 0.67em 0;*/ }\n\nh1,\nh2,\nh3,\nh4,\np,\nul {\n  margin: 0;\n  padding: 0; }\n\nul {\n  list-style: none; }\n\n/**\n * Address styling not present in IE 8/9.\n */\nmark {\n  color: #000000;\n  background: #ffff00; }\n\n/**\n * Address inconsistent and variable font size in all browsers.\n */\nsmall {\n  font-size: 80%; }\n\n/**\n * Prevent `sub` and `sup` affecting `line-height` in all browsers.\n */\nsub,\nsup {\n  position: relative;\n  font-size: 75%;\n  line-height: 0;\n  vertical-align: baseline; }\n\nsub {\n  bottom: -0.25em; }\n\n/* Embedded content\n   ========================================================================== */\n/**\n * Remove border when inside `a` element in IE 8/9/10.\n */\nimg {\n  max-width: 100%;\n  height: auto;\n  vertical-align: bottom;\n  border: 0; }\n\n/**\n * Correct overflow not hidden in IE 9/10/11.\n */\nsvg:not(:root) {\n  overflow: hidden; }\n\n/* Grouping content\n   ========================================================================== */\n/**\n * Address margin not present in IE 8/9 and Safari.\n */\n/**\n * Address differences between Firefox and other browsers.\n */\nhr {\n  box-sizing: content-box;\n  height: 0; }\n\n/**\n * Contain overflow in all browsers.\n */\npre {\n  overflow: auto; }\n\n/**\n * Address odd `em`-unit font size rendering in all browsers.\n */\ncode,\nkbd,\npre,\nsamp {\n  font-size: 1em;\n  font-family: monospace, monospace; }\n\n/* Forms\n   ========================================================================== */\n/**\n * Known limitation: by default, Chrome and Safari on OS X allow very limited\n * styling of `select`, unless a `border` property is set.\n */\n/**\n * 1. Correct color not being inherited.\n *    Known issue: affects color of disabled elements.\n * 2. Correct font properties not being inherited.\n * 3. Address margins set differently in Firefox 4+, Safari, and Chrome.\n */\nbutton,\ninput,\noptgroup,\nselect,\ntextarea {\n  margin: 0;\n  /* 3 */\n  padding: 0;\n  font: inherit;\n  /* 2 */\n  color: inherit;\n  /* 1 */\n  outline: none; }\n\n/**\n * Address `overflow` set to `hidden` in IE 8/9/10/11.\n */\nbutton {\n  overflow: visible;\n  border: 0; }\n\n/**\n * Address inconsistent `text-transform` inheritance for `button` and `select`.\n * All other form control elements do not inherit `text-transform` values.\n * Correct `button` style inheritance in Firefox, IE 8/9/10/11, and Opera.\n * Correct `select` style inheritance in Firefox.\n */\nbutton,\nselect {\n  text-transform: none; }\n\n/**\n * 1. Avoid the WebKit bug in Android 4.0.* where (2) destroys native `audio`\n *    and `video` controls.\n * 2. Correct inability to style clickable `input` types in iOS.\n * 3. Improve usability and consistency of cursor style between image-type\n *    `input` and others.\n */\nbutton,\nhtml input[type=\"button\"],\ninput[type=\"reset\"],\ninput[type=\"submit\"] {\n  cursor: pointer;\n  /* 3 */\n  -webkit-appearance: button;\n  /* 2 */ }\n\n/**\n * Re-set default cursor for disabled elements.\n */\nbutton[disabled],\nhtml input[disabled] {\n  cursor: default; }\n\n/**\n * Remove inner padding and border in Firefox 4+.\n */\nbutton::-moz-focus-inner,\ninput::-moz-focus-inner {\n  padding: 0;\n  border: 0;\n  outline: none; }\n\n/**\n * Address Firefox 4+ setting `line-height` on `input` using `!important` in\n * the UA stylesheet.\n */\ninput {\n  line-height: normal; }\n\n/**\n * It's recommended that you don't attempt to style these elements.\n * Firefox's implementation doesn't respect box-sizing, padding, or width.\n *\n * 1. Address box sizing set to `content-box` in IE 8/9/10.\n * 2. Remove excess padding in IE 8/9/10.\n */\ninput[type=\"checkbox\"],\ninput[type=\"radio\"] {\n  box-sizing: border-box;\n  /* 1 */\n  padding: 0;\n  /* 2 */ }\n\n/**\n * Fix the cursor style for Chrome's increment/decrement buttons. For certain\n * `font-size` values of the `input`, it causes the cursor style of the\n * decrement button to change from `default` to `text`.\n */\ninput[type=\"number\"]::-webkit-inner-spin-button,\ninput[type=\"number\"]::-webkit-outer-spin-button {\n  height: auto; }\n\n/**\n * 1. Address `appearance` set to `searchfield` in Safari and Chrome.\n * 2. Address `box-sizing` set to `border-box` in Safari and Chrome\n *    (include `-moz` to future-proof).\n */\ninput[type=\"search\"] {\n  box-sizing: border-box;\n  -webkit-appearance: textfield;\n  /* 1 */\n  /* 2 */ }\n\n/**\n * Remove inner padding and search cancel button in Safari and Chrome on OS X.\n * Safari (but not Chrome) clips the cancel button when the search input has\n * padding (and `textfield` appearance).\n */\ninput[type=\"search\"]::-webkit-search-cancel-button,\ninput[type=\"search\"]::-webkit-search-decoration {\n  -webkit-appearance: none; }\n\n/**\n * Define consistent border, margin, and padding.\n */\nfieldset {\n  margin: 0;\n  padding: 0;\n  border: 0; }\n\n/**\n * 1. Correct `color` not being inherited in IE 8/9/10/11.\n * 2. Remove padding so people aren't caught out if they zero out fieldsets.\n */\nlegend {\n  padding: 0;\n  /* 2 */\n  border: 0;\n  /* 1 */ }\n\n/**\n * Remove default vertical scrollbar in IE 8/9/10/11.\n */\ntextarea {\n  overflow: auto; }\n\n/**\n * Don't inherit the `font-weight` (applied by a rule above).\n * NOTE: the default cannot safely be changed in Chrome and Safari on OS X.\n */\noptgroup {\n  font-weight: bold; }\n\n/* Tables\n   ========================================================================== */\n/**\n * Remove most spacing between table cells.\n */\ntable {\n  border-collapse: collapse;\n  border-spacing: 0; }\n\ntd,\nth {\n  padding: 0; }\n\n.invisible, input[type=\"checkbox\"],\ninput[type=\"radio\"], .shadow-layer.invisible, .alert.invisible {\n  display: none; }\n\n.mixin-pseudo, .form__item input[type=\"checkbox\"] + label:before, .form__item input[type=\"checkbox\"]:checked + label:after, .form--make-appointment .suggestion__item input[type=\"radio\"] + label:before, .form--make-appointment .suggestion__item input[type=\"radio\"]:checked + label:after, .header-nav--promo-active:after, .breadcrumbs__item:not(:last-of-type):after, .filters__sort-item--active:after, .filters__sort-item:hover:after, .filters__type-item input[type=\"radio\"] + label:before, .filters__type-item input[type=\"radio\"]:checked + label:after, .filters__type-item input[type=\"checkbox\"] + label:before, .filters__type-item input[type=\"checkbox\"]:checked + label:after, .schedule:before, .schedule__block--left:before, .schedule__block--left:after, .calendar-legend span:after, .admin-list__line.disabled:before, .rating__overall:before, .price__block--for-free:before {\n  content: \"\";\n  position: absolute;\n  display: block; }\n\n.mixin-inline-block, .cancel, .form__item input[type=\"checkbox\"] + label, .form--make-appointment .suggestion__item input[type=\"radio\"] + label, .filters__type-item input[type=\"radio\"] + label, .filters__type-item input[type=\"checkbox\"] + label {\n  display: inline-block;\n  vertical-align: baseline; }\n\n.mixin-image-forms, .no-image, .form__item--image img,\n.form__item--image .no-image {\n  width: 70px;\n  height: 70px;\n  margin-right: 20px; }\n\nhtml {\n  min-height: 100vh;\n  overflow-y: scroll; }\n\nbody {\n  position: relative;\n  height: 100vh;\n  background-color: #ffffff;\n  background-image: url(\"https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/main_bg.png\"); }\n\n* {\n  font-family: \"Korolev\", Tahoma, Arial, sans-serif; }\n\np {\n  line-height: normal; }\n\nbutton {\n  background: none;\n  cursor: pointer; }\n\ninput,\ntextarea {\n  display: block; }\n\ninput[type=\"password\"],\ninput[type=\"text\"],\ntextarea {\n  background: #ffffff;\n  border: 1px solid #2bb673;\n  font-weight: 300;\n  font-size: 14px;\n  color: #6d6e71;\n  transition: box-shadow 0.5s ease; }\n  input[type=\"password\"]:hover,\n  input[type=\"text\"]:hover,\n  textarea:hover {\n    box-shadow: inset 0 0 0 1px #2bb673; }\n  input[type=\"password\"]:focus,\n  input[type=\"text\"]:focus,\n  textarea:focus {\n    box-shadow: inset 0 0 0 1px #2bb673; }\n\ninput[type=\"password\"],\ninput[type=\"text\"] {\n  height: 33px;\n  line-height: 33px;\n  text-align: center; }\n\ntextarea {\n  margin: 0;\n  padding: 10px;\n  line-height: 1.5;\n  resize: vertical; }\n\n.container {\n  width: 900px; }\n  .container .main,\n  .container .page-footer {\n    padding: 20px 25px; }\n  .container--user {\n    display: flex;\n    flex-direction: column;\n    min-height: 100vh;\n    margin: 0 auto;\n    box-shadow: 0 0 10px 0 #a6a9ab;\n    background: #ffffff; }\n    .container--user .page-header {\n      display: flex;\n      align-items: center;\n      min-height: 100px;\n      padding: 20px 25px; }\n    .container--user .page-header,\n    .container--user .page-footer {\n      background: #d1ecee; }\n    .container--user .main {\n      position: relative;\n      flex-grow: 1; }\n      .container--user .main__content {\n        display: flex; }\n        .container--user .main__content-wrapper {\n          display: flex;\n          justify-content: space-between;\n          align-items: center; }\n        .container--user .main__content-header {\n          max-width: 75%;\n          text-transform: uppercase;\n          font-weight: 500;\n          font-size: 30px;\n          color: #2bb673; }\n        .container--user .main__content-additional > * {\n          font-weight: 300;\n          font-size: 16px;\n          color: #2bb673; }\n        .container--user .main__content-block {\n          flex-grow: 1;\n          flex-basis: 75%; }\n      .container--user .main__side-block {\n        flex-basis: 20%;\n        margin-left: 10px;\n        padding-left: 10px;\n        border-left: 1px solid #2bb673; }\n      .container--user .main__page-title {\n        display: flex;\n        align-items: center;\n        text-transform: uppercase;\n        font-weight: 500;\n        font-size: 76px;\n        color: #2bb673; }\n        .container--user .main__page-title--lower {\n          margin-left: 10px;\n          font-size: 24px; }\n        .container--user .main__page-title--none {\n          text-transform: none; }\n      .container--user .main .select {\n        margin-top: 30px;\n        margin-bottom: 50px; }\n    .container--user .promo-btn, .container--user .header-nav__promo {\n      position: absolute;\n      top: 0;\n      right: 25px; }\n  .container--admin {\n    margin: 30px auto; }\n    .container--admin .main {\n      background: #d1ecee; }\n      .container--admin .main__header {\n        margin-bottom: 10px; }\n        .container--admin .main__header .logo {\n          margin-bottom: 10px;\n          margin-left: auto; }\n    .container--admin .page-footer {\n      background: #bee4e7; }\n\n.promo-btn, .header-nav__promo {\n  padding: 0 10px;\n  text-align: center;\n  text-transform: uppercase;\n  text-decoration: none;\n  background: #ee1d24;\n  transition: background 0.5s ease;\n  font-weight: 600;\n  font-size: 20px;\n  color: #ffffff; }\n  .promo-btn:hover, .header-nav__promo:hover {\n    background: #2bb673; }\n  .promo-btn:active, .header-nav__promo:active {\n    background: #d1ecee; }\n\n.index-header {\n  margin-top: 20px;\n  margin-bottom: 50px; }\n  .index-header__item {\n    text-align: center;\n    text-transform: uppercase;\n    font-weight: 300;\n    font-size: 40px;\n    color: #2bb673; }\n    .index-header__item:last-of-type {\n      font-size: 30px; }\n\n.add-edit {\n  display: block;\n  margin-bottom: 10px;\n  line-height: 40px;\n  text-align: center;\n  text-transform: uppercase;\n  text-decoration: none;\n  background: #2bb673;\n  transition: background 0.5s ease;\n  font-weight: 500;\n  font-size: 24px;\n  color: #ffffff; }\n  .add-edit:hover {\n    background: #3a673d; }\n  .add-edit:active {\n    background: #acdde0; }\n  .add-edit i {\n    margin-right: 5px; }\n\n.add-new-line, .schedule__btn {\n  text-align: center;\n  font-weight: 300;\n  font-size: 14px;\n  color: #2bb673; }\n  .add-new-line:hover, .schedule__btn:hover {\n    color: #3a673d; }\n  .add-new-line:active, .schedule__btn:active {\n    color: #acdde0; }\n  .add-new-line i:hover, .schedule__btn i:hover {\n    color: #ee1d24; }\n  .add-new-line i:active, .schedule__btn i:active {\n    color: #acdde0; }\n\n.cancel {\n  margin-bottom: 10px;\n  padding: 0 10px;\n  line-height: 33px;\n  text-decoration: none;\n  background: #ee1d24;\n  border-radius: 3px;\n  transition: background 0.5s ease;\n  font-weight: 500;\n  font-size: 16px;\n  color: #ffffff; }\n  .cancel i {\n    margin-right: 3px; }\n  .cancel:hover, .cancel:active {\n    background: #c90f15; }\n\n.disabled {\n  opacity: 0.5; }\n  .disabled * {\n    cursor: default; }\n  .disabled a {\n    visibility: hidden; }\n\n.edit, .upload-image input[type=\"file\"] + label {\n  cursor: pointer;\n  transition: all 0.5s ease;\n  font-weight: 300;\n  font-size: 14px;\n  color: #2bb673; }\n  .edit:hover, .upload-image input[type=\"file\"] + label:hover {\n    color: #3a673d; }\n  .edit:active, .upload-image input[type=\"file\"] + label:active {\n    color: #acdde0; }\n  .edit i, .upload-image input[type=\"file\"] + label i {\n    margin-right: 2px; }\n  .edit--cancel {\n    color: #ee1d24; }\n    .edit--cancel:hover {\n      color: #c90f15; }\n    .edit--cancel:active {\n      color: #acdde0; }\n\n.logo {\n  display: block;\n  width: 100px;\n  height: 30px;\n  background: url(\"https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/logo.svg\") no-repeat center center;\n  background-size: contain; }\n\n.invalid-input input[type=\"text\"],\n.invalid-input input[type=\"password\"],\n.invalid-input textarea,\n.invalid-input .Select {\n  color: #ee1d24;\n  border: 1px solid #ee1d24; }\n  .invalid-input input[type=\"text\"]:hover,\n  .invalid-input input[type=\"password\"]:hover,\n  .invalid-input textarea:hover,\n  .invalid-input .Select:hover {\n    color: #ee1d24; }\n  .invalid-input input[type=\"text\"]:active,\n  .invalid-input input[type=\"password\"]:active,\n  .invalid-input textarea:active,\n  .invalid-input .Select:active {\n    color: #acdde0; }\n  .invalid-input input[type=\"text\"]:hover,\n  .invalid-input input[type=\"password\"]:hover,\n  .invalid-input textarea:hover,\n  .invalid-input .Select:hover {\n    box-shadow: inset 0 0 0 1px #ee1d24; }\n  .invalid-input input[type=\"text\"]:focus,\n  .invalid-input input[type=\"password\"]:focus,\n  .invalid-input textarea:focus,\n  .invalid-input .Select:focus {\n    color: #ee1d24;\n    box-shadow: inset 0 0 0 1px #ee1d24; }\n\n.invalid-input .Select input {\n  border-top: 1px solid #ee1d24;\n  border-bottom: 1px solid #ee1d24; }\n\n.invalid-input .Select:hover .Select-input > input {\n  box-shadow: inset 0 1px 0 0 #ee1d24, inset 0 -1px 0 0 #ee1d24; }\n\n.invalid-input.calendar {\n  box-shadow: inset 0 0 0 1px #ee1d24; }\n\n.upload-image i {\n  margin-right: 2px; }\n\n.upload-image input[type=\"file\"] {\n  display: none; }\n\n.upload-image label {\n  margin-right: 65px;\n  text-decoration: underline; }\n\n.upload-image__file-name {\n  white-space: nowrap;\n  cursor: default;\n  font-weight: 300;\n  font-size: 14px;\n  color: #2bb673; }\n\n.tip {\n  position: relative; }\n  .tip i {\n    position: relative;\n    z-index: 110;\n    margin-left: 5px;\n    color: #acdde0;\n    cursor: pointer; }\n    .tip i:hover {\n      color: #2bb673; }\n  .tip__text {\n    position: absolute;\n    top: 0;\n    left: 0;\n    z-index: 100;\n    display: none;\n    width: 250px;\n    padding: 20px 12px 15px;\n    line-height: 1.5;\n    background: #ffffff;\n    border-radius: 3px;\n    box-shadow: inset 0 0 0 1px #2bb673;\n    font-weight: 300;\n    font-size: 13px;\n    color: #6d6e71; }\n  .tip:focus {\n    outline: none; }\n    .tip:focus i {\n      color: #2bb673; }\n    .tip:focus .tip__text {\n      display: block; }\n\n.no-image {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  border: 1px solid #2bb673; }\n  .no-image > * {\n    font-weight: 500;\n    font-size: 30px;\n    color: #2bb673; }\n\n.captcha {\n  width: 185px;\n  height: 75px;\n  margin: 0 auto;\n  line-height: 75px;\n  text-align: center;\n  box-shadow: inset 0 0 0 1px #2bb673; }\n\n.warning-text {\n  display: flex;\n  align-items: baseline;\n  margin-bottom: 10px;\n  padding: 10px;\n  line-height: 1.5;\n  border: 1px solid #ee1d24;\n  font-weight: 300;\n  font-size: 14px;\n  color: #6d6e71; }\n  .warning-text i {\n    margin-right: 5px;\n    color: #ee1d24; }\n\n.terms {\n  position: absolute;\n  bottom: 0;\n  text-decoration: none;\n  font-style: italic;\n  border-bottom: 1px dashed #3a673d;\n  font-weight: 300;\n  font-size: 12px;\n  color: #3a673d; }\n  .terms:hover {\n    color: #2bb673; }\n  .terms:active {\n    color: #acdde0; }\n  .terms:hover {\n    border-color: #2bb673; }\n\n.map {\n  width: 100%;\n  height: 260px;\n  line-height: 260px;\n  text-align: center;\n  box-shadow: inset 0 0 0 1px #2bb673; }\n  .map > * {\n    width: 100%;\n    height: 100%;\n    border: 0; }\n\n.icon-paid {\n  color: #ffcc66; }\n\n.icon-in-search, .icon-edit {\n  color: #2bb673; }\n\n.icon-not-in-search {\n  color: #ee1d24; }\n\n.status--paid:before {\n  color: #ffcc66;\n  content: \"\\F153\";\n  position: absolute;\n  display: block;\n  font-family: \"FontAwesome\"; }\n\n.status--in-search:before {\n  color: #2bb673;\n  content: \"\\F00C\";\n  position: absolute;\n  display: block;\n  font-family: \"FontAwesome\"; }\n\n.status--not-in-search:before {\n  color: #ee1d24;\n  content: \"\\F00D\";\n  position: absolute;\n  display: block;\n  font-family: \"FontAwesome\"; }\n\n.status--paid:before, .status--in-search:before, .status--not-in-search:before {\n  position: static; }\n\n.status-clinic > * {\n  width: 16px;\n  height: 16px;\n  margin: 0 auto; }\n\n.status-clinic--inactive > * {\n  background: url(\"https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-status-inactive.svg\"); }\n\n.status-clinic--completed > * {\n  background: url(\"https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-status-completed.svg\"); }\n\n.status-clinic--registered > * {\n  background: url(\"https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-status-registered.svg\"); }\n\n.status-clinic--visited > * {\n  background: url(\"https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-status-visited.svg\"); }\n\n.form {\n  width: 100%;\n  padding: 10px 0; }\n  .form fieldset {\n    padding: 10px 0; }\n    .form fieldset > *:not(:last-child) {\n      margin-bottom: 10px; }\n  .form__options {\n    display: flex; }\n    .form__options--radio {\n      width: 315px; }\n      .form__options--radio .form__item {\n        flex-grow: 1;\n        margin-bottom: 0;\n        transition: all 0.5s ease; }\n  .form__title {\n    display: flex;\n    justify-content: center;\n    margin-bottom: 10px;\n    text-transform: uppercase;\n    font-weight: 500;\n    font-size: 20px;\n    color: #2bb673; }\n  .form__header {\n    position: relative;\n    display: block;\n    width: 100%;\n    text-transform: uppercase;\n    font-weight: 500;\n    font-size: 20px;\n    color: #a6a9ab; }\n    .form__header--lower {\n      text-transform: lowercase; }\n    .form__header .edit, .form__header .upload-image input[type=\"file\"] + label, .upload-image .form__header input[type=\"file\"] + label {\n      position: absolute;\n      top: 4px;\n      right: 0;\n      text-transform: none; }\n  .form__label, .form__item label {\n    min-width: 20%;\n    font-weight: 500;\n    font-size: 16px;\n    color: #3a673d; }\n  .form__item {\n    display: flex;\n    line-height: 33px; }\n    .form__item input[type=\"text\"],\n    .form__item input[type=\"password\"] {\n      width: 315px;\n      max-height: 33px;\n      padding: 0 10px; }\n    .form__item textarea {\n      flex-grow: 1;\n      width: 100%;\n      min-height: 150px; }\n    .form__item sup {\n      top: -5px;\n      color: #ee1d24; }\n    .form__item input[type=\"checkbox\"] + label {\n      position: relative;\n      padding-left: 20px;\n      cursor: pointer; }\n      .form__item input[type=\"checkbox\"] + label:before {\n        top: 9px;\n        left: 0;\n        width: 15px;\n        height: 15px;\n        box-shadow: inset 0 0 0 1px #2bb673; }\n    .form__item input[type=\"checkbox\"]:checked + label:after {\n      top: 13px;\n      left: 4px;\n      width: 7px;\n      height: 7px;\n      background: #2bb673; }\n    .form__item input[type=\"radio\"] + label {\n      width: 100%;\n      text-align: center;\n      background: #ffffff;\n      box-shadow: inset 0 0 0 1px #2bb673;\n      cursor: pointer;\n      transition: box-shadow 0.5s ease;\n      font-weight: 300;\n      font-size: 14px;\n      color: #6d6e71; }\n    .form__item input[type=\"radio\"]:checked + label {\n      color: #ffffff;\n      background: #2bb673; }\n    .form__item input[type=\"radio\"] + label:before {\n      border-radius: 50%; }\n    .form__item input[type=\"radio\"]:checked + label:after {\n      border-radius: 50%; }\n    .form__item .tip:hover {\n      outline: none; }\n      .form__item .tip:hover i {\n        color: #2bb673; }\n      .form__item .tip:hover .tip__text {\n        display: block; }\n    .form__item--notice {\n      line-height: 1.2;\n      color: #a6a9ab; }\n    .form__item--image {\n      align-items: center; }\n      .form__item--image img,\n      .form__item--image .no-image {\n        border-radius: 50%; }\n      .form__item--image-logo img,\n      .form__item--image-logo .no-image {\n        border-radius: 0; }\n    .form__item--full-width input,\n    .form__item--full-width input[type=\"text\"],\n    .form__item--full-width input[type=\"password\"],\n    .form__item--full-width textarea {\n      flex-grow: 1;\n      width: 100%; }\n    .form__item--terms-checkbox {\n      justify-content: center;\n      margin: 20px 0;\n      font-style: italic;\n      font-weight: 300;\n      font-size: 16px; }\n      .form__item--terms-checkbox a {\n        color: inherit;\n        text-decoration: none;\n        border-bottom: 1px dashed #3a673d; }\n        .form__item--terms-checkbox a:hover, .form__item--terms-checkbox a:active {\n          color: #2bb673;\n          border-color: #2bb673; }\n  .form__value {\n    font-weight: 300;\n    font-size: 16px;\n    color: #6d6e71; }\n    .form__value--info {\n      line-height: 1.5; }\n  .form__upload-promo-image {\n    margin-bottom: 10px; }\n    .form__upload-promo-image .upload-image {\n      margin-left: 20%; }\n    .form__upload-promo-image .no-image {\n      flex-grow: 1;\n      height: 150px;\n      margin-right: 0;\n      border-radius: 0; }\n      .form__upload-promo-image .no-image > * {\n        font-size: 100px; }\n  .form__list {\n    margin-top: -10px; }\n    .form__list .form__item {\n      margin-bottom: 0; }\n      .form__list .form__item span {\n        width: 315px;\n        text-align: center;\n        border-bottom: 1px solid #2bb673;\n        font-weight: 300;\n        font-size: 14px;\n        color: #6d6e71; }\n      .form__list .form__item:last-of-type span {\n        border: 0; }\n  .form__login-help-block {\n    display: flex;\n    justify-content: space-between;\n    margin-top: 20px;\n    font-style: italic; }\n    .form__login-help-block > * {\n      font-weight: 300;\n      font-size: 14px;\n      color: #3a673d; }\n  .form__btn {\n    margin: 0 auto; }\n  .form--user-login {\n    width: 50%;\n    margin: 0 auto;\n    border-top: 0; }\n    .form--user-login .form__item {\n      display: block;\n      margin-bottom: 10px; }\n  .form--doctors-page {\n    border-top: 1px solid #2bb673; }\n    .form--doctors-page .form__item label.or {\n      color: #2bb673;\n      text-transform: uppercase; }\n    .form--doctors-page .form__item--name .rating {\n      margin-left: auto; }\n    .form--doctors-page .form__options {\n      justify-content: space-between; }\n    .form--doctors-page .calendar {\n      margin: 50px auto 15px; }\n  .form--info-page section:first-of-type {\n    margin-bottom: 10px;\n    padding-bottom: 10px;\n    border-bottom: 1px solid #2bb673; }\n  .form--info-page .form__item {\n    margin-bottom: 10px; }\n  .form--modal {\n    position: relative;\n    border-top: 0; }\n    .form--modal fieldset:not(:last-of-type) {\n      border-bottom: 1px solid #2bb673; }\n    .form--modal .form__item .add-new-line, .form--modal .form__item .schedule__btn {\n      width: 60px;\n      margin-left: 10px; }\n    .form--modal .form__login-help-block {\n      justify-content: flex-end;\n      margin-bottom: 10px; }\n  .form--promo-page .form__item .rdt input[type=\"text\"] {\n    width: 157.5px; }\n  .form--promo-page .form__item--image img {\n    flex-grow: 1;\n    height: 150px;\n    margin-right: 0;\n    border-radius: 0; }\n  .form--promo-page .form__item--image .upload-image {\n    margin-left: 20%; }\n  .form--appointments-page {\n    background: #d1ecee;\n    border-top: 1px solid #2bb673; }\n    .form--appointments-page .calendar {\n      margin: 0 auto; }\n      .form--appointments-page .calendar-times__time .status {\n        cursor: pointer; }\n  .form--make-appointment .calendar {\n    margin: 0 auto;\n    margin-bottom: 10px; }\n  .form--make-appointment .suggestion {\n    padding: 10px;\n    border: 1px dotted #2bb673;\n    font-weight: 500;\n    font-size: 16px; }\n    .form--make-appointment .suggestion__title {\n      margin-bottom: 10px;\n      color: #3a673d; }\n    .form--make-appointment .suggestion__item {\n      display: flex;\n      margin-bottom: 10px;\n      line-height: 1.5;\n      color: #6d6e71; }\n      .form--make-appointment .suggestion__item label {\n        max-width: 85%; }\n        .form--make-appointment .suggestion__item label > * {\n          display: inline-block;\n          color: #6d6e71; }\n          .form--make-appointment .suggestion__item label > *:hover {\n            color: #2bb673; }\n          .form--make-appointment .suggestion__item label > *:active {\n            color: #acdde0; }\n      .form--make-appointment .suggestion__item input[type=\"radio\"] + label {\n        position: relative;\n        padding-left: 20px;\n        cursor: pointer; }\n        .form--make-appointment .suggestion__item input[type=\"radio\"] + label:before {\n          top: 79996.5px;\n          left: 0;\n          width: 15px;\n          height: 15px;\n          border-radius: 50%;\n          box-shadow: inset 0 0 0 1px #2bb673; }\n      .form--make-appointment .suggestion__item input[type=\"radio\"]:checked + label:after {\n        top: 80000.5px;\n        left: 4px;\n        width: 7px;\n        height: 7px;\n        background: #2bb673;\n        border-radius: 50%; }\n    .form--make-appointment .suggestion__clinic {\n      margin-right: 10px; }\n    .form--make-appointment .suggestion__info {\n      display: flex;\n      flex-grow: 1;\n      justify-content: flex-end;\n      text-align: right; }\n    .form--make-appointment .suggestion__time {\n      margin-left: 10px; }\n\n.score-points {\n  display: flex;\n  justify-content: space-between;\n  width: 30%; }\n  .score-points > input[type=\"radio\"] + label {\n    display: block;\n    width: 38px;\n    min-width: 0;\n    height: 38px;\n    background: #2bb673;\n    border-radius: 50%;\n    box-shadow: none;\n    cursor: pointer; }\n  .score-points > input[type=\"radio\"]:checked ~ label {\n    background: #ffffff;\n    border: 1px solid #2bb673; }\n  .score-points > input[type=\"radio\"]:checked + label {\n    background: #2bb673; }\n\n.Select {\n  position: relative;\n  background: #ffffff;\n  cursor: pointer;\n  font-weight: 600;\n  font-size: 13px;\n  color: #2bb673; }\n  .Select-control {\n    position: relative;\n    display: flex; }\n  .Select > .Select-control .Select-value, .Select-placeholder {\n    position: absolute;\n    right: 0;\n    bottom: 0;\n    left: 0; }\n  .Select-placeholder {\n    color: #939598; }\n  .Select-input {\n    width: 96%;\n    outline: none; }\n    .Select-input > input {\n      box-sizing: border-box !important;\n      max-width: 96%;\n      margin-top: -1px;\n      border: 0;\n      box-shadow: none; }\n  .Select-arrow-zone, .Select-clear-zone {\n    position: relative;\n    text-align: center; }\n  .Select-clear-zone {\n    width: 15px; }\n    .Select-clear-zone:hover:before {\n      color: #ee1d24; }\n    .Select-clear-zone:before {\n      top: 10px;\n      left: 0;\n      line-height: 1;\n      color: #939598;\n      transition: all 0.5s ease;\n      font-weight: 300;\n      font-size: 12px;\n      content: \"\\F00D\";\n      position: absolute;\n      display: block;\n      font-family: \"FontAwesome\"; }\n  .Select-clear {\n    display: none; }\n  .Select-arrow {\n    display: block;\n    width: 0;\n    height: 0;\n    border-top: 8px solid #2bb673;\n    border-right: 4px solid transparent;\n    border-left: 4px solid transparent; }\n  .Select-menu-outer {\n    position: absolute;\n    top: 100%;\n    left: 0;\n    z-index: 100;\n    width: 100%;\n    margin-top: -1px;\n    background: #ffffff;\n    border: 1px solid #2bb673;\n    border-top: 1px solid #d1ecee; }\n  .Select-menu {\n    max-height: 300px;\n    overflow-y: auto; }\n  .Select-noresults, .Select-option, form .Select-search-prompt {\n    display: flex;\n    align-items: center;\n    min-height: 33px;\n    padding: 5px 7px;\n    line-height: 1.5;\n    color: #6d6e71; }\n  .Select-option, form .Select-search-prompt {\n    cursor: pointer; }\n    .Select-option.is-selected, form .is-selected.Select-search-prompt {\n      color: #2bb673; }\n    .Select-option.is-focused, form .is-focused.Select-search-prompt {\n      color: #ffffff;\n      background-color: #2bb673; }\n  .Select-noresults {\n    color: #adafb1;\n    cursor: default; }\n\n.has-value.is-pseudo-focused .Select-input {\n  opacity: 0; }\n\nform .Select {\n  width: 315px;\n  min-width: 315px;\n  height: 33px;\n  margin-bottom: 10px;\n  padding: 0 10px;\n  line-height: 33px;\n  border: 1px solid #2bb673;\n  transition: box-shadow 0.5s ease; }\n  form .Select-placeholder {\n    font-weight: 300;\n    font-size: 14px;\n    color: #6d6e71; }\n  form .Select-input > input {\n    height: 33px;\n    line-height: inherit;\n    border-top: 1px solid #2bb673;\n    border-bottom: 1px solid #2bb673;\n    transition: box-shadow 0.5s ease; }\n  form .Select-arrow-zone {\n    padding-top: 12.5px; }\n  form .Select-menu-outer {\n    left: 0;\n    margin-top: -2px; }\n  form .Select:hover {\n    box-shadow: inset 0 0 0 1px #2bb673; }\n    form .Select:hover .Select-input > input {\n      box-shadow: inset 0 1px 0 0 #2bb673, inset 0 -1px 0 0 #2bb673; }\n\n.shadow-layer {\n  position: fixed;\n  top: 0;\n  z-index: 99999;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  width: 100%;\n  height: 100%;\n  background: rgba(255, 255, 255, 0.8); }\n  .shadow-layer i {\n    margin: 30% 50%;\n    font-size: 100px;\n    color: #2bb673; }\n\n.alert {\n  position: fixed;\n  top: 0;\n  z-index: 1000;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  width: 100%;\n  height: 100%;\n  background: rgba(0, 0, 0, 0.6); }\n  .alert-block {\n    position: relative;\n    width: 500px;\n    padding: 20px 25px 20px;\n    font-size: 0;\n    line-height: 1.5;\n    text-align: center;\n    background: #ffffff;\n    font-weight: 500;\n    font-size: 16px;\n    color: #221e1f; }\n    .alert-block .alert__title {\n      text-transform: uppercase;\n      font-weight: 600;\n      font-size: 44px; }\n      .alert-block .alert__title .thin {\n        font-weight: 300; }\n    .alert-block--success {\n      box-shadow: 0 0 0 2px #2bb673; }\n      .alert-block--success .alert__title {\n        color: #2bb673; }\n    .alert-block--fail, .alert-block--confirm {\n      box-shadow: 0 0 0 2px #ee1d24; }\n      .alert-block--fail .alert__title, .alert-block--confirm .alert__title {\n        color: #ee1d24; }\n  .alert__status {\n    font-weight: 300;\n    font-size: 18px;\n    color: #6d6e71; }\n  .alert__text {\n    text-align: justify;\n    font-weight: 300;\n    font-size: 14px;\n    color: #6d6e71; }\n    .alert__text--additional {\n      margin: 20px 0 20px;\n      font-size: 18px;\n      text-align: center;\n      text-transform: uppercase; }\n    .alert__text--error {\n      margin-top: 20px;\n      color: #ee1d24; }\n      .alert__text--error a {\n        font-weight: 600; }\n    .alert__text--warning {\n      text-align: center; }\n      .alert__text--warning .attention {\n        font-weight: 600;\n        color: #ee1d24; }\n  .alert__close {\n    position: absolute;\n    top: 5px;\n    right: 5px;\n    font-size: 16px;\n    line-height: 1; }\n    .alert__close:hover {\n      color: #ee1d24; }\n    .alert__close:active {\n      color: #acdde0; }\n  .alert-info {\n    margin: 0 -25px;\n    margin-bottom: 20px;\n    padding: 10px 25px;\n    background: #d1ecee; }\n    .alert-info-block {\n      display: flex;\n      text-align: left; }\n    .alert-info__label, .alert-info__value {\n      width: 50%;\n      line-height: 2; }\n    .alert-info__label {\n      font-weight: 500;\n      font-size: 16px;\n      color: #3a673d; }\n    .alert-info__value {\n      font-weight: 500;\n      font-size: 16px;\n      color: #6d6e71; }\n    .alert-info__main:first-of-type {\n      margin-right: 15px; }\n    .alert-info__additional {\n      display: block;\n      line-height: 1.5;\n      font-weight: 300;\n      font-size: 12px;\n      color: #6d6e71; }\n  .alert .btn {\n    display: inline-block;\n    min-width: 35%;\n    margin-top: 20px; }\n    .alert .btn--center {\n      margin: auto;\n      margin-top: 20px; }\n    .alert .btn--yes {\n      margin-right: 20px; }\n    .alert .btn--no {\n      background: #ee1d24; }\n      .alert .btn--no:hover {\n        background: #c90f15; }\n      .alert .btn--no:active {\n        background: #acdde0; }\n\n.header-nav {\n  display: flex;\n  align-items: flex-end;\n  padding-right: 25px; }\n  .header-nav--promo-active {\n    position: relative; }\n    .header-nav--promo-active:after {\n      bottom: -8px;\n      left: 0;\n      z-index: 10;\n      width: 100%;\n      height: 8px;\n      background: #ee1d24; }\n  .header-nav__list {\n    display: flex;\n    flex-grow: 1; }\n  .header-nav__item {\n    max-width: 30%; }\n    .header-nav__item:first-of-type {\n      padding-left: 12px;\n      background: #ffffff;\n      border-left: 1px solid #99d5d9;\n      transition: background 0.5s ease; }\n      .header-nav__item:first-of-type:hover {\n        background: #3a673d;\n        cursor: pointer; }\n        .header-nav__item:first-of-type:hover .header-nav__link {\n          color: #ffffff;\n          background: #3a673d; }\n      .header-nav__item:first-of-type:active {\n        color: #2bb673;\n        background: #d1ecee;\n        cursor: pointer; }\n        .header-nav__item:first-of-type:active .header-nav__link {\n          color: #2bb673;\n          background: #d1ecee; }\n    .header-nav__item--active .header-nav__link {\n      background: #d1ecee;\n      box-shadow: 0 1px 0 0 #d1ecee;\n      cursor: default; }\n      .header-nav__item--active .header-nav__link:hover, .header-nav__item--active .header-nav__link:active {\n        color: #2bb673;\n        background: #d1ecee; }\n    .header-nav__item--active:first-of-type {\n      background: #d1ecee;\n      box-shadow: 0 1px 0 0 #d1ecee;\n      cursor: default; }\n      .header-nav__item--active:first-of-type:hover {\n        color: #2bb673;\n        background: #d1ecee;\n        cursor: default; }\n        .header-nav__item--active:first-of-type:hover .header-nav__link {\n          color: #2bb673;\n          background: #d1ecee; }\n  .header-nav__link {\n    display: block;\n    width: 100%;\n    padding: 0 15px;\n    line-height: 40px;\n    text-decoration: none;\n    background: #ffffff;\n    border-top: 1px solid #99d5d9;\n    border-right: 1px solid #99d5d9;\n    transform: skewX(30deg);\n    transition: all 0.5s ease;\n    font-weight: 600;\n    font-size: 20px;\n    color: #2bb673; }\n    .header-nav__link-text {\n      display: block;\n      text-overflow: clip;\n      transform: skewX(-30deg);\n      max-width: 100%;\n      overflow: hidden;\n      white-space: nowrap;\n      text-overflow: ellipsis; }\n    .header-nav__link:hover {\n      color: #ffffff;\n      background: #3a673d; }\n    .header-nav__link:active {\n      color: #2bb673;\n      background: #d1ecee; }\n  .header-nav__sign-out {\n    margin-left: 15px;\n    font-size: 26px;\n    line-height: 1;\n    color: #2bb673;\n    cursor: pointer; }\n\n.select {\n  position: relative; }\n  .select__tabs {\n    display: flex;\n    margin-bottom: 1px;\n    box-shadow: -1px 0 0 0 #2bb673; }\n    .select__tabs-item:first-of-type {\n      padding-left: 8px;\n      background: #2bb673;\n      cursor: pointer;\n      transition: all 0.5s ease; }\n      .select__tabs-item:first-of-type .select__tabs-link {\n        border-right: 2px solid #ffffff; }\n      .select__tabs-item:first-of-type:hover {\n        background: #3a673d;\n        box-shadow: -1px 0 0 0 #3a673d; }\n        .select__tabs-item:first-of-type:hover .select__tabs-link {\n          background: #3a673d; }\n      .select__tabs-item:first-of-type:active {\n        background: #d1ecee;\n        box-shadow: -1px 0 0 0 #d1ecee; }\n        .select__tabs-item:first-of-type:active .select__tabs-link {\n          color: #2bb673;\n          background: #d1ecee; }\n    .select__tabs-item--active .select__tabs-link {\n      color: #2bb673;\n      background: #d1ecee; }\n      .select__tabs-item--active .select__tabs-link:hover, .select__tabs-item--active .select__tabs-link:active {\n        color: #2bb673;\n        background: #d1ecee;\n        cursor: default; }\n    .select__tabs-item--active:first-of-type {\n      background: #d1ecee;\n      box-shadow: -1px 0 0 0 #d1ecee;\n      cursor: default; }\n      .select__tabs-item--active:first-of-type:hover, .select__tabs-item--active:first-of-type:active {\n        background: #d1ecee;\n        box-shadow: -1px 0 0 0 #d1ecee; }\n        .select__tabs-item--active:first-of-type:hover .select__tabs-link, .select__tabs-item--active:first-of-type:active .select__tabs-link {\n          color: #2bb673;\n          background: #d1ecee; }\n    .select__tabs-link {\n      display: block;\n      width: 100%;\n      padding: 0 20px;\n      line-height: 30px;\n      text-decoration: none;\n      background: #2bb673;\n      transform: skewX(30deg);\n      transition: all 0.5s ease;\n      font-weight: 300;\n      font-size: 16px;\n      color: #ffffff; }\n      .select__tabs-link-text {\n        display: block;\n        transform: skewX(-30deg); }\n      .select__tabs-link:hover {\n        background: #3a673d; }\n      .select__tabs-link:active {\n        color: #2bb673;\n        background: #d1ecee; }\n  .select__search {\n    display: flex;\n    justify-content: space-between;\n    align-items: center;\n    margin-bottom: 10px;\n    padding: 15px 10px;\n    line-height: 2;\n    background: #ffffff;\n    box-shadow: 0 0 0 1px #2bb673; }\n    .select__search .Select {\n      min-width: 10%;\n      margin-right: 5px;\n      line-height: 1.5; }\n      .select__search .Select:first-child, .select__search .Select:nth-child(2) {\n        flex-basis: 50%; }\n      .select__search .Select:last-child {\n        margin-right: 0; }\n        .select__search .Select:last-child .Select-menu-outer {\n          right: 0;\n          width: 100%; }\n      .select__search .Select-control {\n        box-shadow: 0 1px 0 0 #d1ecee; }\n        .select__search .Select-control:hover {\n          box-shadow: 0 1px 0 0 #2bb673; }\n      .select__search .Select-placeholder, .select__search .Select-value {\n        max-width: 90%;\n        overflow: hidden;\n        white-space: nowrap;\n        text-overflow: ellipsis; }\n      .select__search .Select-arrow-zone {\n        padding-top: 2px; }\n      .select__search .Select-clear-zone:before {\n        top: 0; }\n      .select__search .Select-menu-outer {\n        width: 150%; }\n    .select__search-btn {\n      min-width: 15%;\n      text-align: center;\n      text-decoration: none;\n      background: #2bb673;\n      border-radius: 3px;\n      font-weight: 300;\n      font-size: 16px;\n      color: #ffffff;\n      transition: background 0.5s ease; }\n      .select__search-btn i {\n        margin-right: 2px; }\n      .select__search-btn:hover {\n        background: #3a673d; }\n      .select__search-btn:active {\n        background: #d1ecee; }\n    .select__search--index .select__form {\n      display: flex;\n      justify-content: space-between;\n      align-items: center;\n      width: 100%;\n      line-height: 2; }\n  .select__period {\n    display: flex; }\n    .select__period-label {\n      display: inline-block;\n      line-height: 33px;\n      font-weight: 500;\n      font-size: 16px;\n      color: #3a673d; }\n    .select__period .rdt input[type=\"text\"] {\n      width: 145px;\n      margin-left: 15px; }\n    .select__period .rdt:first-of-type .rdtPicker {\n      left: 15px; }\n    .select__period .rdt:last-of-type .rdtPicker {\n      right: 0; }\n  .select .cancel {\n    position: absolute;\n    right: 0;\n    bottom: 0;\n    margin: 0; }\n\n.breadcrumbs {\n  margin-bottom: 10px;\n  line-height: 2;\n  font-weight: 300;\n  font-size: 12px; }\n  .breadcrumbs__list {\n    display: flex; }\n  .breadcrumbs__item {\n    position: relative;\n    color: #2bb673; }\n    .breadcrumbs__item:not(:last-of-type) {\n      margin-right: 10px; }\n      .breadcrumbs__item:not(:last-of-type) .breadcrumbs__link {\n        padding-right: 10px; }\n      .breadcrumbs__item:not(:last-of-type):after {\n        content: \"/\";\n        top: 0;\n        right: 0; }\n    .breadcrumbs__item:last-of-type .breadcrumbs__link {\n      color: #a6a9ab;\n      cursor: default; }\n  .breadcrumbs__link {\n    display: block;\n    color: #2bb673;\n    text-decoration: none; }\n    .breadcrumbs__link:hover {\n      color: #3a673d; }\n    .breadcrumbs__link:active {\n      color: #acdde0; }\n\n.filters {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  padding: 10px 0;\n  line-height: 33px;\n  border-top: 1px solid #99d5d9;\n  font-weight: 300;\n  font-size: 13px; }\n  .filters__found-items {\n    font-weight: 500; }\n    .filters__found-items > * {\n      display: inline-block; }\n  .filters__number {\n    margin-right: 5px;\n    padding: 0 5px;\n    font-size: 20px;\n    color: #ffffff;\n    background: #2bb673;\n    border-radius: 3px; }\n  .filters__value {\n    color: #3a673d; }\n  .filters__sort, .filters__type {\n    font-style: italic; }\n    .filters__sort > *, .filters__type > * {\n      margin-right: 5px; }\n      .filters__sort > *:last-child, .filters__type > *:last-child {\n        margin-right: 0; }\n    .filters__sort-item, .filters__type-item {\n      color: #939598; }\n  .filters__sort-item {\n    position: relative;\n    text-decoration: none; }\n    .filters__sort-item--active {\n      color: #2bb673; }\n    .filters__sort-item--active:after, .filters__sort-item:hover:after {\n      right: 0;\n      bottom: -20px;\n      width: 100%;\n      height: 3px;\n      background: #2bb673; }\n  .filters__label {\n    font-weight: 500;\n    color: #6d6e71; }\n  .filters__search {\n    width: 30%; }\n    .filters__search .Select {\n      height: 33px;\n      padding: 0 10px;\n      line-height: 33px;\n      border: 1px solid #2bb673;\n      transition: box-shadow 0.5s ease; }\n      .filters__search .Select-placeholder {\n        font-weight: 300;\n        font-size: 14px;\n        color: #3a673d; }\n      .filters__search .Select-input > input {\n        height: 33px;\n        line-height: inherit;\n        border-top: 1px solid #2bb673;\n        border-bottom: 1px solid #2bb673;\n        transition: box-shadow 0.5s ease; }\n      .filters__search .Select-arrow-zone {\n        padding-top: 12.5px; }\n      .filters__search .Select:hover {\n        box-shadow: inset 0 0 0 1px #2bb673; }\n        .filters__search .Select:hover .Select-input > input {\n          box-shadow: inset 0 1px 0 0 #2bb673, inset 0 -1px 0 0 #2bb673; }\n  .filters__type {\n    display: flex; }\n    .filters__type-item input[type=\"radio\"] + label {\n      position: relative;\n      padding-left: 20px;\n      cursor: pointer; }\n      .filters__type-item input[type=\"radio\"] + label:before {\n        top: 9px;\n        left: 0;\n        width: 15px;\n        height: 15px;\n        border-radius: 50%;\n        box-shadow: inset 0 0 0 1px #2bb673; }\n    .filters__type-item input[type=\"radio\"]:checked + label:after {\n      top: 13px;\n      left: 4px;\n      width: 7px;\n      height: 7px;\n      background: #2bb673;\n      border-radius: 50%; }\n    .filters__type-item input[type=\"checkbox\"] + label {\n      position: relative;\n      padding-left: 20px;\n      cursor: pointer; }\n      .filters__type-item input[type=\"checkbox\"] + label:before {\n        top: 9px;\n        left: 0;\n        width: 15px;\n        height: 15px;\n        box-shadow: inset 0 0 0 1px #2bb673; }\n    .filters__type-item input[type=\"checkbox\"]:checked + label:after {\n      top: 13px;\n      left: 4px;\n      width: 7px;\n      height: 7px;\n      background: #2bb673; }\n\n.side-filters {\n  font-weight: 500;\n  font-size: 14px; }\n  .side-filters__header {\n    margin-bottom: 10px;\n    font-size: 14px;\n    color: #3a673d; }\n  .side-filters__item {\n    margin-bottom: 5px; }\n  .side-filters__link {\n    line-height: 1.5;\n    color: #2bb673;\n    text-decoration: none; }\n    .side-filters__link:hover {\n      color: #3a673d; }\n    .side-filters__link:active {\n      color: #acdde0; }\n    .side-filters__link--no-link {\n      color: #6d6e71; }\n      .side-filters__link--no-link:hover, .side-filters__link--no-link:active {\n        color: #6d6e71; }\n\n.btn {\n  display: block;\n  max-width: 30%;\n  line-height: 44px;\n  color: #ffffff;\n  background: #2bb673;\n  border: 0;\n  transform: skewX(30deg);\n  transition: background 0.5s ease;\n  font-weight: 600;\n  font-size: 19px; }\n  .btn > * {\n    display: block;\n    padding: 0 30px;\n    text-overflow: clip;\n    text-decoration: none;\n    color: #ffffff;\n    transform: skewX(-30deg);\n    max-width: 100%;\n    overflow: hidden;\n    white-space: nowrap;\n    text-overflow: ellipsis; }\n  .btn:hover {\n    background: #3a673d; }\n  .btn:active {\n    background: #acdde0; }\n  .btn--small {\n    line-height: 33px;\n    font-weight: 300;\n    font-size: 14px; }\n  .btn--right {\n    margin-right: 10px;\n    margin-left: auto;\n    line-height: 33px;\n    font-weight: 300;\n    font-size: 14px; }\n  .btn--center {\n    margin: 0 auto; }\n\n.schedule {\n  position: relative;\n  display: flex;\n  flex-flow: row wrap;\n  margin: 0 -15px 10px;\n  background: #ffffff; }\n  .schedule > div:not(.calendar) {\n    padding-right: 10px;\n    padding-left: 15px; }\n  .schedule:before {\n    top: 70px;\n    left: 15px;\n    width: 97%;\n    height: 2px;\n    background: #2bb673; }\n  .schedule__info {\n    display: flex;\n    flex: 1 0 100%;\n    justify-content: space-between;\n    font-size: 16px;\n    line-height: 32px;\n    color: #ffffff;\n    background: #2bb673; }\n    .schedule__info-text {\n      font-size: 12px; }\n  .schedule__block {\n    width: 50%;\n    color: #3a673d; }\n    .schedule__block--left {\n      position: relative; }\n      .schedule__block--left:before {\n        right: 0;\n        width: 2px;\n        height: 100%;\n        background: #2bb673; }\n      .schedule__block--left:after {\n        top: 100%;\n        right: -5px;\n        width: 0;\n        height: 0;\n        border-top: 20px solid #2bb673;\n        border-right: 6px solid transparent;\n        border-left: 6px solid transparent; }\n    .schedule__block--right {\n      padding-left: 10px !important; }\n    .schedule__block-title {\n      font-size: 16px;\n      line-height: 3; }\n  .schedule__labels {\n    display: flex;\n    align-items: center;\n    align-items: flex-start;\n    font-size: 8px; }\n  .schedule__day {\n    display: flex;\n    align-items: center;\n    height: 40px; }\n    .schedule__day-title {\n      width: 8%;\n      text-transform: uppercase; }\n  .schedule__time-line {\n    display: flex;\n    align-items: center;\n    height: 25px;\n    font-size: 9px;\n    line-height: 25px;\n    text-align: center; }\n    .schedule__time-line *:not(:first-child) {\n      border-bottom: 1px solid #2bb673; }\n    .schedule__time-line:last-of-type * {\n      border: 0; }\n  .schedule__item {\n    flex-grow: 1;\n    width: 60px; }\n    .schedule__item div,\n    .schedule__item input[type=\"text\"] {\n      width: inherit;\n      margin: auto; }\n    .schedule__item input[type=\"text\"] {\n      line-height: 30px; }\n    .schedule__item--interval {\n      width: 30px; }\n      .schedule__item--interval input[type=\"text\"] {\n        width: inherit; }\n  .schedule__btn {\n    flex-grow: 1;\n    width: 60px; }\n\n.calendar {\n  display: flex;\n  flex-direction: column;\n  justify-content: space-between;\n  width: 360px;\n  padding: 10px;\n  box-shadow: 0 0 0 1px #acdde0;\n  font-weight: 600;\n  font-size: 14px; }\n  .calendar .today {\n    box-shadow: inset 0 0 0 2px #727679; }\n  .calendar .busy, .calendar .calendar-times__time .status.busy, .calendar-times__time .calendar .status.busy {\n    background-color: #ee1d24;\n    cursor: default; }\n    .calendar .busy.today {\n      box-shadow: inset 0 0 0 2px #990c10; }\n  .calendar .chosen, .calendar .calendar-times__time .status.chosen, .calendar-times__time .calendar .status.chosen {\n    background-color: #3a673d; }\n    .calendar .chosen.today {\n      box-shadow: inset 0 0 0 2px #28462a; }\n  .calendar .another-month {\n    cursor: default;\n    opacity: 0.5; }\n  .calendar__title {\n    text-align: center;\n    text-transform: uppercase;\n    font-weight: 500;\n    font-size: 16px;\n    color: #3a673d; }\n    .calendar__title .tip {\n      text-align: left;\n      text-transform: none; }\n  .calendar-legend > span, .calendar-month, .calendar__caption {\n    color: #2bb673; }\n  .calendar-legend > span, .calendar__caption {\n    font-weight: 300;\n    font-size: 12px; }\n  .calendar-month {\n    position: relative;\n    min-width: 40%;\n    margin: 0 auto;\n    line-height: 3;\n    text-align: center;\n    cursor: pointer; }\n    .calendar-month__arrow-left, .calendar-month__arrow-right {\n      position: absolute;\n      top: 15px;\n      width: 0;\n      height: 0;\n      border-top: 6px solid transparent;\n      border-bottom: 6px solid transparent;\n      cursor: pointer; }\n    .calendar-month__arrow-left {\n      left: 0;\n      border-right: 7px solid #2bb673; }\n    .calendar-month__arrow-right {\n      right: 0;\n      border-left: 7px solid #2bb673; }\n  .calendar-week {\n    display: flex;\n    flex-wrap: wrap;\n    justify-content: space-between; }\n    .calendar-week__day {\n      width: 47px;\n      height: 40px;\n      margin-bottom: 1.83333px;\n      padding-top: 21px;\n      padding-right: 5px;\n      text-align: right;\n      color: #ffffff;\n      background: #a6a9ab;\n      cursor: pointer; }\n  .calendar__caption {\n    line-height: 3;\n    text-align: center; }\n  .calendar-times {\n    display: flex;\n    flex-wrap: wrap;\n    justify-content: center; }\n    .calendar-times__time {\n      margin-right: 1.83333px;\n      margin-bottom: 5px; }\n      .calendar-times__time .status {\n        width: 47px;\n        height: 15px;\n        background: #a6a9ab;\n        cursor: pointer; }\n      .calendar-times__time .period {\n        line-height: 2;\n        font-weight: 300;\n        font-size: 8px;\n        color: #221e1f; }\n  .calendar-legend {\n    display: flex;\n    justify-content: flex-end;\n    margin-top: 10px;\n    text-align: right; }\n    .calendar-legend span {\n      position: relative;\n      margin-left: 25px;\n      padding-right: 15px; }\n    .calendar-legend__chosen {\n      color: #3a673d; }\n    .calendar-legend__busy {\n      color: #ee1d24; }\n    .calendar-legend__empty {\n      color: #a6a9ab; }\n    .calendar-legend span:after {\n      top: 5px;\n      right: 0;\n      width: 7px;\n      height: 7px; }\n    .calendar-legend__chosen:after {\n      background-color: #3a673d; }\n    .calendar-legend__busy:after {\n      background-color: #ee1d24; }\n    .calendar-legend__empty:after {\n      background-color: #a6a9ab; }\n\n.chosen-specs {\n  display: flex;\n  flex-grow: 1;\n  flex-wrap: wrap;\n  justify-content: flex-end;\n  font-weight: 300;\n  font-size: 12px;\n  color: #2bb673; }\n  .chosen-specs__item {\n    margin-bottom: 10px;\n    margin-left: 10px;\n    padding-right: 15px;\n    padding-left: 8px;\n    line-height: 33px;\n    box-shadow: inset 0 0 0 1px #2bb673;\n    cursor: pointer;\n    transition: all 0.5s ease; }\n    .chosen-specs__item:last-child {\n      margin-right: 0; }\n    .chosen-specs__item:hover {\n      color: #ee1d24;\n      box-shadow: inset 0 0 0 1px #ee1d24; }\n      .chosen-specs__item:hover .Select-clear-zone:before {\n        color: #ee1d24; }\n    .chosen-specs__item span:not(.Select-clear-zone) {\n      padding-right: 5px; }\n    .chosen-specs__item .Select-clear-zone:before {\n      top: 2px;\n      color: #2bb673; }\n\n.rdt {\n  position: relative;\n  color: #3a673d; }\n\n.rdtPicker {\n  position: absolute;\n  z-index: 99999 !important;\n  display: none;\n  width: 250px;\n  margin-top: 1px;\n  padding: 4px;\n  background: #ffffff;\n  border: 1px solid #f9f9f9;\n  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); }\n\n.rdtOpen .rdtPicker {\n  display: block; }\n\n.rdtStatic .rdtPicker {\n  position: static;\n  box-shadow: none; }\n\n.rdtPicker .rdtTimeToggle {\n  display: none;\n  text-align: center; }\n\n.rdtPicker table {\n  width: 100%;\n  margin: 0; }\n\n.rdtPicker td,\n.rdtPicker th {\n  height: 28px;\n  text-align: center; }\n\n.rdtPicker td {\n  cursor: pointer; }\n  .rdtPicker td.rdtDay:hover, .rdtPicker td.rdtToday:hover, .rdtPicker td.rdtHour:hover, .rdtPicker td.rdtMinute:hover, .rdtPicker td.rdtSecond:hover {\n    background: #eeeeee;\n    cursor: pointer; }\n\n.rdtPicker .rdtTimeToggle:hover {\n  background: #eeeeee;\n  cursor: pointer; }\n\n.rdtPicker td.rdtOld, .rdtPicker td.rdtNew {\n  color: #999999; }\n\n.rdtPicker td.rdtToday {\n  position: relative; }\n  .rdtPicker td.rdtToday:before {\n    content: \"\";\n    position: absolute;\n    right: 4px;\n    bottom: 4px;\n    display: inline-block;\n    border-top-color: rgba(0, 0, 0, 0.2);\n    border-bottom: 8px solid #2bb673;\n    border-left: 8px solid transparent; }\n\n.rdtPicker td.rdtActive {\n  color: #ffffff;\n  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.25);\n  background-color: #2bb673; }\n  .rdtPicker td.rdtActive:hover {\n    color: #ffffff;\n    text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.25);\n    background-color: #2bb673; }\n  .rdtPicker td.rdtActive.rdtToday:before {\n    border-bottom-color: #ffffff; }\n\n.rdtPicker td.rdtDisabled {\n  color: #999999;\n  background: none;\n  cursor: not-allowed; }\n  .rdtPicker td.rdtDisabled:hover {\n    color: #999999;\n    background: none;\n    cursor: not-allowed; }\n\n.rdtPicker td span.rdtOld {\n  color: #999999; }\n\n.rdtPicker td span.rdtDisabled {\n  color: #999999;\n  background: none;\n  cursor: not-allowed; }\n  .rdtPicker td span.rdtDisabled:hover {\n    color: #999999;\n    background: none;\n    cursor: not-allowed; }\n\n.rdtPicker th {\n  border-bottom: 1px solid #f9f9f9; }\n\n.rdtPicker .dow {\n  width: 14.2857%;\n  border-bottom: none; }\n\n.rdtPicker th.rdtSwitch {\n  width: 100px; }\n\n.rdtPicker th.rdtNext, .rdtPicker th.rdtPrev {\n  font-size: 21px;\n  vertical-align: top; }\n\n.rdtPrev span,\n.rdtNext span {\n  display: block; }\n\n.rdtPicker th.rdtDisabled {\n  color: #999999;\n  background: none;\n  cursor: not-allowed; }\n  .rdtPicker th.rdtDisabled:hover {\n    color: #999999;\n    background: none;\n    cursor: not-allowed; }\n\n.rdtPicker thead tr:first-child th {\n  cursor: pointer; }\n  .rdtPicker thead tr:first-child th:hover {\n    background: #eeeeee; }\n\n.rdtPicker tfoot {\n  border-top: 1px solid #f9f9f9; }\n\n.rdtPicker button {\n  background: none;\n  border: none;\n  cursor: pointer; }\n  .rdtPicker button:hover {\n    background-color: #eeeeee; }\n\n.rdtPicker thead button {\n  width: 100%;\n  height: 100%; }\n\ntd.rdtMonth, td.rdtYear {\n  width: 25%;\n  height: 50px;\n  cursor: pointer; }\n\ntd.rdtMonth:hover, td.rdtYear:hover {\n  background: #eeeeee; }\n\n.rdtCounters {\n  display: inline-block; }\n  .rdtCounters > div {\n    float: left; }\n\n.rdtCounter {\n  width: 40px;\n  height: 100px; }\n\n.rdtCounterSeparator {\n  line-height: 100px; }\n\n.rdtCounter .rdtBtn {\n  display: block;\n  height: 40%;\n  line-height: 40px;\n  cursor: pointer;\n  -webkit-touch-callout: none;\n  /* iOS Safari */ }\n  .rdtCounter .rdtBtn:hover {\n    background: #eeeeee; }\n\n.rdtCounter .rdtCount {\n  height: 20%;\n  font-size: 1.2em; }\n\n.rdtMilli {\n  width: 48px;\n  padding-left: 8px;\n  vertical-align: middle; }\n  .rdtMilli input {\n    width: 100%;\n    margin-top: 37px;\n    font-size: 1.2em; }\n\n.rdtDayPart {\n  margin-top: 43px; }\n\n.vacation {\n  width: 50%; }\n  .vacation.schedule:before {\n    width: 95%; }\n  .vacation .schedule__block {\n    width: 100%; }\n  .vacation .schedule__day div:after {\n    display: none; }\n  .vacation .schedule__item {\n    width: 150px; }\n    .vacation .schedule__item input[type=\"text\"] {\n      width: inherit; }\n  .vacation .schedule__time-line * {\n    border-bottom: 1px solid #2bb673; }\n  .vacation .schedule__time-line:last-of-type * {\n    border: 0; }\n  .vacation .rdtPicker {\n    width: 250px; }\n  .vacation .rdtDays {\n    width: auto; }\n\n.show-label {\n  display: block;\n  width: 20%;\n  margin-bottom: 10px;\n  cursor: pointer;\n  font-weight: 500;\n  font-size: 16px;\n  color: #3a673d; }\n  .show-label:after {\n    border-bottom: 1px dashed #3a673d; }\n  .show-label:hover:after {\n    border-bottom: 1px dashed #2bb673; }\n  .show-label--vacation:after {\n    content: \"Choose vacation\"; }\n  .show-label--schedule:after {\n    content: \"Mostrar h\\F3rario\"; }\n  .show-label--map:after {\n    content: \"Show map\"; }\n  .show-label--question {\n    width: 100%;\n    color: #6d6e71;\n    text-decoration: underline; }\n  .show-label:hover {\n    color: #2bb673; }\n\n.show-input {\n  display: none; }\n  .show-input:not(checked) ~ .schedule,\n  .show-input:not(checked) ~ .vacation,\n  .show-input:not(checked) ~ .map {\n    display: none; }\n  .show-input--vacation:checked ~ .vacation {\n    display: flex; }\n  .show-input--vacation:checked ~ .show-label--vacation:after {\n    content: \"Hide vacation\"; }\n  .show-input--schedule:checked ~ .schedule {\n    display: flex; }\n  .show-input--schedule:checked ~ .show-label--schedule:after {\n    content: \"Fechar h\\F3rario\"; }\n  .show-input--map:checked ~ .map {\n    display: block; }\n  .show-input--map:checked ~ .show-label--map:after {\n    content: \"Hide map\"; }\n\n.admin-list {\n  margin-bottom: 10px; }\n  .admin-list__line {\n    display: flex;\n    flex-wrap: wrap;\n    background: #ffffff;\n    border-bottom: 1px solid #d1ecee; }\n    .admin-list__line.disabled {\n      position: relative;\n      opacity: 1; }\n      .admin-list__line.disabled:before {\n        content: \"Eliminado\";\n        top: 68px;\n        left: -18px;\n        text-transform: uppercase;\n        transform: rotate(-90deg);\n        transform-origin: top left;\n        opacity: 0.5;\n        font-weight: 500;\n        font-size: 12px;\n        color: #6d6e71; }\n      .admin-list__line.disabled > *:not(:last-of-type) {\n        opacity: 0.5; }\n      .admin-list__line.disabled > * a {\n        visibility: visible;\n        font-weight: 300;\n        font-size: 14px;\n        color: #2bb673; }\n      .admin-list__line.disabled--expired:before {\n        content: \"Pasado\";\n        top: 60px; }\n    .admin-list__line--labels {\n      background: #d1ecee;\n      border-top: 1px solid #2bb673; }\n  .admin-list__block {\n    display: flex;\n    flex-grow: 1;\n    flex-direction: column;\n    justify-content: center;\n    width: 20%;\n    padding: 0 10px;\n    text-align: center;\n    border-left: 1px solid #d1ecee; }\n    .admin-list__block:first-of-type, .admin-list__block:nth-of-type(2) {\n      align-self: flex-start;\n      text-align: left; }\n      .admin-list__block:first-of-type .admin-list__item, .admin-list__block:nth-of-type(2) .admin-list__item {\n        margin-top: 10px;\n        margin-bottom: 5px; }\n    .admin-list__block:first-of-type {\n      border-left: 0; }\n  .admin-list--reviews .admin-list__block:nth-of-type(3) {\n    max-width: 10%; }\n  .admin-list--reviews .admin-list__block:nth-of-type(4) {\n    max-width: 15%; }\n  .admin-list--reviews .admin-list__block:last-of-type {\n    min-width: 20%; }\n  .admin-list--reviews .admin-list__block .rating__block {\n    margin-left: 0;\n    color: #2bb673;\n    font-style: italic; }\n  .admin-list--appointments .admin-list__block:nth-of-type(2) {\n    min-width: 30%; }\n  .admin-list--appointments .admin-list__block:nth-of-type(3) {\n    min-width: 15%; }\n    .admin-list--appointments .admin-list__block:nth-of-type(3) > * {\n      display: flex;\n      justify-content: space-around; }\n      .admin-list--appointments .admin-list__block:nth-of-type(3) > * span:last-of-type {\n        color: #221e1f; }\n  .admin-list--appointments .admin-list__block:last-of-type {\n    max-width: 20%; }\n  .admin-list--registered-clinics .admin-list__line {\n    flex-wrap: nowrap; }\n    .admin-list--registered-clinics .admin-list__line--labels {\n      border-bottom: 0; }\n  .admin-list--registered-clinics .admin-list__block:first-of-type {\n    width: 30%;\n    border-right: 1px solid #d1ecee; }\n  .admin-list--registered-clinics .admin-list__block:nth-of-type(2) {\n    width: 20%;\n    border-left: 0; }\n  .admin-list--registered-clinics .admin-list__block:nth-of-type(3), .admin-list--registered-clinics .admin-list__block:nth-of-type(4), .admin-list--registered-clinics .admin-list__block:nth-of-type(5) {\n    width: 15%; }\n  .admin-list--registered-clinics .admin-list__block.status {\n    max-width: 5%;\n    padding: 0 5px; }\n  .admin-list--registered-clinics .admin-list__block:last-of-type {\n    width: 5%; }\n  .admin-list__title {\n    height: 32px;\n    line-height: 2;\n    background: #d1ecee;\n    font-weight: 500;\n    font-size: 16px;\n    color: #3a673d; }\n  .admin-list__item {\n    max-width: 100%;\n    overflow: hidden;\n    line-height: 1.2;\n    text-overflow: ellipsis;\n    font-weight: 500;\n    font-size: 16px;\n    color: #6d6e71; }\n  .admin-list__additional {\n    line-height: 1.5;\n    font-weight: 300;\n    font-size: 12px;\n    color: #6d6e71; }\n    .admin-list__additional:last-of-type {\n      margin-bottom: 10px; }\n\n.promotion__item {\n  padding: 10px 0; }\n\n.promotion__block {\n  display: flex; }\n\n.promotion__valid {\n  align-self: center;\n  min-width: 20%;\n  margin-right: 10px;\n  font-weight: 500;\n  font-size: 16px;\n  color: #3a673d; }\n  .promotion__valid-text {\n    display: block;\n    text-align: center; }\n    .promotion__valid-text--date {\n      font-size: 30px; }\n\n.promotion__banner {\n  width: 100%;\n  text-align: right; }\n  .promotion__banner img {\n    width: 100%;\n    height: 150px; }\n\n.promotion__header {\n  width: 100%;\n  margin-bottom: 10px; }\n\n.promotion__title {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  text-transform: uppercase;\n  font-weight: 500;\n  font-size: 20px;\n  color: #3a673d; }\n  .promotion__title span {\n    max-width: 90%; }\n\n.promotion__specs {\n  text-transform: lowercase;\n  font-weight: 300;\n  font-size: 14px;\n  color: #2bb673; }\n\n.promotion__describe {\n  margin-top: 10px;\n  font-weight: 300;\n  font-size: 14px;\n  color: #6d6e71; }\n\n.promotion--user .promotion__item {\n  border-top: 1px solid #99d5d9; }\n  .promotion--user .promotion__item:last-of-type {\n    border-bottom: 1px solid #99d5d9; }\n\n.promotion--admin .promotion__item {\n  border-top: 1px solid #2bb673; }\n  .promotion--admin .promotion__item:last-of-type {\n    border-bottom: 1px solid #2bb673; }\n\n.doctor__item {\n  position: relative;\n  display: flex;\n  flex-wrap: wrap;\n  background: #ffffff;\n  font-weight: 300;\n  font-size: 14px;\n  color: #6d6e71; }\n\n.doctor__section {\n  width: 100%; }\n  .doctor__section:first-of-type {\n    margin-top: 10px;\n    border-top: 1px solid #d1ecee; }\n  .doctor__section:not(:last-of-type) {\n    border-bottom: 1px solid #d1ecee; }\n\n.doctor__image {\n  width: 20%; }\n  .doctor__image img {\n    max-width: 115px;\n    height: 115px;\n    border: 1px solid #d1ecee;\n    border-radius: 50%; }\n  .doctor__image--clinic-image img {\n    border-radius: 0; }\n\n.doctor__block {\n  position: relative;\n  flex-grow: 1;\n  width: 75%; }\n  .doctor__block .edit, .doctor__block .upload-image input[type=\"file\"] + label, .upload-image .doctor__block input[type=\"file\"] + label {\n    position: absolute;\n    right: 0;\n    bottom: 0; }\n\n.doctor__header {\n  line-height: 2;\n  text-transform: uppercase;\n  font-weight: 500;\n  font-size: 18px;\n  color: #3a673d; }\n\n.doctor__title {\n  display: flex;\n  justify-content: space-between; }\n\n.doctor__name, .doctor__contacts-clinic {\n  display: flex;\n  justify-content: space-between;\n  align-items: center; }\n  .doctor__name > *, .doctor__contacts-clinic > * {\n    text-decoration: none;\n    font-weight: 600;\n    font-size: 18px;\n    color: #3a673d; }\n\n.doctor__contacts {\n  font-weight: 500; }\n  .doctor__contacts-clinic {\n    margin-bottom: 10px;\n    font-size: 16px; }\n  .doctor__contacts-item {\n    display: flex;\n    flex-wrap: wrap; }\n    .doctor__contacts-item > * {\n      margin-bottom: 10px; }\n    .doctor__contacts-item .show-label {\n      width: 15%;\n      margin-left: auto;\n      text-align: right; }\n  .doctor__contacts-title {\n    width: 10%;\n    margin-right: 10px;\n    color: #2bb673; }\n  .doctor__contacts-data {\n    max-width: 70%; }\n\n.doctor__specs {\n  width: 50%;\n  line-height: 1.5;\n  color: #2bb673; }\n\n.doctor__describe {\n  margin: 10px 0;\n  font-weight: 300; }\n\n.doctor__additional {\n  display: inline-block; }\n  .doctor__additional-value {\n    margin-left: 5px;\n    font-weight: 600;\n    color: #2bb673; }\n  .doctor__additional--experience {\n    margin-right: 20%; }\n\n.doctor__clinics-list {\n  margin-top: 10px; }\n\n.doctor .btn > * {\n  padding: 0 20px; }\n\n.doctor__extra-block {\n  flex-grow: 1;\n  width: 100%;\n  margin: 0 -10px;\n  padding: 10px;\n  line-height: 1.2; }\n  .doctor__extra-block-item {\n    display: flex; }\n    .doctor__extra-block-item:not(:last-of-type) {\n      margin-bottom: 10px; }\n    .doctor__extra-block-item-label {\n      min-width: 20%;\n      font-weight: 500;\n      font-size: 16px;\n      color: #3a673d; }\n  .doctor__extra-block-list {\n    font-weight: 300;\n    font-size: 16px;\n    color: #6d6e71; }\n    .doctor__extra-block-list-item:not(:last-of-type) {\n      margin-bottom: 5px; }\n\n.doctor__tabs {\n  display: flex;\n  margin-left: 10px; }\n  .doctor__tabs-item {\n    margin-right: 2px; }\n    .doctor__tabs-item--active .doctor__tabs-link {\n      color: #2bb673;\n      background: #ffffff; }\n      .doctor__tabs-item--active .doctor__tabs-link:hover, .doctor__tabs-item--active .doctor__tabs-link:active {\n        color: #2bb673;\n        background: #ffffff;\n        cursor: default; }\n  .doctor__tabs-link {\n    display: block;\n    width: 100%;\n    padding: 0 20px;\n    line-height: 30px;\n    text-decoration: none;\n    background: #2bb673;\n    transform: skewX(30deg);\n    transition: all 0.5s ease;\n    font-weight: 300;\n    font-size: 16px;\n    color: #ffffff; }\n    .doctor__tabs-link-text {\n      display: block;\n      transform: skewX(-30deg); }\n    .doctor__tabs-link:hover {\n      background: #3a673d; }\n    .doctor__tabs-link:active {\n      color: #2bb673;\n      background: #d1ecee; }\n\n.doctor__wrapper {\n  width: 100%; }\n\n.doctor .admin-list__block {\n  padding: 0;\n  border-left: 0; }\n  .doctor .admin-list__block:nth-of-type(2) {\n    align-self: stretch;\n    max-width: 20%;\n    text-align: center; }\n  .doctor .admin-list__block:last-of-type .admin-list__item {\n    text-align: right; }\n\n.doctor .admin-list__line {\n  border-bottom: 0; }\n  .doctor .admin-list__line:not(:last-of-type) {\n    border-bottom: 1px dashed #e1e2e3; }\n\n.doctor .admin-list__line--labels, .doctor .admin-list__title,\n.doctor .admin-list .review {\n  background: #ffffff; }\n\n.doctor .admin-list .review {\n  padding: 0; }\n  .doctor .admin-list .review__block {\n    border: 0; }\n\n.doctor--user .doctor__item {\n  padding: 10px 0;\n  border-top: 1px solid #99d5d9; }\n  .doctor--user .doctor__item:last-of-type {\n    border-bottom: 1px solid #99d5d9; }\n\n.doctor--user .doctor__name, .doctor--user .doctor__contacts-clinic {\n  max-width: 70%; }\n\n.doctor--user .doctor__image a {\n  text-decoration: none; }\n\n.doctor--user .doctor__image .no-image {\n  width: 115px;\n  height: 115px;\n  border-radius: 50%; }\n  .doctor--user .doctor__image .no-image > * {\n    font-size: 60px; }\n\n.doctor--user .doctor__image--clinic-image .no-image {\n  border-radius: 0; }\n\n.doctor--admin .doctor__item {\n  padding: 10px;\n  border-top: 1px solid #2bb673; }\n  .doctor--admin .doctor__item:last-of-type {\n    border-bottom: 1px solid #2bb673; }\n\n.doctor--user-rating .doctor__title, .doctor--user-rating .doctor__specs {\n  margin-bottom: 10px; }\n\n.doctor--doctor-page {\n  margin-top: 10px; }\n  .doctor--doctor-page .rating {\n    text-align: right; }\n  .doctor--doctor-page .doctor__describe {\n    margin: 0;\n    margin-bottom: 10px; }\n  .doctor--doctor-page .promotion__item {\n    border: 0;\n    border-bottom: 1px dashed #e1e2e3; }\n    .doctor--doctor-page .promotion__item:last-of-type {\n      border: 0; }\n  .doctor--doctor-page .Select {\n    height: 33px;\n    margin: 10px 0;\n    padding: 0 10px;\n    line-height: 33px;\n    border: 1px solid #2bb673;\n    transition: box-shadow 0.5s ease; }\n    .doctor--doctor-page .Select-input {\n      width: 100%; }\n      .doctor--doctor-page .Select-input > input {\n        height: 33px;\n        line-height: inherit;\n        border-top: 1px solid #2bb673;\n        border-bottom: 1px solid #2bb673;\n        transition: box-shadow 0.5s ease; }\n    .doctor--doctor-page .Select-value, .doctor--doctor-page .Select-placeholder {\n      top: 0; }\n    .doctor--doctor-page .Select-placeholder {\n      height: 33px;\n      line-height: inherit; }\n    .doctor--doctor-page .Select-arrow-zone {\n      padding-top: 12.5px; }\n    .doctor--doctor-page .Select:hover {\n      box-shadow: inset 0 0 0 1px #2bb673; }\n      .doctor--doctor-page .Select:hover .Select-input > input {\n        box-shadow: inset 0 1px 0 0 #2bb673, inset 0 -1px 0 0 #2bb673; }\n\n.doctor--recommend .doctor__item {\n  border-top: 1px dashed #e1e2e3; }\n  .doctor--recommend .doctor__item:last-of-type {\n    border-bottom: 0; }\n  .doctor--recommend .doctor__item:last-of-type {\n    margin-bottom: -10px; }\n\n.doctor--recommend .doctor__specs {\n  margin-bottom: 10px; }\n\n.doctor--recommend .doctor__image img,\n.doctor--recommend .doctor__image .no-image {\n  max-width: 90px;\n  max-height: 90px; }\n\n.doctor--recommend .doctor__image .no-image > * {\n  font-size: 45px; }\n\n.doctor--clinic-page .doctor__item {\n  border-bottom: 1px dashed #e1e2e3; }\n  .doctor--clinic-page .doctor__item:last-of-type {\n    margin-bottom: -10px;\n    border: 0; }\n\n.doctor--clinic-page .btn {\n  margin-top: 10px; }\n\n.rating {\n  font-weight: 500;\n  color: #939598;\n  font-style: italic; }\n  .rating__block {\n    display: inline-block; }\n    .rating__block:last-child {\n      margin-left: 20px; }\n  .rating__value {\n    margin-right: 2px;\n    font-size: 26px; }\n  .rating__name, .rating__overall {\n    position: relative; }\n  .rating__name {\n    top: -10px;\n    margin-right: 2px;\n    font-size: 10px; }\n  .rating__overall {\n    top: -10px;\n    left: 4px;\n    font-size: 12px; }\n    .rating__overall:before {\n      content: \"/\";\n      top: 0;\n      left: -4px;\n      line-height: normal; }\n\n.review {\n  padding-left: 10px;\n  background: #d1ecee; }\n  .review__block {\n    padding: 10px 0; }\n    .review__block:first-of-type {\n      border-bottom: 1px solid #e1e2e3; }\n  .review__title {\n    line-height: 1.5;\n    font-weight: 500;\n    font-size: 16px;\n    color: #3a673d; }\n  .review__describe {\n    font-weight: 300;\n    font-size: 14px;\n    color: #6d6e71; }\n  .review .rating {\n    display: flex;\n    cursor: default; }\n    .review .rating:hover {\n      color: #939598; }\n    .review .rating:active {\n      color: #acdde0; }\n    .review .rating__block {\n      display: block;\n      margin-right: 50px; }\n      .review .rating__block--total {\n        margin-right: 0;\n        margin-left: auto; }\n    .review .rating__item {\n      margin-right: 10px;\n      font-style: normal;\n      font-weight: 500;\n      font-size: 16px;\n      color: #3a673d; }\n    .review .rating__value {\n      font-weight: 500;\n      font-size: 24px;\n      color: #939598; }\n  .review-controls {\n    display: flex;\n    align-items: center;\n    padding: 0;\n    box-shadow: none; }\n    .review-controls-options {\n      display: flex;\n      width: 200px; }\n      .review-controls-options .review-controls__item {\n        flex-grow: 1; }\n        .review-controls-options .review-controls__item:first-of-type {\n          margin-right: 0; }\n    .review-controls__item {\n      margin-bottom: 0; }\n      .review-controls__item span {\n        margin-right: 30px;\n        font-weight: 500;\n        font-size: 16px;\n        color: #6d6e71; }\n      .review-controls__item:first-of-type {\n        margin-right: 50px; }\n\n.counter {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  min-height: 150px;\n  margin-top: 50px; }\n  .counter__item {\n    text-align: center;\n    color: #99d5d9; }\n  .counter__number {\n    font-family: \"Korolev Compressed\", Tahoma, Arial, sans-serif;\n    font-weight: 300;\n    font-size: 60px; }\n  .counter__value {\n    display: inline-block;\n    padding: 0 5px;\n    line-height: 1.5;\n    font-family: \"Korolev Condensed\", Tahoma, Arial, sans-serif;\n    border-radius: 3px;\n    font-weight: 300;\n    font-size: 16px; }\n    .counter__value:hover {\n      color: #ffffff;\n      text-decoration: none;\n      background: #99d5d9; }\n    .counter__value:active {\n      background: #d1ecee; }\n\n.additional-page {\n  font-weight: 300;\n  font-size: 16px;\n  color: #6d6e71; }\n  .additional-page__header {\n    margin-bottom: 10px;\n    font-weight: 500;\n    font-size: 20px;\n    color: #3a673d; }\n  .additional-page__list-item {\n    margin-bottom: 30px; }\n    .additional-page__list-item-header {\n      text-decoration: underline;\n      font-weight: 300;\n      font-size: 18px; }\n  .additional-page__question-list {\n    margin-left: 70px; }\n  .additional-page__text {\n    margin-bottom: 10px; }\n  .additional-page__last-paragraph {\n    text-transform: uppercase; }\n\n.price {\n  font-weight: 500;\n  font-size: 16px;\n  color: #3a673d; }\n  .price__line {\n    display: flex;\n    background: #d1ecee; }\n    .price__line:not(:last-of-type) {\n      margin-bottom: 10px; }\n  .price__block {\n    display: flex;\n    flex-direction: column;\n    padding: 15px 0; }\n    .price__block:first-of-type {\n      width: 15%;\n      background: #2bb673; }\n    .price__block:nth-of-type(2), .price__block:nth-of-type(3) {\n      width: 35%; }\n    .price__block:nth-of-type(2) {\n      padding-left: 30px; }\n    .price__block:last-of-type {\n      width: 25%;\n      padding-right: 30px;\n      text-align: right;\n      text-transform: uppercase; }\n      .price__block:last-of-type .price__item > *:first-of-type {\n        margin-bottom: 20px;\n        font-size: 24px; }\n      .price__block:last-of-type .price__item > *:nth-of-type(2) {\n        margin-bottom: 10px;\n        font-weight: 600;\n        font-size: 30px; }\n      .price__block:last-of-type .price__item > *:last-of-type {\n        font-size: 20px; }\n    .price__block:not(:first-of-type) .price__item {\n      height: 100%; }\n      .price__block:not(:first-of-type) .price__item:not(:last-of-type) {\n        margin-bottom: 10px; }\n    .price__block--title {\n      position: relative;\n      min-height: 150px;\n      text-transform: uppercase;\n      font-weight: 500;\n      font-size: 30px;\n      color: #ffffff; }\n      .price__block--title .price__item {\n        position: absolute;\n        top: 50%;\n        left: 50%;\n        display: flex;\n        min-width: 110%;\n        transform: translateX(-50%) translateY(-50%) rotate(-90deg); }\n    .price__block--for-free {\n      position: relative; }\n      .price__block--for-free:before {\n        top: 25%;\n        right: 0;\n        width: 250px;\n        height: 0;\n        border-top: 80px solid #2bb673;\n        border-left: 40px solid transparent; }\n      .price__block--for-free:after {\n        content: \"Gr\\E1tis\";\n        position: absolute;\n        top: 27.5%;\n        right: 30px;\n        display: block;\n        font-weight: 500;\n        font-size: 60px;\n        color: #ffffff; }\n  .price__item > * {\n    display: block; }\n  .price__small-text {\n    font-size: 12px; }\n\n.page-nav {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  margin-top: 50px; }\n  .page-nav__item {\n    margin: 0 2.5px; }\n    .page-nav__item > * {\n      display: block;\n      width: 100%;\n      min-width: 30px;\n      height: 30px;\n      line-height: 30px;\n      text-align: center;\n      text-decoration: none;\n      background: #ffffff;\n      box-shadow: inset 0 0 0 1px #2bb673;\n      transition: all 0.5s ease;\n      font-weight: 600;\n      font-size: 14px;\n      color: #2bb673; }\n    .page-nav__item:hover > * {\n      color: #ffffff;\n      background: #3a673d;\n      box-shadow: inset 0 0 0 1px #3a673d; }\n    .page-nav__item:active > * {\n      color: #acdde0;\n      background: none;\n      box-shadow: inset 0 0 0 1px #acdde0; }\n    .page-nav__item--active > * {\n      color: #ffffff;\n      background: #2bb673;\n      cursor: default; }\n    .page-nav__item--active:hover > * {\n      color: #ffffff;\n      background: #2bb673;\n      box-shadow: none; }\n    .page-nav__item--skip > * {\n      font-size: 20px;\n      background: none;\n      box-shadow: none;\n      cursor: default; }\n    .page-nav__item--skip:hover > *,\n    .page-nav__item--skip:active > * {\n      color: #2bb673;\n      background: none;\n      box-shadow: none; }\n  .page-nav__switch-page {\n    margin: 0 5px; }\n    .page-nav__switch-page > * {\n      position: relative;\n      text-decoration: none;\n      transition: all 0.5s ease;\n      font-weight: 300;\n      font-size: 14px;\n      color: #2bb673; }\n      .page-nav__switch-page > *:hover {\n        color: #3a673d; }\n      .page-nav__switch-page > *:active {\n        color: #acdde0; }\n    .page-nav__switch-page--prev > *:before,\n    .page-nav__switch-page--next > *:after {\n      top: 0;\n      font-size: 18px;\n      cursor: pointer; }\n    .page-nav__switch-page--prev > *:before {\n      left: -10px;\n      content: \"\\F104\";\n      position: absolute;\n      display: block;\n      font-family: \"FontAwesome\"; }\n    .page-nav__switch-page--next > *:after {\n      right: -10px;\n      content: \"\\F105\";\n      position: absolute;\n      display: block;\n      font-family: \"FontAwesome\"; }\n\n.page-footer {\n  font-size: 0; }\n  .page-footer .logo {\n    margin: 0 auto;\n    margin-bottom: 50px; }\n  .page-footer__block {\n    text-align: center; }\n    .page-footer__block > * {\n      font-weight: 300;\n      font-size: 16px; }\n    .page-footer__block:not(:last-child) {\n      margin-bottom: 20px; }\n  .page-footer__item {\n    display: inline-block; }\n    .page-footer__item:not(:last-of-type) .page-footer__link {\n      border-right: 1px solid #2bb673; }\n  .page-footer__link {\n    padding: 0 10px;\n    color: #2bb673;\n    text-decoration: none;\n    transition: all 0.5s ease; }\n    .page-footer__link:hover {\n      color: #ffffff;\n      background: #2bb673;\n      border-radius: 3px; }\n  .page-footer__social {\n    display: inline-block;\n    width: 30px;\n    height: 30px;\n    margin: 0 10px;\n    background-repeat: no-repeat;\n    background-size: contain; }\n    .page-footer__social--facebook {\n      background-image: url(\"https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/\") \"icon-facebook.svg\"; }\n    .page-footer__social--twitter {\n      background-image: url(\"https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/\") \"icon-twitter.svg\"; }\n    .page-footer__social--linkedin {\n      background-image: url(\"https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/\") \"icon-linkedin.svg\"; }\n    .page-footer__social--google {\n      background-image: url(\"https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/\") \"icon-google.svg\"; }\n  .page-footer__copyright {\n    color: #ffffff; }\n\n.error {\n  padding: 150px 0;\n  text-align: center; }\n  .error__image {\n    display: block;\n    width: 480px;\n    height: 210px;\n    margin: 0 auto;\n    background-repeat: no-repeat;\n    background-size: contain; }\n    .error__image--404 {\n      background-image: url(\"https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/\") \"img-error-404.svg\"; }\n    .error__image--500 {\n      background-image: url(\"https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/\") \"img-error-500.svg\"; }\n  .error__title {\n    text-transform: uppercase;\n    font-weight: 500;\n    font-size: 40px;\n    color: #2bb673; }\n  .error__text {\n    font-weight: 300;\n    font-size: 16px;\n    color: #6d6e71; }\n\n.stats__item {\n  display: flex;\n  justify-content: space-between;\n  padding: 20px 0;\n  padding-right: 20px;\n  line-height: 1;\n  border-bottom: 1px solid #2bb673; }\n  .stats__item:last-of-type {\n    box-shadow: none; }\n  .stats__item--graph {\n    display: block; }\n    .stats__item--graph .stats__title {\n      margin-bottom: 10px; }\n    .stats__item--graph .stats-rating {\n      display: flex;\n      align-items: baseline; }\n    .stats__item--graph .stats__current-month {\n      flex-grow: 1; }\n\n.stats__block-name {\n  margin-left: 60px;\n  line-height: 1.2; }\n\n.stats__title {\n  margin-bottom: 50px;\n  text-transform: uppercase;\n  font-weight: 500;\n  font-size: 22px;\n  color: #2bb673; }\n  .stats__title .usual-font {\n    color: #221e1f; }\n\n.stats__name {\n  font-weight: 500;\n  font-size: 16px;\n  color: #3a673d; }\n\n.stats__spec {\n  font-weight: 300;\n  font-size: 12px;\n  color: #2bb673; }\n\n.stats__current-month {\n  font-weight: 500;\n  font-size: 45px;\n  color: #2bb673; }\n\n.stats__graph {\n  height: 360px;\n  margin-right: -20px;\n  line-height: 360px;\n  text-align: center;\n  box-shadow: inset 0 0 0 1px #2bb673;\n  font-weight: 500;\n  font-size: 50px;\n  color: #3a673d; }\n\n.stats-rating {\n  font-style: italic; }\n  .stats-rating > * {\n    position: relative; }\n  .stats-rating__title, .stats-rating__value, .stats-rating__overall, .stats-rating__period {\n    color: #3a673d; }\n  .stats-rating__title {\n    bottom: 20px;\n    font-weight: 300;\n    font-size: 18px; }\n  .stats-rating__value {\n    font-weight: 500;\n    font-size: 110px; }\n  .stats-rating__overall, .stats-rating__period {\n    bottom: 50px;\n    font-weight: 300;\n    font-size: 34px; }\n  .stats-rating__reviews-title {\n    bottom: 70px;\n    margin-left: 15px;\n    font-weight: 300;\n    font-size: 8px;\n    color: #939598; }\n  .stats-rating__reviews-number {\n    bottom: 60px;\n    font-weight: 500;\n    font-size: 26px;\n    color: #939598; }\n\n.legend {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  margin-bottom: 10px;\n  padding: 0 10px;\n  background: #ffffff;\n  font-weight: 300;\n  font-size: 16px;\n  color: #6d6e71; }\n  .legend__list {\n    display: flex;\n    flex-wrap: wrap;\n    justify-content: space-between;\n    font-weight: 300;\n    font-size: 12px; }\n  .legend__item {\n    flex-grow: 1;\n    width: 25%;\n    line-height: 3; }\n    .legend__item:last-of-type {\n      line-height: 33px; }\n    .legend__item img {\n      vertical-align: middle; }\n    .legend__item i {\n      width: 16px;\n      text-align: center;\n      font-weight: 300;\n      font-size: 16px; }\n    .legend__item span {\n      margin-left: 2px; }\n    .legend__item .form__item {\n      margin-bottom: 0; }\n      .legend__item .form__item input[type=\"checkbox\"] + label {\n        font-weight: 300;\n        font-size: 12px;\n        color: #6d6e71; }\n", ""]);
 
 	// exports
 
@@ -32439,21 +32442,7 @@
 	                        moment.utc(similarSchedule.freeDate).format("dddd, MMMM Do YYYY, hh:mm")
 	                    )
 	                )
-	            )
-
-	            /*<div className="row"
-	             key={similarSchedule.clinic.id.clinic_id + '_' + similarSchedule.clinic.id.doctor_id}>
-	             <div><input type="radio" name="clinica"
-	             id={similarSchedule.clinic.id.clinic_id + '_' + similarSchedule.clinic.id.doctor_id}
-	             onClick={selectSimilar.bind(null, similarSchedule)}/><label
-	             htmlFor={similarSchedule.clinic.id.clinic_id + '_' + similarSchedule.clinic.id.doctor_id}>{similarSchedule.clinic.commercial_name}
-	             -
-	             {similarSchedule.specialityName} -
-	             {similarSchedule.doctor.firstName} {similarSchedule.doctor.lastName},
-	             price: {similarSchedule.clinic.price.toFixed(2) + ' €'}</label></div>
-	             <div>{moment.utc(similarSchedule.freeDate).format("dddd, MMMM Do YYYY, hh:mm")}</div>
-	             </div>*/
-	            ;
+	            );
 	        });
 	        return React.createElement(
 	            'section',
@@ -32468,18 +32457,7 @@
 	                { className: 'suggestion__block' },
 	                similarNodes
 	            )
-	        )
-
-	        /*<div className="clinica-container">
-	         <div className="row">
-	         <div><input type="radio" name="clinica"
-	         id='useMain' defaultChecked onClick={selectUseMain}/><label
-	         htmlFor='useMain'>Choose another date and time for current doctor</label></div>
-	         <div></div>
-	         </div>
-	         {similarNodes}
-	         </div>*/
-	        ;
+	        );
 	    }
 	});
 
@@ -33732,55 +33710,43 @@
 	    displayName: 'DayNames',
 
 	    render: function render() {
-	        return (
-	            /*<div className='week'>
-	                <div className='day sandybrown'>{moment.weekdaysShort()[1]}</div>
-	                <div className='day sandybrown'>{moment.weekdaysShort()[2]}</div>
-	                <div className='day sandybrown'>{moment.weekdaysShort()[3]}</div>
-	                <div className='day sandybrown'>{moment.weekdaysShort()[4]}</div>
-	                <div className='day sandybrown'>{moment.weekdaysShort()[5]}</div>
-	                <div className='day sandybrown'>{moment.weekdaysShort()[6]}</div>
-	                <div className='day sandybrown'>{moment.weekdaysShort()[0]}</div>
-	            </div>*/
-
+	        return React.createElement(
+	            'div',
+	            { className: 'calendar-week' },
 	            React.createElement(
 	                'div',
-	                { className: 'calendar-week' },
-	                React.createElement(
-	                    'div',
-	                    { className: 'calendar-week__day' },
-	                    moment.weekdaysShort()[1]
-	                ),
-	                React.createElement(
-	                    'div',
-	                    { className: 'calendar-week__day' },
-	                    moment.weekdaysShort()[2]
-	                ),
-	                React.createElement(
-	                    'div',
-	                    { className: 'calendar-week__day' },
-	                    moment.weekdaysShort()[3]
-	                ),
-	                React.createElement(
-	                    'div',
-	                    { className: 'calendar-week__day' },
-	                    moment.weekdaysShort()[4]
-	                ),
-	                React.createElement(
-	                    'div',
-	                    { className: 'calendar-week__day' },
-	                    moment.weekdaysShort()[5]
-	                ),
-	                React.createElement(
-	                    'div',
-	                    { className: 'calendar-week__day' },
-	                    moment.weekdaysShort()[6]
-	                ),
-	                React.createElement(
-	                    'div',
-	                    { className: 'calendar-week__day' },
-	                    moment.weekdaysShort()[0]
-	                )
+	                { className: 'calendar-week__day' },
+	                moment.weekdaysShort()[1]
+	            ),
+	            React.createElement(
+	                'div',
+	                { className: 'calendar-week__day' },
+	                moment.weekdaysShort()[2]
+	            ),
+	            React.createElement(
+	                'div',
+	                { className: 'calendar-week__day' },
+	                moment.weekdaysShort()[3]
+	            ),
+	            React.createElement(
+	                'div',
+	                { className: 'calendar-week__day' },
+	                moment.weekdaysShort()[4]
+	            ),
+	            React.createElement(
+	                'div',
+	                { className: 'calendar-week__day' },
+	                moment.weekdaysShort()[5]
+	            ),
+	            React.createElement(
+	                'div',
+	                { className: 'calendar-week__day' },
+	                moment.weekdaysShort()[6]
+	            ),
+	            React.createElement(
+	                'div',
+	                { className: 'calendar-week__day' },
+	                moment.weekdaysShort()[0]
 	            )
 	        );
 	    }
@@ -33795,53 +33761,35 @@
 	        var handleBusy = this.props.selectBusyHours;
 	        var selected = this.props.selected;
 	        var hourNodes = this.props.hours.map(function (hour) {
-	            return (
-	                /*hour.busy ? <div key={hour.text} className='time bred' onClick={handleBusy.bind(null, hour)}>{hour.text}</div> :
-	                    <div key={hour.text}
-	                         className={'time' + (hour.start===selected? ' greenyellow':'')}
-	                         onClick={handleClick.bind(null, hour)}>{hour.text}</div>*/
-
-	                hour.busy ? React.createElement(
+	            return hour.busy ? React.createElement(
+	                'div',
+	                { key: hour.text,
+	                    className: 'calendar-times__time',
+	                    onClick: handleBusy.bind(null, hour) },
+	                React.createElement('div', { className: 'status busy' }),
+	                React.createElement(
 	                    'div',
-	                    { key: hour.text,
-	                        className: 'calendar-times__time',
-	                        onClick: handleBusy.bind(null, hour) },
-	                    React.createElement('div', { className: 'status busy' }),
-	                    React.createElement(
-	                        'div',
-	                        { className: 'period' },
-	                        hour.text
-	                    )
-	                ) : React.createElement(
+	                    { className: 'period' },
+	                    hour.text
+	                )
+	            ) : React.createElement(
+	                'div',
+	                { key: hour.text,
+	                    className: 'calendar-times__time',
+	                    onClick: handleClick.bind(null, hour) },
+	                React.createElement('div', { className: hour.start === selected ? 'status chosen' : 'status' }),
+	                React.createElement(
 	                    'div',
-	                    { key: hour.text,
-	                        className: 'calendar-times__time',
-	                        onClick: handleClick.bind(null, hour) },
-	                    React.createElement('div', { className: hour.start === selected ? 'status chosen' : 'status' }),
-	                    React.createElement(
-	                        'div',
-	                        { className: 'period' },
-	                        hour.text
-	                    )
+	                    { className: 'period' },
+	                    hour.text
 	                )
 	            );
 	        });
 
-	        return (
-	            /*<div className='times'>
-	                  <span className='title'>Horário</span>
-	                   <div className='times-container'>
-	                      <div className='row'>
-	                          {hourNodes}
-	                      </div>
-	                  </div>
-	              </div>*/
-
-	            React.createElement(
-	                'div',
-	                { className: 'calendar-times' },
-	                hourNodes
-	            )
+	        return React.createElement(
+	            'div',
+	            { className: 'calendar-times' },
+	            hourNodes
 	        );
 	    }
 	});
@@ -33922,9 +33870,6 @@
 	            { className: 'calendar-week', key: days[0].toString() },
 	            days
 	        );
-	        /*<div className='week' key={days[0].toString()}>
-	          {days}
-	        </div>*/
 	    }
 	});
 
@@ -49976,7 +49921,7 @@
 	    },
 
 	    loadPromosFromServer: function loadPromosFromServer(clinic, specId) {
-	        var newurl = '/api/promos/?clinic=' + clinic.clinic_id + '&speciality=' + specId;
+	        var newurl = '/api/search/promos/?clinic=' + clinic.clinic_id + '&speciality=' + specId;
 	        $.ajax({
 	            url: newurl,
 	            dataType: 'json',
@@ -50026,6 +49971,23 @@
 	        var ind = 'isClinicPage';
 	        var district = this.props.clinic.address === null ? '' : this.props.clinic.address.split(',')[0];
 
+	        var query = (0, _utils.formQuery)([{
+	            name: 'speciality',
+	            value: this.props.specialityId
+	        }, {
+	            name: 'region',
+	            value: this.props.clinic == undefined || this.props.clinic.regions == undefined ? -1 : this.props.clinic.regions.region_id
+	        }, {
+	            name: 'network',
+	            value: this.props.network
+	        }, {
+	            name: 'page',
+	            value: 1
+	        }, {
+	            name: 'orderBy',
+	            value: this.props.orderBy
+	        }]);
+
 	        return React.createElement(
 	            'div',
 	            { className: 'container container--user' },
@@ -50035,7 +49997,7 @@
 	                { className: 'main' },
 	                React.createElement(
 	                    Link,
-	                    { to: '/promos', className: 'promo-btn' },
+	                    { to: '/search/promos', className: 'promo-btn' },
 	                    'Promo\xE7\xF5es'
 	                ),
 	                React.createElement(_SearchField2.default, _extends({ history: this.context.history,
@@ -50054,7 +50016,8 @@
 	                            { className: 'main__content-additional' },
 	                            this.props.clinic.regions === null ? '' : React.createElement(
 	                                Link,
-	                                { to: '#' },
+	                                { to: '/search/clinics',
+	                                    query: query },
 	                                this.props.clinic.regions.regName
 	                            )
 	                        ),
@@ -50074,42 +50037,7 @@
 	                )
 	            ),
 	            React.createElement(_Footer2.default, null)
-	        )
-
-	        /*<div id="div_clinicas">
-	            <Header />
-	            <SearchField history={this.context.history} index={index}
-	                {...this.props}/>
-	             <div id="main">
-	                <div className="info">
-	                    <Breadcrumbs ind={ind} {...this.props}/>
-	                     <h1>{'Clinics ' + district}</h1>
-	                     <h2 className="brd-cyan-bottom">{this.props.clinic.regions === null ? '' : this.props.clinic.regions.regName}</h2>
-	                     <Clinic data={this.props.clinic} ind={ind}/>
-	                     <div className="completa">
-	                        <div className="buttons">
-	                            <a className={this.state.clinicTab=='doctors'?'green':'cyan'}
-	                               onClick={this.state.clinicTab!=='doctors'?this.clinicTabClick.bind(null, 'doctors'):''}>Médicos</a>
-	                            <a
-	                                className={this.state.clinicTab=='reviews'?'green':'cyan'}
-	                                onClick={this.state.clinicTab!=='reviews'?this.clinicTabClick.bind(null, 'reviews'):''}>Avaliações</a>
-	                            <a
-	                                className='red'
-	                                onClick={this.state.clinicTab!=='promos'?this.clinicTabClick.bind(null, 'promos'):''}>Ações</a>
-	                        </div>
-	                    </div>
-	                      {this.state.clinicTab == 'doctors' ?
-	                        <ClinicDoctorsList {...this.props}/> : this.state.clinicTab == 'reviews' ?
-	                        <ReviewsList data={this.props.clinic.reviews}/> :
-	                        <PromoList data={this.state.promos.resultList}/>}
-	                    <hr />
-	                    <SimilarClinicsList clinic={this.props.clinic}/>
-	                 </div>
-	                <SideBar {...this.props}/>
-	            </div>
-	            <Footer />
-	        </div>*/
-	        ;
+	        );
 	    }
 	});
 	ClinicContainer.contextTypes = {
@@ -50215,21 +50143,7 @@
 	                    )
 	                )
 	            )
-	        )
-
-	        /*<div className="breadcrumbs">
-	            <Link to="/"> Home </Link> /
-	            <Link to={`/search/${this.props.searchType}`}
-	                  query={query}
-	                  onClick={this.handleClick}>
-	                  {this.props.searchType == 'doctors' ? 'Medicos' : 'Clinicas'}
-	            </Link>
-	            {this.props.specialityId == 'all' ? null : this.props.specialityId == undefined ? null : ' / ' }
-	            <Link to={`/search/${this.props.searchType}`}
-	                  query={{speciality: this.props.specialityId}}>{this.props.specialityId == 'all' ? null : this.props.specialityId == undefined ? null : this.props.specName}</Link>
-	            {this.props.ind === 'isClinicPage' ? ' / ' + this.props.clinic.commercial_name : this.props.ind === 'isDoctorPage' ? ' / ' + this.props.doctor.firstName + ' ' + this.props.doctor.lastName : null}
-	        </div>*/
-	        ;
+	        );
 	    }
 	});
 
@@ -50343,370 +50257,312 @@
 	var connect = __webpack_require__(279).connect;
 
 	var ClinicMakeAppointment = React.createClass({
-	    displayName: 'ClinicMakeAppointment',
+	  displayName: 'ClinicMakeAppointment',
 
-	    render: function render() {
-	        return React.createElement(
-	            'button',
-	            { type: 'button', className: 'btn btn--center btn--small' },
-	            React.createElement(
-	                Link,
-	                { to: '/clinics/' + this.props.data.clinic_id, style: { textDecoration: 'none', color: 'white' } },
-	                'Marcar consulta'
-	            )
-	        );
-	    }
+	  render: function render() {
+	    return React.createElement(
+	      'button',
+	      { type: 'button', className: 'btn btn--center btn--small' },
+	      React.createElement(
+	        Link,
+	        { to: '/clinics/' + this.props.data.clinic_id },
+	        'Marcar consulta'
+	      )
+	    );
+	  }
 	});
 
 	var IsPhotoUploadedOnThePage = React.createClass({
-	    displayName: 'IsPhotoUploadedOnThePage',
+	  displayName: 'IsPhotoUploadedOnThePage',
 
-	    render: function render() {
-	        return this.props.data.image === null ? React.createElement(
-	            'span',
-	            { className: 'no-image' },
-	            React.createElement('i', { className: 'fa fa-camera', 'aria-hidden': 'true' })
-	        ) : React.createElement('img', { src: _env_variables.USER_PIC_PATH + this.props.data.image, alt: this.props.data.commercial_name, width: '115', height: '115' });
-	    }
+	  render: function render() {
+	    return this.props.data.image === null ? React.createElement(
+	      'span',
+	      { className: 'no-image' },
+	      React.createElement('i', { className: 'fa fa-camera', 'aria-hidden': 'true' })
+	    ) : React.createElement('img', { src: _env_variables.USER_PIC_PATH + this.props.data.image, alt: this.props.data.commercial_name, width: '115', height: '115' });
+	  }
 	});
 
 	var IsPhotoUploadedInTheList = React.createClass({
-	    displayName: 'IsPhotoUploadedInTheList',
+	  displayName: 'IsPhotoUploadedInTheList',
 
-	    render: function render() {
-	        return this.props.data.image === null ? React.createElement(
-	            'span',
-	            { className: 'no-image' },
-	            React.createElement('i', { className: 'fa fa-camera', 'aria-hidden': 'true' })
-	        ) : React.createElement(
-	            Link,
-	            { to: '/clinics/' + this.props.data.clinic_id },
-	            React.createElement('img', { src: _env_variables.USER_PIC_PATH + this.props.data.image, alt: this.props.data.commercial_name, width: '115', height: '115' })
-	        );
-	    }
+	  render: function render() {
+	    return this.props.data.image === null ? React.createElement(
+	      'span',
+	      { className: 'no-image' },
+	      React.createElement('i', { className: 'fa fa-camera', 'aria-hidden': 'true' })
+	    ) : React.createElement(
+	      Link,
+	      { to: '/clinics/' + this.props.data.clinic_id },
+	      React.createElement('img', { src: _env_variables.USER_PIC_PATH + this.props.data.image, alt: this.props.data.commercial_name, width: '115', height: '115' })
+	    );
+	  }
 	});
 
 	var Clinic = React.createClass({
-	    displayName: 'Clinic',
+	  displayName: 'Clinic',
 
-	    render: function render() {
-	        return React.createElement(
-	            'article',
-	            { className: 'doctor__item' },
+	  render: function render() {
+	    return React.createElement(
+	      'article',
+	      { className: 'doctor__item' },
+	      React.createElement(
+	        'div',
+	        { className: 'doctor__image doctor__image--clinic-image' },
+	        this.props.ind === 'isClinicPage' ? React.createElement(IsPhotoUploadedOnThePage, { data: this.props.data }) : React.createElement(IsPhotoUploadedInTheList, { data: this.props.data })
+	      ),
+	      React.createElement(
+	        'div',
+	        { className: 'doctor__block' },
+	        this.props.ind === 'isClinicPage' ? null : React.createElement(
+	          'div',
+	          { className: 'doctor__title' },
+	          React.createElement(
+	            'h2',
+	            { className: 'doctor__name' },
 	            React.createElement(
-	                'div',
-	                { className: 'doctor__image doctor__image--clinic-image' },
-	                this.props.ind === 'isClinicPage' ? React.createElement(IsPhotoUploadedOnThePage, { data: this.props.data }) : React.createElement(IsPhotoUploadedInTheList, { data: this.props.data })
+	              Link,
+	              { to: '/clinics/' + this.props.data.clinic_id },
+	              this.props.data.commercial_name
+	            )
+	          ),
+	          this.props.data.reviewsNumber === 0 ? null : React.createElement(
+	            'div',
+	            { className: 'rating' },
+	            React.createElement(
+	              'div',
+	              { className: 'rating__block' },
+	              React.createElement(
+	                'span',
+	                { className: 'rating__name' },
+	                'Rating'
+	              ),
+	              React.createElement(
+	                'span',
+	                { className: 'rating__value' },
+	                this.props.data.rating
+	              ),
+	              React.createElement(
+	                'span',
+	                { className: 'rating__overall' },
+	                '5'
+	              )
 	            ),
 	            React.createElement(
-	                'div',
-	                { className: 'doctor__block' },
-	                this.props.ind === 'isClinicPage' ? null : React.createElement(
-	                    'div',
-	                    { className: 'doctor__title' },
-	                    React.createElement(
-	                        'h2',
-	                        { className: 'doctor__name' },
-	                        React.createElement(
-	                            Link,
-	                            { to: '/clinics/' + this.props.data.clinic_id },
-	                            this.props.data.commercial_name
-	                        )
-	                    ),
-	                    this.props.data.reviewsNumber === 0 ? null : React.createElement(
-	                        'div',
-	                        { className: 'rating' },
-	                        React.createElement(
-	                            'div',
-	                            { className: 'rating__block' },
-	                            React.createElement(
-	                                'span',
-	                                { className: 'rating__name' },
-	                                'Rating'
-	                            ),
-	                            React.createElement(
-	                                'span',
-	                                { className: 'rating__value' },
-	                                this.props.data.rating
-	                            ),
-	                            React.createElement(
-	                                'span',
-	                                { className: 'rating__overall' },
-	                                '5'
-	                            )
-	                        ),
-	                        React.createElement(
-	                            'div',
-	                            { className: 'rating__block' },
-	                            React.createElement(
-	                                'span',
-	                                { className: 'rating__name' },
-	                                'Avalia\xE7\xF5es'
-	                            ),
-	                            React.createElement(
-	                                'span',
-	                                { className: 'rating__value' },
-	                                this.props.data.reviewsNumber
-	                            )
-	                        )
-	                    )
-	                ),
-	                React.createElement(
-	                    'p',
-	                    { className: 'doctor__describe' },
-	                    this.props.data.description
-	                ),
-	                React.createElement(
-	                    'div',
-	                    { className: 'doctor__contacts' },
-	                    React.createElement(
-	                        'div',
-	                        { className: 'doctor__contacts-item' },
-	                        React.createElement(
-	                            'span',
-	                            { className: 'doctor__contacts-title' },
-	                            'Address'
-	                        ),
-	                        React.createElement(
-	                            'span',
-	                            { className: 'doctor__contacts-data' },
-	                            this.props.data.address
-	                        ),
-	                        React.createElement('input', { type: 'checkbox', id: this.props.data.clinic_id, className: 'show-input show-input--map' }),
-	                        React.createElement('label', { htmlFor: this.props.data.clinic_id, className: 'show-label show-label--map' }),
-	                        React.createElement(
-	                            'div',
-	                            { className: 'map' },
-	                            React.createElement('iframe', {
-	                                src: "https://www.google.com/maps/embed/v1/place?key=AIzaSyDZfQSO6WYiBPXi2ouQ6cmzu7JY8P95hQM&q=" + encodeURIComponent(this.props.data.address),
-	                                width: '540', height: '450', style: { border: 0 }, allowFullScreen: true })
-	                        )
-	                    ),
-	                    React.createElement(
-	                        'div',
-	                        { className: 'doctor__contacts-item' },
-	                        React.createElement(
-	                            'span',
-	                            { className: 'doctor__contacts-title' },
-	                            'Horario'
-	                        ),
-	                        React.createElement(
-	                            'span',
-	                            { className: 'doctor__contacts-data' },
-	                            this.props.data.schedule
-	                        )
-	                    )
-	                ),
-	                this.props.ind ? null : React.createElement(ClinicMakeAppointment, { data: this.props.data })
+	              'div',
+	              { className: 'rating__block' },
+	              React.createElement(
+	                'span',
+	                { className: 'rating__name' },
+	                'Avalia\xE7\xF5es'
+	              ),
+	              React.createElement(
+	                'span',
+	                { className: 'rating__value' },
+	                this.props.data.reviewsNumber
+	              )
+	            )
+	          )
+	        ),
+	        React.createElement(
+	          'p',
+	          { className: 'doctor__describe' },
+	          this.props.data.description
+	        ),
+	        React.createElement(
+	          'div',
+	          { className: 'doctor__contacts' },
+	          React.createElement(
+	            'div',
+	            { className: 'doctor__contacts-item' },
+	            React.createElement(
+	              'span',
+	              { className: 'doctor__contacts-title' },
+	              'Address'
 	            ),
-	            this.props.ind === 'isClinicPage' ? React.createElement(
-	                'div',
-	                { style: { width: '100%' } },
+	            React.createElement(
+	              'span',
+	              { className: 'doctor__contacts-data' },
+	              this.props.data.address
+	            ),
+	            React.createElement('input', { type: 'checkbox', id: this.props.data.clinic_id, className: 'show-input show-input--map' }),
+	            React.createElement('label', { htmlFor: this.props.data.clinic_id, className: 'show-label show-label--map' }),
+	            React.createElement(
+	              'div',
+	              { className: 'map' },
+	              React.createElement('iframe', {
+	                src: "https://www.google.com/maps/embed/v1/place?key=AIzaSyDZfQSO6WYiBPXi2ouQ6cmzu7JY8P95hQM&q=" + encodeURIComponent(this.props.data.address),
+	                width: '540', height: '450', allowFullScreen: true })
+	            )
+	          ),
+	          React.createElement(
+	            'div',
+	            { className: 'doctor__contacts-item' },
+	            React.createElement(
+	              'span',
+	              { className: 'doctor__contacts-title' },
+	              'Horario'
+	            ),
+	            React.createElement(
+	              'span',
+	              { className: 'doctor__contacts-data' },
+	              this.props.data.schedule
+	            )
+	          )
+	        ),
+	        this.props.ind ? null : React.createElement(ClinicMakeAppointment, { data: this.props.data })
+	      ),
+	      this.props.ind === 'isClinicPage' ? React.createElement(
+	        'div',
+	        { className: 'doctor__wrapper' },
+	        React.createElement(
+	          'section',
+	          { className: 'doctor__section' },
+	          React.createElement(
+	            'ul',
+	            { className: 'doctor__tabs' },
+	            React.createElement(
+	              'li',
+	              { className: this.props.clinicTab === 'doctors' ? 'doctor__tabs-item doctor__tabs-item--active' : 'doctor__tabs-item',
+	                onClick: this.props.clinicTab !== 'doctors' ? this.props.clinicTabClick.bind(null, 'doctors') : '' },
+	              React.createElement(
+	                'a',
+	                { href: '#doctors', className: 'doctor__tabs-link' },
 	                React.createElement(
-	                    'section',
-	                    { className: 'doctor__section' },
-	                    React.createElement(
-	                        'ul',
-	                        { className: 'doctor__tabs' },
-	                        React.createElement(
-	                            'li',
-	                            { className: this.props.clinicTab === 'doctors' ? 'doctor__tabs-item doctor__tabs-item--active' : 'doctor__tabs-item',
-	                                onClick: this.props.clinicTab !== 'doctors' ? this.props.clinicTabClick.bind(null, 'doctors') : '' },
-	                            React.createElement(
-	                                'a',
-	                                { href: '#doctors', className: 'doctor__tabs-link' },
-	                                React.createElement(
-	                                    'span',
-	                                    { className: 'doctor__tabs-link-text' },
-	                                    'M\xE9dicos'
-	                                )
-	                            )
-	                        ),
-	                        React.createElement(
-	                            'li',
-	                            { className: this.props.clinicTab === 'reviews' ? 'doctor__tabs-item doctor__tabs-item--active' : 'doctor__tabs-item',
-	                                onClick: this.props.clinicTab !== 'reviews' ? this.props.clinicTabClick.bind(null, 'reviews') : '' },
-	                            React.createElement(
-	                                'a',
-	                                { href: '#reviews', className: 'doctor__tabs-link' },
-	                                React.createElement(
-	                                    'span',
-	                                    { className: 'doctor__tabs-link-text' },
-	                                    'Avalia\xE7\xF5es'
-	                                )
-	                            )
-	                        ),
-	                        React.createElement(
-	                            'li',
-	                            { className: this.props.clinicTab === 'promos' ? 'doctor__tabs-item doctor__tabs-item--active' : 'doctor__tabs-item',
-	                                onClick: this.props.clinicTab !== 'promos' ? this.props.clinicTabClick.bind(null, 'promos') : '' },
-	                            React.createElement(
-	                                'a',
-	                                { href: '#discounts', className: 'doctor__tabs-link' },
-	                                React.createElement(
-	                                    'span',
-	                                    { className: 'doctor__tabs-link-text' },
-	                                    'Promo\xE7\xF5es'
-	                                )
-	                            )
-	                        )
-	                    ),
-	                    this.props.clinicTab == 'doctors' ? React.createElement(ClinicDoctorsList, _extends({}, this.props, { dispatch: this.props.dispatch })) : this.props.clinicTab === 'reviews' ? React.createElement(_Reviews2.default, { data: this.props.data.reviews }) : React.createElement(_Promos2.default, { data: this.props.promosResultList })
-	                ),
-	                React.createElement(_SimilarClinics2.default, { data: this.props.data })
-	            ) : null
-	        )
-
-	        /*{this.props.clinicTab == 'doctors' ?
-	          <ClinicDoctorsList {...this.props}/> : this.props.clinicTab == 'reviews' ?
-	          <ReviewsList data={this.props.clinic.reviews}/> :
-	          <PromoList data={this.props.promosResultList}/>}*/
-
-	        /*<div className="clinica">
-	            <div className="photo_container">
-	                <Link to={`/clinics/${this.props.data.clinic_id}`}>
-	                  <img src={this.props.data.image ? USER_PIC_PATH + this.props.data.image : '/resources/pics/no_logo.png'}
-	                       className="photo_circular"/></Link>
-	            </div>
-	             <div className="info_container">
-	                <div className="ratings">
-	                    <div className="name">
-	                        <Link to={`/clinics/${this.props.data.clinic_id}`}>
-	                            <h1>{this.props.data.commercial_name}</h1></Link>
-	                    </div>
-	                    <div className="rating">
-	                        <div className="title">Rating</div>
-	                        <div className="value">{this.props.data.rating}</div>
-	                        <div className="total">/10</div>
-	                    </div>
-	                    <div className="aval">
-	                        <div className="title">Avaliações</div>
-	                        <div className="value">{this.props.data.reviewsNumber}</div>
-	                    </div>
-	                </div>
-	                 <div className="descr">
-	                    {this.props.data.description}
-	                </div>
-	                 <div className="buttons">
-	                    {this.props.ind ? null : <ClinMarcar data={this.props.data}/>}
-	                    <div className="worktime">
-	                        {this.props.data.schedule}
-	                    </div>
-	                </div>
-	                 <div className="list">
-	                    <div className="row">
-	                        <div>{this.props.data.address}</div>
-	                         <div>
-	                            <input type="checkbox" id={this.props.data.clinic_id}/><label
-	                            htmlFor={this.props.data.clinic_id}>(click to show map)</label>
-	                             <div className="map brd">
-	                                <iframe
-	                                    width="520"
-	                                    height="250"
-	                                    frameBorder="0" style={{border:0}}
-	                                    src={"https://www.google.com/maps/embed/v1/place?key=AIzaSyDZfQSO6WYiBPXi2ouQ6cmzu7JY8P95hQM&q="+encodeURIComponent(this.props.data.address)}
-	                                    allowFullScreen>
-	                                </iframe>
-	                            </div>
-	                        </div>
-	                    </div>
-	                </div>
-	             </div>
-	        </div>*/
-	        ;
-	    }
+	                  'span',
+	                  { className: 'doctor__tabs-link-text' },
+	                  'M\xE9dicos'
+	                )
+	              )
+	            ),
+	            React.createElement(
+	              'li',
+	              { className: this.props.clinicTab === 'reviews' ? 'doctor__tabs-item doctor__tabs-item--active' : 'doctor__tabs-item',
+	                onClick: this.props.clinicTab !== 'reviews' ? this.props.clinicTabClick.bind(null, 'reviews') : '' },
+	              React.createElement(
+	                'a',
+	                { href: '#reviews', className: 'doctor__tabs-link' },
+	                React.createElement(
+	                  'span',
+	                  { className: 'doctor__tabs-link-text' },
+	                  'Avalia\xE7\xF5es'
+	                )
+	              )
+	            ),
+	            React.createElement(
+	              'li',
+	              { className: this.props.clinicTab === 'promos' ? 'doctor__tabs-item doctor__tabs-item--active' : 'doctor__tabs-item',
+	                onClick: this.props.clinicTab !== 'promos' ? this.props.clinicTabClick.bind(null, 'promos') : '' },
+	              React.createElement(
+	                'a',
+	                { href: '#discounts', className: 'doctor__tabs-link' },
+	                React.createElement(
+	                  'span',
+	                  { className: 'doctor__tabs-link-text' },
+	                  'Promo\xE7\xF5es'
+	                )
+	              )
+	            )
+	          ),
+	          this.props.clinicTab == 'doctors' ? React.createElement(ClinicDoctorsList, _extends({}, this.props, { dispatch: this.props.dispatch })) : this.props.clinicTab === 'reviews' ? React.createElement(_Reviews2.default, { data: this.props.data.reviews }) : React.createElement(_Promos2.default, { data: this.props.promosResultList })
+	        ),
+	        React.createElement(_SimilarClinics2.default, { data: this.props.data })
+	      ) : null
+	    );
+	  }
 	});
 
 	var ClinicDoctorsList = React.createClass({
-	    displayName: 'ClinicDoctorsList',
+	  displayName: 'ClinicDoctorsList',
 
 
-	    componentDidMount: function componentDidMount() {
-	        this.loadDoctorsFromServer(this.props.data, this.state.specId);
-	    },
+	  componentDidMount: function componentDidMount() {
+	    this.loadDoctorsFromServer(this.props.data, this.state.specId);
+	  },
 
-	    componentWillReceiveProps: function componentWillReceiveProps(nextProps) {
-	        if (nextProps.data.clinic_id !== this.props.data.clinic_id) {
-	            this.loadDoctorsFromServer(nextProps.data, this.state.specId);
-	        }
-	    },
-
-	    loadDoctorsFromServer: function loadDoctorsFromServer(clinic, specId) {
-	        var newurl = '/api/doctorsbyclinic/' + clinic.clinic_id + '?speciality=' + specId;
-	        $.ajax({
-	            url: newurl,
-	            dataType: 'json',
-	            cache: false,
-	            success: function (data) {
-	                this.props.dispatch((0, _actions.setClinDocsCreator)(data));
-	            }.bind(this),
-	            error: function (xhr, status, err) {
-	                console.error("Error in loadResultsFromServer, url is ", newurl, status, err.toString());
-	            }.bind(this)
-	        });
-	    },
-
-	    getInitialState: function getInitialState() {
-	        return {
-	            clinicTab: 'doctors',
-	            searchable: true
-	        };
-	    },
-
-	    propTypes: {
-	        label: React.PropTypes.string,
-	        searchable: React.PropTypes.bool
-	    },
-
-	    updateSpecValue: function updateSpecValue(newValue) {
-	        this.loadDoctorsFromServer(this.props.data, newValue);
-	        this.setState({
-	            specId: newValue
-	        });
-	    },
-
-
-	    render: function render() {
-	        var ind = 'isClinicPage';
-	        var docNodes = this.props.clindocs.map(function (doc) {
-	            return React.createElement(
-	                'li',
-	                { key: doc.doctor_id },
-	                React.createElement(_Doctor2.default, { data: doc, ind: ind })
-	            );
-	        });
-
-	        return React.createElement(
-	            'div',
-	            null,
-	            React.createElement(Select, { ref: 'stateSelect',
-	                options: this.props.optionsSpec,
-	                value: this.state.specId,
-	                onChange: this.updateSpecValue,
-	                searchable: this.state.searchable,
-	                placeholder: 'Enter speciality to find doctor' }),
-	            React.createElement(
-	                'ul',
-	                { className: 'doctor doctor--clinic-page' },
-	                docNodes
-	            )
-	        )
-
-	        /*<div className="persons">
-	          <div name="especialidade" id="especialidade">
-	            <Select ref="stateSelect"
-	                    options={this.props.optionsSpec}
-	                    optionRenderer={this.renderOption}
-	                    value={this.state.specId}
-	                    onChange={this.updateSpecValue}
-	                    valueRenderer={this.renderSpecValue}
-	                    searchable={this.state.searchable}
-	                    placeholder="Enter speciality to find doctor"/>
-	          </div>
-	          {docNodes}
-	        </div>*/
-	        ;
+	  componentWillReceiveProps: function componentWillReceiveProps(nextProps) {
+	    if (nextProps.data.clinic_id !== this.props.data.clinic_id) {
+	      this.loadDoctorsFromServer(nextProps.data, this.state.specId);
 	    }
+	  },
+
+	  loadDoctorsFromServer: function loadDoctorsFromServer(clinic, specId) {
+	    var newurl = '/api/doctorsbyclinic/' + clinic.clinic_id + '?speciality=' + specId;
+	    $.ajax({
+	      url: newurl,
+	      dataType: 'json',
+	      cache: false,
+	      success: function (data) {
+	        this.props.dispatch((0, _actions.setClinDocsCreator)(data));
+	      }.bind(this),
+	      error: function (xhr, status, err) {
+	        console.error("Error in loadResultsFromServer, url is ", newurl, status, err.toString());
+	      }.bind(this)
+	    });
+	  },
+
+	  getInitialState: function getInitialState() {
+	    return {
+	      clinicTab: 'doctors',
+	      searchable: true
+	    };
+	  },
+
+	  propTypes: {
+	    label: React.PropTypes.string,
+	    searchable: React.PropTypes.bool
+	  },
+
+	  updateSpecValue: function updateSpecValue(newValue) {
+	    this.loadDoctorsFromServer(this.props.data, newValue);
+	    this.setState({
+	      specId: newValue
+	    });
+	  },
+
+
+	  render: function render() {
+	    var ind = 'isClinicPage';
+	    var docNodes = this.props.clindocs.map(function (doc) {
+	      return React.createElement(
+	        'li',
+	        { key: doc.doctor_id },
+	        React.createElement(_Doctor2.default, { data: doc, ind: ind })
+	      );
+	    });
+
+	    return React.createElement(
+	      'div',
+	      null,
+	      React.createElement(Select, { ref: 'stateSelect',
+	        options: this.props.optionsSpec,
+	        value: this.state.specId,
+	        onChange: this.updateSpecValue,
+	        searchable: this.state.searchable,
+	        placeholder: 'Enter speciality to find doctor' }),
+	      React.createElement(
+	        'ul',
+	        { className: 'doctor doctor--clinic-page' },
+	        docNodes
+	      )
+	    )
+
+	    /*<div className="persons">
+	      <div name="especialidade" id="especialidade">
+	        <Select ref="stateSelect"
+	                options={this.props.optionsSpec}
+	                optionRenderer={this.renderOption}
+	                value={this.state.specId}
+	                onChange={this.updateSpecValue}
+	                valueRenderer={this.renderSpecValue}
+	                searchable={this.state.searchable}
+	                placeholder="Enter speciality to find doctor"/>
+	      </div>
+	      {docNodes}
+	    </div>*/
+	    ;
+	  }
 	});
 
 	module.exports = Clinic;
@@ -50780,221 +50636,175 @@
 	  },
 
 	  render: function render() {
-	    return (
-	      /*<div className="person">
-	          <div className="photo_container">
-	              {this.props.ind === 'isDoctorPage' ?
-	              <img src={'/resources/pics/' + this.props.data.image + '.png'} className="photo_circular"/> :
-	                  <Link to={`/doctors/${this.props.data.doctor_id}`}><img
-	                      src={this.props.data.image?PIC_PATH+this.props.data.image:'/resources/pics/no_photo.png'}
-	                      className="photo_circular"/></Link>}
-	                <div>esperiençia</div>
-	              <div> {new Date().getFullYear() - this.props.data.startedWorking} anos
-	              </div>
-	          </div>
-	           <div className="info_container">
-	              <div className="ratings">
-	                  <div className="name">
-	                      {this.props.ind === 'isDoctorPage' ? null :
-	                          <Link to={`/doctors/${this.props.data.doctor_id}`}>
-	                              <h1>{this.props.data.firstName} {this.props.data.lastName}</h1></Link>}
-	                       {this.props.ind === 'isDoctorPage' ? null : <h2>{this.props.data.specialitiesInString}</h2>}
-	                  </div>
-	                  <div className="rating">
-	                      <div className="title">Rating</div>
-	                      <div className="value">{this.props.data.rating}</div>
-	                      <div className="total">/10</div>
-	                  </div>
-	                  <div className="aval">
-	                      <div className="title">Avaliações</div>
-	                      <div className="value">{this.props.data.reviewsNumber}</div>
-	                  </div>
-	              </div>
-	              <div className="descr">{this.props.data.description}</div>
-	                <div className="buttons">
-	                    <Link to={`/schedule`} className="button" onClick={this.handleSchedule}>Marcar consulta</Link>
-	                   /*<div className="price">
-	                      <div
-	                          className="title">{this.props.data.price == null || this.props.ind  === 'isDoctorPage' ? null : 'Preço: '}</div>
-	                      <div className="value">{this.props.data.price != null && this.props.ind != 'isDoctorPage' ? this.props.data.price.toFixed(2) + ' €' : this.props.data.price == null && this.props.ind!=='isDoctorPage' && this.props.data.clinics.length > 0 ? this.props.data.clinics[0].price.toFixed(2) + ' €' : null}</div>
-	                  </div>
-	              </div>
-	               {this.props.ind ==='isClinicPage' ? null :
-	                  <DoctorClinicsList data={this.props.data.clinics}
-	                                     doctor={this.props.data}/>}
-	          </div>
-	      </div>*/
-
+	    return React.createElement(
+	      'article',
+	      { className: 'doctor__item' },
 	      React.createElement(
-	        'article',
-	        { className: 'doctor__item' },
-	        React.createElement(
+	        'div',
+	        { className: 'doctor__image' },
+	        this.props.ind === 'isDoctorPage' ? React.createElement(IsPhotoUploadedOnThePage, { data: this.props.data }) : React.createElement(IsPhotoUploadedInTheList, { data: this.props.data })
+	      ),
+	      React.createElement(
+	        'div',
+	        { className: 'doctor__block' },
+	        this.props.ind === 'isDoctorPage' ? null : React.createElement(
 	          'div',
-	          { className: 'doctor__image' },
-	          this.props.ind === 'isDoctorPage' ? React.createElement(IsPhotoUploadedOnThePage, { data: this.props.data }) : React.createElement(IsPhotoUploadedInTheList, { data: this.props.data })
-	        ),
-	        React.createElement(
-	          'div',
-	          { className: 'doctor__block' },
-	          this.props.ind === 'isDoctorPage' ? null : React.createElement(
-	            'div',
-	            { className: 'doctor__title' },
-	            React.createElement(
-	              'h2',
-	              { className: 'doctor__name' },
-	              React.createElement(
-	                Link,
-	                { to: '/doctors/' + this.props.data.doctor_id },
-	                this.props.data.firstName,
-	                ' ',
-	                this.props.data.lastName
-	              )
-	            ),
-	            this.props.data.reviewsNumber === 0 ? null : React.createElement(
-	              'div',
-	              { className: 'rating' },
-	              React.createElement(
-	                'div',
-	                { className: 'rating__block' },
-	                React.createElement(
-	                  'span',
-	                  { className: 'rating__name' },
-	                  'Rating'
-	                ),
-	                React.createElement(
-	                  'span',
-	                  { className: 'rating__value' },
-	                  this.props.data.rating
-	                ),
-	                React.createElement(
-	                  'span',
-	                  { className: 'rating__overall' },
-	                  '5'
-	                )
-	              ),
-	              React.createElement(
-	                'div',
-	                { className: 'rating__block' },
-	                React.createElement(
-	                  'span',
-	                  { className: 'rating__name' },
-	                  'Avalia\xE7\xF5es'
-	                ),
-	                React.createElement(
-	                  'span',
-	                  { className: 'rating__value' },
-	                  this.props.data.reviewsNumber
-	                )
-	              )
-	            )
-	          ),
-	          this.props.ind === 'isDoctorPage' ? null : React.createElement(
-	            'div',
-	            { className: 'doctor__specs' },
-	            this.props.data.specialitiesInString
-	          ),
+	          { className: 'doctor__title' },
 	          React.createElement(
-	            'p',
-	            { className: 'doctor__describe' },
-	            this.props.data.description
-	          ),
-	          React.createElement(
-	            'div',
-	            { className: 'doctor__additional doctor__additional--experience' },
-	            React.createElement(
-	              'span',
-	              null,
-	              'Esperi\xEAncia'
-	            ),
-	            React.createElement(
-	              'span',
-	              { className: 'doctor__additional-value' },
-	              new Date().getFullYear() - this.props.data.startedWorking,
-	              ' anos'
-	            )
-	          ),
-	          React.createElement(
-	            'div',
-	            { className: 'doctor__additional' },
-	            React.createElement(
-	              'span',
-	              null,
-	              'Pre\xE7o'
-	            ),
-	            React.createElement(
-	              'span',
-	              { className: 'doctor__additional-value' },
-	              this.props.data.price != null && this.props.ind != 'isDoctorPage' ? this.props.data.price.toFixed(2) + ' €' : this.props.data.price == null && this.props.ind !== 'isDoctorPage' && this.props.data.clinics.length > 0 ? this.props.data.clinics[0].price.toFixed(2) + ' €' : null
-	            )
-	          ),
-	          this.props.ind === 'isClinicPage' ? null : React.createElement(_DoctorClinicsList2.default, { data: this.props.data.clinics,
-	            doctor: this.props.data }),
-	          React.createElement(
-	            'button',
-	            { type: 'button', className: 'btn btn--center btn--small', onClick: this.handleSchedule },
+	            'h2',
+	            { className: 'doctor__name' },
 	            React.createElement(
 	              Link,
-	              { to: '/schedule', style: { textDecoration: 'none', color: 'white' } },
-	              'Marcar consulta'
+	              { to: '/doctors/' + this.props.data.doctor_id },
+	              this.props.data.firstName,
+	              ' ',
+	              this.props.data.lastName
+	            )
+	          ),
+	          this.props.data.reviewsNumber === 0 ? null : React.createElement(
+	            'div',
+	            { className: 'rating' },
+	            React.createElement(
+	              'div',
+	              { className: 'rating__block' },
+	              React.createElement(
+	                'span',
+	                { className: 'rating__name' },
+	                'Rating'
+	              ),
+	              React.createElement(
+	                'span',
+	                { className: 'rating__value' },
+	                this.props.data.rating
+	              ),
+	              React.createElement(
+	                'span',
+	                { className: 'rating__overall' },
+	                '5'
+	              )
+	            ),
+	            React.createElement(
+	              'div',
+	              { className: 'rating__block' },
+	              React.createElement(
+	                'span',
+	                { className: 'rating__name' },
+	                'Avalia\xE7\xF5es'
+	              ),
+	              React.createElement(
+	                'span',
+	                { className: 'rating__value' },
+	                this.props.data.reviewsNumber
+	              )
 	            )
 	          )
 	        ),
-	        this.props.ind === 'isDoctorPage' ? React.createElement(
+	        this.props.ind === 'isDoctorPage' ? null : React.createElement(
 	          'div',
-	          { style: { width: '100%' } },
+	          { className: 'doctor__specs' },
+	          this.props.data.specialitiesInString
+	        ),
+	        React.createElement(
+	          'p',
+	          { className: 'doctor__describe' },
+	          this.props.data.description
+	        ),
+	        React.createElement(
+	          'div',
+	          { className: 'doctor__additional doctor__additional--experience' },
 	          React.createElement(
-	            'section',
-	            { className: 'doctor__section' },
+	            'span',
+	            null,
+	            'Esperi\xEAncia'
+	          ),
+	          React.createElement(
+	            'span',
+	            { className: 'doctor__additional-value' },
+	            new Date().getFullYear() - this.props.data.startedWorking,
+	            ' anos'
+	          )
+	        ),
+	        React.createElement(
+	          'div',
+	          { className: 'doctor__additional' },
+	          React.createElement(
+	            'span',
+	            null,
+	            'Pre\xE7o'
+	          ),
+	          React.createElement(
+	            'span',
+	            { className: 'doctor__additional-value' },
+	            this.props.data.price != null && this.props.ind != 'isDoctorPage' ? this.props.data.price.toFixed(2) + ' €' : this.props.data.price == null && this.props.ind !== 'isDoctorPage' && this.props.data.clinics.length > 0 ? this.props.data.clinics[0].price.toFixed(2) + ' €' : null
+	          )
+	        ),
+	        this.props.ind === 'isClinicPage' ? null : React.createElement(_DoctorClinicsList2.default, { data: this.props.data.clinics,
+	          doctor: this.props.data }),
+	        React.createElement(
+	          'button',
+	          { type: 'button', className: 'btn btn--center btn--small', onClick: this.handleSchedule },
+	          React.createElement(
+	            Link,
+	            { to: '/schedule' },
+	            'Marcar consulta'
+	          )
+	        )
+	      ),
+	      this.props.ind === 'isDoctorPage' ? React.createElement(
+	        'div',
+	        { className: 'doctor__wrapper' },
+	        React.createElement(
+	          'section',
+	          { className: 'doctor__section' },
+	          React.createElement(
+	            'h3',
+	            { className: 'doctor__header' },
+	            'Informa\xE7\xE3o adicional'
+	          ),
+	          React.createElement(
+	            'ul',
+	            { className: 'doctor__extra-block' },
 	            React.createElement(
-	              'h3',
-	              { className: 'doctor__header' },
-	              'Informa\xE7\xE3o adicional'
-	            ),
-	            React.createElement(
-	              'ul',
-	              { className: 'doctor__extra-block' },
+	              'li',
+	              { className: 'doctor__extra-block-item' },
 	              React.createElement(
-	                'li',
-	                { className: 'doctor__extra-block-item' },
-	                React.createElement(
-	                  'span',
-	                  { className: 'doctor__extra-block-item-label' },
-	                  'Servi\xE7os'
-	                ),
-	                React.createElement(
-	                  'ul',
-	                  { className: 'doctor__extra-block-list' },
-	                  React.createElement(
-	                    'li',
-	                    { className: 'doctor__extra-block-list-item' },
-	                    this.props.data.services
-	                  )
-	                )
+	                'span',
+	                { className: 'doctor__extra-block-item-label' },
+	                'Servi\xE7os'
 	              ),
 	              React.createElement(
-	                'li',
-	                { className: 'doctor__extra-block-item' },
+	                'ul',
+	                { className: 'doctor__extra-block-list' },
 	                React.createElement(
-	                  'span',
-	                  { className: 'doctor__extra-block-item-label' },
-	                  'Educa\xE7\xE3o'
-	                ),
+	                  'li',
+	                  { className: 'doctor__extra-block-list-item' },
+	                  this.props.data.services
+	                )
+	              )
+	            ),
+	            React.createElement(
+	              'li',
+	              { className: 'doctor__extra-block-item' },
+	              React.createElement(
+	                'span',
+	                { className: 'doctor__extra-block-item-label' },
+	                'Educa\xE7\xE3o'
+	              ),
+	              React.createElement(
+	                'ul',
+	                { className: 'doctor__extra-block-list' },
 	                React.createElement(
-	                  'ul',
-	                  { className: 'doctor__extra-block-list' },
-	                  React.createElement(
-	                    'li',
-	                    { className: 'doctor__extra-block-list-item' },
-	                    this.props.data.education
-	                  )
+	                  'li',
+	                  { className: 'doctor__extra-block-list-item' },
+	                  this.props.data.education
 	                )
 	              )
 	            )
-	          ),
-	          React.createElement(_Reviews2.default, { data: this.props.data.reviews }),
-	          React.createElement(_SimilarDoctors2.default, { data: this.props.data })
-	        ) : null
-	      )
+	          )
+	        ),
+	        React.createElement(_Reviews2.default, { data: this.props.data.reviews }),
+	        React.createElement(_SimilarDoctors2.default, { data: this.props.data })
+	      ) : null
 	    );
 	  }
 	});
@@ -51010,109 +50820,91 @@
 	var React = __webpack_require__(30);
 
 	var ReviewsList = React.createClass({
-	    displayName: "ReviewsList",
+	  displayName: "ReviewsList",
 
 
-	    render: function render() {
-	        var reviewNodes = this.props.data === null ? null : this.props.data.map(function (review) {
-	            return React.createElement(Review, { key: review.review_id, data: review });
-	        });
-	        return React.createElement(
-	            "section",
-	            { className: "doctor__section" },
-	            React.createElement(
-	                "h3",
-	                { className: "doctor__header" },
-	                "Avalia\xE7\xF5es"
-	            ),
-	            React.createElement(
-	                "ul",
-	                { className: "admin-list admin-list--reviews" },
-	                reviewNodes
-	            )
-	        )
+	  render: function render() {
+	    var reviewNodes = this.props.data === null ? null : this.props.data.map(function (review) {
+	      return React.createElement(Review, { key: review.review_id, data: review });
+	    });
+	    return React.createElement(
+	      "section",
+	      { className: "doctor__section" },
+	      React.createElement(
+	        "h3",
+	        { className: "doctor__header" },
+	        "Avalia\xE7\xF5es"
+	      ),
+	      React.createElement(
+	        "ul",
+	        { className: "admin-list admin-list--reviews" },
+	        reviewNodes
+	      )
+	    )
 
-	        /*<div className="avaliacoes brd-cyan-top"><h1>Avaliações</h1>{reviewNodes}</div>*/
-	        ;
-	    }
+	    /*<div className="avaliacoes brd-cyan-top"><h1>Avaliações</h1>{reviewNodes}</div>*/
+	    ;
+	  }
 	});
 
 	var Review = React.createClass({
-	    displayName: "Review",
+	  displayName: "Review",
 
-	    render: function render() {
-	        return React.createElement(
-	            "li",
-	            { className: "admin-list__line" },
-	            React.createElement(
-	                "div",
-	                { className: "admin-list__block" },
-	                React.createElement(
-	                    "div",
-	                    { className: "admin-list__item" },
-	                    this.props.data.authorName
-	                )
-	            ),
-	            React.createElement(
-	                "div",
-	                { className: "admin-list__block" },
-	                React.createElement(
-	                    "div",
-	                    { className: "rating__block" },
-	                    React.createElement(
-	                        "span",
-	                        { className: "rating__value" },
-	                        this.props.data.score
-	                    ),
-	                    React.createElement(
-	                        "span",
-	                        { className: "rating__overall" },
-	                        "5"
-	                    )
-	                )
-	            ),
-	            React.createElement(
-	                "div",
-	                { className: "admin-list__block" },
-	                React.createElement(
-	                    "div",
-	                    { className: "admin-list__item" },
-	                    "18/06/16"
-	                )
-	            ),
-	            React.createElement(
-	                "section",
-	                { className: "review" },
-	                React.createElement(
-	                    "div",
-	                    { className: "review__block" },
-	                    React.createElement(
-	                        "p",
-	                        { className: "review__describe" },
-	                        this.props.data.reviewText
-	                    )
-	                )
-	            )
+	  render: function render() {
+	    return React.createElement(
+	      "li",
+	      { className: "admin-list__line" },
+	      React.createElement(
+	        "div",
+	        { className: "admin-list__block" },
+	        React.createElement(
+	          "div",
+	          { className: "admin-list__item" },
+	          this.props.data.authorName
 	        )
-
-	        /*<div>
-	            <div>
-	                <div>{this.props.data.authorName}</div>
-	                <div>
-	                    <div>{this.props.data.score}</div>
-	                    <div className={"rating"+this.props.data.score*2}>
-	                        <div className="rating-static"></div>
-	                        Score
-	                    </div>
-	                </div>
-	             </div>
-	            <div>
-	                {this.props.data.reviewText}
-	            </div>
-	        </div>*/
-
-	        ;
-	    }
+	      ),
+	      React.createElement(
+	        "div",
+	        { className: "admin-list__block" },
+	        React.createElement(
+	          "div",
+	          { className: "rating__block" },
+	          React.createElement(
+	            "span",
+	            { className: "rating__value" },
+	            this.props.data.score
+	          ),
+	          React.createElement(
+	            "span",
+	            { className: "rating__overall" },
+	            "5"
+	          )
+	        )
+	      ),
+	      React.createElement(
+	        "div",
+	        { className: "admin-list__block" },
+	        React.createElement(
+	          "div",
+	          { className: "admin-list__item" },
+	          "18/06/16"
+	        )
+	      ),
+	      React.createElement(
+	        "section",
+	        { className: "review" },
+	        React.createElement(
+	          "div",
+	          { className: "review__block" },
+	          React.createElement(
+	            "p",
+	            { className: "review__describe" },
+	            this.props.data.reviewText
+	          )
+	        )
+	      )
+	    );
+	  }
 	});
 
 	module.exports = ReviewsList;
@@ -51167,13 +50959,7 @@
 	                { className: 'doctor doctor--user doctor--recommend' },
 	                doctorNodes
 	            )
-	        )
-
-	        /*<div className="similars brd-cyan-top">
-	            <div>Especialistas parecidos:</div>
-	            {doctorNodes}
-	        </div>*/
-	        ;
+	        );
 	    }
 	});
 
@@ -51321,93 +51107,70 @@
 	var Link = __webpack_require__(60).Link;
 
 	var DoctorClinicsList = React.createClass({
-	    displayName: 'DoctorClinicsList',
+	  displayName: 'DoctorClinicsList',
 
 
-	    render: function render() {
-	        /*console.log("DoctorClinicsList", this.props.doctor)*/
-	        var clinicNodes = this.props.data.map(function (clinic) {
-	            return React.createElement(DoctorClinic, { key: clinic.id.clinic_id, data: clinic });
-	        });
-	        return (
-	            /*<div className="list">  </div>*/
-	            React.createElement(
-	                'ul',
-	                { className: 'doctor__clinics-list' },
-	                clinicNodes
-	            )
-	        );
-	    }
+	  render: function render() {
+	    /*console.log("DoctorClinicsList", this.props.doctor)*/
+	    var clinicNodes = this.props.data.map(function (clinic) {
+	      return React.createElement(DoctorClinic, { key: clinic.id.clinic_id, data: clinic });
+	    });
+	    return (
+	      /*<div className="list">  </div>*/
+	      React.createElement(
+	        'ul',
+	        { className: 'doctor__clinics-list' },
+	        clinicNodes
+	      )
+	    );
+	  }
 	});
 
 	var DoctorClinic = React.createClass({
-	    displayName: 'DoctorClinic',
+	  displayName: 'DoctorClinic',
 
 
-	    render: function render() {
-	        return React.createElement(
-	            'li',
-	            { className: 'doctor__clinics-list-item' },
-	            React.createElement(
-	                'div',
-	                { className: 'doctor__contacts' },
-	                React.createElement(
-	                    'div',
-	                    { className: 'doctor__contacts-clinic' },
-	                    React.createElement(
-	                        Link,
-	                        { to: '/clinics/' + this.props.data.id.clinic_id },
-	                        this.props.data.commercial_name
-	                    )
-	                ),
-	                React.createElement(
-	                    'div',
-	                    { className: 'doctor__contacts-item' },
-	                    React.createElement(
-	                        'span',
-	                        { className: 'doctor__contacts-title' },
-	                        'Address'
-	                    ),
-	                    React.createElement(
-	                        'span',
-	                        { className: 'doctor__contacts-data' },
-	                        this.props.data.address
-	                    ),
-	                    React.createElement('input', { type: 'checkbox', id: this.props.data.id.clinic_id + '-' + this.props.data.id.doctor_id, className: 'show-input show-input--map' }),
-	                    React.createElement('label', { htmlFor: this.props.data.id.clinic_id + '-' + this.props.data.id.doctor_id, className: 'show-label show-label--map' }),
-	                    React.createElement(
-	                        'div',
-	                        { className: 'map' },
-	                        React.createElement('iframe', { width: '540', height: '450', style: { border: 0 }, allowFullScreen: true,
-	                            src: "https://www.google.com/maps/embed/v1/place?key=AIzaSyDZfQSO6WYiBPXi2ouQ6cmzu7JY8P95hQM&q=" + encodeURIComponent(this.props.data.address) })
-	                    )
-	                )
-	            )
+	  render: function render() {
+	    return React.createElement(
+	      'li',
+	      { className: 'doctor__clinics-list-item' },
+	      React.createElement(
+	        'div',
+	        { className: 'doctor__contacts' },
+	        React.createElement(
+	          'div',
+	          { className: 'doctor__contacts-clinic' },
+	          React.createElement(
+	            Link,
+	            { to: '/clinics/' + this.props.data.id.clinic_id },
+	            this.props.data.commercial_name
+	          )
+	        ),
+	        React.createElement(
+	          'div',
+	          { className: 'doctor__contacts-item' },
+	          React.createElement(
+	            'span',
+	            { className: 'doctor__contacts-title' },
+	            'Address'
+	          ),
+	          React.createElement(
+	            'span',
+	            { className: 'doctor__contacts-data' },
+	            this.props.data.address
+	          ),
+	          React.createElement('input', { type: 'checkbox', id: this.props.data.id.clinic_id + '-' + this.props.data.id.doctor_id, className: 'show-input show-input--map' }),
+	          React.createElement('label', { htmlFor: this.props.data.id.clinic_id + '-' + this.props.data.id.doctor_id, className: 'show-label show-label--map' }),
+	          React.createElement(
+	            'div',
+	            { className: 'map' },
+	            React.createElement('iframe', { width: '540', height: '450', allowFullScreen: true,
+	              src: "https://www.google.com/maps/embed/v1/place?key=AIzaSyDZfQSO6WYiBPXi2ouQ6cmzu7JY8P95hQM&q=" + encodeURIComponent(this.props.data.address) })
+	          )
 	        )
-
-	        /*<div className="row">
-	            <Link
-	                to={`/clinics/${this.props.data.id.clinic_id}`}>{this.props.data.commercial_name}</Link>
-	             <div>{this.props.data.address}</div>
-	            <div className="price">Price: {this.props.data.price.toFixed(2)} &euro;</div>
-	            <div>
-	                <input type="checkbox"
-	                       id={this.props.data.id.clinic_id+'-'+this.props.data.id.doctor_id}></input><label
-	                htmlFor={this.props.data.id.clinic_id+'-'+this.props.data.id.doctor_id}>(click to show
-	                map)</label>
-	                 <div className="map brd">
-	                    <iframe
-	                        width="520"
-	                        height="250"
-	                        frameBorder="0" style={{border:0}}
-	                        src={"https://www.google.com/maps/embed/v1/place?key=AIzaSyDZfQSO6WYiBPXi2ouQ6cmzu7JY8P95hQM&q="+encodeURIComponent(this.props.data.address)}
-	                        allowFullScreen>
-	                    </iframe>
-	                </div>
-	            </div>
-	        </div>*/
-	        ;
-	    }
+	      )
+	    );
+	  }
 	});
 
 	module.exports = DoctorClinicsList;
@@ -51434,7 +51197,7 @@
 
 	    render: function render() {
 	        var promoNodes = this.props.data.map(function (promo) {
-	            return React.createElement(Promo, { key: promo.promo_id, data: promo });
+	            return React.createElement(Promo, { key: promo.id, data: promo });
 	        });
 	        return React.createElement(
 	            'ul',
@@ -51450,96 +51213,67 @@
 
 	    render: function render() {
 	        var validity = moment(this.props.data.validTo, "YYYY-MM-DD");
-	        return (
-	            /*<div className="promo">
-	                <div className="title">
-	                    <Link to={`/clinics/${this.props.data.clinic_id}`}><h1>{this.props.data.name}</h1></Link>
-	                     <SpecialityList data={this.props.data.specialities}/>
-	                </div>
-	                <div className="info">
-	                    <div className="short">
-	                        <h2>valido até</h2>
-	                         <h1>{validity.day()}</h1>
-	                         <h2>{validity.format("MMMM YYYY")}</h2>
-	                    </div>
-	                    <div className="banner">
-	                        <Link to={`/clinics/${this.props.data.clinic_id}`}><img
-	                            src={'/resources/pics/banners/' + this.props.data.image + '.png'} width="500"/></Link>
-	                    </div>
-	                </div>
-	                <div className="description">
-	                    {this.props.data.text}
-	                </div>
-	            </div>*/
-
+	        return React.createElement(
+	            'li',
+	            { className: 'promotion__item' },
 	            React.createElement(
-	                'li',
-	                { className: 'promotion__item' },
+	                'div',
+	                { className: 'promotion__header' },
 	                React.createElement(
-	                    'div',
-	                    { className: 'promotion__header' },
+	                    'h2',
+	                    { className: 'promotion__title' },
 	                    React.createElement(
-	                        'h2',
-	                        { className: 'promotion__title' },
-	                        React.createElement(
-	                            Link,
-	                            { to: '/clinics/' + this.props.data.clinic_id },
-	                            this.props.data.name
-	                        )
-	                    ),
-	                    React.createElement(
-	                        'div',
-	                        { className: 'promotion__specs' },
-	                        React.createElement(
-	                            'span',
-	                            null,
-	                            'Urologia'
-	                        ),
-	                        ',',
-	                        React.createElement(
-	                            'span',
-	                            null,
-	                            'Andrologia'
-	                        )
+	                        Link,
+	                        { to: '/clinics/' + this.props.data.clinic_id },
+	                        this.props.data.name
 	                    )
 	                ),
 	                React.createElement(
 	                    'div',
-	                    { className: 'promotion__block' },
+	                    { className: 'promotion__specs' },
 	                    React.createElement(
-	                        'div',
-	                        { className: 'promotion__valid' },
-	                        React.createElement(
-	                            'span',
-	                            { className: 'promotion__valid-text' },
-	                            'valido at\xE9'
-	                        ),
-	                        React.createElement(
-	                            'span',
-	                            { className: 'promotion__valid-text promotion__valid-text--date' },
-	                            validity.day()
-	                        ),
-	                        React.createElement(
-	                            'span',
-	                            { className: 'promotion__valid-text' },
-	                            validity.format("MMMM YYYY")
-	                        )
-	                    ),
-	                    React.createElement(
-	                        'div',
-	                        { className: 'promotion__banner' },
-	                        React.createElement(
-	                            Link,
-	                            { to: '/clinics/' + this.props.data.clinic_id },
-	                            React.createElement('img', { src: '/resources/pics/banners/' + this.props.data.image + '.png', width: '520', height: '150', alt: 'Write your alternative text here' })
-	                        )
+	                        'span',
+	                        null,
+	                        this.props.data.specialitiesInString
 	                    )
-	                ),
-	                React.createElement(
-	                    'p',
-	                    { className: 'promotion__describe' },
-	                    this.props.data.text
 	                )
+	            ),
+	            React.createElement(
+	                'div',
+	                { className: 'promotion__block' },
+	                React.createElement(
+	                    'div',
+	                    { className: 'promotion__valid' },
+	                    React.createElement(
+	                        'span',
+	                        { className: 'promotion__valid-text' },
+	                        'valido at\xE9'
+	                    ),
+	                    React.createElement(
+	                        'span',
+	                        { className: 'promotion__valid-text promotion__valid-text--date' },
+	                        validity.date()
+	                    ),
+	                    React.createElement(
+	                        'span',
+	                        { className: 'promotion__valid-text' },
+	                        validity.format("MMMM YYYY")
+	                    )
+	                ),
+	                React.createElement(
+	                    'div',
+	                    { className: 'promotion__banner' },
+	                    React.createElement(
+	                        Link,
+	                        { to: '/clinics/' + this.props.data.clinic_id },
+	                        React.createElement('img', { src: '/resources/pics/banners/' + this.props.data.image + '.png', width: '520', height: '150', alt: 'Write your alternative text here' })
+	                    )
+	                )
+	            ),
+	            React.createElement(
+	                'p',
+	                { className: 'promotion__describe' },
+	                this.props.data.text
 	            )
 	        );
 	    }
@@ -51698,7 +51432,7 @@
 	            React.createElement(
 	              'div',
 	              { className: 'map' },
-	              React.createElement('iframe', { src: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2985.682368318698!2d-8.426259134568996!3d41.55447412924915!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x149baa3c84b215c9!2sCardiobraga!5e0!3m2!1sru!2sru!4v1480618663622', width: '540', height: '450', style: { border: '0' }, allowFullScreen: true })
+	              React.createElement('iframe', { src: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2985.682368318698!2d-8.426259134568996!3d41.55447412924915!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x149baa3c84b215c9!2sCardiobraga!5e0!3m2!1sru!2sru!4v1480618663622', width: '540', height: '450', allowFullScreen: true })
 	            )
 	          ),
 	          React.createElement(
@@ -51726,17 +51460,7 @@
 	          )
 	        )
 	      )
-	    )
-
-	    /*<div>
-	        <div><Link to={`/clinics/${this.props.data.clinic_id}`}><img
-	            className="photo_circular photo_small"
-	            src={'/resources/pics/' + this.props.data.image + '.png'}/></Link></div>
-	        <div><Link
-	            to={`/clinics/${this.props.data.clinic_id}`}
-	            className="name">{this.props.data.commercial_name}</Link></div>
-	    </div>*/
-	    ;
+	    );
 	  }
 	});
 
@@ -51771,8 +51495,7 @@
 	                network: this.props.network,
 	                kids: this.props.kids,
 	                home: this.props.home }));
-	        }
-	        ;
+	        };
 
 	        return React.createElement(
 	            'section',
@@ -51791,15 +51514,7 @@
 	                    specNodes
 	                )
 	            )
-	        )
-
-	        /*<div className='specs'>
-	          <h2>Todas as especialidades</h2>
-	          <ul>
-	            {specNodes}
-	          </ul>
-	        </div>*/
-	        ;
+	        );
 	    }
 	});
 
@@ -51853,7 +51568,7 @@
 	                className: 'side-filters__item' },
 	            React.createElement(
 	                Link,
-	                { to: this.props.searchType === 'promos' ? '/promos' : '/search/' + this.props.searchType,
+	                { to: '/search/' + this.props.searchType,
 	                    query: query,
 	                    className: 'side-filters__link' },
 	                this.props.data.label
@@ -51944,7 +51659,7 @@
 	        { className: 'main' },
 	        React.createElement(
 	          Link,
-	          { to: '/promos', className: 'promo-btn' },
+	          { to: '/search/promos', className: 'promo-btn' },
 	          'Promo\xE7\xF5es'
 	        ),
 	        React.createElement(_SearchField2.default, _extends({ history: this.context.history,
@@ -52039,84 +51754,60 @@
 
 
 	var ClinicsContainer = React.createClass({
-	    displayName: 'ClinicsContainer',
+	  displayName: 'ClinicsContainer',
 
 
-	    render: function render() {
-	        var index = false;
-	        var ind = 'isSearchPage';
+	  render: function render() {
+	    var index = false;
+	    var ind = 'isSearchPage';
 
-	        return React.createElement(
-	            'div',
-	            { className: 'container container--user' },
-	            React.createElement(_Header2.default, null),
+	    return React.createElement(
+	      'div',
+	      { className: 'container container--user' },
+	      React.createElement(_Header2.default, null),
+	      React.createElement(
+	        'section',
+	        { className: 'main' },
+	        React.createElement(
+	          Link,
+	          { to: '/search/promos', className: 'promo-btn' },
+	          'Promo\xE7\xF5es'
+	        ),
+	        React.createElement(_SearchField2.default, _extends({ history: this.context.history,
+	          index: index,
+	          handleTab: this.handleTab
+	        }, this.props)),
+	        React.createElement(
+	          'section',
+	          { className: 'main__content' },
+	          React.createElement(
+	            'section',
+	            { className: 'main__content-block' },
+	            React.createElement(_Breadcrumbs2.default, _extends({ ind: ind }, this.props)),
 	            React.createElement(
-	                'section',
-	                { className: 'main' },
-	                React.createElement(
-	                    Link,
-	                    { to: '/promos', className: 'promo-btn' },
-	                    'Promo\xE7\xF5es'
-	                ),
-	                React.createElement(_SearchField2.default, _extends({ history: this.context.history,
-	                    index: index,
-	                    handleTab: this.handleTab
-	                }, this.props)),
-	                React.createElement(
-	                    'section',
-	                    { className: 'main__content' },
-	                    React.createElement(
-	                        'section',
-	                        { className: 'main__content-block' },
-	                        React.createElement(_Breadcrumbs2.default, _extends({ ind: ind }, this.props)),
-	                        React.createElement(
-	                            'h1',
-	                            { className: 'main__content-header' },
-	                            React.createElement(
-	                                'span',
-	                                null,
-	                                'Cl\xEDnicas'
-	                            )
-	                        ),
-	                        React.createElement(_ClinicsFilters2.default, this.props),
-	                        React.createElement(_clinicslist2.default, { data: this.props.clinics.resultList }),
-	                        React.createElement(_PageList2.default, _extends({ entities: this.props.clinics
-	                        }, this.props))
-	                    ),
-	                    React.createElement(_SideBar2.default, this.props)
-	                )
+	              'h1',
+	              { className: 'main__content-header' },
+	              React.createElement(
+	                'span',
+	                null,
+	                'Cl\xEDnicas'
+	              )
 	            ),
-	            React.createElement(_Footer2.default, null)
+	            React.createElement(_ClinicsFilters2.default, this.props),
+	            React.createElement(_clinicslist2.default, { data: this.props.clinics.resultList }),
+	            React.createElement(_PageList2.default, _extends({ entities: this.props.clinics
+	            }, this.props))
+	          ),
+	          React.createElement(_SideBar2.default, this.props)
 	        )
-
-	        /*<div id="div_clinicas">
-	            <Header />
-	             <SearchField history={this.context.history} index={index} handleTab={this.handleTab}
-	                {...this.props}/>
-	             <div id="main">
-	                <div className="info">
-	                    <Breadcrumbs {...this.props}/>
-	                     <div className="note">
-	                        <h1>{this.props.specialityId == 'all' ? null : this.props.specialityId == undefined ? null : this.props.specName}</h1>
-	                        {this.props.specialityId == 'all' ? null : this.props.specialityId == undefined ? null : this.props.doctors.specialityDescription}
-	                    </div>
-	                     <ClinicsFilters {...this.props}/>
-	                     <ClinicsList data={this.props.clinics.resultList}/>
-	                     <div className="main-footer">
-	                        <PageList entities={this.props.clinics}
-	                            {...this.props}/>
-	                    </div>
-	                </div>
-	                <SideBar {...this.props}/>
-	            </div>
-	            <Footer />
-	        </div>*/
-	        ;
-	    }
+	      ),
+	      React.createElement(_Footer2.default, null)
+	    );
+	  }
 	});
 
 	ClinicsContainer.contextTypes = {
-	    history: React.PropTypes.object.isRequired
+	  history: React.PropTypes.object.isRequired
 	};
 
 	var Clinics = connect(_mapstatetoprops.mapStateToProps)(ClinicsContainer);
@@ -52148,20 +51839,14 @@
 	        'li',
 	        { key: clinic.clinic_id },
 	        React.createElement(_Clinic2.default, { data: clinic })
-	      )
-
-	      /*<Clinic key={clinic.clinic_id} data={clinic}>
-	      </Clinic>*/
-	      ;
+	      );
 	    });
 
 	    return React.createElement(
 	      'ul',
 	      { className: 'doctor doctor--user' },
 	      clinicNodes
-	    )
-	    /*<div> {clinicNodes} </div>*/
-	    ;
+	    );
 	  }
 	});
 
@@ -52278,24 +51963,7 @@
 	                )
 	            ),
 	            React.createElement(_ClinicsTypeFilter2.default, this.props)
-	        )
-
-	        /*<div className="head">
-	            <div className="medicos"><h1>{this.props.clinics.totalFound}</h1> <h2>clinicas</h2></div>
-	            <div className="order">
-	                Ordenar por:
-	                <Link
-	                    to={`/search/clinics`}
-	                    query={queryRating}
-	                    onClick={this.handleRating}>Rating</Link>
-	                <Link
-	                    to={`/search/clinics`}
-	                    query={queryReviews}
-	                    onClick={this.handleReviews}>Avaliações</Link>
-	            </div>
-	            <ClinicsTypeFilter {...this.props}/>
-	        </div>*/
-	        ;
+	        );
 	    }
 	});
 
@@ -52375,22 +52043,7 @@
 	                    'Cl\xEDnicas de rede'
 	                )
 	            )
-	        )
-
-	        /*<div className="checks">
-	            <input type="radio" name="myRadioInput" value="all" id="networkall" onChange={this.handleChange}/><label
-	            htmlFor="networkall"
-	            >all</label>
-	            <input type="radio" name="myRadioInput" id="networkfalse" value="false"
-	                   onChange={this.handleChange}/><label htmlFor="networkfalse"
-	            >Clínicas
-	            publicas</label>
-	            <input type="radio" name="myRadioInput" id="networktrue" value="true"
-	                   onChange={this.handleChange}/><label htmlFor="networktrue"
-	            >Clínicas
-	            de rede</label>
-	        </div>*/
-	        ;
+	        );
 	    }
 	});
 
@@ -52687,53 +52340,10 @@
 	            return React.createElement(Page, { key: page.pageValue + page.pageText, data: page });
 	        });
 
-	        return (
-	            /*<div className='pagination'>
-	              {pageNodes}
-	            </div>*/
-
-	            React.createElement(
-	                'ul',
-	                { className: 'page-nav' },
-	                pageNodes
-	            )
-
-	            /*<ul className='page-nav'>
-	            <li className='page-nav__switch-page page-nav__switch-page--prev'>
-	            <a>Página anterior</a>
-	            </li>
-	            <li className='page-nav__item'>
-	            <a>1</a>
-	            </li>
-	            <li className='page-nav__item page-nav__item--skip'>
-	            <span>...</span>
-	            </li>
-	            <li className='page-nav__item'>
-	            <a>6</a>
-	            </li>
-	            <li className='page-nav__item page-nav__item--active'>
-	            <a>7</a>
-	            </li>
-	            <li className='page-nav__item'>
-	            <a>8</a>
-	            </li>
-	            <li className='page-nav__item'>
-	            <a>9</a>
-	            </li>
-	            <li className='page-nav__item'>
-	            <a>10</a>
-	            </li>
-	            <li className='page-nav__item page-nav__item--skip'>
-	            <span>...</span>
-	            </li>
-	            <li className='page-nav__item'>
-	            <a>12</a>
-	            </li>
-	            <li className='page-nav__switch-page page-nav__switch-page--next'>
-	            <a>Página seguinte</a>
-	            </li>
-	            </ul>*/
-
+	        return React.createElement(
+	            'ul',
+	            { className: 'page-nav' },
+	            pageNodes
 	        );
 	    }
 	});
@@ -52815,92 +52425,64 @@
 
 
 	var DoctorsContainer = React.createClass({
-	    displayName: 'DoctorsContainer',
+	  displayName: 'DoctorsContainer',
 
 
-	    render: function render() {
-	        var index = false;
-	        var ind = 'isSearchPage';
+	  render: function render() {
+	    var index = false;
+	    var ind = 'isSearchPage';
 
-	        return (
-	            /*<div id="div_especialistas">
-	                <Header />
-	                <SearchField history={this.context.history} index={index} handleTab={this.handleTab}
-	                    {...this.props}/>
-	                 <div id="main">
-	                    <div className="info">
-	                        <Breadcrumbs {...this.props}/>
-	                         <div className="note">
-	                            <h1>{this.props.specialityId == 'all' ? null : this.props.specialityId == undefined ? null : this.props.specName}</h1>
-	                            {this.props.specialityId == 'all' ? null : this.props.specialityId == undefined ? null : this.props.doctors.specialityDescription}
-	                        </div>
-	                        <DoctorsFilters {...this.props}/>
-	                        <DoctorsList data={this.props.doctors.resultList}/>
-	                         <div className="main-footer">
-	                            <PageList entities={this.props.doctors}
-	                                {...this.props}/>
-	                              <div className="bottom-text">Deixe-nos os seus comentários. Eles permitem-nos tornar o nosso
-	                                serviço melhor e mais conveniente para si
-	                            </div>
-	                        </div>
-	                    </div>
-	                    <SideBar {...this.props}/>
-	                </div>
-	                <Footer />
-	            </div>*/
-
+	    return React.createElement(
+	      'div',
+	      { className: 'container container--user' },
+	      React.createElement(_Header2.default, null),
+	      React.createElement(
+	        'section',
+	        { className: 'main' },
+	        React.createElement(
+	          Link,
+	          { to: '/search/promos', className: 'promo-btn' },
+	          'Promo\xE7\xF5es'
+	        ),
+	        React.createElement(
+	          'section',
+	          { className: 'main__header' },
+	          React.createElement(_SearchField2.default, _extends({ history: this.context.history,
+	            index: index,
+	            handleTab: this.handleTab
+	          }, this.props))
+	        ),
+	        React.createElement(
+	          'section',
+	          { className: 'main__content' },
+	          React.createElement(
+	            'section',
+	            { className: 'main__content-block' },
+	            React.createElement(_Breadcrumbs2.default, _extends({ ind: ind }, this.props)),
 	            React.createElement(
-	                'div',
-	                { className: 'container container--user' },
-	                React.createElement(_Header2.default, null),
-	                React.createElement(
-	                    'section',
-	                    { className: 'main' },
-	                    React.createElement(
-	                        Link,
-	                        { to: '/promos', className: 'promo-btn' },
-	                        'Promo\xE7\xF5es'
-	                    ),
-	                    React.createElement(
-	                        'section',
-	                        { className: 'main__header' },
-	                        React.createElement(_SearchField2.default, _extends({ history: this.context.history,
-	                            index: index,
-	                            handleTab: this.handleTab
-	                        }, this.props))
-	                    ),
-	                    React.createElement(
-	                        'section',
-	                        { className: 'main__content' },
-	                        React.createElement(
-	                            'section',
-	                            { className: 'main__content-block' },
-	                            React.createElement(_Breadcrumbs2.default, _extends({ ind: ind }, this.props)),
-	                            React.createElement(
-	                                'h1',
-	                                { className: 'main__content-header' },
-	                                React.createElement(
-	                                    'span',
-	                                    null,
-	                                    'M\xE9dicos'
-	                                )
-	                            ),
-	                            React.createElement(_DoctorsFilters2.default, this.props),
-	                            React.createElement(_doctorslist2.default, { data: this.props.doctors.resultList }),
-	                            React.createElement(_PageList2.default, _extends({ entities: this.props.doctors
-	                            }, this.props))
-	                        ),
-	                        React.createElement(_SideBar2.default, this.props)
-	                    )
-	                ),
-	                React.createElement(_Footer2.default, null)
-	            )
-	        );
-	    }
+	              'h1',
+	              { className: 'main__content-header' },
+	              React.createElement(
+	                'span',
+	                null,
+	                'M\xE9dicos'
+	              )
+	            ),
+	            React.createElement(_DoctorsFilters2.default, this.props),
+	            React.createElement(_doctorslist2.default, { data: this.props.doctors.resultList }),
+	            React.createElement(_PageList2.default, _extends({ entities: this.props.doctors
+	            }, this.props))
+	          ),
+	          React.createElement(_SideBar2.default, this.props)
+	        )
+	      ),
+	      React.createElement(_Footer2.default, null)
+	    );
+	  }
 	});
 
 	DoctorsContainer.contextTypes = {
-	    history: React.PropTypes.object.isRequired
+	  history: React.PropTypes.object.isRequired
 	};
 
 	var Doctors = connect(_mapstatetoprops.mapStateToProps)(DoctorsContainer);
@@ -53052,25 +52634,7 @@
 	                )
 	            ),
 	            React.createElement(_DoctorsTypeFilter2.default, this.props)
-	        )
-
-	        /*<div className="head">
-	            <div className="medicos"><h1>{this.props.doctors.totalFound}</h1> <h2>médicos</h2></div>
-	            <div className="order">
-	                Ordenar por:
-	                <Link to={`/search/${this.props.searchType}`}
-	                      query={queryReviews}
-	                      onClick={this.handleReviews}>Avaliações</Link>
-	                <Link to={`/search/${this.props.searchType}`}
-	                      query={queryRating}
-	                      onClick={this.handleRating}>Rating</Link>
-	                <Link to={`/search/${this.props.searchType}`}
-	                      query={queryPrice}
-	                      onClick={this.handlePrice}>Preço</Link>
-	            </div>
-	            <DoctorsTypeFilter {...this.props}/>
-	        </div>*/
-	        ;
+	        );
 	    }
 	});
 
@@ -53170,17 +52734,7 @@
 	                    'Para crian\xE7as'
 	                )
 	            )
-	        )
-
-	        /*<div className="checks">
-	            <input type="checkbox" id="home" type="checkbox" defaultChecked={this.props.home=='all'?false:true}
-	                   onChange={this.handleChange.bind(this, 'home')}/>
-	            <label htmlFor="home">Atendimento ao
-	            domicílio</label>
-	            <input type="checkbox" id="kids" type="checkbox" defaultChecked={this.props.kids=='all'?false:true}
-	                   onChange={this.handleChange.bind(this, 'kids')}/><label htmlFor="kids">Para crianças</label>
-	        </div>*/
-	        ;
+	        );
 	    }
 	});
 
@@ -53338,30 +52892,6 @@
 	                  { className: 'filters__value' },
 	                  'promo\xE7\xF5es'
 	                )
-	              ),
-	              React.createElement(
-	                'div',
-	                { className: 'filters__sort' },
-	                React.createElement(
-	                  'span',
-	                  { className: 'filters__label' },
-	                  'Ordenar por:'
-	                ),
-	                React.createElement(
-	                  'a',
-	                  { href: '#', className: 'filters__sort-item filters__sort-item--active' },
-	                  'Especialidade'
-	                ),
-	                React.createElement(
-	                  'a',
-	                  { href: '#', className: 'filters__sort-item' },
-	                  'Data'
-	                )
-	              ),
-	              React.createElement(
-	                'div',
-	                { className: 'filters__search' },
-	                React.createElement(Select, null)
 	              )
 	            ),
 	            React.createElement(_Promos2.default, { data: this.props.promos.resultList }),
@@ -54257,24 +53787,7 @@
 	                    React.createElement('i', { className: 'fa fa-close', 'aria-hidden': 'true' })
 	                )
 	            )
-	        )
-
-	        /*<div id="div_success" className="brd">
-	            <div className="header">
-	                <div className="comment"></div>
-	                <div className="title">Registration successful</div>
-	                <div className="logo-container"><a href="/" className="logo"></a></div>
-	            </div>
-	             <div>
-	                <div className="messages">
-	                    <label>Please check your email for account activation. You will be redirected to login page shortly.</label>
-	                </div>
-	                <div className="messages">
-	                    <label></label>
-	                </div>
-	            </div>
-	        </div>*/
-	        ;
+	        );
 	    }
 	});
 
@@ -54327,24 +53840,7 @@
 	                    'Please check your email for appointment confirmation. You will be redirected to main page shortly.'
 	                )
 	            )
-	        )
-
-	        /*<div id="div_success" className="brd">
-	            <div className="header">
-	                <div className="comment"></div>
-	                <div className="title">Scheduling successful</div>
-	                <div className="logo-container"><a href="/" className="logo"></a></div>
-	            </div>
-	             <div>
-	                <div className="messages">
-	                    <label>Please check your email for appointment confirmation. You will be redirected to main page shortly.</label>
-	                </div>
-	                <div className="messages">
-	                    <label></label>
-	                </div>
-	            </div>
-	        </div>*/
-	        ;
+	        );
 	    }
 	});
 

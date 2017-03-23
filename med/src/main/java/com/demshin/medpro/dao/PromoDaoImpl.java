@@ -45,7 +45,7 @@ public class PromoDaoImpl implements PromoDao {
 	        int pageNumber) {
 
 		final StringBuilder queryString = new StringBuilder(
-		        "select distinct p from Promo p join p.specialities ps join p.clinic pc join pc.regions pcr left outer join fetch p.specialities");
+		        "select distinct p from Promo p join p.specialities ps join p.clinic pc join pc.regions pcr");
 		if (region_id != null && speciality_id != null) {
 			queryString
 			        .append(" where pcr.region_id=:region_id and ps.speciality_id=:speciality_id");
@@ -110,7 +110,7 @@ public class PromoDaoImpl implements PromoDao {
 	@Override
 	public long countBySpecialityAndRegion(Long speciality_id, Long region_id) {
 		final StringBuilder queryString = new StringBuilder(
-		        "select count(*) from (select distinct promo.promo_id from promo join promo_speciality on promo.promo_id=promo_speciality.promo_id join clinic on promo.clinic_id=clinic.clinic_id join clinic_region on clinic.clinic_id=clinic_region.clinic_id");
+		        "select count(*) from (select distinct promo.id from promo join promo_speciality on promo.id=promo_speciality.promo_id join clinic on promo.clinic_id=clinic.clinic_id join clinic_region on clinic.clinic_id=clinic_region.clinic_id");
 		if (region_id != null && speciality_id != null) {
 			queryString.append("  where speciality_id=:speciality_id and region_id=:region_id");
 		} else if (region_id != null && speciality_id == null) {
