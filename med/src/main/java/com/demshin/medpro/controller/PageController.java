@@ -44,6 +44,7 @@ import com.demshin.medpro.service.DistrictService;
 import com.demshin.medpro.service.DoctorProfileService;
 import com.demshin.medpro.service.DoctorService;
 import com.demshin.medpro.service.DoctorSimilarService;
+import com.demshin.medpro.service.EnvironmentVariablesAndProperties;
 import com.demshin.medpro.service.SpecialityService;
 import com.demshin.medpro.util.Constants;
 import com.demshin.medpro.util.Paginator;
@@ -81,6 +82,9 @@ public class PageController {
 
 	@Autowired
 	AppointmentService appointmentService;
+
+	@Autowired
+	EnvironmentVariablesAndProperties environmentVariablesAndProperties;
 
 	@ModelAttribute("specialities")
 	public List<Speciality> prepareSpecialitiesList() {
@@ -174,6 +178,11 @@ public class PageController {
 		} catch (JsonProcessingException e) {
 			e.printStackTrace();
 		}
+		model.addAttribute("deployment", environmentVariablesAndProperties.getDeployment());
+		model.addAttribute("cssFolder", environmentVariablesAndProperties.getCssFolder());
+		model.addAttribute("jsFolder", environmentVariablesAndProperties.getJsFolder());
+		model.addAttribute("picFolder", environmentVariablesAndProperties.getPicFolder());
+
 		model.addAttribute("stringInitState", stringInitState);
 		return "index";
 	}

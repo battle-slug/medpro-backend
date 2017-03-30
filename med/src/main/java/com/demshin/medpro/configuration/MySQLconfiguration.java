@@ -44,12 +44,17 @@ public class MySQLconfiguration {
 	public DataSource dataSource() throws ClassNotFoundException {
 	    HikariConfig hikariConfig = new HikariConfig();
 
-		hikariConfig.setDriverClassName("com.mysql.jdbc.Driver");
-		hikariConfig.setJdbcUrl(
-		        "jdbc:mysql://medpdb.cx0vvbycmqco.us-west-2.rds.amazonaws.com:3306/mpsdlktdp34");
+		String jdbcString = System.getProperty("JDBC_CONNECTION_STRING");
+		String jdbcUser = System.getProperty("JDBC_USER");
+		String jdbcPassword = System.getProperty("JDBC_PASSWORD");
 
-		hikariConfig.setUsername("daf1daf45h");
-		hikariConfig.setPassword("7q7=nfy!#qyecf");
+		hikariConfig.setDriverClassName("com.mysql.jdbc.Driver");
+		hikariConfig.setJdbcUrl(jdbcString);
+
+
+
+		hikariConfig.setUsername(jdbcUser);
+		hikariConfig.setPassword(jdbcPassword);
 
 	    hikariConfig.setMaximumPoolSize(5);
 	    hikariConfig.setMaxLifetime(30000);

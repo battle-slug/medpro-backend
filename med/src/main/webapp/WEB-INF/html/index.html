@@ -1,12 +1,17 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml"
-	xmlns:th="http://www.thymeleaf.org" lang="en"
-	xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity4">
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity4"
+	lang="pt">
 <head>
 
 <meta charset="UTF-8" />
 <meta name="_csrf" th:content="${_csrf.token}" />
 <meta name="_csrf_header" th:content="${_csrf.headerName}" />
+
+<link rel="stylesheet" type="text/css"
+	th:href="(${deployment}=='LOCAL')?@{/resources/css/spinner.min.css}:(${cssFolder}+'/spinner.min.css')" />
+
 <link rel="icon" type="image/ico"
 	th:href="@{/resources/images/favicon.ico}" />
 
@@ -18,6 +23,8 @@
 	th:href="@{/resources/css/fonts/Korolev_Condensed/stylesheet.css}" />
 <link rel="stylesheet" type="text/css"
 	th:href="@{/resources/css/fonts/Korolev_Compressed/stylesheet.css}" />
+<link rel="stylesheet" type="text/css"
+	th:href="(${deployment}=='LOCAL')?@{/resources/css/user_index.min.css}:(${cssFolder}+'/user_index.min.css')" />
 
 <script th:src="@{/resources/js/jquery-1.11.3.min.js}"></script>
 <script src="https://www.google.com/recaptcha/api.js" async="true"
@@ -27,107 +34,134 @@
 </head>
 <body>
 
-	<div id="react_target">
-		<div id="div_index">
-
-			<div id="counters">
-				<div>
-					<h1 th:text="${counters.quantityOfAppointments}">5342</h1>
-					<h2 th:text="#{quantityappointments}">marcaçoes por dia</h2>
-				</div>
-				<div>
-					<h1 th:text="${counters.quantityOfClinics}">4600</h1>
-					<h2 th:text="#{quantityclinics}">clinicas em base</h2>
-				</div>
-				<div>
-					<h1 th:text="${counters.quantityOfDoctors}">12863</h1>
-					<h2 th:text="#{quantitydoctors}">especialistas em base</h2>
-				</div>
-				<div>
-					<h1 th:text="${counters.quantityOfReviews}">50690</h1>
-					<h2 th:text="#{quantityreviews}">avaliaçoes</h2>
-				</div>
-			</div>
-
-			<div id="baloon">
-				<div id="search">
-					<div id="search-container">
-						<a href="#" class="promocoes">Promoções</a>
-						<form method="get" action='/search/doctors'>
-							<div id="search-bar">
-
-								<div class="selectbox specs">
-									<label for="especialidade" th:text="#{speciality.label}">Especialidade:
-									</label> <select name="speciality" id="especialidade">
-										<option th:each="speciality: ${specialities}"
-											th:value="${speciality.speciality_id}"
-											th:text="${speciality.specName}"
-											th:unless="${#lists.isEmpty(specialities)}">DefSpec0</option>
-										<option th:remove="all">DefSpec1</option>
-										<option th:remove="all">DefSpec2</option>
-										<option th:remove="all">DefSpec3</option>
-										<option th:remove="all">DefSpec4</option>
-									</select>
-								</div>
-
-								<div class="selectbox location">
-									<label for="location" th:text="#{region.label}">Localização:
-									</label> <select name="region" id="location">
-										<optgroup th:each="district: ${districts}" label="testDist"
-											th:label="${district.distName}">
-											<option th:each="region: ${district.regions}"
-												th:value="${region.region_id}" th:text="${region.regName}">TestReg</option>
-										</optgroup>
-										<optgroup th:remove="all" label="BAdfa;f"></optgroup>
-										<optgroup th:remove="all" label="bEja"></optgroup>
-										<optgroup th:remove="all" label="Braga">
-											<option>Amares</option>
-											<option>Barcelos</option>
-											<option>Braga</option>
-											<option>Cabeceiras de Basto</option>
-											<option>Celorico de Basto</option>
-										</optgroup>
-									</select>
-								</div>
-								<button class="pesquisar" th:text="#{search.button}">Pesquisar</button>
-							</div>
-						</form>
-					</div>
-				</div>
-			</div>
-
-
-			<div id="footer-container">
-				<a href="/" class="logo"></a>
-
-				<div class="links">
-					<a href="#">Sobre nos</a> | <a href="#">FAQ</a> | <a href="#">Termos
-						e condições</a> | <a href="#">Programma dos parceiros</a> | <a
-						href="#">Contatos</a>
-				</div>
-
-				<div class="socials">
-					<a href="#"><img th:src="@{/resources/images/facebook31.svg}" /></a>
-					<a href="#"><img th:src="@{/resources/images/twitter21.svg}" /></a>
-					<a href="#"><img th:src="@{/resources/images/linkedin24.svg}" /></a>
-					<a href="#"><img th:src="@{/resources/images/google120.svg}" /></a>
-				</div>
-
-				<div class="copyright">All rights reserved. Copyright © 2016 -
-					MedPRO LDA.</div>
-			</div>
-		</div>
-	</div>
-	<div class="shadow-layer invisible" id="spinner">
+	<div class="shadow-layer" id="spinner">
 		<i class="fa fa-spinner fa-pulse fa-3x fa-fw"></i>
 	</div>
+
+	<div class="container container--user" id="react_target">
+
+		<header class="page-header">
+			<a href="/" class="logo"></a>
+		</header>
+
+		<section class="main">
+			<a href="/search/promos" class="promo-btn">Promoções</a>
+			<h1 class="index-header">
+				<div class="index-header__item">Encontre o seu médico ou
+					clínica preferida</div>
+				<div class="index-header__item">Marque a sua consulta on-line!
+				</div>
+			</h1>
+			<div class="select">
+				<ul class="select__tabs">
+					<li class="select__tabs-item"><a class="select__tabs-link"
+						href="/search/clinics"> <span class="select__tabs-link-text">Clínicas</span>
+					</a></li>
+					<li class="select__tabs-item"><a class="select__tabs-link"
+						href="/search/doctors"> <span class="select__tabs-link-text">Medicos</span>
+					</a></li>
+				</ul>
+				<div class="select__search select__search--index">
+					<form class="select__form">
+						<!-- Select-1 -->
+						<div class="Select Select--single is-searchable">
+							<label for="especialidade" th:text="#{speciality.label}">Especialidade:
+							</label> <select name="speciality" id="especialidade">
+								<option th:each="speciality: ${specialities}"
+									th:value="${speciality.speciality_id}"
+									th:text="${speciality.specName}"
+									th:unless="${#lists.isEmpty(specialities)}">DefSpec0</option>
+								<option th:remove="all">DefSpec1</option>
+								<option th:remove="all">DefSpec2</option>
+								<option th:remove="all">DefSpec3</option>
+								<option th:remove="all">DefSpec4</option>
+							</select>
+						</div>
+						<!-- Select-2 -->
+						<div class="Select Select--single is-searchable">
+							<label for="location" th:text="#{region.label}">Localização:
+							</label> <select name="region" id="location">
+								<optgroup th:each="district: ${districts}" label="testDist"
+									th:label="${district.distName}">
+									<option th:each="region: ${district.regions}"
+										th:value="${region.region_id}" th:text="${region.regName}">TestReg</option>
+								</optgroup>
+								<optgroup th:remove="all" label="BAdfa;f"></optgroup>
+								<optgroup th:remove="all" label="bEja"></optgroup>
+								<optgroup th:remove="all" label="Braga">
+									<option>Amares</option>
+									<option>Barcelos</option>
+									<option>Braga</option>
+									<option>Cabeceiras de Basto</option>
+									<option>Celorico de Basto</option>
+								</optgroup>
+							</select>
+						</div>
+						<!-- Search button -->
+						<button class="select__search-btn">
+							<i class="fa fa-search" aria-hidden="true"></i> <span>Pesquisar</span>
+						</button>
+					</form>
+				</div>
+			</div>
+
+
+			<ul class="counter">
+				<li class="counter__item">
+					<div class="counter__number"
+						th:text="${counters.quantityOfAppointments}">5342</div> <a
+					class="counter__value" th:text="#{quantityappointments}">marcaçoes
+						por dia</a>
+				</li>
+				<li class="counter__item">
+					<div class="counter__number"
+						th:text="${counters.quantityOfClinics}">4600</div> <a
+					class="counter__value" th:text="#{quantityclinics}">clinicas em
+						base</a>
+				</li>
+				<li class="counter__item">
+					<div class="counter__number"
+						th:text="${counters.quantityOfDoctors}">12863</div> <a
+					class="counter__value" th:text="#{quantitydoctors}">especialistas
+						em base</a>
+				</li>
+				<li class="counter__item">
+					<div class="counter__number"
+						th:text="${counters.quantityOfReviews}">50690</div> <a
+					class="counter__value" th:text="#{quantityreviews}">avaliaçoes</a>
+				</li>
+			</ul>
+		</section>
+
+		<!-- Footer -->
+		<footer class="page-footer" th:include="fragments :: footer"></footer>
+	</div>
+
+	<script>
+		'use strict';
+
+		(function() {
+			var spinner = document.querySelector('#spinner');
+			var spinnerOn = function() {
+				// console.log('spinner on');
+				spinner.classList.remove('invisible');
+			};
+			var spinnerOff = function() {
+				// console.log('spinner off');
+				spinner.classList.add('invisible');
+			};
+			window.onload = spinnerOn();
+			document.addEventListener("DOMContentLoaded", spinnerOff);
+		})();
+	</script>
+
 	<script th:inline="javascript">
 		var jsonString = /*[[${stringInitState}]]*/
 		window.__INITIAL_STATE__ = JSON.parse(jsonString)
 	</script>
 	<script
 		src="https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/js/main.js"></script>
-	<!-- <script th:src="@{/resources/js/main.js}"></script> -->
+	<!-- 	<script th:src="@{/resources/js/main.js}"></script> -->
 	<!-- Alert_success -->
 	<div id="success-alert" class="alert invisible">
 		<div class="alert-block alert-block--success">
