@@ -5,9 +5,11 @@ public interface EnvironmentVariablesAndProperties {
 
 	String getCssFolder();
 
-	String getPicFolder();
+	String getServiceImagesFolder();
 
 	String getUserImagesFolder();
+
+	String getUserImagesBucket();
 
 	String getJsFolder();
 }

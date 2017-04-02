@@ -119,7 +119,7 @@ public class PageController {
 				model.addAttribute("deployment", environmentVariablesAndProperties.getDeployment());
 				model.addAttribute("cssFolder", environmentVariablesAndProperties.getCssFolder());
 				model.addAttribute("jsFolder", environmentVariablesAndProperties.getJsFolder());
-				model.addAttribute("picFolder", environmentVariablesAndProperties.getPicFolder());
+				model.addAttribute("picFolder", environmentVariablesAndProperties.getServiceImagesFolder());
 				return "admin_panel";
 			} else {
 				logger.info("Not authorized to access clinic admin page!");
@@ -149,7 +149,7 @@ public class PageController {
 				model.addAttribute("deployment", environmentVariablesAndProperties.getDeployment());
 				model.addAttribute("cssFolder", environmentVariablesAndProperties.getCssFolder());
 				model.addAttribute("jsFolder", environmentVariablesAndProperties.getJsFolder());
-				model.addAttribute("picFolder", environmentVariablesAndProperties.getPicFolder());
+				model.addAttribute("picFolder", environmentVariablesAndProperties.getServiceImagesFolder());
 				return "superuser_panel";
 			} else {
 				logger.info("Not authorized to access superuser admin page!");
@@ -189,7 +189,7 @@ public class PageController {
 		model.addAttribute("deployment", environmentVariablesAndProperties.getDeployment());
 		model.addAttribute("cssFolder", environmentVariablesAndProperties.getCssFolder());
 		model.addAttribute("jsFolder", environmentVariablesAndProperties.getJsFolder());
-		model.addAttribute("picFolder", environmentVariablesAndProperties.getPicFolder());
+		model.addAttribute("picFolder", environmentVariablesAndProperties.getServiceImagesFolder());
 
 		model.addAttribute("stringInitState", stringInitState);
 		return "index";
@@ -201,7 +201,7 @@ public class PageController {
 		model.addAttribute("deployment", environmentVariablesAndProperties.getDeployment());
 		model.addAttribute("cssFolder", environmentVariablesAndProperties.getCssFolder());
 		model.addAttribute("jsFolder", environmentVariablesAndProperties.getJsFolder());
-		model.addAttribute("picFolder", environmentVariablesAndProperties.getPicFolder());
+		model.addAttribute("picFolder", environmentVariablesAndProperties.getServiceImagesFolder());
 		return "login";
 	}
 
@@ -230,7 +230,7 @@ public class PageController {
 		model.addAttribute("deployment", environmentVariablesAndProperties.getDeployment());
 		model.addAttribute("cssFolder", environmentVariablesAndProperties.getCssFolder());
 		model.addAttribute("jsFolder", environmentVariablesAndProperties.getJsFolder());
-		model.addAttribute("picFolder", environmentVariablesAndProperties.getPicFolder());
+		model.addAttribute("picFolder", environmentVariablesAndProperties.getServiceImagesFolder());
 
 		model.addAttribute("stringInitState", stringInitState);
 
@@ -300,7 +300,7 @@ public class PageController {
 		model.addAttribute("deployment", environmentVariablesAndProperties.getDeployment());
 		model.addAttribute("cssFolder", environmentVariablesAndProperties.getCssFolder());
 		model.addAttribute("jsFolder", environmentVariablesAndProperties.getJsFolder());
-		model.addAttribute("picFolder", environmentVariablesAndProperties.getPicFolder());
+		model.addAttribute("picFolder", environmentVariablesAndProperties.getServiceImagesFolder());
 		model.addAttribute("userImagesFolder",
 		        environmentVariablesAndProperties.getUserImagesFolder());
 
@@ -351,7 +351,7 @@ public class PageController {
 		model.addAttribute("deployment", environmentVariablesAndProperties.getDeployment());
 		model.addAttribute("cssFolder", environmentVariablesAndProperties.getCssFolder());
 		model.addAttribute("jsFolder", environmentVariablesAndProperties.getJsFolder());
-		model.addAttribute("picFolder", environmentVariablesAndProperties.getPicFolder());
+		model.addAttribute("picFolder", environmentVariablesAndProperties.getServiceImagesFolder());
 
 		model.addAttribute("pages", Paginator.paginate(page, results.getMaxPage()));
 		model.addAttribute("stringInitState", stringInitState);
@@ -402,7 +402,7 @@ public class PageController {
 		model.addAttribute("deployment", environmentVariablesAndProperties.getDeployment());
 		model.addAttribute("cssFolder", environmentVariablesAndProperties.getCssFolder());
 		model.addAttribute("jsFolder", environmentVariablesAndProperties.getJsFolder());
-		model.addAttribute("picFolder", environmentVariablesAndProperties.getPicFolder());
+		model.addAttribute("picFolder", environmentVariablesAndProperties.getServiceImagesFolder());
 
 		model.addAttribute("stringInitState", stringInitState);
 		model.addAttribute("initialState", initialState);
@@ -455,7 +455,7 @@ public class PageController {
 		model.addAttribute("deployment", environmentVariablesAndProperties.getDeployment());
 		model.addAttribute("cssFolder", environmentVariablesAndProperties.getCssFolder());
 		model.addAttribute("jsFolder", environmentVariablesAndProperties.getJsFolder());
-		model.addAttribute("picFolder", environmentVariablesAndProperties.getPicFolder());
+		model.addAttribute("picFolder", environmentVariablesAndProperties.getServiceImagesFolder());
 
 		model.addAttribute("stringInitState", stringInitState);
 		model.addAttribute("initialState", initialState);
@@ -508,7 +508,7 @@ public class PageController {
 		model.addAttribute("deployment", environmentVariablesAndProperties.getDeployment());
 		model.addAttribute("cssFolder", environmentVariablesAndProperties.getCssFolder());
 		model.addAttribute("jsFolder", environmentVariablesAndProperties.getJsFolder());
-		model.addAttribute("picFolder", environmentVariablesAndProperties.getPicFolder());
+		model.addAttribute("picFolder", environmentVariablesAndProperties.getServiceImagesFolder());
 
 		model.addAttribute("stringInitState", stringInitState);
 		model.addAttribute("initialState", initialState);

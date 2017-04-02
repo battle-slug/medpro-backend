@@ -6,7 +6,6 @@ import java.io.InputStream;
 import java.net.URLConnection;
 
 import javax.transaction.Transactional;
-import javax.xml.bind.DatatypeConverter;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -24,11 +23,14 @@ public class AWSUploadingServiceImpl implements AWSUploadingService {
 	@Autowired
 	AmazonS3 s3client;
 
+	@Autowired
+	EnvironmentVariablesAndProperties environmentVariablesAndProperties;
+
 	@Override
 	public String upload(String file) throws IOException {
 		String fileNameInS3 = Utils.randomString(20);
 
-		String picFolder = System.getProperty("AWS_PIC_FOLDER");
+		String picFolder = environmentVariablesAndProperties.getUserImagesBucket();
 
 		String delims = "[,]";
 		String[] parts = file.split(delims);
@@ -46,8 +48,6 @@ public class AWSUploadingServiceImpl implements AWSUploadingService {
 		String[] tokens = mimeType.split(delimiter);
 		fileExtension = tokens[1];
 
-		ByteArrayInputStream bis = new ByteArrayInputStream(
-		        DatatypeConverter.parseBase64Binary(file));
 		ObjectMetadata meta = new ObjectMetadata();
 		meta.setContentType(mimeType);
 		meta.setContentLength(imageByteArray.length);
