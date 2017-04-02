@@ -38,113 +38,117 @@
 		<i class="fa fa-spinner fa-pulse fa-3x fa-fw"></i>
 	</div>
 
-	<div class="container container--user" id="react_target">
+	<div id="react_target">
+		<div class="container container--user">
 
-		<header class="page-header">
-			<a href="/" class="logo"></a>
-		</header>
+			<header class="page-header">
+				<a href="/" class="logo"></a>
+			</header>
 
-		<section class="main">
-			<a href="/search/promos" class="promo-btn">Promoções</a>
-			<h1 class="index-header">
-				<div class="index-header__item">Encontre o seu médico ou
-					clínica preferida</div>
-				<div class="index-header__item">Marque a sua consulta on-line!
+			<section class="main">
+				<a href="/search/promos" class="promo-btn">Promoções</a>
+				<h1 class="index-header">
+					<div class="index-header__item">Encontre o seu médico ou
+						clínica preferida</div>
+					<div class="index-header__item">Marque a sua consulta
+						on-line!</div>
+				</h1>
+				<div class="select">
+					<ul class="select__tabs">
+						<li class="select__tabs-item"><a class="select__tabs-link"
+							href="/search/clinics"> <span class="select__tabs-link-text">Clínicas</span>
+						</a></li>
+						<li class="select__tabs-item"><a class="select__tabs-link"
+							href="/search/doctors"> <span class="select__tabs-link-text">Medicos</span>
+						</a></li>
+					</ul>
+					<div class="select__search select__search--index">
+						<form class="select__form">
+							<!-- Select-1 -->
+							<div class="Select Select--single is-searchable">
+								<label for="especialidade" th:text="#{speciality.label}">Especialidade:
+								</label> <select name="speciality" id="especialidade">
+									<option th:each="speciality: ${specialities}"
+										th:value="${speciality.speciality_id}"
+										th:text="${speciality.specName}"
+										th:unless="${#lists.isEmpty(specialities)}">DefSpec0</option>
+									<option th:remove="all">DefSpec1</option>
+									<option th:remove="all">DefSpec2</option>
+									<option th:remove="all">DefSpec3</option>
+									<option th:remove="all">DefSpec4</option>
+								</select>
+							</div>
+							<!-- Select-2 -->
+							<div class="Select Select--single is-searchable">
+								<label for="location" th:text="#{region.label}">Localização:
+								</label> <select name="region" id="location">
+									<optgroup th:each="district: ${districts}" label="testDist"
+										th:label="${district.distName}">
+										<option th:each="region: ${district.regions}"
+											th:value="${region.region_id}" th:text="${region.regName}">TestReg</option>
+									</optgroup>
+									<optgroup th:remove="all" label="BAdfa;f"></optgroup>
+									<optgroup th:remove="all" label="bEja"></optgroup>
+									<optgroup th:remove="all" label="Braga">
+										<option>Amares</option>
+										<option>Barcelos</option>
+										<option>Braga</option>
+										<option>Cabeceiras de Basto</option>
+										<option>Celorico de Basto</option>
+									</optgroup>
+								</select>
+							</div>
+							<!-- Search button -->
+							<button class="select__search-btn">
+								<i class="fa fa-search" aria-hidden="true"></i> <span>Pesquisar</span>
+							</button>
+						</form>
+					</div>
 				</div>
-			</h1>
-			<div class="select">
-				<ul class="select__tabs">
-					<li class="select__tabs-item"><a class="select__tabs-link"
-						href="/search/clinics"> <span class="select__tabs-link-text">Clínicas</span>
-					</a></li>
-					<li class="select__tabs-item"><a class="select__tabs-link"
-						href="/search/doctors"> <span class="select__tabs-link-text">Medicos</span>
-					</a></li>
+
+
+				<ul class="counter">
+					<li class="counter__item">
+						<div class="counter__number"
+							th:text="${counters.quantityOfAppointments}">5342</div> <a
+						class="counter__value" th:text="#{quantityappointments}">marcaçoes
+							por dia</a>
+					</li>
+					<li class="counter__item">
+						<div class="counter__number"
+							th:text="${counters.quantityOfClinics}">4600</div> <a
+						class="counter__value" th:text="#{quantityclinics}">clinicas
+							em base</a>
+					</li>
+					<li class="counter__item">
+						<div class="counter__number"
+							th:text="${counters.quantityOfDoctors}">12863</div> <a
+						class="counter__value" th:text="#{quantitydoctors}">especialistas
+							em base</a>
+					</li>
+					<li class="counter__item">
+						<div class="counter__number"
+							th:text="${counters.quantityOfReviews}">50690</div> <a
+						class="counter__value" th:text="#{quantityreviews}">avaliaçoes</a>
+					</li>
 				</ul>
-				<div class="select__search select__search--index">
-					<form class="select__form">
-						<!-- Select-1 -->
-						<div class="Select Select--single is-searchable">
-							<label for="especialidade" th:text="#{speciality.label}">Especialidade:
-							</label> <select name="speciality" id="especialidade">
-								<option th:each="speciality: ${specialities}"
-									th:value="${speciality.speciality_id}"
-									th:text="${speciality.specName}"
-									th:unless="${#lists.isEmpty(specialities)}">DefSpec0</option>
-								<option th:remove="all">DefSpec1</option>
-								<option th:remove="all">DefSpec2</option>
-								<option th:remove="all">DefSpec3</option>
-								<option th:remove="all">DefSpec4</option>
-							</select>
-						</div>
-						<!-- Select-2 -->
-						<div class="Select Select--single is-searchable">
-							<label for="location" th:text="#{region.label}">Localização:
-							</label> <select name="region" id="location">
-								<optgroup th:each="district: ${districts}" label="testDist"
-									th:label="${district.distName}">
-									<option th:each="region: ${district.regions}"
-										th:value="${region.region_id}" th:text="${region.regName}">TestReg</option>
-								</optgroup>
-								<optgroup th:remove="all" label="BAdfa;f"></optgroup>
-								<optgroup th:remove="all" label="bEja"></optgroup>
-								<optgroup th:remove="all" label="Braga">
-									<option>Amares</option>
-									<option>Barcelos</option>
-									<option>Braga</option>
-									<option>Cabeceiras de Basto</option>
-									<option>Celorico de Basto</option>
-								</optgroup>
-							</select>
-						</div>
-						<!-- Search button -->
-						<button class="select__search-btn">
-							<i class="fa fa-search" aria-hidden="true"></i> <span>Pesquisar</span>
-						</button>
-					</form>
-				</div>
-			</div>
+			</section>
 
-
-			<ul class="counter">
-				<li class="counter__item">
-					<div class="counter__number"
-						th:text="${counters.quantityOfAppointments}">5342</div> <a
-					class="counter__value" th:text="#{quantityappointments}">marcaçoes
-						por dia</a>
-				</li>
-				<li class="counter__item">
-					<div class="counter__number"
-						th:text="${counters.quantityOfClinics}">4600</div> <a
-					class="counter__value" th:text="#{quantityclinics}">clinicas em
-						base</a>
-				</li>
-				<li class="counter__item">
-					<div class="counter__number"
-						th:text="${counters.quantityOfDoctors}">12863</div> <a
-					class="counter__value" th:text="#{quantitydoctors}">especialistas
-						em base</a>
-				</li>
-				<li class="counter__item">
-					<div class="counter__number"
-						th:text="${counters.quantityOfReviews}">50690</div> <a
-					class="counter__value" th:text="#{quantityreviews}">avaliaçoes</a>
-				</li>
-			</ul>
-		</section>
-
-		<!-- Footer -->
-		<footer class="page-footer" th:include="fragments :: footer"></footer>
+			<!-- Footer -->
+			<footer class="page-footer" th:include="fragments :: footer"></footer>
+		</div>
 	</div>
 
-	<script th:src="(${deployment}=='LOCAL')?@{/resources/js/spinner.js}:(${jsFolder}+'/spinner.js')"></script>
+	<script
+		th:src="(${deployment}=='LOCAL')?@{/resources/js/spinner.js}:(${jsFolder}+'/spinner.js')"></script>
 
 	<script th:inline="javascript">
 		var jsonString = /*[[${stringInitState}]]*/
 		window.__INITIAL_STATE__ = JSON.parse(jsonString)
 	</script>
-	
-	<script th:src="(${deployment}=='LOCAL')?@{/resources/js/main.js}:(${jsFolder}+'/main.js')"></script>
+
+	<script
+		th:src="(${deployment}=='LOCAL')?@{/resources/js/main.js}:(${jsFolder}+'/main.js')"></script>
 
 	<!-- Alert_success -->
 	<div id="success-alert" class="alert invisible">

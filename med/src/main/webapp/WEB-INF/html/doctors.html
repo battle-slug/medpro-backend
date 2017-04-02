@@ -24,245 +24,234 @@
 	th:href="(${deployment}=='LOCAL')?@{/resources/css/user_doctors.min.css}:(${cssFolder}+'/user_doctors.min.css')" />
 
 <script src="http://code.jquery.com/jquery-1.10.2.js"></script>
-<title th:text="#{home.title}">Test</title>
+<title>Médicos | MEDPRO</title>
 </head>
 
 <body>
 	<div class="shadow-layer" id="spinner">
 		<i class="fa fa-spinner fa-pulse fa-3x fa-fw"></i>
 	</div>
+	<div id="react_target">
+		<div class="container container--user">
 
-	<div class="container container--user" id="react_target">
+			<header class="page-header" th:include="fragments :: header"></header>
 
-		<header class="page-header">
-			<a href="/" class="logo"></a>
-		</header>
-
-		<section class="main">
-			<a href="/search/promos" class="promo-btn">Promoções</a>
-			<section class="main__header">
-				<div class="select">
-					<ul class="select__tabs">
-						<li class="select__tabs-item"><a class="select__tabs-link"
-							th:href="@{'/search/clinics'(speciality=${initialState.specialityId},region=${initialState.regionId},network=${initialState.network},page=1,orderBy=${initialState.orderBy})}">
-								<span class="select__tabs-link-text">Clínicas</span>
-						</a></li>
-						<li class="select__tabs-item select__tabs-item--active"><a
-							class="select__tabs-link" href="/search/doctors"> <span
-								class="select__tabs-link-text">Médicos</span>
-						</a></li>
-					</ul>
-					<div class="select__search">
-						<!-- Select-1 -->
-						<div class="Select Select--single is-searchable">
-							<div class="Select-control">
-								<select name="speciality" id="especialidade">
-									<option value='all'></option>
-									<option th:each="speciality: ${specialities}"
-										th:value="${speciality.speciality_id}"
-										th:text="${speciality.specName}"
-										th:unless="${#lists.isEmpty(specialities)}">DefSpec0</option>
-									<option th:remove="all">DefSpec1</option>
-									<option th:remove="all">DefSpec2</option>
-									<option th:remove="all">DefSpec3</option>
-									<option th:remove="all">DefSpec4</option>
-								</select>
+			<section class="main">
+				<section class="main__header">
+					<div class="select">
+						<ul class="select__tabs">
+							<li class="select__tabs-item"><a class="select__tabs-link"
+								th:href="@{'/search/clinics'(speciality=${initialState.specialityId},region=${initialState.regionId},network=${initialState.network},page=1,orderBy=${initialState.orderBy})}">
+									<span class="select__tabs-link-text">Clínicas</span>
+							</a></li>
+							<li class="select__tabs-item select__tabs-item--active"><a
+								class="select__tabs-link"> <span
+									class="select__tabs-link-text">Médicos</span>
+							</a></li>
+						</ul>
+						<div class="select__search">
+							<!-- Select-1 -->
+							<div class="Select Select--single is-searchable">
+								<div class="Select-control">
+									<select name="speciality" id="especialidade">
+										<option value='all'></option>
+										<option th:each="speciality: ${specialities}"
+											th:value="${speciality.speciality_id}"
+											th:text="${speciality.specName}"
+											th:unless="${#lists.isEmpty(specialities)}">DefSpec0</option>
+										<option th:remove="all">DefSpec1</option>
+										<option th:remove="all">DefSpec2</option>
+										<option th:remove="all">DefSpec3</option>
+										<option th:remove="all">DefSpec4</option>
+									</select>
+								</div>
 							</div>
-						</div>
-						<!-- Select-2 -->
-						<div class="Select Select--single is-searchable">
-							<div class="Select-control">
-								<select name="region" id="location">
-									<option value='all'></option>
-									<optgroup th:each="district: ${districts}" label="testDist"
-										th:label="${district.distName}">
-										<option th:each="region: ${district.regions}"
-											th:value="${region.region_id}" th:text="${region.regName}">TestReg</option>
-									</optgroup>
-									<optgroup th:remove="all" label="BAdfa;f"></optgroup>
-									<optgroup th:remove="all" label="bEja"></optgroup>
-									<optgroup th:remove="all" label="Braga">
-										<option>Amares</option>
-										<option>Barcelos</option>
-										<option>Braga</option>
-										<option>Cabeceiras de Basto</option>
-										<option>Celorico de Basto</option>
-									</optgroup>
-								</select>
+							<!-- Select-2 -->
+							<div class="Select Select--single is-searchable">
+								<div class="Select-control">
+									<select name="region" id="location">
+										<option value='all'></option>
+										<optgroup th:each="district: ${districts}" label="testDist"
+											th:label="${district.distName}">
+											<option th:each="region: ${district.regions}"
+												th:value="${region.region_id}" th:text="${region.regName}">TestReg</option>
+										</optgroup>
+										<optgroup th:remove="all" label="BAdfa;f"></optgroup>
+										<optgroup th:remove="all" label="bEja"></optgroup>
+										<optgroup th:remove="all" label="Braga">
+											<option>Amares</option>
+											<option>Barcelos</option>
+											<option>Braga</option>
+											<option>Cabeceiras de Basto</option>
+											<option>Celorico de Basto</option>
+										</optgroup>
+									</select>
+								</div>
 							</div>
 						</div>
 					</div>
-				</div>
-			</section>
-			<section class="main__content">
-				<section class="main__content-block">
-					<!-- Breadcrumbs -->
-					<nav class="breadcrumbs">
-						<ul class="breadcrumbs__list">
-							<li class="breadcrumbs__item"><a href="/"
-								class="breadcrumbs__link">Home</a></li>
-							<li class="breadcrumbs__item"><a href="/search/doctors"
-								class="breadcrumbs__link">Medicos</a></li>
-							<li class="breadcrumbs__item breadcrumbs__item--active"><a
-								th:text="${specName}" class="breadcrumbs__link">Andrologia</a></li>
-						</ul>
-					</nav>
-					<h1 class="main__content-header">
-						<span>Médicos</span>
+				</section>
+				<section class="main__content">
+					<section class="main__content-block">
+						<!-- Breadcrumbs -->
+						<nav class="breadcrumbs">
+							<ul class="breadcrumbs__list">
+								<li class="breadcrumbs__item"><a href="/"
+									class="breadcrumbs__link">Home</a></li>
+								<li class="breadcrumbs__item"><a href="/search/doctors"
+									class="breadcrumbs__link">Medicos</a></li>
+								<li class="breadcrumbs__item breadcrumbs__item--active"><a
+									th:text="${specName}" class="breadcrumbs__link">Andrologia</a></li>
+							</ul>
+						</nav>
+						<h1 class="main__content-header">
+							<span>Médicos</span>
 
-					</h1>
-					<h1 th:text="${specName}">Andrologia</h1>
-					<span th:text="${doctors.specialityDescription}">Andrologista
-						- um médico, que é responsável para o diagnóstico, tratamento e
-						prevenção de doenças do sistema reprodutivo masculino.O foco do
-						trabalho - estudo dos problemas de infertilidade eo
-						desenvolvimento de métodos de intervenção terapêutica. </span>
+						</h1>
+						<h1 th:text="${specName}">Andrologia</h1>
+						<span th:text="${doctors.specialityDescription}">Andrologista
+							- um médico, que é responsável para o diagnóstico, tratamento e
+							prevenção de doenças do sistema reprodutivo masculino.O foco do
+							trabalho - estudo dos problemas de infertilidade eo
+							desenvolvimento de métodos de intervenção terapêutica. </span>
 
-					<div class="filters">
-						<div class="filters__found-items">
-							<span th:text="${doctors.totalFound}" class="filters__number">1180</span>
-							<span class="filters__value">médicos</span>
-						</div>
-						<div class="filters__sort">
-							<span class="filters__label">Ordenar por:</span> <a
-								th:href="@{'/search/'+${initialState.searchType}(speciality=${initialState.specialityId},region=${initialState.regionId},kids=${initialState.kids},home=${initialState.home},page=1,orderBy='rating')}"
-								class="filters__sort-item filters__sort-item--active">Rating</a>
-							<a
-								th:href="@{'/search/'+${initialState.searchType}(speciality=${initialState.specialityId},region=${initialState.regionId},kids=${initialState.kids},home=${initialState.home},page=1,orderBy='reviews')}" class="filters__sort-item">Avaliações</a>
-							<a
-								th:href="@{'/search/'+${initialState.searchType}(speciality=${initialState.specialityId},region=${initialState.regionId},kids=${initialState.kids},home=${initialState.home},page=1,orderBy='price')}"
-								class="filters__sort-item">Preço</a>
-						</div>
-						<ul class="filters__type">
-							<li class="filters__type-item"><input id="2" type="checkbox"
-								th:checked="${initialState.home=='true'?true:false}"
-								name="type-clinics"> <label for="2">Atendimento
-									ao domicílio</label></li>
-							<li class="filters__type-item"><input id="3" type="checkbox"
-								th:checked="${initialState.kids=='true'?true:false}"
-								name="type-clinics">
-								<label for="3">Para crianças</label></li>
-						</ul>
-					</div>
-					<ul class="doctor doctor--user">
-						<li th:each="person: ${doctors.resultList}" class="doctor__item">
-							<div class="doctor__image">
-								<a href="doctor-page.html"> <img
-									th:src="(${deployment}=='LOCAL')?@{/resources/pics/}+${person.image}+'.png':(${userImagesFolder}+'/person.image')"
-									width="115" height="115">
-								</a>
+						<div class="filters">
+							<div class="filters__found-items">
+								<span th:text="${doctors.totalFound}" class="filters__number">1180</span>
+								<span class="filters__value">médicos</span>
 							</div>
-							<div class="doctor__block">
-								<div class="doctor__title">
-									<h2 class="doctor__name">
-										<a th:text="${person.firstName}+' '+${person.lastName}">Tiago
-											Pereira</a>
-									</h2>
-									<!-- Rating -->
-									<div class="rating">
-										<div class="rating__block">
-											<span class="rating__name">Rating</span> <span
-												th:text="${person.rating}" class="rating__value">10</span> <span
-												class="rating__overall">5</span>
-										</div>
-										<div class="rating__block">
-											<span class="rating__name">Avaliações</span> <span
-												th:text="${person.reviewsNumber}" class="rating__value">8</span>
+							<div class="filters__sort">
+								<span class="filters__label">Ordenar por:</span> <a
+									th:href="@{'/search/'+${initialState.searchType}(speciality=${initialState.specialityId},region=${initialState.regionId},kids=${initialState.kids},home=${initialState.home},page=1,orderBy='rating')}"
+									class="filters__sort-item filters__sort-item--active">Rating</a>
+								<a
+									th:href="@{'/search/'+${initialState.searchType}(speciality=${initialState.specialityId},region=${initialState.regionId},kids=${initialState.kids},home=${initialState.home},page=1,orderBy='reviews')}"
+									class="filters__sort-item">Avaliações</a> <a
+									th:href="@{'/search/'+${initialState.searchType}(speciality=${initialState.specialityId},region=${initialState.regionId},kids=${initialState.kids},home=${initialState.home},page=1,orderBy='price')}"
+									class="filters__sort-item">Preço</a>
+							</div>
+							<ul class="filters__type">
+								<li class="filters__type-item"><input id="2"
+									type="checkbox"
+									th:checked="${initialState.home=='true'?true:false}"
+									name="type-clinics"> <label for="2">Atendimento
+										ao domicílio</label></li>
+								<li class="filters__type-item"><input id="3"
+									type="checkbox"
+									th:checked="${initialState.kids=='true'?true:false}"
+									name="type-clinics"> <label for="3">Para
+										crianças</label></li>
+							</ul>
+						</div>
+						<ul class="doctor doctor--user">
+							<li th:each="person: ${doctors.resultList}" class="doctor__item">
+								<div class="doctor__image">
+									<a th:href="@{'/doctors/'+${person.doctor_id}}"> <img
+										th:src="(${deployment}=='LOCAL')?@{/resources/pics/}+${person.image}+'.png':(${userImagesFolder}+'/person.image')"
+										width="115" height="115">
+									</a>
+								</div>
+								<div class="doctor__block">
+									<div class="doctor__title">
+										<h2 class="doctor__name">
+											<a th:href="@{'/doctors/'+${person.doctor_id}}"
+												th:text="${person.firstName}+' '+${person.lastName}">Tiago
+												Pereira</a>
+										</h2>
+										<!-- Rating -->
+										<div class="rating">
+											<div class="rating__block">
+												<span class="rating__name">Rating</span> <span
+													th:text="${person.rating}" class="rating__value">10</span>
+												<span class="rating__overall">5</span>
+											</div>
+											<div class="rating__block">
+												<span class="rating__name">Avaliações</span> <span
+													th:text="${person.reviewsNumber}" class="rating__value">8</span>
+											</div>
 										</div>
 									</div>
-								</div>
-								<div class="doctor__specs">
-									<span th:text="${person.specialitiesInString}">Urologia</span>
-								</div>
+									<div class="doctor__specs">
+										<span th:text="${person.specialitiesInString}">Urologia</span>
+									</div>
 
 
-								<p th:text="${person.description}" class="doctor__describe">
-									Clínica moderna "Apple" fornece seus pacientes com serviços de
-									qualidade nas seguintes áreas: Diagnóstico, mammalogy,
-									cosmetologia, ambulância, medicina regenerativa,
-									dispanzerizatsiya, ginecologia, traumatologia e muito mais. Os
-									médicos do centro são bastante experiente e competente, e capaz
-									de lidar com os procedimentos de qualquer complexidade.</p>
+									<p th:text="${person.description}" class="doctor__describe">
+										Clínica moderna "Apple" fornece seus pacientes com serviços de
+										qualidade nas seguintes áreas: Diagnóstico, mammalogy,
+										cosmetologia, ambulância, medicina regenerativa,
+										dispanzerizatsiya, ginecologia, traumatologia e muito mais. Os
+										médicos do centro são bastante experiente e competente, e
+										capaz de lidar com os procedimentos de qualquer complexidade.</p>
 
-								<div class="doctor__additional doctor__additional--experience">
-									<span>Esperiência</span> <span
-										th:text="${#calendars.format(#calendars.createNow(), 'yyyy')}-${person.startedWorking} + ' anos'"
-										class="doctor__additional-value">33 anos</span>
-								</div>
-								<div class="doctor__additional">
-									<span>Preço</span> <span th:text="${person.price}+' €'"
-										class="doctor__additional-value">49€</span>
-								</div>
-								<ul class="doctor__clinics-list">
-									<li th:each="clinic: ${person.clinics}"
-										class="doctor__clinics-list-item">
-										<div class="doctor__contacts">
-											<div th:text="${clinic.commercial_name}"
-												class="doctor__contacts-clinic">Apple Clinic</div>
-											<div class="doctor__contacts-item">
-												<span class="doctor__contacts-title">Address</span> <span
-													th:text="${clinic.address}" class="doctor__contacts-data">Braga,
-													Aparecao, Avenida General Norton de Matos, 13-2º</span>
-												<!-- Show/hide map	 -->
-												<input type="checkbox"
-													th:id="'show-clinic-map-'+${clinic.id.clinic_id}"
-													class="show-input show-input--map"> <label
-													th:for="'show-clinic-map-'+${clinic.id.clinic_id}"
-													class="show-label show-label--map"></label>
+									<div class="doctor__additional doctor__additional--experience">
+										<span>Esperiência</span> <span
+											th:text="${#calendars.format(#calendars.createNow(), 'yyyy')}-${person.startedWorking} + ' anos'"
+											class="doctor__additional-value">33 anos</span>
+									</div>
+									<div class="doctor__additional">
+										<span>Preço</span> <span th:text="${person.price}+' €'"
+											class="doctor__additional-value">49€</span>
+									</div>
+									<ul class="doctor__clinics-list">
+										<li th:each="clinic: ${person.clinics}"
+											class="doctor__clinics-list-item">
+											<div class="doctor__contacts">
+												<div th:text="${clinic.commercial_name}"
+													class="doctor__contacts-clinic">Apple Clinic</div>
+												<div class="doctor__contacts-item">
+													<span class="doctor__contacts-title">Address</span> <span
+														th:text="${clinic.address}" class="doctor__contacts-data">Braga,
+														Aparecao, Avenida General Norton de Matos, 13-2º</span>
+													<!-- Show/hide map	 -->
+													<input type="checkbox"
+														th:id="'show-clinic-map-'+${clinic.id.clinic_id}"
+														class="show-input show-input--map"> <label
+														th:for="'show-clinic-map-'+${clinic.id.clinic_id}"
+														class="show-label show-label--map"></label>
 
-												<div class="map">
-													<iframe width="540" height="450" frameBorder="0"
-														allowfullscreen="true" style="border: 0"
-														th:src="${@constants.GOOGLE+@utils.encodeUrl(clinic.address)}">
-													</iframe>
+													<div class="map">
+														<iframe width="540" height="450" frameBorder="0"
+															allowfullscreen="true" style="border: 0"
+															th:src="${@constants.GOOGLE+@utils.encodeUrl(clinic.address)}">
+														</iframe>
+													</div>
 												</div>
+												<button type="button" class="btn btn--center btn--small">
+													<span>Marcar consulta</span>
+												</button>
 											</div>
-											<button type="button" class="btn btn--center btn--small">
-												<span>Marcar consulta</span>
-											</button>
-										</div>
-									</li>
-								</ul>
-							</div>
+										</li>
+									</ul>
+								</div>
 
-						</li>
-					</ul>
-					<ul class="page-nav">
-						<li th:each="page: ${pages}" th:class="${page.pageClass}">
-							<a th:href="@{'/search/'+${initialState.searchType}(speciality=${initialState.specialityId},region=${initialState.regionId},kids=${initialState.kids},home=${initialState.home},page=${page.pageValue},orderBy=${initialState.orderBy})}" th:text="${page.pageText}">6</a>
-						</li>
-					</ul>
-				</section>
-				<section class="main__side-block">
-					<div class="side-filters">
-						<h2 class="side-filters__header">Todas as especialidades</h2>
-						<ul class="side-filters__list">
-							<li th:each="spec: ${specialities}" class="side-filters__item">
-								<a
-								th:href="@{/search/doctors?speciality=}+${spec.speciality_id}"
-								th:value="${spec}" th:text="${spec.specName}"
-								class="side-filters__link">Hemodinâmica — Cardiologia
-									Intervenção</a>
 							</li>
-
 						</ul>
-					</div>
+						<!-- Pagination -->
+						<ul class="page-nav" th:include="fragments :: pagination"></ul>
+						<!--  -->
+					</section>
+					<!-- Right side block -->
+					<section class="main__side-block"
+						th:include="fragments :: right-side-block"></section>
+					<!--  -->
 				</section>
 			</section>
-		</section>
-		<!-- Footer -->
-		<footer class="page-footer" th:include="fragments :: footer"></footer>
-		<!--  -->
+			<!-- Footer -->
+			<footer class="page-footer" th:include="fragments :: footer"></footer>
+			<!--  -->
+		</div>
 	</div>
 	<script
 		th:src="(${deployment}=='LOCAL')?@{/resources/js/spinner.js}:(${jsFolder}+'/spinner.js')"></script>
 
-		<script th:inline="javascript">
+	<script th:inline="javascript">
 		var jsonString = /*[[${stringInitState}]]*/
 		window.__INITIAL_STATE__ = JSON.parse(jsonString)
 	</script>
-	
-	<script th:src="(${deployment}=='LOCAL')?@{/resources/js/main.js}:(${jsFolder}+'/main.js')"></script>
+
+	<script
+		th:src="(${deployment}=='LOCAL')?@{/resources/js/main.js}:(${jsFolder}+'/main.js')"></script>
 
 	<!-- Alert_success -->
 	<div id="success-alert" class="alert invisible">

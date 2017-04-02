@@ -5,16 +5,38 @@
 </head>
 <body>
 	<header class="page-header" th:fragment="header">
-		<a href="/" class="logo"></a>
+		<a href="/" class="logo"></a> <a href="/login"
+			class="page-header__login"> <i class="fa fa-lock"
+			aria-hidden="true"></i> <span>Login for clinics</span>
+		</a> <a href="/search/promos" class="promo-btn">Promoções</a>
 	</header>
+
+
+	<section class="main__side-block" th:fragment="right-side-block">
+		<div class="side-filters">
+			<h2 class="side-filters__header">Todas as especialidades</h2>
+			<ul class="side-filters__list">
+				<li th:each="spec: ${specialities}" class="side-filters__item">
+					<a
+					th:href="@{'/search/'+${initialState.searchType}(speciality=${spec.speciality_id},__(${initialState.network}=='all'?',':'network=${initialState.network}')__,__(${initialState.kids}=='all'?',':'kids=${initialState.kids}')__,__(${initialState.home}=='all'?',':'home=${initialState.home}')__,orderBy=${initialState.orderBy})}"
+					th:value="${spec}" th:text="${spec.specName}"
+					class="side-filters__link">Hemodinâmica — Cardiologia
+						Intervenção</a>
+				</li>
+
+			</ul>
+		</div>
+	</section>
+
+	<ul class="page-nav" th:fragment="pagination">
+		<li th:each="page: ${pages}" th:class="${page.pageClass}"><a
+			th:href="@{'/search/'+${initialState.searchType}(__(${initialState.specialityId}=='all'?',':'speciality=${initialState.specialityId}')__,__(${initialState.regionId}=='all'?',':'region=${initialState.regionId}')__,__(${initialState.network}=='all'?',':'network=${initialState.network}')__,__(${initialState.kids}=='all'?',':'kids=${initialState.kids}')__,__(${initialState.home}=='all'?',':'home=${initialState.home}')__,page=${page.pageValue},orderBy=${initialState.orderBy})}"
+			th:text="${page.pageText}">6</a></li>
+	</ul>
 
 	<footer class="page-footer" th:fragment="footer">
 		<a href="/" class="logo"></a>
 		<ul class="page-footer__block">
-			<li class="page-footer__item"><a class="page-footer__link"
-				href="/register">Registrar clinica nueva</a></li>
-			<li class="page-footer__item"><a class="page-footer__link"
-				href="/login">Login</a></li>
 			<li class="page-footer__item"><a class="page-footer__link"
 				href="/about">Sobre nos</a></li>
 			<li class="page-footer__item"><a class="page-footer__link"
