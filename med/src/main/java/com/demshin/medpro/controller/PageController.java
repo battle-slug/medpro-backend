@@ -116,6 +116,10 @@ public class PageController {
 			}
 			if (isClinic) {
 				logger.info("Welcome to clinic admin panel!");
+				model.addAttribute("deployment", environmentVariablesAndProperties.getDeployment());
+				model.addAttribute("cssFolder", environmentVariablesAndProperties.getCssFolder());
+				model.addAttribute("jsFolder", environmentVariablesAndProperties.getJsFolder());
+				model.addAttribute("picFolder", environmentVariablesAndProperties.getPicFolder());
 				return "admin_panel";
 			} else {
 				logger.info("Not authorized to access clinic admin page!");
@@ -142,6 +146,10 @@ public class PageController {
 			}
 			if (isAdmin) {
 				logger.info("Welcome to superuser admin panel!");
+				model.addAttribute("deployment", environmentVariablesAndProperties.getDeployment());
+				model.addAttribute("cssFolder", environmentVariablesAndProperties.getCssFolder());
+				model.addAttribute("jsFolder", environmentVariablesAndProperties.getJsFolder());
+				model.addAttribute("picFolder", environmentVariablesAndProperties.getPicFolder());
 				return "superuser_panel";
 			} else {
 				logger.info("Not authorized to access superuser admin page!");
@@ -190,6 +198,10 @@ public class PageController {
 	@RequestMapping(value = "/login", method = { RequestMethod.GET, RequestMethod.POST })
 	public String showLogin(Locale locale, Model model) throws JsonProcessingException {
 		logger.info("Welcome to login! The client locale is {}.", locale);
+		model.addAttribute("deployment", environmentVariablesAndProperties.getDeployment());
+		model.addAttribute("cssFolder", environmentVariablesAndProperties.getCssFolder());
+		model.addAttribute("jsFolder", environmentVariablesAndProperties.getJsFolder());
+		model.addAttribute("picFolder", environmentVariablesAndProperties.getPicFolder());
 		return "login";
 	}
 
@@ -212,9 +224,14 @@ public class PageController {
 		try {
 			stringInitState = mapper.writeValueAsString(doctor);
 		} catch (JsonProcessingException e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
+
+		model.addAttribute("deployment", environmentVariablesAndProperties.getDeployment());
+		model.addAttribute("cssFolder", environmentVariablesAndProperties.getCssFolder());
+		model.addAttribute("jsFolder", environmentVariablesAndProperties.getJsFolder());
+		model.addAttribute("picFolder", environmentVariablesAndProperties.getPicFolder());
+
 		model.addAttribute("stringInitState", stringInitState);
 
 		return "schedule";
@@ -277,9 +294,16 @@ public class PageController {
 		try {
 			stringInitState = mapper.writeValueAsString(initialState);
 		} catch (JsonProcessingException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
+			logger.error("Error serializing state: {}", initialState);
 		}
+
+		model.addAttribute("deployment", environmentVariablesAndProperties.getDeployment());
+		model.addAttribute("cssFolder", environmentVariablesAndProperties.getCssFolder());
+		model.addAttribute("jsFolder", environmentVariablesAndProperties.getJsFolder());
+		model.addAttribute("picFolder", environmentVariablesAndProperties.getPicFolder());
+		model.addAttribute("userImagesFolder",
+		        environmentVariablesAndProperties.getUserImagesFolder());
+
 		model.addAttribute("pages", Paginator.paginate(page, results.getMaxPage()));
 		model.addAttribute("stringInitState", stringInitState);
 		model.addAttribute("initialState", initialState);
@@ -323,6 +347,12 @@ public class PageController {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
+
+		model.addAttribute("deployment", environmentVariablesAndProperties.getDeployment());
+		model.addAttribute("cssFolder", environmentVariablesAndProperties.getCssFolder());
+		model.addAttribute("jsFolder", environmentVariablesAndProperties.getJsFolder());
+		model.addAttribute("picFolder", environmentVariablesAndProperties.getPicFolder());
+
 		model.addAttribute("pages", Paginator.paginate(page, results.getMaxPage()));
 		model.addAttribute("stringInitState", stringInitState);
 		model.addAttribute("initialState", initialState);
@@ -368,6 +398,12 @@ public class PageController {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
+
+		model.addAttribute("deployment", environmentVariablesAndProperties.getDeployment());
+		model.addAttribute("cssFolder", environmentVariablesAndProperties.getCssFolder());
+		model.addAttribute("jsFolder", environmentVariablesAndProperties.getJsFolder());
+		model.addAttribute("picFolder", environmentVariablesAndProperties.getPicFolder());
+
 		model.addAttribute("stringInitState", stringInitState);
 		model.addAttribute("initialState", initialState);
 		return "doctor";
@@ -415,6 +451,12 @@ public class PageController {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
+
+		model.addAttribute("deployment", environmentVariablesAndProperties.getDeployment());
+		model.addAttribute("cssFolder", environmentVariablesAndProperties.getCssFolder());
+		model.addAttribute("jsFolder", environmentVariablesAndProperties.getJsFolder());
+		model.addAttribute("picFolder", environmentVariablesAndProperties.getPicFolder());
+
 		model.addAttribute("stringInitState", stringInitState);
 		model.addAttribute("initialState", initialState);
 		return "clinic";
@@ -462,6 +504,12 @@ public class PageController {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
+
+		model.addAttribute("deployment", environmentVariablesAndProperties.getDeployment());
+		model.addAttribute("cssFolder", environmentVariablesAndProperties.getCssFolder());
+		model.addAttribute("jsFolder", environmentVariablesAndProperties.getJsFolder());
+		model.addAttribute("picFolder", environmentVariablesAndProperties.getPicFolder());
+
 		model.addAttribute("stringInitState", stringInitState);
 		model.addAttribute("initialState", initialState);
 		return "clinic-reviews";

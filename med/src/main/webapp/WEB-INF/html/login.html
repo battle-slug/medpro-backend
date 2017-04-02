@@ -5,6 +5,9 @@
 <head>
 	<meta charset="utf-8">
 	<title>Login | MEDPRO</title>
+	
+<link rel="stylesheet" type="text/css"
+	th:href="(${deployment}=='LOCAL')?@{/resources/css/spinner.min.css}:(${cssFolder}+'/spinner.min.css')" />
 
 <link rel="icon" type="image/ico"
 	th:href="@{/resources/images/favicon.ico}" />
@@ -18,9 +21,10 @@
 
 </head>
 <body>
-	<div class="shadow-layer invisible">
+	<div class="shadow-layer" id="spinner">
 		<i class="fa fa-spinner fa-pulse fa-3x fa-fw"></i>
 	</div>
+	
 	<div class="container container--user">
 		<!-- Header -->
 		<header class="page-header" th:include="fragments :: header" ></header>
@@ -52,6 +56,6 @@
 		<!-- Footer -->
 		<footer class="page-footer" th:include="fragments :: footer" ></footer>
 	</div>
-
+	<script th:src="(${deployment}=='LOCAL')?@{/resources/js/spinner.js}:(${jsFolder}+'/spinner.js')"></script>
 </body>
 </html>

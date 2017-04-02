@@ -1,5 +1,8 @@
 package com.demshin.medpro.util;
 
+import org.springframework.stereotype.Component;
+
+@Component
 public class Constants {
 	public static final String DOMAIN = "medpro.pt";
 	public static final String LEAVE_REVIEW_MESSAGE_SUBJECT = "MedPro last appointment review invitation.";
@@ -27,11 +30,18 @@ public class Constants {
 	public static final String PAGE_VALUE = "pageValue";
 	public static final String PAGE_TEXT = "pageText";
 	public static final String PAGE_CLASS = "pageClass";
-	public static final String FIRST = "first";
+	public static final String PAGE_TEXT_FIRST = "first";
+	public static final String PAGE_TEXT_PREVIOUS = "Página anterior";
+	public static final String PAGE_TEXT_NEXT = "Página seguinte";
+	public static final String PAGE_CLASS_FIRST = "first";
+	public static final String PAGE_CLASS_NEXT = "page-nav__switch-page page-nav__switch-page--next";
+	public static final String PAGE_CLASS_PREVIOUS = "page-nav__switch-page page-nav__switch-page--prev";
+	public static final String PAGE_CLASS_SKIP = "page-nav__item page-nav__item--skip";
+	public static final String PAGE_CLASS_NUMBER = "page-nav__item";
+	public static final String PAGE_CLASS_ACTIVE = "page-nav__item page-nav__item--active";
 	public static final String LAST = "last";
 	public static final String PAGE_CURRENT = "current";
 	public static final String NEXT = "next";
-	public static final String PREVIOUS = "previous";
 	public static final String PAGE = "page";
 	public static final int SIMILARS_NUMBER = 2;
 	public static final int SIMILARS_SCHEDULES_NUMBER = 4;

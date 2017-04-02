@@ -7,6 +7,8 @@
 <meta charset="UTF-8" />
 <meta name="_csrf" th:content="${_csrf.token}" />
 <meta name="_csrf_header" th:content="${_csrf.headerName}" />
+<link rel="stylesheet" type="text/css"
+	th:href="(${deployment}=='LOCAL')?@{/resources/css/spinner.min.css}:(${cssFolder}+'/spinner.min.css')" />
 <link rel="icon" type="image/ico"
 	th:href="@{/resources/images/favicon.ico}" />
 
@@ -14,10 +16,6 @@
 	th:href="@{/resources/css/fonts/Korolev/stylesheet.css}" />
 <link rel="stylesheet" type="text/css"
 	th:href="@{/resources/css/fonts/font-awesome/css/font-awesome.min.css}" />
-<link rel="stylesheet" type="text/css"
-	th:href="@{/resources/css/fonts/Korolev_Condensed/stylesheet.css}" />
-<link rel="stylesheet" type="text/css"
-	th:href="@{/resources/css/fonts/Korolev_Compressed/stylesheet.css}" />
 
 <script th:src="@{/resources/js/jquery-1.11.3.min.js}"></script>
 
@@ -25,13 +23,15 @@
 
 </head>
 <body>
-	<div class="shadow-layer invisible" id="spinner">
+	<div class="shadow-layer" id="spinner">
 		<i class="fa fa-spinner fa-pulse fa-3x fa-fw"></i>
 	</div>
 
 	<div id="react_target"></div>
-<script
-		src="https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/js/adminbundle.js"></script>
+
+	<script th:src="(${deployment}=='LOCAL')?@{/resources/js/spinner.js}:(${jsFolder}+'/spinner.js')"></script>
+	
+	<script th:src="(${deployment}=='LOCAL')?@{/resources/js/adminbundle.js}:(${jsFolder}+'/adminbundle.js')"></script>
 
 	<!-- Alert_success -->
 	<div id="success-alert" class="alert invisible">

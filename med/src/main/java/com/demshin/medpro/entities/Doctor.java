@@ -21,6 +21,7 @@ import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
 import javax.persistence.Transient;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 
 @Entity
@@ -85,6 +86,7 @@ public class Doctor {
 
 	@JoinTable(name = "doctor_speciality", joinColumns = @JoinColumn(name = "doctor_id"), inverseJoinColumns = @JoinColumn(name = "speciality_id"))
 	@ManyToMany(fetch = FetchType.LAZY)
+	@JsonIgnore
 	private Set<Speciality> specialities;
 	
 	@Column(name="specialitiesInString")

@@ -12,13 +12,13 @@ public class Paginator {
 			if (cpage > 1) {
 				Map<String, Object> page = new HashMap<String, Object>();
 				page.put(Constants.PAGE_VALUE, 1);
-				page.put(Constants.PAGE_TEXT, Constants.FIRST);
-				page.put(Constants.PAGE_CLASS, Constants.FIRST);
+				page.put(Constants.PAGE_TEXT, 1);
+				page.put(Constants.PAGE_CLASS, Constants.PAGE_CLASS_NUMBER);
 				pages.add(page);
 				Map<String, Object> page2 = new HashMap<String, Object>();
 				page2.put(Constants.PAGE_VALUE, cpage - 1);
-				page2.put(Constants.PAGE_TEXT, Constants.PREVIOUS);
-				page2.put(Constants.PAGE_CLASS, Constants.PREVIOUS);
+				page2.put(Constants.PAGE_TEXT, Constants.PAGE_TEXT_PREVIOUS);
+				page2.put(Constants.PAGE_CLASS, Constants.PAGE_CLASS_PREVIOUS);
 				pages.add(page2);
 			}
 			for (int i = cpage - 3; i < cpage + 4; i++) {
@@ -26,27 +26,27 @@ public class Paginator {
 					Map<String, Object> page = new HashMap<String, Object>();
 					page.put(Constants.PAGE_VALUE, i);
 					page.put(Constants.PAGE_TEXT, i);
-					page.put(Constants.PAGE_CLASS, Constants.PAGE);
+					page.put(Constants.PAGE_CLASS, Constants.PAGE_CLASS_NUMBER);
 					pages.add(page);
 				}
 				if (i == cpage) {
 					Map<String, Object> page = new HashMap<String, Object>();
 					page.put(Constants.PAGE_VALUE, i);
 					page.put(Constants.PAGE_TEXT, i);
-					page.put(Constants.PAGE_CLASS, Constants.PAGE_CURRENT);
+					page.put(Constants.PAGE_CLASS, Constants.PAGE_CLASS_ACTIVE);
 					pages.add(page);
 				}
 			}
 			if (cpage < mpage) {
 				Map<String, Object> page = new HashMap<String, Object>();
 				page.put(Constants.PAGE_VALUE, cpage + 1);
-				page.put(Constants.PAGE_TEXT, Constants.NEXT);
-				page.put(Constants.PAGE_CLASS, Constants.NEXT);
+				page.put(Constants.PAGE_TEXT, Constants.PAGE_TEXT_NEXT);
+				page.put(Constants.PAGE_CLASS, Constants.PAGE_CLASS_NEXT);
 				pages.add(page);
 				Map<String, Object> page2 = new HashMap<String, Object>();
 				page2.put(Constants.PAGE_VALUE, mpage);
-				page2.put(Constants.PAGE_TEXT, Constants.LAST);
-				page2.put(Constants.PAGE_CLASS, Constants.LAST);
+				page2.put(Constants.PAGE_TEXT, mpage);
+				page2.put(Constants.PAGE_CLASS, Constants.PAGE_CLASS_NUMBER);
 				pages.add(page2);
 			}
 
