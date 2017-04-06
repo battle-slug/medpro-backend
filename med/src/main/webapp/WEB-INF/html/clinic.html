@@ -1,259 +1,464 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml"
-	xmlns:th="http://www.thymeleaf.org" lang="en">
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity4"
+	lang="pt">
 <head>
 <meta charset="UTF-8" />
+<meta name="_csrf" th:content="${_csrf.token}" />
+<meta name="_csrf_header" th:content="${_csrf.headerName}" />
+
+<link rel="stylesheet" type="text/css"
+	th:href="(${deployment}=='LOCAL')?@{/resources/css/spinner.min.css}:(${cssFolder}+'/spinner.min.css')" />
+
+<link rel="stylesheet" type="text/css"
+	th:href="@{/resources/css/fonts/font-awesome/css/font-awesome.min.css}" />
+
 <link rel="icon" type="image/ico"
 	th:href="@{/resources/images/favicon.ico}" />
 
 <link rel="stylesheet" type="text/css"
-	th:href="@{/resources/css/reset.css}" />
-<link rel="stylesheet" type="text/css"
 	th:href="@{/resources/css/fonts/Korolev/stylesheet.css}" />
-<link rel="stylesheet" type="text/css"
-	th:href="@{/resources/css/fonts/Korolev_Condensed/stylesheet.css}" />
-<link rel="stylesheet" type="text/css"
-	th:href="@{/resources/css/fonts/Korolev_Compressed/stylesheet.css}" />
 
 <link rel="stylesheet" type="text/css"
-	th:href="@{/resources/css/specialistas.css}" />
-<link rel="stylesheet" type="text/css"
-	th:href="@{/resources/css/example.css}" />
-<link rel="stylesheet" type="text/css"
-	th:href="@{/resources/css/index.css}" />
-
+	th:href="(${deployment}=='LOCAL')?@{/resources/css/user_clinic-page.min.css}:(${cssFolder}+'/user_clinic-page.min.css')" />
 
 <script src="http://code.jquery.com/jquery-1.10.2.js"></script>
-
-<title th:text="#{home.title}">Test</title>
+<title>Clinicas | MEDPRO</title>
 </head>
 
 <body>
-	<div id="container">
-		<div id="especialidade-container">
-			<div id="header">
-				<a href="/" class="search"></a> <a href="/" class="logo"></a>
-				<div class="lang">
-					<a href="/">EN</a> / <a href="" class="current">PT</a>
-				</div>
-			</div>
 
-			<div id="top-menu">
-				<div class="tabs">
-					<div class="button1active" th:text="#{clinics}">* Clínicas</div>
-					<a class="button2notactive" th:text="#{doctors}"
-						th:href="@{'/search/doctors'(speciality=${initialState.specialityId},region=${initialState.regionId},kids=${initialState.kids},home=${initialState.home},page=1,orderBy=${initialState.orderBy})}">*
-						Médicos</a> <span class="text" th:text="#{findyour}">Encontre o
-						seu médico ou clínica preferida</span> <span class="arrows"></span> <span
-						class="text" th:text="#{scheduleyour}">Marque a sua
-						consulta on-line!</span>
-				</div>
-
-				<div id="search">
-
-					<div id="especialidade-container">
-						<label for="especialidade" th:text="#{speciality.label}">Especialidade:
-						</label> <select name="speciality" id="especialidade">
-							<option value='all'></option>
-							<option th:each="speciality: ${specialities}"
-								th:value="${speciality.speciality_id}"
-								th:text="${speciality.specName}"
-								th:unless="${#lists.isEmpty(specialities)}">DefSpec0</option>
-							<option th:remove="all">DefSpec1</option>
-							<option th:remove="all">DefSpec2</option>
-							<option th:remove="all">DefSpec3</option>
-							<option th:remove="all">DefSpec4</option>
-						</select>
-					</div>
-
-					<div id="location-container">
-						<label for="location" th:text="#{region.label}">Localização:
-						</label> <select name="region" id="location">
-							<option value='all'></option>
-							<optgroup th:each="district: ${districts}" label="testDist"
-								th:label="${district.distName}">
-								<option th:each="region: ${district.regions}"
-									th:value="${region.region_id}" th:text="${region.regName}">TestReg</option>
-							</optgroup>
-							<optgroup th:remove="all" label="BAdfa;f"></optgroup>
-							<optgroup th:remove="all" label="bEja"></optgroup>
-							<optgroup th:remove="all" label="Braga">
-								<option>Amares</option>
-								<option>Barcelos</option>
-								<option>Braga</option>
-								<option>Cabeceiras de Basto</option>
-								<option>Celorico de Basto</option>
-							</optgroup>
-						</select>
-					</div>
-					<button id="pesquisar" th:text="#{search.button}">Pesquisar</button>
-				</div>
-			</div>
-
-			<div id="body">
-				<div class="main">
-					<div class="breadcrumbs">
-						<a href="/">Home</a> \ <a href="/search/clinics"
-							th:text="#{clinics}">Clinicas</a> \ <a
-							th:href="@{'/search/clinics'(speciality=${initialState.specialityId})}"
-							th:text="${specName}">Andrologia</a>\<a class="current"
-							th:text="${clinic.commercial_name}">Test Name</a>
-					</div>
-
-					<h1 th:text="#{clinics}+' '+${initialState.distName}">Clinicas
-						BRAGA</h1>
-					<span th:text="${clinic.regions.regName}">Caeceiras de Basto</span>
-
-
-
-
-					<div class="person">
-						<div class="photo">
-							<img class="regular"
-								th:src="@{/resources/pics/}+${clinic.image}+'.png'" /><br />
-						</div>
-
-
-						<div class="info">
-							<h1 th:text="${clinic.commercial_name}">SSSSSSSSS</h1>
-
-							<div class="description" th:text="${clinic.description}">TEST
-								DESCRIPTION</div>
-
-
-
-							<div class="break"></div>
-
-							<span class="worktime" th:text="#{schedule}+${clinic.schedule}">Horário:
-								9.00 - 19.00, intervalo: 13.00 - 14.00</span> <span
-								class="collapse endereco" th:text="${clinic.address}"></span>
-							<div class="break"></div>
-
-							<div>
-								<iframe width="520" height="250" frameBorder="0"
-									allowfullscreen="true" style="border: 0"
-									th:src="${beans.utils.GOOGLE+beans.utils.encodeUrl(clinic.address)}">
-								</iframe>
-							</div>
-
-
-
-							<div class="rating">
-								<span class="title" th:text="#{rating}">Rating</span> <span
-									class="bal" th:text="${clinic.rating}">9</span> <span
-									class="total-bal">/10</span>
-							</div>
-
-							<div class="avaliacoes">
-								<span class="title" th:text="#{reviews}">Avaliações</span> <span
-									class="bal" th:text="${clinic.reviewsNumber}">8</span>
-							</div>
-							<div class="break"></div>
-						</div>
-
-
-					</div>
-
-					<div class="break"></div>
-
-					<hr />
-
-					<div id="clinica-menu">
-						<a href="" class="current" th:text="#{doctors}">Médicos</a> <a
-							href="" th:text="#{reviews}">Avaliações</a> <a href=""
-							th:text="#{deals}">Ações</a>
-					</div>
-
-					<div th:each="person: ${clinic.doctors}">
-						<div class="break"></div>
-
-						<div class="person">
-							<div class="photo">
-								<img class="circular"
-									th:src="@{/resources/pics/}+${person.image}+'.png'" /><br />
-								<span th:text="#{experience}">experiencia</span><br /> <span
-									th:text="${#dates.year(#dates.createNow())-person.startedWorking}">100</span>
-								<span th:text="#{years}">anos</span>
-							</div>
-
-							<div class="info">
-								<h1 th:text="${person.firstName}+' '+${person.lastName}">Tiago
-									Pereira</h1>
-								<div class="person-speciality">
-									<span th:each="spec: ${person.specialities}"
-										th:text="${spec.specName}+' '">experiencia</span>
-								</div>
-
-								<div class="person-description" th:text="${person.description}">TEST
-									DESCRIPTION</div>
-								<span class="marcar" th:text="#{scheduleanappointment}">Marcar
-									consulta</span>
-
-								<div class="price">
-									<span class="title" th:text="#{price}">Preço:</span> <span
-										class="coast" th:text="${person.price}+' €'">49 €</span>
-								</div>
-
-								<div class="break"></div>
-
-								<div class="rating">
-									<span class="title" th:text="#{rating}">Rating</span> <span
-										class="bal" th:text="${person.rating}">9</span> <span
-										class="total-bal">/10</span>
-								</div>
-
-								<div class="avaliacoes">
-									<span class="title" th:text="#{reviews}">Avaliações</span> <span
-										class="bal" th:text="${person.reviewsNumber}">8</span>
-								</div>
-
-							</div>
-						</div>
-					</div>
-					<hr />
-
-					<div class="break"></div>
-
-					<div id="parcedias">
-						Clínicas parecidas:
-						<div class="person" th:each="clinic: ${initialState.similars}">
-							<a th:href="@{'/clinics/'+${clinic.clinic_id}}"><img
-								class="regular-parecidos"
-								th:src="@{/resources/pics/}+${clinic.image}+'.png'" /></a> <a
-								th:href="@{'/clinic/'+${clinic.clinic_id}}" class="name"
-								th:text="${clinic.commercial_name}">Jorge Carlos</a> <span
-								data-rating="0" th:text="${clinic.rating}">8</span> <span
-								data-aval="0" th:text="${clinic.reviewsNumber}">3</span>
-						</div>
-					</div>
-
-					<div class="break"></div>
-
-					<div class="bottom-text" th:text="#{bottomtext}">Deixe-nos os
-						seus comentários. Eles permitem-nos tornar o nosso serviço melhor
-						e mais conveniente para si</div>
-				</div>
-
-				<div class="specs">
-					<h1 th:text="#{allspecialities}">Todas as especialidades</h1>
-					<ul>
-						<li th:each="spec: ${specialities}"><a
-							th:href="@{/search/clinics?speciality=}+${spec.speciality_id}"
-							th:value="${spec}" th:text="${spec.specName}"></a></li>
-					</ul>
-				</div>
-				<div class="break"></div>
-			</div>
-			<img id="index-logo" th:src="@{/resources/images/logo.png}"
-				src="../resources/images/logo.png" />
-		</div>
-
+	<div class="shadow-layer" id="spinner">
+		<i class="fa fa-spinner fa-pulse fa-3x fa-fw"></i>
 	</div>
-	<!-- 	<script th:inline="javascript">
+
+	<div id="react_target">
+		<div class="container container--user">
+			<header class="page-header" th:include="fragments :: header"></header>
+
+			<section class="main">
+				<section class="main__header">
+					<div class="select">
+						<ul class="select__tabs">
+							<li class="select__tabs-item"><a class="select__tabs-link"
+								href="/search/clinics"> <span class="select__tabs-link-text">Clínicas</span>
+							</a></li>
+							<li class="select__tabs-item"><a class="select__tabs-link"
+								href="/search/doctors"> <span class="select__tabs-link-text">Médicos</span>
+							</a></li>
+						</ul>
+						<div class="select__search">
+							<!-- Select-1 -->
+							<div class="Select Select--single is-searchable">
+								<div class="Select-control">
+									<select name="speciality" id="especialidade">
+										<option value='all'></option>
+										<option th:each="speciality: ${specialities}"
+											th:value="${speciality.speciality_id}"
+											th:text="${speciality.specName}"
+											th:unless="${#lists.isEmpty(specialities)}">DefSpec0</option>
+										<option th:remove="all">DefSpec1</option>
+										<option th:remove="all">DefSpec2</option>
+										<option th:remove="all">DefSpec3</option>
+										<option th:remove="all">DefSpec4</option>
+									</select>
+								</div>
+							</div>
+							<!-- Select-2 -->
+							<div class="Select Select--single is-searchable">
+								<div class="Select-control">
+									<select name="region" id="location">
+										<option value='all'></option>
+										<optgroup th:each="district: ${districts}" label="testDist"
+											th:label="${district.distName}">
+											<option th:each="region: ${district.regions}"
+												th:value="${region.region_id}" th:text="${region.regName}">TestReg</option>
+										</optgroup>
+										<optgroup th:remove="all" label="BAdfa;f"></optgroup>
+										<optgroup th:remove="all" label="bEja"></optgroup>
+										<optgroup th:remove="all" label="Braga">
+											<option>Amares</option>
+											<option>Barcelos</option>
+											<option>Braga</option>
+											<option>Cabeceiras de Basto</option>
+											<option>Celorico de Basto</option>
+										</optgroup>
+									</select>
+								</div>
+							</div>
+						</div>
+					</div>
+				</section>
+				<section class="main__content">
+					<section class="main__content-block">
+						<nav class="breadcrumbs">
+							<ul class="breadcrumbs__list">
+								<li class="breadcrumbs__item"><a href="/"
+									class="breadcrumbs__link">Home</a></li>
+								<li class="breadcrumbs__item"><a href="/search/clinics"
+									class="breadcrumbs__link">Clinicas</a></li>
+								<li class="breadcrumbs__item breadcrumbs__item--active"><a
+									th:text="${clinic.commercial_name}" class="breadcrumbs__link">Clínica
+										Pediátrica De Braga Lda</a></li>
+							</ul>
+						</nav>
+
+						<section class="main__content-wrapper">
+							<h1 class="main__content-header">
+								<span th:text="${clinic.commercial_name}">Clínica
+									Pediátrica De Braga Lda</span>
+							</h1>
+							<div class="rating">
+								<div class="rating__block">
+									<span class="rating__name">Rating</span> <span
+										th:text="${clinic.rating}" class="rating__value">10</span> <span
+										class="rating__overall">5</span>
+								</div>
+								<div class="rating__block">
+									<span class="rating__name">Avaliações</span> <span
+										th:text="${clinic.reviewsNumber}" class="rating__value">8</span>
+								</div>
+							</div>
+						</section>
+						<div class="main__content-additional">
+							<a
+								th:href="@{'/search/'+${initialState.searchType}(region=${clinic.regions.region_id})}"
+								th:text="${initialState.distName}+', '+${clinic.regions.regName}">Cabeceiras
+								de Basto</a>
+						</div>
+						<section class="doctor doctor--user doctor--doctor-page">
+							<article class="doctor__item">
+								<div class="doctor__image doctor__image--clinic-image">
+									<a th:href="@{'/clinics/'+${clinic.clinic_id}}"> <img
+										th:src="(${deployment}=='LOCAL')?@{/resources/pics/}+${clinic.image}+'.png':(${userImagesFolder}+'/clinic.image')"
+										width="115" height="115">
+									</a>
+								</div>
+								<div class="doctor__block">
+									<p th:text="${clinic.description}" class="doctor__describe">Clínica
+										moderna "Apple" fornece seus pacientes com serviços de
+										qualidade nas seguintes áreas: Diagnóstico, mammalogy,
+										cosmetologia, ambulância, medicina regenerativa,
+										dispanzerizatsiya, ginecologia, traumatologia e muito mais. Os
+										médicos do centro são bastante experiente e competente, e
+										capaz de lidar com os procedimentos de qualquer complexidade.</p>
+									<!-- Address -->
+									<div class="doctor__contacts">
+										<!-- For schedule -->
+										<div class="doctor__contacts-item">
+											<span class="doctor__contacts-title">Horario</span> <span
+												th:text="${clinic.schedule}" class="doctor__contacts-data">9.00
+												— 19.00</span>
+										</div>
+										<span class="doctor__contacts-title">Address</span> <span
+											th:text="${clinic.address}" class="doctor__contacts-data">Braga,
+											Aparecao, Avenida General Norton de Matos, 13-2º</span>
+										<!-- Show/hide map	 -->
+										<input type="checkbox"
+											th:id="'show-clinic-map-'+${clinic.clinic_id}"
+											class="show-input show-input--map"> <label
+											th:for="'show-clinic-map-'+${clinic.clinic_id}"
+											class="show-label show-label--map"></label>
+
+										<div class="map">
+											<iframe width="540" height="450" frameBorder="0"
+												allowfullscreen="true" style="border: 0"
+												th:src="${@constants.GOOGLE+@utils.encodeUrl(clinic.address)}">
+											</iframe>
+										</div>
+									</div>
+
+								</div>
+								<section class="doctor__section">
+									<ul class="doctor__tabs">
+										<li class="doctor__tabs-item"><a href="#doctors"
+											class="doctor__tabs-link"> <span
+												class="doctor__tabs-link-text">Médicos</span>
+										</a></li>
+										<li class="doctor__tabs-item"><a href="#reviews"
+											class="doctor__tabs-link"> <span
+												class="doctor__tabs-link-text">Avaliações</span>
+										</a></li>
+										<li class="doctor__tabs-item doctor__tabs-item--active"><a
+											href="#discounts" class="doctor__tabs-link"> <span
+												class="doctor__tabs-link-text">Promoções</span>
+										</a></li>
+									</ul>
+
+									<ul class="doctor doctor--clinic-page invisible"
+										id="doctors-list">
+										<li th:each="person: ${clinicDoctors}" class="doctor__item">
+											<div class="doctor__image">
+												<img
+													th:src="(${deployment}=='LOCAL')?@{/resources/pics/}+${person.image}+'.png':(${userImagesFolder}+'/person.image')"
+													alt="Doctor's name" width="115" height="115">
+											</div>
+											<div class="doctor__block">
+												<div class="doctor__title">
+													<h2 class="doctor__name">
+														<a th:href="@{'/doctors/'+${person.doctor_id}}"
+															th:text="${person.firstName}+' '+${person.lastName}">Francisco
+															Avares</a>
+													</h2>
+													<!-- Rating -->
+													<div class="rating">
+														<div class="rating__block">
+															<span class="rating__name">Rating</span> <span
+																th:text="${person.rating}" class="rating__value">10</span>
+															<span class="rating__overall">5</span>
+														</div>
+														<div class="rating__block">
+															<span class="rating__name">Avaliações</span> <span
+																th:text="${person.reviewsNumber}" class="rating__value">8</span>
+														</div>
+													</div>
+												</div>
+												<div class="doctor__specs">
+													<span th:text="${person.specialitiesInString}">Urologia</span>
+												</div>
+												<p th:text="${person.description}" class="doctor__describe">Ele
+													é especialista no tratamento, diagnóstico de doenças do
+													aparelho geniturinário no homem, do trato urinário em
+													mulheres. Profissionalmente tratar a infertilidade
+													masculina, adenoma de próstata, impotência, disfunção
+													erétil, litíase urinária, e outros. Dr. Pereira cirurgia
+													urológica carrega diferentes graus de complexidade.</p>
+												<!-- Experience and price -->
+												<div
+													class="doctor__additional doctor__additional--experience">
+													<span>Esperiência</span> <span
+														th:text="${#calendars.format(#calendars.createNow(), 'yyyy')}-${person.startedWorking} + ' anos'"
+														class="doctor__additional-value">33 anos</span>
+												</div>
+												<div class="doctor__additional">
+													<span>Preço</span> <span th:text="${person.price}+' €'"
+														class="doctor__additional-value">49€</span>
+												</div>
+												<button type="button" class="btn btn--center btn--small">
+													<span>Marcar consulta</span>
+												</button>
+											</div>
+										</li>
+									</ul>
+									<ul class="admin-list admin-list--reviews invisible"
+										id="reviews-list">
+										<li th:each="review: ${clinicReviews}"
+											class="admin-list__line">
+											<!-- Client -->
+											<div class="admin-list__block">
+												<div th:text="${review.authorName}" class="admin-list__item">Alex
+													Demchine</div>
+											</div> <!-- Rating -->
+											<div class="admin-list__block">
+												<div class="rating__block">
+													<span th:text="${review.score}" class="rating__value">4</span>
+													<span class="rating__overall">5</span>
+												</div>
+											</div> <!-- Date -->
+											<div class="admin-list__block">
+												<div
+													th:text="${#dates.format(new java.util.Date(review.created), 'DD/MM/YYYY')}"
+													class="admin-list__item">18/06/16</div>
+											</div> <!-- Opened review -->
+											<section class="review">
+												<div class="review__block">
+													<p th:text="${review.reviewText}" class="review__describe">Ele
+														é especialista no tratamento, diagnóstico de doenças do
+														aparelho geniturinário no homem, do trato urinário em
+														mulheres. Profissionalmente tratar a infertilidade
+														masculina, adenoma de próstata, impotência, disfunção
+														erétil, litíase urinária, e outros. Dr. Pereira cirurgia
+														urológica carrega diferentes graus de complexidade.</p>
+												</div>
+											</section>
+										</li>
+									</ul>
+									<ul class="promotion promotion--user" id="discounts-list">
+										<li th:each="discount: ${clinicDiscounts}"
+											class="promotion__item">
+											<div class="promotion__header">
+												<h2 th:text="${discount.title}" class="promotion__title">Promoção
+													1</h2>
+												<div class="promotion__specs">
+													<span th:text="${discount.specialitiesInString}">Urologia</span>
+												</div>
+											</div>
+											<div class="promotion__block">
+												<div class="promotion__valid">
+													<span class="promotion__valid-text">valido até</span> <span
+														th:text="${#dates.format(new java.util.Date(discount.validTo), 'DD/MM/YYYY')}"
+														class="promotion__valid-text promotion__valid-text--date">12</span>
+												</div>
+												<div class="promotion__banner">
+													<img
+														th:src="(${deployment}=='LOCAL')?@{/resources/pics/}+${discount.image}+'.png':(${userImagesFolder}+'/discount.image')"
+														width="520" height="150">
+												</div>
+											</div>
+											<p th:text="${discount.text}" class="promotion__describe">Ele
+												é especialista no tratamento, diagnóstico de doenças do
+												aparelho geniturinário no homem, do trato urinário em
+												mulheres. Profissionalmente tratar a infertilidade
+												masculina, adenoma de próstata, impotência, disfunção
+												erétil, litíase urinária, e outros. Dr. Pereira cirurgia
+												urológica carrega diferentes graus de complexidade.</p>
+										</li>
+									</ul>
+								</section>
+
+								<section class="doctor__section">
+									<h3 class="doctor__header">Clínicas parecidos</h3>
+									<ul class="doctor doctor--user doctor--recommend">
+										<li th:each="clinic: ${initialState.similars}"
+											class="doctor__item">
+											<div class="doctor__image doctor__image--clinic-image">
+												<a th:href="@{'/clinics/'+${clinic.clinic_id}}"> <img
+													th:src="(${deployment}=='LOCAL')?@{/resources/pics/}+${clinic.image}+'.png':(${userImagesFolder}+'/clinic.image')"
+													width="115" height="115">
+												</a>
+											</div>
+											<div class="doctor__block">
+												<div class="doctor__title">
+													<h2 class="doctor__name">
+														<a th:href="@{'/clinics/'+${clinic.clinic_id}}"
+															th:text="${clinic.commercial_name}">Clínica
+															Ortopédica Portugal em Rio de Janeiro</a>
+													</h2>
+													<!-- Rating -->
+													<div class="rating">
+														<div class="rating__block">
+															<span class="rating__name">Rating</span> <span
+																th:text="${clinic.rating}" class="rating__value">10</span>
+															<span class="rating__overall">5</span>
+														</div>
+														<div class="rating__block">
+															<span class="rating__name">Avaliações</span> <span
+																th:text="${clinic.reviewsNumber}" class="rating__value">8</span>
+														</div>
+													</div>
+												</div>
+												<!-- Address -->
+												<div class="doctor__contacts">
+													<!-- For schedule -->
+													<div class="doctor__contacts-item">
+														<span class="doctor__contacts-title">Horario</span> <span
+															th:text="${clinic.schedule}"
+															class="doctor__contacts-data">9.00 — 19.00</span>
+													</div>
+													<span class="doctor__contacts-title">Address</span> <span
+														th:text="${clinic.address}" class="doctor__contacts-data">Braga,
+														Aparecao, Avenida General Norton de Matos, 13-2º</span>
+													<!-- Show/hide map	 -->
+													<input type="checkbox"
+														th:id="'show-clinic-map-'+${clinic.clinic_id}"
+														class="show-input show-input--map"> <label
+														th:for="'show-clinic-map-'+${clinic.clinic_id}"
+														class="show-label show-label--map"></label>
+
+													<div class="map">
+														<iframe width="540" height="450" frameBorder="0"
+															allowfullscreen="true" style="border: 0"
+															th:src="${@constants.GOOGLE+@utils.encodeUrl(clinic.address)}">
+														</iframe>
+													</div>
+												</div>
+												<button type="button" class="btn btn--center btn--small">
+													<span>Marcar consulta</span>
+												</button>
+											</div>
+										</li>
+									</ul>
+								</section>
+
+
+							</article>
+						</section>
+					</section>
+
+					<!-- Right side block -->
+					<section class="main__side-block"
+						th:include="fragments :: right-side-block"></section>
+					<!--  -->
+
+				</section>
+
+
+			</section>
+			<!-- Footer -->
+			<footer class="page-footer" th:include="fragments :: footer"></footer>
+			<!--  -->
+		</div>
+	</div>
+
+	<script
+		th:src="(${deployment}=='LOCAL')?@{/resources/js/spinner.js}:(${jsFolder}+'/spinner.js')"></script>
+
+	<script th:inline="javascript">
 		var jsonString = /*[[${stringInitState}]]*/
 		window.__INITIAL_STATE__ = JSON.parse(jsonString)
 	</script>
-	<script th:src="@{/resources/js/main.js}"></script> -->
+
+	<script
+		th:src="(${deployment}=='LOCAL')?@{/resources/js/main.js}:(${jsFolder}+'/main.js')"></script>
+
+	<!-- Alert_success -->
+	<div id="success-alert" class="alert invisible">
+		<div class="alert-block alert-block--success">
+			<h2 class="alert__title">Sucesso</h2>
+			<p id="success-header" class="alert__text alert__text--additional"></p>
+			<p id="success-text" class="alert__text"></p>
+			<button id="success-alert-closeButton" class="btn btn--center">
+				<span>Fechar</span>
+			</button>
+			<a id="success-alert-close" class="alert__close"> <i
+				class="fa fa-close" aria-hidden="true"></i>
+			</a>
+		</div>
+	</div>
+
+	<!-- Alert_fail -->
+	<div id="fail-alert" class="alert invisible">
+		<div class="alert-block alert-block--fail">
+			<h2 class="alert__title">
+				<span>Erro</span> <span class="thin"></span>
+			</h2>
+			<p id="fail-header" class="alert__text alert__text--additional"></p>
+			<p id="fail-text" class="alert__text"></p>
+			<p class="alert__text alert__text--error">
+				<span>Se o erro aparecer novamente, por favor escreva para o</span>
+				<a>Suporte ao Cliente</a>
+			</p>
+			<button id="fail-alert-closeButton" class="btn btn--center">
+				<span>Fechar</span>
+			</button>
+			<a id="fail-alert-close" class="alert__close"> <i
+				class="fa fa-close" aria-hidden="true"></i>
+			</a>
+		</div>
+	</div>
+
+	<!-- Alert_confirm -->
+	<div id="confirm-alert" class="alert invisible">
+		<div class="alert-block alert-block--confirm">
+			<h2 id="confirm-header" class="alert__title"></h2>
+			<p id="confirm-text" class="alert__text alert__text--additional"></p>
+
+			<p class="alert__text alert__text--warning">
+				<span class="attention">Atenção!</span> <span>Você não pode
+					cancelar a sua escolha</span>
+			</p>
+			<button id="confirm-button" class="btn btn--yes">
+				<span>Sim</span>
+			</button>
+			<button id="confirm-alert-closeButton" class="btn btn--no">
+				<span>Não</span>
+			</button>
+			<a id="confirm-alert-close" class="alert__close"> <i
+				class="fa fa-close" aria-hidden="true"></i>
+			</a>
+		</div>
+	</div>
 </body>
 
 </html>

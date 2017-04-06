@@ -197,8 +197,9 @@
 										<li th:each="clinic: ${person.clinics}"
 											class="doctor__clinics-list-item">
 											<div class="doctor__contacts">
-												<div th:text="${clinic.commercial_name}"
-													class="doctor__contacts-clinic">Apple Clinic</div>
+												<a th:href="@{'/clinics/'+${clinic.id.clinic_id}}"
+													th:text="${clinic.commercial_name}"
+													class="doctor__contacts-clinic">Apple Clinic</a>
 												<div class="doctor__contacts-item">
 													<span class="doctor__contacts-title">Address</span> <span
 														th:text="${clinic.address}" class="doctor__contacts-data">Braga,

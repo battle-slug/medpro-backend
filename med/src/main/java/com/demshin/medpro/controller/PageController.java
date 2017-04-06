@@ -36,6 +36,8 @@ import com.demshin.medpro.entities.Counters;
 import com.demshin.medpro.entities.District;
 import com.demshin.medpro.entities.Doctor;
 import com.demshin.medpro.entities.DoctorSimilar;
+import com.demshin.medpro.entities.Promo;
+import com.demshin.medpro.entities.Review;
 import com.demshin.medpro.entities.Speciality;
 import com.demshin.medpro.service.AppointmentService;
 import com.demshin.medpro.service.ClinicService;
@@ -45,6 +47,8 @@ import com.demshin.medpro.service.DoctorProfileService;
 import com.demshin.medpro.service.DoctorService;
 import com.demshin.medpro.service.DoctorSimilarService;
 import com.demshin.medpro.service.EnvironmentVariablesAndProperties;
+import com.demshin.medpro.service.PromoService;
+import com.demshin.medpro.service.ReviewService;
 import com.demshin.medpro.service.SpecialityService;
 import com.demshin.medpro.util.Constants;
 import com.demshin.medpro.util.Paginator;
@@ -72,6 +76,9 @@ public class PageController {
 	DoctorService docService;
 
 	@Autowired
+	ReviewService reviewService;
+
+	@Autowired
 	ClinicService clinService;
 
 	@Autowired
@@ -82,6 +89,9 @@ public class PageController {
 
 	@Autowired
 	AppointmentService appointmentService;
+
+	@Autowired
+	PromoService promoService;
 
 	@Autowired
 	EnvironmentVariablesAndProperties environmentVariablesAndProperties;
@@ -119,7 +129,8 @@ public class PageController {
 				model.addAttribute("deployment", environmentVariablesAndProperties.getDeployment());
 				model.addAttribute("cssFolder", environmentVariablesAndProperties.getCssFolder());
 				model.addAttribute("jsFolder", environmentVariablesAndProperties.getJsFolder());
-				model.addAttribute("picFolder", environmentVariablesAndProperties.getServiceImagesFolder());
+				model.addAttribute("picFolder",
+				        environmentVariablesAndProperties.getServiceImagesFolder());
 				return "admin_panel";
 			} else {
 				logger.info("Not authorized to access clinic admin page!");
@@ -149,7 +160,8 @@ public class PageController {
 				model.addAttribute("deployment", environmentVariablesAndProperties.getDeployment());
 				model.addAttribute("cssFolder", environmentVariablesAndProperties.getCssFolder());
 				model.addAttribute("jsFolder", environmentVariablesAndProperties.getJsFolder());
-				model.addAttribute("picFolder", environmentVariablesAndProperties.getServiceImagesFolder());
+				model.addAttribute("picFolder",
+				        environmentVariablesAndProperties.getServiceImagesFolder());
 				return "superuser_panel";
 			} else {
 				logger.info("Not authorized to access superuser admin page!");
@@ -434,13 +446,22 @@ public class PageController {
 		initialState.setNetwork(Constants.ALL);
 		initialState.setRegionId(region_id);
 		initialState.setSpecialityId(speciality_id);
-		initialState.setSearchType("doctors");
+		initialState.setSearchType("clinics");
 		initialState.setHome(Constants.ALL);
 		initialState.setKids(Constants.ALL);
 		initialState.setOptionsReg(new ArrayList());
 		initialState.setOptionsSpec(new ArrayList());
 		initialState.setClinic(clinic);
+		List<Doctor> clinicDoctors = docService.getListByClinicAndSpeciality(clinic_id,
+		        speciality_id);
+		model.addAttribute("clinicDoctors", clinicDoctors);
+		initialState.setClindocs(clinicDoctors);
+		List<Promo> clinicDiscounts = (List<Promo>) promoService.getByClinicAndSpecialityAndRegion(
+		        clinic_id, Constants.ALL, Constants.ALL, Constants.PAGE_SIZE, 1).getResultList();
+		model.addAttribute("clinicDiscounts", clinicDiscounts);
 
+		List<Review> clinicReviews = reviewService.getByClinicIdI(Long.parseLong(clinic_id));
+		model.addAttribute("clinicReviews", clinicReviews);
 		List<Clinic> similars = clinService.getAlike(clinic);
 		model.addAttribute("similars", similars);
 		initialState.setSimilars(similars);
@@ -521,7 +542,7 @@ public class PageController {
 	        @RequestParam(value = "t", defaultValue = "-") String token)
 	        throws NoHandlerFoundException {
 
-		 if (id.matches("[0-9]+") || !token.matches("[0-9a-zA-Z]+")) {
+		if (id.matches("[0-9]+") || !token.matches("[0-9a-zA-Z]+")) {
 			Appointment appointment = appointmentService.get(Long.parseLong(id));
 			if (appointment != null && token.equals(appointment.getToken())) {
 				DoctorProfileDTO doctorProfile = doctorProfileService

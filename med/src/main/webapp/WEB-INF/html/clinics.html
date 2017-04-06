@@ -41,11 +41,11 @@
 				<section class="main__header">
 					<div class="select">
 						<ul class="select__tabs">
-							<li class="select__tabs-item select__tabs-item--active"><a class="select__tabs-link"
-								> <span class="select__tabs-link-text">Clínicas</span>
+							<li class="select__tabs-item select__tabs-item--active"><a
+								class="select__tabs-link"> <span
+									class="select__tabs-link-text">Clínicas</span>
 							</a></li>
-							<li class="select__tabs-item"><a
-								class="select__tabs-link"
+							<li class="select__tabs-item"><a class="select__tabs-link"
 								th:href="@{'/search/doctors'(speciality=${initialState.specialityId},region=${initialState.regionId},kids=${initialState.kids},home=${initialState.home},page=1,orderBy=${initialState.orderBy})}">
 									<span class="select__tabs-link-text">Médicos</span>
 							</a></li>
@@ -235,7 +235,7 @@
 	<script
 		th:src="(${deployment}=='LOCAL')?@{/resources/js/spinner.js}:(${jsFolder}+'/spinner.js')"></script>
 
-		<script th:inline="javascript">
+	<script th:inline="javascript">
 		var jsonString = /*[[${stringInitState}]]*/
 		window.__INITIAL_STATE__ = JSON.parse(jsonString)
 	</script>
