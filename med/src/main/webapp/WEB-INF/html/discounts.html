@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity4"
+	lang="pt">
+<head>
+<meta charset="UTF-8" />
+<meta name="_csrf" th:content="${_csrf.token}" />
+<meta name="_csrf_header" th:content="${_csrf.headerName}" />
+
+<link rel="stylesheet" type="text/css"
+	th:href="(${deployment}=='LOCAL')?@{/resources/css/spinner.min.css}:(${cssFolder}+'/spinner.min.css')" />
+
+<link rel="stylesheet" type="text/css"
+	th:href="@{/resources/css/fonts/font-awesome/css/font-awesome.min.css}" />
+
+<link rel="icon" type="image/ico"
+	th:href="@{/resources/images/favicon.ico}" />
+
+<link rel="stylesheet" type="text/css"
+	th:href="@{/resources/css/fonts/Korolev/stylesheet.css}" />
+
+<link rel="stylesheet" type="text/css"
+	th:href="(${deployment}=='LOCAL')?@{/resources/css/user_discounts.min.css}:(${cssFolder}+'/user_discounts.min.css')" />
+
+<script th:src="@{/resources/js/jquery-1.11.3.min.js}"></script>
+<script src="https://www.google.com/recaptcha/api.js" async="true"
+	defer="true"></script>
+	
+<title>Promoções | MEDPRO</title>
+</head>
+
+<body>
+	<div class="shadow-layer" id="spinner">
+		<i class="fa fa-spinner fa-pulse fa-3x fa-fw"></i>
+	</div>
+	<div id="react_target">
+		<div class="container container--user">
+
+			<header class="page-header">
+				<a href="/" class="logo"></a> <a href="/login"
+					class="page-header__login"> <i class="fa fa-lock"
+					aria-hidden="true"></i> <span>Login for clinics</span>
+				</a> <a class="promo-btn">Promoções</a>
+			</header>
+
+			<section class="main">
+				<section class="main__header">
+					<div class="select">
+						<ul class="select__tabs">
+							<li class="select__tabs-item"><a class="select__tabs-link"
+								href="/search/clinics"> <span class="select__tabs-link-text">Clínicas</span>
+							</a></li>
+							<li class="select__tabs-item"><a class="select__tabs-link"
+								href="/search/doctors"> <span class="select__tabs-link-text">Médicos</span>
+							</a></li>
+						</ul>
+						<div class="select__search">
+							<!-- Select-1 -->
+							<div class="Select Select--single is-searchable">
+								<div class="Select-control">
+									<select name="speciality" id="especialidade">
+										<option value='all'></option>
+										<option th:each="speciality: ${specialities}"
+											th:value="${speciality.speciality_id}"
+											th:text="${speciality.specName}"
+											th:unless="${#lists.isEmpty(specialities)}">DefSpec0</option>
+										<option th:remove="all">DefSpec1</option>
+										<option th:remove="all">DefSpec2</option>
+										<option th:remove="all">DefSpec3</option>
+										<option th:remove="all">DefSpec4</option>
+									</select>
+								</div>
+							</div>
+							<!-- Select-2 -->
+							<div class="Select Select--single is-searchable">
+								<div class="Select-control">
+									<select name="region" id="location">
+										<option value='all'></option>
+										<optgroup th:each="district: ${districts}" label="testDist"
+											th:label="${district.distName}">
+											<option th:each="region: ${district.regions}"
+												th:value="${region.region_id}" th:text="${region.regName}">TestReg</option>
+										</optgroup>
+										<optgroup th:remove="all" label="BAdfa;f"></optgroup>
+										<optgroup th:remove="all" label="bEja"></optgroup>
+										<optgroup th:remove="all" label="Braga">
+											<option>Amares</option>
+											<option>Barcelos</option>
+											<option>Braga</option>
+											<option>Cabeceiras de Basto</option>
+											<option>Celorico de Basto</option>
+										</optgroup>
+									</select>
+								</div>
+							</div>
+						</div>
+					</div>
+				</section>
+
+				<section class="main__content">
+					<section class="main__content-block">
+						<!-- Breadcrumbs -->
+						<nav class="breadcrumbs">
+							<ul class="breadcrumbs__list">
+								<li class="breadcrumbs__item"><a href="/"
+									class="breadcrumbs__link">Home</a></li>
+								<li class="breadcrumbs__item breadcrumbs__item--active"><a
+									class="breadcrumbs__link">Promoções</a></li>
+							</ul>
+						</nav>
+						<h1 class="main__content-header">
+							<span>Promoções</span>
+
+						</h1>
+						<h1 th:text="${specName}">Andrologia</h1>
+
+						<ul class="promotion promotion--user">
+							<li class="promotion__item" th:each="discount: ${discounts}">
+								<div class="promotion__header">
+									<h2 class="promotion__title" th:text="${discount.title}">Promoção
+										1</h2>
+
+									<div class="promotion__specs">
+										<span th:text="${discount.specialitiesInString}">Urologia</span>
+									</div>
+								</div>
+								<div class="promotion__block">
+									<div class="promotion__valid">
+										<span class="promotion__valid-text">valido até</span> <span
+											th:text="${#dates.format(new java.util.Date(discount.validTo), 'dd')}"
+											class="promotion__valid-text promotion__valid-text--date">12</span>
+										<span class="promotion__valid-text"
+											th:text="${'de ' + @utils.formatDatePT(new java.util.Date(discount.validTo), 'MMMM YYYY')}">testdate
+											2015</span>
+									</div>
+									<div class="promotion__banner">
+										<img
+											th:src="(${deployment}=='LOCAL')?@{/resources/pics/}+${discount.image}+'.png':(${userImagesFolder}+'/discount.image')"
+											width="520" height="150">
+									</div>
+								</div>
+								<p th:text="${discount.text}" class="promotion__describe">Ele
+									é especialista no tratamento, diagnóstico de doenças do
+									aparelho geniturinário no homem, do trato urinário em mulheres.
+									Profissionalmente tratar a infertilidade masculina, adenoma de
+									próstata, impotência, disfunção erétil, litíase urinária, e
+									outros. Dr. Pereira cirurgia urológica carrega diferentes graus
+									de complexidade.</p>
+							</li>
+						</ul>
+
+						<!-- Pagination -->
+						<ul class="page-nav" th:include="fragments :: pagination"></ul>
+						<!--  -->
+					</section>
+					<!-- Right side block -->
+					<section class="main__side-block"
+						th:include="fragments :: right-side-block"></section>
+					<!--  -->
+				</section>
+			</section>
+			<!-- Footer -->
+			<footer class="page-footer" th:include="fragments :: footer"></footer>
+			<!--  -->
+		</div>
+	</div>
+	<script
+		th:src="(${deployment}=='LOCAL')?@{/resources/js/spinner.js}:(${jsFolder}+'/spinner.js')"></script>
+
+	<script th:inline="javascript">
+		var jsonString = /*[[${stringInitState}]]*/
+		window.__INITIAL_STATE__ = JSON.parse(jsonString)
+	</script>
+
+<!-- 	<script
+		th:src="(${deployment}=='LOCAL')?@{/resources/js/main.js}:(${jsFolder}+'/main.js')"></script> -->
+
+	<!-- Alert_success -->
+	<div id="success-alert" class="alert invisible">
+		<div class="alert-block alert-block--success">
+			<h2 class="alert__title">Sucesso</h2>
+			<p id="success-header" class="alert__text alert__text--additional"></p>
+			<p id="success-text" class="alert__text"></p>
+			<button id="success-alert-closeButton" class="btn btn--center">
+				<span>Fechar</span>
+			</button>
+			<a id="success-alert-close" class="alert__close"> <i
+				class="fa fa-close" aria-hidden="true"></i>
+			</a>
+		</div>
+	</div>
+
+	<!-- Alert_fail -->
+	<div id="fail-alert" class="alert invisible">
+		<div class="alert-block alert-block--fail">
+			<h2 class="alert__title">
+				<span>Erro</span> <span class="thin"></span>
+			</h2>
+			<p id="fail-header" class="alert__text alert__text--additional"></p>
+			<p id="fail-text" class="alert__text"></p>
+			<p class="alert__text alert__text--error">
+				<span>Se o erro aparecer novamente, por favor escreva para o</span>
+				<a>Suporte ao Cliente</a>
+			</p>
+			<button id="fail-alert-closeButton" class="btn btn--center">
+				<span>Fechar</span>
+			</button>
+			<a id="fail-alert-close" class="alert__close"> <i
+				class="fa fa-close" aria-hidden="true"></i>
+			</a>
+		</div>
+	</div>
+
+	<!-- Alert_confirm -->
+	<div id="confirm-alert" class="alert invisible">
+		<div class="alert-block alert-block--confirm">
+			<h2 id="confirm-header" class="alert__title"></h2>
+			<p id="confirm-text" class="alert__text alert__text--additional"></p>
+
+			<p class="alert__text alert__text--warning">
+				<span class="attention">Atenção!</span> <span>Você não pode
+					cancelar a sua escolha</span>
+			</p>
+			<button id="confirm-button" class="btn btn--yes">
+				<span>Sim</span>
+			</button>
+			<button id="confirm-alert-closeButton" class="btn btn--no">
+				<span>Não</span>
+			</button>
+			<a id="confirm-alert-close" class="alert__close"> <i
+				class="fa fa-close" aria-hidden="true"></i>
+			</a>
+		</div>
+	</div>
+</body>
+
+</html>

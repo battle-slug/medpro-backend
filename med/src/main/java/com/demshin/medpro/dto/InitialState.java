@@ -1,20 +1,20 @@
 package com.demshin.medpro.dto;
 
 import java.util.AbstractMap.SimpleEntry;
+import java.util.ArrayList;
+import java.util.List;
 
 import com.demshin.medpro.entities.Clinic;
 import com.demshin.medpro.entities.Doctor;
 
-import java.util.List;
-
 public class InitialState {
 	private List<SimpleEntry<String, String>> optionsReg;
 	private List<SimpleEntry<String, String>> optionsSpec;
-	private Results doctors;
-	private Results clinics;
-	private Results promos;
-	private Doctor doctor;
-	private Clinic clinic;
+	private Results doctors = new Results();
+	private Results clinics = new Results();
+	private Results promos = new Results();
+	private Doctor doctor = new Doctor();
+	private Clinic clinic = new Clinic();
 	private String searchType;
 	private String home;
 	private String kids;
@@ -24,8 +24,8 @@ public class InitialState {
 	private String specialityId;
 	private String specName;
 	private String distName;
-	private List<?> similars;
-	private List<Doctor> clindocs;
+	private List<?> similars = new ArrayList<>();
+	private List<Doctor> clindocs = new ArrayList<>();
 
 	public List<SimpleEntry<String, String>> getOptionsReg() {
 		return optionsReg;

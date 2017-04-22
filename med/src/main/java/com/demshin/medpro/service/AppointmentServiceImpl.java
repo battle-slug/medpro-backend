@@ -11,6 +11,7 @@ import java.util.Map;
 import javax.mail.MessagingException;
 import javax.transaction.Transactional;
 
+import com.demshin.medpro.entities.*;
 import org.joda.time.DateTime;
 import org.joda.time.DateTimeZone;
 import org.joda.time.LocalTime;
@@ -20,13 +21,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.demshin.medpro.dao.AppointmentDao;
-import com.demshin.medpro.entities.Appointment;
-import com.demshin.medpro.entities.Day;
-import com.demshin.medpro.entities.DoctorProfile;
-import com.demshin.medpro.entities.InsuranceCompany;
-import com.demshin.medpro.entities.Patient;
-import com.demshin.medpro.entities.Span;
-import com.demshin.medpro.entities.State;
 import com.demshin.medpro.exception.IllegalDataException;
 import com.demshin.medpro.mail.EmailService;
 import com.demshin.medpro.util.Constants;
@@ -60,6 +54,9 @@ public class AppointmentServiceImpl implements AppointmentService {
 	EmailService emailService;
 	@Autowired
 	NoHtmlSanitizer noHtmlSanitizer;
+
+	@Autowired
+	CountersService countersService;
 
 	private List<String> sanitizeAllFields(Appointment appointment) {
 		List<String> errors = new ArrayList<>();
@@ -221,6 +218,11 @@ public class AppointmentServiceImpl implements AppointmentService {
 		}
 		appointment = dao.save(appointment);
 		logger.info("Created new appointmet, new id: {}", appointment.getId());
+
+		Counters counters = countersService.get();
+		counters.incrementAppointmentsNumber();
+		countersService.save(counters);
+
 		return appointment;
 	}
 

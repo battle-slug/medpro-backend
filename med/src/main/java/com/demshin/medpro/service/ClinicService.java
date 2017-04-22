@@ -51,4 +51,5 @@ public interface ClinicService {
 
 	public List<Option> getClinicNames(String input);
 
+	void update(Clinic clinic);
 }

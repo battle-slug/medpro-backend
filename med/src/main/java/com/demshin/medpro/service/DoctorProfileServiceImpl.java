@@ -7,6 +7,7 @@ import java.util.Set;
 
 import javax.transaction.Transactional;
 
+import com.demshin.medpro.entities.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,16 +16,6 @@ import org.springframework.stereotype.Service;
 import com.demshin.medpro.dao.DayDao;
 import com.demshin.medpro.dao.DoctorProfileDao;
 import com.demshin.medpro.dto.DoctorProfileDTO;
-import com.demshin.medpro.entities.Clinic;
-import com.demshin.medpro.entities.DayEnriched;
-import com.demshin.medpro.entities.Doctor;
-import com.demshin.medpro.entities.DoctorBase;
-import com.demshin.medpro.entities.DoctorProfile;
-import com.demshin.medpro.entities.Option;
-import com.demshin.medpro.entities.Review;
-import com.demshin.medpro.entities.Schedule;
-import com.demshin.medpro.entities.Speciality;
-import com.demshin.medpro.entities.State;
 import com.demshin.medpro.exception.IllegalDataException;
 import com.demshin.medpro.util.StateType;
 
@@ -51,6 +42,9 @@ public class DoctorProfileServiceImpl implements DoctorProfileService {
 
 	@Autowired
 	AWSUploadingService awsService;
+
+	@Autowired
+	CountersService countersService;
 
 	@Override
 	public void delete(String doctorProfile_id, String currentClinicId) {
@@ -259,6 +253,10 @@ public class DoctorProfileServiceImpl implements DoctorProfileService {
 			scheduleService.save(schedule);
 			Doctor result = doctorService.get(doctorBase.getDoctor_id(), doctorProfile.getDoctorprofile_id());
 
+			Counters counters = countersService.get();
+			counters.incrementDoctorsNumber();
+			countersService.save(counters);
+
 			logger.info("Saving DoctorProfile with id {} successful", doctorProfile.getDoctorprofile_id());
 			return result;
 		} catch (Exception e) {
@@ -280,6 +278,11 @@ public class DoctorProfileServiceImpl implements DoctorProfileService {
 	public DoctorProfile get(Long doctorProfileId) {
 
 		return dao.findById(doctorProfileId);
+	}
+
+	@Override
+	public DoctorProfile save(DoctorProfile doctorProfile) {
+		return dao.save(doctorProfile);
 	}
 
 	@Override

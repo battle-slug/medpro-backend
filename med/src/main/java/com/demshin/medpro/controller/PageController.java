@@ -5,6 +5,7 @@ import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -369,6 +370,56 @@ public class PageController {
 		model.addAttribute("stringInitState", stringInitState);
 		model.addAttribute("initialState", initialState);
 		return "clinics";
+	}
+
+	@RequestMapping(value = "/search/promos", method = RequestMethod.GET)
+	public String showDiscountsBySpecialityAndRegion(Locale locale, Model model,
+	        @RequestParam(value = "speciality", defaultValue = "all") String speciality_id,
+	        @RequestParam(value = "region", defaultValue = "all") String region_id,
+	        @RequestParam(value = "page", defaultValue = "1") int page) {
+		Long specialityId = -1L;
+		InitialState initialState = new InitialState();
+		if (speciality_id.matches("[0-9]+")) {
+			specialityId = Long.parseLong(speciality_id);
+			String specName = specService.get(Long.parseLong(speciality_id)).getSpecName();
+			model.addAttribute("specName", specName);
+			initialState.setSpecName(specName);
+		}
+		Map<String, Object> discounts = promoService.getByFilter(-1L, specialityId, Constants.ALL,
+		        Constants.ALL, Constants.ALL, Constants.ALL, page);
+		model.addAttribute("discounts", discounts.get("resultSet"));
+
+		initialState.setDoctors(new Results());
+		initialState.setClinics(new Results());
+		initialState.setHome(Constants.ALL);
+		initialState.setKids(Constants.ALL);
+		initialState.setOrderBy(Constants.ALL);
+		initialState.setNetwork(Constants.ALL);
+		initialState.setRegionId(region_id);
+		initialState.setSpecialityId(speciality_id);
+		initialState.setSearchType("promos");
+		initialState.setOptionsReg(new ArrayList());
+		initialState.setOptionsSpec(new ArrayList());
+		// ObjectMapper mapper = new ObjectMapper();
+		// // Registering Hibernate4Module to support lazy objects
+		// mapper.registerModule(new Hibernate4Module());
+		String stringInitState = "";
+		try {
+			stringInitState = mapper.writeValueAsString(initialState);
+		} catch (JsonProcessingException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+
+		model.addAttribute("deployment", environmentVariablesAndProperties.getDeployment());
+		model.addAttribute("cssFolder", environmentVariablesAndProperties.getCssFolder());
+		model.addAttribute("jsFolder", environmentVariablesAndProperties.getJsFolder());
+		model.addAttribute("picFolder", environmentVariablesAndProperties.getServiceImagesFolder());
+
+		model.addAttribute("pages", Paginator.paginate(page, (Integer) discounts.get("maxPage")));
+		model.addAttribute("stringInitState", stringInitState);
+		model.addAttribute("initialState", initialState);
+		return "discounts";
 	}
 
 	@RequestMapping(value = "/doctors/{doctor_id}", method = RequestMethod.GET)

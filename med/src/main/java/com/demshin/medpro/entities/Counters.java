@@ -85,4 +85,17 @@ public class Counters {
 	public void setQuantityOfReviews(int quantityOfReviews) {
 		this.quantityOfReviews = quantityOfReviews;
 	}
+
+	public void incrementReviewsNumber() {
+		this.quantityOfReviews++;
+	}
+	public void incrementAppointmentsNumber() {
+		this.quantityOfAppointments++;
+	}
+	public void incrementDoctorsNumber() {
+		this.quantityOfDoctors++;
+	}
+	public void incrementClinicNumber() {
+		this.quantityOfClinics++;
+	}
 }

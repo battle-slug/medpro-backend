@@ -6,4 +6,6 @@ public interface CountersDao {
 	public Counters get();
 	
 	public boolean add(Counters counters);
+
+	Counters save(Counters counters);
 }

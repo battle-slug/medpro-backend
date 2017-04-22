@@ -28,10 +28,10 @@ public class DoctorProfileDaoImpl implements DoctorProfileDao {
 	public DoctorProfile save(DoctorProfile doctorProfile) {
 		DoctorProfile managedDoctorProfile = doctorProfile;
 		if (doctorProfile != null) {
-			logger.info("Saving new Doctor Profile");
+			logger.info("Saving Doctor Profile");
 			managedDoctorProfile = entityManager.merge(doctorProfile);
 			entityManager.flush();
-			logger.info("Saving new Doctor Profile success");
+			logger.info("Saving Doctor Profile success");
 		} else {
 			logger.warn("Doctor Profile is null, nothing to save");
 		}

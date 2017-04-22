@@ -23,8 +23,10 @@
 <link rel="stylesheet" type="text/css"
 	th:href="(${deployment}=='LOCAL')?@{/resources/css/user_clinic-page.min.css}:(${cssFolder}+'/user_clinic-page.min.css')" />
 
-<script src="http://code.jquery.com/jquery-1.10.2.js"></script>
-<title>Clinicas | MEDPRO</title>
+<script th:src="@{/resources/js/jquery-1.11.3.min.js}"></script>
+<script src="https://www.google.com/recaptcha/api.js" async="true"
+	defer="true"></script>
+<title th:text="${clinic.commercial_name}">Clinicas | MEDPRO</title>
 </head>
 
 <body>
@@ -287,8 +289,11 @@
 											<div class="promotion__block">
 												<div class="promotion__valid">
 													<span class="promotion__valid-text">valido até</span> <span
-														th:text="${#dates.format(new java.util.Date(discount.validTo), 'DD/MM/YYYY')}"
+														th:text="${#dates.format(new java.util.Date(discount.validTo), 'dd')}"
 														class="promotion__valid-text promotion__valid-text--date">12</span>
+													<span class="promotion__valid-text"
+														th:text="${'de ' + @utils.formatDatePT(new java.util.Date(discount.validTo), 'MMMM YYYY')}">testdate
+														2015</span>
 												</div>
 												<div class="promotion__banner">
 													<img

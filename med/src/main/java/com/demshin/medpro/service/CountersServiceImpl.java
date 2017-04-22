@@ -23,4 +23,9 @@ public class CountersServiceImpl implements CountersService{
 		return countersDao.add(counters);
 	}
 
+	@Override
+	public void save(Counters counters) {
+		countersDao.save(counters);
+	}
+
 }

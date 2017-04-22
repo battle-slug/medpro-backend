@@ -8,6 +8,7 @@ import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Date;
+import java.util.Locale;
 
 import org.springframework.stereotype.Component;
 
@@ -17,6 +18,16 @@ public class Utils {
 	public Utils() {
 		super();
 		// TODO Auto-generated constructor stub
+	}
+
+	public static String formatDatePT(Date date, String pattern) {
+		Instant instant = date.toInstant();
+		ZoneId zoneId = ZoneId.of("Europe/Lisbon");
+		ZonedDateTime zdt = ZonedDateTime.ofInstant(instant, zoneId);
+		DateTimeFormatter formatter = DateTimeFormatter.ofPattern(pattern)
+		        .withLocale(new Locale("pt", "PT"));
+		String result = zdt.format(formatter);
+		return result;
 	}
 
 	public static String encodeUrl(String url) {

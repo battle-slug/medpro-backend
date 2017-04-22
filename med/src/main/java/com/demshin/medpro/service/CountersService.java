@@ -7,4 +7,6 @@ public interface CountersService {
 	public Counters get();
 
 	boolean add(Counters counters);
+
+    void save(Counters counters);
 }

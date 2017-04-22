@@ -26,4 +26,9 @@ public class CountersDaoImpl implements CountersDao {
 		return true;
 	}
 
+	@Override
+	public Counters save(Counters counters) {
+		return entityManager.merge(counters);
+	}
+
 }

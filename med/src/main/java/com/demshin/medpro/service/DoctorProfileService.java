@@ -22,6 +22,8 @@ public interface DoctorProfileService {
 
 	DoctorProfile get(Long doctorProfile_id);
 
+	DoctorProfile save(DoctorProfile doctorProfile);
+
 	DoctorProfile getByClinicIdDoctorId(Long clinicId, Long doctorId);
 
 	List<Option> getAllNamesForClinic(Long clinicId);

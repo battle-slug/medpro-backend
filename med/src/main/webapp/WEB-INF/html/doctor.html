@@ -23,8 +23,10 @@
 <link rel="stylesheet" type="text/css"
 	th:href="(${deployment}=='LOCAL')?@{/resources/css/user_doctor-page.min.css}:(${cssFolder}+'/user_doctor-page.min.css')" />
 
-<script src="http://code.jquery.com/jquery-1.10.2.js"></script>
-<title>Doctors | MEDPRO</title>
+<script th:src="@{/resources/js/jquery-1.11.3.min.js}"></script>
+<script src="https://www.google.com/recaptcha/api.js" async="true"
+	defer="true"></script>
+<title th:text="${person.firstName}+' '+${person.lastName}">Médicos | MEDPRO</title>
 </head>
 
 <body>
@@ -331,13 +333,13 @@
 	<script
 		th:src="(${deployment}=='LOCAL')?@{/resources/js/spinner.js}:(${jsFolder}+'/spinner.js')"></script>
 
-	<!-- 	<script th:inline="javascript">
+	<script th:inline="javascript">
 		var jsonString = /*[[${stringInitState}]]*/
 		window.__INITIAL_STATE__ = JSON.parse(jsonString)
 	</script>
 
 	<script
-		th:src="(${deployment}=='LOCAL')?@{/resources/js/main.js}:(${jsFolder}+'/main.js')"></script> -->
+		th:src="(${deployment}=='LOCAL')?@{/resources/js/main.js}:(${jsFolder}+'/main.js')"></script>
 
 	<!-- Alert_success -->
 	<div id="success-alert" class="alert invisible">

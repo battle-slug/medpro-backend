@@ -3,6 +3,7 @@ package com.demshin.medpro.entities;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
@@ -94,7 +95,7 @@ public class Doctor {
 
 	@OneToMany(fetch = FetchType.EAGER)
 	@JoinColumn(name = "doctor_id")
-	private Set<ClinicPrice> clinics;
+	private Set<ClinicPrice> clinics = new HashSet<>();
 
 //	@ManyToOne(fetch = FetchType.LAZY)
 //	@JoinTable(name = "doctor_state", joinColumns = { @JoinColumn(name = "doctor_id") }, inverseJoinColumns = {
