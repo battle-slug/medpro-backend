@@ -234,7 +234,6 @@ public class EmailService {
 		message.setFrom("MedPro");
 		message.setTo(recipientEmail);
 
-		// FIXME: duplicated images in src/main/resources and src/main/webapp
 		// Prepare the evaluation context
 		final Context ctx = new Context(locale);
 		ctx.setVariable("name", recipientName);
@@ -267,7 +266,6 @@ public class EmailService {
 		message.setFrom("MedPro");
 		message.setTo(recipientEmail);
 
-		// FIXME: duplicated images in src/main/resources and src/main/webapp
 		// Prepare the evaluation context
 		final Context ctx = new Context(Locale.ENGLISH);
 		ctx.setVariable("name", recipientName);

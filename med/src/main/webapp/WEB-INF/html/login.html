@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org"
-      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity4"
-      lang="pt">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity4"
+	lang="pt">
 <head>
-	<meta charset="utf-8">
-	<title>Login | MEDPRO</title>
-	
+<meta charset="utf-8">
+<title>Login | MEDPRO</title>
+
 <link rel="stylesheet" type="text/css"
 	th:href="(${deployment}=='LOCAL')?@{/resources/css/spinner.min.css}:(${cssFolder}+'/spinner.min.css')" />
 
@@ -24,38 +25,42 @@
 	<div class="shadow-layer" id="spinner">
 		<i class="fa fa-spinner fa-pulse fa-3x fa-fw"></i>
 	</div>
-	
+
 	<div class="container container--user">
 		<!-- Header -->
-		<header class="page-header" th:include="fragments :: header" ></header>
+		<header class="page-header">
+			<a href="/" class="logo"></a>
+		</header>
 		<!-- Main -->
 		<section class="main">
 			<section class="main__content">
-			    <div th:if="${param.error}">Invalid username and password.</div>
-		        <div th:if="${param.logout}">You have been logged out.</div>
-				<form class="form form--user-login" th:action="@{/login}" method="post">
+				<div th:if="${param.error}">Invalid username and password.</div>
+				<form class="form form--user-login" th:action="@{/login}"
+					method="post">
 					<h1 class="form__title">Entre na sua conta</h1>
 					<div class="form__item form__item--full-width">
-						<label for="login">Login<sup>*</sup></label>
-						<input type="text" name="username" id="login" placeholder="Enter your login">
+						<label for="login">Login<sup>*</sup></label> <input type="text"
+							name="username" id="login" placeholder="Enter your login">
 					</div>
 					<div class="form__item form__item--full-width">
-						<label for="password">Palavra-pass<sup>*</sup></label>
-						<input type="password" name="password" id="password" placeholder="Enter your password">
+						<label for="password">Palavra-pass<sup>*</sup></label> <input
+							type="password" name="password" id="password"
+							placeholder="Enter your password">
 					</div>
 					<button class="btn form__btn">
 						<span>Entrar</span>
 					</button>
 					<div class="form__login-help-block">
-						<a href="">Esqueceu a palavra-passe?</a>
-						<a href="register">Registar clínica</a>
+						<a href="/recoverpassword">Esqueceu a palavra-passe?</a> <a href="/register">Registar
+							clínica</a>
 					</div>
 				</form>
 			</section>
 		</section>
 		<!-- Footer -->
-		<footer class="page-footer" th:include="fragments :: footer" ></footer>
+		<footer class="page-footer" th:include="fragments :: footer"></footer>
 	</div>
-	<script th:src="(${deployment}=='LOCAL')?@{/resources/js/spinner.js}:(${jsFolder}+'/spinner.js')"></script>
+	<script
+		th:src="(${deployment}=='LOCAL')?@{/resources/js/spinner.js}:(${jsFolder}+'/spinner.js')"></script>
 </body>
 </html>

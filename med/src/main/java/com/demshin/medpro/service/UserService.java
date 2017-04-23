@@ -26,5 +26,8 @@ public interface UserService extends UserDetailsService {
 	User findByEmail(String email);
 
 	void generateAndSendPassword(Long clinicId, String email, Locale local)
+	        throws IllegalDataException, MessagingException;
+
+	void generateAndSendPasswordForAnonimous(String email, Locale locale)
 	        throws IllegalDataException, MessagingException;;
 }
