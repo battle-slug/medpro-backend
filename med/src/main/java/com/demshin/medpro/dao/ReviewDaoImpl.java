@@ -104,10 +104,10 @@ public class ReviewDaoImpl implements ReviewDao {
 	}
 
 	@Override
-	public List<ClinicDoctorReviewPair> getByFilter(Long doctorProfileId, String startDate,
-	        String endDate, String orderBy, Integer pageNumber, Integer pageSize) {
+	public List<ClinicDoctorReviewPair> getByFilter(Long clinicId, Long doctorProfileId, String startDate,
+													String endDate, String orderBy, Integer pageNumber, Integer pageSize) {
 		logger.info(
-		        "Fetching reviews pairs for filter: doctorProfileId {}, startDate: {}, endDate: {}",
+		        "Fetching reviews pairs for filter: clinicId {}, doctorProfileId {}, startDate: {}, endDate: {}", clinicId,
 		        doctorProfileId, startDate, endDate);
 
 		Map<Long, ClinicDoctorReviewPair> reviewsPairs = new LinkedHashMap<>();
@@ -123,6 +123,8 @@ public class ReviewDaoImpl implements ReviewDao {
 		Query query = em.createNativeQuery(
 				queryString.toString(),
 		        Review.class);
+
+        query.setParameter("clinicId", clinicId);
 
 		if (doctorProfileId != null && doctorProfileId > -1) {
 			query.setParameter("doctorProfileId", doctorProfileId);
@@ -194,10 +196,13 @@ public class ReviewDaoImpl implements ReviewDao {
 	}
 
 	@Override
-	public long countForFilter(Long doctorProfileId, String startDate, String endDate) {
+	public long countForFilter(Long clinicId, Long doctorProfileId, String startDate, String endDate) {
 		StringBuilder queryBuilder = new StringBuilder("select count(*) from (")
 		        .append(buildRequestForFilter(doctorProfileId, startDate, endDate)).append(") lsr");
 		Query query = em.createNativeQuery(queryBuilder.toString());
+
+        query.setParameter("clinicId", clinicId);
+
 		if (doctorProfileId != null && doctorProfileId > -1) {
 			query.setParameter("doctorProfileId", doctorProfileId);
 		}
@@ -244,7 +249,8 @@ public class ReviewDaoImpl implements ReviewDao {
 		boolean whereSet = false;
 
 		if (doctorProfileId != null && doctorProfileId > -1) {
-			doctorQueryBuilder.append("where ")
+			// because doctorprofile's part already contains where clause for clinic id at the end.
+			doctorQueryBuilder.append("and ")
 			        .append(SqlQueries.CLINIC_ADMIN_REVIEW_DOCTORPROFILE_CLAUSE);
 			clinicQueryBuilder.append("where ")
 			        .append(SqlQueries.CLINIC_ADMIN_REVIEW_DOCTORPROFILE_CLAUSE);
@@ -256,7 +262,7 @@ public class ReviewDaoImpl implements ReviewDao {
 				doctorQueryBuilder.append(" and ");
 				clinicQueryBuilder.append(" and ");
 			} else {
-				doctorQueryBuilder.append("where ");
+				doctorQueryBuilder.append("and ");
 				clinicQueryBuilder.append("where ");
 				whereSet = true;
 			}
@@ -269,7 +275,7 @@ public class ReviewDaoImpl implements ReviewDao {
 				doctorQueryBuilder.append(" and ");
 				clinicQueryBuilder.append(" and ");
 			} else {
-				doctorQueryBuilder.append("where ");
+				doctorQueryBuilder.append("and ");
 				clinicQueryBuilder.append("where ");
 				whereSet = true;
 			}

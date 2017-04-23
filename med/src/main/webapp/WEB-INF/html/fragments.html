@@ -4,73 +4,89 @@
 
 </head>
 <body>
-	<header class="page-header" th:fragment="header">
-		<a href="/" class="logo"></a> <a href="/login"
-			class="page-header__login"> <i class="fa fa-lock"
-			aria-hidden="true"></i> <span>Login for clinics</span>
-		</a> <a href="/search/promos" class="promo-btn">Promoções</a>
-	</header>
+<header class="page-header" th:fragment="header">
+    <a href="/" class="logo"></a> <a href="/login"
+                                     class="page-header__login"> <i class="fa fa-lock"
+                                                                    aria-hidden="true"></i>
+    <span>Login for clinics</span>
+</a> <a href="/search/promos" class="promo-btn">Promoções</a>
+</header>
 
 
-	<section class="main__side-block" th:fragment="right-side-block">
-		<div class="side-filters">
-			<h2 class="side-filters__header">Todas as especialidades</h2>
-			<ul class="side-filters__list">
-				<li th:each="spec: ${specialities}" class="side-filters__item">
-					<a
-					th:href="@{'/search/'+${initialState.searchType}(speciality=${spec.speciality_id},__(${initialState.network}=='all'?',':'network=${initialState.network}')__,__(${initialState.kids}=='all'?',':'kids=${initialState.kids}')__,__(${initialState.home}=='all'?',':'home=${initialState.home}')__,orderBy=${initialState.orderBy})}"
-					th:value="${spec}" th:text="${spec.specName}"
-					class="side-filters__link">Hemodinâmica — Cardiologia
-						Intervenção</a>
-				</li>
+<section class="main__side-block" th:fragment="right-side-block">
+    <div class="side-filters">
+        <h2 class="side-filters__header">Todas as especialidades</h2>
+        <ul class="side-filters__list">
+            <li th:each="spec: ${specialities}" class="side-filters__item">
+                <a
+                        th:href="@{'/search/'+${initialState.searchType}(speciality=${spec.speciality_id},__(${initialState.network}=='all'?',':'network=${initialState.network}')__,__(${initialState.kids}=='all'?',':'kids=${initialState.kids}')__,__(${initialState.home}=='all'?',':'home=${initialState.home}')__,orderBy=${initialState.orderBy})}"
+                        th:value="${spec}" th:text="${spec.specName}"
+                        class="side-filters__link">Hemodinâmica — Cardiologia
+                    Intervenção</a>
+            </li>
 
-			</ul>
-		</div>
-	</section>
+        </ul>
+    </div>
+</section>
 
-	<ul class="page-nav" th:fragment="pagination">
-		<li th:each="page: ${pages}" th:class="${page.pageClass}"><a
-			th:href="@{'/search/'+${initialState.searchType}(__(${initialState.specialityId}=='all'?',':'speciality=${initialState.specialityId}')__,__(${initialState.regionId}=='all'?',':'region=${initialState.regionId}')__,__(${initialState.network}=='all'?',':'network=${initialState.network}')__,__(${initialState.kids}=='all'?',':'kids=${initialState.kids}')__,__(${initialState.home}=='all'?',':'home=${initialState.home}')__,page=${page.pageValue},orderBy=${initialState.orderBy})}"
-			th:text="${page.pageText}">6</a></li>
-	</ul>
+<ul class="page-nav" th:fragment="pagination">
+    <li th:each="page: ${pages}" th:class="${page.pageClass}"><a
+            th:href="@{'/search/'+${initialState.searchType}(__(${initialState.specialityId}=='all'?',':'speciality=${initialState.specialityId}')__,__(${initialState.regionId}=='all'?',':'region=${initialState.regionId}')__,__(${initialState.network}=='all'?',':'network=${initialState.network}')__,__(${initialState.kids}=='all'?',':'kids=${initialState.kids}')__,__(${initialState.home}=='all'?',':'home=${initialState.home}')__,page=${page.pageValue},orderBy=${initialState.orderBy})}"
+            th:text="${page.pageText}">6</a></li>
+</ul>
 
-	<footer class="page-footer" th:fragment="footer">
-		<a href="/" class="logo"></a>
-		<ul class="page-footer__block">
-			<li class="page-footer__item"><a class="page-footer__link"
-				href="/about">Sobre nos</a></li>
-			<li class="page-footer__item"><a class="page-footer__link"
-				href="/faq">FAQ</a></li>
-			<li class="page-footer__item"><a class="page-footer__link"
-				href="/terms">Termos e condições</a></li>
-			<li class="page-footer__item"><a class="page-footer__link"
-				href="/prices">Programma dos parceiros</a></li>
-			<li class="page-footer__item"><a class="page-footer__link"
-				href="#">Contatos</a></li>
-		</ul>
-		<ul class="page-footer__block">
-			<li class="page-footer__item"><a
-				class="page-footer__social page-footer__social--facebook" href="#"></a>
-			</li>
-			<li class="page-footer__item"><a
-				class="page-footer__social page-footer__social--twitter" href="#"></a>
-			</li>
-			<li class="page-footer__item"><a
-				class="page-footer__social page-footer__social--linkedin" href="#"></a>
-			</li>
-			<li class="page-footer__item"><a
-				class="page-footer__social page-footer__social--google" href="#"></a>
-			</li>
-		</ul>
-		<div class="page-footer__block">
-			<span class="page-footer__copyright">All rights reserved.
-				Copyright © 2016 — MedPRO LDA.</span>
-		</div>
-	</footer>
+<footer class="page-footer" th:fragment="footer">
+    <ul class="page-footer__block">
+        <li class="page-footer__item">
+            <a href="/" class="logo"></a>
+        </li>
+        <li class="page-footer__item">
+            <i class="fa fa-phone" aria-hidden="true"></i>
+            <span>(351) 934 087560, 10:00-19:00 em dias de semana</span>
+        </li>
+        <li class="page-footer__item">
+            <a class="page-footer__link" href="mailto:ceo@medpro.pt">
+                <i class="fa fa-envelope" aria-hidden="true"></i>
+                <span>ceo@medpro.pt</span>
+            </a>
+        </li>
+        <li class="page-footer__item">
+            <span>All rights reserved. Copyright © 2016 — MedPRO LDA.</span>
+        </li>
+    </ul>
+    <ul class="page-footer__block">
+        <li class="page-footer__item">
+            <a class="page-footer__link" href="about.html">Sobre nos</a>
+        </li>
+        <li class="page-footer__item">
+            <a class="page-footer__link" href="faq.html">FAQ</a>
+        </li>
+        <li class="page-footer__item">
+            <a class="page-footer__link" href="terms.html">Termos e condições</a>
+        </li>
+        <li class="page-footer__item">
+            <a class="page-footer__link" href="prices.html">Programma dos parceiros</a>
+        </li>
+    </ul>
+    <ul class="page-footer__block page-footer__block--social">
+        <li class="page-footer__item">
+            <a class="page-footer__social page-footer__social--facebook" href="#"></a>
+        </li>
+        <li class="page-footer__item">
+            <a class="page-footer__social page-footer__social--twitter" href="#"></a>
+        </li>
+        <li class="page-footer__item">
+            <a class="page-footer__social page-footer__social--linkedin" href="#"></a>
+        </li>
+        <li class="page-footer__item">
+            <a class="page-footer__social page-footer__social--google" href="#"></a>
+        </li>
+    </ul>
+</footer>
 
-	<div th:fragment="alerts">
+<div th:fragment="alerts">
 
-	</div>
+</div>
 
 </body>
 </html>

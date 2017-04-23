@@ -16,8 +16,8 @@ public interface ReviewDao {
 
 	List<Review> getByAppointmentId(Long id);
 
-	List<ClinicDoctorReviewPair> getByFilter(Long doctorProfileId, String startDate, String endDate,
-	        String orderBy, Integer pageNumber, Integer pageSize);
+	List<ClinicDoctorReviewPair> getByFilter(Long clinicId, Long doctorProfileId, String startDate, String endDate,
+											 String orderBy, Integer pageNumber, Integer pageSize);
 
-	long countForFilter(Long doctorProfileId, String beginning, String end);
+	long countForFilter(Long clinicId, Long doctorProfileId, String beginning, String end);
 }

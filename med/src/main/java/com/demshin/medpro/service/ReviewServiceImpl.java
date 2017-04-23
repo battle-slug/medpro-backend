@@ -146,10 +146,10 @@ public class ReviewServiceImpl implements ReviewService {
     public Map<String, Object> getByFilter(Long clinicId, long doctorProfileId, long specialityId,
                                            String orderBy, int pageNumber, String beginning, String end) {
         Map<String, Object> results = new HashMap<>();
-        List<ClinicDoctorReviewPair> reviews = dao.getByFilter(doctorProfileId, beginning, end,
+        List<ClinicDoctorReviewPair> reviews = dao.getByFilter(clinicId, doctorProfileId, beginning, end,
                 orderBy, pageNumber, Constants.PAGE_SIZE);
 
-        long counter = dao.countForFilter(doctorProfileId, beginning, end);
+        long counter = dao.countForFilter(clinicId, doctorProfileId, beginning, end);
         // We need to divide counter by 2 because it counts sum of clinic
         // reviews and doctor reviews while we return combined.
         int maxPage = (int) Math.ceil((Math.ceil(counter / 2) / (double) Constants.PAGE_SIZE));
