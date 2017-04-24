@@ -173,8 +173,8 @@
 		window.__INITIAL_STATE__ = JSON.parse(jsonString)
 	</script>
 
-<!-- 	<script
-		th:src="(${deployment}=='LOCAL')?@{/resources/js/main.js}:(${jsFolder}+'/main.js')"></script> -->
+	<script
+		th:src="(${deployment}=='LOCAL')?@{/resources/js/main.js}:(${jsFolder}+'/main.js')"></script>
 
 	<!-- Alert_success -->
 	<div id="success-alert" class="alert invisible">

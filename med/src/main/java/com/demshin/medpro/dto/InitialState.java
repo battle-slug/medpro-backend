@@ -12,7 +12,7 @@ public class InitialState {
 	private List<SimpleEntry<String, String>> optionsSpec;
 	private Results doctors = new Results();
 	private Results clinics = new Results();
-	private Results promos = new Results();
+	private Results discounts = new Results();
 	private Doctor doctor = new Doctor();
 	private Clinic clinic = new Clinic();
 	private String searchType;
@@ -163,12 +163,12 @@ public class InitialState {
 		this.clindocs = clindocs;
 	}
 
-	public Results getPromos() {
-		return promos;
+	public Results getDiscounts() {
+		return discounts;
 	}
 
-	public void setPromos(Results promos) {
-		this.promos = promos;
+	public void setDiscounts(Results discounts) {
+		this.discounts = discounts;
 	}
 
 }

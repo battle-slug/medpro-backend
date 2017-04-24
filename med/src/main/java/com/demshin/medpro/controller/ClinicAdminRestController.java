@@ -44,7 +44,7 @@ import com.demshin.medpro.service.ClinicService;
 import com.demshin.medpro.service.DoctorProfileService;
 import com.demshin.medpro.service.DoctorService;
 import com.demshin.medpro.service.PatientService;
-import com.demshin.medpro.service.PromoService;
+import com.demshin.medpro.service.DiscountService;
 import com.demshin.medpro.service.ReviewService;
 import com.demshin.medpro.service.ScheduleService;
 import com.demshin.medpro.service.SpecialityService;
@@ -88,7 +88,7 @@ public class ClinicAdminRestController {
     ReviewService reviewService;
 
     @Autowired
-    PromoService promoService;
+    DiscountService discountService;
 
 	/*
      * returns ordered list of clinic doctors filtered with parameters
@@ -224,7 +224,7 @@ public class ClinicAdminRestController {
             logger.info(
                     "List of discounts requested by clinic admin panel with logged in user " + "{}",
                     username);
-            Map<String, Object> reviews = promoService.getByFilter(
+            Map<String, Object> reviews = discountService.getByFilter(
                     ((User) principal).getClinic_id(), Long.parseLong(specialityId),
                     beginning, end, state, orderBy, page);
             Map<String, Object> queryParams = new HashMap<>();
@@ -254,7 +254,7 @@ public class ClinicAdminRestController {
             Long clinic_id = ((User) principal).getClinic_id();
             Promo createdPromo = null;
             try {
-                createdPromo = promoService.create(promo, clinic_id);
+                createdPromo = discountService.create(promo, clinic_id);
             } catch (IllegalDataException e) {
                 logger.info("Unable to save Discount by logged in user {}", username);
                 return new ResponseEntity<>(e.getCauses(), HttpStatus.UNPROCESSABLE_ENTITY);
@@ -279,7 +279,7 @@ public class ClinicAdminRestController {
             Long clinic_id = ((User) principal).getClinic_id();
             Promo savedPromo = null;
             try {
-                savedPromo = promoService.save(promo, clinic_id);
+                savedPromo = discountService.save(promo, clinic_id);
             } catch (IllegalDataException e) {
                 logger.info("Unable to save Discount by logged in user {}", username);
                 return new ResponseEntity<>(e.getCauses(), HttpStatus.UNPROCESSABLE_ENTITY);
@@ -312,7 +312,7 @@ public class ClinicAdminRestController {
 
                 try {
                     Long promoIdParsed = Long.parseLong(promoId);
-                    promoService.delete(promoIdParsed, clinic_id);
+                    discountService.delete(promoIdParsed, clinic_id);
                 } catch (IllegalDataException e) {
                     logger.info("Unable to delete Discount by logged in user {}", username);
                     return new ResponseEntity<>(e.getCauses(), HttpStatus.UNPROCESSABLE_ENTITY);
@@ -338,7 +338,7 @@ public class ClinicAdminRestController {
             logger.warn("Discount {} requested by anonimous user.");
         }
         Long clinic_id = ((User) principal).getClinic_id();
-        Promo promo = promoService.get(Long.parseLong(id));
+        Promo promo = discountService.get(Long.parseLong(id));
         logger.info("Returning discount with id {}", id);
         return new ResponseEntity<>(promo, HttpStatus.OK);
     }

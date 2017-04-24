@@ -702,7 +702,7 @@ public class ClinicServiceImpl implements ClinicService {
         result.setPhone(clinic.getPhone());
         result.setImage(clinic.getImage());
         // result.setInsuranceCompanies(clinic.getInsuranceCompanies());
-        // result.setPromos(clinic.getPromos());
+        // result.setDiscounts(clinic.getDiscounts());
         result.setNetwork(clinic.isNetwork());
         result.setRating(clinic.getRating());
         result.setRegions(clinic.getRegions());

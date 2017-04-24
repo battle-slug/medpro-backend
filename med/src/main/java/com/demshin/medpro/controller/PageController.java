@@ -50,7 +50,7 @@ import com.demshin.medpro.service.DoctorProfileService;
 import com.demshin.medpro.service.DoctorService;
 import com.demshin.medpro.service.DoctorSimilarService;
 import com.demshin.medpro.service.EnvironmentVariablesAndProperties;
-import com.demshin.medpro.service.PromoService;
+import com.demshin.medpro.service.DiscountService;
 import com.demshin.medpro.service.ReviewService;
 import com.demshin.medpro.service.SpecialityService;
 import com.demshin.medpro.service.UserService;
@@ -95,7 +95,7 @@ public class PageController {
     AppointmentService appointmentService;
 
     @Autowired
-    PromoService promoService;
+    DiscountService discountService;
 
     @Autowired
     UserService userService;
@@ -186,7 +186,7 @@ public class PageController {
         InitialState initialState = new InitialState();
         initialState.setDoctors(new Results());
         initialState.setClinics(new Results());
-        initialState.setPromos(new Results());
+        initialState.setDiscounts(new Results());
         initialState.setHome(Constants.ALL);
         initialState.setKids(Constants.ALL);
         initialState.setOrderBy("rating");
@@ -408,7 +408,7 @@ public class PageController {
         return "clinics";
     }
 
-    @RequestMapping(value = "/search/promos", method = RequestMethod.GET)
+    @RequestMapping(value = "/search/discounts", method = RequestMethod.GET)
     public String showDiscountsBySpecialityAndRegion(Locale locale, Model model,
                                                      @RequestParam(value = "speciality", defaultValue = "all") String speciality_id,
                                                      @RequestParam(value = "region", defaultValue = "all") String region_id,
@@ -421,7 +421,7 @@ public class PageController {
             model.addAttribute("specName", specName);
             initialState.setSpecName(specName);
         }
-        Map<String, Object> discounts = promoService.getByFilter(-1L, specialityId, Constants.ALL,
+        Map<String, Object> discounts = discountService.getByFilter(-1L, specialityId, Constants.ALL,
                 Constants.ALL, Constants.ALL, Constants.ALL, page);
         model.addAttribute("discounts", discounts.get("resultSet"));
 
@@ -433,7 +433,7 @@ public class PageController {
         initialState.setNetwork(Constants.ALL);
         initialState.setRegionId(region_id);
         initialState.setSpecialityId(speciality_id);
-        initialState.setSearchType("promos");
+        initialState.setSearchType("discounts");
         initialState.setOptionsReg(new ArrayList());
         initialState.setOptionsSpec(new ArrayList());
         // ObjectMapper mapper = new ObjectMapper();
@@ -543,7 +543,7 @@ public class PageController {
                 speciality_id);
         model.addAttribute("clinicDoctors", clinicDoctors);
         initialState.setClindocs(clinicDoctors);
-        List<Promo> clinicDiscounts = (List<Promo>) promoService.getByClinicAndSpecialityAndRegion(
+        List<Promo> clinicDiscounts = (List<Promo>) discountService.getByClinicAndSpecialityAndRegion(
                 clinic_id, Constants.ALL, Constants.ALL, Constants.PAGE_SIZE, 1).getResultList();
         model.addAttribute("clinicDiscounts", clinicDiscounts);
 

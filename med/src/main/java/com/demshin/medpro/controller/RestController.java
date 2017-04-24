@@ -50,7 +50,7 @@ import com.demshin.medpro.service.DoctorPriceService;
 import com.demshin.medpro.service.DoctorService;
 import com.demshin.medpro.service.DoctorSimilarService;
 import com.demshin.medpro.service.InsuranceCompanyService;
-import com.demshin.medpro.service.PromoService;
+import com.demshin.medpro.service.DiscountService;
 import com.demshin.medpro.service.ReviewService;
 import com.demshin.medpro.service.ScheduleService;
 import com.demshin.medpro.service.SpecialityService;
@@ -98,7 +98,7 @@ public class RestController {
 	DoctorPriceService doctorPriceService;
 
 	@Autowired
-	PromoService promoService;
+	DiscountService discountService;
 
 	@Autowired
 	AppointmentService appointmentService;
@@ -302,18 +302,15 @@ public class RestController {
 	}
 
 	@ResponseBody
-	@RequestMapping(value = "/api/search/promos", method = RequestMethod.GET, produces = {
+	@RequestMapping(value = "/api/search/discounts", method = RequestMethod.GET, produces = {
 	        "application/json" })
 	public Results getDiscounts(HttpServletRequest request, HttpServletResponse response,
 	        @RequestParam(value = "clinic", defaultValue = "all") String clinic_id,
 	        @RequestParam(value = "speciality", defaultValue = "all") String speciality_id,
 	        @RequestParam(value = "region", defaultValue = "all") String region_id,
 	        @RequestParam(value = "page", defaultValue = "1") int page) {
-		// return doctorPriceService.getByClinicAndSpeciality(clinic_id,
-		// speciality_id);
-		Results promos = promoService.getByClinicAndSpecialityAndRegion(clinic_id, speciality_id,
+		return discountService.getByClinicAndSpecialityAndRegion(clinic_id, speciality_id,
 		        region_id, Constants.PAGE_SIZE, page);
-		return promos;
 	}
 
 	@ResponseBody
