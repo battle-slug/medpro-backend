@@ -17,6 +17,7 @@ import java.util.Map;
 import java.util.Set;
 
 import com.demshin.medpro.entities.*;
+import com.demshin.medpro.util.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -32,10 +33,6 @@ import com.demshin.medpro.dto.ClinicUserDTO;
 import com.demshin.medpro.dto.Results;
 import com.demshin.medpro.dto.UserDTO;
 import com.demshin.medpro.exception.IllegalDataException;
-import com.demshin.medpro.util.AccountTypeEnum;
-import com.demshin.medpro.util.Constants;
-import com.demshin.medpro.util.StateType;
-import com.demshin.medpro.util.UserProfileType;
 import com.demshin.medpro.validation.ValidationService;
 
 @Service
@@ -76,6 +73,9 @@ public class ClinicServiceImpl implements ClinicService {
 
     @Autowired
     CountersService countersService;
+
+    @Autowired
+    RecaptchaVerifierService recaptchaVerifierService;
 
     private BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
@@ -464,6 +464,15 @@ public class ClinicServiceImpl implements ClinicService {
             errors.add("User is null");
         } else {
             errors.addAll(validateUserFields(userDTO, user, isAdmin));
+        }
+
+        try {
+            if (!recaptchaVerifierService.verifyRecaptchaResponse(userDTO.getRecaptchaResponse())) {
+                errors.add("Recaptcha test didn't pass.");
+            }
+        } catch (IOException e) {
+            logger.info("Error validating recaptcha response.");
+            errors.add("Recaptcha test didn't pass.");
         }
 
         if (!errors.isEmpty()) {

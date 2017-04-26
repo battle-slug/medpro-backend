@@ -1,6 +1,8 @@
 /target/
 /Users/
-
+medpro.iml
+.idea/
+src/main/main.iml
 # Elastic Beanstalk Files
 .elasticbeanstalk/*
 !.elasticbeanstalk/*.cfg.yml

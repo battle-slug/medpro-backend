@@ -84,11 +84,11 @@
 
 	var _RegisterClinicPage2 = _interopRequireDefault(_RegisterClinicPage);
 
-	var _RegistrationModalWindow = __webpack_require__(439);
+	var _RegistrationModalWindow = __webpack_require__(440);
 
 	var _RegistrationModalWindow2 = _interopRequireDefault(_RegistrationModalWindow);
 
-	var _MakeAppointmentModalWindow = __webpack_require__(440);
+	var _MakeAppointmentModalWindow = __webpack_require__(441);
 
 	var _MakeAppointmentModalWindow2 = _interopRequireDefault(_MakeAppointmentModalWindow);
 
@@ -100,7 +100,7 @@
 	var ReactDOM = __webpack_require__(126);
 	var Router = __webpack_require__(60).Router;
 	var Route = __webpack_require__(60).Route;
-	var createBrowserHistory = __webpack_require__(441);
+	var createBrowserHistory = __webpack_require__(442);
 	var Provider = __webpack_require__(279).Provider;
 
 	//import {setOptReducer} from './components/reducers.js'// comment when
@@ -30813,7 +30813,7 @@
 	          React.createElement(
 	            'span',
 	            null,
-	            '(351) 934 087560, 10:00-19:00 em dias de semana'
+	            '(111) 111 1111, 10:00-19:00 em dias de semana'
 	          )
 	        ),
 	        React.createElement(
@@ -30848,7 +30848,7 @@
 	          { className: 'page-footer__item' },
 	          React.createElement(
 	            'a',
-	            { className: 'page-footer__link', href: 'about.html' },
+	            { className: 'page-footer__link', href: '/about.html' },
 	            'Sobre nos'
 	          )
 	        ),
@@ -30857,7 +30857,7 @@
 	          { className: 'page-footer__item' },
 	          React.createElement(
 	            'a',
-	            { className: 'page-footer__link', href: 'faq.html' },
+	            { className: 'page-footer__link', href: '/faq.html' },
 	            'FAQ'
 	          )
 	        ),
@@ -30866,7 +30866,7 @@
 	          { className: 'page-footer__item' },
 	          React.createElement(
 	            'a',
-	            { className: 'page-footer__link', href: 'terms.html' },
+	            { className: 'page-footer__link', href: '/terms.html' },
 	            'Termos e condi\xE7\xF5es'
 	          )
 	        ),
@@ -30875,7 +30875,7 @@
 	          { className: 'page-footer__item' },
 	          React.createElement(
 	            'a',
-	            { className: 'page-footer__link', href: 'prices.html' },
+	            { className: 'page-footer__link', href: '/prices.html' },
 	            'Programma dos parceiros'
 	          )
 	        )
@@ -48832,6 +48832,8 @@
 
 	var INTERFACE_PIC_PATH = exports.INTERFACE_PIC_PATH = 'https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/';
 
+	var RECAPTCHA_KEY = exports.RECAPTCHA_KEY = '6LdonhYTAAAAAFeHRPEcdwLMXrHJFln2mvi1V8cW';
+
 /***/ },
 /* 412 */
 /***/ function(module, exports, __webpack_require__) {
@@ -52986,6 +52988,8 @@
 	var React = __webpack_require__(30);
 	var Select = __webpack_require__(125);
 	var connect = __webpack_require__(279).connect;
+	var Recaptcha = __webpack_require__(439);
+
 	var Link = __webpack_require__(60).Link;
 
 
@@ -53008,6 +53012,26 @@
 	            regions: JSON.parse(JSON.stringify(this.props.optionsReg)), agreed: false
 	        };
 	    },
+
+	    // this.state.specialities might not be ready by the time when this component is rendered, and
+	    // won't be
+	    // set in getInitialState() method.
+	    // That means we need to try set it during next props update if it wasn't already done.
+	    // We need to protectively do the same with this.state.regions as it uses the same mechanism
+	    // and hence is prone to the same error.
+	    componentWillReceiveProps: function componentWillReceiveProps(nextProps) {
+	        if (typeof this.state.specialities === 'undefined' || this.state.specialities.length == 0) {
+	            this.setState({
+	                specialities: JSON.parse(JSON.stringify(nextProps.optionsSpec))
+	            });
+	        }
+	        if (typeof this.state.regions === 'undefined' || this.state.regions.length == 0) {
+	            this.setState({
+	                regions: JSON.parse(JSON.stringify(nextProps.optionsReg))
+	            });
+	        }
+	    },
+
 
 	    componentDidMount: function componentDidMount() {
 	        this.loadInsuranceCompaniesFromServer();
@@ -53418,6 +53442,15 @@
 	        });
 	    },
 
+	    verifyRecaptchaCallback: function verifyRecaptchaCallback(response) {
+	        this.setField('recaptchaResponse', false, response, 'user');
+	        console.log(response);
+	    },
+
+	    onloadRecaptchaCallback: function onloadRecaptchaCallback() {
+	        console.log('REcaptcha rendered');
+	    },
+
 	    render: function render() {
 	        return React.createElement(
 	            'form',
@@ -53694,7 +53727,16 @@
 	                        onChange: this.addFieldToInfo.bind(this, 'passwordNewRepeat', 'user') })
 	                )
 	            ),
-	            React.createElement('div', { className: 'captcha', ref: 'recaptchaTarget' }),
+	            React.createElement(
+	                'div',
+	                { className: 'captcha', ref: 'recaptchaTarget' },
+	                React.createElement(Recaptcha, {
+	                    sitekey: _env_variables.RECAPTCHA_KEY,
+	                    render: 'explicit',
+	                    onloadCallback: this.onloadRecaptchaCallback,
+	                    verifyCallback: this.verifyRecaptchaCallback
+	                })
+	            ),
 	            React.createElement(
 	                'div',
 	                { className: 'form__item form__item--terms-checkbox' },
@@ -53709,7 +53751,7 @@
 	                        'Li e aceito os ',
 	                        React.createElement(
 	                            'a',
-	                            { href: '' },
+	                            { href: '/terms.html' },
 	                            'termos e condi\xE7\xF5es'
 	                        ),
 	                        ' do MedPRO'
@@ -53739,6 +53781,12 @@
 
 /***/ },
 /* 439 */
+/***/ function(module, exports, __webpack_require__) {
+
+	!function(e,t){ true?module.exports=t(__webpack_require__(30)):"function"==typeof define&&define.amd?define(["react"],t):"object"==typeof exports?exports.ReactRecaptcha=t(require("react")):e.ReactRecaptcha=t(e.React)}(this,function(e){return function(e){function t(r){if(a[r])return a[r].exports;var n=a[r]={exports:{},id:r,loaded:!1};return e[r].call(n.exports,n,n.exports,t),n.loaded=!0,n.exports}var a={};return t.m=e,t.c=a,t.p="",t(0)}([function(e,t,a){"use strict";function r(e){return e&&e.__esModule?e:{"default":e}}function n(e,t){if(!(e instanceof t))throw new TypeError("Cannot call a class as a function")}function o(e,t){if(!e)throw new ReferenceError("this hasn't been initialised - super() hasn't been called");return!t||"object"!=typeof t&&"function"!=typeof t?e:t}function i(e,t){if("function"!=typeof t&&null!==t)throw new TypeError("Super expression must either be null or a function, not "+typeof t);e.prototype=Object.create(t&&t.prototype,{constructor:{value:e,enumerable:!1,writable:!0,configurable:!0}}),t&&(Object.setPrototypeOf?Object.setPrototypeOf(e,t):e.__proto__=t)}Object.defineProperty(t,"__esModule",{value:!0});var p=function(){function e(e,t){for(var a=0;a<t.length;a++){var r=t[a];r.enumerable=r.enumerable||!1,r.configurable=!0,"value"in r&&(r.writable=!0),Object.defineProperty(e,r.key,r)}}return function(t,a,r){return a&&e(t.prototype,a),r&&e(t,r),t}}(),s=a(1),l=r(s),c={className:s.PropTypes.string,onloadCallbackName:s.PropTypes.string,elementID:s.PropTypes.string,onloadCallback:s.PropTypes.func,verifyCallback:s.PropTypes.func,expiredCallback:s.PropTypes.func,render:s.PropTypes.string,sitekey:s.PropTypes.string,theme:s.PropTypes.string,type:s.PropTypes.string,verifyCallbackName:s.PropTypes.string,expiredCallbackName:s.PropTypes.string,size:s.PropTypes.string,tabindex:s.PropTypes.string},d={elementID:"g-recaptcha",onloadCallback:void 0,onloadCallbackName:"onloadCallback",verifyCallback:void 0,verifyCallbackName:"verifyCallback",expiredCallback:void 0,expiredCallbackName:"expiredCallback",render:"onload",theme:"light",type:"image",size:"normal",tabindex:"0"},u=function(){return"undefined"!=typeof window&&"undefined"!=typeof window.grecaptcha},f=void 0,y=function(e){function t(e){n(this,t);var a=o(this,(t.__proto__||Object.getPrototypeOf(t)).call(this,e));return a._renderGrecaptcha=a._renderGrecaptcha.bind(a),a.reset=a.reset.bind(a),a.state={ready:u(),widget:null},a.state.ready||(f=setInterval(a._updateReadyState.bind(a),1e3)),a}return i(t,e),p(t,[{key:"componentDidMount",value:function(){this.state.ready&&this._renderGrecaptcha()}},{key:"componentDidUpdate",value:function(e,t){var a=this.props,r=a.render,n=a.onloadCallback;"explicit"===r&&n&&this.state.ready&&!t.ready&&this._renderGrecaptcha()}},{key:"componentWillUnmount",value:function(){clearInterval(f)}},{key:"reset",value:function(){var e=this.state,t=e.ready,a=e.widget;t&&null!==a&&grecaptcha.reset(a)}},{key:"_updateReadyState",value:function(){u()&&(this.setState({ready:!0}),clearInterval(f))}},{key:"_renderGrecaptcha",value:function(){this.state.widget=grecaptcha.render(this.props.elementID,{sitekey:this.props.sitekey,callback:this.props.verifyCallback?this.props.verifyCallback:void 0,theme:this.props.theme,type:this.props.type,size:this.props.size,tabindex:this.props.tabindex,"expired-callback":this.props.expiredCallback?this.props.expiredCallback:void 0}),this.props.onloadCallback()}},{key:"render",value:function(){return"explicit"===this.props.render&&this.props.onloadCallback?l["default"].createElement("div",{id:this.props.elementID,"data-onloadcallbackname":this.props.onloadCallbackName,"data-verifycallbackname":this.props.verifyCallbackName}):l["default"].createElement("div",{className:"g-recaptcha","data-sitekey":this.props.sitekey,"data-theme":this.props.theme,"data-type":this.props.type,"data-size":this.props.size,"data-tabindex":this.props.tabindex})}}]),t}(s.Component);t["default"]=y,y.propTypes=c,y.defaultProps=d,e.exports=t["default"]},function(t,a){t.exports=e}])});
+
+/***/ },
+/* 440 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -53804,7 +53852,7 @@
 	module.exports = RegistrationModalWindow;
 
 /***/ },
-/* 440 */
+/* 441 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -53857,7 +53905,7 @@
 	module.exports = MakeAppointmentModalWindow;
 
 /***/ },
-/* 441 */
+/* 442 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {'use strict';
@@ -53872,19 +53920,19 @@
 
 	var _invariant2 = _interopRequireDefault(_invariant);
 
-	var _Actions = __webpack_require__(442);
+	var _Actions = __webpack_require__(443);
 
-	var _ExecutionEnvironment = __webpack_require__(443);
+	var _ExecutionEnvironment = __webpack_require__(444);
 
-	var _DOMUtils = __webpack_require__(444);
+	var _DOMUtils = __webpack_require__(445);
 
-	var _DOMStateStorage = __webpack_require__(445);
+	var _DOMStateStorage = __webpack_require__(446);
 
-	var _createDOMHistory = __webpack_require__(447);
+	var _createDOMHistory = __webpack_require__(448);
 
 	var _createDOMHistory2 = _interopRequireDefault(_createDOMHistory);
 
-	var _parsePath = __webpack_require__(451);
+	var _parsePath = __webpack_require__(452);
 
 	var _parsePath2 = _interopRequireDefault(_parsePath);
 
@@ -54041,7 +54089,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(6)))
 
 /***/ },
-/* 442 */
+/* 443 */
 /***/ function(module, exports) {
 
 	/**
@@ -54077,7 +54125,7 @@
 	};
 
 /***/ },
-/* 443 */
+/* 444 */
 /***/ function(module, exports) {
 
 	'use strict';
@@ -54087,7 +54135,7 @@
 	exports.canUseDOM = canUseDOM;
 
 /***/ },
-/* 444 */
+/* 445 */
 /***/ function(module, exports) {
 
 	'use strict';
@@ -54172,7 +54220,7 @@
 	}
 
 /***/ },
-/* 445 */
+/* 446 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/*eslint-disable no-empty */
@@ -54184,7 +54232,7 @@
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { 'default': obj }; }
 
-	var _warning = __webpack_require__(446);
+	var _warning = __webpack_require__(447);
 
 	var _warning2 = _interopRequireDefault(_warning);
 
@@ -54246,7 +54294,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(6)))
 
 /***/ },
-/* 446 */
+/* 447 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -54313,7 +54361,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(6)))
 
 /***/ },
-/* 447 */
+/* 448 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {'use strict';
@@ -54328,11 +54376,11 @@
 
 	var _invariant2 = _interopRequireDefault(_invariant);
 
-	var _ExecutionEnvironment = __webpack_require__(443);
+	var _ExecutionEnvironment = __webpack_require__(444);
 
-	var _DOMUtils = __webpack_require__(444);
+	var _DOMUtils = __webpack_require__(445);
 
-	var _createHistory = __webpack_require__(448);
+	var _createHistory = __webpack_require__(449);
 
 	var _createHistory2 = _interopRequireDefault(_createHistory);
 
@@ -54359,7 +54407,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(6)))
 
 /***/ },
-/* 448 */
+/* 449 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//import warning from 'warning'
@@ -54375,23 +54423,23 @@
 
 	var _deepEqual2 = _interopRequireDefault(_deepEqual);
 
-	var _AsyncUtils = __webpack_require__(449);
+	var _AsyncUtils = __webpack_require__(450);
 
-	var _Actions = __webpack_require__(442);
+	var _Actions = __webpack_require__(443);
 
-	var _createLocation2 = __webpack_require__(450);
+	var _createLocation2 = __webpack_require__(451);
 
 	var _createLocation3 = _interopRequireDefault(_createLocation2);
 
-	var _runTransitionHook = __webpack_require__(453);
+	var _runTransitionHook = __webpack_require__(454);
 
 	var _runTransitionHook2 = _interopRequireDefault(_runTransitionHook);
 
-	var _parsePath = __webpack_require__(451);
+	var _parsePath = __webpack_require__(452);
 
 	var _parsePath2 = _interopRequireDefault(_parsePath);
 
-	var _deprecate = __webpack_require__(454);
+	var _deprecate = __webpack_require__(455);
 
 	var _deprecate2 = _interopRequireDefault(_deprecate);
 
@@ -54655,7 +54703,7 @@
 	module.exports = exports['default'];
 
 /***/ },
-/* 449 */
+/* 450 */
 /***/ function(module, exports) {
 
 	"use strict";
@@ -54686,7 +54734,7 @@
 	}
 
 /***/ },
-/* 450 */
+/* 451 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//import warning from 'warning'
@@ -54698,9 +54746,9 @@
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { 'default': obj }; }
 
-	var _Actions = __webpack_require__(442);
+	var _Actions = __webpack_require__(443);
 
-	var _parsePath = __webpack_require__(451);
+	var _parsePath = __webpack_require__(452);
 
 	var _parsePath2 = _interopRequireDefault(_parsePath);
 
@@ -54745,7 +54793,7 @@
 	module.exports = exports['default'];
 
 /***/ },
-/* 451 */
+/* 452 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {'use strict';
@@ -54754,11 +54802,11 @@
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { 'default': obj }; }
 
-	var _warning = __webpack_require__(446);
+	var _warning = __webpack_require__(447);
 
 	var _warning2 = _interopRequireDefault(_warning);
 
-	var _extractPath = __webpack_require__(452);
+	var _extractPath = __webpack_require__(453);
 
 	var _extractPath2 = _interopRequireDefault(_extractPath);
 
@@ -54795,7 +54843,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(6)))
 
 /***/ },
-/* 452 */
+/* 453 */
 /***/ function(module, exports) {
 
 	"use strict";
@@ -54813,7 +54861,7 @@
 	module.exports = exports["default"];
 
 /***/ },
-/* 453 */
+/* 454 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {'use strict';
@@ -54822,7 +54870,7 @@
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { 'default': obj }; }
 
-	var _warning = __webpack_require__(446);
+	var _warning = __webpack_require__(447);
 
 	var _warning2 = _interopRequireDefault(_warning);
 
@@ -54843,7 +54891,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(6)))
 
 /***/ },
-/* 454 */
+/* 455 */
 /***/ function(module, exports) {
 
 	//import warning from 'warning'

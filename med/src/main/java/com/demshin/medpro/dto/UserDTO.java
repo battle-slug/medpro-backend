@@ -14,6 +14,16 @@ public class UserDTO {
 
 	private String currentPassword;
 
+	public String getRecaptchaResponse() {
+		return recaptchaResponse;
+	}
+
+	public void setRecaptchaResponse(String recaptchaResponse) {
+		this.recaptchaResponse = recaptchaResponse;
+	}
+
+	private String recaptchaResponse;
+
 	public UserDTO() {
 		super();
 		// TODO Auto-generated constructor stub
