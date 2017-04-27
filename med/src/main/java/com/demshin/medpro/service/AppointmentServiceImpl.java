@@ -240,7 +240,7 @@ public class AppointmentServiceImpl implements AppointmentService {
 			params.put(Constants.PARAM_DOCTOR_PROFILE_ID, doctorProfileId);
 		}
 
-		if (name != null && name.length() > 0) {
+		if (!Strings.isNullOrEmpty(name)) {
 			params.put("patientname", name);
 		}
 
@@ -256,8 +256,11 @@ public class AppointmentServiceImpl implements AppointmentService {
 			params.put(Constants.PARAM_STATE, state);
 		}
 
-		if (!beginning.equals(Constants.ALL) && !end.equals(Constants.ALL)) {
+		if (!beginning.equals(Constants.ALL)) {
 			params.put(Constants.PARAM_BEGINNING, beginning);
+		}
+
+		if (!end.equals(Constants.ALL)) {
 			params.put(Constants.PARAM_END, end);
 		}
 

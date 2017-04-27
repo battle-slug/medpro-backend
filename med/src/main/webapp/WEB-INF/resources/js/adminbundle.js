@@ -52,29 +52,29 @@
 
 	var _DoctorsPage2 = _interopRequireDefault(_DoctorsPage);
 
-	var _InfoPage = __webpack_require__(404);
+	var _InfoPage = __webpack_require__(405);
 
 	var _InfoPage2 = _interopRequireDefault(_InfoPage);
 
-	var _AppointmentsPage = __webpack_require__(406);
+	var _AppointmentsPage = __webpack_require__(407);
 
 	var _AppointmentsPage2 = _interopRequireDefault(_AppointmentsPage);
 
-	var _ReviewsPage = __webpack_require__(412);
+	var _ReviewsPage = __webpack_require__(413);
 
 	var _ReviewsPage2 = _interopRequireDefault(_ReviewsPage);
 
-	var _Dispatchers = __webpack_require__(417);
+	var _dispatchers = __webpack_require__(418);
 
-	var _DiscountsPage = __webpack_require__(418);
+	var _DiscountsPage = __webpack_require__(419);
 
 	var _DiscountsPage2 = _interopRequireDefault(_DiscountsPage);
 
-	var _Reducers = __webpack_require__(426);
+	var _reducers = __webpack_require__(425);
 
 	var _Constants = __webpack_require__(140);
 
-	var _Utils = __webpack_require__(4);
+	var _utils = __webpack_require__(4);
 
 	var _Actions = __webpack_require__(3);
 
@@ -83,17 +83,17 @@
 	function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
 	var React = __webpack_require__(5);
-	var ReactDOM = __webpack_require__(143);
-	var Router = __webpack_require__(313).Router;
-	var Route = __webpack_require__(313).Route;
-	var Provider = __webpack_require__(378).Provider;
-	var createBrowserHistory = __webpack_require__(427);
+	var ReactDOM = __webpack_require__(144);
+	var Router = __webpack_require__(314).Router;
+	var Route = __webpack_require__(314).Route;
+	var Provider = __webpack_require__(379).Provider;
+	var createBrowserHistory = __webpack_require__(426);
 	//import { createHashHistory } from 'history';
 	var moment = __webpack_require__(36);
 	__webpack_require__(111);
-	__webpack_require__(441);
+	__webpack_require__(440);
 
-	var createStore = __webpack_require__(385).createStore;
+	var createStore = __webpack_require__(386).createStore;
 
 
 	window.onload = init;
@@ -219,8 +219,8 @@
 	        "days": []
 	    }, allIntervals: [], startedWorking: "", description: "", price: "", stateName: ""
 	}), _defineProperty(_initialState, 'doctorEditFlag', false), _defineProperty(_initialState, 'addDoctor', false), _defineProperty(_initialState, 'doctorsState', {
-	    speciality_id: undefined, doctor_id: undefined, showInSearch: 'all', kids: 'all',
-	    home: 'all', orderBy: 'lastname'
+	    speciality_id: undefined, doctor_id: undefined, showInSearch: undefined, kids: undefined,
+	    home: undefined, orderBy: undefined
 	}), _defineProperty(_initialState, 'userInfo', { email: "" }), _defineProperty(_initialState, 'clinicInfo', {
 	    "clinic_id": null, "commercial_name": "",
 	    "address": "Braga,Avenida General Norton de Matos, 13-2º", "gps_coord": "",
@@ -230,7 +230,7 @@
 	    "created": null, "reviews": [], "promos": [], "doctors": null, "regions": {},
 	    "specialities": [], "state": {}, "insuranceCompanies": []
 	}), _defineProperty(_initialState, 'wrongFieldsInMyClinicInfo', {}), _defineProperty(_initialState, 'wrongFieldsInMyUserInfo', {}), _defineProperty(_initialState, 'insuranceCompaniesOptions', [{ "value": '1', "label": "Insurance1111" }, { "value": '2', "label": "Insurance 222" }]), _defineProperty(_initialState, 'appointmentsFilter', {
-	    phone: '', patientFoundName: ''
+	    phone: undefined, patientFoundName: undefined
 	}), _defineProperty(_initialState, 'appointments', {
 	    "maxPage": 2, currentPage: 1, queryParams: {}, "resultSet": [{
 	        "id": 9, "startTime": 1469448000000, "doctorName": "1 Pereira", "doctorProfileId": 8,
@@ -454,7 +454,7 @@
 
 	window.__INITIAL_STATE__ = initialState;
 
-	var store = createStore(_Reducers.setTabReducer, window.__INITIAL_STATE__);
+	var store = createStore(_reducers.setTabReducer, window.__INITIAL_STATE__);
 
 	function makeAlertFailInvisible() {
 	    var headerNode = document.getElementById("fail-header");
@@ -470,25 +470,25 @@
 	}
 
 	function init() {
-	    document.getElementById("fail-alert-close").addEventListener("click", _Utils.hideMessage.bind(null, 'fail'));
-	    document.getElementById("success-alert-close").addEventListener("click", _Utils.hideMessage.bind(null, 'success'));
-	    document.getElementById("confirm-alert-close").addEventListener("click", _Utils.hideMessage.bind(null, 'confirm'));
-	    document.getElementById("fail-alert-closeButton").addEventListener("click", _Utils.hideMessage.bind(null, 'fail'));
-	    document.getElementById("success-alert-closeButton").addEventListener("click", _Utils.hideMessage.bind(null, 'success'));
-	    document.getElementById("confirm-alert-closeButton").addEventListener("click", _Utils.hideMessage.bind(null, 'confirm'));
+	    document.getElementById("fail-alert-close").addEventListener("click", _utils.hideMessage.bind(null, 'fail'));
+	    document.getElementById("success-alert-close").addEventListener("click", _utils.hideMessage.bind(null, 'success'));
+	    document.getElementById("confirm-alert-close").addEventListener("click", _utils.hideMessage.bind(null, 'confirm'));
+	    document.getElementById("fail-alert-closeButton").addEventListener("click", _utils.hideMessage.bind(null, 'fail'));
+	    document.getElementById("success-alert-closeButton").addEventListener("click", _utils.hideMessage.bind(null, 'success'));
+	    document.getElementById("confirm-alert-closeButton").addEventListener("click", _utils.hideMessage.bind(null, 'confirm'));
 
-	    loadSpecialitiesFromServer(_Dispatchers.specDispatcher.bind(null, store));
-	    loadMyDocsFromServer(_Dispatchers.myDocsDispatcher.bind(null, store));
+	    loadSpecialitiesFromServer(_dispatchers.specDispatcher.bind(null, store));
+	    loadMyDocsFromServer(_dispatchers.myDocsDispatcher.bind(null, store));
 	    loadDoctorsOptionsFromServer(store.dispatch, _Actions.setDocOptionsCreator);
-	    loadMyAppointmentsFromServer(_Dispatchers.appointmentsDispatcher.bind(null, store));
-	    getInsuranceCompanies(_Dispatchers.insDispatcher.bind(null, store));
-	    loadReviewsFromServer(_Dispatchers.reviewsDispatcher.bind(null, store));
+	    loadMyAppointmentsFromServer(_dispatchers.appointmentsDispatcher.bind(null, store));
+	    getInsuranceCompanies(_dispatchers.insDispatcher.bind(null, store));
+	    loadReviewsFromServer(_dispatchers.reviewsDispatcher.bind(null, store));
 	}
 
 	var history = createBrowserHistory();
 	//var history = createHashHistory();
 	history.listen(function () {
-	    return (0, _Utils.fetch)(store, location);
+	    return (0, _utils.fetch)(store, location);
 	});
 
 	ReactDOM.render(React.createElement(
@@ -523,32 +523,32 @@
 
 	var _SearchDoctorLine2 = _interopRequireDefault(_SearchDoctorLine);
 
-	var _DoctorEditExisting = __webpack_require__(294);
+	var _DoctorEditExisting = __webpack_require__(295);
 
 	var _DoctorEditExisting2 = _interopRequireDefault(_DoctorEditExisting);
 
-	var _DoctorsList = __webpack_require__(310);
+	var _DoctorsList = __webpack_require__(311);
 
 	var _DoctorsList2 = _interopRequireDefault(_DoctorsList);
 
-	var _DoctorAddNew = __webpack_require__(311);
+	var _DoctorAddNew = __webpack_require__(312);
 
 	var _DoctorAddNew2 = _interopRequireDefault(_DoctorAddNew);
 
-	var _PageList = __webpack_require__(312);
+	var _PageList = __webpack_require__(313);
 
 	var _PageList2 = _interopRequireDefault(_PageList);
 
-	var _Mapstatetoprops = __webpack_require__(376);
+	var _mapstatetoprops = __webpack_require__(377);
 
-	var _Footer = __webpack_require__(377);
+	var _Footer = __webpack_require__(378);
 
 	var _Footer2 = _interopRequireDefault(_Footer);
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
 	var React = __webpack_require__(5);
-	var connect = __webpack_require__(378).connect;
+	var connect = __webpack_require__(379).connect;
 
 
 	var DoctorsContainer = React.createClass({
@@ -589,7 +589,7 @@
 	    history: React.PropTypes.object.isRequired
 	};
 
-	var Doctors = connect(_Mapstatetoprops.mapStateToProps)(DoctorsContainer);
+	var Doctors = connect(_mapstatetoprops.mapStateToProps)(DoctorsContainer);
 
 	module.exports = Doctors;
 
@@ -601,7 +601,7 @@
 
 	var _Actions = __webpack_require__(3);
 
-	var _Utils = __webpack_require__(4);
+	var _utils = __webpack_require__(4);
 
 	var _Constants = __webpack_require__(140);
 
@@ -614,14 +614,14 @@
 	    handleTab: function handleTab(tab) {
 	        if (this.props.tab === _Constants.URL_INFO && this.props.myInfoEditFlag) {
 	            document.getElementById('confirm-button').addEventListener("click", this.onTabChange.bind(this, tab));
-	            (0, _Utils.showMessage)('confirm', 'Acabar mudancas?', 'Are you sure?');
+	            (0, _utils.showMessage)('confirm', 'Acabar mudancas?', 'Are you sure?');
 	        } else {
 	            this.onTabChange(tab);
 	        }
 	    },
 
 	    onTabChange: function onTabChange(tab) {
-	        (0, _Utils.hideMessage)('confirm');
+	        (0, _utils.hideMessage)('confirm');
 	        this.props.dispatch((0, _Actions.setMyInfoEditFlag)(false));
 	        this.props.dispatch((0, _Actions.tabCreator)(tab));
 	        this.props.history.pushState(null, tab);
@@ -639,15 +639,15 @@
 	                    { className: 'header-nav__list' },
 	                    React.createElement(
 	                        'li',
-	                        { className: this.props.tab === _Constants.URL_INFO ? "header-nav__item header-nav__item--active" : "header-nav__item" },
+	                        { className: this.props.tab === _Constants.URL_APPOINTMENTS || this.props.tab === _Constants.URL_ROOT || this.props.tab === '/' ? "header-nav__item header-nav__item--active" : "header-nav__item" },
 	                        React.createElement(
 	                            'a',
-	                            { onClick: this.handleTab.bind(this, _Constants.URL_INFO),
+	                            { onClick: this.handleTab.bind(this, _Constants.URL_APPOINTMENTS),
 	                                className: 'header-nav__link' },
 	                            React.createElement(
 	                                'span',
 	                                { className: 'header-nav__link-text' },
-	                                'Informa\xE7\xE3o do cl\xEDnica'
+	                                'Marca\xE7\xF5es'
 	                            )
 	                        )
 	                    ),
@@ -667,20 +667,6 @@
 	                    ),
 	                    React.createElement(
 	                        'li',
-	                        { className: this.props.tab === _Constants.URL_APPOINTMENTS || this.props.tab === _Constants.URL_ROOT || this.props.tab === '/' ? "header-nav__item header-nav__item--active" : "header-nav__item" },
-	                        React.createElement(
-	                            'a',
-	                            { onClick: this.handleTab.bind(this, _Constants.URL_APPOINTMENTS),
-	                                className: 'header-nav__link' },
-	                            React.createElement(
-	                                'span',
-	                                { className: 'header-nav__link-text' },
-	                                'Marca\xE7\xF5es'
-	                            )
-	                        )
-	                    ),
-	                    React.createElement(
-	                        'li',
 	                        { className: this.props.tab === _Constants.URL_REVIEWS ? "header-nav__item header-nav__item--active" : "header-nav__item" },
 	                        React.createElement(
 	                            'a',
@@ -690,6 +676,20 @@
 	                                'span',
 	                                { className: 'header-nav__link-text' },
 	                                'Avalia\xE7oes'
+	                            )
+	                        )
+	                    ),
+	                    React.createElement(
+	                        'li',
+	                        { className: this.props.tab === _Constants.URL_INFO ? "header-nav__item header-nav__item--active" : "header-nav__item" },
+	                        React.createElement(
+	                            'a',
+	                            { onClick: this.handleTab.bind(this, _Constants.URL_INFO),
+	                                className: 'header-nav__link' },
+	                            React.createElement(
+	                                'span',
+	                                { className: 'header-nav__link-text' },
+	                                'Informa\xE7\xE3o do cl\xEDnica'
 	                            )
 	                        )
 	                    )
@@ -1014,7 +1014,6 @@
 	    };
 	}
 	function setDiscounts(discounts) {
-	    // console.log('we set discounts', discounts);
 	    return {
 	        type: 'DISCOUNTS',
 	        data: discounts
@@ -1022,7 +1021,6 @@
 	};
 
 	function setDiscountsFilter(discountsFilter) {
-	    // console.log('we set discounts filters', discountsFilter);
 	    return {
 	        type: 'DISCOUNTS_FILTER',
 	        data: discountsFilter
@@ -1030,7 +1028,6 @@
 	};
 
 	function setNewDiscount(newDiscount) {
-	    // console.log('we set newDiscount', newDiscount);
 	    return {
 	        type: 'NEW_DISCOUNT',
 	        data: newDiscount
@@ -1038,7 +1035,6 @@
 	};
 
 	function setEditDiscount(editDiscount) {
-	    // console.log('we set editDiscount', editDiscount);
 	    return {
 	        type: 'EDIT_DISCOUNT',
 	        data: editDiscount
@@ -1071,6 +1067,7 @@
 	});
 	exports.formUrl = formUrl;
 	exports.setValueToState = setValueToState;
+	exports.setSelectValueToState = setSelectValueToState;
 	exports.renderOption = renderOption;
 	exports.renderValue = renderValue;
 	exports.loadDataFromServer = loadDataFromServer;
@@ -1083,6 +1080,7 @@
 	exports.showSpinner = showSpinner;
 	exports.hideSpinner = hideSpinner;
 	exports.intersperse = intersperse;
+	exports.cleanedFiltersObject = cleanedFiltersObject;
 
 	var _Actions = __webpack_require__(3);
 
@@ -1091,7 +1089,7 @@
 	var React = __webpack_require__(5);
 	var moment = __webpack_require__(36);
 	function formUrl(pathname, parameters) {
-	    console.log('FormUrl parameters are ', parameters);
+	    // console.log('FormUrl parameters are ', parameters);
 	    var url = pathname;
 	    for (var i = 0; i < parameters.length; i++) {
 	        if (parameters[i].value == null || parameters[i].value == undefined || parameters[i].value == '' || parameters[i].value == 'all') {
@@ -1100,12 +1098,24 @@
 	            url = url.indexOf('?') > 0 ? url.concat('&', parameters[i].name, '=', parameters[i].value) : url.concat('?', parameters[i].name, '=', parameters[i].value);
 	        }
 	    }
-	    console.log('FormUrl final url is ', url);
+	    // console.log('FormUrl final url is ', url);
 	    return url;
 	}
 
 	function setValueToState(name, value) {
 	    this.setState(_defineProperty({}, name, value));
+	}
+
+	function setSelectValueToState(name, value) {
+	    var _setState2;
+
+	    var tempFilterCounter = this.state.filterCounter;
+	    if (value == undefined || value == '') {
+	        tempFilterCounter--;
+	    } else {
+	        tempFilterCounter++;
+	    }
+	    this.setState((_setState2 = {}, _defineProperty(_setState2, name, value), _defineProperty(_setState2, 'filterCounter', tempFilterCounter), _setState2));
 	}
 
 	function renderOption(option) {
@@ -1126,7 +1136,7 @@
 	}
 
 	function loadDataFromServer(url, callback1, callback2) {
-	    console.log("Loading from server", url);
+	    // console.log("Loading from server", url);
 	    $.ajax({
 	        url: url,
 	        dataType: 'json',
@@ -1177,7 +1187,7 @@
 	}
 
 	function getAsyncSearchResults(url, fieldName, input, callback) {
-	    console.log("getSearchResults", fieldName, url, input);
+	    // console.log("getSearchResults", fieldName, url, input);
 	    var result = {
 	        complete: false
 	    };
@@ -1212,7 +1222,7 @@
 	}
 
 	function fetch(store, location) {
-	    console.log("Location in fetch is ", location);
+	    // console.log("Location in fetch is ", location);
 	    var url = "/api" + location.pathname + location.search;
 	    if (location.pathname.indexOf("appointments") > -1) {
 	        loadDataFromServer(url, store.dispatch, _Actions.setAppointments);
@@ -1248,6 +1258,20 @@
 	    return arr.slice(1).reduce(function (xs, x, i) {
 	        return xs.concat([sep, x]);
 	    }, [arr[0]]);
+	}
+
+	function cleanedFiltersObject(object) {
+	    var objectToClean = JSON.parse(JSON.stringify(object));
+	    // var tempFilterCounter = this.state.filterCounter;
+	    for (var key in objectToClean) {
+	        if (key == 'filterCounter') {
+	            objectToClean[key] = 0;
+	        } else {
+	            objectToClean[key] = undefined;
+	        }
+	    };
+	    // console.log('objectToClean after cleaning', objectToClean);
+	    return objectToClean;
 	}
 
 /***/ },
@@ -19426,12 +19450,16 @@
 
 	var _Actions = __webpack_require__(3);
 
-	var _Utils = __webpack_require__(4);
+	var _utils = __webpack_require__(4);
 
-	function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+	var _ResetFiltersButton = __webpack_require__(142);
+
+	var _ResetFiltersButton2 = _interopRequireDefault(_ResetFiltersButton);
+
+	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
 	var React = __webpack_require__(5);
-	var Select = __webpack_require__(142);
+	var Select = __webpack_require__(143);
 
 
 	var SearchDoctorLine = React.createClass({
@@ -19446,6 +19474,13 @@
 	    getInitialState: function getInitialState() {
 	        return {
 	            searchable: true,
+	            speciality_id: this.props.doctorsState.speciality_id,
+	            doctorprofile_id: this.props.doctorsState.doctorprofile_id,
+	            showInSearch: this.props.doctorsState.showInSearch,
+	            kids: this.props.doctorsState.kids,
+	            home: this.props.doctorsState.home,
+	            orderBy: this.props.doctorsState.orderBy,
+	            filterCounter: this.props.doctorsState.filterCounter == undefined ? 0 : this.props.doctorsState.filterCounter,
 
 	            showedInSearchOptions: [{ value: 'active', label: 'searchable' }, { value: 'inactive', label: 'not searchable' }],
 	            kidsOptions: [{ value: 'true', label: 'for kids' }, { value: 'false', label: 'not for kids' }],
@@ -19454,43 +19489,32 @@
 	        };
 	    },
 
+	    // componentWillUnmount: function () {
+	    //     this.props.dispatch(setStoreDoctorsState({
+	    //         speciality_id: this.state.speciality_id,
+	    //         doctorprofile_id: this.state.doctorprofile_id,
+	    //         showInSearch: this.state.showInSearch,
+	    //         kids: this.state.kids,
+	    //         home: this.state.home,
+	    //         orderBy: this.state.orderBy
+	    //     }))
+	    // },
 
-	    renderOption: function renderOption(option) {
-	        return React.createElement(
-	            'span',
-	            null,
-	            option.label,
-	            ' '
-	        );
-	    },
-
-	    renderValue: function renderValue(option) {
-	        return React.createElement(
-	            'span',
-	            null,
-	            option.label
-	        );
-	    },
-
-	    updateFilterValue: function updateFilterValue(fieldName, newValue) {
-	        this.setState(_defineProperty({}, fieldName, newValue));
-	    },
-
-
-	    componentWillUnmount: function componentWillUnmount() {
+	    saveFiltersInState: function saveFiltersInState() {
 	        this.props.dispatch((0, _Actions.setStoreDoctorsState)({
 	            speciality_id: this.state.speciality_id,
 	            doctorprofile_id: this.state.doctorprofile_id,
 	            showInSearch: this.state.showInSearch,
 	            kids: this.state.kids,
 	            home: this.state.home,
-	            orderBy: this.state.orderBy
+	            orderBy: this.state.orderBy,
+	            filterCounter: this.state.filterCounter
 	        }));
 	    },
 
 	    componentDidUpdate: function componentDidUpdate(prevProps, prevState) {
 	        if (JSON.stringify(prevState) != JSON.stringify(this.state)) {
-	            var url = (0, _Utils.formUrl)('/api/clinic_administration/doctors', [{
+	            var url = (0, _utils.formUrl)('/api/clinic_administration/doctors', [{
 	                name: 'speciality_id',
 	                value: this.state.speciality_id
 	            }, {
@@ -19509,86 +19533,83 @@
 	                name: 'orderBy',
 	                value: this.state.orderBy
 	            }]);
-	            this.loadMyDocsFromServer(url);
+	            // this.loadMyDocsFromServer(url);
+	            (0, _utils.loadDataFromServer)(url, this.props.dispatch, _Actions.setMyDocsCreator);
+	            this.saveFiltersInState();
 	        }
 	    },
 
-	    loadMyDocsFromServer: function loadMyDocsFromServer(url) {
+	    // getSpecName: function (specId) {
+	    //   for (var i = 0; i < this.props.optionsSpec.length; i++) {
+	    //     if (this.props.optionsSpec[i].value == specId) {
+	    //         return this.props.optionsSpec[i].label
+	    //     }
+	    //   }
+	    // },
 
-	        $.ajax({
-	            url: url,
-	            dataType: 'json',
-	            cache: false,
-	            success: function (data) {
-	                this.props.dispatch((0, _Actions.setMyDocsCreator)(data));
-	            }.bind(this),
-	            error: function (xhr, status, err) {
-	                console.error(this.props.url, status, err.toString());
-	            }.bind(this)
-	        });
-	    },
-
-	    getSpecName: function getSpecName(specId) {
-	        for (var i = 0; i < this.props.optionsSpec.length; i++) {
-	            if (this.props.optionsSpec[i].value == specId) {
-	                return this.props.optionsSpec[i].label;
-	            }
-	        }
+	    handleResetFilters: function handleResetFilters(event) {
+	        event.preventDefault();
+	        this.setState((0, _utils.cleanedFiltersObject)(this.props.doctorsState));
 	    },
 
 	    render: function render() {
-	        console.log('this.props.optionsDoctors', this.props.optionsDoctors);
 	        return React.createElement(
 	            'div',
-	            { className: 'select__search' },
-	            React.createElement(Select, { ref: 'stateSelect',
-	                options: this.props.optionsSpec,
-	                optionRenderer: this.renderOption,
-	                value: this.state.speciality_id,
-	                onChange: this.updateFilterValue.bind(this, 'speciality_id'),
-	                valueRenderer: this.renderValue,
-	                searchable: this.state.searchable,
-	                placeholder: 'speciality' }),
-	            React.createElement(Select, { ref: 'stateSelect',
-	                options: this.props.optionsDoctors,
-	                optionRenderer: this.renderOption,
-	                value: this.state.doctorprofile_id,
-	                onChange: this.updateFilterValue.bind(this, 'doctorprofile_id'),
-	                valueRenderer: this.renderValue,
-	                searchable: this.state.searchable,
-	                placeholder: 'name' }),
-	            React.createElement(Select, { ref: 'stateSelect',
-	                options: this.state.showedInSearchOptions,
-	                optionRenderer: this.renderOption,
-	                value: this.state.showInSearch,
-	                onChange: this.updateFilterValue.bind(this, 'showInSearch'),
-	                valueRenderer: this.renderValue,
-	                searchable: this.state.searchable,
-	                placeholder: 'showed in search' }),
-	            React.createElement(Select, { ref: 'stateSelect',
-	                options: this.state.kidsOptions,
-	                optionRenderer: this.renderOption,
-	                value: this.state.kids,
-	                onChange: this.updateFilterValue.bind(this, 'kids'),
-	                valueRenderer: this.renderValue,
-	                searchable: this.state.searchable,
-	                placeholder: 'Para criancas' }),
-	            React.createElement(Select, { ref: 'stateSelect',
-	                options: this.state.homeOptions,
-	                optionRenderer: this.renderOption,
-	                value: this.state.home,
-	                onChange: this.updateFilterValue.bind(this, 'home'),
-	                valueRenderer: this.renderValue,
-	                searchable: this.state.searchable,
-	                placeholder: 'para domicilio' }),
-	            React.createElement(Select, { ref: 'stateSelect',
-	                options: this.state.orderOptions,
-	                optionRenderer: this.renderOption,
-	                value: this.state.orderBy,
-	                onChange: this.updateFilterValue.bind(this, 'orderBy'),
-	                valueRenderer: this.renderValue,
-	                searchable: this.state.searchable,
-	                placeholder: 'order by' })
+	            { className: 'select' },
+	            React.createElement(
+	                'div',
+	                { className: 'select__search' },
+	                React.createElement(Select, { ref: 'stateSelect',
+	                    options: this.props.specialitiesOptions,
+	                    optionRenderer: this.renderOption,
+	                    value: this.state.speciality_id,
+	                    onChange: _utils.setSelectValueToState.bind(this, 'speciality_id'),
+	                    valueRenderer: _utils.renderValue.bind(this),
+	                    searchable: this.state.searchable,
+	                    placeholder: 'Speciality' }),
+	                React.createElement(Select, { ref: 'stateSelect',
+	                    options: this.props.optionsDoctors,
+	                    optionRenderer: this.renderOption,
+	                    value: this.state.doctorprofile_id,
+	                    onChange: _utils.setSelectValueToState.bind(this, 'doctorprofile_id'),
+	                    valueRenderer: _utils.renderValue.bind(this),
+	                    searchable: this.state.searchable,
+	                    placeholder: 'Name' }),
+	                React.createElement(Select, { ref: 'stateSelect',
+	                    options: this.state.showedInSearchOptions,
+	                    optionRenderer: this.renderOption,
+	                    value: this.state.showInSearch,
+	                    onChange: _utils.setSelectValueToState.bind(this, 'showInSearch'),
+	                    valueRenderer: _utils.renderValue.bind(this),
+	                    searchable: this.state.searchable,
+	                    placeholder: 'Showed in search' }),
+	                React.createElement(Select, { ref: 'stateSelect',
+	                    options: this.state.kidsOptions,
+	                    optionRenderer: this.renderOption,
+	                    value: this.state.kids,
+	                    onChange: _utils.setSelectValueToState.bind(this, 'kids'),
+	                    valueRenderer: _utils.renderValue.bind(this),
+	                    searchable: this.state.searchable,
+	                    placeholder: 'Para criancas' }),
+	                React.createElement(Select, { ref: 'stateSelect',
+	                    options: this.state.homeOptions,
+	                    optionRenderer: this.renderOption,
+	                    value: this.state.home,
+	                    onChange: _utils.setSelectValueToState.bind(this, 'home'),
+	                    valueRenderer: _utils.renderValue.bind(this),
+	                    searchable: this.state.searchable,
+	                    placeholder: 'Para domicilio' }),
+	                React.createElement(Select, { ref: 'stateSelect',
+	                    options: this.state.orderOptions,
+	                    optionRenderer: this.renderOption,
+	                    value: this.state.orderBy,
+	                    onChange: _utils.setSelectValueToState.bind(this, 'orderBy'),
+	                    valueRenderer: _utils.renderValue.bind(this),
+	                    searchable: this.state.searchable,
+	                    placeholder: 'Order by' })
+	            ),
+	            React.createElement('div', { className: 'select__period' }),
+	            this.state.filterCounter == 0 ? '' : React.createElement(_ResetFiltersButton2.default, { handleResetFilters: this.handleResetFilters })
 	        );
 	    }
 	});
@@ -19597,6 +19618,33 @@
 
 /***/ },
 /* 142 */
+/***/ function(module, exports, __webpack_require__) {
+
+	'use strict';
+
+	var React = __webpack_require__(5);
+
+	var ResetFiltersButton = React.createClass({
+	  displayName: 'ResetFiltersButton',
+
+	  render: function render() {
+	    return React.createElement(
+	      'button',
+	      { type: 'button', className: 'cancel', id: 'reset-filters', onClick: this.props.handleResetFilters },
+	      React.createElement('i', { className: 'fa fa-close', 'aria-hidden': 'true' }),
+	      React.createElement(
+	        'span',
+	        null,
+	        'Reset filters'
+	      )
+	    );
+	  }
+	});
+
+	module.exports = ResetFiltersButton;
+
+/***/ },
+/* 143 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* disable some rules until we refactor more completely; fixing them now would
@@ -19610,12 +19658,12 @@
 	function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
 	var React = __webpack_require__(5);
-	var ReactDOM = __webpack_require__(143);
-	var Input = __webpack_require__(289);
-	var classes = __webpack_require__(290);
-	var Value = __webpack_require__(291);
-	var SingleValue = __webpack_require__(292);
-	var Option = __webpack_require__(293);
+	var ReactDOM = __webpack_require__(144);
+	var Input = __webpack_require__(290);
+	var classes = __webpack_require__(291);
+	var Value = __webpack_require__(292);
+	var SingleValue = __webpack_require__(293);
+	var Option = __webpack_require__(294);
 
 	var requestId = 0;
 
@@ -20548,16 +20596,16 @@
 	module.exports = Select;
 
 /***/ },
-/* 143 */
+/* 144 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
 
-	module.exports = __webpack_require__(144);
+	module.exports = __webpack_require__(145);
 
 
 /***/ },
-/* 144 */
+/* 145 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -20574,16 +20622,16 @@
 
 	'use strict';
 
-	var ReactDOMComponentTree = __webpack_require__(145);
-	var ReactDefaultInjection = __webpack_require__(149);
-	var ReactMount = __webpack_require__(277);
-	var ReactReconciler = __webpack_require__(170);
-	var ReactUpdates = __webpack_require__(167);
-	var ReactVersion = __webpack_require__(282);
+	var ReactDOMComponentTree = __webpack_require__(146);
+	var ReactDefaultInjection = __webpack_require__(150);
+	var ReactMount = __webpack_require__(278);
+	var ReactReconciler = __webpack_require__(171);
+	var ReactUpdates = __webpack_require__(168);
+	var ReactVersion = __webpack_require__(283);
 
-	var findDOMNode = __webpack_require__(283);
-	var getHostComponentFromComposite = __webpack_require__(284);
-	var renderSubtreeIntoContainer = __webpack_require__(285);
+	var findDOMNode = __webpack_require__(284);
+	var getHostComponentFromComposite = __webpack_require__(285);
+	var renderSubtreeIntoContainer = __webpack_require__(286);
 	var warning = __webpack_require__(15);
 
 	ReactDefaultInjection.inject();
@@ -20623,7 +20671,7 @@
 	}
 
 	if (process.env.NODE_ENV !== 'production') {
-	  var ExecutionEnvironment = __webpack_require__(159);
+	  var ExecutionEnvironment = __webpack_require__(160);
 	  if (ExecutionEnvironment.canUseDOM && window.top === window.self) {
 
 	    // First check if devtools is not installed
@@ -20659,10 +20707,10 @@
 	}
 
 	if (process.env.NODE_ENV !== 'production') {
-	  var ReactInstrumentation = __webpack_require__(173);
-	  var ReactDOMUnknownPropertyHook = __webpack_require__(286);
-	  var ReactDOMNullInputValuePropHook = __webpack_require__(287);
-	  var ReactDOMInvalidARIAHook = __webpack_require__(288);
+	  var ReactInstrumentation = __webpack_require__(174);
+	  var ReactDOMUnknownPropertyHook = __webpack_require__(287);
+	  var ReactDOMNullInputValuePropHook = __webpack_require__(288);
+	  var ReactDOMInvalidARIAHook = __webpack_require__(289);
 
 	  ReactInstrumentation.debugTool.addHook(ReactDOMUnknownPropertyHook);
 	  ReactInstrumentation.debugTool.addHook(ReactDOMNullInputValuePropHook);
@@ -20673,7 +20721,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 145 */
+/* 146 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -20688,10 +20736,10 @@
 
 	'use strict';
 
-	var _prodInvariant = __webpack_require__(146);
+	var _prodInvariant = __webpack_require__(147);
 
-	var DOMProperty = __webpack_require__(147);
-	var ReactDOMComponentFlags = __webpack_require__(148);
+	var DOMProperty = __webpack_require__(148);
+	var ReactDOMComponentFlags = __webpack_require__(149);
 
 	var invariant = __webpack_require__(12);
 
@@ -20873,7 +20921,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 146 */
+/* 147 */
 /***/ function(module, exports) {
 
 	/**
@@ -20916,7 +20964,7 @@
 	module.exports = reactProdInvariant;
 
 /***/ },
-/* 147 */
+/* 148 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -20931,7 +20979,7 @@
 
 	'use strict';
 
-	var _prodInvariant = __webpack_require__(146);
+	var _prodInvariant = __webpack_require__(147);
 
 	var invariant = __webpack_require__(12);
 
@@ -21131,7 +21179,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 148 */
+/* 149 */
 /***/ function(module, exports) {
 
 	/**
@@ -21153,7 +21201,7 @@
 	module.exports = ReactDOMComponentFlags;
 
 /***/ },
-/* 149 */
+/* 150 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/**
@@ -21168,25 +21216,25 @@
 
 	'use strict';
 
-	var ARIADOMPropertyConfig = __webpack_require__(150);
-	var BeforeInputEventPlugin = __webpack_require__(151);
-	var ChangeEventPlugin = __webpack_require__(166);
-	var DefaultEventPluginOrder = __webpack_require__(183);
-	var EnterLeaveEventPlugin = __webpack_require__(184);
-	var HTMLDOMPropertyConfig = __webpack_require__(189);
-	var ReactComponentBrowserEnvironment = __webpack_require__(190);
-	var ReactDOMComponent = __webpack_require__(203);
-	var ReactDOMComponentTree = __webpack_require__(145);
-	var ReactDOMEmptyComponent = __webpack_require__(248);
-	var ReactDOMTreeTraversal = __webpack_require__(249);
-	var ReactDOMTextComponent = __webpack_require__(250);
-	var ReactDefaultBatchingStrategy = __webpack_require__(251);
-	var ReactEventListener = __webpack_require__(252);
-	var ReactInjection = __webpack_require__(255);
-	var ReactReconcileTransaction = __webpack_require__(256);
-	var SVGDOMPropertyConfig = __webpack_require__(264);
-	var SelectEventPlugin = __webpack_require__(265);
-	var SimpleEventPlugin = __webpack_require__(266);
+	var ARIADOMPropertyConfig = __webpack_require__(151);
+	var BeforeInputEventPlugin = __webpack_require__(152);
+	var ChangeEventPlugin = __webpack_require__(167);
+	var DefaultEventPluginOrder = __webpack_require__(184);
+	var EnterLeaveEventPlugin = __webpack_require__(185);
+	var HTMLDOMPropertyConfig = __webpack_require__(190);
+	var ReactComponentBrowserEnvironment = __webpack_require__(191);
+	var ReactDOMComponent = __webpack_require__(204);
+	var ReactDOMComponentTree = __webpack_require__(146);
+	var ReactDOMEmptyComponent = __webpack_require__(249);
+	var ReactDOMTreeTraversal = __webpack_require__(250);
+	var ReactDOMTextComponent = __webpack_require__(251);
+	var ReactDefaultBatchingStrategy = __webpack_require__(252);
+	var ReactEventListener = __webpack_require__(253);
+	var ReactInjection = __webpack_require__(256);
+	var ReactReconcileTransaction = __webpack_require__(257);
+	var SVGDOMPropertyConfig = __webpack_require__(265);
+	var SelectEventPlugin = __webpack_require__(266);
+	var SimpleEventPlugin = __webpack_require__(267);
 
 	var alreadyInjected = false;
 
@@ -21243,7 +21291,7 @@
 	};
 
 /***/ },
-/* 150 */
+/* 151 */
 /***/ function(module, exports) {
 
 	/**
@@ -21321,7 +21369,7 @@
 	module.exports = ARIADOMPropertyConfig;
 
 /***/ },
-/* 151 */
+/* 152 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/**
@@ -21336,11 +21384,11 @@
 
 	'use strict';
 
-	var EventPropagators = __webpack_require__(152);
-	var ExecutionEnvironment = __webpack_require__(159);
-	var FallbackCompositionState = __webpack_require__(160);
-	var SyntheticCompositionEvent = __webpack_require__(163);
-	var SyntheticInputEvent = __webpack_require__(165);
+	var EventPropagators = __webpack_require__(153);
+	var ExecutionEnvironment = __webpack_require__(160);
+	var FallbackCompositionState = __webpack_require__(161);
+	var SyntheticCompositionEvent = __webpack_require__(164);
+	var SyntheticInputEvent = __webpack_require__(166);
 
 	var END_KEYCODES = [9, 13, 27, 32]; // Tab, Return, Esc, Space
 	var START_KEYCODE = 229;
@@ -21710,7 +21758,7 @@
 	module.exports = BeforeInputEventPlugin;
 
 /***/ },
-/* 152 */
+/* 153 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -21725,11 +21773,11 @@
 
 	'use strict';
 
-	var EventPluginHub = __webpack_require__(153);
-	var EventPluginUtils = __webpack_require__(155);
+	var EventPluginHub = __webpack_require__(154);
+	var EventPluginUtils = __webpack_require__(156);
 
-	var accumulateInto = __webpack_require__(157);
-	var forEachAccumulated = __webpack_require__(158);
+	var accumulateInto = __webpack_require__(158);
+	var forEachAccumulated = __webpack_require__(159);
 	var warning = __webpack_require__(15);
 
 	var getListener = EventPluginHub.getListener;
@@ -21849,7 +21897,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 153 */
+/* 154 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -21864,14 +21912,14 @@
 
 	'use strict';
 
-	var _prodInvariant = __webpack_require__(146);
+	var _prodInvariant = __webpack_require__(147);
 
-	var EventPluginRegistry = __webpack_require__(154);
-	var EventPluginUtils = __webpack_require__(155);
-	var ReactErrorUtils = __webpack_require__(156);
+	var EventPluginRegistry = __webpack_require__(155);
+	var EventPluginUtils = __webpack_require__(156);
+	var ReactErrorUtils = __webpack_require__(157);
 
-	var accumulateInto = __webpack_require__(157);
-	var forEachAccumulated = __webpack_require__(158);
+	var accumulateInto = __webpack_require__(158);
+	var forEachAccumulated = __webpack_require__(159);
 	var invariant = __webpack_require__(12);
 
 	/**
@@ -22132,7 +22180,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 154 */
+/* 155 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -22148,7 +22196,7 @@
 
 	'use strict';
 
-	var _prodInvariant = __webpack_require__(146);
+	var _prodInvariant = __webpack_require__(147);
 
 	var invariant = __webpack_require__(12);
 
@@ -22392,7 +22440,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 155 */
+/* 156 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -22407,9 +22455,9 @@
 
 	'use strict';
 
-	var _prodInvariant = __webpack_require__(146);
+	var _prodInvariant = __webpack_require__(147);
 
-	var ReactErrorUtils = __webpack_require__(156);
+	var ReactErrorUtils = __webpack_require__(157);
 
 	var invariant = __webpack_require__(12);
 	var warning = __webpack_require__(15);
@@ -22623,7 +22671,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 156 */
+/* 157 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -22705,7 +22753,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 157 */
+/* 158 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -22721,7 +22769,7 @@
 
 	'use strict';
 
-	var _prodInvariant = __webpack_require__(146);
+	var _prodInvariant = __webpack_require__(147);
 
 	var invariant = __webpack_require__(12);
 
@@ -22768,7 +22816,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 158 */
+/* 159 */
 /***/ function(module, exports) {
 
 	/**
@@ -22803,7 +22851,7 @@
 	module.exports = forEachAccumulated;
 
 /***/ },
-/* 159 */
+/* 160 */
 /***/ function(module, exports) {
 
 	/**
@@ -22843,7 +22891,7 @@
 	module.exports = ExecutionEnvironment;
 
 /***/ },
-/* 160 */
+/* 161 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/**
@@ -22860,9 +22908,9 @@
 
 	var _assign = __webpack_require__(8);
 
-	var PooledClass = __webpack_require__(161);
+	var PooledClass = __webpack_require__(162);
 
-	var getTextContentAccessor = __webpack_require__(162);
+	var getTextContentAccessor = __webpack_require__(163);
 
 	/**
 	 * This helper class stores information about text content of a target node,
@@ -22942,7 +22990,7 @@
 	module.exports = FallbackCompositionState;
 
 /***/ },
-/* 161 */
+/* 162 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -22958,7 +23006,7 @@
 
 	'use strict';
 
-	var _prodInvariant = __webpack_require__(146);
+	var _prodInvariant = __webpack_require__(147);
 
 	var invariant = __webpack_require__(12);
 
@@ -23059,7 +23107,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 162 */
+/* 163 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/**
@@ -23074,7 +23122,7 @@
 
 	'use strict';
 
-	var ExecutionEnvironment = __webpack_require__(159);
+	var ExecutionEnvironment = __webpack_require__(160);
 
 	var contentKey = null;
 
@@ -23096,7 +23144,7 @@
 	module.exports = getTextContentAccessor;
 
 /***/ },
-/* 163 */
+/* 164 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/**
@@ -23111,7 +23159,7 @@
 
 	'use strict';
 
-	var SyntheticEvent = __webpack_require__(164);
+	var SyntheticEvent = __webpack_require__(165);
 
 	/**
 	 * @interface Event
@@ -23136,7 +23184,7 @@
 	module.exports = SyntheticCompositionEvent;
 
 /***/ },
-/* 164 */
+/* 165 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -23153,7 +23201,7 @@
 
 	var _assign = __webpack_require__(8);
 
-	var PooledClass = __webpack_require__(161);
+	var PooledClass = __webpack_require__(162);
 
 	var emptyFunction = __webpack_require__(16);
 	var warning = __webpack_require__(15);
@@ -23409,7 +23457,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 165 */
+/* 166 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/**
@@ -23424,7 +23472,7 @@
 
 	'use strict';
 
-	var SyntheticEvent = __webpack_require__(164);
+	var SyntheticEvent = __webpack_require__(165);
 
 	/**
 	 * @interface Event
@@ -23450,7 +23498,7 @@
 	module.exports = SyntheticInputEvent;
 
 /***/ },
-/* 166 */
+/* 167 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/**
@@ -23465,16 +23513,16 @@
 
 	'use strict';
 
-	var EventPluginHub = __webpack_require__(153);
-	var EventPropagators = __webpack_require__(152);
-	var ExecutionEnvironment = __webpack_require__(159);
-	var ReactDOMComponentTree = __webpack_require__(145);
-	var ReactUpdates = __webpack_require__(167);
-	var SyntheticEvent = __webpack_require__(164);
+	var EventPluginHub = __webpack_require__(154);
+	var EventPropagators = __webpack_require__(153);
+	var ExecutionEnvironment = __webpack_require__(160);
+	var ReactDOMComponentTree = __webpack_require__(146);
+	var ReactUpdates = __webpack_require__(168);
+	var SyntheticEvent = __webpack_require__(165);
 
-	var getEventTarget = __webpack_require__(180);
-	var isEventSupported = __webpack_require__(181);
-	var isTextInputElement = __webpack_require__(182);
+	var getEventTarget = __webpack_require__(181);
+	var isEventSupported = __webpack_require__(182);
+	var isTextInputElement = __webpack_require__(183);
 
 	var eventTypes = {
 	  change: {
@@ -23775,7 +23823,7 @@
 	module.exports = ChangeEventPlugin;
 
 /***/ },
-/* 167 */
+/* 168 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -23790,14 +23838,14 @@
 
 	'use strict';
 
-	var _prodInvariant = __webpack_require__(146),
+	var _prodInvariant = __webpack_require__(147),
 	    _assign = __webpack_require__(8);
 
-	var CallbackQueue = __webpack_require__(168);
-	var PooledClass = __webpack_require__(161);
-	var ReactFeatureFlags = __webpack_require__(169);
-	var ReactReconciler = __webpack_require__(170);
-	var Transaction = __webpack_require__(179);
+	var CallbackQueue = __webpack_require__(169);
+	var PooledClass = __webpack_require__(162);
+	var ReactFeatureFlags = __webpack_require__(170);
+	var ReactReconciler = __webpack_require__(171);
+	var Transaction = __webpack_require__(180);
 
 	var invariant = __webpack_require__(12);
 
@@ -24031,7 +24079,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 168 */
+/* 169 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -24047,11 +24095,11 @@
 
 	'use strict';
 
-	var _prodInvariant = __webpack_require__(146);
+	var _prodInvariant = __webpack_require__(147);
 
 	function _classCallCheck(instance, Constructor) { if (!(instance instanceof Constructor)) { throw new TypeError("Cannot call a class as a function"); } }
 
-	var PooledClass = __webpack_require__(161);
+	var PooledClass = __webpack_require__(162);
 
 	var invariant = __webpack_require__(12);
 
@@ -24155,7 +24203,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 169 */
+/* 170 */
 /***/ function(module, exports) {
 
 	/**
@@ -24181,7 +24229,7 @@
 	module.exports = ReactFeatureFlags;
 
 /***/ },
-/* 170 */
+/* 171 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -24196,8 +24244,8 @@
 
 	'use strict';
 
-	var ReactRef = __webpack_require__(171);
-	var ReactInstrumentation = __webpack_require__(173);
+	var ReactRef = __webpack_require__(172);
+	var ReactInstrumentation = __webpack_require__(174);
 
 	var warning = __webpack_require__(15);
 
@@ -24354,7 +24402,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 171 */
+/* 172 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/**
@@ -24370,7 +24418,7 @@
 
 	'use strict';
 
-	var ReactOwner = __webpack_require__(172);
+	var ReactOwner = __webpack_require__(173);
 
 	var ReactRef = {};
 
@@ -24447,7 +24495,7 @@
 	module.exports = ReactRef;
 
 /***/ },
-/* 172 */
+/* 173 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -24463,7 +24511,7 @@
 
 	'use strict';
 
-	var _prodInvariant = __webpack_require__(146);
+	var _prodInvariant = __webpack_require__(147);
 
 	var invariant = __webpack_require__(12);
 
@@ -24546,7 +24594,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 173 */
+/* 174 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -24567,7 +24615,7 @@
 	var debugTool = null;
 
 	if (process.env.NODE_ENV !== 'production') {
-	  var ReactDebugTool = __webpack_require__(174);
+	  var ReactDebugTool = __webpack_require__(175);
 	  debugTool = ReactDebugTool;
 	}
 
@@ -24575,7 +24623,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 174 */
+/* 175 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -24591,12 +24639,12 @@
 
 	'use strict';
 
-	var ReactInvalidSetStateWarningHook = __webpack_require__(175);
-	var ReactHostOperationHistoryHook = __webpack_require__(176);
+	var ReactInvalidSetStateWarningHook = __webpack_require__(176);
+	var ReactHostOperationHistoryHook = __webpack_require__(177);
 	var ReactComponentTreeHook = __webpack_require__(30);
-	var ExecutionEnvironment = __webpack_require__(159);
+	var ExecutionEnvironment = __webpack_require__(160);
 
-	var performanceNow = __webpack_require__(177);
+	var performanceNow = __webpack_require__(178);
 	var warning = __webpack_require__(15);
 
 	var hooks = [];
@@ -24941,7 +24989,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 175 */
+/* 176 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -24983,7 +25031,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 176 */
+/* 177 */
 /***/ function(module, exports) {
 
 	/**
@@ -25021,7 +25069,7 @@
 	module.exports = ReactHostOperationHistoryHook;
 
 /***/ },
-/* 177 */
+/* 178 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -25037,7 +25085,7 @@
 	 * @typechecks
 	 */
 
-	var performance = __webpack_require__(178);
+	var performance = __webpack_require__(179);
 
 	var performanceNow;
 
@@ -25059,7 +25107,7 @@
 	module.exports = performanceNow;
 
 /***/ },
-/* 178 */
+/* 179 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/**
@@ -25075,7 +25123,7 @@
 
 	'use strict';
 
-	var ExecutionEnvironment = __webpack_require__(159);
+	var ExecutionEnvironment = __webpack_require__(160);
 
 	var performance;
 
@@ -25086,7 +25134,7 @@
 	module.exports = performance || {};
 
 /***/ },
-/* 179 */
+/* 180 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -25102,7 +25150,7 @@
 
 	'use strict';
 
-	var _prodInvariant = __webpack_require__(146);
+	var _prodInvariant = __webpack_require__(147);
 
 	var invariant = __webpack_require__(12);
 
@@ -25316,7 +25364,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 180 */
+/* 181 */
 /***/ function(module, exports) {
 
 	/**
@@ -25355,7 +25403,7 @@
 	module.exports = getEventTarget;
 
 /***/ },
-/* 181 */
+/* 182 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/**
@@ -25370,7 +25418,7 @@
 
 	'use strict';
 
-	var ExecutionEnvironment = __webpack_require__(159);
+	var ExecutionEnvironment = __webpack_require__(160);
 
 	var useHasFeature;
 	if (ExecutionEnvironment.canUseDOM) {
@@ -25419,7 +25467,7 @@
 	module.exports = isEventSupported;
 
 /***/ },
-/* 182 */
+/* 183 */
 /***/ function(module, exports) {
 
 	/**
@@ -25474,7 +25522,7 @@
 	module.exports = isTextInputElement;
 
 /***/ },
-/* 183 */
+/* 184 */
 /***/ function(module, exports) {
 
 	/**
@@ -25504,7 +25552,7 @@
 	module.exports = DefaultEventPluginOrder;
 
 /***/ },
-/* 184 */
+/* 185 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/**
@@ -25519,9 +25567,9 @@
 
 	'use strict';
 
-	var EventPropagators = __webpack_require__(152);
-	var ReactDOMComponentTree = __webpack_require__(145);
-	var SyntheticMouseEvent = __webpack_require__(185);
+	var EventPropagators = __webpack_require__(153);
+	var ReactDOMComponentTree = __webpack_require__(146);
+	var SyntheticMouseEvent = __webpack_require__(186);
 
 	var eventTypes = {
 	  mouseEnter: {
@@ -25608,7 +25656,7 @@
 	module.exports = EnterLeaveEventPlugin;
 
 /***/ },
-/* 185 */
+/* 186 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/**
@@ -25623,10 +25671,10 @@
 
 	'use strict';
 
-	var SyntheticUIEvent = __webpack_require__(186);
-	var ViewportMetrics = __webpack_require__(187);
+	var SyntheticUIEvent = __webpack_require__(187);
+	var ViewportMetrics = __webpack_require__(188);
 
-	var getEventModifierState = __webpack_require__(188);
+	var getEventModifierState = __webpack_require__(189);
 
 	/**
 	 * @interface MouseEvent
@@ -25684,7 +25732,7 @@
 	module.exports = SyntheticMouseEvent;
 
 /***/ },
-/* 186 */
+/* 187 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/**
@@ -25699,9 +25747,9 @@
 
 	'use strict';
 
-	var SyntheticEvent = __webpack_require__(164);
+	var SyntheticEvent = __webpack_require__(165);
 
-	var getEventTarget = __webpack_require__(180);
+	var getEventTarget = __webpack_require__(181);
 
 	/**
 	 * @interface UIEvent
@@ -25747,7 +25795,7 @@
 	module.exports = SyntheticUIEvent;
 
 /***/ },
-/* 187 */
+/* 188 */
 /***/ function(module, exports) {
 
 	/**
@@ -25778,7 +25826,7 @@
 	module.exports = ViewportMetrics;
 
 /***/ },
-/* 188 */
+/* 189 */
 /***/ function(module, exports) {
 
 	/**
@@ -25825,7 +25873,7 @@
 	module.exports = getEventModifierState;
 
 /***/ },
-/* 189 */
+/* 190 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/**
@@ -25840,7 +25888,7 @@
 
 	'use strict';
 
-	var DOMProperty = __webpack_require__(147);
+	var DOMProperty = __webpack_require__(148);
 
 	var MUST_USE_PROPERTY = DOMProperty.injection.MUST_USE_PROPERTY;
 	var HAS_BOOLEAN_VALUE = DOMProperty.injection.HAS_BOOLEAN_VALUE;
@@ -26041,7 +26089,7 @@
 	module.exports = HTMLDOMPropertyConfig;
 
 /***/ },
-/* 190 */
+/* 191 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/**
@@ -26056,8 +26104,8 @@
 
 	'use strict';
 
-	var DOMChildrenOperations = __webpack_require__(191);
-	var ReactDOMIDOperations = __webpack_require__(202);
+	var DOMChildrenOperations = __webpack_require__(192);
+	var ReactDOMIDOperations = __webpack_require__(203);
 
 	/**
 	 * Abstracts away all functionality of the reconciler that requires knowledge of
@@ -26075,7 +26123,7 @@
 	module.exports = ReactComponentBrowserEnvironment;
 
 /***/ },
-/* 191 */
+/* 192 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -26090,14 +26138,14 @@
 
 	'use strict';
 
-	var DOMLazyTree = __webpack_require__(192);
-	var Danger = __webpack_require__(198);
-	var ReactDOMComponentTree = __webpack_require__(145);
-	var ReactInstrumentation = __webpack_require__(173);
+	var DOMLazyTree = __webpack_require__(193);
+	var Danger = __webpack_require__(199);
+	var ReactDOMComponentTree = __webpack_require__(146);
+	var ReactInstrumentation = __webpack_require__(174);
 
-	var createMicrosoftUnsafeLocalFunction = __webpack_require__(195);
-	var setInnerHTML = __webpack_require__(194);
-	var setTextContent = __webpack_require__(196);
+	var createMicrosoftUnsafeLocalFunction = __webpack_require__(196);
+	var setInnerHTML = __webpack_require__(195);
+	var setTextContent = __webpack_require__(197);
 
 	function getNodeAfter(parentNode, node) {
 	  // Special case for text components, which return [open, close] comments
@@ -26305,7 +26353,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 192 */
+/* 193 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/**
@@ -26320,11 +26368,11 @@
 
 	'use strict';
 
-	var DOMNamespaces = __webpack_require__(193);
-	var setInnerHTML = __webpack_require__(194);
+	var DOMNamespaces = __webpack_require__(194);
+	var setInnerHTML = __webpack_require__(195);
 
-	var createMicrosoftUnsafeLocalFunction = __webpack_require__(195);
-	var setTextContent = __webpack_require__(196);
+	var createMicrosoftUnsafeLocalFunction = __webpack_require__(196);
+	var setTextContent = __webpack_require__(197);
 
 	var ELEMENT_NODE_TYPE = 1;
 	var DOCUMENT_FRAGMENT_NODE_TYPE = 11;
@@ -26427,7 +26475,7 @@
 	module.exports = DOMLazyTree;
 
 /***/ },
-/* 193 */
+/* 194 */
 /***/ function(module, exports) {
 
 	/**
@@ -26451,7 +26499,7 @@
 	module.exports = DOMNamespaces;
 
 /***/ },
-/* 194 */
+/* 195 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/**
@@ -26466,13 +26514,13 @@
 
 	'use strict';
 
-	var ExecutionEnvironment = __webpack_require__(159);
-	var DOMNamespaces = __webpack_require__(193);
+	var ExecutionEnvironment = __webpack_require__(160);
+	var DOMNamespaces = __webpack_require__(194);
 
 	var WHITESPACE_TEST = /^[ \r\n\t\f]/;
 	var NONVISIBLE_TEST = /<(!--|link|noscript|meta|script|style)[ \r\n\t\f\/>]/;
 
-	var createMicrosoftUnsafeLocalFunction = __webpack_require__(195);
+	var createMicrosoftUnsafeLocalFunction = __webpack_require__(196);
 
 	// SVG temp container for IE lacking innerHTML
 	var reusableSVGContainer;
@@ -26553,7 +26601,7 @@
 	module.exports = setInnerHTML;
 
 /***/ },
-/* 195 */
+/* 196 */
 /***/ function(module, exports) {
 
 	/**
@@ -26589,7 +26637,7 @@
 	module.exports = createMicrosoftUnsafeLocalFunction;
 
 /***/ },
-/* 196 */
+/* 197 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/**
@@ -26604,9 +26652,9 @@
 
 	'use strict';
 
-	var ExecutionEnvironment = __webpack_require__(159);
-	var escapeTextContentForBrowser = __webpack_require__(197);
-	var setInnerHTML = __webpack_require__(194);
+	var ExecutionEnvironment = __webpack_require__(160);
+	var escapeTextContentForBrowser = __webpack_require__(198);
+	var setInnerHTML = __webpack_require__(195);
 
 	/**
 	 * Set the textContent property of a node, ensuring that whitespace is preserved
@@ -26645,7 +26693,7 @@
 	module.exports = setTextContent;
 
 /***/ },
-/* 197 */
+/* 198 */
 /***/ function(module, exports) {
 
 	/**
@@ -26772,7 +26820,7 @@
 	module.exports = escapeTextContentForBrowser;
 
 /***/ },
-/* 198 */
+/* 199 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -26787,12 +26835,12 @@
 
 	'use strict';
 
-	var _prodInvariant = __webpack_require__(146);
+	var _prodInvariant = __webpack_require__(147);
 
-	var DOMLazyTree = __webpack_require__(192);
-	var ExecutionEnvironment = __webpack_require__(159);
+	var DOMLazyTree = __webpack_require__(193);
+	var ExecutionEnvironment = __webpack_require__(160);
 
-	var createNodesFromMarkup = __webpack_require__(199);
+	var createNodesFromMarkup = __webpack_require__(200);
 	var emptyFunction = __webpack_require__(16);
 	var invariant = __webpack_require__(12);
 
@@ -26825,7 +26873,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 199 */
+/* 200 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {'use strict';
@@ -26843,10 +26891,10 @@
 
 	/*eslint-disable fb-www/unsafe-html*/
 
-	var ExecutionEnvironment = __webpack_require__(159);
+	var ExecutionEnvironment = __webpack_require__(160);
 
-	var createArrayFromMixed = __webpack_require__(200);
-	var getMarkupWrap = __webpack_require__(201);
+	var createArrayFromMixed = __webpack_require__(201);
+	var getMarkupWrap = __webpack_require__(202);
 	var invariant = __webpack_require__(12);
 
 	/**
@@ -26914,7 +26962,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 200 */
+/* 201 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {'use strict';
@@ -27046,7 +27094,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 201 */
+/* 202 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {'use strict';
@@ -27063,7 +27111,7 @@
 
 	/*eslint-disable fb-www/unsafe-html */
 
-	var ExecutionEnvironment = __webpack_require__(159);
+	var ExecutionEnvironment = __webpack_require__(160);
 
 	var invariant = __webpack_require__(12);
 
@@ -27146,7 +27194,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 202 */
+/* 203 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/**
@@ -27161,8 +27209,8 @@
 
 	'use strict';
 
-	var DOMChildrenOperations = __webpack_require__(191);
-	var ReactDOMComponentTree = __webpack_require__(145);
+	var DOMChildrenOperations = __webpack_require__(192);
+	var ReactDOMComponentTree = __webpack_require__(146);
 
 	/**
 	 * Operations used to process updates to DOM nodes.
@@ -27184,7 +27232,7 @@
 	module.exports = ReactDOMIDOperations;
 
 /***/ },
-/* 203 */
+/* 204 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -27201,34 +27249,34 @@
 
 	'use strict';
 
-	var _prodInvariant = __webpack_require__(146),
+	var _prodInvariant = __webpack_require__(147),
 	    _assign = __webpack_require__(8);
 
-	var AutoFocusUtils = __webpack_require__(204);
-	var CSSPropertyOperations = __webpack_require__(206);
-	var DOMLazyTree = __webpack_require__(192);
-	var DOMNamespaces = __webpack_require__(193);
-	var DOMProperty = __webpack_require__(147);
-	var DOMPropertyOperations = __webpack_require__(214);
-	var EventPluginHub = __webpack_require__(153);
-	var EventPluginRegistry = __webpack_require__(154);
-	var ReactBrowserEventEmitter = __webpack_require__(216);
-	var ReactDOMComponentFlags = __webpack_require__(148);
-	var ReactDOMComponentTree = __webpack_require__(145);
-	var ReactDOMInput = __webpack_require__(219);
-	var ReactDOMOption = __webpack_require__(222);
-	var ReactDOMSelect = __webpack_require__(223);
-	var ReactDOMTextarea = __webpack_require__(224);
-	var ReactInstrumentation = __webpack_require__(173);
-	var ReactMultiChild = __webpack_require__(225);
-	var ReactServerRenderingTransaction = __webpack_require__(244);
+	var AutoFocusUtils = __webpack_require__(205);
+	var CSSPropertyOperations = __webpack_require__(207);
+	var DOMLazyTree = __webpack_require__(193);
+	var DOMNamespaces = __webpack_require__(194);
+	var DOMProperty = __webpack_require__(148);
+	var DOMPropertyOperations = __webpack_require__(215);
+	var EventPluginHub = __webpack_require__(154);
+	var EventPluginRegistry = __webpack_require__(155);
+	var ReactBrowserEventEmitter = __webpack_require__(217);
+	var ReactDOMComponentFlags = __webpack_require__(149);
+	var ReactDOMComponentTree = __webpack_require__(146);
+	var ReactDOMInput = __webpack_require__(220);
+	var ReactDOMOption = __webpack_require__(223);
+	var ReactDOMSelect = __webpack_require__(224);
+	var ReactDOMTextarea = __webpack_require__(225);
+	var ReactInstrumentation = __webpack_require__(174);
+	var ReactMultiChild = __webpack_require__(226);
+	var ReactServerRenderingTransaction = __webpack_require__(245);
 
 	var emptyFunction = __webpack_require__(16);
-	var escapeTextContentForBrowser = __webpack_require__(197);
+	var escapeTextContentForBrowser = __webpack_require__(198);
 	var invariant = __webpack_require__(12);
-	var isEventSupported = __webpack_require__(181);
-	var shallowEqual = __webpack_require__(234);
-	var validateDOMNesting = __webpack_require__(247);
+	var isEventSupported = __webpack_require__(182);
+	var shallowEqual = __webpack_require__(235);
+	var validateDOMNesting = __webpack_require__(248);
 	var warning = __webpack_require__(15);
 
 	var Flags = ReactDOMComponentFlags;
@@ -28190,7 +28238,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 204 */
+/* 205 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/**
@@ -28205,9 +28253,9 @@
 
 	'use strict';
 
-	var ReactDOMComponentTree = __webpack_require__(145);
+	var ReactDOMComponentTree = __webpack_require__(146);
 
-	var focusNode = __webpack_require__(205);
+	var focusNode = __webpack_require__(206);
 
 	var AutoFocusUtils = {
 	  focusDOMComponent: function () {
@@ -28218,7 +28266,7 @@
 	module.exports = AutoFocusUtils;
 
 /***/ },
-/* 205 */
+/* 206 */
 /***/ function(module, exports) {
 
 	/**
@@ -28249,7 +28297,7 @@
 	module.exports = focusNode;
 
 /***/ },
-/* 206 */
+/* 207 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -28264,14 +28312,14 @@
 
 	'use strict';
 
-	var CSSProperty = __webpack_require__(207);
-	var ExecutionEnvironment = __webpack_require__(159);
-	var ReactInstrumentation = __webpack_require__(173);
+	var CSSProperty = __webpack_require__(208);
+	var ExecutionEnvironment = __webpack_require__(160);
+	var ReactInstrumentation = __webpack_require__(174);
 
-	var camelizeStyleName = __webpack_require__(208);
-	var dangerousStyleValue = __webpack_require__(210);
-	var hyphenateStyleName = __webpack_require__(211);
-	var memoizeStringOnly = __webpack_require__(213);
+	var camelizeStyleName = __webpack_require__(209);
+	var dangerousStyleValue = __webpack_require__(211);
+	var hyphenateStyleName = __webpack_require__(212);
+	var memoizeStringOnly = __webpack_require__(214);
 	var warning = __webpack_require__(15);
 
 	var processStyleName = memoizeStringOnly(function (styleName) {
@@ -28463,7 +28511,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 207 */
+/* 208 */
 /***/ function(module, exports) {
 
 	/**
@@ -28615,7 +28663,7 @@
 	module.exports = CSSProperty;
 
 /***/ },
-/* 208 */
+/* 209 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/**
@@ -28631,7 +28679,7 @@
 
 	'use strict';
 
-	var camelize = __webpack_require__(209);
+	var camelize = __webpack_require__(210);
 
 	var msPattern = /^-ms-/;
 
@@ -28659,7 +28707,7 @@
 	module.exports = camelizeStyleName;
 
 /***/ },
-/* 209 */
+/* 210 */
 /***/ function(module, exports) {
 
 	"use strict";
@@ -28695,7 +28743,7 @@
 	module.exports = camelize;
 
 /***/ },
-/* 210 */
+/* 211 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -28710,7 +28758,7 @@
 
 	'use strict';
 
-	var CSSProperty = __webpack_require__(207);
+	var CSSProperty = __webpack_require__(208);
 	var warning = __webpack_require__(15);
 
 	var isUnitlessNumber = CSSProperty.isUnitlessNumber;
@@ -28779,7 +28827,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 211 */
+/* 212 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/**
@@ -28795,7 +28843,7 @@
 
 	'use strict';
 
-	var hyphenate = __webpack_require__(212);
+	var hyphenate = __webpack_require__(213);
 
 	var msPattern = /^ms-/;
 
@@ -28822,7 +28870,7 @@
 	module.exports = hyphenateStyleName;
 
 /***/ },
-/* 212 */
+/* 213 */
 /***/ function(module, exports) {
 
 	'use strict';
@@ -28859,7 +28907,7 @@
 	module.exports = hyphenate;
 
 /***/ },
-/* 213 */
+/* 214 */
 /***/ function(module, exports) {
 
 	/**
@@ -28893,7 +28941,7 @@
 	module.exports = memoizeStringOnly;
 
 /***/ },
-/* 214 */
+/* 215 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -28908,11 +28956,11 @@
 
 	'use strict';
 
-	var DOMProperty = __webpack_require__(147);
-	var ReactDOMComponentTree = __webpack_require__(145);
-	var ReactInstrumentation = __webpack_require__(173);
+	var DOMProperty = __webpack_require__(148);
+	var ReactDOMComponentTree = __webpack_require__(146);
+	var ReactInstrumentation = __webpack_require__(174);
 
-	var quoteAttributeValueForBrowser = __webpack_require__(215);
+	var quoteAttributeValueForBrowser = __webpack_require__(216);
 	var warning = __webpack_require__(15);
 
 	var VALID_ATTRIBUTE_NAME_REGEX = new RegExp('^[' + DOMProperty.ATTRIBUTE_NAME_START_CHAR + '][' + DOMProperty.ATTRIBUTE_NAME_CHAR + ']*$');
@@ -29135,7 +29183,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 215 */
+/* 216 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/**
@@ -29150,7 +29198,7 @@
 
 	'use strict';
 
-	var escapeTextContentForBrowser = __webpack_require__(197);
+	var escapeTextContentForBrowser = __webpack_require__(198);
 
 	/**
 	 * Escapes attribute value to prevent scripting attacks.
@@ -29165,7 +29213,7 @@
 	module.exports = quoteAttributeValueForBrowser;
 
 /***/ },
-/* 216 */
+/* 217 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/**
@@ -29182,12 +29230,12 @@
 
 	var _assign = __webpack_require__(8);
 
-	var EventPluginRegistry = __webpack_require__(154);
-	var ReactEventEmitterMixin = __webpack_require__(217);
-	var ViewportMetrics = __webpack_require__(187);
+	var EventPluginRegistry = __webpack_require__(155);
+	var ReactEventEmitterMixin = __webpack_require__(218);
+	var ViewportMetrics = __webpack_require__(188);
 
-	var getVendorPrefixedEventName = __webpack_require__(218);
-	var isEventSupported = __webpack_require__(181);
+	var getVendorPrefixedEventName = __webpack_require__(219);
+	var isEventSupported = __webpack_require__(182);
 
 	/**
 	 * Summary of `ReactBrowserEventEmitter` event handling:
@@ -29497,7 +29545,7 @@
 	module.exports = ReactBrowserEventEmitter;
 
 /***/ },
-/* 217 */
+/* 218 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/**
@@ -29512,7 +29560,7 @@
 
 	'use strict';
 
-	var EventPluginHub = __webpack_require__(153);
+	var EventPluginHub = __webpack_require__(154);
 
 	function runEventQueueInBatch(events) {
 	  EventPluginHub.enqueueEvents(events);
@@ -29534,7 +29582,7 @@
 	module.exports = ReactEventEmitterMixin;
 
 /***/ },
-/* 218 */
+/* 219 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/**
@@ -29549,7 +29597,7 @@
 
 	'use strict';
 
-	var ExecutionEnvironment = __webpack_require__(159);
+	var ExecutionEnvironment = __webpack_require__(160);
 
 	/**
 	 * Generate a mapping of standard vendor prefixes using the defined style property and event name.
@@ -29639,7 +29687,7 @@
 	module.exports = getVendorPrefixedEventName;
 
 /***/ },
-/* 219 */
+/* 220 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -29654,13 +29702,13 @@
 
 	'use strict';
 
-	var _prodInvariant = __webpack_require__(146),
+	var _prodInvariant = __webpack_require__(147),
 	    _assign = __webpack_require__(8);
 
-	var DOMPropertyOperations = __webpack_require__(214);
-	var LinkedValueUtils = __webpack_require__(220);
-	var ReactDOMComponentTree = __webpack_require__(145);
-	var ReactUpdates = __webpack_require__(167);
+	var DOMPropertyOperations = __webpack_require__(215);
+	var LinkedValueUtils = __webpack_require__(221);
+	var ReactDOMComponentTree = __webpack_require__(146);
+	var ReactUpdates = __webpack_require__(168);
 
 	var invariant = __webpack_require__(12);
 	var warning = __webpack_require__(15);
@@ -29922,7 +29970,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 220 */
+/* 221 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -29937,10 +29985,10 @@
 
 	'use strict';
 
-	var _prodInvariant = __webpack_require__(146);
+	var _prodInvariant = __webpack_require__(147);
 
 	var React = __webpack_require__(6);
-	var ReactPropTypesSecret = __webpack_require__(221);
+	var ReactPropTypesSecret = __webpack_require__(222);
 
 	var invariant = __webpack_require__(12);
 	var warning = __webpack_require__(15);
@@ -30062,7 +30110,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 221 */
+/* 222 */
 /***/ function(module, exports) {
 
 	/**
@@ -30083,7 +30131,7 @@
 	module.exports = ReactPropTypesSecret;
 
 /***/ },
-/* 222 */
+/* 223 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -30101,8 +30149,8 @@
 	var _assign = __webpack_require__(8);
 
 	var React = __webpack_require__(6);
-	var ReactDOMComponentTree = __webpack_require__(145);
-	var ReactDOMSelect = __webpack_require__(223);
+	var ReactDOMComponentTree = __webpack_require__(146);
+	var ReactDOMSelect = __webpack_require__(224);
 
 	var warning = __webpack_require__(15);
 	var didWarnInvalidOptionChildren = false;
@@ -30211,7 +30259,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 223 */
+/* 224 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -30228,9 +30276,9 @@
 
 	var _assign = __webpack_require__(8);
 
-	var LinkedValueUtils = __webpack_require__(220);
-	var ReactDOMComponentTree = __webpack_require__(145);
-	var ReactUpdates = __webpack_require__(167);
+	var LinkedValueUtils = __webpack_require__(221);
+	var ReactDOMComponentTree = __webpack_require__(146);
+	var ReactUpdates = __webpack_require__(168);
 
 	var warning = __webpack_require__(15);
 
@@ -30416,7 +30464,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 224 */
+/* 225 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -30431,12 +30479,12 @@
 
 	'use strict';
 
-	var _prodInvariant = __webpack_require__(146),
+	var _prodInvariant = __webpack_require__(147),
 	    _assign = __webpack_require__(8);
 
-	var LinkedValueUtils = __webpack_require__(220);
-	var ReactDOMComponentTree = __webpack_require__(145);
-	var ReactUpdates = __webpack_require__(167);
+	var LinkedValueUtils = __webpack_require__(221);
+	var ReactDOMComponentTree = __webpack_require__(146);
+	var ReactUpdates = __webpack_require__(168);
 
 	var invariant = __webpack_require__(12);
 	var warning = __webpack_require__(15);
@@ -30581,7 +30629,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 225 */
+/* 226 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -30596,18 +30644,18 @@
 
 	'use strict';
 
-	var _prodInvariant = __webpack_require__(146);
+	var _prodInvariant = __webpack_require__(147);
 
-	var ReactComponentEnvironment = __webpack_require__(226);
-	var ReactInstanceMap = __webpack_require__(227);
-	var ReactInstrumentation = __webpack_require__(173);
+	var ReactComponentEnvironment = __webpack_require__(227);
+	var ReactInstanceMap = __webpack_require__(228);
+	var ReactInstrumentation = __webpack_require__(174);
 
 	var ReactCurrentOwner = __webpack_require__(14);
-	var ReactReconciler = __webpack_require__(170);
-	var ReactChildReconciler = __webpack_require__(228);
+	var ReactReconciler = __webpack_require__(171);
+	var ReactChildReconciler = __webpack_require__(229);
 
 	var emptyFunction = __webpack_require__(16);
-	var flattenChildren = __webpack_require__(243);
+	var flattenChildren = __webpack_require__(244);
 	var invariant = __webpack_require__(12);
 
 	/**
@@ -31036,7 +31084,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 226 */
+/* 227 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -31052,7 +31100,7 @@
 
 	'use strict';
 
-	var _prodInvariant = __webpack_require__(146);
+	var _prodInvariant = __webpack_require__(147);
 
 	var invariant = __webpack_require__(12);
 
@@ -31087,7 +31135,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 227 */
+/* 228 */
 /***/ function(module, exports) {
 
 	/**
@@ -31139,7 +31187,7 @@
 	module.exports = ReactInstanceMap;
 
 /***/ },
-/* 228 */
+/* 229 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -31154,12 +31202,12 @@
 
 	'use strict';
 
-	var ReactReconciler = __webpack_require__(170);
+	var ReactReconciler = __webpack_require__(171);
 
-	var instantiateReactComponent = __webpack_require__(229);
-	var KeyEscapeUtils = __webpack_require__(239);
-	var shouldUpdateReactComponent = __webpack_require__(235);
-	var traverseAllChildren = __webpack_require__(240);
+	var instantiateReactComponent = __webpack_require__(230);
+	var KeyEscapeUtils = __webpack_require__(240);
+	var shouldUpdateReactComponent = __webpack_require__(236);
+	var traverseAllChildren = __webpack_require__(241);
 	var warning = __webpack_require__(15);
 
 	var ReactComponentTreeHook;
@@ -31298,7 +31346,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 229 */
+/* 230 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -31313,14 +31361,14 @@
 
 	'use strict';
 
-	var _prodInvariant = __webpack_require__(146),
+	var _prodInvariant = __webpack_require__(147),
 	    _assign = __webpack_require__(8);
 
-	var ReactCompositeComponent = __webpack_require__(230);
-	var ReactEmptyComponent = __webpack_require__(236);
-	var ReactHostComponent = __webpack_require__(237);
+	var ReactCompositeComponent = __webpack_require__(231);
+	var ReactEmptyComponent = __webpack_require__(237);
+	var ReactHostComponent = __webpack_require__(238);
 
-	var getNextDebugID = __webpack_require__(238);
+	var getNextDebugID = __webpack_require__(239);
 	var invariant = __webpack_require__(12);
 	var warning = __webpack_require__(15);
 
@@ -31431,7 +31479,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 230 */
+/* 231 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -31446,26 +31494,26 @@
 
 	'use strict';
 
-	var _prodInvariant = __webpack_require__(146),
+	var _prodInvariant = __webpack_require__(147),
 	    _assign = __webpack_require__(8);
 
 	var React = __webpack_require__(6);
-	var ReactComponentEnvironment = __webpack_require__(226);
+	var ReactComponentEnvironment = __webpack_require__(227);
 	var ReactCurrentOwner = __webpack_require__(14);
-	var ReactErrorUtils = __webpack_require__(156);
-	var ReactInstanceMap = __webpack_require__(227);
-	var ReactInstrumentation = __webpack_require__(173);
-	var ReactNodeTypes = __webpack_require__(231);
-	var ReactReconciler = __webpack_require__(170);
+	var ReactErrorUtils = __webpack_require__(157);
+	var ReactInstanceMap = __webpack_require__(228);
+	var ReactInstrumentation = __webpack_require__(174);
+	var ReactNodeTypes = __webpack_require__(232);
+	var ReactReconciler = __webpack_require__(171);
 
 	if (process.env.NODE_ENV !== 'production') {
-	  var checkReactTypeSpec = __webpack_require__(232);
+	  var checkReactTypeSpec = __webpack_require__(233);
 	}
 
 	var emptyObject = __webpack_require__(24);
 	var invariant = __webpack_require__(12);
-	var shallowEqual = __webpack_require__(234);
-	var shouldUpdateReactComponent = __webpack_require__(235);
+	var shallowEqual = __webpack_require__(235);
+	var shouldUpdateReactComponent = __webpack_require__(236);
 	var warning = __webpack_require__(15);
 
 	var CompositeTypes = {
@@ -32338,7 +32386,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 231 */
+/* 232 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -32354,7 +32402,7 @@
 
 	'use strict';
 
-	var _prodInvariant = __webpack_require__(146);
+	var _prodInvariant = __webpack_require__(147);
 
 	var React = __webpack_require__(6);
 
@@ -32383,7 +32431,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 232 */
+/* 233 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -32398,10 +32446,10 @@
 
 	'use strict';
 
-	var _prodInvariant = __webpack_require__(146);
+	var _prodInvariant = __webpack_require__(147);
 
-	var ReactPropTypeLocationNames = __webpack_require__(233);
-	var ReactPropTypesSecret = __webpack_require__(221);
+	var ReactPropTypeLocationNames = __webpack_require__(234);
+	var ReactPropTypesSecret = __webpack_require__(222);
 
 	var invariant = __webpack_require__(12);
 	var warning = __webpack_require__(15);
@@ -32475,7 +32523,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 233 */
+/* 234 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -32505,7 +32553,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 234 */
+/* 235 */
 /***/ function(module, exports) {
 
 	/**
@@ -32577,7 +32625,7 @@
 	module.exports = shallowEqual;
 
 /***/ },
-/* 235 */
+/* 236 */
 /***/ function(module, exports) {
 
 	/**
@@ -32623,7 +32671,7 @@
 	module.exports = shouldUpdateReactComponent;
 
 /***/ },
-/* 236 */
+/* 237 */
 /***/ function(module, exports) {
 
 	/**
@@ -32657,7 +32705,7 @@
 	module.exports = ReactEmptyComponent;
 
 /***/ },
-/* 237 */
+/* 238 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -32672,7 +32720,7 @@
 
 	'use strict';
 
-	var _prodInvariant = __webpack_require__(146);
+	var _prodInvariant = __webpack_require__(147);
 
 	var invariant = __webpack_require__(12);
 
@@ -32730,7 +32778,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 238 */
+/* 239 */
 /***/ function(module, exports) {
 
 	/**
@@ -32755,7 +32803,7 @@
 	module.exports = getNextDebugID;
 
 /***/ },
-/* 239 */
+/* 240 */
 /***/ function(module, exports) {
 
 	/**
@@ -32818,7 +32866,7 @@
 	module.exports = KeyEscapeUtils;
 
 /***/ },
-/* 240 */
+/* 241 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -32833,14 +32881,14 @@
 
 	'use strict';
 
-	var _prodInvariant = __webpack_require__(146);
+	var _prodInvariant = __webpack_require__(147);
 
 	var ReactCurrentOwner = __webpack_require__(14);
-	var REACT_ELEMENT_TYPE = __webpack_require__(241);
+	var REACT_ELEMENT_TYPE = __webpack_require__(242);
 
-	var getIteratorFn = __webpack_require__(242);
+	var getIteratorFn = __webpack_require__(243);
 	var invariant = __webpack_require__(12);
-	var KeyEscapeUtils = __webpack_require__(239);
+	var KeyEscapeUtils = __webpack_require__(240);
 	var warning = __webpack_require__(15);
 
 	var SEPARATOR = '.';
@@ -32999,7 +33047,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 241 */
+/* 242 */
 /***/ function(module, exports) {
 
 	/**
@@ -33023,7 +33071,7 @@
 	module.exports = REACT_ELEMENT_TYPE;
 
 /***/ },
-/* 242 */
+/* 243 */
 /***/ function(module, exports) {
 
 	/**
@@ -33068,7 +33116,7 @@
 	module.exports = getIteratorFn;
 
 /***/ },
-/* 243 */
+/* 244 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -33084,8 +33132,8 @@
 
 	'use strict';
 
-	var KeyEscapeUtils = __webpack_require__(239);
-	var traverseAllChildren = __webpack_require__(240);
+	var KeyEscapeUtils = __webpack_require__(240);
+	var traverseAllChildren = __webpack_require__(241);
 	var warning = __webpack_require__(15);
 
 	var ReactComponentTreeHook;
@@ -33149,7 +33197,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 244 */
+/* 245 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -33166,10 +33214,10 @@
 
 	var _assign = __webpack_require__(8);
 
-	var PooledClass = __webpack_require__(161);
-	var Transaction = __webpack_require__(179);
-	var ReactInstrumentation = __webpack_require__(173);
-	var ReactServerUpdateQueue = __webpack_require__(245);
+	var PooledClass = __webpack_require__(162);
+	var Transaction = __webpack_require__(180);
+	var ReactInstrumentation = __webpack_require__(174);
+	var ReactServerUpdateQueue = __webpack_require__(246);
 
 	/**
 	 * Executed within the scope of the `Transaction` instance. Consider these as
@@ -33244,7 +33292,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 245 */
+/* 246 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -33262,7 +33310,7 @@
 
 	function _classCallCheck(instance, Constructor) { if (!(instance instanceof Constructor)) { throw new TypeError("Cannot call a class as a function"); } }
 
-	var ReactUpdateQueue = __webpack_require__(246);
+	var ReactUpdateQueue = __webpack_require__(247);
 
 	var warning = __webpack_require__(15);
 
@@ -33388,7 +33436,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 246 */
+/* 247 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -33403,12 +33451,12 @@
 
 	'use strict';
 
-	var _prodInvariant = __webpack_require__(146);
+	var _prodInvariant = __webpack_require__(147);
 
 	var ReactCurrentOwner = __webpack_require__(14);
-	var ReactInstanceMap = __webpack_require__(227);
-	var ReactInstrumentation = __webpack_require__(173);
-	var ReactUpdates = __webpack_require__(167);
+	var ReactInstanceMap = __webpack_require__(228);
+	var ReactInstrumentation = __webpack_require__(174);
+	var ReactUpdates = __webpack_require__(168);
 
 	var invariant = __webpack_require__(12);
 	var warning = __webpack_require__(15);
@@ -33619,7 +33667,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 247 */
+/* 248 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -34006,7 +34054,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 248 */
+/* 249 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/**
@@ -34023,8 +34071,8 @@
 
 	var _assign = __webpack_require__(8);
 
-	var DOMLazyTree = __webpack_require__(192);
-	var ReactDOMComponentTree = __webpack_require__(145);
+	var DOMLazyTree = __webpack_require__(193);
+	var ReactDOMComponentTree = __webpack_require__(146);
 
 	var ReactDOMEmptyComponent = function (instantiate) {
 	  // ReactCompositeComponent uses this:
@@ -34070,7 +34118,7 @@
 	module.exports = ReactDOMEmptyComponent;
 
 /***/ },
-/* 249 */
+/* 250 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -34085,7 +34133,7 @@
 
 	'use strict';
 
-	var _prodInvariant = __webpack_require__(146);
+	var _prodInvariant = __webpack_require__(147);
 
 	var invariant = __webpack_require__(12);
 
@@ -34211,7 +34259,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 250 */
+/* 251 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -34226,16 +34274,16 @@
 
 	'use strict';
 
-	var _prodInvariant = __webpack_require__(146),
+	var _prodInvariant = __webpack_require__(147),
 	    _assign = __webpack_require__(8);
 
-	var DOMChildrenOperations = __webpack_require__(191);
-	var DOMLazyTree = __webpack_require__(192);
-	var ReactDOMComponentTree = __webpack_require__(145);
+	var DOMChildrenOperations = __webpack_require__(192);
+	var DOMLazyTree = __webpack_require__(193);
+	var ReactDOMComponentTree = __webpack_require__(146);
 
-	var escapeTextContentForBrowser = __webpack_require__(197);
+	var escapeTextContentForBrowser = __webpack_require__(198);
 	var invariant = __webpack_require__(12);
-	var validateDOMNesting = __webpack_require__(247);
+	var validateDOMNesting = __webpack_require__(248);
 
 	/**
 	 * Text nodes violate a couple assumptions that React makes about components:
@@ -34380,7 +34428,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 251 */
+/* 252 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/**
@@ -34397,8 +34445,8 @@
 
 	var _assign = __webpack_require__(8);
 
-	var ReactUpdates = __webpack_require__(167);
-	var Transaction = __webpack_require__(179);
+	var ReactUpdates = __webpack_require__(168);
+	var Transaction = __webpack_require__(180);
 
 	var emptyFunction = __webpack_require__(16);
 
@@ -34452,7 +34500,7 @@
 	module.exports = ReactDefaultBatchingStrategy;
 
 /***/ },
-/* 252 */
+/* 253 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/**
@@ -34469,14 +34517,14 @@
 
 	var _assign = __webpack_require__(8);
 
-	var EventListener = __webpack_require__(253);
-	var ExecutionEnvironment = __webpack_require__(159);
-	var PooledClass = __webpack_require__(161);
-	var ReactDOMComponentTree = __webpack_require__(145);
-	var ReactUpdates = __webpack_require__(167);
+	var EventListener = __webpack_require__(254);
+	var ExecutionEnvironment = __webpack_require__(160);
+	var PooledClass = __webpack_require__(162);
+	var ReactDOMComponentTree = __webpack_require__(146);
+	var ReactUpdates = __webpack_require__(168);
 
-	var getEventTarget = __webpack_require__(180);
-	var getUnboundedScrollPosition = __webpack_require__(254);
+	var getEventTarget = __webpack_require__(181);
+	var getUnboundedScrollPosition = __webpack_require__(255);
 
 	/**
 	 * Find the deepest React component completely containing the root of the
@@ -34611,7 +34659,7 @@
 	module.exports = ReactEventListener;
 
 /***/ },
-/* 253 */
+/* 254 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {'use strict';
@@ -34700,7 +34748,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 254 */
+/* 255 */
 /***/ function(module, exports) {
 
 	/**
@@ -34743,7 +34791,7 @@
 	module.exports = getUnboundedScrollPosition;
 
 /***/ },
-/* 255 */
+/* 256 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/**
@@ -34758,14 +34806,14 @@
 
 	'use strict';
 
-	var DOMProperty = __webpack_require__(147);
-	var EventPluginHub = __webpack_require__(153);
-	var EventPluginUtils = __webpack_require__(155);
-	var ReactComponentEnvironment = __webpack_require__(226);
-	var ReactEmptyComponent = __webpack_require__(236);
-	var ReactBrowserEventEmitter = __webpack_require__(216);
-	var ReactHostComponent = __webpack_require__(237);
-	var ReactUpdates = __webpack_require__(167);
+	var DOMProperty = __webpack_require__(148);
+	var EventPluginHub = __webpack_require__(154);
+	var EventPluginUtils = __webpack_require__(156);
+	var ReactComponentEnvironment = __webpack_require__(227);
+	var ReactEmptyComponent = __webpack_require__(237);
+	var ReactBrowserEventEmitter = __webpack_require__(217);
+	var ReactHostComponent = __webpack_require__(238);
+	var ReactUpdates = __webpack_require__(168);
 
 	var ReactInjection = {
 	  Component: ReactComponentEnvironment.injection,
@@ -34781,7 +34829,7 @@
 	module.exports = ReactInjection;
 
 /***/ },
-/* 256 */
+/* 257 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -34798,13 +34846,13 @@
 
 	var _assign = __webpack_require__(8);
 
-	var CallbackQueue = __webpack_require__(168);
-	var PooledClass = __webpack_require__(161);
-	var ReactBrowserEventEmitter = __webpack_require__(216);
-	var ReactInputSelection = __webpack_require__(257);
-	var ReactInstrumentation = __webpack_require__(173);
-	var Transaction = __webpack_require__(179);
-	var ReactUpdateQueue = __webpack_require__(246);
+	var CallbackQueue = __webpack_require__(169);
+	var PooledClass = __webpack_require__(162);
+	var ReactBrowserEventEmitter = __webpack_require__(217);
+	var ReactInputSelection = __webpack_require__(258);
+	var ReactInstrumentation = __webpack_require__(174);
+	var Transaction = __webpack_require__(180);
+	var ReactUpdateQueue = __webpack_require__(247);
 
 	/**
 	 * Ensures that, when possible, the selection range (currently selected text
@@ -34964,7 +35012,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 257 */
+/* 258 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/**
@@ -34979,11 +35027,11 @@
 
 	'use strict';
 
-	var ReactDOMSelection = __webpack_require__(258);
+	var ReactDOMSelection = __webpack_require__(259);
 
-	var containsNode = __webpack_require__(260);
-	var focusNode = __webpack_require__(205);
-	var getActiveElement = __webpack_require__(263);
+	var containsNode = __webpack_require__(261);
+	var focusNode = __webpack_require__(206);
+	var getActiveElement = __webpack_require__(264);
 
 	function isInDocument(node) {
 	  return containsNode(document.documentElement, node);
@@ -35092,7 +35140,7 @@
 	module.exports = ReactInputSelection;
 
 /***/ },
-/* 258 */
+/* 259 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/**
@@ -35107,10 +35155,10 @@
 
 	'use strict';
 
-	var ExecutionEnvironment = __webpack_require__(159);
+	var ExecutionEnvironment = __webpack_require__(160);
 
-	var getNodeForCharacterOffset = __webpack_require__(259);
-	var getTextContentAccessor = __webpack_require__(162);
+	var getNodeForCharacterOffset = __webpack_require__(260);
+	var getTextContentAccessor = __webpack_require__(163);
 
 	/**
 	 * While `isCollapsed` is available on the Selection object and `collapsed`
@@ -35308,7 +35356,7 @@
 	module.exports = ReactDOMSelection;
 
 /***/ },
-/* 259 */
+/* 260 */
 /***/ function(module, exports) {
 
 	/**
@@ -35386,7 +35434,7 @@
 	module.exports = getNodeForCharacterOffset;
 
 /***/ },
-/* 260 */
+/* 261 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -35402,7 +35450,7 @@
 	 * 
 	 */
 
-	var isTextNode = __webpack_require__(261);
+	var isTextNode = __webpack_require__(262);
 
 	/*eslint-disable no-bitwise */
 
@@ -35430,7 +35478,7 @@
 	module.exports = containsNode;
 
 /***/ },
-/* 261 */
+/* 262 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -35446,7 +35494,7 @@
 	 * @typechecks
 	 */
 
-	var isNode = __webpack_require__(262);
+	var isNode = __webpack_require__(263);
 
 	/**
 	 * @param {*} object The object to check.
@@ -35459,7 +35507,7 @@
 	module.exports = isTextNode;
 
 /***/ },
-/* 262 */
+/* 263 */
 /***/ function(module, exports) {
 
 	'use strict';
@@ -35486,7 +35534,7 @@
 	module.exports = isNode;
 
 /***/ },
-/* 263 */
+/* 264 */
 /***/ function(module, exports) {
 
 	'use strict';
@@ -35525,7 +35573,7 @@
 	module.exports = getActiveElement;
 
 /***/ },
-/* 264 */
+/* 265 */
 /***/ function(module, exports) {
 
 	/**
@@ -35831,7 +35879,7 @@
 	module.exports = SVGDOMPropertyConfig;
 
 /***/ },
-/* 265 */
+/* 266 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/**
@@ -35846,15 +35894,15 @@
 
 	'use strict';
 
-	var EventPropagators = __webpack_require__(152);
-	var ExecutionEnvironment = __webpack_require__(159);
-	var ReactDOMComponentTree = __webpack_require__(145);
-	var ReactInputSelection = __webpack_require__(257);
-	var SyntheticEvent = __webpack_require__(164);
+	var EventPropagators = __webpack_require__(153);
+	var ExecutionEnvironment = __webpack_require__(160);
+	var ReactDOMComponentTree = __webpack_require__(146);
+	var ReactInputSelection = __webpack_require__(258);
+	var SyntheticEvent = __webpack_require__(165);
 
-	var getActiveElement = __webpack_require__(263);
-	var isTextInputElement = __webpack_require__(182);
-	var shallowEqual = __webpack_require__(234);
+	var getActiveElement = __webpack_require__(264);
+	var isTextInputElement = __webpack_require__(183);
+	var shallowEqual = __webpack_require__(235);
 
 	var skipSelectionChangeEvent = ExecutionEnvironment.canUseDOM && 'documentMode' in document && document.documentMode <= 11;
 
@@ -36026,7 +36074,7 @@
 	module.exports = SelectEventPlugin;
 
 /***/ },
-/* 266 */
+/* 267 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -36042,25 +36090,25 @@
 
 	'use strict';
 
-	var _prodInvariant = __webpack_require__(146);
+	var _prodInvariant = __webpack_require__(147);
 
-	var EventListener = __webpack_require__(253);
-	var EventPropagators = __webpack_require__(152);
-	var ReactDOMComponentTree = __webpack_require__(145);
-	var SyntheticAnimationEvent = __webpack_require__(267);
-	var SyntheticClipboardEvent = __webpack_require__(268);
-	var SyntheticEvent = __webpack_require__(164);
-	var SyntheticFocusEvent = __webpack_require__(269);
-	var SyntheticKeyboardEvent = __webpack_require__(270);
-	var SyntheticMouseEvent = __webpack_require__(185);
-	var SyntheticDragEvent = __webpack_require__(273);
-	var SyntheticTouchEvent = __webpack_require__(274);
-	var SyntheticTransitionEvent = __webpack_require__(275);
-	var SyntheticUIEvent = __webpack_require__(186);
-	var SyntheticWheelEvent = __webpack_require__(276);
+	var EventListener = __webpack_require__(254);
+	var EventPropagators = __webpack_require__(153);
+	var ReactDOMComponentTree = __webpack_require__(146);
+	var SyntheticAnimationEvent = __webpack_require__(268);
+	var SyntheticClipboardEvent = __webpack_require__(269);
+	var SyntheticEvent = __webpack_require__(165);
+	var SyntheticFocusEvent = __webpack_require__(270);
+	var SyntheticKeyboardEvent = __webpack_require__(271);
+	var SyntheticMouseEvent = __webpack_require__(186);
+	var SyntheticDragEvent = __webpack_require__(274);
+	var SyntheticTouchEvent = __webpack_require__(275);
+	var SyntheticTransitionEvent = __webpack_require__(276);
+	var SyntheticUIEvent = __webpack_require__(187);
+	var SyntheticWheelEvent = __webpack_require__(277);
 
 	var emptyFunction = __webpack_require__(16);
-	var getEventCharCode = __webpack_require__(271);
+	var getEventCharCode = __webpack_require__(272);
 	var invariant = __webpack_require__(12);
 
 	/**
@@ -36259,7 +36307,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 267 */
+/* 268 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/**
@@ -36274,7 +36322,7 @@
 
 	'use strict';
 
-	var SyntheticEvent = __webpack_require__(164);
+	var SyntheticEvent = __webpack_require__(165);
 
 	/**
 	 * @interface Event
@@ -36302,7 +36350,7 @@
 	module.exports = SyntheticAnimationEvent;
 
 /***/ },
-/* 268 */
+/* 269 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/**
@@ -36317,7 +36365,7 @@
 
 	'use strict';
 
-	var SyntheticEvent = __webpack_require__(164);
+	var SyntheticEvent = __webpack_require__(165);
 
 	/**
 	 * @interface Event
@@ -36344,7 +36392,7 @@
 	module.exports = SyntheticClipboardEvent;
 
 /***/ },
-/* 269 */
+/* 270 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/**
@@ -36359,7 +36407,7 @@
 
 	'use strict';
 
-	var SyntheticUIEvent = __webpack_require__(186);
+	var SyntheticUIEvent = __webpack_require__(187);
 
 	/**
 	 * @interface FocusEvent
@@ -36384,7 +36432,7 @@
 	module.exports = SyntheticFocusEvent;
 
 /***/ },
-/* 270 */
+/* 271 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/**
@@ -36399,11 +36447,11 @@
 
 	'use strict';
 
-	var SyntheticUIEvent = __webpack_require__(186);
+	var SyntheticUIEvent = __webpack_require__(187);
 
-	var getEventCharCode = __webpack_require__(271);
-	var getEventKey = __webpack_require__(272);
-	var getEventModifierState = __webpack_require__(188);
+	var getEventCharCode = __webpack_require__(272);
+	var getEventKey = __webpack_require__(273);
+	var getEventModifierState = __webpack_require__(189);
 
 	/**
 	 * @interface KeyboardEvent
@@ -36472,7 +36520,7 @@
 	module.exports = SyntheticKeyboardEvent;
 
 /***/ },
-/* 271 */
+/* 272 */
 /***/ function(module, exports) {
 
 	/**
@@ -36526,7 +36574,7 @@
 	module.exports = getEventCharCode;
 
 /***/ },
-/* 272 */
+/* 273 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/**
@@ -36541,7 +36589,7 @@
 
 	'use strict';
 
-	var getEventCharCode = __webpack_require__(271);
+	var getEventCharCode = __webpack_require__(272);
 
 	/**
 	 * Normalization of deprecated HTML5 `key` values
@@ -36632,7 +36680,7 @@
 	module.exports = getEventKey;
 
 /***/ },
-/* 273 */
+/* 274 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/**
@@ -36647,7 +36695,7 @@
 
 	'use strict';
 
-	var SyntheticMouseEvent = __webpack_require__(185);
+	var SyntheticMouseEvent = __webpack_require__(186);
 
 	/**
 	 * @interface DragEvent
@@ -36672,7 +36720,7 @@
 	module.exports = SyntheticDragEvent;
 
 /***/ },
-/* 274 */
+/* 275 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/**
@@ -36687,9 +36735,9 @@
 
 	'use strict';
 
-	var SyntheticUIEvent = __webpack_require__(186);
+	var SyntheticUIEvent = __webpack_require__(187);
 
-	var getEventModifierState = __webpack_require__(188);
+	var getEventModifierState = __webpack_require__(189);
 
 	/**
 	 * @interface TouchEvent
@@ -36721,7 +36769,7 @@
 	module.exports = SyntheticTouchEvent;
 
 /***/ },
-/* 275 */
+/* 276 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/**
@@ -36736,7 +36784,7 @@
 
 	'use strict';
 
-	var SyntheticEvent = __webpack_require__(164);
+	var SyntheticEvent = __webpack_require__(165);
 
 	/**
 	 * @interface Event
@@ -36764,7 +36812,7 @@
 	module.exports = SyntheticTransitionEvent;
 
 /***/ },
-/* 276 */
+/* 277 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/**
@@ -36779,7 +36827,7 @@
 
 	'use strict';
 
-	var SyntheticMouseEvent = __webpack_require__(185);
+	var SyntheticMouseEvent = __webpack_require__(186);
 
 	/**
 	 * @interface WheelEvent
@@ -36822,7 +36870,7 @@
 	module.exports = SyntheticWheelEvent;
 
 /***/ },
-/* 277 */
+/* 278 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -36837,29 +36885,29 @@
 
 	'use strict';
 
-	var _prodInvariant = __webpack_require__(146);
+	var _prodInvariant = __webpack_require__(147);
 
-	var DOMLazyTree = __webpack_require__(192);
-	var DOMProperty = __webpack_require__(147);
+	var DOMLazyTree = __webpack_require__(193);
+	var DOMProperty = __webpack_require__(148);
 	var React = __webpack_require__(6);
-	var ReactBrowserEventEmitter = __webpack_require__(216);
+	var ReactBrowserEventEmitter = __webpack_require__(217);
 	var ReactCurrentOwner = __webpack_require__(14);
-	var ReactDOMComponentTree = __webpack_require__(145);
-	var ReactDOMContainerInfo = __webpack_require__(278);
-	var ReactDOMFeatureFlags = __webpack_require__(279);
-	var ReactFeatureFlags = __webpack_require__(169);
-	var ReactInstanceMap = __webpack_require__(227);
-	var ReactInstrumentation = __webpack_require__(173);
-	var ReactMarkupChecksum = __webpack_require__(280);
-	var ReactReconciler = __webpack_require__(170);
-	var ReactUpdateQueue = __webpack_require__(246);
-	var ReactUpdates = __webpack_require__(167);
+	var ReactDOMComponentTree = __webpack_require__(146);
+	var ReactDOMContainerInfo = __webpack_require__(279);
+	var ReactDOMFeatureFlags = __webpack_require__(280);
+	var ReactFeatureFlags = __webpack_require__(170);
+	var ReactInstanceMap = __webpack_require__(228);
+	var ReactInstrumentation = __webpack_require__(174);
+	var ReactMarkupChecksum = __webpack_require__(281);
+	var ReactReconciler = __webpack_require__(171);
+	var ReactUpdateQueue = __webpack_require__(247);
+	var ReactUpdates = __webpack_require__(168);
 
 	var emptyObject = __webpack_require__(24);
-	var instantiateReactComponent = __webpack_require__(229);
+	var instantiateReactComponent = __webpack_require__(230);
 	var invariant = __webpack_require__(12);
-	var setInnerHTML = __webpack_require__(194);
-	var shouldUpdateReactComponent = __webpack_require__(235);
+	var setInnerHTML = __webpack_require__(195);
+	var shouldUpdateReactComponent = __webpack_require__(236);
 	var warning = __webpack_require__(15);
 
 	var ATTR_NAME = DOMProperty.ID_ATTRIBUTE_NAME;
@@ -37365,7 +37413,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 278 */
+/* 279 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -37380,7 +37428,7 @@
 
 	'use strict';
 
-	var validateDOMNesting = __webpack_require__(247);
+	var validateDOMNesting = __webpack_require__(248);
 
 	var DOC_NODE_TYPE = 9;
 
@@ -37403,7 +37451,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 279 */
+/* 280 */
 /***/ function(module, exports) {
 
 	/**
@@ -37426,7 +37474,7 @@
 	module.exports = ReactDOMFeatureFlags;
 
 /***/ },
-/* 280 */
+/* 281 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/**
@@ -37441,7 +37489,7 @@
 
 	'use strict';
 
-	var adler32 = __webpack_require__(281);
+	var adler32 = __webpack_require__(282);
 
 	var TAG_END = /\/?>/;
 	var COMMENT_START = /^<\!\-\-/;
@@ -37480,7 +37528,7 @@
 	module.exports = ReactMarkupChecksum;
 
 /***/ },
-/* 281 */
+/* 282 */
 /***/ function(module, exports) {
 
 	/**
@@ -37528,7 +37576,7 @@
 	module.exports = adler32;
 
 /***/ },
-/* 282 */
+/* 283 */
 /***/ function(module, exports) {
 
 	/**
@@ -37546,7 +37594,7 @@
 	module.exports = '15.4.2';
 
 /***/ },
-/* 283 */
+/* 284 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -37561,13 +37609,13 @@
 
 	'use strict';
 
-	var _prodInvariant = __webpack_require__(146);
+	var _prodInvariant = __webpack_require__(147);
 
 	var ReactCurrentOwner = __webpack_require__(14);
-	var ReactDOMComponentTree = __webpack_require__(145);
-	var ReactInstanceMap = __webpack_require__(227);
+	var ReactDOMComponentTree = __webpack_require__(146);
+	var ReactInstanceMap = __webpack_require__(228);
 
-	var getHostComponentFromComposite = __webpack_require__(284);
+	var getHostComponentFromComposite = __webpack_require__(285);
 	var invariant = __webpack_require__(12);
 	var warning = __webpack_require__(15);
 
@@ -37611,7 +37659,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 284 */
+/* 285 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/**
@@ -37626,7 +37674,7 @@
 
 	'use strict';
 
-	var ReactNodeTypes = __webpack_require__(231);
+	var ReactNodeTypes = __webpack_require__(232);
 
 	function getHostComponentFromComposite(inst) {
 	  var type;
@@ -37645,7 +37693,7 @@
 	module.exports = getHostComponentFromComposite;
 
 /***/ },
-/* 285 */
+/* 286 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/**
@@ -37660,12 +37708,12 @@
 
 	'use strict';
 
-	var ReactMount = __webpack_require__(277);
+	var ReactMount = __webpack_require__(278);
 
 	module.exports = ReactMount.renderSubtreeIntoContainer;
 
 /***/ },
-/* 286 */
+/* 287 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -37680,8 +37728,8 @@
 
 	'use strict';
 
-	var DOMProperty = __webpack_require__(147);
-	var EventPluginRegistry = __webpack_require__(154);
+	var DOMProperty = __webpack_require__(148);
+	var EventPluginRegistry = __webpack_require__(155);
 	var ReactComponentTreeHook = __webpack_require__(30);
 
 	var warning = __webpack_require__(15);
@@ -37782,7 +37830,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 287 */
+/* 288 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -37830,7 +37878,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 288 */
+/* 289 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -37845,7 +37893,7 @@
 
 	'use strict';
 
-	var DOMProperty = __webpack_require__(147);
+	var DOMProperty = __webpack_require__(148);
 	var ReactComponentTreeHook = __webpack_require__(30);
 
 	var warning = __webpack_require__(15);
@@ -37928,7 +37976,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 289 */
+/* 290 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -38059,7 +38107,7 @@
 	module.exports = AutosizeInput;
 
 /***/ },
-/* 290 */
+/* 291 */
 /***/ function(module, exports, __webpack_require__) {
 
 	var __WEBPACK_AMD_DEFINE_ARRAY__, __WEBPACK_AMD_DEFINE_RESULT__;/*!
@@ -38113,13 +38161,13 @@
 
 
 /***/ },
-/* 291 */
+/* 292 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
 
 	var React = __webpack_require__(5);
-	var classes = __webpack_require__(290);
+	var classes = __webpack_require__(291);
 
 	var Value = React.createClass({
 
@@ -38201,13 +38249,13 @@
 	module.exports = Value;
 
 /***/ },
-/* 292 */
+/* 293 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
 
 	var React = __webpack_require__(5);
-	var classes = __webpack_require__(290);
+	var classes = __webpack_require__(291);
 
 	var SingleValue = React.createClass({
 		displayName: 'SingleValue',
@@ -38233,13 +38281,13 @@
 	module.exports = SingleValue;
 
 /***/ },
-/* 293 */
+/* 294 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
 
 	var React = __webpack_require__(5);
-	var classes = __webpack_require__(290);
+	var classes = __webpack_require__(291);
 
 	var Option = React.createClass({
 		displayName: 'Option',
@@ -38302,25 +38350,25 @@
 	module.exports = Option;
 
 /***/ },
-/* 294 */
+/* 295 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
 
 	var _extends = Object.assign || function (target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i]; for (var key in source) { if (Object.prototype.hasOwnProperty.call(source, key)) { target[key] = source[key]; } } } return target; };
 
-	var _DoctorAddAndEditShared = __webpack_require__(295);
+	var _DoctorAddAndEditShared = __webpack_require__(296);
 
 	var _DoctorAddAndEditShared2 = _interopRequireDefault(_DoctorAddAndEditShared);
 
 	var _Actions = __webpack_require__(3);
 
-	var _Utils = __webpack_require__(4);
+	var _utils = __webpack_require__(4);
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
 	var React = __webpack_require__(5);
-	var Select = __webpack_require__(142);
+	var Select = __webpack_require__(143);
 
 
 	var MyDoctor = React.createClass({
@@ -38472,16 +38520,16 @@
 	    },
 
 	    getDoctorProfileDetails: function getDoctorProfileDetails() {
-	        (0, _Utils.showSpinner)();
+	        (0, _utils.showSpinner)();
 	        $.ajax({
 	            url: "/api/getDoctorProfileDetails?doctorProfile_id=" + this.props.data.doctorprofile_id, dataType: 'json', cache: false,
 	            success: function (data) {
 	                var dataWithIntervals = this.markWhichIntervalsAreOfThisDoctorProfile(data);
 	                this.props.dispatch((0, _Actions.setDoctorEdit)(dataWithIntervals));
 	                this.props.dispatch((0, _Actions.setEditDoctorFlag)(this.props.data.doctorprofile_id));
-	                (0, _Utils.hideSpinner)();
+	                (0, _utils.hideSpinner)();
 	            }.bind(this), error: function (xhr, status, err) {
-	                (0, _Utils.hideSpinner)();
+	                (0, _utils.hideSpinner)();
 	                //console.error(this.props.url, status, err);
 	            }.bind(this)
 	        });
@@ -38489,7 +38537,7 @@
 
 	    handleEditClick: function handleEditClick() {
 	        if (this.props.doctorEditFlag === this.props.data.doctorprofile_id) {
-	            (0, _Utils.hideMessage)('confirm');
+	            (0, _utils.hideMessage)('confirm');
 	            this.props.dispatch((0, _Actions.setEditDoctorFlag)(-1));
 	            this.props.dispatch((0, _Actions.setDoctorEdit)({
 	                specialities: [], doctorprofile_id: "", firstName: "", lastName: "", courses: "",
@@ -38507,17 +38555,13 @@
 	    removeDeletedFromList: function removeDeletedFromList(doctor_id) {
 	        var tempDocOptions = JSON.parse(JSON.stringify(this.props.optionsDoctors));
 	        var tempDoctors = JSON.parse(JSON.stringify(this.props.myDoctors));
-	        console.log("tempDocOptions", tempDocOptions);
-	        console.log("tempDoctors", tempDoctors);
 	        for (var i = tempDoctors.length - 1; i >= 0; i--) {
-	            console.log("tempDoctors[i] ", i, " ", tempDoctors[i]);
 	            if (tempDoctors[i].doctorprofile_id == doctor_id) {
 	                tempDoctors.splice(i, 1);
 	                break;
 	            }
 	        }
 	        for (var i = tempDocOptions.length - 1; i >= 0; i--) {
-	            console.log("tempDocOptions[i] ", i, " ", tempDocOptions[i]);
 	            if (tempDocOptions[i].value == doctor_id) {
 	                tempDocOptions.splice(i, 1);
 	                break;
@@ -38528,15 +38572,15 @@
 	    },
 
 	    handleDeleteClick: function handleDeleteClick(id) {
-	        (0, _Utils.showSpinner)();
+	        (0, _utils.showSpinner)();
 	        var tokenValue = $("meta[name='_csrf']").attr("content");
 	        $.ajax({
 	            url: "/api/deleteDoctor?doctorProfile_id=" + id, dataType: 'json', headers: {
 	                'Accept': 'application/json', 'X-CSRF-TOKEN': tokenValue
 	            }, type: 'DELETE', cache: false, success: function (data) {
-	                (0, _Utils.hideSpinner)();
+	                (0, _utils.hideSpinner)();
 
-	                (0, _Utils.hideMessage)('confirm');
+	                (0, _utils.hideMessage)('confirm');
 
 	                this.props.dispatch((0, _Actions.setEditDoctorFlag)(-1));
 	                this.props.dispatch((0, _Actions.setDoctorEdit)({
@@ -38548,9 +38592,9 @@
 	                }));
 	                this.removeDeletedFromList(id);
 	            }.bind(this), error: function (xhr, status, err) {
-	                (0, _Utils.hideSpinner)();
-	                (0, _Utils.hideMessage)('confirm');
-	                (0, _Utils.showMessage)('fail', 'Failed to delete the doctor', 'Try again later');
+	                (0, _utils.hideSpinner)();
+	                (0, _utils.hideMessage)('confirm');
+	                (0, _utils.showMessage)('fail', 'Failed to delete the doctor', 'Try again later');
 	                this.setState({
 	                    deletedError: true, justDeleted: true, deletedMessages: err
 	                });
@@ -38635,28 +38679,28 @@
 	module.exports = MyDoctorContainer;
 
 /***/ },
-/* 295 */
+/* 296 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
 
-	var _Schedule = __webpack_require__(296);
+	var _Schedule = __webpack_require__(297);
 
 	var _Schedule2 = _interopRequireDefault(_Schedule);
 
-	var _Vacations = __webpack_require__(298);
+	var _Vacations = __webpack_require__(299);
 
 	var _Vacations2 = _interopRequireDefault(_Vacations);
 
 	var _Actions = __webpack_require__(3);
 
-	var _Validator = __webpack_require__(306);
+	var _Validator = __webpack_require__(307);
 
-	var _EnvVariables = __webpack_require__(308);
+	var _envVariables = __webpack_require__(309);
 
-	var _Utils = __webpack_require__(4);
+	var _utils = __webpack_require__(4);
 
-	var _ValidationErrors = __webpack_require__(307);
+	var _ValidationErrors = __webpack_require__(308);
 
 	var _Constants = __webpack_require__(140);
 
@@ -38665,8 +38709,8 @@
 	function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
 	var React = __webpack_require__(5);
-	var Select = __webpack_require__(142);
-	var DOMPurify = __webpack_require__(309);
+	var Select = __webpack_require__(143);
+	var DOMPurify = __webpack_require__(310);
 
 	var ImageName = React.createClass({
 	    displayName: 'ImageName',
@@ -38817,13 +38861,13 @@
 	    },
 
 	    deleteFromArrayById: function deleteFromArrayById(array, id, mode) {
-	        console.log(array, id, mode);
+	        // console.log(array, id, mode);
 	        var fieldName = mode === "specialities" ? "speciality_id" : mode === 'options' ? 'value' : "id";
-	        console.log(fieldName);
+	        // console.log(fieldName);
 	        var i = 0;
 	        while (i < array.length) {
 	            if (array[i][fieldName] == id) {
-	                console.log('found to delete ', id);
+	                // console.log('found to delete ', id);
 	                array.splice(i, 1);
 	                break;
 	            }
@@ -38935,7 +38979,7 @@
 
 
 	    setField: function setField(fieldName, wrong, value) {
-	        console.log('setField ', fieldName, wrong, value);
+	        // console.log('setField ', fieldName, wrong, value);
 	        var tempWrongFields = JSON.parse(JSON.stringify(this.props.wrongFields));
 	        var tempFields = JSON.parse(JSON.stringify(this.props.data));
 
@@ -38945,7 +38989,7 @@
 	            tempWrongFields[fieldName] = wrong;
 	            tempFields[fieldName] = value;
 	        }
-	        console.log('setField ', tempWrongFields, tempFields);
+	        // console.log('setField ', tempWrongFields, tempFields);
 
 	        if (!this.props.isEditModule) {
 	            this.props.dispatch((0, _Actions.setWrongFieldsInNewDoctor)(tempWrongFields));
@@ -39009,7 +39053,8 @@
 	                var sanitizedValue = DOMPurify.sanitize(value, { ALLOWED_TAGS: [] });
 	                var sanitizingError = sanitizedValue !== value ? _ValidationErrors.SANITIZING_ERROR : false;
 	                if (sanitizingError) {
-	                    console.log('sanitizing error for field ', fieldName, this.props.data[fieldName]);
+	                    // console.log('sanitizing error for field ', fieldName,
+	                    //     this.props.data[fieldName]);
 	                    tempWrongFields[fieldName] = sanitizingError;
 	                    sanitizingErrors.push(sanitizingError);
 	                } else {
@@ -39039,14 +39084,14 @@
 	        }
 
 	        if (errors.length > 0) {
-	            (0, _Utils.showMessage)('fail', 'Error', errors);
+	            (0, _utils.showMessage)('fail', 'Error', errors);
 	            this.setState({
 	                saveError: true, justSaved: true, saveMessages: ["Error, please check entered data"]
 	            });
 	            return;
 	        }
 
-	        (0, _Utils.showSpinner)();
+	        (0, _utils.showSpinner)();
 
 	        var tokenValue = $("meta[name='_csrf']").attr("content");
 
@@ -39056,27 +39101,25 @@
 	                'X-CSRF-TOKEN': tokenValue
 	            }, type: 'POST', data: JSON.stringify(this.props.data), cache: false,
 	            success: function (data) {
-	                (0, _Utils.hideSpinner)();
-	                (0, _Utils.showMessage)('success', 'Success', ['Doctor saved successfully']);
+	                (0, _utils.hideSpinner)();
+	                (0, _utils.showMessage)('success', 'Success', ['Doctor saved successfully']);
 	                if (this.props.data.doctorprofile_id == undefined) {
 	                    this.updateMyDoctorsAfterSavingNew(data);
 	                }
 	            }.bind(this), error: function (xhr, status, err) {
-	                (0, _Utils.hideSpinner)();
+	                (0, _utils.hideSpinner)();
 	                switch (err.toString) {
 	                    case 'Forbidden':
-	                        (0, _Utils.showMessage)('fail', 'Error', ['Please login first']);
+	                        (0, _utils.showMessage)('fail', 'Error', ['Please login first']);
 	                        break;
 	                    default:
-	                        (0, _Utils.showMessage)('fail', 'Error', ['Error saving doctor details', 'Please try' + ' again later']);
+	                        (0, _utils.showMessage)('fail', 'Error', ['Error saving doctor details', 'Please try' + ' again later']);
 	                }
 	            }.bind(this)
 	        });
 	    },
 
 	    render: function render() {
-	        console.log("This props in doctor: ", this.props);
-
 	        return React.createElement(
 	            'form',
 	            { className: 'form form--doctors-page' },
@@ -39104,7 +39147,7 @@
 	                    this.props.isEditModule ? React.createElement(
 	                        'button',
 	                        { type: 'button', className: 'edit edit--cancel',
-	                            onClick: _Utils.showMessage.bind(null, 'confirm', 'Eliminar medico?', 'Are you sure?') },
+	                            onClick: _utils.showMessage.bind(null, 'confirm', 'Eliminar medico?', 'Are you sure?') },
 	                        React.createElement('i', { className: 'fa fa-trash',
 	                            'aria-hidden': 'true' }),
 	                        'Tirar m\xE9dico'
@@ -39124,7 +39167,7 @@
 	                        { className: 'no-image' },
 	                        React.createElement('i', { className: 'fa fa-camera', 'aria-hidden': 'true' })
 	                    ),
-	                    React.createElement('img', { className: 'invisible', src: _EnvVariables.USER_PIC_PATH + this.props.data.image,
+	                    React.createElement('img', { className: 'invisible', src: _envVariables.USER_PIC_PATH + this.props.data.image,
 	                        alt: 'Imagem',
 	                        width: '70',
 	                        height: '70' }),
@@ -39319,14 +39362,14 @@
 	module.exports = DoctorEditSharedComponent;
 
 /***/ },
-/* 296 */
+/* 297 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
 
 	var _extends = Object.assign || function (target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i]; for (var key in source) { if (Object.prototype.hasOwnProperty.call(source, key)) { target[key] = source[key]; } } } return target; };
 
-	var _Calendar = __webpack_require__(297);
+	var _Calendar = __webpack_require__(298);
 
 	var _Calendar2 = _interopRequireDefault(_Calendar);
 
@@ -39339,8 +39382,8 @@
 	function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
 	var React = __webpack_require__(5);
-	var ReactDOM = __webpack_require__(143);
-	var Select = __webpack_require__(142);
+	var ReactDOM = __webpack_require__(144);
+	var Select = __webpack_require__(143);
 	var moment = __webpack_require__(36);
 	__webpack_require__(111);
 
@@ -39537,24 +39580,24 @@
 
 	    areAllParamsSet: function areAllParamsSet() {
 	        var smthWrong = false;
-	        if (this.state.inicio === undefined || this.state.inicio == '') {
+	        if (this.state.begin === undefined || this.state.begin == '') {
 	            this.setState({
-	                inicioWrong: true
+	                beginWrong: true
 	            });
 	            smthWrong = true;
 	        } else {
 	            this.setState({
-	                inicioWrong: false
+	                beginWrong: false
 	            });
 	        }
-	        if (this.state.fim === undefined || this.state.fim == '') {
+	        if (this.state.end === undefined || this.state.end == '') {
 	            this.setState({
-	                fimWrong: true
+	                endWrong: true
 	            });
 	            smthWrong = true;
 	        } else {
 	            this.setState({
-	                fimWrong: false
+	                endWrong: false
 	            });
 	        }
 	        if (this.state.interval === undefined || this.state.interval == '') {
@@ -39569,22 +39612,22 @@
 	        }
 	        if (smthWrong) return false;
 
-	        var inicio = moment(this.state.inicio, 'hh:mm');
-	        var fim = moment(this.state.fim, 'hh:mm');
-	        if (!inicio.isBefore(fim)) {
+	        var begin = moment(this.state.begin, 'hh:mm');
+	        var end = moment(this.state.end, 'hh:mm');
+	        if (!begin.isBefore(end)) {
 	            this.setState({
-	                fimWrong: true,
-	                inicioWrong: true
+	                endWrong: true,
+	                beginWrong: true
 	            });
 
 	            return false;
 	        } else {
 	            this.setState({
-	                fimWrong: false,
-	                inicioWrong: false
+	                endWrong: false,
+	                beginWrong: false
 	            });
 	        }
-	        var interval = fim.diff(inicio, 'minutes');
+	        var interval = end.diff(begin, 'minutes');
 	        if (interval < this.state.interval) {
 	            this.setState({
 	                intervalWrong: true
@@ -39595,48 +39638,48 @@
 	                intervalWrong: false
 	            });
 	        }
-	        if ((this.state.iniciointerval === undefined || this.state.iniciointerval == '') && this.state.fiminterval != undefined && this.state.fiminterval != '') {
+	        if ((this.state.beginInterval === undefined || this.state.beginInterval == '') && this.state.endInterval != undefined && this.state.endInterval != '') {
 	            this.setState({
-	                iniciointervalWrong: true
+	                beginIntervalWrong: true
 	            });
 	            smthWrong = true;
 	        } else {
 	            this.setState({
-	                iniciointervalWrong: false
+	                beginIntervalWrong: false
 	            });
 	        }
-	        if (this.state.iniciointerval != undefined && this.state.iniciointerval != '' && (this.state.fiminterval === undefined || this.state.fiminterval == '')) {
+	        if (this.state.beginInterval != undefined && this.state.beginInterval != '' && (this.state.endInterval === undefined || this.state.endInterval == '')) {
 	            this.setState({
-	                fimintervalWrong: true
+	                endIntervalWrong: true
 	            });
 	            smthWrong = true;
 	        } else {
 	            this.setState({
-	                fimintervalWrong: false
+	                endIntervalWrong: false
 	            });
 	        }
 
-	        if (this.state.iniciointerval != undefined && this.state.iniciointerval != '' && this.state.fiminterval != undefined && this.state.fiminterval != '') {
-	            var iniciointerval = moment(this.state.iniciointerval, 'hh:mm');
-	            var fiminterval = moment(this.state.fiminterval, 'hh:mm');
-	            if (!iniciointerval.isBefore(fiminterval) || !inicio.isBefore(iniciointerval) || iniciointerval.isAfter(fim)) {
+	        if (this.state.beginInterval != undefined && this.state.beginInterval != '' && this.state.endInterval != undefined && this.state.endInterval != '') {
+	            var beginInterval = moment(this.state.beginInterval, 'hh:mm');
+	            var endInterval = moment(this.state.endInterval, 'hh:mm');
+	            if (!beginInterval.isBefore(endInterval) || !begin.isBefore(beginInterval) || beginInterval.isAfter(end)) {
 	                this.setState({
-	                    iniciointervalWrong: true
+	                    beginIntervalWrong: true
 	                });
 	                smthWrong = true;
 	            } else {
 	                this.setState({
-	                    iniciointervalWrong: false
+	                    beginIntervalWrong: false
 	                });
 	            }
-	            if (!fiminterval.isBefore(fim) || !inicio.isBefore(fiminterval)) {
+	            if (!endInterval.isBefore(end) || !begin.isBefore(endInterval)) {
 	                this.setState({
-	                    fimintervalWrong: true
+	                    endIntervalWrong: true
 	                });
 	                smthWrong = true;
 	            } else {
 	                this.setState({
-	                    fimintervalWrong: false
+	                    endIntervalWrong: false
 	                });
 	            }
 	        }
@@ -39648,8 +39691,8 @@
 	    },
 
 	    overlapping: function overlapping() {
-	        var start = moment(this.state.inicio, 'hh:mm');
-	        var end = moment(this.state.fim, 'hh:mm');
+	        var start = moment(this.state.begin, 'hh:mm');
+	        var end = moment(this.state.end, 'hh:mm');
 	        for (var i = 0; i < this.state.addedIntervals.length; i++) {
 	            var startOther = moment(this.state.addedIntervals[i].start, 'hh:mm');
 	            var endOther = moment(this.state.addedIntervals[i].end, 'hh:mm');
@@ -39668,36 +39711,36 @@
 
 	                var spans = this.getSpans();
 	                var newInterval = {
-	                    start: this.state.inicio,
-	                    end: this.state.fim,
+	                    start: this.state.begin,
+	                    end: this.state.end,
 	                    length: this.state.interval,
-	                    startBreak: this.state.iniciointerval === undefined || this.state.iniciointerval == '' ? null : this.state.iniciointerval,
-	                    endBreak: this.state.fiminterval === undefined || this.state.fiminterval == '' ? null : this.state.fiminterval,
+	                    startBreak: this.state.beginInterval === undefined || this.state.beginInterval == '' ? null : this.state.beginInterval,
+	                    endBreak: this.state.endInterval === undefined || this.state.endInterval == '' ? null : this.state.endInterval,
 	                    spans: spans,
 	                    doctorprofile_id: this.props.doctorEdit.doctorprofile_id
 	                };
 	                var addedIntervals = JSON.parse(JSON.stringify(this.state.addedIntervals));
 	                addedIntervals.push(newInterval);
 	                this.setState({
-	                    inicio: undefined,
-	                    fim: undefined,
+	                    begin: undefined,
+	                    end: undefined,
 	                    interval: undefined,
-	                    iniciointerval: undefined,
-	                    fiminterval: undefined
+	                    beginInterval: undefined,
+	                    endInterval: undefined
 	                });
-	                ReactDOM.findDOMNode(this.refs.inicio).value = "";
-	                ReactDOM.findDOMNode(this.refs.fim).value = "";
+	                ReactDOM.findDOMNode(this.refs.begin).value = "";
+	                ReactDOM.findDOMNode(this.refs.end).value = "";
 	                ReactDOM.findDOMNode(this.refs.interval).value = "";
-	                ReactDOM.findDOMNode(this.refs.iniciointerval).value = "";
-	                ReactDOM.findDOMNode(this.refs.fiminterval).value = "";
+	                ReactDOM.findDOMNode(this.refs.beginInterval).value = "";
+	                ReactDOM.findDOMNode(this.refs.endInterval).value = "";
 	                this.updateDoctorWithIntervals(addedIntervals);
 	            } else {
 	                this.setState({
-	                    inicioWrong: true,
-	                    fimWrong: true,
+	                    beginWrong: true,
+	                    endWrong: true,
 	                    intervalWrong: true,
-	                    iniciointervalWrong: true,
-	                    fimintervalWrong: true
+	                    beginIntervalWrong: true,
+	                    endIntervalWrong: true
 	                });
 	            }
 	        }
@@ -39724,7 +39767,7 @@
 	            tempDoctor = JSON.parse(JSON.stringify(this.props.newDoctor));
 	        }
 	        if (tempDoctor.schedule === "" || tempDoctor.schedule === undefined || tempDoctor.schedule === null) {
-	            console.log("schedule is emptly, creating new");
+	            // console.log("schedule is emptly, creating new");
 	            var schedule = { days: [] };
 	            schedule.days.push(tempDay);
 	            tempDoctor.schedule = schedule;
@@ -39741,10 +39784,10 @@
 	            if (!changed) {
 	                days.push(tempDay);
 	            }
-	            console.log("schedule is not empty, putting new intervals to the current day");
+	            // console.log("schedule is not empty, putting new intervals to the current day");
 	        }
 	        for (var i = tempDoctor.allIntervals.length - 1; i >= 0; i--) {
-	            console.log("tempDoctor.allIntervals[i]", i, tempDoctor.allIntervals[i]);
+	            // console.log("tempDoctor.allIntervals[i]", i, tempDoctor.allIntervals[i]);
 	            if (tempDoctor.allIntervals[i].dayNumber == this.props.dayNumber) {
 	                tempDoctor.allIntervals.splice(i, 1);
 	            }
@@ -39762,9 +39805,9 @@
 
 	    getSpans: function getSpans() {
 
-	        var spans = this.fillSpans(this.state.inicio, this.state.iniciointerval === undefined || this.state.iniciointerval == '' ? this.state.fim : this.state.iniciointerval);
-	        if (this.state.iniciointerval != undefined && this.state.iniciointerval != '' && this.state.fiminterval != undefined && this.state.fiminterval != '') {
-	            spans = spans.concat(this.fillSpans(this.state.fiminterval, this.state.fim));
+	        var spans = this.fillSpans(this.state.begin, this.state.beginInterval === undefined || this.state.beginInterval == '' ? this.state.end : this.state.beginInterval);
+	        if (this.state.beginInterval != undefined && this.state.beginInterval != '' && this.state.endInterval != undefined && this.state.endInterval != '') {
+	            spans = spans.concat(this.fillSpans(this.state.endInterval, this.state.end));
 	        }
 	        return spans;
 	    },
@@ -39808,9 +39851,9 @@
 
 	    render: function render() {
 
-	        var redBorder = {
-	            boxShadow: 'inset 0 0 0 1px red'
-	        };
+	        // var redBorder = {
+	        //     boxShadow: 'inset 0 0 0 1px red'
+	        // };
 	        return React.createElement(
 	            'div',
 	            null,
@@ -39819,44 +39862,40 @@
 	                { className: 'schedule__day' },
 	                React.createElement(
 	                    'label',
-	                    { className: 'schedule__day-title', htmlFor: 'seg-inicio-left' },
+	                    { className: 'schedule__day-title', htmlFor: 'monday-begin-left' },
 	                    this.props.dayName
 	                ),
 	                React.createElement(
 	                    'div',
-	                    { className: 'schedule__item' },
-	                    React.createElement('input', { type: 'text', name: 'inicio', id: 'seg-inicio-left',
-	                        style: this.state.inicioWrong ? redBorder : {},
-	                        onChange: this.checkTimeFormat.bind(this, 'inicio'), placeholder: '00:00', ref: 'inicio' })
+	                    { className: this.state.beginWrong ? "schedule__item invalid-input" : "schedule__item" },
+	                    React.createElement('input', { type: 'text', name: 'begin', id: 'monday-begin-left',
+	                        onChange: this.checkTimeFormat.bind(this, 'begin'), placeholder: '00:00', ref: 'begin' })
 	                ),
 	                React.createElement(
 	                    'div',
-	                    { className: 'schedule__item' },
-	                    React.createElement('input', { type: 'text', name: 'fim', id: 'seg-fim-left', style: this.state.fimWrong ? redBorder : {},
-	                        onChange: this.checkTimeFormat.bind(this, 'fim'), placeholder: '00:00', ref: 'fim' })
+	                    { className: this.state.endWrong ? "schedule__item invalid-input" : "schedule__item" },
+	                    React.createElement('input', { type: 'text', name: 'end', id: 'monday-end-left',
+	                        onChange: this.checkTimeFormat.bind(this, 'end'), placeholder: '00:00', ref: 'end' })
 	                ),
 	                React.createElement(
 	                    'div',
-	                    { className: 'schedule__item schedule__item--interval' },
-	                    React.createElement('input', { type: 'text', name: 'interval', id: 'seg-interval-left',
-	                        style: this.state.intervalWrong ? redBorder : {},
+	                    { className: this.state.intervalWrong ? "schedule__item schedule__item--interval invalid-input" : "schedule__item schedule__item--interval" },
+	                    React.createElement('input', { type: 'text', name: 'interval', id: 'monday-interval-left',
 	                        onChange: this.checkTimeFormat.bind(this, 'interval'), placeholder: '00', ref: 'interval' })
 	                ),
 	                React.createElement(
 	                    'div',
-	                    { className: 'schedule__item' },
-	                    React.createElement('input', { type: 'text', name: 'inicio-interval', id: 'seg-inicio-interval-left',
-	                        style: this.state.iniciointervalWrong ? redBorder : {},
-	                        onChange: this.checkTimeFormat.bind(this, 'iniciointerval'), placeholder: '00:00',
-	                        ref: 'iniciointerval' })
+	                    { className: this.state.beginIntervalWrong ? "schedule__item invalid-input" : "schedule__item" },
+	                    React.createElement('input', { type: 'text', name: 'begin-interval', id: 'monday-begin-interval-left',
+	                        onChange: this.checkTimeFormat.bind(this, 'beginInterval'), placeholder: '00:00',
+	                        ref: 'beginInterval' })
 	                ),
 	                React.createElement(
 	                    'div',
-	                    { className: 'schedule__item' },
-	                    React.createElement('input', { type: 'text', name: 'fim-interval', id: 'seg-fim-interval-left',
-	                        style: this.state.fimintervalWrong ? redBorder : {},
-	                        onChange: this.checkTimeFormat.bind(this, 'fiminterval'), placeholder: '00:00',
-	                        ref: 'fiminterval' })
+	                    { className: this.state.endIntervalWrong ? "schedule__item invalid-input" : "schedule__item" },
+	                    React.createElement('input', { type: 'text', name: 'end-interval', id: 'monday-end-interval-left',
+	                        onChange: this.checkTimeFormat.bind(this, 'endInterval'), placeholder: '00:00',
+	                        ref: 'endInterval' })
 	                ),
 	                React.createElement(
 	                    'a',
@@ -39898,13 +39937,13 @@
 	    },
 
 	    componentWillReceiveProps: function componentWillReceiveProps(nextProps) {
-	        console.log("componentWillReceiveProps");
+	        // console.log("componentWillReceiveProps");
 	        var prevSchedule = JSON.parse(JSON.stringify(this.props.data.schedule));
-	        console.log("prevSchedule", prevSchedule);
+	        // console.log("prevSchedule", prevSchedule);
 	        var nextSchedule = JSON.parse(JSON.stringify(nextProps.data.schedule));
-	        console.log("nextSchedule", nextSchedule);
+	        // console.log("nextSchedule", nextSchedule);
 	        if (prevSchedule != nextSchedule && nextSchedule.days.length > 0) {
-	            console.log("prevSchedule != nextSchedule");
+	            // console.log("prevSchedule != nextSchedule");
 	            this.getCalendarData(nextProps.data.schedule, nextProps.data.vacations, this.state.month.month(), this.state.month.year());
 	        }
 	    },
@@ -39944,7 +39983,7 @@
 	    },
 
 	    getCalendarData: function getCalendarData(schedule, vacations, month, year) {
-	        console.log(month, year);
+	        // console.log(month, year);
 	        //var el = document.getElementById("spinner");
 	        //el.classList.remove("invisible");
 	        var tokenValue = $("meta[name='_csrf']").attr("content");
@@ -39961,7 +40000,7 @@
 	            cache: false,
 	            success: function (data) {
 	                //el.classList.add("invisible");
-	                console.log("Received new schedule from the server", data);
+	                // console.log("Received new schedule from the server", data);
 
 	                this.setState({
 	                    schedule: data,
@@ -39978,7 +40017,7 @@
 	                //}
 	                var alertElement = document.getElementById("alert-fail");
 	                alertElement.classList.remove("invisible");
-	                console.error(this.props.url, status, err.toString());
+	                // console.error(this.props.url, status, err.toString());
 	                this.setState({ schedule: [], hours: [] });
 	            }.bind(this)
 	        });
@@ -40076,7 +40115,7 @@
 	module.exports = Horario;
 
 /***/ },
-/* 297 */
+/* 298 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -40360,7 +40399,7 @@
 	module.exports = Calendar;
 
 /***/ },
-/* 298 */
+/* 299 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -40370,7 +40409,7 @@
 	var React = __webpack_require__(5);
 	var moment = __webpack_require__(36);
 	__webpack_require__(111);
-	var Datetime = __webpack_require__(299);
+	var Datetime = __webpack_require__(300);
 
 
 	var AddedVacation = React.createClass({
@@ -40693,24 +40732,24 @@
 	module.exports = VacationsComponent;
 
 /***/ },
-/* 299 */
+/* 300 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
 
-	var assign = __webpack_require__(300),
+	var assign = __webpack_require__(301),
 		React = __webpack_require__(5),
-		DaysView = __webpack_require__(301),
-		MonthsView = __webpack_require__(302),
-		YearsView = __webpack_require__(303),
-		TimeView = __webpack_require__(304),
+		DaysView = __webpack_require__(302),
+		MonthsView = __webpack_require__(303),
+		YearsView = __webpack_require__(304),
+		TimeView = __webpack_require__(305),
 		moment = __webpack_require__(36)
 	;
 
 	var TYPES = React.PropTypes;
 	var Datetime = React.createClass({
 		mixins: [
-			__webpack_require__(305)
+			__webpack_require__(306)
 		],
 		viewComponents: {
 			days: DaysView,
@@ -41090,7 +41129,7 @@
 
 
 /***/ },
-/* 300 */
+/* 301 */
 /***/ function(module, exports) {
 
 	'use strict';
@@ -41135,7 +41174,7 @@
 
 
 /***/ },
-/* 301 */
+/* 302 */
 /***/ function(module, exports, __webpack_require__) {
 
 	var React = __webpack_require__(5),
@@ -41275,7 +41314,7 @@
 
 
 /***/ },
-/* 302 */
+/* 303 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -41346,7 +41385,7 @@
 
 
 /***/ },
-/* 303 */
+/* 304 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -41419,7 +41458,7 @@
 
 
 /***/ },
-/* 304 */
+/* 305 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -41594,7 +41633,7 @@
 
 
 /***/ },
-/* 305 */
+/* 306 */
 /***/ function(module, exports, __webpack_require__) {
 
 	// This is extracted from https://github.com/Pomax/react-onclickoutside
@@ -41605,7 +41644,7 @@
 	;
 
 	if( version && ( version[0] > 0 || version[1] > 13 ) )
-		React = __webpack_require__(143);
+		React = __webpack_require__(144);
 
 	// Use a parallel array because we can't use
 	// objects as keys, they get toString-coerced
@@ -41701,7 +41740,7 @@
 
 
 /***/ },
-/* 306 */
+/* 307 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -41711,7 +41750,7 @@
 	});
 	exports.Validator = undefined;
 
-	var _ValidationErrors = __webpack_require__(307);
+	var _ValidationErrors = __webpack_require__(308);
 
 	var moment = __webpack_require__(36);
 
@@ -41862,7 +41901,7 @@
 	};
 
 /***/ },
-/* 307 */
+/* 308 */
 /***/ function(module, exports) {
 
 	"use strict";
@@ -41886,7 +41925,7 @@
 	var TIME_NOT_SELECTED_ERROR = exports.TIME_NOT_SELECTED_ERROR = "Appointment time must be selected.";
 
 /***/ },
-/* 308 */
+/* 309 */
 /***/ function(module, exports) {
 
 	'use strict';
@@ -41899,7 +41938,7 @@
 	var INTERFACE_PIC_PATH = exports.INTERFACE_PIC_PATH = 'https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/';
 
 /***/ },
-/* 309 */
+/* 310 */
 /***/ function(module, exports, __webpack_require__) {
 
 	var __WEBPACK_AMD_DEFINE_RESULT__;;(function(factory) {
@@ -42770,12 +42809,12 @@
 
 
 /***/ },
-/* 310 */
+/* 311 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
 
-	var _DoctorEditExisting = __webpack_require__(294);
+	var _DoctorEditExisting = __webpack_require__(295);
 
 	var _DoctorEditExisting2 = _interopRequireDefault(_DoctorEditExisting);
 
@@ -42815,30 +42854,30 @@
 	module.exports = DoctorsList;
 
 /***/ },
-/* 311 */
+/* 312 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
 
 	var _extends = Object.assign || function (target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i]; for (var key in source) { if (Object.prototype.hasOwnProperty.call(source, key)) { target[key] = source[key]; } } } return target; };
 
-	var _DoctorAddAndEditShared = __webpack_require__(295);
+	var _DoctorAddAndEditShared = __webpack_require__(296);
 
 	var _DoctorAddAndEditShared2 = _interopRequireDefault(_DoctorAddAndEditShared);
 
 	var _Actions = __webpack_require__(3);
 
-	var _Validator = __webpack_require__(306);
+	var _Validator = __webpack_require__(307);
 
-	var _EnvVariables = __webpack_require__(308);
+	var _envVariables = __webpack_require__(309);
 
-	var _ValidationErrors = __webpack_require__(307);
+	var _ValidationErrors = __webpack_require__(308);
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
 	var React = __webpack_require__(5);
-	var Select = __webpack_require__(142);
-	var DOMPurify = __webpack_require__(309);
+	var Select = __webpack_require__(143);
+	var DOMPurify = __webpack_require__(310);
 
 
 	var DoctorAddNewHidden = React.createClass({
@@ -42934,7 +42973,7 @@
 	    },
 
 	    getSearchResults: function getSearchResults(input, callback) {
-	        console.log("getSearchResults", input);
+	        // console.log("getSearchResults", input);
 	        var result = {
 	            complete: false
 	        };
@@ -42997,7 +43036,6 @@
 	    },
 
 	    render: function render() {
-	        console.log('render wrong fields ', this.props.wrongFieldsInNewDoctor);
 	        return this.props.addDoctor ? React.createElement(
 	            _DoctorAddAndEditShared2.default,
 	            _extends({ handleShowClick: this.handleAddClick
@@ -43024,7 +43062,7 @@
 	                    clearAllText: 'Clear value',
 	                    searchingText: 'searching text',
 	                    searchPromptText: 'start typing to search',
-	                    placeholder: 'start typing',
+	                    placeholder: 'Start typing',
 	                    onChange: this.onChangeNewDoctorId,
 	                    cacheAsyncResults: true })
 	            ),
@@ -43079,16 +43117,16 @@
 	module.exports = DoctorAddNew;
 
 /***/ },
-/* 312 */
+/* 313 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
 
 	var React = __webpack_require__(5);
-	var Link = __webpack_require__(313).Link;
+	var Link = __webpack_require__(314).Link;
 
 	function formQuery(queryParams, page) {
-	    console.log('formQuery', queryParams, page);
+	    // console.log('formQuery', queryParams, page);
 	    var queryParamsCopy = JSON.parse(JSON.stringify(queryParams));
 	    queryParamsCopy.page = page;
 	    return queryParamsCopy;
@@ -43104,7 +43142,7 @@
 	        this.url = url;
 	        this.current = current;
 	    }
-	    console.log('pagination: ', pathname, currentPage, maxPage, queryParams);
+	    // console.log('pagination: ', pathname, currentPage, maxPage, queryParams);
 	    if (maxPage > 1) {
 
 	        if (currentPage > 1) {
@@ -43148,7 +43186,7 @@
 	            pages.push(new page(maxPage, "page-nav__item page-nav__item--active", maxPage, true));
 	        }
 	    }
-	    console.log('pages', pages);
+	    // console.log('pages', pages);
 	    return pages;
 	}
 
@@ -43195,7 +43233,7 @@
 	module.exports = PageList;
 
 /***/ },
-/* 313 */
+/* 314 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -43203,7 +43241,7 @@
 	exports.__esModule = true;
 	exports.createMemoryHistory = exports.hashHistory = exports.browserHistory = exports.applyRouterMiddleware = exports.formatPattern = exports.useRouterHistory = exports.match = exports.routerShape = exports.locationShape = exports.PropTypes = exports.RoutingContext = exports.RouterContext = exports.createRoutes = exports.useRoutes = exports.RouteContext = exports.Lifecycle = exports.History = exports.Route = exports.Redirect = exports.IndexRoute = exports.IndexRedirect = exports.withRouter = exports.IndexLink = exports.Link = exports.Router = undefined;
 
-	var _RouteUtils = __webpack_require__(314);
+	var _RouteUtils = __webpack_require__(315);
 
 	Object.defineProperty(exports, 'createRoutes', {
 	  enumerable: true,
@@ -43212,7 +43250,7 @@
 	  }
 	});
 
-	var _PropTypes2 = __webpack_require__(315);
+	var _PropTypes2 = __webpack_require__(316);
 
 	Object.defineProperty(exports, 'locationShape', {
 	  enumerable: true,
@@ -43227,7 +43265,7 @@
 	  }
 	});
 
-	var _PatternUtils = __webpack_require__(320);
+	var _PatternUtils = __webpack_require__(321);
 
 	Object.defineProperty(exports, 'formatPattern', {
 	  enumerable: true,
@@ -43236,85 +43274,85 @@
 	  }
 	});
 
-	var _Router2 = __webpack_require__(322);
+	var _Router2 = __webpack_require__(323);
 
 	var _Router3 = _interopRequireDefault(_Router2);
 
-	var _Link2 = __webpack_require__(353);
+	var _Link2 = __webpack_require__(354);
 
 	var _Link3 = _interopRequireDefault(_Link2);
 
-	var _IndexLink2 = __webpack_require__(354);
+	var _IndexLink2 = __webpack_require__(355);
 
 	var _IndexLink3 = _interopRequireDefault(_IndexLink2);
 
-	var _withRouter2 = __webpack_require__(355);
+	var _withRouter2 = __webpack_require__(356);
 
 	var _withRouter3 = _interopRequireDefault(_withRouter2);
 
-	var _IndexRedirect2 = __webpack_require__(357);
+	var _IndexRedirect2 = __webpack_require__(358);
 
 	var _IndexRedirect3 = _interopRequireDefault(_IndexRedirect2);
 
-	var _IndexRoute2 = __webpack_require__(359);
+	var _IndexRoute2 = __webpack_require__(360);
 
 	var _IndexRoute3 = _interopRequireDefault(_IndexRoute2);
 
-	var _Redirect2 = __webpack_require__(358);
+	var _Redirect2 = __webpack_require__(359);
 
 	var _Redirect3 = _interopRequireDefault(_Redirect2);
 
-	var _Route2 = __webpack_require__(360);
+	var _Route2 = __webpack_require__(361);
 
 	var _Route3 = _interopRequireDefault(_Route2);
 
-	var _History2 = __webpack_require__(361);
+	var _History2 = __webpack_require__(362);
 
 	var _History3 = _interopRequireDefault(_History2);
 
-	var _Lifecycle2 = __webpack_require__(362);
+	var _Lifecycle2 = __webpack_require__(363);
 
 	var _Lifecycle3 = _interopRequireDefault(_Lifecycle2);
 
-	var _RouteContext2 = __webpack_require__(363);
+	var _RouteContext2 = __webpack_require__(364);
 
 	var _RouteContext3 = _interopRequireDefault(_RouteContext2);
 
-	var _useRoutes2 = __webpack_require__(364);
+	var _useRoutes2 = __webpack_require__(365);
 
 	var _useRoutes3 = _interopRequireDefault(_useRoutes2);
 
-	var _RouterContext2 = __webpack_require__(350);
+	var _RouterContext2 = __webpack_require__(351);
 
 	var _RouterContext3 = _interopRequireDefault(_RouterContext2);
 
-	var _RoutingContext2 = __webpack_require__(365);
+	var _RoutingContext2 = __webpack_require__(366);
 
 	var _RoutingContext3 = _interopRequireDefault(_RoutingContext2);
 
 	var _PropTypes3 = _interopRequireDefault(_PropTypes2);
 
-	var _match2 = __webpack_require__(366);
+	var _match2 = __webpack_require__(367);
 
 	var _match3 = _interopRequireDefault(_match2);
 
-	var _useRouterHistory2 = __webpack_require__(370);
+	var _useRouterHistory2 = __webpack_require__(371);
 
 	var _useRouterHistory3 = _interopRequireDefault(_useRouterHistory2);
 
-	var _applyRouterMiddleware2 = __webpack_require__(371);
+	var _applyRouterMiddleware2 = __webpack_require__(372);
 
 	var _applyRouterMiddleware3 = _interopRequireDefault(_applyRouterMiddleware2);
 
-	var _browserHistory2 = __webpack_require__(372);
+	var _browserHistory2 = __webpack_require__(373);
 
 	var _browserHistory3 = _interopRequireDefault(_browserHistory2);
 
-	var _hashHistory2 = __webpack_require__(375);
+	var _hashHistory2 = __webpack_require__(376);
 
 	var _hashHistory3 = _interopRequireDefault(_hashHistory2);
 
-	var _createMemoryHistory2 = __webpack_require__(367);
+	var _createMemoryHistory2 = __webpack_require__(368);
 
 	var _createMemoryHistory3 = _interopRequireDefault(_createMemoryHistory2);
 
@@ -43356,7 +43394,7 @@
 	exports.createMemoryHistory = _createMemoryHistory3.default;
 
 /***/ },
-/* 314 */
+/* 315 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -43454,7 +43492,7 @@
 	}
 
 /***/ },
-/* 315 */
+/* 316 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {'use strict';
@@ -43464,15 +43502,15 @@
 
 	var _react = __webpack_require__(5);
 
-	var _deprecateObjectProperties = __webpack_require__(316);
+	var _deprecateObjectProperties = __webpack_require__(317);
 
 	var _deprecateObjectProperties2 = _interopRequireDefault(_deprecateObjectProperties);
 
-	var _InternalPropTypes = __webpack_require__(319);
+	var _InternalPropTypes = __webpack_require__(320);
 
 	var InternalPropTypes = _interopRequireWildcard(_InternalPropTypes);
 
-	var _routerWarning = __webpack_require__(317);
+	var _routerWarning = __webpack_require__(318);
 
 	var _routerWarning2 = _interopRequireDefault(_routerWarning);
 
@@ -43561,7 +43599,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 316 */
+/* 317 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {'use strict';
@@ -43569,7 +43607,7 @@
 	exports.__esModule = true;
 	exports.canUseMembrane = undefined;
 
-	var _routerWarning = __webpack_require__(317);
+	var _routerWarning = __webpack_require__(318);
 
 	var _routerWarning2 = _interopRequireDefault(_routerWarning);
 
@@ -43642,7 +43680,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 317 */
+/* 318 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -43651,7 +43689,7 @@
 	exports.default = routerWarning;
 	exports._resetWarned = _resetWarned;
 
-	var _warning = __webpack_require__(318);
+	var _warning = __webpack_require__(319);
 
 	var _warning2 = _interopRequireDefault(_warning);
 
@@ -43683,7 +43721,7 @@
 	}
 
 /***/ },
-/* 318 */
+/* 319 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -43750,7 +43788,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 319 */
+/* 320 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -43787,7 +43825,7 @@
 	var routes = exports.routes = oneOfType([route, arrayOf(route)]);
 
 /***/ },
-/* 320 */
+/* 321 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {'use strict';
@@ -43799,7 +43837,7 @@
 	exports.getParams = getParams;
 	exports.formatPattern = formatPattern;
 
-	var _invariant = __webpack_require__(321);
+	var _invariant = __webpack_require__(322);
 
 	var _invariant2 = _interopRequireDefault(_invariant);
 
@@ -44005,7 +44043,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 321 */
+/* 322 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -44063,7 +44101,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 322 */
+/* 323 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {'use strict';
@@ -44072,15 +44110,15 @@
 
 	var _extends = Object.assign || function (target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i]; for (var key in source) { if (Object.prototype.hasOwnProperty.call(source, key)) { target[key] = source[key]; } } } return target; };
 
-	var _createHashHistory = __webpack_require__(323);
+	var _createHashHistory = __webpack_require__(324);
 
 	var _createHashHistory2 = _interopRequireDefault(_createHashHistory);
 
-	var _useQueries = __webpack_require__(339);
+	var _useQueries = __webpack_require__(340);
 
 	var _useQueries2 = _interopRequireDefault(_useQueries);
 
-	var _invariant = __webpack_require__(321);
+	var _invariant = __webpack_require__(322);
 
 	var _invariant2 = _interopRequireDefault(_invariant);
 
@@ -44088,21 +44126,21 @@
 
 	var _react2 = _interopRequireDefault(_react);
 
-	var _createTransitionManager = __webpack_require__(342);
+	var _createTransitionManager = __webpack_require__(343);
 
 	var _createTransitionManager2 = _interopRequireDefault(_createTransitionManager);
 
-	var _InternalPropTypes = __webpack_require__(319);
+	var _InternalPropTypes = __webpack_require__(320);
 
-	var _RouterContext = __webpack_require__(350);
+	var _RouterContext = __webpack_require__(351);
 
 	var _RouterContext2 = _interopRequireDefault(_RouterContext);
 
-	var _RouteUtils = __webpack_require__(314);
+	var _RouteUtils = __webpack_require__(315);
 
-	var _RouterUtils = __webpack_require__(352);
+	var _RouterUtils = __webpack_require__(353);
 
-	var _routerWarning = __webpack_require__(317);
+	var _routerWarning = __webpack_require__(318);
 
 	var _routerWarning2 = _interopRequireDefault(_routerWarning);
 
@@ -44293,7 +44331,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 323 */
+/* 324 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {'use strict';
@@ -44304,25 +44342,25 @@
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { 'default': obj }; }
 
-	var _warning = __webpack_require__(324);
+	var _warning = __webpack_require__(325);
 
 	var _warning2 = _interopRequireDefault(_warning);
 
-	var _invariant = __webpack_require__(321);
+	var _invariant = __webpack_require__(322);
 
 	var _invariant2 = _interopRequireDefault(_invariant);
 
-	var _Actions = __webpack_require__(325);
+	var _Actions = __webpack_require__(326);
 
-	var _PathUtils = __webpack_require__(326);
+	var _PathUtils = __webpack_require__(327);
 
-	var _ExecutionEnvironment = __webpack_require__(327);
+	var _ExecutionEnvironment = __webpack_require__(328);
 
-	var _DOMUtils = __webpack_require__(328);
+	var _DOMUtils = __webpack_require__(329);
 
-	var _DOMStateStorage = __webpack_require__(329);
+	var _DOMStateStorage = __webpack_require__(330);
 
-	var _createDOMHistory = __webpack_require__(330);
+	var _createDOMHistory = __webpack_require__(331);
 
 	var _createDOMHistory2 = _interopRequireDefault(_createDOMHistory);
 
@@ -44545,7 +44583,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 324 */
+/* 325 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -44612,7 +44650,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 325 */
+/* 326 */
 /***/ function(module, exports) {
 
 	/**
@@ -44648,7 +44686,7 @@
 	};
 
 /***/ },
-/* 326 */
+/* 327 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {'use strict';
@@ -44659,7 +44697,7 @@
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { 'default': obj }; }
 
-	var _warning = __webpack_require__(324);
+	var _warning = __webpack_require__(325);
 
 	var _warning2 = _interopRequireDefault(_warning);
 
@@ -44701,7 +44739,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 327 */
+/* 328 */
 /***/ function(module, exports) {
 
 	'use strict';
@@ -44711,7 +44749,7 @@
 	exports.canUseDOM = canUseDOM;
 
 /***/ },
-/* 328 */
+/* 329 */
 /***/ function(module, exports) {
 
 	'use strict';
@@ -44791,7 +44829,7 @@
 	}
 
 /***/ },
-/* 329 */
+/* 330 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/*eslint-disable no-empty */
@@ -44803,7 +44841,7 @@
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { 'default': obj }; }
 
-	var _warning = __webpack_require__(324);
+	var _warning = __webpack_require__(325);
 
 	var _warning2 = _interopRequireDefault(_warning);
 
@@ -44870,7 +44908,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 330 */
+/* 331 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {'use strict';
@@ -44881,15 +44919,15 @@
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { 'default': obj }; }
 
-	var _invariant = __webpack_require__(321);
+	var _invariant = __webpack_require__(322);
 
 	var _invariant2 = _interopRequireDefault(_invariant);
 
-	var _ExecutionEnvironment = __webpack_require__(327);
+	var _ExecutionEnvironment = __webpack_require__(328);
 
-	var _DOMUtils = __webpack_require__(328);
+	var _DOMUtils = __webpack_require__(329);
 
-	var _createHistory = __webpack_require__(331);
+	var _createHistory = __webpack_require__(332);
 
 	var _createHistory2 = _interopRequireDefault(_createHistory);
 
@@ -44916,7 +44954,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 331 */
+/* 332 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {'use strict';
@@ -44927,29 +44965,29 @@
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { 'default': obj }; }
 
-	var _warning = __webpack_require__(324);
+	var _warning = __webpack_require__(325);
 
 	var _warning2 = _interopRequireDefault(_warning);
 
-	var _deepEqual = __webpack_require__(332);
+	var _deepEqual = __webpack_require__(333);
 
 	var _deepEqual2 = _interopRequireDefault(_deepEqual);
 
-	var _PathUtils = __webpack_require__(326);
+	var _PathUtils = __webpack_require__(327);
 
-	var _AsyncUtils = __webpack_require__(335);
+	var _AsyncUtils = __webpack_require__(336);
 
-	var _Actions = __webpack_require__(325);
+	var _Actions = __webpack_require__(326);
 
-	var _createLocation2 = __webpack_require__(336);
+	var _createLocation2 = __webpack_require__(337);
 
 	var _createLocation3 = _interopRequireDefault(_createLocation2);
 
-	var _runTransitionHook = __webpack_require__(337);
+	var _runTransitionHook = __webpack_require__(338);
 
 	var _runTransitionHook2 = _interopRequireDefault(_runTransitionHook);
 
-	var _deprecate = __webpack_require__(338);
+	var _deprecate = __webpack_require__(339);
 
 	var _deprecate2 = _interopRequireDefault(_deprecate);
 
@@ -45210,12 +45248,12 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 332 */
+/* 333 */
 /***/ function(module, exports, __webpack_require__) {
 
 	var pSlice = Array.prototype.slice;
-	var objectKeys = __webpack_require__(333);
-	var isArguments = __webpack_require__(334);
+	var objectKeys = __webpack_require__(334);
+	var isArguments = __webpack_require__(335);
 
 	var deepEqual = module.exports = function (actual, expected, opts) {
 	  if (!opts) opts = {};
@@ -45310,7 +45348,7 @@
 
 
 /***/ },
-/* 333 */
+/* 334 */
 /***/ function(module, exports) {
 
 	exports = module.exports = typeof Object.keys === 'function'
@@ -45325,7 +45363,7 @@
 
 
 /***/ },
-/* 334 */
+/* 335 */
 /***/ function(module, exports) {
 
 	var supportsArgumentsClass = (function(){
@@ -45351,7 +45389,7 @@
 
 
 /***/ },
-/* 335 */
+/* 336 */
 /***/ function(module, exports) {
 
 	"use strict";
@@ -45414,7 +45452,7 @@
 	}
 
 /***/ },
-/* 336 */
+/* 337 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {'use strict';
@@ -45425,13 +45463,13 @@
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { 'default': obj }; }
 
-	var _warning = __webpack_require__(324);
+	var _warning = __webpack_require__(325);
 
 	var _warning2 = _interopRequireDefault(_warning);
 
-	var _Actions = __webpack_require__(325);
+	var _Actions = __webpack_require__(326);
 
-	var _PathUtils = __webpack_require__(326);
+	var _PathUtils = __webpack_require__(327);
 
 	function createLocation() {
 	  var location = arguments.length <= 0 || arguments[0] === undefined ? '/' : arguments[0];
@@ -45471,7 +45509,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 337 */
+/* 338 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {'use strict';
@@ -45480,7 +45518,7 @@
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { 'default': obj }; }
 
-	var _warning = __webpack_require__(324);
+	var _warning = __webpack_require__(325);
 
 	var _warning2 = _interopRequireDefault(_warning);
 
@@ -45501,7 +45539,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 338 */
+/* 339 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {'use strict';
@@ -45510,7 +45548,7 @@
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { 'default': obj }; }
 
-	var _warning = __webpack_require__(324);
+	var _warning = __webpack_require__(325);
 
 	var _warning2 = _interopRequireDefault(_warning);
 
@@ -45526,7 +45564,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 339 */
+/* 340 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {'use strict';
@@ -45537,19 +45575,19 @@
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { 'default': obj }; }
 
-	var _warning = __webpack_require__(324);
+	var _warning = __webpack_require__(325);
 
 	var _warning2 = _interopRequireDefault(_warning);
 
-	var _queryString = __webpack_require__(340);
+	var _queryString = __webpack_require__(341);
 
-	var _runTransitionHook = __webpack_require__(337);
+	var _runTransitionHook = __webpack_require__(338);
 
 	var _runTransitionHook2 = _interopRequireDefault(_runTransitionHook);
 
-	var _PathUtils = __webpack_require__(326);
+	var _PathUtils = __webpack_require__(327);
 
-	var _deprecate = __webpack_require__(338);
+	var _deprecate = __webpack_require__(339);
 
 	var _deprecate2 = _interopRequireDefault(_deprecate);
 
@@ -45708,11 +45746,11 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 340 */
+/* 341 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
-	var strictUriEncode = __webpack_require__(341);
+	var strictUriEncode = __webpack_require__(342);
 
 	exports.extract = function (str) {
 		return str.split('?')[1] || '';
@@ -45780,7 +45818,7 @@
 
 
 /***/ },
-/* 341 */
+/* 342 */
 /***/ function(module, exports) {
 
 	'use strict';
@@ -45792,7 +45830,7 @@
 
 
 /***/ },
-/* 342 */
+/* 343 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {'use strict';
@@ -45803,25 +45841,25 @@
 
 	exports.default = createTransitionManager;
 
-	var _routerWarning = __webpack_require__(317);
+	var _routerWarning = __webpack_require__(318);
 
 	var _routerWarning2 = _interopRequireDefault(_routerWarning);
 
-	var _computeChangedRoutes2 = __webpack_require__(343);
+	var _computeChangedRoutes2 = __webpack_require__(344);
 
 	var _computeChangedRoutes3 = _interopRequireDefault(_computeChangedRoutes2);
 
-	var _TransitionUtils = __webpack_require__(344);
+	var _TransitionUtils = __webpack_require__(345);
 
-	var _isActive2 = __webpack_require__(346);
+	var _isActive2 = __webpack_require__(347);
 
 	var _isActive3 = _interopRequireDefault(_isActive2);
 
-	var _getComponents = __webpack_require__(347);
+	var _getComponents = __webpack_require__(348);
 
 	var _getComponents2 = _interopRequireDefault(_getComponents);
 
-	var _matchRoutes = __webpack_require__(349);
+	var _matchRoutes = __webpack_require__(350);
 
 	var _matchRoutes2 = _interopRequireDefault(_matchRoutes);
 
@@ -46100,14 +46138,14 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 343 */
+/* 344 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
 
 	exports.__esModule = true;
 
-	var _PatternUtils = __webpack_require__(320);
+	var _PatternUtils = __webpack_require__(321);
 
 	function routeParamsChanged(route, prevState, nextState) {
 	  if (!route.path) return false;
@@ -46182,7 +46220,7 @@
 	module.exports = exports['default'];
 
 /***/ },
-/* 344 */
+/* 345 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {'use strict';
@@ -46192,9 +46230,9 @@
 	exports.runChangeHooks = runChangeHooks;
 	exports.runLeaveHooks = runLeaveHooks;
 
-	var _AsyncUtils = __webpack_require__(345);
+	var _AsyncUtils = __webpack_require__(346);
 
-	var _routerWarning = __webpack_require__(317);
+	var _routerWarning = __webpack_require__(318);
 
 	var _routerWarning2 = _interopRequireDefault(_routerWarning);
 
@@ -46310,7 +46348,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 345 */
+/* 346 */
 /***/ function(module, exports) {
 
 	"use strict";
@@ -46403,7 +46441,7 @@
 	}
 
 /***/ },
-/* 346 */
+/* 347 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -46414,7 +46452,7 @@
 
 	exports.default = isActive;
 
-	var _PatternUtils = __webpack_require__(320);
+	var _PatternUtils = __webpack_require__(321);
 
 	function deepEqual(a, b) {
 	  if (a == b) return true;
@@ -46560,16 +46598,16 @@
 	module.exports = exports['default'];
 
 /***/ },
-/* 347 */
+/* 348 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
 
 	exports.__esModule = true;
 
-	var _AsyncUtils = __webpack_require__(345);
+	var _AsyncUtils = __webpack_require__(346);
 
-	var _makeStateWithLocation = __webpack_require__(348);
+	var _makeStateWithLocation = __webpack_require__(349);
 
 	var _makeStateWithLocation2 = _interopRequireDefault(_makeStateWithLocation);
 
@@ -46611,7 +46649,7 @@
 	module.exports = exports['default'];
 
 /***/ },
-/* 348 */
+/* 349 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {'use strict';
@@ -46622,9 +46660,9 @@
 
 	exports.default = makeStateWithLocation;
 
-	var _deprecateObjectProperties = __webpack_require__(316);
+	var _deprecateObjectProperties = __webpack_require__(317);
 
-	var _routerWarning = __webpack_require__(317);
+	var _routerWarning = __webpack_require__(318);
 
 	var _routerWarning2 = _interopRequireDefault(_routerWarning);
 
@@ -46666,7 +46704,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 349 */
+/* 350 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {'use strict';
@@ -46679,19 +46717,19 @@
 
 	exports.default = matchRoutes;
 
-	var _AsyncUtils = __webpack_require__(345);
+	var _AsyncUtils = __webpack_require__(346);
 
-	var _makeStateWithLocation = __webpack_require__(348);
+	var _makeStateWithLocation = __webpack_require__(349);
 
 	var _makeStateWithLocation2 = _interopRequireDefault(_makeStateWithLocation);
 
-	var _PatternUtils = __webpack_require__(320);
+	var _PatternUtils = __webpack_require__(321);
 
-	var _routerWarning = __webpack_require__(317);
+	var _routerWarning = __webpack_require__(318);
 
 	var _routerWarning2 = _interopRequireDefault(_routerWarning);
 
-	var _RouteUtils = __webpack_require__(314);
+	var _RouteUtils = __webpack_require__(315);
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
@@ -46923,7 +46961,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 350 */
+/* 351 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {'use strict';
@@ -46934,7 +46972,7 @@
 
 	var _extends = Object.assign || function (target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i]; for (var key in source) { if (Object.prototype.hasOwnProperty.call(source, key)) { target[key] = source[key]; } } } return target; };
 
-	var _invariant = __webpack_require__(321);
+	var _invariant = __webpack_require__(322);
 
 	var _invariant2 = _interopRequireDefault(_invariant);
 
@@ -46942,17 +46980,17 @@
 
 	var _react2 = _interopRequireDefault(_react);
 
-	var _deprecateObjectProperties = __webpack_require__(316);
+	var _deprecateObjectProperties = __webpack_require__(317);
 
 	var _deprecateObjectProperties2 = _interopRequireDefault(_deprecateObjectProperties);
 
-	var _getRouteParams = __webpack_require__(351);
+	var _getRouteParams = __webpack_require__(352);
 
 	var _getRouteParams2 = _interopRequireDefault(_getRouteParams);
 
-	var _RouteUtils = __webpack_require__(314);
+	var _RouteUtils = __webpack_require__(315);
 
-	var _routerWarning = __webpack_require__(317);
+	var _routerWarning = __webpack_require__(318);
 
 	var _routerWarning2 = _interopRequireDefault(_routerWarning);
 
@@ -47085,14 +47123,14 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 351 */
+/* 352 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
 
 	exports.__esModule = true;
 
-	var _PatternUtils = __webpack_require__(320);
+	var _PatternUtils = __webpack_require__(321);
 
 	/**
 	 * Extracts an object of params the given route cares about from
@@ -47116,7 +47154,7 @@
 	module.exports = exports['default'];
 
 /***/ },
-/* 352 */
+/* 353 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {'use strict';
@@ -47128,7 +47166,7 @@
 	exports.createRouterObject = createRouterObject;
 	exports.createRoutingHistory = createRoutingHistory;
 
-	var _deprecateObjectProperties = __webpack_require__(316);
+	var _deprecateObjectProperties = __webpack_require__(317);
 
 	var _deprecateObjectProperties2 = _interopRequireDefault(_deprecateObjectProperties);
 
@@ -47154,7 +47192,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 353 */
+/* 354 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {'use strict';
@@ -47167,15 +47205,15 @@
 
 	var _react2 = _interopRequireDefault(_react);
 
-	var _routerWarning = __webpack_require__(317);
+	var _routerWarning = __webpack_require__(318);
 
 	var _routerWarning2 = _interopRequireDefault(_routerWarning);
 
-	var _invariant = __webpack_require__(321);
+	var _invariant = __webpack_require__(322);
 
 	var _invariant2 = _interopRequireDefault(_invariant);
 
-	var _PropTypes = __webpack_require__(315);
+	var _PropTypes = __webpack_require__(316);
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
@@ -47336,7 +47374,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 354 */
+/* 355 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -47349,7 +47387,7 @@
 
 	var _react2 = _interopRequireDefault(_react);
 
-	var _Link = __webpack_require__(353);
+	var _Link = __webpack_require__(354);
 
 	var _Link2 = _interopRequireDefault(_Link);
 
@@ -47369,7 +47407,7 @@
 	module.exports = exports['default'];
 
 /***/ },
-/* 355 */
+/* 356 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {'use strict';
@@ -47380,7 +47418,7 @@
 
 	exports.default = withRouter;
 
-	var _invariant = __webpack_require__(321);
+	var _invariant = __webpack_require__(322);
 
 	var _invariant2 = _interopRequireDefault(_invariant);
 
@@ -47388,11 +47426,11 @@
 
 	var _react2 = _interopRequireDefault(_react);
 
-	var _hoistNonReactStatics = __webpack_require__(356);
+	var _hoistNonReactStatics = __webpack_require__(357);
 
 	var _hoistNonReactStatics2 = _interopRequireDefault(_hoistNonReactStatics);
 
-	var _PropTypes = __webpack_require__(315);
+	var _PropTypes = __webpack_require__(316);
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
@@ -47439,7 +47477,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 356 */
+/* 357 */
 /***/ function(module, exports) {
 
 	/**
@@ -47495,7 +47533,7 @@
 
 
 /***/ },
-/* 357 */
+/* 358 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {'use strict';
@@ -47506,19 +47544,19 @@
 
 	var _react2 = _interopRequireDefault(_react);
 
-	var _routerWarning = __webpack_require__(317);
+	var _routerWarning = __webpack_require__(318);
 
 	var _routerWarning2 = _interopRequireDefault(_routerWarning);
 
-	var _invariant = __webpack_require__(321);
+	var _invariant = __webpack_require__(322);
 
 	var _invariant2 = _interopRequireDefault(_invariant);
 
-	var _Redirect = __webpack_require__(358);
+	var _Redirect = __webpack_require__(359);
 
 	var _Redirect2 = _interopRequireDefault(_Redirect);
 
-	var _InternalPropTypes = __webpack_require__(319);
+	var _InternalPropTypes = __webpack_require__(320);
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
@@ -47564,7 +47602,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 358 */
+/* 359 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {'use strict';
@@ -47575,15 +47613,15 @@
 
 	var _react2 = _interopRequireDefault(_react);
 
-	var _invariant = __webpack_require__(321);
+	var _invariant = __webpack_require__(322);
 
 	var _invariant2 = _interopRequireDefault(_invariant);
 
-	var _RouteUtils = __webpack_require__(314);
+	var _RouteUtils = __webpack_require__(315);
 
-	var _PatternUtils = __webpack_require__(320);
+	var _PatternUtils = __webpack_require__(321);
 
-	var _InternalPropTypes = __webpack_require__(319);
+	var _InternalPropTypes = __webpack_require__(320);
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
@@ -47672,7 +47710,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 359 */
+/* 360 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {'use strict';
@@ -47683,17 +47721,17 @@
 
 	var _react2 = _interopRequireDefault(_react);
 
-	var _routerWarning = __webpack_require__(317);
+	var _routerWarning = __webpack_require__(318);
 
 	var _routerWarning2 = _interopRequireDefault(_routerWarning);
 
-	var _invariant = __webpack_require__(321);
+	var _invariant = __webpack_require__(322);
 
 	var _invariant2 = _interopRequireDefault(_invariant);
 
-	var _RouteUtils = __webpack_require__(314);
+	var _RouteUtils = __webpack_require__(315);
 
-	var _InternalPropTypes = __webpack_require__(319);
+	var _InternalPropTypes = __webpack_require__(320);
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
@@ -47738,7 +47776,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 360 */
+/* 361 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {'use strict';
@@ -47749,13 +47787,13 @@
 
 	var _react2 = _interopRequireDefault(_react);
 
-	var _invariant = __webpack_require__(321);
+	var _invariant = __webpack_require__(322);
 
 	var _invariant2 = _interopRequireDefault(_invariant);
 
-	var _RouteUtils = __webpack_require__(314);
+	var _RouteUtils = __webpack_require__(315);
 
-	var _InternalPropTypes = __webpack_require__(319);
+	var _InternalPropTypes = __webpack_require__(320);
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
@@ -47801,18 +47839,18 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 361 */
+/* 362 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {'use strict';
 
 	exports.__esModule = true;
 
-	var _routerWarning = __webpack_require__(317);
+	var _routerWarning = __webpack_require__(318);
 
 	var _routerWarning2 = _interopRequireDefault(_routerWarning);
 
-	var _InternalPropTypes = __webpack_require__(319);
+	var _InternalPropTypes = __webpack_require__(320);
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
@@ -47836,14 +47874,14 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 362 */
+/* 363 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {'use strict';
 
 	exports.__esModule = true;
 
-	var _routerWarning = __webpack_require__(317);
+	var _routerWarning = __webpack_require__(318);
 
 	var _routerWarning2 = _interopRequireDefault(_routerWarning);
 
@@ -47851,7 +47889,7 @@
 
 	var _react2 = _interopRequireDefault(_react);
 
-	var _invariant = __webpack_require__(321);
+	var _invariant = __webpack_require__(322);
 
 	var _invariant2 = _interopRequireDefault(_invariant);
 
@@ -47910,14 +47948,14 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 363 */
+/* 364 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {'use strict';
 
 	exports.__esModule = true;
 
-	var _routerWarning = __webpack_require__(317);
+	var _routerWarning = __webpack_require__(318);
 
 	var _routerWarning2 = _interopRequireDefault(_routerWarning);
 
@@ -47961,7 +47999,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 364 */
+/* 365 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {'use strict';
@@ -47970,15 +48008,15 @@
 
 	var _extends = Object.assign || function (target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i]; for (var key in source) { if (Object.prototype.hasOwnProperty.call(source, key)) { target[key] = source[key]; } } } return target; };
 
-	var _useQueries = __webpack_require__(339);
+	var _useQueries = __webpack_require__(340);
 
 	var _useQueries2 = _interopRequireDefault(_useQueries);
 
-	var _createTransitionManager = __webpack_require__(342);
+	var _createTransitionManager = __webpack_require__(343);
 
 	var _createTransitionManager2 = _interopRequireDefault(_createTransitionManager);
 
-	var _routerWarning = __webpack_require__(317);
+	var _routerWarning = __webpack_require__(318);
 
 	var _routerWarning2 = _interopRequireDefault(_routerWarning);
 
@@ -48018,7 +48056,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 365 */
+/* 366 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {'use strict';
@@ -48029,11 +48067,11 @@
 
 	var _react2 = _interopRequireDefault(_react);
 
-	var _RouterContext = __webpack_require__(350);
+	var _RouterContext = __webpack_require__(351);
 
 	var _RouterContext2 = _interopRequireDefault(_RouterContext);
 
-	var _routerWarning = __webpack_require__(317);
+	var _routerWarning = __webpack_require__(318);
 
 	var _routerWarning2 = _interopRequireDefault(_routerWarning);
 
@@ -48054,7 +48092,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 366 */
+/* 367 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {'use strict';
@@ -48063,23 +48101,23 @@
 
 	var _extends = Object.assign || function (target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i]; for (var key in source) { if (Object.prototype.hasOwnProperty.call(source, key)) { target[key] = source[key]; } } } return target; };
 
-	var _Actions = __webpack_require__(325);
+	var _Actions = __webpack_require__(326);
 
-	var _invariant = __webpack_require__(321);
+	var _invariant = __webpack_require__(322);
 
 	var _invariant2 = _interopRequireDefault(_invariant);
 
-	var _createMemoryHistory = __webpack_require__(367);
+	var _createMemoryHistory = __webpack_require__(368);
 
 	var _createMemoryHistory2 = _interopRequireDefault(_createMemoryHistory);
 
-	var _createTransitionManager = __webpack_require__(342);
+	var _createTransitionManager = __webpack_require__(343);
 
 	var _createTransitionManager2 = _interopRequireDefault(_createTransitionManager);
 
-	var _RouteUtils = __webpack_require__(314);
+	var _RouteUtils = __webpack_require__(315);
 
-	var _RouterUtils = __webpack_require__(352);
+	var _RouterUtils = __webpack_require__(353);
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
@@ -48143,7 +48181,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 367 */
+/* 368 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -48151,15 +48189,15 @@
 	exports.__esModule = true;
 	exports.default = createMemoryHistory;
 
-	var _useQueries = __webpack_require__(339);
+	var _useQueries = __webpack_require__(340);
 
 	var _useQueries2 = _interopRequireDefault(_useQueries);
 
-	var _useBasename = __webpack_require__(368);
+	var _useBasename = __webpack_require__(369);
 
 	var _useBasename2 = _interopRequireDefault(_useBasename);
 
-	var _createMemoryHistory = __webpack_require__(369);
+	var _createMemoryHistory = __webpack_require__(370);
 
 	var _createMemoryHistory2 = _interopRequireDefault(_createMemoryHistory);
 
@@ -48180,7 +48218,7 @@
 	module.exports = exports['default'];
 
 /***/ },
-/* 368 */
+/* 369 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {'use strict';
@@ -48191,19 +48229,19 @@
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { 'default': obj }; }
 
-	var _warning = __webpack_require__(324);
+	var _warning = __webpack_require__(325);
 
 	var _warning2 = _interopRequireDefault(_warning);
 
-	var _ExecutionEnvironment = __webpack_require__(327);
+	var _ExecutionEnvironment = __webpack_require__(328);
 
-	var _PathUtils = __webpack_require__(326);
+	var _PathUtils = __webpack_require__(327);
 
-	var _runTransitionHook = __webpack_require__(337);
+	var _runTransitionHook = __webpack_require__(338);
 
 	var _runTransitionHook2 = _interopRequireDefault(_runTransitionHook);
 
-	var _deprecate = __webpack_require__(338);
+	var _deprecate = __webpack_require__(339);
 
 	var _deprecate2 = _interopRequireDefault(_deprecate);
 
@@ -48344,7 +48382,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 369 */
+/* 370 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {'use strict';
@@ -48355,19 +48393,19 @@
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { 'default': obj }; }
 
-	var _warning = __webpack_require__(324);
+	var _warning = __webpack_require__(325);
 
 	var _warning2 = _interopRequireDefault(_warning);
 
-	var _invariant = __webpack_require__(321);
+	var _invariant = __webpack_require__(322);
 
 	var _invariant2 = _interopRequireDefault(_invariant);
 
-	var _PathUtils = __webpack_require__(326);
+	var _PathUtils = __webpack_require__(327);
 
-	var _Actions = __webpack_require__(325);
+	var _Actions = __webpack_require__(326);
 
-	var _createHistory = __webpack_require__(331);
+	var _createHistory = __webpack_require__(332);
 
 	var _createHistory2 = _interopRequireDefault(_createHistory);
 
@@ -48504,7 +48542,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 370 */
+/* 371 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -48512,11 +48550,11 @@
 	exports.__esModule = true;
 	exports.default = useRouterHistory;
 
-	var _useQueries = __webpack_require__(339);
+	var _useQueries = __webpack_require__(340);
 
 	var _useQueries2 = _interopRequireDefault(_useQueries);
 
-	var _useBasename = __webpack_require__(368);
+	var _useBasename = __webpack_require__(369);
 
 	var _useBasename2 = _interopRequireDefault(_useBasename);
 
@@ -48532,7 +48570,7 @@
 	module.exports = exports['default'];
 
 /***/ },
-/* 371 */
+/* 372 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {'use strict';
@@ -48545,11 +48583,11 @@
 
 	var _react2 = _interopRequireDefault(_react);
 
-	var _RouterContext = __webpack_require__(350);
+	var _RouterContext = __webpack_require__(351);
 
 	var _RouterContext2 = _interopRequireDefault(_RouterContext);
 
-	var _routerWarning = __webpack_require__(317);
+	var _routerWarning = __webpack_require__(318);
 
 	var _routerWarning2 = _interopRequireDefault(_routerWarning);
 
@@ -48595,18 +48633,18 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 372 */
+/* 373 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
 
 	exports.__esModule = true;
 
-	var _createBrowserHistory = __webpack_require__(373);
+	var _createBrowserHistory = __webpack_require__(374);
 
 	var _createBrowserHistory2 = _interopRequireDefault(_createBrowserHistory);
 
-	var _createRouterHistory = __webpack_require__(374);
+	var _createRouterHistory = __webpack_require__(375);
 
 	var _createRouterHistory2 = _interopRequireDefault(_createRouterHistory);
 
@@ -48616,7 +48654,7 @@
 	module.exports = exports['default'];
 
 /***/ },
-/* 373 */
+/* 374 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {'use strict';
@@ -48627,21 +48665,21 @@
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { 'default': obj }; }
 
-	var _invariant = __webpack_require__(321);
+	var _invariant = __webpack_require__(322);
 
 	var _invariant2 = _interopRequireDefault(_invariant);
 
-	var _Actions = __webpack_require__(325);
+	var _Actions = __webpack_require__(326);
 
-	var _PathUtils = __webpack_require__(326);
+	var _PathUtils = __webpack_require__(327);
 
-	var _ExecutionEnvironment = __webpack_require__(327);
+	var _ExecutionEnvironment = __webpack_require__(328);
 
-	var _DOMUtils = __webpack_require__(328);
+	var _DOMUtils = __webpack_require__(329);
 
-	var _DOMStateStorage = __webpack_require__(329);
+	var _DOMStateStorage = __webpack_require__(330);
 
-	var _createDOMHistory = __webpack_require__(330);
+	var _createDOMHistory = __webpack_require__(331);
 
 	var _createDOMHistory2 = _interopRequireDefault(_createDOMHistory);
 
@@ -48802,7 +48840,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 374 */
+/* 375 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -48815,7 +48853,7 @@
 	  return history;
 	};
 
-	var _useRouterHistory = __webpack_require__(370);
+	var _useRouterHistory = __webpack_require__(371);
 
 	var _useRouterHistory2 = _interopRequireDefault(_useRouterHistory);
 
@@ -48826,18 +48864,18 @@
 	module.exports = exports['default'];
 
 /***/ },
-/* 375 */
+/* 376 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
 
 	exports.__esModule = true;
 
-	var _createHashHistory = __webpack_require__(323);
+	var _createHashHistory = __webpack_require__(324);
 
 	var _createHashHistory2 = _interopRequireDefault(_createHashHistory);
 
-	var _createRouterHistory = __webpack_require__(374);
+	var _createRouterHistory = __webpack_require__(375);
 
 	var _createRouterHistory2 = _interopRequireDefault(_createRouterHistory);
 
@@ -48847,7 +48885,7 @@
 	module.exports = exports['default'];
 
 /***/ },
-/* 376 */
+/* 377 */
 /***/ function(module, exports) {
 
 	"use strict";
@@ -48905,111 +48943,135 @@
 	};
 
 /***/ },
-/* 377 */
+/* 378 */
 /***/ function(module, exports, __webpack_require__) {
 
-	"use strict";
+	'use strict';
 
 	var React = __webpack_require__(5);
+	var Link = __webpack_require__(314).Link;
 
 	var Footer = React.createClass({
-		displayName: "Footer",
+	  displayName: 'Footer',
 
-		render: function render() {
-			return React.createElement(
-				"footer",
-				{ className: "page-footer" },
-				React.createElement("a", { href: "/", className: "logo" }),
-				React.createElement(
-					"ul",
-					{ className: "page-footer__block" },
-					React.createElement(
-						"li",
-						{ className: "page-footer__item" },
-						React.createElement(
-							"a",
-							{ className: "page-footer__link", href: "#" },
-							"Sobre nos"
-						)
-					),
-					React.createElement(
-						"li",
-						{ className: "page-footer__item" },
-						React.createElement(
-							"a",
-							{ className: "page-footer__link", href: "#" },
-							"FAQ"
-						)
-					),
-					React.createElement(
-						"li",
-						{ className: "page-footer__item" },
-						React.createElement(
-							"a",
-							{ className: "page-footer__link", href: "#" },
-							"Termos e condi\xE7\xF5es"
-						)
-					),
-					React.createElement(
-						"li",
-						{ className: "page-footer__item" },
-						React.createElement(
-							"a",
-							{ className: "page-footer__link", href: "#" },
-							"Programma dos parceiros"
-						)
-					),
-					React.createElement(
-						"li",
-						{ className: "page-footer__item" },
-						React.createElement(
-							"a",
-							{ className: "page-footer__link", href: "#" },
-							"Contatos"
-						)
-					)
-				),
-				React.createElement(
-					"ul",
-					{ className: "page-footer__block" },
-					React.createElement(
-						"li",
-						{ className: "page-footer__item" },
-						React.createElement("a", { className: "page-footer__social page-footer__social--facebook", href: "#" })
-					),
-					React.createElement(
-						"li",
-						{ className: "page-footer__item" },
-						React.createElement("a", { className: "page-footer__social page-footer__social--twitter", href: "#" })
-					),
-					React.createElement(
-						"li",
-						{ className: "page-footer__item" },
-						React.createElement("a", { className: "page-footer__social page-footer__social--linkedin", href: "#" })
-					),
-					React.createElement(
-						"li",
-						{ className: "page-footer__item" },
-						React.createElement("a", { className: "page-footer__social page-footer__social--google", href: "#" })
-					)
-				),
-				React.createElement(
-					"div",
-					{ className: "page-footer__block" },
-					React.createElement(
-						"span",
-						{ className: "page-footer__copyright" },
-						"All rights reserved. Copyright \xA9 2016 \u2014 MedPRO LDA."
-					)
-				)
-			);
-		}
+	  render: function render() {
+	    return React.createElement(
+	      'footer',
+	      { className: 'page-footer' },
+	      React.createElement(
+	        'ul',
+	        { className: 'page-footer__block' },
+	        React.createElement(
+	          'li',
+	          { className: 'page-footer__item' },
+	          React.createElement(Link, { to: '/', className: 'logo' })
+	        ),
+	        React.createElement(
+	          'li',
+	          { className: 'page-footer__item' },
+	          React.createElement('i', { className: 'fa fa-phone', 'aria-hidden': 'true' }),
+	          React.createElement(
+	            'span',
+	            null,
+	            '(351) 934 087560, 10:00-19:00 em dias de semana'
+	          )
+	        ),
+	        React.createElement(
+	          'li',
+	          { className: 'page-footer__item' },
+	          React.createElement(
+	            'a',
+	            { className: 'page-footer__link', href: 'mailto:ceo@medpro.pt' },
+	            React.createElement('i', { className: 'fa fa-envelope', 'aria-hidden': 'true' }),
+	            React.createElement(
+	              'span',
+	              null,
+	              'ceo@medpro.pt'
+	            )
+	          )
+	        ),
+	        React.createElement(
+	          'li',
+	          { className: 'page-footer__item' },
+	          React.createElement(
+	            'span',
+	            null,
+	            'All rights reserved. Copyright \xA9 2016 \u2014 MedPRO LDA.'
+	          )
+	        )
+	      ),
+	      React.createElement(
+	        'ul',
+	        { className: 'page-footer__block' },
+	        React.createElement(
+	          'li',
+	          { className: 'page-footer__item' },
+	          React.createElement(
+	            'a',
+	            { className: 'page-footer__link', href: 'about.html' },
+	            'Sobre nos'
+	          )
+	        ),
+	        React.createElement(
+	          'li',
+	          { className: 'page-footer__item' },
+	          React.createElement(
+	            'a',
+	            { className: 'page-footer__link', href: 'faq.html' },
+	            'FAQ'
+	          )
+	        ),
+	        React.createElement(
+	          'li',
+	          { className: 'page-footer__item' },
+	          React.createElement(
+	            'a',
+	            { className: 'page-footer__link', href: 'terms.html' },
+	            'Termos e condi\xE7\xF5es'
+	          )
+	        ),
+	        React.createElement(
+	          'li',
+	          { className: 'page-footer__item' },
+	          React.createElement(
+	            'a',
+	            { className: 'page-footer__link', href: 'prices.html' },
+	            'Programma dos parceiros'
+	          )
+	        )
+	      ),
+	      React.createElement(
+	        'ul',
+	        { className: 'page-footer__block page-footer__block--social' },
+	        React.createElement(
+	          'li',
+	          { className: 'page-footer__item' },
+	          React.createElement('a', { className: 'page-footer__social page-footer__social--facebook', href: '#' })
+	        ),
+	        React.createElement(
+	          'li',
+	          { className: 'page-footer__item' },
+	          React.createElement('a', { className: 'page-footer__social page-footer__social--twitter', href: '#' })
+	        ),
+	        React.createElement(
+	          'li',
+	          { className: 'page-footer__item' },
+	          React.createElement('a', { className: 'page-footer__social page-footer__social--linkedin', href: '#' })
+	        ),
+	        React.createElement(
+	          'li',
+	          { className: 'page-footer__item' },
+	          React.createElement('a', { className: 'page-footer__social page-footer__social--google', href: '#' })
+	        )
+	      )
+	    );
+	  }
 	});
 
 	module.exports = Footer;
 
 /***/ },
-/* 378 */
+/* 379 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -49017,11 +49079,11 @@
 	exports.__esModule = true;
 	exports.connect = exports.Provider = undefined;
 
-	var _Provider = __webpack_require__(379);
+	var _Provider = __webpack_require__(380);
 
 	var _Provider2 = _interopRequireDefault(_Provider);
 
-	var _connect = __webpack_require__(382);
+	var _connect = __webpack_require__(383);
 
 	var _connect2 = _interopRequireDefault(_connect);
 
@@ -49031,7 +49093,7 @@
 	exports.connect = _connect2["default"];
 
 /***/ },
-/* 379 */
+/* 380 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {'use strict';
@@ -49041,11 +49103,11 @@
 
 	var _react = __webpack_require__(5);
 
-	var _storeShape = __webpack_require__(380);
+	var _storeShape = __webpack_require__(381);
 
 	var _storeShape2 = _interopRequireDefault(_storeShape);
 
-	var _warning = __webpack_require__(381);
+	var _warning = __webpack_require__(382);
 
 	var _warning2 = _interopRequireDefault(_warning);
 
@@ -49115,7 +49177,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 380 */
+/* 381 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -49131,7 +49193,7 @@
 	});
 
 /***/ },
-/* 381 */
+/* 382 */
 /***/ function(module, exports) {
 
 	'use strict';
@@ -49161,7 +49223,7 @@
 	}
 
 /***/ },
-/* 382 */
+/* 383 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {'use strict';
@@ -49174,31 +49236,31 @@
 
 	var _react = __webpack_require__(5);
 
-	var _storeShape = __webpack_require__(380);
+	var _storeShape = __webpack_require__(381);
 
 	var _storeShape2 = _interopRequireDefault(_storeShape);
 
-	var _shallowEqual = __webpack_require__(383);
+	var _shallowEqual = __webpack_require__(384);
 
 	var _shallowEqual2 = _interopRequireDefault(_shallowEqual);
 
-	var _wrapActionCreators = __webpack_require__(384);
+	var _wrapActionCreators = __webpack_require__(385);
 
 	var _wrapActionCreators2 = _interopRequireDefault(_wrapActionCreators);
 
-	var _warning = __webpack_require__(381);
+	var _warning = __webpack_require__(382);
 
 	var _warning2 = _interopRequireDefault(_warning);
 
-	var _isPlainObject = __webpack_require__(394);
+	var _isPlainObject = __webpack_require__(395);
 
 	var _isPlainObject2 = _interopRequireDefault(_isPlainObject);
 
-	var _hoistNonReactStatics = __webpack_require__(356);
+	var _hoistNonReactStatics = __webpack_require__(357);
 
 	var _hoistNonReactStatics2 = _interopRequireDefault(_hoistNonReactStatics);
 
-	var _invariant = __webpack_require__(321);
+	var _invariant = __webpack_require__(322);
 
 	var _invariant2 = _interopRequireDefault(_invariant);
 
@@ -49562,7 +49624,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 383 */
+/* 384 */
 /***/ function(module, exports) {
 
 	"use strict";
@@ -49593,7 +49655,7 @@
 	}
 
 /***/ },
-/* 384 */
+/* 385 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -49601,7 +49663,7 @@
 	exports.__esModule = true;
 	exports["default"] = wrapActionCreators;
 
-	var _redux = __webpack_require__(385);
+	var _redux = __webpack_require__(386);
 
 	function wrapActionCreators(actionCreators) {
 	  return function (dispatch) {
@@ -49610,7 +49672,7 @@
 	}
 
 /***/ },
-/* 385 */
+/* 386 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -49619,23 +49681,23 @@
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { 'default': obj }; }
 
-	var _createStore = __webpack_require__(386);
+	var _createStore = __webpack_require__(387);
 
 	var _createStore2 = _interopRequireDefault(_createStore);
 
-	var _utilsCombineReducers = __webpack_require__(388);
+	var _utilsCombineReducers = __webpack_require__(389);
 
 	var _utilsCombineReducers2 = _interopRequireDefault(_utilsCombineReducers);
 
-	var _utilsBindActionCreators = __webpack_require__(391);
+	var _utilsBindActionCreators = __webpack_require__(392);
 
 	var _utilsBindActionCreators2 = _interopRequireDefault(_utilsBindActionCreators);
 
-	var _utilsApplyMiddleware = __webpack_require__(392);
+	var _utilsApplyMiddleware = __webpack_require__(393);
 
 	var _utilsApplyMiddleware2 = _interopRequireDefault(_utilsApplyMiddleware);
 
-	var _utilsCompose = __webpack_require__(393);
+	var _utilsCompose = __webpack_require__(394);
 
 	var _utilsCompose2 = _interopRequireDefault(_utilsCompose);
 
@@ -49646,7 +49708,7 @@
 	exports.compose = _utilsCompose2['default'];
 
 /***/ },
-/* 386 */
+/* 387 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -49656,7 +49718,7 @@
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { 'default': obj }; }
 
-	var _utilsIsPlainObject = __webpack_require__(387);
+	var _utilsIsPlainObject = __webpack_require__(388);
 
 	var _utilsIsPlainObject2 = _interopRequireDefault(_utilsIsPlainObject);
 
@@ -49814,7 +49876,7 @@
 	}
 
 /***/ },
-/* 387 */
+/* 388 */
 /***/ function(module, exports) {
 
 	'use strict';
@@ -49850,7 +49912,7 @@
 	module.exports = exports['default'];
 
 /***/ },
-/* 388 */
+/* 389 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {'use strict';
@@ -49860,17 +49922,17 @@
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { 'default': obj }; }
 
-	var _createStore = __webpack_require__(386);
+	var _createStore = __webpack_require__(387);
 
-	var _isPlainObject = __webpack_require__(387);
+	var _isPlainObject = __webpack_require__(388);
 
 	var _isPlainObject2 = _interopRequireDefault(_isPlainObject);
 
-	var _mapValues = __webpack_require__(389);
+	var _mapValues = __webpack_require__(390);
 
 	var _mapValues2 = _interopRequireDefault(_mapValues);
 
-	var _pick = __webpack_require__(390);
+	var _pick = __webpack_require__(391);
 
 	var _pick2 = _interopRequireDefault(_pick);
 
@@ -49987,7 +50049,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 389 */
+/* 390 */
 /***/ function(module, exports) {
 
 	/**
@@ -50012,7 +50074,7 @@
 	module.exports = exports["default"];
 
 /***/ },
-/* 390 */
+/* 391 */
 /***/ function(module, exports) {
 
 	/**
@@ -50039,7 +50101,7 @@
 	module.exports = exports["default"];
 
 /***/ },
-/* 391 */
+/* 392 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -50049,7 +50111,7 @@
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { 'default': obj }; }
 
-	var _mapValues = __webpack_require__(389);
+	var _mapValues = __webpack_require__(390);
 
 	var _mapValues2 = _interopRequireDefault(_mapValues);
 
@@ -50098,7 +50160,7 @@
 	module.exports = exports['default'];
 
 /***/ },
-/* 392 */
+/* 393 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -50111,7 +50173,7 @@
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { 'default': obj }; }
 
-	var _compose = __webpack_require__(393);
+	var _compose = __webpack_require__(394);
 
 	var _compose2 = _interopRequireDefault(_compose);
 
@@ -50164,7 +50226,7 @@
 	module.exports = exports['default'];
 
 /***/ },
-/* 393 */
+/* 394 */
 /***/ function(module, exports) {
 
 	/**
@@ -50194,12 +50256,12 @@
 	module.exports = exports["default"];
 
 /***/ },
-/* 394 */
+/* 395 */
 /***/ function(module, exports, __webpack_require__) {
 
-	var baseGetTag = __webpack_require__(395),
-	    getPrototype = __webpack_require__(401),
-	    isObjectLike = __webpack_require__(403);
+	var baseGetTag = __webpack_require__(396),
+	    getPrototype = __webpack_require__(402),
+	    isObjectLike = __webpack_require__(404);
 
 	/** `Object#toString` result references. */
 	var objectTag = '[object Object]';
@@ -50262,12 +50324,12 @@
 
 
 /***/ },
-/* 395 */
+/* 396 */
 /***/ function(module, exports, __webpack_require__) {
 
-	var Symbol = __webpack_require__(396),
-	    getRawTag = __webpack_require__(399),
-	    objectToString = __webpack_require__(400);
+	var Symbol = __webpack_require__(397),
+	    getRawTag = __webpack_require__(400),
+	    objectToString = __webpack_require__(401);
 
 	/** `Object#toString` result references. */
 	var nullTag = '[object Null]',
@@ -50296,10 +50358,10 @@
 
 
 /***/ },
-/* 396 */
+/* 397 */
 /***/ function(module, exports, __webpack_require__) {
 
-	var root = __webpack_require__(397);
+	var root = __webpack_require__(398);
 
 	/** Built-in value references. */
 	var Symbol = root.Symbol;
@@ -50308,10 +50370,10 @@
 
 
 /***/ },
-/* 397 */
+/* 398 */
 /***/ function(module, exports, __webpack_require__) {
 
-	var freeGlobal = __webpack_require__(398);
+	var freeGlobal = __webpack_require__(399);
 
 	/** Detect free variable `self`. */
 	var freeSelf = typeof self == 'object' && self && self.Object === Object && self;
@@ -50323,7 +50385,7 @@
 
 
 /***/ },
-/* 398 */
+/* 399 */
 /***/ function(module, exports) {
 
 	/* WEBPACK VAR INJECTION */(function(global) {/** Detect free variable `global` from Node.js. */
@@ -50334,10 +50396,10 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, (function() { return this; }())))
 
 /***/ },
-/* 399 */
+/* 400 */
 /***/ function(module, exports, __webpack_require__) {
 
-	var Symbol = __webpack_require__(396);
+	var Symbol = __webpack_require__(397);
 
 	/** Used for built-in method references. */
 	var objectProto = Object.prototype;
@@ -50386,7 +50448,7 @@
 
 
 /***/ },
-/* 400 */
+/* 401 */
 /***/ function(module, exports) {
 
 	/** Used for built-in method references. */
@@ -50414,10 +50476,10 @@
 
 
 /***/ },
-/* 401 */
+/* 402 */
 /***/ function(module, exports, __webpack_require__) {
 
-	var overArg = __webpack_require__(402);
+	var overArg = __webpack_require__(403);
 
 	/** Built-in value references. */
 	var getPrototype = overArg(Object.getPrototypeOf, Object);
@@ -50426,7 +50488,7 @@
 
 
 /***/ },
-/* 402 */
+/* 403 */
 /***/ function(module, exports) {
 
 	/**
@@ -50447,7 +50509,7 @@
 
 
 /***/ },
-/* 403 */
+/* 404 */
 /***/ function(module, exports) {
 
 	/**
@@ -50482,7 +50544,7 @@
 
 
 /***/ },
-/* 404 */
+/* 405 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -50493,20 +50555,20 @@
 
 	var _Tabs2 = _interopRequireDefault(_Tabs);
 
-	var _InfoComponent = __webpack_require__(405);
+	var _InfoComponent = __webpack_require__(406);
 
 	var _InfoComponent2 = _interopRequireDefault(_InfoComponent);
 
-	var _Footer = __webpack_require__(377);
+	var _Footer = __webpack_require__(378);
 
 	var _Footer2 = _interopRequireDefault(_Footer);
 
-	var _Mapstatetoprops = __webpack_require__(376);
+	var _mapstatetoprops = __webpack_require__(377);
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
 	var React = __webpack_require__(5);
-	var connect = __webpack_require__(378).connect;
+	var connect = __webpack_require__(379).connect;
 
 
 	var InfoContainer = React.createClass({
@@ -50537,12 +50599,12 @@
 	    }
 	});
 
-	var Info = connect(_Mapstatetoprops.mapStateToProps)(InfoContainer);
+	var Info = connect(_mapstatetoprops.mapStateToProps)(InfoContainer);
 
 	module.exports = Info;
 
 /***/ },
-/* 405 */
+/* 406 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -50551,19 +50613,19 @@
 
 	var _Actions = __webpack_require__(3);
 
-	var _Validator = __webpack_require__(306);
+	var _Validator = __webpack_require__(307);
 
-	var _EnvVariables = __webpack_require__(308);
+	var _envVariables = __webpack_require__(309);
 
-	var _Utils = __webpack_require__(4);
+	var _utils = __webpack_require__(4);
 
-	var _ValidationErrors = __webpack_require__(307);
+	var _ValidationErrors = __webpack_require__(308);
 
 	function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
 	var React = __webpack_require__(5);
-	var Select = __webpack_require__(142);
-	var DOMPurify = __webpack_require__(309);
+	var Select = __webpack_require__(143);
+	var DOMPurify = __webpack_require__(310);
 
 	var ImageName = React.createClass({
 	    displayName: 'ImageName',
@@ -50585,7 +50647,7 @@
 
 
 	    prepareForSaving: function prepareForSaving(data) {
-	        console.log('prepareForSaving', data);
+	        // console.log('prepareForSaving', data);
 	        data.clinic.paidTill = moment.utc(data.clinic.paidTill, "MM/DD/YYYY").toDate();
 	        data.clinic.imageBase64 = this.state.imageBase64;
 	        return data;
@@ -50617,7 +50679,7 @@
 	                callback((0, _Actions.setOptionsIns)(options));
 	            }.bind(this),
 	            error: function (xhr, status, err) {
-	                (0, _Utils.showMessage)('fail', 'Error', ['Error connecting to the server', 'Please try' + ' again later']);
+	                (0, _utils.showMessage)('fail', 'Error', ['Error connecting to the server', 'Please try' + ' again later']);
 	            }.bind(this)
 	        });
 	    },
@@ -50652,13 +50714,13 @@
 	                callback((0, _Actions.setOptionsRegions)(optionsReg));
 	            }.bind(this),
 	            error: function (xhr, status, err) {
-	                (0, _Utils.showMessage)('fail', 'Error', ['Error connecting to the server', 'Please try' + ' again later']);
+	                (0, _utils.showMessage)('fail', 'Error', ['Error connecting to the server', 'Please try' + ' again later']);
 	            }.bind(this)
 	        });
 	    },
 
 	    getMyInfo: function getMyInfo() {
-	        (0, _Utils.showSpinner)();
+	        (0, _utils.showSpinner)();
 	        $.ajax({
 	            url: "/api/getMyInfo",
 	            dataType: 'json',
@@ -50669,14 +50731,14 @@
 	            type: 'GET',
 	            cache: false,
 	            success: function (data) {
-	                console.log("Got data", data);
-	                (0, _Utils.hideSpinner)();
+	                // console.log("Got data", data);
+	                (0, _utils.hideSpinner)();
 	                this.props.dispatch((0, _Actions.setMyClinicInfo)(data.clinic));
 	                this.props.dispatch((0, _Actions.setMyUserInfo)(data.user));
 	            }.bind(this),
 	            error: function (xhr, status, err) {
-	                (0, _Utils.hideSpinner)();
-	                (0, _Utils.showMessage)('fail', 'Error', ['Error connecting to the server', 'Please try' + ' again later']);
+	                (0, _utils.hideSpinner)();
+	                (0, _utils.showMessage)('fail', 'Error', ['Error connecting to the server', 'Please try' + ' again later']);
 	            }.bind(this)
 	        });
 	    },
@@ -51027,9 +51089,9 @@
 	    },
 
 	    deleteFromArrayById: function deleteFromArrayById(array, id, mode) {
-	        console.log(array, id, mode);
+	        // console.log(array, id, mode);
 	        var fieldName = mode === "specialities" ? "speciality_id" : mode === 'options' ? 'value' : "id";
-	        console.log(fieldName);
+	        // console.log(fieldName);
 	        var i = 0;
 	        while (i < array.length) {
 	            if (array[i][fieldName] == id) {
@@ -51114,7 +51176,7 @@
 	            tempWrongFields[type][fieldName] = wrong;
 	            tempClinicFields[type][fieldName] = value;
 	        }
-	        console.log('setField', tempClinicFields);
+	        // console.log('setField', tempClinicFields);
 	        this.setState({
 	            wrongFields: tempWrongFields, clinic: tempClinicFields
 	        });
@@ -51260,7 +51322,7 @@
 	    getBase64Image: function getBase64Image(imgElem, callback) {
 	        var reader = new FileReader();
 	        reader.addEventListener("load", function () {
-	            console.log('UPLOAAAAD');
+	            // console.log('UPLOAAAAD');
 	            callback(reader.result);
 	        }, false);
 	        reader.readAsDataURL(imgElem);
@@ -51330,14 +51392,14 @@
 	        });
 
 	        if (errors.length > 0) {
-	            (0, _Utils.showMessage)('fail', 'Error', errors);
+	            (0, _utils.showMessage)('fail', 'Error', errors);
 	            this.setState({
 	                saveError: true, justSaved: true, saveMessages: ["Error, please check entered data"]
 	            });
 	            return;
 	        }
 
-	        (0, _Utils.showSpinner)();
+	        (0, _utils.showSpinner)();
 
 	        var tokenValue = $("meta[name='_csrf']").attr("content");
 
@@ -51353,18 +51415,18 @@
 	            data: JSON.stringify(this.prepareForSaving(this.state.clinic)),
 	            cache: false,
 	            success: function (data) {
-	                (0, _Utils.hideSpinner)();
-	                (0, _Utils.showMessage)('success', 'Success', ['Clinic saved successfully']);
+	                (0, _utils.hideSpinner)();
+	                (0, _utils.showMessage)('success', 'Success', ['Clinic saved successfully']);
 	            }.bind(this),
 	            error: function (xhr, status, err) {
-	                console.log("Error", xhr, status, err);
-	                (0, _Utils.hideSpinner)();
+	                // console.log("Error", xhr, status, err);
+	                (0, _utils.hideSpinner)();
 	                switch (err.toString) {
 	                    case 'Forbidden':
-	                        (0, _Utils.showMessage)('fail', 'Error', ['Please login first']);
+	                        (0, _utils.showMessage)('fail', 'Error', ['Please login first']);
 	                        break;
 	                    default:
-	                        (0, _Utils.showMessage)('fail', 'Error', ['Error saving clinic details', 'Please try' + ' again later']);
+	                        (0, _utils.showMessage)('fail', 'Error', ['Error saving clinic details', 'Please try' + ' again later']);
 	                }
 	            }.bind(this)
 	        });
@@ -51470,7 +51532,7 @@
 	                        null,
 	                        'Logotipo'
 	                    ),
-	                    this.state.clinic.clinic.image ? React.createElement('img', { src: _EnvVariables.USER_PIC_PATH + this.state.clinic.clinic.image, id: 'image-block-upload', alt: 'Imagem', width: '70', height: '70' }) : React.createElement(
+	                    this.state.clinic.clinic.image ? React.createElement('img', { src: _envVariables.USER_PIC_PATH + this.state.clinic.clinic.image, id: 'image-block-upload', alt: 'Imagem', width: '70', height: '70' }) : React.createElement(
 	                        'span',
 	                        { className: 'no-image' },
 	                        React.createElement('i', { className: 'fa fa-camera', 'aria-hidden': 'true' })
@@ -51511,7 +51573,7 @@
 	                        onChange: this.updateRegion,
 	                        searchable: true,
 	                        clearable: false,
-	                        placeholder: 'enter region' })
+	                        placeholder: 'Enter region' })
 	                ),
 	                React.createElement(
 	                    'div',
@@ -51526,7 +51588,7 @@
 	                        options: this.state.specialities,
 	                        onChange: this.updateSelectedValues.bind(this, "specialities"),
 	                        searchable: true,
-	                        placeholder: 'enter speciality' }),
+	                        placeholder: 'Enter speciality' }),
 	                    this.renderSelectedOptions("specialities", this.state.clinic.clinic.specialities)
 	                ),
 	                React.createElement(
@@ -51542,7 +51604,7 @@
 	                        options: this.state.insuranceCompanies,
 	                        onChange: this.updateSelectedValues.bind(this, "insuranceCompanies"),
 	                        searchable: true,
-	                        placeholder: 'enter insurance company' }),
+	                        placeholder: 'Enter insurance company' }),
 	                    this.renderSelectedOptions("insuranceCompanies", this.state.clinic.clinic.insuranceCompanies)
 	                ),
 	                React.createElement(
@@ -51698,7 +51760,7 @@
 	module.exports = InfoComponent;
 
 /***/ },
-/* 406 */
+/* 407 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -51709,245 +51771,296 @@
 
 	var _Tabs2 = _interopRequireDefault(_Tabs);
 
-	var _SearchAppointmentsLine = __webpack_require__(407);
+	var _SearchAppointmentsLine = __webpack_require__(408);
 
 	var _SearchAppointmentsLine2 = _interopRequireDefault(_SearchAppointmentsLine);
 
-	var _AddNewAppointment = __webpack_require__(408);
+	var _AddNewAppointment = __webpack_require__(409);
 
 	var _AddNewAppointment2 = _interopRequireDefault(_AddNewAppointment);
 
-	var _AppointmentsList = __webpack_require__(410);
+	var _AppointmentsList = __webpack_require__(411);
 
 	var _AppointmentsList2 = _interopRequireDefault(_AppointmentsList);
 
-	var _PageList = __webpack_require__(312);
+	var _PageList = __webpack_require__(313);
 
 	var _PageList2 = _interopRequireDefault(_PageList);
 
-	var _Footer = __webpack_require__(377);
+	var _Footer = __webpack_require__(378);
 
 	var _Footer2 = _interopRequireDefault(_Footer);
 
-	var _Mapstatetoprops = __webpack_require__(376);
+	var _mapstatetoprops = __webpack_require__(377);
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
 	var React = __webpack_require__(5);
-	var connect = __webpack_require__(378).connect;
+	var connect = __webpack_require__(379).connect;
 
 
 	var AppointmentsContainer = React.createClass({
-	    displayName: 'AppointmentsContainer',
+	  displayName: 'AppointmentsContainer',
 
 
-	    render: function render() {
-	        return React.createElement(
-	            'div',
-	            { className: 'container container--admin' },
-	            React.createElement(_Tabs2.default, _extends({ history: this.context.history }, this.props)),
-	            React.createElement(
-	                'section',
-	                { className: 'main' },
-	                React.createElement(_SearchAppointmentsLine2.default, this.props),
-	                React.createElement(
-	                    'section',
-	                    { className: 'main__content' },
-	                    React.createElement(_AddNewAppointment2.default, this.props),
-	                    React.createElement(_AppointmentsList2.default, this.props),
-	                    React.createElement(_PageList2.default, { maxPage: this.props.appointments.maxPage,
-	                        currentPage: this.props.appointments.currentPage,
-	                        queryParams: this.props.appointments.queryParams,
-	                        pathname: '/clinic_administration/appointments' })
-	                )
-	            ),
-	            React.createElement(_Footer2.default, null)
-	        );
-	    }
+	  render: function render() {
+	    return React.createElement(
+	      'div',
+	      { className: 'container container--admin' },
+	      React.createElement(_Tabs2.default, _extends({ history: this.context.history }, this.props)),
+	      React.createElement(
+	        'section',
+	        { className: 'main' },
+	        React.createElement(
+	          'section',
+	          { className: 'main__header' },
+	          React.createElement('a', { href: '#', className: 'logo' }),
+	          React.createElement(_SearchAppointmentsLine2.default, this.props)
+	        ),
+	        React.createElement(
+	          'section',
+	          { className: 'main__content' },
+	          React.createElement(_AddNewAppointment2.default, this.props),
+	          React.createElement(_AppointmentsList2.default, this.props),
+	          React.createElement(_PageList2.default, { maxPage: this.props.appointments.maxPage,
+	            currentPage: this.props.appointments.currentPage,
+	            queryParams: this.props.appointments.queryParams,
+	            pathname: '/clinic_administration/appointments' })
+	        )
+	      ),
+	      React.createElement(_Footer2.default, null)
+	    );
+	  }
 	});
 
-	var Appointments = connect(_Mapstatetoprops.mapStateToProps)(AppointmentsContainer);
+	var Appointments = connect(_mapstatetoprops.mapStateToProps)(AppointmentsContainer);
 
 	module.exports = Appointments;
 
 /***/ },
-/* 407 */
+/* 408 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
 
 	var _Actions = __webpack_require__(3);
 
-	var _Utils = __webpack_require__(4);
+	var _utils = __webpack_require__(4);
+
+	var _ResetFiltersButton = __webpack_require__(142);
+
+	var _ResetFiltersButton2 = _interopRequireDefault(_ResetFiltersButton);
+
+	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
 	var React = __webpack_require__(5);
-	var Select = __webpack_require__(142);
+	var Select = __webpack_require__(143);
 
 	var moment = __webpack_require__(36);
 	__webpack_require__(111);
-	var Datetime = __webpack_require__(299);
+	var Datetime = __webpack_require__(300);
 
 
-	var HeaderWithSearchAppointmentsLine = React.createClass({
-	    displayName: 'HeaderWithSearchAppointmentsLine',
+	var SearchAppointmentsLine = React.createClass({
+	  displayName: 'SearchAppointmentsLine',
 
 
-	    propTypes: {
-	        label: React.PropTypes.string, searchable: React.PropTypes.bool
-	    },
+	  propTypes: {
+	    label: React.PropTypes.string, searchable: React.PropTypes.bool
+	  },
 
-	    getInitialState: function getInitialState() {
-	        return {
-	            searchable: true, specialityId: this.props.appointmentsFilter.specialityId,
-	            patientFoundName: this.props.appointmentsFilter.patientFoundName,
-	            doctorprofileId: this.props.appointmentsFilter.doctorprofileId,
-	            patientId: this.props.appointmentsFilter.patientId,
-	            phone: this.props.appointmentsFilter.phone,
-	            appointmentState: this.props.appointmentsFilter.appointmentState,
-	            orderBy: this.props.appointmentsFilter.orderBy,
-	            beginning: this.props.appointmentsFilter.beginning,
-	            end: this.props.appointmentsFilter.end,
-	            appointmentStateOptions: [{ value: 'ACTIVE', label: 'active' }, { value: 'deleted', label: 'cancelled' }, { value: 'all', label: 'all' }],
-	            orderOptions: [{ value: 'date', label: 'by date' }, { value: 'doctor', label: 'by doctor' }, { value: 'patient', label: 'by patient' }, { value: 'phone', label: 'by phone' }],
+	  getInitialState: function getInitialState() {
+	    return {
+	      searchable: true, specialityId: this.props.appointmentsFilter.specialityId,
+	      patientFoundName: this.props.appointmentsFilter.patientFoundName,
+	      doctorprofileId: this.props.appointmentsFilter.doctorprofileId,
+	      patientId: this.props.appointmentsFilter.patientId,
+	      phone: this.props.appointmentsFilter.phone,
+	      appointmentState: this.props.appointmentsFilter.appointmentState,
+	      orderBy: this.props.appointmentsFilter.orderBy,
+	      beginning: this.props.appointmentsFilter.beginning,
+	      end: this.props.appointmentsFilter.end,
+	      filterCounter: this.props.appointmentsFilter.filterCounter == undefined ? 0 : this.props.appointmentsFilter.filterCounter,
 
-	            patientFound: '', phoneFound: ''
-	        };
-	    },
+	      appointmentStateOptions: [{ value: 'ACTIVE', label: 'active' }, { value: 'deleted', label: 'cancelled' }, { value: 'all', label: 'all' }],
+	      orderOptions: [{ value: 'date', label: 'by date' }, { value: 'doctor', label: 'by doctor' }, { value: 'patient', label: 'by patient' }, { value: 'phone', label: 'by phone' }],
 
+	      patientFound: undefined, phoneFound: undefined
+	    };
+	  },
 
-	    componentWillUnmount: function componentWillUnmount() {
-	        this.props.dispatch((0, _Actions.setAppointmentsFilter)({
-	            specialityId: this.state.specialityId, doctorprofileId: this.state.doctorprofileId,
-	            patientId: this.state.patientId, phone: this.state.phone,
-	            appointmentState: this.state.appointmentState, orderBy: this.state.orderBy,
-	            beginning: this.state.beginning, end: this.state.end,
-	            patientFound: this.state.patientFound, phoneFound: this.state.phoneFound
-	        }));
-	    },
+	  // componentWillUnmount: function () {
+	  //   this.props.dispatch(setAppointmentsFilter({
+	  //     specialityId: this.state.specialityId, doctorprofileId: this.state.doctorprofileId,
+	  //     patientId: this.state.patientId, phone: this.state.phone,
+	  //     appointmentState: this.state.appointmentState, orderBy: this.state.orderBy,
+	  //     beginning: this.state.beginning, end: this.state.end,
+	  //     patientFound: this.state.patientFound, phoneFound: this.state.phoneFound
+	  //   }));
+	  // },
+	  //
 
-	    componentDidUpdate: function componentDidUpdate(prevProps, prevState) {
-	        if (JSON.stringify(prevState) != JSON.stringify(this.state)) {
-	            var url = (0, _Utils.formUrl)('/api/clinic_administration/appointments', [{
-	                name: 'doctorprofileId', value: this.state.doctorprofileId
-	            }, {
-	                name: 'name', value: this.state.patient
-	            }, {
-	                name: 'specialityId', value: this.state.specialityId
-	            }, {
-	                name: 'phone', value: this.state.phone
-	            }, {
-	                name: 'appointmentState', value: this.state.appointmentState
-	            }, {
-	                name: 'orderBy', value: this.state.orderBy
-	            }, {
-	                name: 'beginning', value: this.state.beginning == undefined ? undefined : this.state.beginning.format("YYYY-MM-DD")
-	            }, {
-	                name: 'end',
-	                value: this.state.end == undefined ? undefined : this.state.end.format("YYYY-MM-DD")
-	            }]);
-	            (0, _Utils.loadDataFromServer)(url, this.props.dispatch, _Actions.setAppointments);
-	        }
-	    },
+	  saveFiltersInState: function saveFiltersInState() {
+	    this.props.dispatch((0, _Actions.setAppointmentsFilter)({
+	      specialityId: this.state.specialityId,
+	      doctorprofileId: this.state.doctorprofileId,
+	      patientId: this.state.patientId,
+	      phone: this.state.phone,
+	      appointmentState: this.state.appointmentState,
+	      orderBy: this.state.orderBy,
+	      beginning: this.state.beginning,
+	      end: this.state.end,
+	      patientFound: this.state.patientFound,
+	      phoneFound: this.state.phoneFound,
+	      filterCounter: this.state.filterCounter
+	    }));
+	  },
 
-	    storeValueAndName: function storeValueAndName(fieldName, value) {
-	        switch (fieldName) {
-	            case 'patientId':
-	                var name = _Utils.findNameById.call(this, 'patientFound', value);
-	                this.setState({ patientId: value, patientFoundName: name });
-	        }
-	    },
-
-	    render: function render() {
-	        console.log('patientFoundName', this.state.patientFoundName);
-	        return React.createElement(
-	            'section',
-	            { className: 'main__header' },
-	            React.createElement('a', { href: '#', className: 'logo' }),
-	            React.createElement(
-	                'div',
-	                { className: 'select__search' },
-	                React.createElement(Select, { ref: 'stateSelect',
-	                    options: this.props.optionsSpec,
-	                    optionRenderer: _Utils.renderOption.bind(this),
-	                    value: this.state.specialityId,
-	                    onChange: _Utils.setValueToState.bind(this, 'specialityId'),
-	                    valueRenderer: _Utils.renderValue.bind(this),
-	                    searchable: this.state.searchable,
-	                    placeholder: 'especialidad' }),
-	                React.createElement(Select, { ref: 'stateSelect',
-	                    options: this.props.optionsDoctors,
-	                    optionRenderer: _Utils.renderOption.bind(this),
-	                    value: this.state.doctorprofileId,
-	                    onChange: _Utils.setValueToState.bind(this, 'doctorprofileId'),
-	                    valueRenderer: _Utils.renderValue.bind(this),
-	                    searchable: this.state.searchable,
-	                    placeholder: 'medico' }),
-	                React.createElement(Select, { ref: 'stateSelect',
-	                    asyncOptions: _Utils.getAsyncSearchResults.bind(this, '/api/findPatientByName?input=', 'patientFound'),
-	                    value: this.state.patient,
-	                    onChange: _Utils.setValueToState.bind(this, 'patient'),
-	                    noResultsText: 'No result found',
-	                    clearAllText: 'Clear value',
-	                    searchingText: 'searching text',
-	                    searchPromptText: 'start typing to search',
-	                    placeholder: 'patient name',
-	                    cacheAsyncResults: true }),
-	                React.createElement(Select, { ref: 'stateSelect',
-	                    asyncOptions: _Utils.getAsyncSearchResults.bind(this, '/api/findPatientPhone?input=', 'phoneFound'),
-	                    value: this.state.phone,
-	                    onChange: _Utils.setValueToState.bind(this, 'phone'),
-	                    noResultsText: 'No result found',
-	                    clearAllText: 'Clear value',
-	                    searchingText: 'searching text',
-	                    searchPromptText: 'start typing to search',
-	                    placeholder: 'patient phone',
-	                    cacheAsyncResults: true }),
-	                React.createElement(Select, { ref: 'stateSelect',
-	                    options: this.state.appointmentStateOptions,
-	                    optionRenderer: _Utils.renderOption.bind(this),
-	                    value: this.state.appointmentState,
-	                    onChange: _Utils.setValueToState.bind(this, 'appointmentState'),
-	                    valueRenderer: _Utils.renderValue.bind(this),
-	                    searchable: this.state.searchable,
-	                    placeholder: 'state' }),
-	                React.createElement(Select, { ref: 'stateSelect',
-	                    options: this.state.orderOptions,
-	                    optionRenderer: _Utils.renderOption.bind(this),
-	                    value: this.state.orderBy,
-	                    onChange: _Utils.setValueToState.bind(this, 'orderBy'),
-	                    valueRenderer: _Utils.renderValue.bind(this),
-	                    searchable: this.state.searchable,
-	                    placeholder: 'ordenar por' })
-	            ),
-	            React.createElement(
-	                'div',
-	                { className: 'select__period' },
-	                React.createElement(
-	                    'span',
-	                    { className: 'select__period-label' },
-	                    'Choose period'
-	                ),
-	                React.createElement(Datetime, { onChange: _Utils.setValueToState.bind(this, 'beginning'),
-	                    isValidDate: this.isVacationDateValid,
-	                    timeFormat: false, value: this.state.beginning,
-	                    locale: 'pt-pt',
-	                    input: true,
-	                    closeOnSelect: true }),
-	                React.createElement(Datetime, { onChange: _Utils.setValueToState.bind(this, 'end'),
-	                    isValidDate: this.isVacationDateValid,
-	                    timeFormat: false, value: this.state.end,
-	                    locale: 'pt-pt',
-	                    input: true,
-	                    closeOnSelect: true })
-	            )
-	        );
+	  componentDidUpdate: function componentDidUpdate(prevProps, prevState) {
+	    if (JSON.stringify(prevState) != JSON.stringify(this.state)) {
+	      var url = (0, _utils.formUrl)('/api/clinic_administration/appointments', [{
+	        name: 'doctorprofileId', value: this.state.doctorprofileId
+	      }, {
+	        name: 'name', value: this.state.patient
+	      }, {
+	        name: 'specialityId', value: this.state.specialityId
+	      }, {
+	        name: 'phone', value: this.state.phone
+	      }, {
+	        name: 'appointmentState', value: this.state.appointmentState
+	      }, {
+	        name: 'orderBy', value: this.state.orderBy
+	      }, {
+	        name: 'beginning', value: this.state.beginning == undefined ? undefined : this.state.beginning.format("YYYY-MM-DD")
+	      }, {
+	        name: 'end',
+	        value: this.state.end == undefined ? undefined : this.state.end.format("YYYY-MM-DD")
+	      }]);
+	      (0, _utils.loadDataFromServer)(url, this.props.dispatch, _Actions.setAppointments);
+	      this.saveFiltersInState();
 	    }
+	  },
+
+	  storeValueAndName: function storeValueAndName(fieldName, value) {
+	    switch (fieldName) {
+	      case 'patientId':
+	        var name = _utils.findNameById.call(this, 'patientFound', value);
+	        this.setState({ patientId: value, patientFoundName: name });
+	    }
+	  },
+
+	  validDatesFrom: function validDatesFrom(current) {
+	    var validTo = moment.utc(this.state.end, 'YYYY-MM-DD', true);
+	    if (this.state.end === undefined) {
+	      return current;
+	    }
+	    return current.isBefore(validTo);
+	  },
+
+	  validDatesTo: function validDatesTo(current) {
+	    var validFrom = moment.utc(this.state.beginning, 'YYYY-MM-DD', true);
+	    if (this.state.beginning === undefined) {
+	      return current;
+	    }
+	    return current.isAfter(validFrom);
+	  },
+
+	  handleResetFilters: function handleResetFilters(event) {
+	    event.preventDefault();
+	    this.setState((0, _utils.cleanedFiltersObject)(this.props.appointmentsFilter));
+	  },
+
+	  render: function render() {
+	    console.log("Specialities options in search Appointments: ", this.props.specialitiesOptions);
+	    return React.createElement(
+	      'div',
+	      { className: 'select' },
+	      React.createElement(
+	        'div',
+	        { className: 'select__search' },
+	        React.createElement(Select, { ref: 'stateSelect',
+	          options: this.props.specialitiesOptions,
+	          optionRenderer: _utils.renderOption.bind(this),
+	          value: this.state.specialityId,
+	          onChange: _utils.setSelectValueToState.bind(this, 'specialityId'),
+	          valueRenderer: _utils.renderValue.bind(this),
+	          searchable: this.state.searchable,
+	          placeholder: 'Especialidad' }),
+	        React.createElement(Select, { ref: 'stateSelect',
+	          options: this.props.optionsDoctors,
+	          optionRenderer: _utils.renderOption.bind(this),
+	          value: this.state.doctorprofileId,
+	          onChange: _utils.setSelectValueToState.bind(this, 'doctorprofileId'),
+	          valueRenderer: _utils.renderValue.bind(this),
+	          searchable: this.state.searchable,
+	          placeholder: 'Medico' }),
+	        React.createElement(Select, { ref: 'stateSelect',
+	          asyncOptions: _utils.getAsyncSearchResults.bind(this, '/api/findPatientByName?input=', 'patientFound'),
+	          value: this.state.patient,
+	          onChange: _utils.setSelectValueToState.bind(this, 'patient'),
+	          noResultsText: 'No result found',
+	          clearAllText: 'Clear value',
+	          searchingText: 'searching text',
+	          searchPromptText: 'start typing to search',
+	          placeholder: 'Patient name',
+	          cacheAsyncResults: true }),
+	        React.createElement(Select, { ref: 'stateSelect',
+	          asyncOptions: _utils.getAsyncSearchResults.bind(this, '/api/findPatientPhone?input=', 'phoneFound'),
+	          value: this.state.phone,
+	          onChange: _utils.setSelectValueToState.bind(this, 'phone'),
+	          noResultsText: 'No result found',
+	          clearAllText: 'Clear value',
+	          searchingText: 'searching text',
+	          searchPromptText: 'start typing to search',
+	          placeholder: 'Patient phone',
+	          cacheAsyncResults: true }),
+	        React.createElement(Select, { ref: 'stateSelect',
+	          options: this.state.appointmentStateOptions,
+	          optionRenderer: _utils.renderOption.bind(this),
+	          value: this.state.appointmentState,
+	          onChange: _utils.setSelectValueToState.bind(this, 'appointmentState'),
+	          valueRenderer: _utils.renderValue.bind(this),
+	          searchable: this.state.searchable,
+	          placeholder: 'State' }),
+	        React.createElement(Select, { ref: 'stateSelect',
+	          options: this.state.orderOptions,
+	          optionRenderer: _utils.renderOption.bind(this),
+	          value: this.state.orderBy,
+	          onChange: _utils.setSelectValueToState.bind(this, 'orderBy'),
+	          valueRenderer: _utils.renderValue.bind(this),
+	          searchable: this.state.searchable,
+	          placeholder: 'Ordenar por' })
+	      ),
+	      React.createElement(
+	        'div',
+	        { className: 'select__period' },
+	        React.createElement(
+	          'span',
+	          { className: 'select__period-label' },
+	          'Choose period'
+	        ),
+	        React.createElement(Datetime, { onChange: _utils.setSelectValueToState.bind(this, 'beginning'),
+	          isValidDate: this.validDatesFrom,
+	          timeFormat: false, value: this.state.beginning,
+	          locale: 'pt-pt',
+	          input: true,
+	          closeOnSelect: true }),
+	        React.createElement(Datetime, { onChange: _utils.setSelectValueToState.bind(this, 'end'),
+	          isValidDate: this.validDatesTo,
+	          timeFormat: false, value: this.state.end,
+	          locale: 'pt-pt',
+	          input: true,
+	          closeOnSelect: true })
+	      ),
+	      this.state.filterCounter == 0 ? '' : React.createElement(_ResetFiltersButton2.default, { handleResetFilters: this.handleResetFilters })
+	    );
+	  }
 	});
 
-	module.exports = HeaderWithSearchAppointmentsLine;
+	module.exports = SearchAppointmentsLine;
 
 /***/ },
-/* 408 */
+/* 409 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -51956,11 +52069,11 @@
 
 	var _Actions = __webpack_require__(3);
 
-	var _AppointmentAddAndEditShared = __webpack_require__(409);
+	var _AppointmentAddAndEditShared = __webpack_require__(410);
 
 	var _AppointmentAddAndEditShared2 = _interopRequireDefault(_AppointmentAddAndEditShared);
 
-	var _Mapstatetoprops = __webpack_require__(376);
+	var _mapstatetoprops = __webpack_require__(377);
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
@@ -52010,31 +52123,31 @@
 	module.exports = AddNewAppointment;
 
 /***/ },
-/* 409 */
+/* 410 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
 
-	var _Calendar = __webpack_require__(297);
+	var _Calendar = __webpack_require__(298);
 
 	var _Calendar2 = _interopRequireDefault(_Calendar);
 
-	var _Utils = __webpack_require__(4);
+	var _utils = __webpack_require__(4);
 
 	var _Constants = __webpack_require__(140);
 
 	var _Actions = __webpack_require__(3);
 
-	var _Validator = __webpack_require__(306);
+	var _Validator = __webpack_require__(307);
 
-	var _ValidationErrors = __webpack_require__(307);
+	var _ValidationErrors = __webpack_require__(308);
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
 	var React = __webpack_require__(5);
-	var Select = __webpack_require__(142);
+	var Select = __webpack_require__(143);
 	var moment = __webpack_require__(36);
-	var DOMPurify = __webpack_require__(309);
+	var DOMPurify = __webpack_require__(310);
 	__webpack_require__(111);
 
 
@@ -52043,7 +52156,6 @@
 
 
 	    componentDidMount: function componentDidMount() {
-	        console.log('componentDidMount');
 	        // If passed data is existing appointment, get its full details.
 	        if (this.props.currentAppointmentId === this.props.editAppointmentFlag) {
 	            this.getAppointmentDetails(this.getCalendarData);
@@ -52052,19 +52164,19 @@
 	    },
 
 	    handleDelete: function handleDelete(id) {
-	        (0, _Utils.showSpinner)();
+	        (0, _utils.showSpinner)();
 	        var tokenValue = $("meta[name='_csrf']").attr("content");
 	        $.ajax({
 	            url: "/api/cancelAppointment?id=" + id, dataType: 'json', headers: {
 	                'Accept': 'application/json', 'X-CSRF-TOKEN': tokenValue
 	            }, type: 'DELETE', cache: false, success: function (data) {
-	                (0, _Utils.hideSpinner)();
-	                (0, _Utils.hideMessage)('confirm');
+	                (0, _utils.hideSpinner)();
+	                (0, _utils.hideMessage)('confirm');
 	                this.markCancelled(id);
 	            }.bind(this), error: function (xhr, status, err) {
-	                (0, _Utils.hideSpinner)();
-	                (0, _Utils.hideMessage)('confirm');
-	                (0, _Utils.showMessage)('fail', 'Failed to cancel the appointment', ['Try again later']);
+	                (0, _utils.hideSpinner)();
+	                (0, _utils.hideMessage)('confirm');
+	                (0, _utils.showMessage)('fail', 'Failed to cancel the appointment', ['Try again later']);
 	                console.error(this.props.url, status, err.toString());
 	            }.bind(this)
 	        });
@@ -52082,8 +52194,7 @@
 
 	    // Get appointment details by appointment id, get computed schedule for calendar rendering.
 	    getAppointmentDetails: function getAppointmentDetails(callback) {
-	        console.log('getAppointmentDetails');
-	        (0, _Utils.showSpinner)();
+	        (0, _utils.showSpinner)();
 	        $.ajax({
 	            url: "/api/getAppointmentDetails?id=" + this.props.currentAppointmentId,
 	            dataType: 'json', cache: false, success: function (data) {
@@ -52096,16 +52207,16 @@
 	                });
 	                this.forceUpdate();
 	                callback(data.doctorProfileId, moment.utc(data.startTime).month(), moment.utc(data.startTime).year(), true);
-	                (0, _Utils.hideSpinner)();
+	                (0, _utils.hideSpinner)();
 	            }.bind(this), error: function (xhr, status, err) {
-	                (0, _Utils.hideSpinner)();
+	                (0, _utils.hideSpinner)();
 	                console.error(this.props.url, status, err.toString());
 	                switch (err.toString) {
 	                    case 'Forbidden':
-	                        (0, _Utils.showMessage)('fail', "Please login first", []);
+	                        (0, _utils.showMessage)('fail', "Please login first", []);
 	                        break;
 	                    default:
-	                        (0, _Utils.showMessage)('fail', "Error getting appointment details", []);
+	                        (0, _utils.showMessage)('fail', "Error getting appointment details", []);
 	                }
 	            }.bind(this)
 	        });
@@ -52196,7 +52307,7 @@
 	                schedule: _Constants.EMPTY_SCHEDULE, hours: [], selectedTime: undefined,
 	                selectedDate: undefined
 	            });
-	            (0, _Utils.showMessage)('fail', 'Please choose a doctor first', []);
+	            (0, _utils.showMessage)('fail', 'Please choose a doctor first', []);
 	        } else {
 
 	            $.ajax({
@@ -52228,10 +52339,10 @@
 	                    console.error(this.url, status, err.toString());
 	                    switch (err.toString) {
 	                        case 'Forbidden':
-	                            (0, _Utils.showMessage)('fail', "Please login first", []);
+	                            (0, _utils.showMessage)('fail', "Please login first", []);
 	                            break;
 	                        default:
-	                            (0, _Utils.showMessage)('fail', "Error getting schedule", []);
+	                            (0, _utils.showMessage)('fail', "Error getting schedule", []);
 	                    }
 	                    this.setState({
 	                        schedule: _Constants.EMPTY_SCHEDULE, hours: [], selectedTime: undefined,
@@ -52289,7 +52400,7 @@
 	    },
 
 	    prepareForSaving: function prepareForSaving(data) {
-	        console.log('prepareForSaving', data);
+	        // console.log('prepareForSaving', data);
 	        data.patient.birthDate = this.addBirthDateOnSave(data.patient.birthDate);
 	        if (this.props.currentAppointmentId === this.props.editAppointmentFlag) {
 	            data.created = undefined;
@@ -52301,7 +52412,7 @@
 	                data.endTime = moment.utc(data.endTime, "YYYY-MM-DD-HH:mm Z").toDate();
 	            }
 	        }
-	        console.log('dates: ', data.patient.birthDate, data.startTime, data.endTime);
+	        // console.log('dates: ', data.patient.birthDate, data.startTime, data.endTime);
 	        return data;
 	    },
 
@@ -52316,11 +52427,11 @@
 	            tempFields[fieldName] = value;
 	        }
 	        if (!this.props.isEditModule) {
-	            console.log('Dispatching fields for new appointment,', tempFields, tempWrongFields);
+	            // console.log('Dispatching fields for new appointment,', tempFields, tempWrongFields);
 	            this.props.dispatch((0, _Actions.setWrongFieldsInNewAppointment)(tempWrongFields));
 	            this.props.dispatch((0, _Actions.setNewAppointment)(tempFields));
 	        } else {
-	            console.log('Dispatching fields for edit appointment,', tempFields, tempWrongFields);
+	            // console.log('Dispatching fields for edit appointment,', tempFields, tempWrongFields);
 	            this.props.dispatch((0, _Actions.setWrongFieldsInEditAppointment)(tempWrongFields));
 	            this.props.dispatch((0, _Actions.setEditAppointment)(tempFields));
 	        }
@@ -52460,14 +52571,14 @@
 	        }
 
 	        if (errors.length > 0) {
-	            (0, _Utils.showMessage)('fail', 'Error', errors);
+	            (0, _utils.showMessage)('fail', 'Error', errors);
 	            this.setState({
 	                saveError: true, justSaved: true, saveMessages: ["Error, please check entered data"]
 	            });
 	            return;
 	        }
 
-	        (0, _Utils.showSpinner)();
+	        (0, _utils.showSpinner)();
 	        var tokenValue = $("meta[name='_csrf']").attr("content");
 
 	        $.ajax({
@@ -52477,17 +52588,17 @@
 	            }, type: 'POST',
 	            data: JSON.stringify(this.prepareForSaving(JSON.parse(JSON.stringify(this.props.data)))),
 	            cache: false, success: function (data) {
-	                (0, _Utils.hideSpinner)();
-	                (0, _Utils.showMessage)('success', 'Appointment saved successfully', ['You are going to receive tons' + ' of messages from us. Don\'t relax.']);
+	                (0, _utils.hideSpinner)();
+	                (0, _utils.showMessage)('success', 'Appointment saved successfully', ['You are going to receive tons' + ' of messages from us. Don\'t relax.']);
 	                this.props.data.id == this.props.editAppointmentFlag ? this.updateExistingAppointmentAfterSaving(data) : this.addNewToListAfterSaving(data);
 	            }.bind(this), error: function (xhr, status, err) {
-	                (0, _Utils.hideSpinner)();
+	                (0, _utils.hideSpinner)();
 	                switch (err.toString) {
 	                    case 'Forbidden':
-	                        (0, _Utils.showMessage)('fail', 'Not logged in', ['Please log in first you idiot.']);
+	                        (0, _utils.showMessage)('fail', 'Not logged in', ['Please log in first you idiot.']);
 	                        break;
 	                    default:
-	                        (0, _Utils.showMessage)('fail', 'Failed saving appointment', ['Please try in a year, we' + ' have no' + ' idea what is going on']);
+	                        (0, _utils.showMessage)('fail', 'Failed saving appointment', ['Please try in a year, we' + ' have no' + ' idea what is going on']);
 	                }
 	            }.bind(this)
 	        });
@@ -52498,11 +52609,11 @@
 	        event.preventDefault();
 
 	        if (this.props.data.id == undefined) {
-	            (0, _Utils.showMessage)('fail', 'Please save the appointment before', []);
+	            (0, _utils.showMessage)('fail', 'Please save the appointment before', []);
 	            return;
 	        }
 
-	        (0, _Utils.showSpinner)();
+	        (0, _utils.showSpinner)();
 	        var tokenValue = $("meta[name='_csrf']").attr("content");
 
 	        $.ajax({
@@ -52512,16 +52623,16 @@
 	            }, type: 'POST',
 	            data: JSON.stringify(this.prepareForSaving(JSON.parse(JSON.stringify(this.props.data)))),
 	            cache: false, success: function (data) {
-	                (0, _Utils.hideSpinner)();
-	                (0, _Utils.showMessage)('success', 'Appointment altered successfully', ['Message to the patient inviting to leave a review sent. It will be' + ' both populated in your dashboard and available online to your potential' + ' clients immediately after the patient completes it.']);
+	                (0, _utils.hideSpinner)();
+	                (0, _utils.showMessage)('success', 'Appointment altered successfully', ['Message to the patient inviting to leave a review sent. It will be' + ' both populated in your dashboard and available online to your potential' + ' clients immediately after the patient completes it.']);
 	            }.bind(this), error: function (xhr, status, err) {
-	                (0, _Utils.hideSpinner)();
+	                (0, _utils.hideSpinner)();
 	                switch (err.toString) {
 	                    case 'Forbidden':
-	                        (0, _Utils.showMessage)('fail', 'Not logged in', ['Please log in first you idiot.']);
+	                        (0, _utils.showMessage)('fail', 'Not logged in', ['Please log in first you idiot.']);
 	                        break;
 	                    default:
-	                        (0, _Utils.showMessage)('fail', 'Failed altering appointment', ['Please try in a year, we' + ' have no' + ' idea what is going on']);
+	                        (0, _utils.showMessage)('fail', 'Failed altering appointment', ['Please try in a year, we' + ' have no' + ' idea what is going on']);
 	                }
 	            }.bind(this)
 	        });
@@ -52539,7 +52650,6 @@
 	    },
 
 	    markCancelled: function markCancelled(id) {
-
 	        var tempAppointments = JSON.parse(JSON.stringify(this.props.appointments));
 	        for (var i = 0; i < tempAppointments.resultSet.length; i++) {
 	            if (tempAppointments.resultSet[i].id == id) {
@@ -52577,8 +52687,8 @@
 	    },
 
 	    render: function render() {
-	        console.log("This wrong fields: ", this.props.wrongFields);
-	        console.log("This props fields: ", this.props);
+	        // console.log("This wrong fields: ", this.props.wrongFields);
+	        // console.log("This props fields: ", this.props);
 	        //console.log('current state', this.state);
 	        return React.createElement(
 	            'form',
@@ -52612,7 +52722,7 @@
 	                    this.props.isEditModule ? React.createElement(
 	                        'button',
 	                        { type: 'button', className: 'edit edit--cancel',
-	                            onClick: _Utils.showMessage.bind(null, 'confirm', 'Cancelar marcacao?', 'Are you sure?') },
+	                            onClick: _utils.showMessage.bind(null, 'confirm', 'Cancelar marcacao?', 'Are you sure?') },
 	                        React.createElement('i', {
 	                            className: 'fa fa-trash',
 	                            'aria-hidden': 'true' }),
@@ -52689,10 +52799,10 @@
 	                    ),
 	                    React.createElement(Select, { ref: 'stateSelect',
 	                        options: this.props.optionsIns,
-	                        optionRenderer: _Utils.renderOption.bind(this),
+	                        optionRenderer: _utils.renderOption.bind(this),
 	                        value: this.props.data.insuranceCompanyId,
 	                        onChange: this.onChangeSelect.bind(this, 'insuranceCompanyId'),
-	                        valueRenderer: _Utils.renderValue.bind(this),
+	                        valueRenderer: _utils.renderValue.bind(this),
 	                        searchable: this.state.searchable,
 	                        placeholder: 'Seguro subsistema' })
 	                ),
@@ -52858,10 +52968,10 @@
 	                    ),
 	                    React.createElement(Select, { ref: 'stateSelect',
 	                        options: this.props.optionsDoctors,
-	                        optionRenderer: _Utils.renderOption.bind(this),
+	                        optionRenderer: _utils.renderOption.bind(this),
 	                        value: this.props.data.doctorProfileId + '',
 	                        onChange: this.onChangeSelect.bind(this, "doctorProfileId"),
-	                        valueRenderer: _Utils.renderValue.bind(this),
+	                        valueRenderer: _utils.renderValue.bind(this),
 	                        searchable: this.state.searchable,
 	                        placeholder: 'Nome do m\xE9dico' })
 	                ),
@@ -52968,18 +53078,18 @@
 	module.exports = AppointmentAddAndEditShared;
 
 /***/ },
-/* 410 */
+/* 411 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
 
 	var _Actions = __webpack_require__(3);
 
-	var _AppointmentExisting = __webpack_require__(411);
+	var _AppointmentExisting = __webpack_require__(412);
 
 	var _AppointmentExisting2 = _interopRequireDefault(_AppointmentExisting);
 
-	var _Mapstatetoprops = __webpack_require__(376);
+	var _mapstatetoprops = __webpack_require__(377);
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
@@ -53052,7 +53162,7 @@
 	module.exports = AppointmentsList;
 
 /***/ },
-/* 411 */
+/* 412 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -53061,15 +53171,15 @@
 
 	var _Actions = __webpack_require__(3);
 
-	var _AppointmentAddAndEditShared = __webpack_require__(409);
+	var _AppointmentAddAndEditShared = __webpack_require__(410);
 
 	var _AppointmentAddAndEditShared2 = _interopRequireDefault(_AppointmentAddAndEditShared);
 
 	var _Constants = __webpack_require__(140);
 
-	var _Mapstatetoprops = __webpack_require__(376);
+	var _mapstatetoprops = __webpack_require__(377);
 
-	var _Utils = __webpack_require__(4);
+	var _utils = __webpack_require__(4);
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
@@ -53093,7 +53203,7 @@
 	    render: function render() {
 	        return React.createElement(
 	            'li',
-	            { className: this.props.data.state !== 'deleted' ? "admin-list__line" : "admin-list__line" + " disabled" },
+	            { className: this.props.data.state !== 'deleted' ? "admin-list__line" : "admin-list__line" + " disabled disabled--cancelled" },
 	            React.createElement(
 	                'div',
 	                { className: 'admin-list__block' },
@@ -53165,7 +53275,7 @@
 	    },
 
 	    handleEditClick: function handleEditClick() {
-	        console.log('handleEditClick, this.props.data.id ', this.props.data.id);
+	        // console.log('handleEditClick, this.props.data.id ', this.props.data.id);
 	        if (this.props.editAppointmentFlag === this.props.data.id) {
 	            this.props.dispatch((0, _Actions.setEditAppointmentFlag)(-1));
 	            this.props.dispatch((0, _Actions.setEditAppointment)(_Constants.EMPTY_EDIT_APPOINTMENT));
@@ -53193,7 +53303,7 @@
 	module.exports = ExistingAppointmentContainer;
 
 /***/ },
-/* 412 */
+/* 413 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -53204,32 +53314,32 @@
 
 	var _Tabs2 = _interopRequireDefault(_Tabs);
 
-	var _SearchReviewsLine = __webpack_require__(413);
+	var _SearchReviewsLine = __webpack_require__(414);
 
 	var _SearchReviewsLine2 = _interopRequireDefault(_SearchReviewsLine);
 
-	var _ReviewsList = __webpack_require__(414);
+	var _ReviewsList = __webpack_require__(415);
 
 	var _ReviewsList2 = _interopRequireDefault(_ReviewsList);
 
-	var _PageList = __webpack_require__(312);
+	var _PageList = __webpack_require__(313);
 
 	var _PageList2 = _interopRequireDefault(_PageList);
 
-	var _Footer = __webpack_require__(377);
+	var _Footer = __webpack_require__(378);
 
 	var _Footer2 = _interopRequireDefault(_Footer);
 
-	var _Mapstatetoprops = __webpack_require__(376);
+	var _mapstatetoprops = __webpack_require__(377);
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
 	var React = __webpack_require__(5);
 
-	var Router = __webpack_require__(313).Router;
-	var Route = __webpack_require__(313).Route;
-	var Link = __webpack_require__(313).Link;
-	var connect = __webpack_require__(378).connect;
+	var Router = __webpack_require__(314).Router;
+	var Route = __webpack_require__(314).Route;
+	var Link = __webpack_require__(314).Link;
+	var connect = __webpack_require__(379).connect;
 
 	var ReviewsPageContainer = React.createClass({
 	  displayName: 'ReviewsPageContainer',
@@ -53252,7 +53362,8 @@
 	        React.createElement(
 	          'section',
 	          { className: 'main__content' },
-	          React.createElement(_ReviewsList2.default, { reviews: this.props.reviews }),
+	          React.createElement(_ReviewsList2.default, { reviews: this.props.reviews,
+	            dispatch: this.props.dispatch }),
 	          React.createElement(_PageList2.default, { maxPage: this.props.reviews.maxPage,
 	            currentPage: this.props.reviews.currentPage,
 	            queryParams: this.props.reviews.queryParams,
@@ -53264,116 +53375,9 @@
 	  }
 	});
 
-	var ReviewsPage = connect(_Mapstatetoprops.mapStateToProps)(ReviewsPageContainer);
+	var ReviewsPage = connect(_mapstatetoprops.mapStateToProps)(ReviewsPageContainer);
 
 	module.exports = ReviewsPage;
-
-/***/ },
-/* 413 */
-/***/ function(module, exports, __webpack_require__) {
-
-	'use strict';
-
-	var _Utils = __webpack_require__(4);
-
-	var _Actions = __webpack_require__(3);
-
-	var React = __webpack_require__(5);
-	var Select = __webpack_require__(142);
-	var Datetime = __webpack_require__(299);
-
-
-	var SearchReviewsLine = React.createClass({
-	    displayName: 'SearchReviewsLine',
-
-
-	    getInitialState: function getInitialState() {
-	        return {
-	            searchable: true,
-	            doctorprofileId: this.props.reviewsFilter.doctorprofileId,
-	            orderBy: this.props.reviewsFilter.orderBy,
-	            beginning: this.props.reviewsFilter.beginning,
-	            end: this.props.reviewsFilter.end,
-
-	            orderOptions: [{ value: 'date', label: 'by date' }, { value: 'doctor', label: 'by doctor' }]
-	        };
-	    },
-
-	    componentWillUnmount: function componentWillUnmount() {
-	        this.props.dispatch((0, _Actions.setReviewsFilter)({
-	            doctorprofileId: this.state.doctorprofileId,
-	            orderBy: this.state.orderBy,
-	            beginning: this.state.beginning,
-	            end: this.state.end
-	        }));
-	    },
-
-	    componentDidUpdate: function componentDidUpdate(prevProps, prevState) {
-	        if (JSON.stringify(prevState) != JSON.stringify(this.state)) {
-	            var url = (0, _Utils.formUrl)('/api/clinic_administration/reviews', [{
-	                name: 'doctorprofileId',
-	                value: this.state.doctorprofileId
-	            }, {
-	                name: 'orderBy',
-	                value: this.state.orderBy
-	            }, {
-	                name: 'beginning', value: this.state.beginning == undefined ? undefined : this.state.beginning.format("YYYY-MM-DD")
-	            }, {
-	                name: 'end',
-	                value: this.state.end == undefined ? undefined : this.state.end.format("YYYY-MM-DD")
-	            }]);
-	            (0, _Utils.loadDataFromServer)(url, this.props.dispatch, _Actions.setReviews);
-	        }
-	    },
-
-	    render: function render() {
-	        return React.createElement(
-	            'div',
-	            null,
-	            React.createElement(
-	                'div',
-	                { className: 'select__search' },
-	                React.createElement(Select, { ref: 'stateSelect',
-	                    options: this.props.optionsDoctors,
-	                    onChange: _Utils.setValueToState.bind(this, 'doctorprofileId'),
-	                    value: this.state.doctorprofileId,
-	                    valueRenderer: _Utils.renderValue.bind(this),
-	                    searchable: this.state.searchable,
-	                    placeholder: 'Enter doctor name' }),
-	                React.createElement(Select, { ref: 'stateSelect',
-	                    options: this.state.orderOptions,
-	                    onChange: _Utils.setValueToState.bind(this, 'orderBy'),
-	                    value: this.state.orderBy,
-	                    valueRenderer: _Utils.renderValue.bind(this),
-	                    searchable: this.state.searchable,
-	                    placeholder: 'Order by' })
-	            ),
-	            React.createElement(
-	                'div',
-	                { className: 'select__period' },
-	                React.createElement(
-	                    'span',
-	                    { className: 'select__period-label' },
-	                    'Choose period'
-	                ),
-	                React.createElement(Datetime, { onChange: _Utils.setValueToState.bind(this, 'beginning'),
-	                    timeFormat: false,
-	                    value: this.state.beginning,
-	                    input: true,
-	                    closeOnSelect: true,
-	                    locale: 'pt-pt' }),
-	                React.createElement(Datetime, { onChange: _Utils.setValueToState.bind(this, 'end'),
-	                    timeFormat: false,
-	                    value: this.state.end,
-	                    input: true,
-	                    closeOnSelect: true,
-	                    locale: 'pt-pt' })
-	            )
-	        );
-	    }
-	});
-
-	module.exports = SearchReviewsLine;
 
 /***/ },
 /* 414 */
@@ -53381,7 +53385,159 @@
 
 	'use strict';
 
-	var _ReviewsItem = __webpack_require__(415);
+	var _utils = __webpack_require__(4);
+
+	var _Actions = __webpack_require__(3);
+
+	var _ResetFiltersButton = __webpack_require__(142);
+
+	var _ResetFiltersButton2 = _interopRequireDefault(_ResetFiltersButton);
+
+	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
+
+	var React = __webpack_require__(5);
+	var Select = __webpack_require__(143);
+	var Datetime = __webpack_require__(300);
+	var moment = __webpack_require__(36);
+
+
+	var SearchReviewsLine = React.createClass({
+	  displayName: 'SearchReviewsLine',
+
+
+	  getInitialState: function getInitialState() {
+	    return {
+	      searchable: true,
+	      doctorprofileId: this.props.reviewsFilter.doctorprofileId,
+	      orderBy: this.props.reviewsFilter.orderBy,
+	      beginning: this.props.reviewsFilter.beginning,
+	      end: this.props.reviewsFilter.end,
+	      filterCounter: this.props.reviewsFilter.filterCounter == undefined ? 0 : this.props.reviewsFilter.filterCounter,
+
+	      orderOptions: [{ value: 'date', label: 'by date' }, { value: 'doctor', label: 'by doctor' }]
+	    };
+	  },
+
+	  // componentWillUnmount: function () {
+	  //   this.props.dispatch(setReviewsFilter({
+	  //       doctorprofileId: this.state.doctorprofileId,
+	  //       orderBy: this.state.orderBy,
+	  //       beginning: this.state.beginning,
+	  //       end: this.state.end
+	  //   }));
+	  // },
+
+	  saveFiltersInState: function saveFiltersInState() {
+	    this.props.dispatch((0, _Actions.setReviewsFilter)({
+	      doctorprofileId: this.state.doctorprofileId,
+	      orderBy: this.state.orderBy,
+	      beginning: this.state.beginning,
+	      end: this.state.end,
+	      filterCounter: this.state.filterCounter
+	    }));
+	  },
+
+	  componentDidUpdate: function componentDidUpdate(prevProps, prevState) {
+	    if (JSON.stringify(prevState) != JSON.stringify(this.state)) {
+	      var url = (0, _utils.formUrl)('/api/clinic_administration/reviews', [{
+	        name: 'doctorprofileId',
+	        value: this.state.doctorprofileId
+	      }, {
+	        name: 'orderBy',
+	        value: this.state.orderBy
+	      }, {
+	        name: 'beginning', value: this.state.beginning == undefined ? undefined : this.state.beginning.format("YYYY-MM-DD")
+	      }, {
+	        name: 'end',
+	        value: this.state.end == undefined ? undefined : this.state.end.format("YYYY-MM-DD")
+	      }]);
+	      (0, _utils.loadDataFromServer)(url, this.props.dispatch, _Actions.setReviews);
+	      this.saveFiltersInState();
+	    }
+	  },
+
+	  validDatesFrom: function validDatesFrom(current) {
+	    var validTo = moment.utc(this.state.end, 'YYYY-MM-DD', true);
+	    if (this.state.end === undefined) {
+	      return current;
+	    }
+	    return current.isBefore(validTo);
+	  },
+
+	  validDatesTo: function validDatesTo(current) {
+	    var validFrom = moment.utc(this.state.beginning, 'YYYY-MM-DD', true);
+	    if (this.state.beginning === undefined) {
+	      return current;
+	    }
+	    return current.isAfter(validFrom);
+	  },
+
+	  handleResetFilters: function handleResetFilters(event) {
+	    event.preventDefault();
+	    this.setState((0, _utils.cleanedFiltersObject)(this.props.reviewsFilter));
+	  },
+
+	  render: function render() {
+	    return React.createElement(
+	      'div',
+	      { className: 'select' },
+	      React.createElement(
+	        'div',
+	        { className: 'select__search' },
+	        React.createElement(Select, { ref: 'stateSelect',
+	          options: this.props.optionsDoctors,
+	          onChange: _utils.setSelectValueToState.bind(this, 'doctorprofileId'),
+	          value: this.state.doctorprofileId,
+	          valueRenderer: _utils.renderValue.bind(this),
+	          searchable: this.state.searchable,
+	          placeholder: 'Enter doctor name' }),
+	        React.createElement(Select, { ref: 'stateSelect',
+	          options: this.state.orderOptions,
+	          onChange: _utils.setSelectValueToState.bind(this, 'orderBy'),
+	          value: this.state.orderBy,
+	          valueRenderer: _utils.renderValue.bind(this),
+	          searchable: this.state.searchable,
+	          placeholder: 'Order by' })
+	      ),
+	      React.createElement(
+	        'div',
+	        { className: 'select__period' },
+	        React.createElement(
+	          'span',
+	          { className: 'select__period-label' },
+	          'Choose period'
+	        ),
+	        React.createElement(Datetime, { onChange: _utils.setSelectValueToState.bind(this, 'beginning'),
+	          timeFormat: false,
+	          value: this.state.beginning,
+	          isValidDate: this.validDatesFrom,
+	          input: true,
+	          closeOnSelect: true,
+	          locale: 'pt-pt' }),
+	        React.createElement(Datetime, { onChange: _utils.setSelectValueToState.bind(this, 'end'),
+	          timeFormat: false,
+	          value: this.state.end,
+	          isValidDate: this.validDatesTo,
+	          input: true,
+	          closeOnSelect: true,
+	          locale: 'pt-pt' })
+	      ),
+	      this.state.filterCounter == 0 ? '' : React.createElement(_ResetFiltersButton2.default, { handleResetFilters: this.handleResetFilters })
+	    );
+	  }
+	});
+
+	module.exports = SearchReviewsLine;
+
+/***/ },
+/* 415 */
+/***/ function(module, exports, __webpack_require__) {
+
+	'use strict';
+
+	var _extends = Object.assign || function (target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i]; for (var key in source) { if (Object.prototype.hasOwnProperty.call(source, key)) { target[key] = source[key]; } } } return target; };
+
+	var _ReviewsItem = __webpack_require__(416);
 
 	var _ReviewsItem2 = _interopRequireDefault(_ReviewsItem);
 
@@ -53393,9 +53549,12 @@
 	  displayName: 'ReviewsList',
 
 	  render: function render() {
+	    var _this = this;
+
 	    var reviewsItemsNodes = this.props.reviews.resultSet.map(function (review) {
-	      return React.createElement(_ReviewsItem2.default, { key: review.clinicReview.review_id,
-	        data: review });
+	      return React.createElement(_ReviewsItem2.default, _extends({ key: review.clinicReview.review_id,
+	        data: review
+	      }, _this.props));
 	    });
 
 	    return React.createElement(
@@ -53424,7 +53583,7 @@
 	        ),
 	        React.createElement(
 	          'div',
-	          { className: 'admin-list__block', style: { maxWidth: '15%' } },
+	          { className: 'admin-list__block' },
 	          React.createElement(
 	            'div',
 	            { className: 'admin-list__title' },
@@ -53454,12 +53613,14 @@
 	module.exports = ReviewsList;
 
 /***/ },
-/* 415 */
+/* 416 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
 
-	var _ReviewExpanded = __webpack_require__(416);
+	var _extends = Object.assign || function (target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i]; for (var key in source) { if (Object.prototype.hasOwnProperty.call(source, key)) { target[key] = source[key]; } } } return target; };
+
+	var _ReviewExpanded = __webpack_require__(417);
 
 	var _ReviewExpanded2 = _interopRequireDefault(_ReviewExpanded);
 
@@ -53486,12 +53647,9 @@
 	  },
 
 	  render: function render() {
-	    var ratingTitleStyle = {
-	      fontSize: '12px'
-	    };
 	    return React.createElement(
 	      'li',
-	      { className: 'admin-list__line' },
+	      { className: !this.props.data.clinicReview.reported ? "admin-list__line" : "admin-list__line" + " disabled disabled--complained" },
 	      React.createElement(
 	        'div',
 	        { className: 'admin-list__block' },
@@ -53517,7 +53675,7 @@
 	      ),
 	      React.createElement(
 	        'div',
-	        { className: 'admin-list__block', style: { maxWidth: '15%' } },
+	        { className: 'admin-list__block' },
 	        React.createElement(
 	          'div',
 	          { className: 'admin-list__item' },
@@ -53529,13 +53687,13 @@
 	        { className: 'admin-list__block' },
 	        React.createElement(
 	          'div',
-	          { className: 'rating', style: { display: 'flex', justifyContent: 'space-around' } },
+	          { className: 'rating' },
 	          React.createElement(
 	            'div',
 	            { className: 'rating__block' },
 	            React.createElement(
 	              'div',
-	              { className: 'rating__title', style: ratingTitleStyle },
+	              { className: 'rating__title' },
 	              'M\xE9dico'
 	            ),
 	            React.createElement(
@@ -53554,7 +53712,7 @@
 	            { className: 'rating__block' },
 	            React.createElement(
 	              'div',
-	              { className: 'rating__title', style: ratingTitleStyle },
+	              { className: 'rating__title' },
 	              'Cl\xEDnica'
 	            ),
 	            React.createElement(
@@ -53574,14 +53732,15 @@
 	        'div',
 	        { className: 'admin-list__block' },
 	        React.createElement(
-	          'a',
-	          { className: 'edit', onClick: this.handleShowReviewClick },
+	          'button',
+	          { type: 'button', className: 'edit', onClick: this.handleShowReviewClick },
 	          React.createElement('i', { className: 'fa fa-pencil', 'aria-hidden': 'true' }),
 	          'Ver comentario completo'
 	        )
 	      ),
-	      this.state.hideReview ? '' : React.createElement(_ReviewExpanded2.default, { handleShowReviewClick: this.handleShowReviewClick,
-	        data: this.props.data })
+	      this.state.hideReview ? '' : React.createElement(_ReviewExpanded2.default, _extends({ handleShowReviewClick: this.handleShowReviewClick,
+	        data: this.props.data
+	      }, this.props))
 	    );
 	  }
 	});
@@ -53589,12 +53748,14 @@
 	module.exports = ReviewsItem;
 
 /***/ },
-/* 416 */
+/* 417 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
 
-	var _Utils = __webpack_require__(4);
+	var _utils = __webpack_require__(4);
+
+	var _Actions = __webpack_require__(3);
 
 	var React = __webpack_require__(5);
 
@@ -53602,19 +53763,9 @@
 	  displayName: 'ReviewExpanded',
 
 
-	  showSpinner: function showSpinner() {
-	    var el = document.getElementById('spinner');
-	    el.classList.remove('invisible');
-	  },
-
-	  hideSpinner: function hideSpinner() {
-	    var el = document.getElementById('spinner');
-	    el.classList.add('invisible');
-	  },
-
-	  reportReview: function reportReview(event) {
+	  reportReview: function reportReview(event, id) {
 	    event.preventDefault();
-	    this.showSpinner();
+	    (0, _utils.showSpinner)();
 	    var tokenValue = $("meta[name='_csrf']").attr('content');
 
 	    $.ajax({
@@ -53622,26 +53773,45 @@
 	      dataType: 'json', headers: {
 	        'Accept': 'application/json', 'Content-Type': 'application/json',
 	        'X-CSRF-TOKEN': tokenValue
-	      }, type: 'POST', cache: false, success: function (data) {
-	        this.hideSpinner();
-	        (0, _Utils.showMessage)('success', 'Success', 'Your report was received');
-	      }.bind(this), error: function (xhr, status, err) {
-	        this.hideSpinner();
-	        (0, _Utils.showMessage)('fail', 'Error', 'Your report could not be sent');
+	      }, type: 'POST', cache: false,
+	      success: function (data) {
+	        (0, _utils.hideSpinner)();
+	        (0, _utils.showMessage)('success', 'Success', 'Your report was received');
+	        this.markComplained(id);
+	        this.props.handleShowReviewClick();
+	      }.bind(this),
+	      error: function (xhr, status, err) {
+	        (0, _utils.hideSpinner)();
+	        (0, _utils.showMessage)('fail', 'Error', 'Your report could not be sent');
 	      }.bind(this)
 	    });
+	  },
+
+	  markComplained: function markComplained(id) {
+	    var tempReviews = JSON.parse(JSON.stringify(this.props.reviews));
+	    for (var i = 0; i < tempReviews.resultSet.length; i++) {
+	      if (tempReviews.resultSet[i].clinicReview.review_id == id) {
+	        tempReviews.resultSet[i].reported == true;
+	        break;
+	      }
+	    }
+	    this.props.dispatch((0, _Actions.setReviews)(tempReviews));
+	  },
+
+	  componentDidUpdate: function componentDidUpdate() {
+	    console.log('componentDidUpdate');
 	  },
 
 	  render: function render() {
 	    return React.createElement(
 	      'section',
-	      { className: 'review', style: { flexGrow: '1' } },
+	      { className: 'review' },
 	      React.createElement(
 	        'div',
-	        { className: 'review-block' },
+	        { className: 'review__block' },
 	        React.createElement(
-	          'a',
-	          { className: 'cancel', onClick: this.props.handleShowReviewClick },
+	          'button',
+	          { type: 'reset', className: 'cancel', onClick: this.props.handleShowReviewClick },
 	          React.createElement('i', { className: 'fa fa-close', 'aria-hidden': 'true' }),
 	          React.createElement(
 	            'span',
@@ -53656,7 +53826,7 @@
 	        ),
 	        React.createElement(
 	          'p',
-	          { className: 'review__describe', style: { margin: '10px 0' } },
+	          { className: 'review__describe' },
 	          this.props.data.doctorReview.reviewText
 	        ),
 	        React.createElement(
@@ -53664,7 +53834,7 @@
 	          { className: 'rating' },
 	          React.createElement(
 	            'div',
-	            { className: 'rating-block', style: { marginLeft: '0' } },
+	            { className: 'rating__block' },
 	            React.createElement(
 	              'span',
 	              { className: 'rating__item' },
@@ -53678,14 +53848,14 @@
 	            React.createElement(
 	              'span',
 	              { className: 'rating__overall' },
-	              '/5'
+	              '5'
 	            )
 	          )
 	        )
 	      ),
 	      React.createElement(
 	        'div',
-	        { className: 'review-block' },
+	        { className: 'review__block' },
 	        React.createElement(
 	          'h2',
 	          { className: 'review__title' },
@@ -53693,7 +53863,7 @@
 	        ),
 	        React.createElement(
 	          'p',
-	          { className: 'review__describe', style: { margin: '10px 0' } },
+	          { className: 'review__describe' },
 	          this.props.data.clinicReview.reviewText
 	        ),
 	        React.createElement(
@@ -53704,7 +53874,7 @@
 	            { className: 'rating' },
 	            React.createElement(
 	              'div',
-	              { className: 'rating-block', style: { marginLeft: '0' } },
+	              { className: 'rating__block' },
 	              React.createElement(
 	                'span',
 	                { className: 'rating__item' },
@@ -53718,7 +53888,7 @@
 	              React.createElement(
 	                'span',
 	                { className: 'rating__overall' },
-	                '/5'
+	                '5'
 	              )
 	            )
 	          ),
@@ -53740,7 +53910,7 @@
 	module.exports = ReviewExpanded;
 
 /***/ },
-/* 417 */
+/* 418 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -53763,7 +53933,6 @@
 	};
 
 	function docOptionsDispatcher(store, optionsDoctors) {
-	    console.log('options doctors in docOptionsDispatcher: ', optionsDoctors);
 	    store.dispatch((0, _Actions.setDocOptionsCreator)(optionsDoctors));
 	};
 
@@ -53788,7 +53957,7 @@
 	};
 
 /***/ },
-/* 418 */
+/* 419 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -53799,44 +53968,44 @@
 
 	var _Tabs2 = _interopRequireDefault(_Tabs);
 
-	var _SearchDiscountsLine = __webpack_require__(419);
+	var _SearchDiscountsLine = __webpack_require__(420);
 
 	var _SearchDiscountsLine2 = _interopRequireDefault(_SearchDiscountsLine);
 
-	var _AddDiscountClinicButton = __webpack_require__(420);
+	var _AddDiscountClinicButton = __webpack_require__(421);
 
 	var _AddDiscountClinicButton2 = _interopRequireDefault(_AddDiscountClinicButton);
 
-	var _DiscountsList = __webpack_require__(421);
+	var _DiscountsList = __webpack_require__(422);
 
 	var _DiscountsList2 = _interopRequireDefault(_DiscountsList);
 
-	var _DiscountExpanded = __webpack_require__(423);
+	var _DiscountExpanded = __webpack_require__(424);
 
 	var _DiscountExpanded2 = _interopRequireDefault(_DiscountExpanded);
 
-	var _PageList = __webpack_require__(312);
+	var _PageList = __webpack_require__(313);
 
 	var _PageList2 = _interopRequireDefault(_PageList);
 
-	var _Footer = __webpack_require__(377);
+	var _Footer = __webpack_require__(378);
 
 	var _Footer2 = _interopRequireDefault(_Footer);
 
-	var _dispatchers = __webpack_require__(424);
+	var _dispatchers = __webpack_require__(418);
 
-	var _mapstatetoprops = __webpack_require__(425);
+	var _mapstatetoprops = __webpack_require__(377);
 
 	var _Actions = __webpack_require__(3);
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
 	var React = __webpack_require__(5);
-	var Router = __webpack_require__(313).Router;
-	var Route = __webpack_require__(313).Route;
-	var Link = __webpack_require__(313).Link;
+	var Router = __webpack_require__(314).Router;
+	var Route = __webpack_require__(314).Route;
+	var Link = __webpack_require__(314).Link;
 	var moment = __webpack_require__(36);
-	var connect = __webpack_require__(378).connect;
+	var connect = __webpack_require__(379).connect;
 
 	var DiscountsPageContainer = React.createClass({
 	  displayName: 'DiscountsPageContainer',
@@ -53933,36 +54102,25 @@
 	module.exports = DiscountsPage;
 
 /***/ },
-/* 419 */
+/* 420 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
 
-	var _Utils = __webpack_require__(4);
+	var _utils = __webpack_require__(4);
 
 	var _Actions = __webpack_require__(3);
 
+	var _ResetFiltersButton = __webpack_require__(142);
+
+	var _ResetFiltersButton2 = _interopRequireDefault(_ResetFiltersButton);
+
+	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
+
 	var React = __webpack_require__(5);
-	var Select = __webpack_require__(142);
-	var Datetime = __webpack_require__(299);
+	var Select = __webpack_require__(143);
+	var Datetime = __webpack_require__(300);
 	var moment = __webpack_require__(36);
-
-	var ResetFiltersButton = React.createClass({
-	  displayName: 'ResetFiltersButton',
-
-	  render: function render() {
-	    return React.createElement(
-	      'button',
-	      { type: 'button', className: 'cancel', id: 'reset-filters', onClick: this.props.handleResetFilters },
-	      React.createElement('i', { className: 'fa fa-close', 'aria-hidden': 'true' }),
-	      React.createElement(
-	        'span',
-	        null,
-	        'Reset filters'
-	      )
-	    );
-	  }
-	});
 
 	var SearchDiscountsLine = React.createClass({
 	  displayName: 'SearchDiscountsLine',
@@ -53975,6 +54133,8 @@
 	      orderBy: this.props.discountsFilter.orderBy,
 	      beginning: this.props.discountsFilter.beginning,
 	      end: this.props.discountsFilter.end,
+	      filterCounter: this.props.discountsFilter.filterCounter == undefined ? 0 : this.props.discountsFilter.filterCounter,
+
 	      orderOptions: [{ value: 'validToAsc', label: 'valid to date ascending order' }, { value: 'validToDesc', label: 'valid to date descending order' }]
 	    };
 	  },
@@ -53984,13 +54144,14 @@
 	      specialityId: this.state.specialityId,
 	      orderBy: this.state.orderBy,
 	      beginning: this.state.beginning,
-	      end: this.state.end
+	      end: this.state.end,
+	      filterCounter: this.state.filterCounter
 	    }));
 	  },
 
 	  componentDidUpdate: function componentDidUpdate(prevProps, prevState) {
 	    if (JSON.stringify(prevState) != JSON.stringify(this.state)) {
-	      var url = (0, _Utils.formUrl)('/api/clinic_administration/discounts', [{
+	      var url = (0, _utils.formUrl)('/api/clinic_administration/discounts', [{
 	        name: 'specialityId',
 	        value: this.state.specialityId
 	      }, {
@@ -54003,60 +54164,34 @@
 	        name: 'end',
 	        value: this.state.end == undefined ? undefined : this.state.end.format('YYYY-MM-DD')
 	      }]);
-	      (0, _Utils.loadDataFromServer)(url, this.props.dispatch, _Actions.setDiscounts);
+	      (0, _utils.loadDataFromServer)(url, this.props.dispatch, _Actions.setDiscounts);
 	      this.saveFiltersInState();
 	    }
 	  },
 
-	  // For valid intervals in the select
 	  validDatesFrom: function validDatesFrom(current) {
-	    var validTo = moment.utc(this.state.end, 'DD/MM/YYYY', true);
+	    var validTo = moment.utc(this.state.end, 'YYYY-MM-DD', true);
 	    if (this.state.end === undefined) {
 	      return current;
 	    }
-	    // console.log('validDatesFrom defined');
 	    return current.isBefore(validTo);
 	  },
 
 	  validDatesTo: function validDatesTo(current) {
-	    var validFrom = moment.utc(this.state.beginning, 'DD/MM/YYYY', true);
+	    var validFrom = moment.utc(this.state.beginning, 'YYYY-MM-DD', true);
 	    if (this.state.beginning === undefined) {
 	      return current;
 	    }
 	    return current.isAfter(validFrom);
 	  },
 
-	  cleanedFiltersObject: function cleanedFiltersObject() {
-	    var discountObject = JSON.parse(JSON.stringify(this.props.discountsFilter));
-	    for (var key in discountObject) {
-	      discountObject[key] = undefined;
-	    };
-	    return discountObject;
-	  },
-
-	  keysInObject: function keysInObject() {
-	    var discountObject = JSON.parse(JSON.stringify(this.props.discountsFilter));
-	    var array = [];
-	    for (var key in discountObject) {
-	      array.push(discountObject[key]);
-	    };
-	    return array;
-	  },
-
-	  discountsFilterEmpty: function discountsFilterEmpty() {
-	    if (this.keysInObject().length === 0) {
-	      return true;
-	    } else {
-	      return false;
-	    }
-	  },
-
 	  handleResetFilters: function handleResetFilters(event) {
 	    event.preventDefault();
-	    this.setState(this.cleanedFiltersObject());
+	    this.setState((0, _utils.cleanedFiltersObject)(this.props.discountsFilter));
 	  },
 
 	  render: function render() {
+	    // console.log('filterValue discount filter', filterValue);
 	    return React.createElement(
 	      'div',
 	      { className: 'select' },
@@ -54065,16 +54200,16 @@
 	        { className: 'select__search' },
 	        React.createElement(Select, { ref: 'stateSelect',
 	          options: this.props.specialitiesOptions,
-	          onChange: _Utils.setValueToState.bind(this, 'specialityId'),
+	          onChange: _utils.setSelectValueToState.bind(this, 'specialityId'),
 	          value: this.state.specialityId,
-	          valueRenderer: _Utils.renderValue.bind(this),
+	          valueRenderer: _utils.renderValue.bind(this),
 	          searchable: this.state.searchable,
 	          placeholder: 'Enter speciality' }),
 	        React.createElement(Select, { ref: 'stateSelect',
 	          options: this.state.orderOptions,
-	          onChange: _Utils.setValueToState.bind(this, 'orderBy'),
+	          onChange: _utils.setSelectValueToState.bind(this, 'orderBy'),
 	          value: this.state.orderBy,
-	          valueRenderer: _Utils.renderValue.bind(this),
+	          valueRenderer: _utils.renderValue.bind(this),
 	          searchable: this.state.searchable,
 	          placeholder: 'Order by' })
 	      ),
@@ -54086,14 +54221,14 @@
 	          { className: 'select__period-label' },
 	          'Choose period'
 	        ),
-	        React.createElement(Datetime, { onChange: _Utils.setValueToState.bind(this, 'beginning'),
+	        React.createElement(Datetime, { onChange: _utils.setSelectValueToState.bind(this, 'beginning'),
 	          timeFormat: false,
 	          value: this.state.beginning,
 	          isValidDate: this.validDatesFrom,
 	          input: true,
 	          closeOnSelect: true,
 	          locale: 'pt-pt' }),
-	        React.createElement(Datetime, { onChange: _Utils.setValueToState.bind(this, 'end'),
+	        React.createElement(Datetime, { onChange: _utils.setSelectValueToState.bind(this, 'end'),
 	          timeFormat: false,
 	          value: this.state.end,
 	          isValidDate: this.validDatesTo,
@@ -54101,7 +54236,7 @@
 	          closeOnSelect: true,
 	          locale: 'pt-pt' })
 	      ),
-	      this.discountsFilterEmpty() ? '' : React.createElement(ResetFiltersButton, { handleResetFilters: this.handleResetFilters })
+	      this.state.filterCounter == 0 ? '' : React.createElement(_ResetFiltersButton2.default, { handleResetFilters: this.handleResetFilters })
 	    );
 	  }
 	});
@@ -54109,7 +54244,7 @@
 	module.exports = SearchDiscountsLine;
 
 /***/ },
-/* 420 */
+/* 421 */
 /***/ function(module, exports, __webpack_require__) {
 
 	"use strict";
@@ -54136,12 +54271,12 @@
 	module.exports = AddDiscountClinicButton;
 
 /***/ },
-/* 421 */
+/* 422 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
 
-	var _DiscountsItem = __webpack_require__(422);
+	var _DiscountsItem = __webpack_require__(423);
 
 	var _DiscountsItem2 = _interopRequireDefault(_DiscountsItem);
 
@@ -54178,22 +54313,22 @@
 	module.exports = DiscountsList;
 
 /***/ },
-/* 422 */
+/* 423 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
 
 	var _extends = Object.assign || function (target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i]; for (var key in source) { if (Object.prototype.hasOwnProperty.call(source, key)) { target[key] = source[key]; } } } return target; };
 
-	var _DiscountExpanded = __webpack_require__(423);
+	var _DiscountExpanded = __webpack_require__(424);
 
 	var _DiscountExpanded2 = _interopRequireDefault(_DiscountExpanded);
 
 	var _Actions = __webpack_require__(3);
 
-	var _Utils = __webpack_require__(4);
+	var _utils = __webpack_require__(4);
 
-	var _EnvVariables = __webpack_require__(308);
+	var _envVariables = __webpack_require__(309);
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
@@ -54203,14 +54338,7 @@
 	var DiscountsItemContainer = React.createClass({
 	  displayName: 'DiscountsItemContainer',
 
-
 	  render: function render() {
-	    var headerStyle = {
-	      display: 'flex',
-	      justifyContent: 'space-between',
-	      alignItems: 'center'
-	    };
-
 	    var discountDateValidTo = moment(this.props.data.validTo, 'YYYY-MM-DD').date();
 	    var discountMonthValidTo = moment.months()[moment(this.props.data.validTo, 'YYYY-MM-DD').month()];
 	    var discountYearValidTo = moment(this.props.data.validTo, 'YYYY-MM-DD').year();
@@ -54223,15 +54351,15 @@
 	        { className: 'promotion__header' },
 	        React.createElement(
 	          'h2',
-	          { className: 'promotion__title', style: headerStyle },
+	          { className: 'promotion__title' },
 	          React.createElement(
 	            'span',
-	            { style: { maxWidth: '90%' } },
+	            null,
 	            this.props.data.title
 	          ),
 	          React.createElement(
 	            'a',
-	            { className: 'edit', onClick: this.props.handleEditDiscount, style: { textTransform: 'capitalize' } },
+	            { className: 'edit', onClick: this.props.handleEditDiscount },
 	            React.createElement('i', { className: 'fa fa-pencil', 'aria-hidden': 'true' }),
 	            React.createElement(
 	              'span',
@@ -54278,7 +54406,7 @@
 	            'span',
 	            { className: 'no-image' },
 	            React.createElement('i', { className: 'fa fa-camera', 'aria-hidden': 'true' })
-	          ) : React.createElement('img', { src: _EnvVariables.USER_PIC_PATH + this.props.data.image, alt: this.props.title, width: '520', height: '150' })
+	          ) : React.createElement('img', { src: _envVariables.USER_PIC_PATH + this.props.data.image, alt: this.props.title, width: '520', height: '150' })
 	        )
 	      ),
 	      React.createElement(
@@ -54300,7 +54428,7 @@
 	  },
 
 	  getDiscountProfileDetails: function getDiscountProfileDetails() {
-	    (0, _Utils.showSpinner)();
+	    (0, _utils.showSpinner)();
 	    $.ajax({
 	      url: '/api/clinic_administration/getDiscount?id=' + this.props.data.id,
 	      type: 'GET',
@@ -54308,10 +54436,10 @@
 	      cache: false,
 	      success: function (data) {
 	        this.props.dispatch((0, _Actions.setEditDiscount)(data));
-	        (0, _Utils.hideSpinner)();
+	        (0, _utils.hideSpinner)();
 	      }.bind(this),
 	      error: function (xhr, status, err) {
-	        (0, _Utils.hideSpinner)();
+	        (0, _utils.hideSpinner)();
 	        console.error(this.props.url, status, err);
 	      }.bind(this)
 	    });
@@ -54344,7 +54472,7 @@
 	  },
 
 	  handleDeleteClick: function handleDeleteClick(id) {
-	    (0, _Utils.showSpinner)();
+	    (0, _utils.showSpinner)();
 	    var tokenValue = $("meta[name='_csrf']").attr('content');
 	    $.ajax({
 	      url: '/api/clinic_administration/deleteDiscount?id=' + id,
@@ -54355,15 +54483,15 @@
 	      type: 'DELETE',
 	      cache: false,
 	      success: function (data) {
-	        (0, _Utils.hideSpinner)();
-	        (0, _Utils.hideMessage)('confirm');
+	        (0, _utils.hideSpinner)();
+	        (0, _utils.hideMessage)('confirm');
 	        this.props.dispatch((0, _Actions.setEditDiscount)(this.props.cleanedObject(this.props.data)));
 	        this.removeDeletedFromList(id);
 	      }.bind(this),
 	      error: function (xhr, status, err) {
-	        (0, _Utils.hideSpinner)();
-	        (0, _Utils.hideMessage)('confirm');
-	        (0, _Utils.showMessage)('fail', 'Failed to delete the discount', 'Try again later');
+	        (0, _utils.hideSpinner)();
+	        (0, _utils.hideMessage)('confirm');
+	        (0, _utils.showMessage)('fail', 'Failed to delete the discount', 'Try again later');
 	        this.setState({
 	          deletedError: true, justDeleted: true, deletedMessages: err
 	        });
@@ -54387,28 +54515,28 @@
 	module.exports = DiscountsItem;
 
 /***/ },
-/* 423 */
+/* 424 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
 
-	var _Validator = __webpack_require__(306);
+	var _Validator = __webpack_require__(307);
 
-	var _ValidationErrors = __webpack_require__(307);
+	var _ValidationErrors = __webpack_require__(308);
 
 	var _Actions = __webpack_require__(3);
 
-	var _EnvVariables = __webpack_require__(308);
+	var _envVariables = __webpack_require__(309);
 
-	var _Utils = __webpack_require__(4);
+	var _utils = __webpack_require__(4);
 
 	function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
 	var React = __webpack_require__(5);
-	var Select = __webpack_require__(142);
-	var Datetime = __webpack_require__(299);
+	var Select = __webpack_require__(143);
+	var Datetime = __webpack_require__(300);
 	var moment = __webpack_require__(36);
-	var DOMPurify = __webpack_require__(309);
+	var DOMPurify = __webpack_require__(310);
 
 	var ImageName = React.createClass({
 	  displayName: 'ImageName',
@@ -54786,7 +54914,7 @@
 	    }
 
 	    if (errors.length > 0) {
-	      (0, _Utils.showMessage)('fail', 'Error', errors);
+	      (0, _utils.showMessage)('fail', 'Error', errors);
 	      this.setState({
 	        saveError: true,
 	        justSaved: true,
@@ -54797,7 +54925,7 @@
 
 	    // this.updateDiscountsAfterSavingNew(JSON.parse(JSON.stringify(this.props.data)));
 
-	    (0, _Utils.showSpinner)();
+	    (0, _utils.showSpinner)();
 
 	    var tokenValue = $("meta[name='_csrf']").attr('content');
 
@@ -54812,26 +54940,24 @@
 	      data: JSON.stringify(this.props.data),
 	      cache: false,
 	      success: function (data) {
-	        (0, _Utils.hideSpinner)();
-	        (0, _Utils.showMessage)('success', 'Success', ['Discount was saved successfully']);
+	        (0, _utils.hideSpinner)();
+	        (0, _utils.showMessage)('success', 'Success', ['Discount was saved successfully']);
 	        this.props.data.id == undefined ? this.updateDiscountsAfterSavingNew(data) : this.updateExistingDiscountAfterSaving(data);
 	        this.props.handleEditDiscount();
 	      }.bind(this), error: function (xhr, status, err) {
-	        (0, _Utils.hideSpinner)();
+	        (0, _utils.hideSpinner)();
 	        switch (err.toString) {
 	          case 'Forbidden':
-	            (0, _Utils.showMessage)('fail', 'Error', ['Please login first']);
+	            (0, _utils.showMessage)('fail', 'Error', ['Please login first']);
 	            break;
 	          default:
-	            (0, _Utils.showMessage)('fail', 'Error', ['Error saving discount details', 'Please try' + ' again later']);
+	            (0, _utils.showMessage)('fail', 'Error', ['Error saving discount details', 'Please try' + ' again later']);
 	        }
 	      }.bind(this)
 	    });
 	  },
 
 	  render: function render() {
-	    console.log('valid From', this.props.data.validFrom);
-	    console.log('formatted date', moment(this.props.data.validFrom).format('DD/MM/YYYY'));
 	    return React.createElement(
 	      'form',
 	      { className: 'form form--promo-page' },
@@ -54859,14 +54985,14 @@
 	          this.props.isEditModule ? React.createElement(
 	            'button',
 	            { type: 'button', className: 'edit edit--cancel',
-	              onClick: _Utils.showMessage.bind(null, 'confirm', 'Cancelar promoção?', 'Are you sure?') },
+	              onClick: _utils.showMessage.bind(null, 'confirm', 'Cancelar promoção?', 'Are you sure?') },
 	            React.createElement('i', { className: 'fa fa-trash', 'aria-hidden': 'true' }),
 	            'De-marcar promo\xE7\xE3o'
 	          ) : null
 	        ),
 	        React.createElement(
 	          'div',
-	          { className: this.props.wrongFields.title ? 'form__item invalid-input' : 'form__item' },
+	          { className: this.props.wrongFields.title ? 'form__item form__item--full-width invalid-input' : 'form__item form__item--full-width' },
 	          React.createElement(
 	            'label',
 	            { htmlFor: '1' },
@@ -54881,8 +55007,7 @@
 	            id: '1',
 	            onChange: this.checkAndAddFieldToDiscount.bind(this, 'title'),
 	            placeholder: 'Write discount`s title',
-	            value: this.props.data.title,
-	            style: { width: '100%' } })
+	            value: this.props.data.title })
 	        ),
 	        React.createElement(
 	          'div',
@@ -54955,7 +55080,7 @@
 	              'span',
 	              { className: 'no-image' },
 	              React.createElement('i', { className: 'fa fa-camera', 'aria-hidden': 'true' })
-	            ) : React.createElement('img', { src: _EnvVariables.USER_PIC_PATH + this.props.data.image, alt: this.props.title, width: '520', height: '150' })
+	            ) : React.createElement('img', { src: _envVariables.USER_PIC_PATH + this.props.data.image, alt: this.props.title, width: '520', height: '150' })
 	          ),
 	          React.createElement(
 	            'div',
@@ -54990,113 +55115,7 @@
 	module.exports = DiscountExpanded;
 
 /***/ },
-/* 424 */
-/***/ function(module, exports, __webpack_require__) {
-
-	'use strict';
-
-	Object.defineProperty(exports, "__esModule", {
-	    value: true
-	});
-	exports.specDispatcher = specDispatcher;
-	exports.docOptionsDispatcher = docOptionsDispatcher;
-	exports.myDocsDispatcher = myDocsDispatcher;
-	exports.insDispatcher = insDispatcher;
-	exports.appointmentsDispatcher = appointmentsDispatcher;
-	exports.reviewsDispatcher = reviewsDispatcher;
-	exports.discountsDispatcher = discountsDispatcher;
-
-	var _Actions = __webpack_require__(3);
-
-	function specDispatcher(store, optionsSpec) {
-	    store.dispatch((0, _Actions.setSpecCreator)(optionsSpec));
-	};
-
-	function docOptionsDispatcher(store, optionsDoctors) {
-	    console.log('options doctors in docOptionsDispatcher: ', optionsDoctors);
-	    store.dispatch((0, _Actions.setDocOptionsCreator)(optionsDoctors));
-	};
-
-	function myDocsDispatcher(store, doctors) {
-	    store.dispatch((0, _Actions.setMyDocsCreator)(doctors));
-	};
-
-	function insDispatcher(store, insuranceCompanies) {
-	    store.dispatch((0, _Actions.setOptionsIns)(insuranceCompanies));
-	};
-
-	function appointmentsDispatcher(store, appointments) {
-	    store.dispatch((0, _Actions.setAppointments)(appointments));
-	};
-
-	function reviewsDispatcher(store, reviews) {
-	    store.dispatch((0, _Actions.setReviews)(reviews));
-	};
-	function discountsDispatcher(store, discounts) {
-
-	    store.dispatch((0, _Actions.setDiscounts)(discounts));
-	};
-
-/***/ },
 /* 425 */
-/***/ function(module, exports) {
-
-	"use strict";
-
-	Object.defineProperty(exports, "__esModule", {
-	    value: true
-	});
-	exports.mapStateToProps = mapStateToProps;
-	function mapStateToProps(state) {
-	    return {
-	        tab: state.tab,
-	        specialitiesOptions: state.specialitiesOptions,
-	        specialityId: state.specialityId,
-	        specName: state.specName,
-	        optionsDoctors: state.optionsDoctors,
-	        myDoctors: state.myDoctors,
-	        doctorName: state.doctorName,
-	        services: state.services,
-	        selectedSpecs: state.selectedSpecs,
-	        description: state.description,
-	        startedWorking: state.startedWorking,
-	        price: state.price,
-	        addDoctor: state.addDoctor,
-	        doctorEdit: state.doctorEdit,
-	        newDoctor: state.newDoctor,
-	        doctorEditFlag: state.doctorEditFlag,
-	        doctorsState: state.doctorsState,
-	        wrongFieldsInEditDoctor: state.wrongFieldsInEditDoctor,
-	        wrongFieldsInNewDoctor: state.wrongFieldsInNewDoctor,
-	        ClinicInfo: state.clinicInfo,
-	        UserInfo: state.userInfo,
-	        myInfoEditFlag: state.myInfoEditFlag,
-	        wrongFieldsInMyClinicInfo: state.wrongFieldsInMyClinicInfo,
-	        wrongFieldsInMyUserInfo: state.wrongFieldsInMyUserInfo,
-	        insuranceCompaniesOptions: state.insuranceCompaniesOptions,
-	        optionsRegions: state.optionsRegions,
-	        showAddAppointmentFlag: state.showAddAppointmentFlag,
-	        appointments: state.appointments,
-	        appointmentsFilter: state.appointmentsFilter,
-	        newAppointment: state.newAppointment,
-	        editAppointment: state.editAppointment,
-	        editAppointmentTempFields: state.editAppointmentTempFields,
-	        editAppointmentFlag: state.editAppointmentFlag,
-	        wrongFieldsInEditAppointment: state.wrongFieldsInEditAppointment,
-	        wrongFieldsInNewAppointment: state.wrongFieldsInNewAppointment,
-	        reviews: state.reviews,
-	        reviewsFilter: state.reviewsFilter,
-	        discounts: state.discounts,
-	        discountsFilter: state.discountsFilter,
-	        newDiscount: state.newDiscount,
-	        editDiscount: state.editDiscount,
-	        wrongFieldsInNewDiscount: state.wrongFieldsInNewDiscount,
-	        wrongFieldsInEditDiscount: state.wrongFieldsInEditDiscount
-	    };
-	};
-
-/***/ },
-/* 426 */
 /***/ function(module, exports) {
 
 	'use strict';
@@ -55330,7 +55349,7 @@
 	}
 
 /***/ },
-/* 427 */
+/* 426 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {'use strict';
@@ -55341,23 +55360,23 @@
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { 'default': obj }; }
 
-	var _invariant = __webpack_require__(321);
+	var _invariant = __webpack_require__(322);
 
 	var _invariant2 = _interopRequireDefault(_invariant);
 
-	var _Actions = __webpack_require__(428);
+	var _Actions = __webpack_require__(427);
 
-	var _ExecutionEnvironment = __webpack_require__(429);
+	var _ExecutionEnvironment = __webpack_require__(428);
 
-	var _DOMUtils = __webpack_require__(430);
+	var _DOMUtils = __webpack_require__(429);
 
-	var _DOMStateStorage = __webpack_require__(431);
+	var _DOMStateStorage = __webpack_require__(430);
 
-	var _createDOMHistory = __webpack_require__(433);
+	var _createDOMHistory = __webpack_require__(432);
 
 	var _createDOMHistory2 = _interopRequireDefault(_createDOMHistory);
 
-	var _parsePath = __webpack_require__(437);
+	var _parsePath = __webpack_require__(436);
 
 	var _parsePath2 = _interopRequireDefault(_parsePath);
 
@@ -55514,7 +55533,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 428 */
+/* 427 */
 /***/ function(module, exports) {
 
 	/**
@@ -55550,7 +55569,7 @@
 	};
 
 /***/ },
-/* 429 */
+/* 428 */
 /***/ function(module, exports) {
 
 	'use strict';
@@ -55560,7 +55579,7 @@
 	exports.canUseDOM = canUseDOM;
 
 /***/ },
-/* 430 */
+/* 429 */
 /***/ function(module, exports) {
 
 	'use strict';
@@ -55645,7 +55664,7 @@
 	}
 
 /***/ },
-/* 431 */
+/* 430 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/*eslint-disable no-empty */
@@ -55657,7 +55676,7 @@
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { 'default': obj }; }
 
-	var _warning = __webpack_require__(432);
+	var _warning = __webpack_require__(431);
 
 	var _warning2 = _interopRequireDefault(_warning);
 
@@ -55719,7 +55738,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 432 */
+/* 431 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {/**
@@ -55786,7 +55805,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 433 */
+/* 432 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {'use strict';
@@ -55797,15 +55816,15 @@
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { 'default': obj }; }
 
-	var _invariant = __webpack_require__(321);
+	var _invariant = __webpack_require__(322);
 
 	var _invariant2 = _interopRequireDefault(_invariant);
 
-	var _ExecutionEnvironment = __webpack_require__(429);
+	var _ExecutionEnvironment = __webpack_require__(428);
 
-	var _DOMUtils = __webpack_require__(430);
+	var _DOMUtils = __webpack_require__(429);
 
-	var _createHistory = __webpack_require__(434);
+	var _createHistory = __webpack_require__(433);
 
 	var _createHistory2 = _interopRequireDefault(_createHistory);
 
@@ -55832,7 +55851,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 434 */
+/* 433 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//import warning from 'warning'
@@ -55844,27 +55863,27 @@
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { 'default': obj }; }
 
-	var _deepEqual = __webpack_require__(332);
+	var _deepEqual = __webpack_require__(333);
 
 	var _deepEqual2 = _interopRequireDefault(_deepEqual);
 
-	var _AsyncUtils = __webpack_require__(435);
+	var _AsyncUtils = __webpack_require__(434);
 
-	var _Actions = __webpack_require__(428);
+	var _Actions = __webpack_require__(427);
 
-	var _createLocation2 = __webpack_require__(436);
+	var _createLocation2 = __webpack_require__(435);
 
 	var _createLocation3 = _interopRequireDefault(_createLocation2);
 
-	var _runTransitionHook = __webpack_require__(439);
+	var _runTransitionHook = __webpack_require__(438);
 
 	var _runTransitionHook2 = _interopRequireDefault(_runTransitionHook);
 
-	var _parsePath = __webpack_require__(437);
+	var _parsePath = __webpack_require__(436);
 
 	var _parsePath2 = _interopRequireDefault(_parsePath);
 
-	var _deprecate = __webpack_require__(440);
+	var _deprecate = __webpack_require__(439);
 
 	var _deprecate2 = _interopRequireDefault(_deprecate);
 
@@ -56128,7 +56147,7 @@
 	module.exports = exports['default'];
 
 /***/ },
-/* 435 */
+/* 434 */
 /***/ function(module, exports) {
 
 	"use strict";
@@ -56159,7 +56178,7 @@
 	}
 
 /***/ },
-/* 436 */
+/* 435 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//import warning from 'warning'
@@ -56171,9 +56190,9 @@
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { 'default': obj }; }
 
-	var _Actions = __webpack_require__(428);
+	var _Actions = __webpack_require__(427);
 
-	var _parsePath = __webpack_require__(437);
+	var _parsePath = __webpack_require__(436);
 
 	var _parsePath2 = _interopRequireDefault(_parsePath);
 
@@ -56218,7 +56237,7 @@
 	module.exports = exports['default'];
 
 /***/ },
-/* 437 */
+/* 436 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {'use strict';
@@ -56227,11 +56246,11 @@
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { 'default': obj }; }
 
-	var _warning = __webpack_require__(432);
+	var _warning = __webpack_require__(431);
 
 	var _warning2 = _interopRequireDefault(_warning);
 
-	var _extractPath = __webpack_require__(438);
+	var _extractPath = __webpack_require__(437);
 
 	var _extractPath2 = _interopRequireDefault(_extractPath);
 
@@ -56268,7 +56287,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 438 */
+/* 437 */
 /***/ function(module, exports) {
 
 	"use strict";
@@ -56286,7 +56305,7 @@
 	module.exports = exports["default"];
 
 /***/ },
-/* 439 */
+/* 438 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {'use strict';
@@ -56295,7 +56314,7 @@
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { 'default': obj }; }
 
-	var _warning = __webpack_require__(432);
+	var _warning = __webpack_require__(431);
 
 	var _warning2 = _interopRequireDefault(_warning);
 
@@ -56316,7 +56335,7 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(7)))
 
 /***/ },
-/* 440 */
+/* 439 */
 /***/ function(module, exports) {
 
 	//import warning from 'warning'
@@ -56336,16 +56355,16 @@
 	module.exports = exports["default"];
 
 /***/ },
-/* 441 */
+/* 440 */
 /***/ function(module, exports, __webpack_require__) {
 
 	// style-loader: Adds some css to the DOM by adding a <style> tag
 
 	// load the styles
-	var content = __webpack_require__(442);
+	var content = __webpack_require__(441);
 	if(typeof content === 'string') content = [[module.id, content, '']];
 	// add the styles to the DOM
-	var update = __webpack_require__(444)(content, {});
+	var update = __webpack_require__(443)(content, {});
 	if(content.locals) module.exports = content.locals;
 	// Hot Module Replacement
 	if(false) {
@@ -56362,21 +56381,21 @@
 	}
 
 /***/ },
-/* 442 */
+/* 441 */
 /***/ function(module, exports, __webpack_require__) {
 
-	exports = module.exports = __webpack_require__(443)();
+	exports = module.exports = __webpack_require__(442)();
 	// imports
 
 
 	// module
-	exports.push([module.id, "@charset \"UTF-8\";\n/*Normalize*/\n/**\n * 1. Set default font family to sans-serif.\n * 2. Prevent iOS text size adjust after orientation change, without disabling\n *    user zoom.\n */\nhtml {\n  box-sizing: border-box;\n  font-family: sans-serif;\n  /* 1 */\n  -webkit-text-size-adjust: 100%;\n  /* 2 */\n  -ms-text-size-adjust: 100%;\n  /* 2 */ }\n\n*,\n*:before,\n*:after {\n  box-sizing: border-box; }\n\n* {\n  margin: 0;\n  padding: 0; }\n\n/**\n * Remove default margin.\n */\nbody {\n  margin: 0;\n  padding: 0; }\n\n/* HTML5 display definitions\n   ========================================================================== */\n/**\n * Correct `block` display not defined for any HTML5 element in IE 8/9.\n * Correct `block` display not defined for `details` or `summary` in IE 10/11\n * and Firefox.\n * Correct `block` display not defined for `main` in IE 11.\n */\narticle,\naside,\ndetails,\nfigcaption,\nfigure,\nfooter,\nheader,\nhgroup,\nmain,\nmenu,\nnav,\nsection,\nsummary {\n  display: block; }\n\n/**\n * 1. Correct `inline-block` display not defined in IE 8/9.\n * 2. Normalize vertical alignment of `progress` in Chrome, Firefox, and Opera.\n */\naudio,\ncanvas,\nprogress,\nvideo {\n  display: inline-block;\n  /* 1 */\n  vertical-align: baseline;\n  /* 2 */ }\n\n/**\n * Prevent modern browsers from displaying `audio` without controls.\n * Remove excess height in iOS 5 devices.\n */\naudio:not([controls]) {\n  display: none;\n  height: 0; }\n\n/**\n * Address `[hidden]` styling not present in IE 8/9/10.\n * Hide the `template` element in IE 8/9/11, Safari, and Firefox < 22.\n */\n[hidden],\ntemplate {\n  display: none; }\n\n/* Links\n   ========================================================================== */\n/**\n * Remove the gray background color from active links in IE 10.\n */\na {\n  text-decoration: underline;\n  background-color: transparent;\n  cursor: pointer; }\n\n/**\n * Improve readability when focused and also mouse hovered in all browsers.\n */\na:active,\na:hover {\n  outline: 0; }\n\n/* Text-level semantics\n   ========================================================================== */\n/**\n * Address styling not present in IE 8/9/10/11, Safari, and Chrome.\n */\nabbr[title] {\n  border-bottom: 1px dotted; }\n\n/**\n * Address style set to `bolder` in Firefox 4+, Safari, and Chrome.\n */\nb,\nstrong {\n  font-weight: bold; }\n\n/**\n * Address styling not present in Safari and Chrome.\n */\ndfn {\n  font-style: italic; }\n\n/**\n * Address variable `h1` font-size and margin within `section` and `article`\n * contexts in Firefox 4+, Safari, and Chrome.\n */\nh1 {\n  /*font-size: 2em;\n  margin: 0.67em 0;*/ }\n\nh1,\nh2,\nh3,\nh4,\np,\nul {\n  margin: 0;\n  padding: 0; }\n\nul {\n  list-style: none; }\n\n/**\n * Address styling not present in IE 8/9.\n */\nmark {\n  color: #000000;\n  background: #ffff00; }\n\n/**\n * Address inconsistent and variable font size in all browsers.\n */\nsmall {\n  font-size: 80%; }\n\n/**\n * Prevent `sub` and `sup` affecting `line-height` in all browsers.\n */\nsub,\nsup {\n  position: relative;\n  font-size: 75%;\n  line-height: 0;\n  vertical-align: baseline; }\n\nsub {\n  bottom: -0.25em; }\n\n/* Embedded content\n   ========================================================================== */\n/**\n * Remove border when inside `a` element in IE 8/9/10.\n */\nimg {\n  max-width: 100%;\n  height: auto;\n  vertical-align: bottom;\n  border: 0; }\n\n/**\n * Correct overflow not hidden in IE 9/10/11.\n */\nsvg:not(:root) {\n  overflow: hidden; }\n\n/* Grouping content\n   ========================================================================== */\n/**\n * Address margin not present in IE 8/9 and Safari.\n */\n/**\n * Address differences between Firefox and other browsers.\n */\nhr {\n  box-sizing: content-box;\n  height: 0; }\n\n/**\n * Contain overflow in all browsers.\n */\npre {\n  overflow: auto; }\n\n/**\n * Address odd `em`-unit font size rendering in all browsers.\n */\ncode,\nkbd,\npre,\nsamp {\n  font-size: 1em;\n  font-family: monospace, monospace; }\n\n/* Forms\n   ========================================================================== */\n/**\n * Known limitation: by default, Chrome and Safari on OS X allow very limited\n * styling of `select`, unless a `border` property is set.\n */\n/**\n * 1. Correct color not being inherited.\n *    Known issue: affects color of disabled elements.\n * 2. Correct font properties not being inherited.\n * 3. Address margins set differently in Firefox 4+, Safari, and Chrome.\n */\nbutton,\ninput,\noptgroup,\nselect,\ntextarea {\n  margin: 0;\n  /* 3 */\n  padding: 0;\n  font: inherit;\n  /* 2 */\n  color: inherit;\n  /* 1 */\n  outline: none; }\n\n/**\n * Address `overflow` set to `hidden` in IE 8/9/10/11.\n */\nbutton {\n  overflow: visible;\n  border: 0; }\n\n/**\n * Address inconsistent `text-transform` inheritance for `button` and `select`.\n * All other form control elements do not inherit `text-transform` values.\n * Correct `button` style inheritance in Firefox, IE 8/9/10/11, and Opera.\n * Correct `select` style inheritance in Firefox.\n */\nbutton,\nselect {\n  text-transform: none; }\n\n/**\n * 1. Avoid the WebKit bug in Android 4.0.* where (2) destroys native `audio`\n *    and `video` controls.\n * 2. Correct inability to style clickable `input` types in iOS.\n * 3. Improve usability and consistency of cursor style between image-type\n *    `input` and others.\n */\nbutton,\nhtml input[type=\"button\"],\ninput[type=\"reset\"],\ninput[type=\"submit\"] {\n  cursor: pointer;\n  /* 3 */\n  -webkit-appearance: button;\n  /* 2 */ }\n\n/**\n * Re-set default cursor for disabled elements.\n */\nbutton[disabled],\nhtml input[disabled] {\n  cursor: default; }\n\n/**\n * Remove inner padding and border in Firefox 4+.\n */\nbutton::-moz-focus-inner,\ninput::-moz-focus-inner {\n  padding: 0;\n  border: 0;\n  outline: none; }\n\n/**\n * Address Firefox 4+ setting `line-height` on `input` using `!important` in\n * the UA stylesheet.\n */\ninput {\n  line-height: normal; }\n\n/**\n * It's recommended that you don't attempt to style these elements.\n * Firefox's implementation doesn't respect box-sizing, padding, or width.\n *\n * 1. Address box sizing set to `content-box` in IE 8/9/10.\n * 2. Remove excess padding in IE 8/9/10.\n */\ninput[type=\"checkbox\"],\ninput[type=\"radio\"] {\n  box-sizing: border-box;\n  /* 1 */\n  padding: 0;\n  /* 2 */ }\n\n/**\n * Fix the cursor style for Chrome's increment/decrement buttons. For certain\n * `font-size` values of the `input`, it causes the cursor style of the\n * decrement button to change from `default` to `text`.\n */\ninput[type=\"number\"]::-webkit-inner-spin-button,\ninput[type=\"number\"]::-webkit-outer-spin-button {\n  height: auto; }\n\n/**\n * 1. Address `appearance` set to `searchfield` in Safari and Chrome.\n * 2. Address `box-sizing` set to `border-box` in Safari and Chrome\n *    (include `-moz` to future-proof).\n */\ninput[type=\"search\"] {\n  box-sizing: border-box;\n  -webkit-appearance: textfield;\n  /* 1 */\n  /* 2 */ }\n\n/**\n * Remove inner padding and search cancel button in Safari and Chrome on OS X.\n * Safari (but not Chrome) clips the cancel button when the search input has\n * padding (and `textfield` appearance).\n */\ninput[type=\"search\"]::-webkit-search-cancel-button,\ninput[type=\"search\"]::-webkit-search-decoration {\n  -webkit-appearance: none; }\n\n/**\n * Define consistent border, margin, and padding.\n */\nfieldset {\n  margin: 0;\n  padding: 0;\n  border: 0; }\n\n/**\n * 1. Correct `color` not being inherited in IE 8/9/10/11.\n * 2. Remove padding so people aren't caught out if they zero out fieldsets.\n */\nlegend {\n  padding: 0;\n  /* 2 */\n  border: 0;\n  /* 1 */ }\n\n/**\n * Remove default vertical scrollbar in IE 8/9/10/11.\n */\ntextarea {\n  overflow: auto; }\n\n/**\n * Don't inherit the `font-weight` (applied by a rule above).\n * NOTE: the default cannot safely be changed in Chrome and Safari on OS X.\n */\noptgroup {\n  font-weight: bold; }\n\n/* Tables\n   ========================================================================== */\n/**\n * Remove most spacing between table cells.\n */\ntable {\n  border-collapse: collapse;\n  border-spacing: 0; }\n\ntd,\nth {\n  padding: 0; }\n\n.invisible, input[type=\"checkbox\"],\ninput[type=\"radio\"], .shadow-layer.invisible, .alert.invisible {\n  display: none; }\n\n.mixin-pseudo, .form__item input[type=\"checkbox\"] + label:before, .form__item input[type=\"checkbox\"]:checked + label:after, .form--make-appointment .suggestion__item input[type=\"radio\"] + label:before, .form--make-appointment .suggestion__item input[type=\"radio\"]:checked + label:after, .header-nav--promo-active:after, .breadcrumbs__item:not(:last-of-type):after, .filters__sort-item--active:after, .filters__sort-item:hover:after, .filters__type-item input[type=\"radio\"] + label:before, .filters__type-item input[type=\"radio\"]:checked + label:after, .filters__type-item input[type=\"checkbox\"] + label:before, .filters__type-item input[type=\"checkbox\"]:checked + label:after, .schedule:before, .schedule__block--left:before, .schedule__block--left:after, .calendar-legend span:after, .admin-list__line.disabled:before, .rating__overall:before, .price__block--for-free:before {\n  content: \"\";\n  position: absolute;\n  display: block; }\n\n.mixin-inline-block, .cancel, .form__item input[type=\"checkbox\"] + label, .form--make-appointment .suggestion__item input[type=\"radio\"] + label, .filters__type-item input[type=\"radio\"] + label, .filters__type-item input[type=\"checkbox\"] + label {\n  display: inline-block;\n  vertical-align: baseline; }\n\n.mixin-image-forms, .no-image, .form__item--image img,\n.form__item--image .no-image {\n  width: 70px;\n  height: 70px;\n  margin-right: 20px; }\n\nhtml {\n  min-height: 100vh;\n  overflow-y: scroll; }\n\nbody {\n  position: relative;\n  height: 100vh;\n  background-color: #ffffff;\n  background-image: url(\"https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/main_bg.png\"); }\n\n* {\n  font-family: \"Korolev\", Tahoma, Arial, sans-serif; }\n\np {\n  line-height: normal; }\n\nbutton {\n  background: none;\n  cursor: pointer; }\n\ninput,\ntextarea {\n  display: block; }\n\ninput[type=\"password\"],\ninput[type=\"text\"],\ntextarea {\n  background: #ffffff;\n  border: 1px solid #2bb673;\n  font-weight: 300;\n  font-size: 14px;\n  color: #6d6e71;\n  transition: box-shadow 0.5s ease; }\n  input[type=\"password\"]:hover,\n  input[type=\"text\"]:hover,\n  textarea:hover {\n    box-shadow: inset 0 0 0 1px #2bb673; }\n  input[type=\"password\"]:focus,\n  input[type=\"text\"]:focus,\n  textarea:focus {\n    box-shadow: inset 0 0 0 1px #2bb673; }\n\ninput[type=\"password\"],\ninput[type=\"text\"] {\n  height: 33px;\n  line-height: 33px;\n  text-align: center; }\n\ntextarea {\n  margin: 0;\n  padding: 10px;\n  line-height: 1.5;\n  resize: vertical; }\n\n.container {\n  width: 900px; }\n  .container .main,\n  .container .page-footer {\n    padding: 20px 25px; }\n  .container--user {\n    display: flex;\n    flex-direction: column;\n    min-height: 100vh;\n    margin: 0 auto;\n    box-shadow: 0 0 10px 0 #a6a9ab;\n    background: #ffffff; }\n    .container--user .page-header {\n      display: flex;\n      align-items: center;\n      min-height: 100px;\n      padding: 20px 25px; }\n    .container--user .page-header,\n    .container--user .page-footer {\n      background: #d1ecee; }\n    .container--user .main {\n      position: relative;\n      flex-grow: 1; }\n      .container--user .main__content {\n        display: flex; }\n        .container--user .main__content-wrapper {\n          display: flex;\n          justify-content: space-between;\n          align-items: center; }\n        .container--user .main__content-header {\n          max-width: 75%;\n          text-transform: uppercase;\n          font-weight: 500;\n          font-size: 30px;\n          color: #2bb673; }\n        .container--user .main__content-additional > * {\n          font-weight: 300;\n          font-size: 16px;\n          color: #2bb673; }\n        .container--user .main__content-block {\n          flex-grow: 1;\n          flex-basis: 75%; }\n      .container--user .main__side-block {\n        flex-basis: 20%;\n        margin-left: 10px;\n        padding-left: 10px;\n        border-left: 1px solid #2bb673; }\n      .container--user .main__page-title {\n        display: flex;\n        align-items: center;\n        text-transform: uppercase;\n        font-weight: 500;\n        font-size: 76px;\n        color: #2bb673; }\n        .container--user .main__page-title--lower {\n          margin-left: 10px;\n          font-size: 24px; }\n        .container--user .main__page-title--none {\n          text-transform: none; }\n      .container--user .main .select {\n        margin-top: 30px;\n        margin-bottom: 50px; }\n    .container--user .promo-btn, .container--user .header-nav__promo {\n      position: absolute;\n      top: 0;\n      right: 25px; }\n  .container--admin {\n    margin: 30px auto; }\n    .container--admin .main {\n      background: #d1ecee; }\n      .container--admin .main__header {\n        margin-bottom: 10px; }\n        .container--admin .main__header .logo {\n          margin-bottom: 10px;\n          margin-left: auto; }\n    .container--admin .page-footer {\n      background: #bee4e7; }\n\n.promo-btn, .header-nav__promo {\n  padding: 0 10px;\n  text-align: center;\n  text-transform: uppercase;\n  text-decoration: none;\n  background: #ee1d24;\n  transition: background 0.5s ease;\n  font-weight: 600;\n  font-size: 20px;\n  color: #ffffff; }\n  .promo-btn:hover, .header-nav__promo:hover {\n    background: #2bb673; }\n  .promo-btn:active, .header-nav__promo:active {\n    background: #d1ecee; }\n\n.index-header {\n  margin-top: 20px;\n  margin-bottom: 50px; }\n  .index-header__item {\n    text-align: center;\n    text-transform: uppercase;\n    font-weight: 300;\n    font-size: 40px;\n    color: #2bb673; }\n    .index-header__item:last-of-type {\n      font-size: 30px; }\n\n.add-edit {\n  display: block;\n  margin-bottom: 10px;\n  line-height: 40px;\n  text-align: center;\n  text-transform: uppercase;\n  text-decoration: none;\n  background: #2bb673;\n  transition: background 0.5s ease;\n  font-weight: 500;\n  font-size: 24px;\n  color: #ffffff; }\n  .add-edit:hover {\n    background: #3a673d; }\n  .add-edit:active {\n    background: #acdde0; }\n  .add-edit i {\n    margin-right: 5px; }\n\n.add-new-line, .schedule__btn {\n  text-align: center;\n  font-weight: 300;\n  font-size: 14px;\n  color: #2bb673; }\n  .add-new-line:hover, .schedule__btn:hover {\n    color: #3a673d; }\n  .add-new-line:active, .schedule__btn:active {\n    color: #acdde0; }\n  .add-new-line i:hover, .schedule__btn i:hover {\n    color: #ee1d24; }\n  .add-new-line i:active, .schedule__btn i:active {\n    color: #acdde0; }\n\n.cancel {\n  margin-bottom: 10px;\n  padding: 0 10px;\n  line-height: 33px;\n  text-decoration: none;\n  background: #ee1d24;\n  border-radius: 3px;\n  transition: background 0.5s ease;\n  font-weight: 500;\n  font-size: 16px;\n  color: #ffffff; }\n  .cancel i {\n    margin-right: 3px; }\n  .cancel:hover, .cancel:active {\n    background: #c90f15; }\n\n.disabled {\n  opacity: 0.5; }\n  .disabled * {\n    cursor: default; }\n  .disabled a {\n    visibility: hidden; }\n\n.edit, .upload-image input[type=\"file\"] + label {\n  cursor: pointer;\n  transition: all 0.5s ease;\n  font-weight: 300;\n  font-size: 14px;\n  color: #2bb673; }\n  .edit:hover, .upload-image input[type=\"file\"] + label:hover {\n    color: #3a673d; }\n  .edit:active, .upload-image input[type=\"file\"] + label:active {\n    color: #acdde0; }\n  .edit i, .upload-image input[type=\"file\"] + label i {\n    margin-right: 2px; }\n  .edit--cancel {\n    color: #ee1d24; }\n    .edit--cancel:hover {\n      color: #c90f15; }\n    .edit--cancel:active {\n      color: #acdde0; }\n\n.logo {\n  display: block;\n  width: 100px;\n  height: 30px;\n  background: url(\"https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/logo.svg\") no-repeat center center;\n  background-size: contain; }\n\n.invalid-input input[type=\"text\"],\n.invalid-input input[type=\"password\"],\n.invalid-input textarea,\n.invalid-input .Select {\n  color: #ee1d24;\n  border: 1px solid #ee1d24; }\n  .invalid-input input[type=\"text\"]:hover,\n  .invalid-input input[type=\"password\"]:hover,\n  .invalid-input textarea:hover,\n  .invalid-input .Select:hover {\n    color: #ee1d24; }\n  .invalid-input input[type=\"text\"]:active,\n  .invalid-input input[type=\"password\"]:active,\n  .invalid-input textarea:active,\n  .invalid-input .Select:active {\n    color: #acdde0; }\n  .invalid-input input[type=\"text\"]:hover,\n  .invalid-input input[type=\"password\"]:hover,\n  .invalid-input textarea:hover,\n  .invalid-input .Select:hover {\n    box-shadow: inset 0 0 0 1px #ee1d24; }\n  .invalid-input input[type=\"text\"]:focus,\n  .invalid-input input[type=\"password\"]:focus,\n  .invalid-input textarea:focus,\n  .invalid-input .Select:focus {\n    color: #ee1d24;\n    box-shadow: inset 0 0 0 1px #ee1d24; }\n\n.invalid-input .Select input {\n  border-top: 1px solid #ee1d24;\n  border-bottom: 1px solid #ee1d24; }\n\n.invalid-input .Select:hover .Select-input > input {\n  box-shadow: inset 0 1px 0 0 #ee1d24, inset 0 -1px 0 0 #ee1d24; }\n\n.invalid-input.calendar {\n  box-shadow: inset 0 0 0 1px #ee1d24; }\n\n.upload-image i {\n  margin-right: 2px; }\n\n.upload-image input[type=\"file\"] {\n  display: none; }\n\n.upload-image label {\n  margin-right: 65px;\n  text-decoration: underline; }\n\n.upload-image__file-name {\n  white-space: nowrap;\n  cursor: default;\n  font-weight: 300;\n  font-size: 14px;\n  color: #2bb673; }\n\n.tip {\n  position: relative; }\n  .tip i {\n    position: relative;\n    z-index: 110;\n    margin-left: 5px;\n    color: #acdde0;\n    cursor: pointer; }\n    .tip i:hover {\n      color: #2bb673; }\n  .tip__text {\n    position: absolute;\n    top: 0;\n    left: 0;\n    z-index: 100;\n    display: none;\n    width: 250px;\n    padding: 20px 12px 15px;\n    line-height: 1.5;\n    background: #ffffff;\n    border-radius: 3px;\n    box-shadow: inset 0 0 0 1px #2bb673;\n    font-weight: 300;\n    font-size: 13px;\n    color: #6d6e71; }\n  .tip:focus {\n    outline: none; }\n    .tip:focus i {\n      color: #2bb673; }\n    .tip:focus .tip__text {\n      display: block; }\n\n.no-image {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  border: 1px solid #2bb673; }\n  .no-image > * {\n    font-weight: 500;\n    font-size: 30px;\n    color: #2bb673; }\n\n.captcha {\n  width: 185px;\n  height: 75px;\n  margin: 0 auto;\n  line-height: 75px;\n  text-align: center;\n  box-shadow: inset 0 0 0 1px #2bb673; }\n\n.warning-text {\n  display: flex;\n  align-items: baseline;\n  margin-bottom: 10px;\n  padding: 10px;\n  line-height: 1.5;\n  border: 1px solid #ee1d24;\n  font-weight: 300;\n  font-size: 14px;\n  color: #6d6e71; }\n  .warning-text i {\n    margin-right: 5px;\n    color: #ee1d24; }\n\n.terms {\n  position: absolute;\n  bottom: 0;\n  text-decoration: none;\n  font-style: italic;\n  border-bottom: 1px dashed #3a673d;\n  font-weight: 300;\n  font-size: 12px;\n  color: #3a673d; }\n  .terms:hover {\n    color: #2bb673; }\n  .terms:active {\n    color: #acdde0; }\n  .terms:hover {\n    border-color: #2bb673; }\n\n.map {\n  width: 100%;\n  height: 260px;\n  line-height: 260px;\n  text-align: center;\n  box-shadow: inset 0 0 0 1px #2bb673; }\n  .map > * {\n    width: 100%;\n    height: 100%;\n    border: 0; }\n\n.icon-paid {\n  color: #ffcc66; }\n\n.icon-in-search, .icon-edit {\n  color: #2bb673; }\n\n.icon-not-in-search {\n  color: #ee1d24; }\n\n.status--paid:before {\n  color: #ffcc66;\n  content: \"\\F153\";\n  position: absolute;\n  display: block;\n  font-family: \"FontAwesome\"; }\n\n.status--in-search:before {\n  color: #2bb673;\n  content: \"\\F00C\";\n  position: absolute;\n  display: block;\n  font-family: \"FontAwesome\"; }\n\n.status--not-in-search:before {\n  color: #ee1d24;\n  content: \"\\F00D\";\n  position: absolute;\n  display: block;\n  font-family: \"FontAwesome\"; }\n\n.status--paid:before, .status--in-search:before, .status--not-in-search:before {\n  position: static; }\n\n.status-clinic > * {\n  width: 16px;\n  height: 16px;\n  margin: 0 auto; }\n\n.status-clinic--inactive > * {\n  background: url(\"https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-status-inactive.svg\"); }\n\n.status-clinic--completed > * {\n  background: url(\"https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-status-completed.svg\"); }\n\n.status-clinic--registered > * {\n  background: url(\"https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-status-registered.svg\"); }\n\n.status-clinic--visited > * {\n  background: url(\"https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-status-visited.svg\"); }\n\n.form {\n  width: 100%;\n  padding: 10px 0; }\n  .form fieldset {\n    padding: 10px 0; }\n    .form fieldset > *:not(:last-child) {\n      margin-bottom: 10px; }\n  .form__options {\n    display: flex; }\n    .form__options--radio {\n      width: 315px; }\n      .form__options--radio .form__item {\n        flex-grow: 1;\n        margin-bottom: 0;\n        transition: all 0.5s ease; }\n  .form__title {\n    display: flex;\n    justify-content: center;\n    margin-bottom: 10px;\n    text-transform: uppercase;\n    font-weight: 500;\n    font-size: 20px;\n    color: #2bb673; }\n  .form__header {\n    position: relative;\n    display: block;\n    width: 100%;\n    text-transform: uppercase;\n    font-weight: 500;\n    font-size: 20px;\n    color: #a6a9ab; }\n    .form__header--lower {\n      text-transform: lowercase; }\n    .form__header .edit, .form__header .upload-image input[type=\"file\"] + label, .upload-image .form__header input[type=\"file\"] + label {\n      position: absolute;\n      top: 4px;\n      right: 0;\n      text-transform: none; }\n  .form__label, .form__item label {\n    min-width: 20%;\n    font-weight: 500;\n    font-size: 16px;\n    color: #3a673d; }\n  .form__item {\n    display: flex;\n    line-height: 33px; }\n    .form__item input[type=\"text\"],\n    .form__item input[type=\"password\"] {\n      width: 315px;\n      max-height: 33px;\n      padding: 0 10px; }\n    .form__item textarea {\n      flex-grow: 1;\n      width: 100%;\n      min-height: 150px; }\n    .form__item sup {\n      top: -5px;\n      color: #ee1d24; }\n    .form__item input[type=\"checkbox\"] + label {\n      position: relative;\n      padding-left: 20px;\n      cursor: pointer; }\n      .form__item input[type=\"checkbox\"] + label:before {\n        top: 9px;\n        left: 0;\n        width: 15px;\n        height: 15px;\n        box-shadow: inset 0 0 0 1px #2bb673; }\n    .form__item input[type=\"checkbox\"]:checked + label:after {\n      top: 13px;\n      left: 4px;\n      width: 7px;\n      height: 7px;\n      background: #2bb673; }\n    .form__item input[type=\"radio\"] + label {\n      width: 100%;\n      text-align: center;\n      background: #ffffff;\n      cursor: pointer;\n      box-shadow: inset 0 0 0 1px #2bb673;\n      transition: box-shadow 0.5s ease;\n      font-weight: 300;\n      font-size: 14px;\n      color: #6d6e71; }\n    .form__item input[type=\"radio\"]:checked + label {\n      color: #ffffff;\n      background: #2bb673; }\n    .form__item input[type=\"radio\"] + label:before {\n      border-radius: 50%; }\n    .form__item input[type=\"radio\"]:checked + label:after {\n      border-radius: 50%; }\n    .form__item .tip:hover {\n      outline: none; }\n      .form__item .tip:hover i {\n        color: #2bb673; }\n      .form__item .tip:hover .tip__text {\n        display: block; }\n    .form__item--notice {\n      line-height: 1.2;\n      color: #a6a9ab; }\n    .form__item--image {\n      align-items: center; }\n      .form__item--image img,\n      .form__item--image .no-image {\n        border-radius: 50%; }\n      .form__item--image-logo img,\n      .form__item--image-logo .no-image {\n        border-radius: 0; }\n    .form__item--full-width input,\n    .form__item--full-width input[type=\"text\"],\n    .form__item--full-width textarea {\n      flex-grow: 1;\n      width: 100%; }\n    .form__item--terms-checkbox {\n      justify-content: center;\n      margin: 20px 0;\n      font-style: italic;\n      font-weight: 300;\n      font-size: 16px; }\n      .form__item--terms-checkbox a {\n        color: inherit;\n        text-decoration: none;\n        border-bottom: 1px dashed #3a673d; }\n        .form__item--terms-checkbox a:hover, .form__item--terms-checkbox a:active {\n          color: #2bb673;\n          border-color: #2bb673; }\n  .form__value {\n    font-weight: 300;\n    font-size: 16px;\n    color: #6d6e71; }\n    .form__value--info {\n      line-height: 1.5; }\n  .form__upload-promo-image {\n    margin-bottom: 10px; }\n    .form__upload-promo-image .upload-image {\n      margin-left: 20%; }\n    .form__upload-promo-image .no-image {\n      flex-grow: 1;\n      height: 150px;\n      margin-right: 0;\n      border-radius: 0; }\n      .form__upload-promo-image .no-image > * {\n        font-size: 100px; }\n  .form__list {\n    margin-top: -10px; }\n    .form__list .form__item {\n      margin-bottom: 0; }\n      .form__list .form__item span {\n        width: 315px;\n        text-align: center;\n        border-bottom: 1px solid #2bb673;\n        font-weight: 300;\n        font-size: 14px;\n        color: #6d6e71; }\n      .form__list .form__item:last-of-type span {\n        border: 0; }\n  .form__login-help-block {\n    display: flex;\n    justify-content: space-between;\n    margin-top: 20px;\n    font-style: italic; }\n    .form__login-help-block > * {\n      font-weight: 300;\n      font-size: 14px;\n      color: #3a673d; }\n  .form__btn {\n    margin: 0 auto; }\n  .form--user-login {\n    width: 50%;\n    margin: 0 auto;\n    border-top: 0; }\n    .form--user-login .form__item {\n      display: block;\n      margin-bottom: 10px; }\n  .form--doctors-page {\n    border-top: 1px solid #2bb673; }\n    .form--doctors-page .form__item label.or {\n      color: #2bb673;\n      text-transform: uppercase; }\n    .form--doctors-page .form__item--name .rating {\n      margin-left: auto; }\n    .form--doctors-page .form__options {\n      justify-content: space-between; }\n    .form--doctors-page .calendar {\n      margin: 50px auto 15px; }\n  .form--info-page section:first-of-type {\n    margin-bottom: 10px;\n    padding-bottom: 10px;\n    border-bottom: 1px solid #2bb673; }\n  .form--info-page .form__item {\n    margin-bottom: 10px; }\n  .form--modal {\n    position: relative;\n    border-top: 0; }\n    .form--modal fieldset:not(:last-of-type) {\n      border-bottom: 1px solid #2bb673; }\n    .form--modal .form__item .add-new-line, .form--modal .form__item .schedule__btn {\n      width: 60px;\n      margin-left: 10px; }\n    .form--modal .form__login-help-block {\n      justify-content: flex-end;\n      margin-bottom: 10px; }\n  .form--promo-page .form__item .rdt input[type=\"text\"] {\n    width: 157.5px; }\n  .form--promo-page .form__item--image img {\n    flex-grow: 1;\n    height: 150px;\n    margin-right: 0;\n    border-radius: 0; }\n  .form--promo-page .form__item--image .upload-image {\n    margin-left: 20%; }\n  .form--appointments-page {\n    background: #d1ecee;\n    border-top: 1px solid #2bb673; }\n    .form--appointments-page .calendar {\n      margin: 0 auto; }\n      .form--appointments-page .calendar-times__time .status {\n        cursor: pointer; }\n  .form--make-appointment .calendar {\n    margin: 0 auto;\n    margin-bottom: 10px; }\n  .form--make-appointment .suggestion {\n    padding: 10px;\n    border: 1px dotted #2bb673;\n    font-weight: 500;\n    font-size: 16px; }\n    .form--make-appointment .suggestion__title {\n      margin-bottom: 10px;\n      color: #3a673d; }\n    .form--make-appointment .suggestion__item {\n      display: flex;\n      margin-bottom: 10px;\n      line-height: 1.5;\n      color: #6d6e71; }\n      .form--make-appointment .suggestion__item label {\n        max-width: 85%; }\n        .form--make-appointment .suggestion__item label > * {\n          display: inline-block;\n          color: #6d6e71; }\n          .form--make-appointment .suggestion__item label > *:hover {\n            color: #2bb673; }\n          .form--make-appointment .suggestion__item label > *:active {\n            color: #acdde0; }\n      .form--make-appointment .suggestion__item input[type=\"radio\"] + label {\n        position: relative;\n        padding-left: 20px;\n        cursor: pointer; }\n        .form--make-appointment .suggestion__item input[type=\"radio\"] + label:before {\n          top: 4.5px;\n          left: 0;\n          width: 15px;\n          height: 15px;\n          border-radius: 50%;\n          box-shadow: inset 0 0 0 1px #2bb673; }\n      .form--make-appointment .suggestion__item input[type=\"radio\"]:checked + label:after {\n        top: 8.5px;\n        left: 4px;\n        width: 7px;\n        height: 7px;\n        background: #2bb673;\n        border-radius: 50%; }\n    .form--make-appointment .suggestion__clinic {\n      margin-right: 10px; }\n    .form--make-appointment .suggestion__info {\n      display: flex;\n      flex-grow: 1;\n      justify-content: flex-end;\n      text-align: right; }\n    .form--make-appointment .suggestion__time {\n      margin-left: 10px; }\n\n.score-points {\n  display: flex;\n  justify-content: space-between;\n  width: 30%; }\n  .score-points > input[type=\"radio\"] + label {\n    display: block;\n    width: 38px;\n    min-width: 0;\n    height: 38px;\n    background: #2bb673;\n    border-radius: 50%;\n    box-shadow: none;\n    cursor: pointer; }\n  .score-points > input[type=\"radio\"]:checked ~ label {\n    background: #ffffff;\n    border: 1px solid #2bb673; }\n  .score-points > input[type=\"radio\"]:checked + label {\n    background: #2bb673; }\n\n.Select {\n  position: relative;\n  background: #ffffff;\n  cursor: pointer;\n  font-weight: 600;\n  font-size: 13px;\n  color: #2bb673; }\n  .Select-control {\n    position: relative;\n    display: flex; }\n  .Select > .Select-control .Select-value, .Select-placeholder {\n    position: absolute;\n    right: 0;\n    bottom: 0;\n    left: 0; }\n  .Select-placeholder {\n    color: #939598; }\n  .Select-input {\n    width: 96%;\n    outline: none; }\n    .Select-input > input {\n      box-sizing: border-box !important;\n      max-width: 96%;\n      margin-top: -1px;\n      border: 0;\n      box-shadow: none; }\n  .Select-arrow-zone, .Select-clear-zone {\n    position: relative;\n    text-align: center; }\n  .Select-clear-zone {\n    width: 15px; }\n    .Select-clear-zone:hover:before {\n      color: #ee1d24; }\n    .Select-clear-zone:before {\n      top: 10px;\n      left: 0;\n      line-height: 1;\n      color: #939598;\n      transition: all 0.5s ease;\n      font-weight: 300;\n      font-size: 12px;\n      content: \"\\F00D\";\n      position: absolute;\n      display: block;\n      font-family: \"FontAwesome\"; }\n  .Select-clear {\n    display: none; }\n  .Select-arrow {\n    display: block;\n    width: 0;\n    height: 0;\n    border-top: 8px solid #2bb673;\n    border-right: 4px solid transparent;\n    border-left: 4px solid transparent; }\n  .Select-menu-outer {\n    position: absolute;\n    top: 100%;\n    left: 0;\n    z-index: 100;\n    width: 100%;\n    margin-top: -1px;\n    background: #ffffff;\n    border: 1px solid #2bb673;\n    border-top: 1px solid #d1ecee; }\n  .Select-menu {\n    max-height: 300px;\n    overflow-y: auto; }\n  .Select-noresults, .Select-option, form .Select-search-prompt {\n    display: flex;\n    align-items: center;\n    min-height: 33px;\n    padding: 5px 7px;\n    line-height: 1.5;\n    color: #6d6e71; }\n  .Select-option, form .Select-search-prompt {\n    cursor: pointer; }\n    .Select-option.is-selected, form .is-selected.Select-search-prompt {\n      color: #2bb673; }\n    .Select-option.is-focused, form .is-focused.Select-search-prompt {\n      color: #ffffff;\n      background-color: #2bb673; }\n  .Select-noresults {\n    color: #adafb1;\n    cursor: default; }\n\n.has-value.is-pseudo-focused .Select-input {\n  opacity: 0; }\n\nform .Select {\n  width: 315px;\n  min-width: 315px;\n  height: 33px;\n  margin-bottom: 10px;\n  padding: 0 10px;\n  line-height: 33px;\n  border: 1px solid #2bb673;\n  transition: box-shadow 0.5s ease; }\n  form .Select-placeholder {\n    font-weight: 300;\n    font-size: 14px;\n    color: #6d6e71; }\n  form .Select-input > input {\n    height: 33px;\n    line-height: inherit;\n    border-top: 1px solid #2bb673;\n    border-bottom: 1px solid #2bb673;\n    transition: box-shadow 0.5s ease; }\n  form .Select-arrow-zone {\n    padding-top: 12.5px; }\n  form .Select-menu-outer {\n    left: 0;\n    margin-top: -2px; }\n  form .Select:hover {\n    box-shadow: inset 0 0 0 1px #2bb673; }\n    form .Select:hover .Select-input > input {\n      box-shadow: inset 0 1px 0 0 #2bb673, inset 0 -1px 0 0 #2bb673; }\n\n.shadow-layer {\n  position: fixed;\n  top: 0;\n  z-index: 99999;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  width: 100%;\n  height: 100%;\n  background: rgba(255, 255, 255, 0.8); }\n  .shadow-layer i {\n    margin: 30% 50%;\n    font-size: 100px;\n    color: #2bb673; }\n\n.alert {\n  position: fixed;\n  top: 0;\n  z-index: 1000;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  width: 100%;\n  height: 100%;\n  background: rgba(0, 0, 0, 0.6); }\n  .alert-block {\n    position: relative;\n    width: 500px;\n    padding: 20px 25px 20px;\n    font-size: 0;\n    line-height: 1.5;\n    text-align: center;\n    background: #ffffff;\n    font-weight: 500;\n    font-size: 16px;\n    color: #221e1f; }\n    .alert-block .alert__title {\n      text-transform: uppercase;\n      font-weight: 600;\n      font-size: 44px; }\n      .alert-block .alert__title .thin {\n        font-weight: 300; }\n    .alert-block--success {\n      box-shadow: 0 0 0 2px #2bb673; }\n      .alert-block--success .alert__title {\n        color: #2bb673; }\n    .alert-block--fail, .alert-block--confirm {\n      box-shadow: 0 0 0 2px #ee1d24; }\n      .alert-block--fail .alert__title, .alert-block--confirm .alert__title {\n        color: #ee1d24; }\n  .alert__status {\n    font-weight: 300;\n    font-size: 18px;\n    color: #6d6e71; }\n  .alert__text {\n    text-align: justify;\n    font-weight: 300;\n    font-size: 14px;\n    color: #6d6e71; }\n    .alert__text--additional {\n      margin: 20px 0 20px;\n      font-size: 18px;\n      text-align: center;\n      text-transform: uppercase; }\n    .alert__text--error {\n      margin-top: 20px;\n      color: #ee1d24; }\n      .alert__text--error a {\n        font-weight: 600; }\n    .alert__text--warning {\n      text-align: center; }\n      .alert__text--warning .attention {\n        font-weight: 600;\n        color: #ee1d24; }\n  .alert__close {\n    position: absolute;\n    top: 5px;\n    right: 5px;\n    font-size: 16px;\n    line-height: 1; }\n    .alert__close:hover {\n      color: #ee1d24; }\n    .alert__close:active {\n      color: #acdde0; }\n  .alert-info {\n    margin: 0 -25px;\n    margin-bottom: 20px;\n    padding: 10px 25px;\n    background: #d1ecee; }\n    .alert-info-block {\n      display: flex;\n      text-align: left; }\n    .alert-info__label, .alert-info__value {\n      width: 50%;\n      line-height: 2; }\n    .alert-info__label {\n      font-weight: 500;\n      font-size: 16px;\n      color: #3a673d; }\n    .alert-info__value {\n      font-weight: 500;\n      font-size: 16px;\n      color: #6d6e71; }\n    .alert-info__main:first-of-type {\n      margin-right: 15px; }\n    .alert-info__additional {\n      display: block;\n      line-height: 1.5;\n      font-weight: 300;\n      font-size: 12px;\n      color: #6d6e71; }\n  .alert .btn {\n    display: inline-block;\n    min-width: 35%;\n    margin-top: 20px; }\n    .alert .btn--center {\n      margin: auto;\n      margin-top: 20px; }\n    .alert .btn--yes {\n      margin-right: 20px; }\n    .alert .btn--no {\n      background: #ee1d24; }\n      .alert .btn--no:hover {\n        background: #c90f15; }\n      .alert .btn--no:active {\n        background: #acdde0; }\n\n.header-nav {\n  display: flex;\n  align-items: flex-end;\n  padding-right: 25px; }\n  .header-nav--promo-active {\n    position: relative; }\n    .header-nav--promo-active:after {\n      bottom: -8px;\n      left: 0;\n      z-index: 10;\n      width: 100%;\n      height: 8px;\n      background: #ee1d24; }\n  .header-nav__list {\n    display: flex;\n    flex-grow: 1; }\n  .header-nav__item {\n    max-width: 130px; }\n    .header-nav__item:first-of-type {\n      max-width: 230px;\n      padding-left: 12px;\n      background: #ffffff;\n      border-left: 1px solid #99d5d9;\n      transition: background 0.5s ease; }\n      .header-nav__item:first-of-type:hover {\n        background: #3a673d;\n        cursor: pointer; }\n        .header-nav__item:first-of-type:hover .header-nav__link {\n          color: #ffffff;\n          background: #3a673d; }\n      .header-nav__item:first-of-type:active {\n        color: #2bb673;\n        background: #d1ecee;\n        cursor: pointer; }\n        .header-nav__item:first-of-type:active .header-nav__link {\n          color: #2bb673;\n          background: #d1ecee; }\n    .header-nav__item--active .header-nav__link {\n      background: #d1ecee;\n      box-shadow: 0 1px 0 0 #d1ecee;\n      cursor: default; }\n      .header-nav__item--active .header-nav__link:hover, .header-nav__item--active .header-nav__link:active {\n        color: #2bb673;\n        background: #d1ecee; }\n    .header-nav__item--active:first-of-type {\n      background: #d1ecee;\n      box-shadow: 0 1px 0 0 #d1ecee;\n      cursor: default; }\n      .header-nav__item--active:first-of-type:hover {\n        color: #2bb673;\n        background: #d1ecee;\n        cursor: default; }\n        .header-nav__item--active:first-of-type:hover .header-nav__link {\n          color: #2bb673;\n          background: #d1ecee; }\n  .header-nav__link {\n    display: block;\n    width: 100%;\n    padding: 0 15px;\n    line-height: 40px;\n    text-decoration: none;\n    background: #ffffff;\n    border-top: 1px solid #99d5d9;\n    border-right: 1px solid #99d5d9;\n    transform: skewX(30deg);\n    transition: all 0.5s ease;\n    font-weight: 600;\n    font-size: 20px;\n    color: #2bb673; }\n    .header-nav__link-text {\n      display: block;\n      text-overflow: clip;\n      transform: skewX(-30deg);\n      max-width: 100%;\n      overflow: hidden;\n      white-space: nowrap;\n      text-overflow: ellipsis; }\n    .header-nav__link:hover {\n      color: #ffffff;\n      background: #3a673d; }\n    .header-nav__link:active {\n      color: #2bb673;\n      background: #d1ecee; }\n  .header-nav__sign-out {\n    margin-left: 15px;\n    font-size: 26px;\n    line-height: 1;\n    color: #2bb673;\n    cursor: pointer; }\n\n.select {\n  position: relative; }\n  .select__tabs {\n    display: flex;\n    margin-bottom: 1px;\n    box-shadow: -1px 0 0 0 #2bb673; }\n    .select__tabs-item:first-of-type {\n      padding-left: 8px;\n      background: #2bb673;\n      cursor: pointer;\n      transition: all 0.5s ease; }\n      .select__tabs-item:first-of-type .select__tabs-link {\n        border-right: 2px solid #ffffff; }\n      .select__tabs-item:first-of-type:hover {\n        background: #3a673d;\n        box-shadow: -1px 0 0 0 #3a673d; }\n        .select__tabs-item:first-of-type:hover .select__tabs-link {\n          background: #3a673d; }\n      .select__tabs-item:first-of-type:active {\n        background: #d1ecee;\n        box-shadow: -1px 0 0 0 #d1ecee; }\n        .select__tabs-item:first-of-type:active .select__tabs-link {\n          color: #2bb673;\n          background: #d1ecee; }\n    .select__tabs-item--active .select__tabs-link {\n      color: #2bb673;\n      background: #d1ecee; }\n      .select__tabs-item--active .select__tabs-link:hover, .select__tabs-item--active .select__tabs-link:active {\n        color: #2bb673;\n        background: #d1ecee;\n        cursor: default; }\n    .select__tabs-item--active:first-of-type {\n      background: #d1ecee;\n      box-shadow: -1px 0 0 0 #d1ecee;\n      cursor: default; }\n      .select__tabs-item--active:first-of-type:hover, .select__tabs-item--active:first-of-type:active {\n        background: #d1ecee;\n        box-shadow: -1px 0 0 0 #d1ecee; }\n        .select__tabs-item--active:first-of-type:hover .select__tabs-link, .select__tabs-item--active:first-of-type:active .select__tabs-link {\n          color: #2bb673;\n          background: #d1ecee; }\n    .select__tabs-link {\n      display: block;\n      width: 100%;\n      padding: 0 20px;\n      line-height: 30px;\n      text-decoration: none;\n      background: #2bb673;\n      transform: skewX(30deg);\n      transition: all 0.5s ease;\n      font-weight: 300;\n      font-size: 16px;\n      color: #ffffff; }\n      .select__tabs-link-text {\n        display: block;\n        transform: skewX(-30deg); }\n      .select__tabs-link:hover {\n        background: #3a673d; }\n      .select__tabs-link:active {\n        color: #2bb673;\n        background: #d1ecee; }\n  .select__search {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    line-height: 2;\n    margin-bottom: 10px;\n    padding: 15px 10px;\n    background: #ffffff;\n    box-shadow: 0 0 0 1px #2bb673; }\n    .select__search .Select {\n      min-width: 10%;\n      margin-right: 5px;\n      line-height: 1.5; }\n      .select__search .Select:first-child, .select__search .Select:nth-child(2) {\n        flex-basis: 50%; }\n      .select__search .Select:last-child {\n        margin-right: 0; }\n        .select__search .Select:last-child .Select-menu-outer {\n          right: 0;\n          width: 100%; }\n      .select__search .Select-control {\n        box-shadow: 0 1px 0 0 #d1ecee; }\n        .select__search .Select-control:hover {\n          box-shadow: 0 1px 0 0 #2bb673; }\n      .select__search .Select-placeholder, .select__search .Select-value {\n        max-width: 90%;\n        overflow: hidden;\n        white-space: nowrap;\n        text-overflow: ellipsis; }\n      .select__search .Select-arrow-zone {\n        padding-top: 2px; }\n      .select__search .Select-clear-zone:before {\n        top: 0; }\n      .select__search .Select-menu-outer {\n        width: 150%; }\n    .select__search-btn {\n      min-width: 15%;\n      background: #2bb673;\n      font-weight: 300;\n      font-size: 16px;\n      color: #ffffff;\n      border-radius: 3px;\n      transition: background 0.5s ease;\n      text-align: center;\n      text-decoration: none; }\n      .select__search-btn i {\n        margin-right: 2px; }\n      .select__search-btn:hover {\n        background: #3a673d; }\n      .select__search-btn:active {\n        background: #d1ecee; }\n    .select__search--index .select__form {\n      width: 100%;\n      display: flex;\n      justify-content: space-between;\n      align-items: center;\n      line-height: 2; }\n  .select__period {\n    display: flex; }\n    .select__period-label {\n      display: inline-block;\n      line-height: 33px;\n      font-weight: 500;\n      font-size: 16px;\n      color: #3a673d; }\n    .select__period .rdt input[type=\"text\"] {\n      width: 145px;\n      margin-left: 15px; }\n    .select__period .rdt:first-of-type .rdtPicker {\n      left: 15px; }\n    .select__period .rdt:last-of-type .rdtPicker {\n      right: 0; }\n  .select .cancel {\n    position: absolute;\n    right: 0;\n    bottom: 0;\n    margin: 0; }\n\n.breadcrumbs {\n  margin-bottom: 10px;\n  line-height: 2;\n  font-weight: 300;\n  font-size: 12px; }\n  .breadcrumbs__list {\n    display: flex; }\n  .breadcrumbs__item {\n    position: relative;\n    color: #2bb673; }\n    .breadcrumbs__item:not(:last-of-type) {\n      margin-right: 10px; }\n      .breadcrumbs__item:not(:last-of-type) .breadcrumbs__link {\n        padding-right: 10px; }\n      .breadcrumbs__item:not(:last-of-type):after {\n        content: \"/\";\n        top: 0;\n        right: 0; }\n    .breadcrumbs__item:last-of-type .breadcrumbs__link {\n      color: #a6a9ab;\n      cursor: default; }\n  .breadcrumbs__link {\n    display: block;\n    color: #2bb673;\n    text-decoration: none; }\n    .breadcrumbs__link:hover {\n      color: #3a673d; }\n    .breadcrumbs__link:active {\n      color: #acdde0; }\n\n.filters {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  padding: 10px 0;\n  line-height: 33px;\n  border-top: 1px solid #99d5d9;\n  font-weight: 300;\n  font-size: 13px; }\n  .filters__found-items {\n    font-weight: 500; }\n    .filters__found-items > * {\n      display: inline-block; }\n  .filters__number {\n    margin-right: 5px;\n    padding: 0 5px;\n    font-size: 20px;\n    color: #ffffff;\n    background: #2bb673;\n    border-radius: 3px; }\n  .filters__value {\n    color: #3a673d; }\n  .filters__sort, .filters__type {\n    font-style: italic; }\n    .filters__sort > *, .filters__type > * {\n      margin-right: 5px; }\n      .filters__sort > *:last-child, .filters__type > *:last-child {\n        margin-right: 0; }\n    .filters__sort-item, .filters__type-item {\n      color: #939598; }\n  .filters__sort-item {\n    position: relative;\n    text-decoration: none; }\n    .filters__sort-item--active {\n      color: #2bb673; }\n    .filters__sort-item--active:after, .filters__sort-item:hover:after {\n      right: 0;\n      bottom: -20px;\n      width: 100%;\n      height: 3px;\n      background: #2bb673; }\n  .filters__label {\n    font-weight: 500;\n    color: #6d6e71; }\n  .filters__search {\n    width: 30%; }\n    .filters__search .Select {\n      height: 33px;\n      padding: 0 10px;\n      line-height: 33px;\n      border: 1px solid #2bb673;\n      transition: box-shadow 0.5s ease; }\n      .filters__search .Select-placeholder {\n        font-weight: 300;\n        font-size: 14px;\n        color: #3a673d; }\n      .filters__search .Select-input > input {\n        height: 33px;\n        line-height: inherit;\n        border-top: 1px solid #2bb673;\n        border-bottom: 1px solid #2bb673;\n        transition: box-shadow 0.5s ease; }\n      .filters__search .Select-arrow-zone {\n        padding-top: 12.5px; }\n      .filters__search .Select:hover {\n        box-shadow: inset 0 0 0 1px #2bb673; }\n        .filters__search .Select:hover .Select-input > input {\n          box-shadow: inset 0 1px 0 0 #2bb673, inset 0 -1px 0 0 #2bb673; }\n  .filters__type {\n    display: flex; }\n    .filters__type-item input[type=\"radio\"] + label {\n      position: relative;\n      padding-left: 20px;\n      cursor: pointer; }\n      .filters__type-item input[type=\"radio\"] + label:before {\n        top: 9px;\n        left: 0;\n        width: 15px;\n        height: 15px;\n        border-radius: 50%;\n        box-shadow: inset 0 0 0 1px #2bb673; }\n    .filters__type-item input[type=\"radio\"]:checked + label:after {\n      top: 13px;\n      left: 4px;\n      width: 7px;\n      height: 7px;\n      background: #2bb673;\n      border-radius: 50%; }\n    .filters__type-item input[type=\"checkbox\"] + label {\n      position: relative;\n      padding-left: 20px;\n      cursor: pointer; }\n      .filters__type-item input[type=\"checkbox\"] + label:before {\n        top: 9px;\n        left: 0;\n        width: 15px;\n        height: 15px;\n        box-shadow: inset 0 0 0 1px #2bb673; }\n    .filters__type-item input[type=\"checkbox\"]:checked + label:after {\n      top: 13px;\n      left: 4px;\n      width: 7px;\n      height: 7px;\n      background: #2bb673; }\n\n.side-filters {\n  font-weight: 500;\n  font-size: 14px; }\n  .side-filters__header {\n    margin-bottom: 10px;\n    font-size: 14px;\n    color: #3a673d; }\n  .side-filters__item {\n    margin-bottom: 5px; }\n  .side-filters__link {\n    line-height: 1.5;\n    color: #2bb673;\n    text-decoration: none; }\n    .side-filters__link:hover {\n      color: #3a673d; }\n    .side-filters__link:active {\n      color: #acdde0; }\n    .side-filters__link--no-link {\n      color: #6d6e71; }\n      .side-filters__link--no-link:hover, .side-filters__link--no-link:active {\n        color: #6d6e71; }\n\n.btn {\n  display: block;\n  max-width: 30%;\n  line-height: 44px;\n  color: #ffffff;\n  background: #2bb673;\n  border: 0;\n  transform: skewX(30deg);\n  transition: background 0.5s ease;\n  font-weight: 600;\n  font-size: 19px; }\n  .btn > * {\n    display: block;\n    padding: 0 30px;\n    text-overflow: clip;\n    transform: skewX(-30deg);\n    max-width: 100%;\n    overflow: hidden;\n    white-space: nowrap;\n    text-overflow: ellipsis; }\n  .btn:hover {\n    background: #3a673d; }\n  .btn:active {\n    background: #acdde0; }\n  .btn--small {\n    line-height: 33px;\n    font-weight: 300;\n    font-size: 14px; }\n  .btn--right {\n    margin-right: 10px;\n    margin-left: auto;\n    line-height: 33px;\n    font-weight: 300;\n    font-size: 14px; }\n  .btn--center {\n    margin: 0 auto; }\n\n.schedule {\n  position: relative;\n  display: flex;\n  flex-flow: row wrap;\n  margin: 0 -15px 10px;\n  background: #ffffff; }\n  .schedule > div:not(.calendar) {\n    padding-right: 10px;\n    padding-left: 15px; }\n  .schedule:before {\n    top: 70px;\n    left: 15px;\n    width: 97%;\n    height: 2px;\n    background: #2bb673; }\n  .schedule__info {\n    display: flex;\n    flex: 1 0 100%;\n    justify-content: space-between;\n    font-size: 16px;\n    line-height: 32px;\n    color: #ffffff;\n    background: #2bb673; }\n    .schedule__info-text {\n      font-size: 12px; }\n  .schedule__block {\n    width: 50%;\n    color: #3a673d; }\n    .schedule__block--left {\n      position: relative; }\n      .schedule__block--left:before {\n        right: 0;\n        width: 2px;\n        height: 100%;\n        background: #2bb673; }\n      .schedule__block--left:after {\n        top: 100%;\n        right: -5px;\n        width: 0;\n        height: 0;\n        border-top: 20px solid #2bb673;\n        border-right: 6px solid transparent;\n        border-left: 6px solid transparent; }\n    .schedule__block--right {\n      padding-left: 10px !important; }\n    .schedule__block-title {\n      font-size: 16px;\n      line-height: 3; }\n  .schedule__labels {\n    display: flex;\n    align-items: center;\n    align-items: flex-start;\n    font-size: 8px; }\n  .schedule__day {\n    display: flex;\n    align-items: center;\n    height: 40px; }\n    .schedule__day-title {\n      width: 8%;\n      text-transform: uppercase; }\n  .schedule__time-line {\n    display: flex;\n    align-items: center;\n    height: 25px;\n    font-size: 9px;\n    line-height: 25px;\n    text-align: center; }\n    .schedule__time-line *:not(:first-child) {\n      border-bottom: 1px solid #2bb673; }\n    .schedule__time-line:last-of-type * {\n      border: 0; }\n  .schedule__item {\n    flex-grow: 1;\n    width: 60px; }\n    .schedule__item div,\n    .schedule__item input[type=\"text\"] {\n      width: inherit;\n      margin: auto; }\n    .schedule__item input[type=\"text\"] {\n      line-height: 30px; }\n    .schedule__item--interval {\n      width: 30px; }\n      .schedule__item--interval input[type=\"text\"] {\n        width: inherit; }\n  .schedule__btn {\n    flex-grow: 1;\n    width: 60px; }\n\n.calendar {\n  display: flex;\n  flex-direction: column;\n  justify-content: space-between;\n  width: 360px;\n  padding: 10px;\n  box-shadow: 0 0 0 1px #acdde0;\n  font-weight: 600;\n  font-size: 14px; }\n  .calendar .today {\n    box-shadow: inset 0 0 0 2px #727679; }\n  .calendar .busy, .calendar .calendar-times__time .status.busy, .calendar-times__time .calendar .status.busy {\n    background-color: #ee1d24;\n    cursor: default; }\n    .calendar .busy.today {\n      box-shadow: inset 0 0 0 2px #990c10; }\n  .calendar .chosen, .calendar .calendar-times__time .status.chosen, .calendar-times__time .calendar .status.chosen {\n    background-color: #3a673d; }\n    .calendar .chosen.today {\n      box-shadow: inset 0 0 0 2px #28462a; }\n  .calendar .another-month {\n    cursor: default;\n    opacity: 0.5; }\n  .calendar__title {\n    text-align: center;\n    text-transform: uppercase;\n    font-weight: 500;\n    font-size: 16px;\n    color: #3a673d; }\n    .calendar__title .tip {\n      text-align: left;\n      text-transform: none; }\n  .calendar-legend > span, .calendar-month, .calendar__caption {\n    color: #2bb673; }\n  .calendar-legend > span, .calendar__caption {\n    font-weight: 300;\n    font-size: 12px; }\n  .calendar-month {\n    position: relative;\n    min-width: 40%;\n    margin: 0 auto;\n    line-height: 3;\n    text-align: center;\n    cursor: pointer; }\n    .calendar-month__arrow-left, .calendar-month__arrow-right {\n      position: absolute;\n      top: 15px;\n      width: 0;\n      height: 0;\n      border-top: 6px solid transparent;\n      border-bottom: 6px solid transparent;\n      cursor: pointer; }\n    .calendar-month__arrow-left {\n      left: 0;\n      border-right: 7px solid #2bb673; }\n    .calendar-month__arrow-right {\n      right: 0;\n      border-left: 7px solid #2bb673; }\n  .calendar-week {\n    display: flex;\n    flex-wrap: wrap;\n    justify-content: space-between; }\n    .calendar-week__day {\n      width: 47px;\n      height: 40px;\n      margin-bottom: 1.83333px;\n      padding-top: 21px;\n      padding-right: 5px;\n      text-align: right;\n      color: #ffffff;\n      background: #a6a9ab;\n      cursor: pointer; }\n  .calendar__caption {\n    line-height: 3;\n    text-align: center; }\n  .calendar-times {\n    display: flex;\n    flex-wrap: wrap;\n    justify-content: center; }\n    .calendar-times__time {\n      margin-right: 1.83333px;\n      margin-bottom: 5px; }\n      .calendar-times__time .status {\n        width: 47px;\n        height: 15px;\n        background: #a6a9ab;\n        cursor: pointer; }\n      .calendar-times__time .period {\n        line-height: 2;\n        font-weight: 300;\n        font-size: 8px;\n        color: #221e1f; }\n  .calendar-legend {\n    display: flex;\n    justify-content: flex-end;\n    margin-top: 10px;\n    text-align: right; }\n    .calendar-legend span {\n      position: relative;\n      margin-left: 25px;\n      padding-right: 15px; }\n    .calendar-legend__chosen {\n      color: #3a673d; }\n    .calendar-legend__busy {\n      color: #ee1d24; }\n    .calendar-legend__empty {\n      color: #a6a9ab; }\n    .calendar-legend span:after {\n      top: 5px;\n      right: 0;\n      width: 7px;\n      height: 7px; }\n    .calendar-legend__chosen:after {\n      background-color: #3a673d; }\n    .calendar-legend__busy:after {\n      background-color: #ee1d24; }\n    .calendar-legend__empty:after {\n      background-color: #a6a9ab; }\n\n.chosen-specs {\n  display: flex;\n  flex-grow: 1;\n  flex-wrap: wrap;\n  justify-content: flex-end;\n  font-weight: 300;\n  font-size: 12px;\n  color: #2bb673; }\n  .chosen-specs__item {\n    margin-bottom: 10px;\n    margin-left: 10px;\n    padding-right: 15px;\n    padding-left: 8px;\n    line-height: 33px;\n    cursor: pointer;\n    box-shadow: inset 0 0 0 1px #2bb673;\n    transition: all 0.5s ease; }\n    .chosen-specs__item:last-child {\n      margin-right: 0; }\n    .chosen-specs__item:hover {\n      color: #ee1d24;\n      box-shadow: inset 0 0 0 1px #ee1d24; }\n      .chosen-specs__item:hover .Select-clear-zone:before {\n        color: #ee1d24; }\n    .chosen-specs__item span:not(.Select-clear-zone) {\n      padding-right: 5px; }\n    .chosen-specs__item .Select-clear-zone:before {\n      top: 2px;\n      color: #2bb673; }\n\n.rdt {\n  position: relative;\n  color: #3a673d; }\n\n.rdtPicker {\n  position: absolute;\n  z-index: 99999 !important;\n  display: none;\n  width: 250px;\n  margin-top: 1px;\n  padding: 4px;\n  background: #ffffff;\n  border: 1px solid #f9f9f9;\n  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); }\n\n.rdtOpen .rdtPicker {\n  display: block; }\n\n.rdtStatic .rdtPicker {\n  position: static;\n  box-shadow: none; }\n\n.rdtPicker .rdtTimeToggle {\n  display: none;\n  text-align: center; }\n\n.rdtPicker table {\n  width: 100%;\n  margin: 0; }\n\n.rdtPicker td,\n.rdtPicker th {\n  height: 28px;\n  text-align: center; }\n\n.rdtPicker td {\n  cursor: pointer; }\n  .rdtPicker td.rdtDay:hover, .rdtPicker td.rdtToday:hover, .rdtPicker td.rdtHour:hover, .rdtPicker td.rdtMinute:hover, .rdtPicker td.rdtSecond:hover {\n    background: #eeeeee;\n    cursor: pointer; }\n\n.rdtPicker .rdtTimeToggle:hover {\n  background: #eeeeee;\n  cursor: pointer; }\n\n.rdtPicker td.rdtOld, .rdtPicker td.rdtNew {\n  color: #999999; }\n\n.rdtPicker td.rdtToday {\n  position: relative; }\n  .rdtPicker td.rdtToday:before {\n    content: \"\";\n    position: absolute;\n    right: 4px;\n    bottom: 4px;\n    display: inline-block;\n    border-top-color: rgba(0, 0, 0, 0.2);\n    border-bottom: 8px solid #2bb673;\n    border-left: 8px solid transparent; }\n\n.rdtPicker td.rdtActive {\n  color: #ffffff;\n  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.25);\n  background-color: #2bb673; }\n  .rdtPicker td.rdtActive:hover {\n    color: #ffffff;\n    text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.25);\n    background-color: #2bb673; }\n  .rdtPicker td.rdtActive.rdtToday:before {\n    border-bottom-color: #ffffff; }\n\n.rdtPicker td.rdtDisabled {\n  color: #999999;\n  background: none;\n  cursor: not-allowed; }\n  .rdtPicker td.rdtDisabled:hover {\n    color: #999999;\n    background: none;\n    cursor: not-allowed; }\n\n.rdtPicker td span.rdtOld {\n  color: #999999; }\n\n.rdtPicker td span.rdtDisabled {\n  color: #999999;\n  background: none;\n  cursor: not-allowed; }\n  .rdtPicker td span.rdtDisabled:hover {\n    color: #999999;\n    background: none;\n    cursor: not-allowed; }\n\n.rdtPicker th {\n  border-bottom: 1px solid #f9f9f9; }\n\n.rdtPicker .dow {\n  width: 14.2857%;\n  border-bottom: none; }\n\n.rdtPicker th.rdtSwitch {\n  width: 100px; }\n\n.rdtPicker th.rdtNext, .rdtPicker th.rdtPrev {\n  font-size: 21px;\n  vertical-align: top; }\n\n.rdtPrev span,\n.rdtNext span {\n  display: block; }\n\n.rdtPicker th.rdtDisabled {\n  color: #999999;\n  background: none;\n  cursor: not-allowed; }\n  .rdtPicker th.rdtDisabled:hover {\n    color: #999999;\n    background: none;\n    cursor: not-allowed; }\n\n.rdtPicker thead tr:first-child th {\n  cursor: pointer; }\n  .rdtPicker thead tr:first-child th:hover {\n    background: #eeeeee; }\n\n.rdtPicker tfoot {\n  border-top: 1px solid #f9f9f9; }\n\n.rdtPicker button {\n  background: none;\n  border: none;\n  cursor: pointer; }\n  .rdtPicker button:hover {\n    background-color: #eeeeee; }\n\n.rdtPicker thead button {\n  width: 100%;\n  height: 100%; }\n\ntd.rdtMonth, td.rdtYear {\n  width: 25%;\n  height: 50px;\n  cursor: pointer; }\n\ntd.rdtMonth:hover, td.rdtYear:hover {\n  background: #eeeeee; }\n\n.rdtCounters {\n  display: inline-block; }\n  .rdtCounters > div {\n    float: left; }\n\n.rdtCounter {\n  width: 40px;\n  height: 100px; }\n\n.rdtCounterSeparator {\n  line-height: 100px; }\n\n.rdtCounter .rdtBtn {\n  display: block;\n  height: 40%;\n  line-height: 40px;\n  cursor: pointer;\n  -webkit-touch-callout: none;\n  /* iOS Safari */ }\n  .rdtCounter .rdtBtn:hover {\n    background: #eeeeee; }\n\n.rdtCounter .rdtCount {\n  height: 20%;\n  font-size: 1.2em; }\n\n.rdtMilli {\n  width: 48px;\n  padding-left: 8px;\n  vertical-align: middle; }\n  .rdtMilli input {\n    width: 100%;\n    margin-top: 37px;\n    font-size: 1.2em; }\n\n.rdtDayPart {\n  margin-top: 43px; }\n\n.vacation {\n  width: 50%; }\n  .vacation.schedule:before {\n    width: 95%; }\n  .vacation .schedule__block {\n    width: 100%; }\n  .vacation .schedule__day div:after {\n    display: none; }\n  .vacation .schedule__item {\n    width: 150px; }\n    .vacation .schedule__item input[type=\"text\"] {\n      width: inherit; }\n  .vacation .schedule__time-line * {\n    border-bottom: 1px solid #2bb673; }\n  .vacation .schedule__time-line:last-of-type * {\n    border: 0; }\n  .vacation .rdtPicker {\n    width: 250px; }\n  .vacation .rdtDays {\n    width: auto; }\n\n.show-label {\n  display: block;\n  width: 20%;\n  margin-bottom: 10px;\n  cursor: pointer;\n  font-weight: 500;\n  font-size: 16px;\n  color: #3a673d; }\n  .show-label:after {\n    border-bottom: 1px dashed #3a673d; }\n  .show-label:hover:after {\n    border-bottom: 1px dashed #2bb673; }\n  .show-label--vacation:after {\n    content: \"Choose vacation\"; }\n  .show-label--schedule:after {\n    content: \"Mostrar h\\F3rario\"; }\n  .show-label--map:after {\n    content: \"Show map\"; }\n  .show-label--question {\n    width: 100%;\n    color: #6d6e71;\n    text-decoration: underline; }\n  .show-label:hover {\n    color: #2bb673; }\n\n.show-input {\n  display: none; }\n  .show-input:not(checked) ~ .schedule,\n  .show-input:not(checked) ~ .vacation,\n  .show-input:not(checked) ~ .map {\n    display: none; }\n  .show-input--vacation:checked ~ .vacation {\n    display: flex; }\n  .show-input--vacation:checked ~ .show-label--vacation:after {\n    content: \"Hide vacation\"; }\n  .show-input--schedule:checked ~ .schedule {\n    display: flex; }\n  .show-input--schedule:checked ~ .show-label--schedule:after {\n    content: \"Fechar h\\F3rario\"; }\n  .show-input--map:checked ~ .map {\n    display: block; }\n  .show-input--map:checked ~ .show-label--map:after {\n    content: \"Hide map\"; }\n\n.admin-list {\n  margin-bottom: 10px; }\n  .admin-list__line {\n    display: flex;\n    flex-wrap: wrap;\n    background: #ffffff;\n    border-bottom: 1px solid #d1ecee; }\n    .admin-list__line.disabled {\n      position: relative;\n      opacity: 1; }\n      .admin-list__line.disabled:before {\n        content: \"Eliminado\";\n        top: 68px;\n        left: -18px;\n        text-transform: uppercase;\n        transform: rotate(-90deg);\n        transform-origin: top left;\n        opacity: 0.5;\n        font-weight: 500;\n        font-size: 12px;\n        color: #6d6e71; }\n      .admin-list__line.disabled > *:not(:last-of-type) {\n        opacity: 0.5; }\n      .admin-list__line.disabled > * a {\n        visibility: visible;\n        font-weight: 300;\n        font-size: 14px;\n        color: #2bb673; }\n      .admin-list__line.disabled--expired:before {\n        content: \"Pasado\";\n        top: 60px; }\n    .admin-list__line--labels {\n      background: #d1ecee;\n      border-top: 1px solid #2bb673; }\n  .admin-list__block {\n    display: flex;\n    flex-grow: 1;\n    flex-direction: column;\n    justify-content: center;\n    width: 20%;\n    padding: 0 10px;\n    text-align: center;\n    border-left: 1px solid #d1ecee; }\n    .admin-list__block:first-of-type, .admin-list__block:nth-of-type(2) {\n      align-self: flex-start;\n      text-align: left; }\n      .admin-list__block:first-of-type .admin-list__item, .admin-list__block:nth-of-type(2) .admin-list__item {\n        margin-top: 10px;\n        margin-bottom: 5px; }\n    .admin-list__block:first-of-type {\n      border-left: 0; }\n  .admin-list--reviews .admin-list__block:nth-of-type(3) {\n    max-width: 10%; }\n  .admin-list--reviews .admin-list__block:nth-of-type(4) {\n    max-width: 15%; }\n  .admin-list--reviews .admin-list__block:last-of-type {\n    min-width: 20%; }\n  .admin-list--reviews .admin-list__block .rating__block {\n    margin-left: 0;\n    color: #2bb673;\n    font-style: italic; }\n  .admin-list--appointments .admin-list__block:nth-of-type(2) {\n    min-width: 30%; }\n  .admin-list--appointments .admin-list__block:nth-of-type(3) {\n    min-width: 15%; }\n    .admin-list--appointments .admin-list__block:nth-of-type(3) > * {\n      display: flex;\n      justify-content: space-around; }\n      .admin-list--appointments .admin-list__block:nth-of-type(3) > * span:last-of-type {\n        color: #221e1f; }\n  .admin-list--appointments .admin-list__block:last-of-type {\n    max-width: 20%; }\n  .admin-list--registered-clinics .admin-list__line {\n    flex-wrap: nowrap; }\n    .admin-list--registered-clinics .admin-list__line--labels {\n      border-bottom: 0; }\n  .admin-list--registered-clinics .admin-list__block:first-of-type {\n    width: 30%;\n    border-right: 1px solid #d1ecee; }\n  .admin-list--registered-clinics .admin-list__block:nth-of-type(2) {\n    width: 20%;\n    border-left: 0; }\n  .admin-list--registered-clinics .admin-list__block:nth-of-type(3), .admin-list--registered-clinics .admin-list__block:nth-of-type(4), .admin-list--registered-clinics .admin-list__block:nth-of-type(5) {\n    width: 15%; }\n  .admin-list--registered-clinics .admin-list__block.status {\n    max-width: 5%;\n    padding: 0 5px; }\n  .admin-list--registered-clinics .admin-list__block:last-of-type {\n    width: 5%; }\n  .admin-list__title {\n    height: 32px;\n    line-height: 2;\n    background: #d1ecee;\n    font-weight: 500;\n    font-size: 16px;\n    color: #3a673d; }\n  .admin-list__item {\n    max-width: 100%;\n    overflow: hidden;\n    line-height: 1.2;\n    text-overflow: ellipsis;\n    font-weight: 500;\n    font-size: 16px;\n    color: #6d6e71; }\n  .admin-list__additional {\n    line-height: 1.5;\n    font-weight: 300;\n    font-size: 12px;\n    color: #6d6e71; }\n    .admin-list__additional:last-of-type {\n      margin-bottom: 10px; }\n\n.promotion__item {\n  padding: 10px 0; }\n\n.promotion__block {\n  display: flex; }\n\n.promotion__valid {\n  align-self: center;\n  min-width: 20%;\n  margin-right: 10px;\n  font-weight: 500;\n  font-size: 16px;\n  color: #3a673d; }\n  .promotion__valid-text {\n    display: block;\n    text-align: center; }\n    .promotion__valid-text--date {\n      font-size: 30px; }\n\n.promotion__banner {\n  width: 100%;\n  text-align: right; }\n  .promotion__banner img {\n    width: 100%;\n    height: 150px; }\n\n.promotion__header {\n  width: 100%;\n  margin-bottom: 10px; }\n\n.promotion__title {\n  text-transform: uppercase;\n  font-weight: 500;\n  font-size: 20px;\n  color: #3a673d; }\n\n.promotion__specs {\n  text-transform: lowercase;\n  font-weight: 300;\n  font-size: 14px;\n  color: #2bb673; }\n\n.promotion__describe {\n  margin-top: 10px;\n  font-weight: 300;\n  font-size: 14px;\n  color: #6d6e71; }\n\n.promotion--user .promotion__item {\n  border-top: 1px solid #99d5d9; }\n  .promotion--user .promotion__item:last-of-type {\n    border-bottom: 1px solid #99d5d9; }\n\n.promotion--admin .promotion__item {\n  border-top: 1px solid #2bb673; }\n  .promotion--admin .promotion__item:last-of-type {\n    border-bottom: 1px solid #2bb673; }\n\n.doctor__item {\n  position: relative;\n  display: flex;\n  flex-wrap: wrap;\n  background: #ffffff;\n  font-weight: 300;\n  font-size: 14px;\n  color: #6d6e71; }\n\n.doctor__section {\n  width: 100%; }\n  .doctor__section:first-of-type {\n    margin-top: 10px;\n    border-top: 1px solid #d1ecee; }\n  .doctor__section:not(:last-of-type) {\n    border-bottom: 1px solid #d1ecee; }\n\n.doctor__image {\n  width: 20%; }\n  .doctor__image img {\n    max-width: 115px;\n    height: 115px;\n    border: 1px solid #d1ecee;\n    border-radius: 50%; }\n  .doctor__image--clinic-image img {\n    border-radius: 0; }\n\n.doctor__block {\n  position: relative;\n  flex-grow: 1;\n  width: 75%; }\n  .doctor__block .edit, .doctor__block .upload-image input[type=\"file\"] + label, .upload-image .doctor__block input[type=\"file\"] + label {\n    position: absolute;\n    right: 0;\n    bottom: 0; }\n\n.doctor__header {\n  line-height: 2;\n  text-transform: uppercase;\n  font-weight: 500;\n  font-size: 18px;\n  color: #3a673d; }\n\n.doctor__title {\n  display: flex;\n  justify-content: space-between; }\n\n.doctor__name, .doctor__contacts-clinic {\n  display: flex;\n  justify-content: space-between;\n  align-items: center; }\n  .doctor__name > *, .doctor__contacts-clinic > * {\n    text-decoration: none;\n    font-weight: 600;\n    font-size: 18px;\n    color: #3a673d; }\n\n.doctor__contacts {\n  font-weight: 500; }\n  .doctor__contacts-clinic {\n    margin-bottom: 10px;\n    font-size: 16px; }\n  .doctor__contacts-item {\n    display: flex;\n    flex-wrap: wrap; }\n    .doctor__contacts-item > * {\n      margin-bottom: 10px; }\n    .doctor__contacts-item .show-label {\n      width: 15%;\n      margin-left: auto;\n      text-align: right; }\n  .doctor__contacts-title {\n    width: 10%;\n    margin-right: 10px;\n    color: #2bb673; }\n  .doctor__contacts-data {\n    max-width: 70%; }\n\n.doctor__specs {\n  width: 50%;\n  line-height: 1.5;\n  color: #2bb673; }\n\n.doctor__describe {\n  margin: 10px 0;\n  font-weight: 300; }\n\n.doctor__additional {\n  display: inline-block; }\n  .doctor__additional-value {\n    margin-left: 5px;\n    font-weight: 600;\n    color: #2bb673; }\n  .doctor__additional--experience {\n    margin-right: 20%; }\n\n.doctor__clinics-list {\n  margin-top: 10px; }\n\n.doctor .btn > * {\n  padding: 0 20px; }\n\n.doctor__extra-block {\n  flex-grow: 1;\n  width: 100%;\n  margin: 0 -10px;\n  padding: 10px;\n  line-height: 1.2; }\n  .doctor__extra-block-item {\n    display: flex; }\n    .doctor__extra-block-item:not(:last-of-type) {\n      margin-bottom: 10px; }\n    .doctor__extra-block-item-label {\n      min-width: 20%;\n      font-weight: 500;\n      font-size: 16px;\n      color: #3a673d; }\n  .doctor__extra-block-list {\n    font-weight: 300;\n    font-size: 16px;\n    color: #6d6e71; }\n    .doctor__extra-block-list-item:not(:last-of-type) {\n      margin-bottom: 5px; }\n\n.doctor__tabs {\n  display: flex;\n  margin-left: 10px; }\n  .doctor__tabs-item {\n    margin-right: 2px; }\n    .doctor__tabs-item--active .doctor__tabs-link {\n      color: #2bb673;\n      background: #ffffff; }\n      .doctor__tabs-item--active .doctor__tabs-link:hover, .doctor__tabs-item--active .doctor__tabs-link:active {\n        color: #2bb673;\n        background: #ffffff;\n        cursor: default; }\n  .doctor__tabs-link {\n    display: block;\n    width: 100%;\n    padding: 0 20px;\n    line-height: 30px;\n    text-decoration: none;\n    background: #2bb673;\n    transform: skewX(30deg);\n    transition: all 0.5s ease;\n    font-weight: 300;\n    font-size: 16px;\n    color: #ffffff; }\n    .doctor__tabs-link-text {\n      display: block;\n      transform: skewX(-30deg); }\n    .doctor__tabs-link:hover {\n      background: #3a673d; }\n    .doctor__tabs-link:active {\n      color: #2bb673;\n      background: #d1ecee; }\n\n.doctor .admin-list__block {\n  padding: 0;\n  border-left: 0; }\n  .doctor .admin-list__block:nth-of-type(2) {\n    align-self: stretch;\n    max-width: 20%;\n    text-align: center; }\n  .doctor .admin-list__block:last-of-type .admin-list__item {\n    text-align: right; }\n\n.doctor .admin-list__line {\n  border-bottom: 0; }\n  .doctor .admin-list__line:not(:last-of-type) {\n    border-bottom: 1px dashed #e1e2e3; }\n\n.doctor .admin-list__line--labels, .doctor .admin-list__title,\n.doctor .admin-list .review {\n  background: #ffffff; }\n\n.doctor .admin-list .review {\n  padding: 0; }\n  .doctor .admin-list .review__block {\n    border: 0; }\n\n.doctor--user .doctor__item {\n  padding: 10px 0;\n  border-top: 1px solid #99d5d9; }\n  .doctor--user .doctor__item:last-of-type {\n    border-bottom: 1px solid #99d5d9; }\n\n.doctor--user .doctor__name, .doctor--user .doctor__contacts-clinic {\n  max-width: 70%; }\n\n.doctor--user .doctor__image a {\n  text-decoration: none; }\n\n.doctor--user .doctor__image .no-image {\n  width: 115px;\n  height: 115px;\n  border-radius: 50%; }\n  .doctor--user .doctor__image .no-image > * {\n    font-size: 60px; }\n\n.doctor--user .doctor__image--clinic-image .no-image {\n  border-radius: 0; }\n\n.doctor--admin .doctor__item {\n  padding: 10px;\n  border-top: 1px solid #2bb673; }\n  .doctor--admin .doctor__item:last-of-type {\n    border-bottom: 1px solid #2bb673; }\n\n.doctor--user-rating .doctor__title, .doctor--user-rating .doctor__specs {\n  margin-bottom: 10px; }\n\n.doctor--doctor-page {\n  margin-top: 10px; }\n  .doctor--doctor-page .rating {\n    text-align: right; }\n  .doctor--doctor-page .doctor__describe {\n    margin: 0;\n    margin-bottom: 10px; }\n  .doctor--doctor-page .promotion__item {\n    border: 0;\n    border-bottom: 1px dashed #e1e2e3; }\n    .doctor--doctor-page .promotion__item:last-of-type {\n      border: 0; }\n  .doctor--doctor-page .Select {\n    height: 33px;\n    line-height: 33px;\n    margin: 10px 0;\n    padding: 0 10px;\n    border: 1px solid #2bb673;\n    transition: box-shadow 0.5s ease; }\n    .doctor--doctor-page .Select-input {\n      width: 100%; }\n      .doctor--doctor-page .Select-input > input {\n        height: 33px;\n        line-height: inherit;\n        border-top: 1px solid #2bb673;\n        border-bottom: 1px solid #2bb673;\n        transition: box-shadow 0.5s ease; }\n    .doctor--doctor-page .Select-value, .doctor--doctor-page .Select-placeholder {\n      top: 0; }\n    .doctor--doctor-page .Select-placeholder {\n      height: 33px;\n      line-height: inherit; }\n    .doctor--doctor-page .Select-arrow-zone {\n      padding-top: 12.5px; }\n    .doctor--doctor-page .Select:hover {\n      box-shadow: inset 0 0 0 1px #2bb673; }\n      .doctor--doctor-page .Select:hover .Select-input > input {\n        box-shadow: inset 0 1px 0 0 #2bb673, inset 0 -1px 0 0 #2bb673; }\n\n.doctor--recommend .doctor__item {\n  border-top: 1px dashed #e1e2e3; }\n  .doctor--recommend .doctor__item:last-of-type {\n    border-bottom: 0; }\n  .doctor--recommend .doctor__item:last-of-type {\n    margin-bottom: -10px; }\n\n.doctor--recommend .doctor__specs {\n  margin-bottom: 10px; }\n\n.doctor--recommend .doctor__image img, .doctor--recommend .doctor__image .no-image {\n  max-width: 90px;\n  max-height: 90px; }\n\n.doctor--recommend .doctor__image .no-image > * {\n  font-size: 45px; }\n\n.doctor--clinic-page .doctor__item {\n  border-bottom: 1px dashed #e1e2e3; }\n  .doctor--clinic-page .doctor__item:last-of-type {\n    border: 0;\n    margin-bottom: -10px; }\n\n.doctor--clinic-page .btn {\n  margin-top: 10px; }\n\n.rating {\n  font-weight: 500;\n  color: #939598;\n  font-style: italic; }\n  .rating__block {\n    display: inline-block; }\n    .rating__block:last-child {\n      margin-left: 20px; }\n  .rating__value {\n    margin-right: 2px;\n    font-size: 26px; }\n  .rating__name, .rating__overall {\n    position: relative; }\n  .rating__name {\n    top: -10px;\n    margin-right: 2px;\n    font-size: 10px; }\n  .rating__overall {\n    top: -10px;\n    left: 4px;\n    font-size: 12px; }\n    .rating__overall:before {\n      content: \"/\";\n      top: 0;\n      left: -4px;\n      line-height: normal; }\n\n.review {\n  padding-left: 10px;\n  background: #d1ecee; }\n  .review__block {\n    padding: 10px 0; }\n    .review__block:first-of-type {\n      border-bottom: 1px solid #e1e2e3; }\n  .review__title {\n    line-height: 1.5;\n    font-weight: 500;\n    font-size: 16px;\n    color: #3a673d; }\n  .review__describe {\n    font-weight: 300;\n    font-size: 14px;\n    color: #6d6e71; }\n  .review .rating {\n    display: flex;\n    cursor: default; }\n    .review .rating:hover {\n      color: #939598; }\n    .review .rating:active {\n      color: #acdde0; }\n    .review .rating__block {\n      display: block;\n      margin-right: 50px; }\n      .review .rating__block--total {\n        margin-right: 0;\n        margin-left: auto; }\n    .review .rating__item {\n      margin-right: 10px;\n      font-style: normal;\n      font-weight: 500;\n      font-size: 16px;\n      color: #3a673d; }\n    .review .rating__value {\n      font-weight: 500;\n      font-size: 24px;\n      color: #939598; }\n  .review-controls {\n    display: flex;\n    align-items: center;\n    padding: 0;\n    box-shadow: none; }\n    .review-controls-options {\n      display: flex;\n      width: 200px; }\n      .review-controls-options .review-controls__item {\n        flex-grow: 1; }\n        .review-controls-options .review-controls__item:first-of-type {\n          margin-right: 0; }\n    .review-controls__item {\n      margin-bottom: 0; }\n      .review-controls__item span {\n        margin-right: 30px;\n        font-weight: 500;\n        font-size: 16px;\n        color: #6d6e71; }\n      .review-controls__item:first-of-type {\n        margin-right: 50px; }\n\n.counter {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  min-height: 150px;\n  margin-top: 50px; }\n  .counter__item {\n    text-align: center;\n    color: #99d5d9; }\n  .counter__number {\n    font-family: \"Korolev Compressed\", Tahoma, Arial, sans-serif;\n    font-weight: 300;\n    font-size: 60px; }\n  .counter__value {\n    display: inline-block;\n    padding: 0 5px;\n    line-height: 1.5;\n    font-family: \"Korolev Condensed\", Tahoma, Arial, sans-serif;\n    border-radius: 3px;\n    font-weight: 300;\n    font-size: 16px; }\n    .counter__value:hover {\n      color: #ffffff;\n      text-decoration: none;\n      background: #99d5d9; }\n    .counter__value:active {\n      background: #d1ecee; }\n\n.additional-page {\n  font-weight: 300;\n  font-size: 16px;\n  color: #6d6e71; }\n  .additional-page__header {\n    margin-bottom: 10px;\n    font-weight: 500;\n    font-size: 20px;\n    color: #3a673d; }\n  .additional-page__list-item {\n    margin-bottom: 30px; }\n    .additional-page__list-item-header {\n      font-weight: 300;\n      font-size: 18px;\n      text-decoration: underline; }\n  .additional-page__question-list {\n    margin-left: 70px; }\n  .additional-page__text {\n    margin-bottom: 10px; }\n\n.price {\n  font-weight: 500;\n  font-size: 16px;\n  color: #3a673d; }\n  .price__line {\n    display: flex;\n    background: #d1ecee; }\n    .price__line:not(:last-of-type) {\n      margin-bottom: 10px; }\n  .price__block {\n    display: flex;\n    flex-direction: column;\n    padding: 15px 0; }\n    .price__block:first-of-type {\n      width: 15%;\n      background: #2bb673; }\n    .price__block:nth-of-type(2), .price__block:nth-of-type(3) {\n      width: 35%; }\n    .price__block:nth-of-type(2) {\n      padding-left: 30px; }\n    .price__block:last-of-type {\n      width: 25%;\n      padding-right: 30px;\n      text-transform: uppercase;\n      text-align: right; }\n      .price__block:last-of-type .price__item > *:first-of-type {\n        font-size: 24px;\n        margin-bottom: 20px; }\n      .price__block:last-of-type .price__item > *:nth-of-type(2) {\n        font-weight: 600;\n        font-size: 30px;\n        margin-bottom: 10px; }\n      .price__block:last-of-type .price__item > *:last-of-type {\n        font-size: 20px; }\n    .price__block:not(:first-of-type) .price__item {\n      height: 100%; }\n      .price__block:not(:first-of-type) .price__item:not(:last-of-type) {\n        margin-bottom: 10px; }\n    .price__block--title {\n      position: relative;\n      text-transform: uppercase;\n      min-height: 150px;\n      font-weight: 500;\n      font-size: 30px;\n      color: #ffffff; }\n      .price__block--title .price__item {\n        position: absolute;\n        top: 50%;\n        left: 50%;\n        display: flex;\n        min-width: 110%;\n        transform: translateX(-50%) translateY(-50%) rotate(-90deg); }\n    .price__block--for-free {\n      position: relative; }\n      .price__block--for-free:before {\n        right: 0;\n        top: 25%;\n        border-top: 80px solid #2bb673;\n        border-left: 40px solid transparent;\n        height: 0;\n        width: 250px; }\n      .price__block--for-free:after {\n        content: \"Gr\\E1tis\";\n        position: absolute;\n        display: block;\n        right: 30px;\n        top: 27.5%;\n        font-weight: 500;\n        font-size: 60px;\n        color: #ffffff; }\n  .price__item > * {\n    display: block; }\n  .price__small-text {\n    font-size: 12px; }\n\n.page-nav {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  margin-top: 50px; }\n  .page-nav__item {\n    margin: 0 2.5px; }\n    .page-nav__item > * {\n      display: block;\n      width: 100%;\n      min-width: 30px;\n      height: 30px;\n      line-height: 30px;\n      text-align: center;\n      text-decoration: none;\n      background: #ffffff;\n      box-shadow: inset 0 0 0 1px #2bb673;\n      transition: all 0.5s ease;\n      font-weight: 600;\n      font-size: 14px;\n      color: #2bb673; }\n    .page-nav__item:hover > * {\n      color: #ffffff;\n      background: #3a673d;\n      box-shadow: inset 0 0 0 1px #3a673d; }\n    .page-nav__item:active > * {\n      color: #acdde0;\n      background: none;\n      box-shadow: inset 0 0 0 1px #acdde0; }\n    .page-nav__item--active > * {\n      color: #ffffff;\n      background: #2bb673;\n      cursor: default; }\n    .page-nav__item--active:hover > * {\n      color: #ffffff;\n      background: #2bb673;\n      box-shadow: none; }\n    .page-nav__item--skip > * {\n      font-size: 20px;\n      background: none;\n      box-shadow: none;\n      cursor: default; }\n    .page-nav__item--skip:hover > *,\n    .page-nav__item--skip:active > * {\n      color: #2bb673;\n      background: none;\n      box-shadow: none; }\n  .page-nav__switch-page {\n    margin: 0 5px; }\n    .page-nav__switch-page > * {\n      position: relative;\n      text-decoration: none;\n      transition: all 0.5s ease;\n      font-weight: 300;\n      font-size: 14px;\n      color: #2bb673; }\n      .page-nav__switch-page > *:hover {\n        color: #3a673d; }\n      .page-nav__switch-page > *:active {\n        color: #acdde0; }\n    .page-nav__switch-page--prev > *:before,\n    .page-nav__switch-page--next > *:after {\n      top: 0;\n      font-size: 18px;\n      cursor: pointer; }\n    .page-nav__switch-page--prev > *:before {\n      left: -10px;\n      content: \"\\F104\";\n      position: absolute;\n      display: block;\n      font-family: \"FontAwesome\"; }\n    .page-nav__switch-page--next > *:after {\n      right: -10px;\n      content: \"\\F105\";\n      position: absolute;\n      display: block;\n      font-family: \"FontAwesome\"; }\n\n.page-footer {\n  font-size: 0; }\n  .page-footer .logo {\n    margin: 0 auto;\n    margin-bottom: 50px; }\n  .page-footer__block {\n    text-align: center; }\n    .page-footer__block > * {\n      font-weight: 300;\n      font-size: 16px; }\n    .page-footer__block:not(:last-child) {\n      margin-bottom: 20px; }\n  .page-footer__item {\n    display: inline-block; }\n    .page-footer__item:not(:last-of-type) .page-footer__link {\n      border-right: 1px solid #2bb673; }\n  .page-footer__link {\n    padding: 0 10px;\n    color: #2bb673;\n    text-decoration: none;\n    transition: all 0.5s ease; }\n    .page-footer__link:hover {\n      color: #ffffff;\n      background: #2bb673;\n      border-radius: 3px; }\n  .page-footer__social {\n    display: inline-block;\n    width: 30px;\n    height: 30px;\n    margin: 0 10px;\n    background-repeat: no-repeat;\n    background-size: contain; }\n    .page-footer__social--facebook {\n      background-image: url(\"https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-facebook.svg\"); }\n    .page-footer__social--twitter {\n      background-image: url(\"https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-twitter.svg\"); }\n    .page-footer__social--linkedin {\n      background-image: url(\"https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-linkedin.svg\"); }\n    .page-footer__social--google {\n      background-image: url(\"https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-google.svg\"); }\n  .page-footer__copyright {\n    color: #ffffff; }\n\n.error {\n  padding: 150px 0;\n  text-align: center; }\n  .error__image {\n    display: block;\n    width: 480px;\n    height: 210px;\n    margin: 0 auto;\n    background-repeat: no-repeat;\n    background-size: contain; }\n    .error__image--404 {\n      background-image: url(\"https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/img-error-404.svg\"); }\n    .error__image--500 {\n      background-image: url(\"https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/img-error-500.svg\"); }\n  .error__title {\n    text-transform: uppercase;\n    font-weight: 500;\n    font-size: 40px;\n    color: #2bb673; }\n  .error__text {\n    font-weight: 300;\n    font-size: 16px;\n    color: #6d6e71; }\n\n.stats__item {\n  display: flex;\n  justify-content: space-between;\n  padding: 20px 0;\n  padding-right: 20px;\n  line-height: 1;\n  border-bottom: 1px solid #2bb673; }\n  .stats__item:last-of-type {\n    box-shadow: none; }\n  .stats__item--graph {\n    display: block; }\n    .stats__item--graph .stats__title {\n      margin-bottom: 10px; }\n    .stats__item--graph .stats-rating {\n      display: flex;\n      align-items: baseline; }\n    .stats__item--graph .stats__current-month {\n      flex-grow: 1; }\n\n.stats__block-name {\n  margin-left: 60px;\n  line-height: 1.2; }\n\n.stats__title {\n  margin-bottom: 50px;\n  text-transform: uppercase;\n  font-weight: 500;\n  font-size: 22px;\n  color: #2bb673; }\n  .stats__title .usual-font {\n    color: #221e1f; }\n\n.stats__name {\n  font-weight: 500;\n  font-size: 16px;\n  color: #3a673d; }\n\n.stats__spec {\n  font-weight: 300;\n  font-size: 12px;\n  color: #2bb673; }\n\n.stats__current-month {\n  font-weight: 500;\n  font-size: 45px;\n  color: #2bb673; }\n\n.stats__graph {\n  height: 360px;\n  margin-right: -20px;\n  line-height: 360px;\n  text-align: center;\n  box-shadow: inset 0 0 0 1px #2bb673;\n  font-weight: 500;\n  font-size: 50px;\n  color: #3a673d; }\n\n.stats-rating {\n  font-style: italic; }\n  .stats-rating > * {\n    position: relative; }\n  .stats-rating__title, .stats-rating__value, .stats-rating__overall, .stats-rating__period {\n    color: #3a673d; }\n  .stats-rating__title {\n    bottom: 20px;\n    font-weight: 300;\n    font-size: 18px; }\n  .stats-rating__value {\n    font-weight: 500;\n    font-size: 110px; }\n  .stats-rating__overall, .stats-rating__period {\n    bottom: 50px;\n    font-weight: 300;\n    font-size: 34px; }\n  .stats-rating__reviews-title {\n    bottom: 70px;\n    margin-left: 15px;\n    font-weight: 300;\n    font-size: 8px;\n    color: #939598; }\n  .stats-rating__reviews-number {\n    bottom: 60px;\n    font-weight: 500;\n    font-size: 26px;\n    color: #939598; }\n\n.legend {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  margin-bottom: 10px;\n  padding: 0 10px;\n  background: #ffffff;\n  font-weight: 300;\n  font-size: 16px;\n  color: #6d6e71; }\n  .legend__list {\n    display: flex;\n    flex-wrap: wrap;\n    justify-content: space-between;\n    font-weight: 300;\n    font-size: 12px; }\n  .legend__item {\n    flex-grow: 1;\n    width: 25%;\n    line-height: 3; }\n    .legend__item:last-of-type {\n      line-height: 33px; }\n    .legend__item img {\n      vertical-align: middle; }\n    .legend__item i {\n      width: 16px;\n      text-align: center;\n      font-weight: 300;\n      font-size: 16px; }\n    .legend__item span {\n      margin-left: 2px; }\n    .legend__item .form__item {\n      margin-bottom: 0; }\n      .legend__item .form__item input[type=\"checkbox\"] + label {\n        font-weight: 300;\n        font-size: 12px;\n        color: #6d6e71; }\n", ""]);
+	exports.push([module.id, "@charset \"UTF-8\";\n/*Normalize*/\n/**\n * 1. Set default font family to sans-serif.\n * 2. Prevent iOS text size adjust after orientation change, without disabling\n *    user zoom.\n */\nhtml {\n  box-sizing: border-box;\n  font-family: sans-serif;\n  /* 1 */\n  -webkit-text-size-adjust: 100%;\n  /* 2 */\n  -ms-text-size-adjust: 100%;\n  /* 2 */ }\n\n*,\n*:before,\n*:after {\n  box-sizing: border-box; }\n\n* {\n  margin: 0;\n  padding: 0; }\n\n/**\n * Remove default margin.\n */\nbody {\n  margin: 0;\n  padding: 0; }\n\n/* HTML5 display definitions\n   ========================================================================== */\n/**\n * Correct `block` display not defined for any HTML5 element in IE 8/9.\n * Correct `block` display not defined for `details` or `summary` in IE 10/11\n * and Firefox.\n * Correct `block` display not defined for `main` in IE 11.\n */\narticle,\naside,\ndetails,\nfigcaption,\nfigure,\nfooter,\nheader,\nhgroup,\nmain,\nmenu,\nnav,\nsection,\nsummary {\n  display: block; }\n\n/**\n * 1. Correct `inline-block` display not defined in IE 8/9.\n * 2. Normalize vertical alignment of `progress` in Chrome, Firefox, and Opera.\n */\naudio,\ncanvas,\nprogress,\nvideo {\n  display: inline-block;\n  /* 1 */\n  vertical-align: baseline;\n  /* 2 */ }\n\n/**\n * Prevent modern browsers from displaying `audio` without controls.\n * Remove excess height in iOS 5 devices.\n */\naudio:not([controls]) {\n  display: none;\n  height: 0; }\n\n/**\n * Address `[hidden]` styling not present in IE 8/9/10.\n * Hide the `template` element in IE 8/9/11, Safari, and Firefox < 22.\n */\n[hidden],\ntemplate {\n  display: none; }\n\n/* Links\n   ========================================================================== */\n/**\n * Remove the gray background color from active links in IE 10.\n */\na {\n  text-decoration: underline;\n  background-color: transparent;\n  cursor: pointer; }\n\n/**\n * Improve readability when focused and also mouse hovered in all browsers.\n */\na:active,\na:hover {\n  outline: 0; }\n\n/* Text-level semantics\n   ========================================================================== */\n/**\n * Address styling not present in IE 8/9/10/11, Safari, and Chrome.\n */\nabbr[title] {\n  border-bottom: 1px dotted; }\n\n/**\n * Address style set to `bolder` in Firefox 4+, Safari, and Chrome.\n */\nb,\nstrong {\n  font-weight: bold; }\n\n/**\n * Address styling not present in Safari and Chrome.\n */\ndfn {\n  font-style: italic; }\n\n/**\n * Address variable `h1` font-size and margin within `section` and `article`\n * contexts in Firefox 4+, Safari, and Chrome.\n */\nh1 {\n  /*font-size: 2em;\n  margin: 0.67em 0;*/ }\n\nh1,\nh2,\nh3,\nh4,\np,\nul {\n  margin: 0;\n  padding: 0; }\n\nul {\n  list-style: none; }\n\n/**\n * Address styling not present in IE 8/9.\n */\nmark {\n  color: #000000;\n  background: #ffff00; }\n\n/**\n * Address inconsistent and variable font size in all browsers.\n */\nsmall {\n  font-size: 80%; }\n\n/**\n * Prevent `sub` and `sup` affecting `line-height` in all browsers.\n */\nsub,\nsup {\n  position: relative;\n  font-size: 75%;\n  line-height: 0;\n  vertical-align: baseline; }\n\nsub {\n  bottom: -0.25em; }\n\n/* Embedded content\n   ========================================================================== */\n/**\n * Remove border when inside `a` element in IE 8/9/10.\n */\nimg {\n  max-width: 100%;\n  height: auto;\n  vertical-align: bottom;\n  border: 0; }\n\n/**\n * Correct overflow not hidden in IE 9/10/11.\n */\nsvg:not(:root) {\n  overflow: hidden; }\n\n/* Grouping content\n   ========================================================================== */\n/**\n * Address margin not present in IE 8/9 and Safari.\n */\n/**\n * Address differences between Firefox and other browsers.\n */\nhr {\n  box-sizing: content-box;\n  height: 0; }\n\n/**\n * Contain overflow in all browsers.\n */\npre {\n  overflow: auto; }\n\n/**\n * Address odd `em`-unit font size rendering in all browsers.\n */\ncode,\nkbd,\npre,\nsamp {\n  font-size: 1em;\n  font-family: monospace, monospace; }\n\n/* Forms\n   ========================================================================== */\n/**\n * Known limitation: by default, Chrome and Safari on OS X allow very limited\n * styling of `select`, unless a `border` property is set.\n */\n/**\n * 1. Correct color not being inherited.\n *    Known issue: affects color of disabled elements.\n * 2. Correct font properties not being inherited.\n * 3. Address margins set differently in Firefox 4+, Safari, and Chrome.\n */\nbutton,\ninput,\noptgroup,\nselect,\ntextarea {\n  margin: 0;\n  /* 3 */\n  padding: 0;\n  font: inherit;\n  /* 2 */\n  color: inherit;\n  /* 1 */\n  outline: none; }\n\n/**\n * Address `overflow` set to `hidden` in IE 8/9/10/11.\n */\nbutton {\n  overflow: visible;\n  border: 0; }\n\n/**\n * Address inconsistent `text-transform` inheritance for `button` and `select`.\n * All other form control elements do not inherit `text-transform` values.\n * Correct `button` style inheritance in Firefox, IE 8/9/10/11, and Opera.\n * Correct `select` style inheritance in Firefox.\n */\nbutton,\nselect {\n  text-transform: none; }\n\n/**\n * 1. Avoid the WebKit bug in Android 4.0.* where (2) destroys native `audio`\n *    and `video` controls.\n * 2. Correct inability to style clickable `input` types in iOS.\n * 3. Improve usability and consistency of cursor style between image-type\n *    `input` and others.\n */\nbutton,\nhtml input[type=\"button\"],\ninput[type=\"reset\"],\ninput[type=\"submit\"] {\n  cursor: pointer;\n  /* 3 */\n  -webkit-appearance: button;\n  /* 2 */ }\n\n/**\n * Re-set default cursor for disabled elements.\n */\nbutton[disabled],\nhtml input[disabled] {\n  cursor: default; }\n\n/**\n * Remove inner padding and border in Firefox 4+.\n */\nbutton::-moz-focus-inner,\ninput::-moz-focus-inner {\n  padding: 0;\n  border: 0;\n  outline: none; }\n\n/**\n * Address Firefox 4+ setting `line-height` on `input` using `!important` in\n * the UA stylesheet.\n */\ninput {\n  line-height: normal; }\n\n/**\n * It's recommended that you don't attempt to style these elements.\n * Firefox's implementation doesn't respect box-sizing, padding, or width.\n *\n * 1. Address box sizing set to `content-box` in IE 8/9/10.\n * 2. Remove excess padding in IE 8/9/10.\n */\ninput[type=\"checkbox\"],\ninput[type=\"radio\"] {\n  box-sizing: border-box;\n  /* 1 */\n  padding: 0;\n  /* 2 */ }\n\n/**\n * Fix the cursor style for Chrome's increment/decrement buttons. For certain\n * `font-size` values of the `input`, it causes the cursor style of the\n * decrement button to change from `default` to `text`.\n */\ninput[type=\"number\"]::-webkit-inner-spin-button,\ninput[type=\"number\"]::-webkit-outer-spin-button {\n  height: auto; }\n\n/**\n * 1. Address `appearance` set to `searchfield` in Safari and Chrome.\n * 2. Address `box-sizing` set to `border-box` in Safari and Chrome\n *    (include `-moz` to future-proof).\n */\ninput[type=\"search\"] {\n  box-sizing: border-box;\n  -webkit-appearance: textfield;\n  /* 1 */\n  /* 2 */ }\n\n/**\n * Remove inner padding and search cancel button in Safari and Chrome on OS X.\n * Safari (but not Chrome) clips the cancel button when the search input has\n * padding (and `textfield` appearance).\n */\ninput[type=\"search\"]::-webkit-search-cancel-button,\ninput[type=\"search\"]::-webkit-search-decoration {\n  -webkit-appearance: none; }\n\n/**\n * Define consistent border, margin, and padding.\n */\nfieldset {\n  margin: 0;\n  padding: 0;\n  border: 0; }\n\n/**\n * 1. Correct `color` not being inherited in IE 8/9/10/11.\n * 2. Remove padding so people aren't caught out if they zero out fieldsets.\n */\nlegend {\n  padding: 0;\n  /* 2 */\n  border: 0;\n  /* 1 */ }\n\n/**\n * Remove default vertical scrollbar in IE 8/9/10/11.\n */\ntextarea {\n  overflow: auto; }\n\n/**\n * Don't inherit the `font-weight` (applied by a rule above).\n * NOTE: the default cannot safely be changed in Chrome and Safari on OS X.\n */\noptgroup {\n  font-weight: bold; }\n\n/* Tables\n   ========================================================================== */\n/**\n * Remove most spacing between table cells.\n */\ntable {\n  border-collapse: collapse;\n  border-spacing: 0; }\n\ntd,\nth {\n  padding: 0; }\n\n.invisible, input[type=\"checkbox\"],\ninput[type=\"radio\"], .shadow-layer.invisible, .alert.invisible {\n  display: none !important; }\n\n.mixin-pseudo, .form__item input[type=\"checkbox\"] + label:before, .form__item input[type=\"checkbox\"]:checked + label:after, .form--make-appointment .suggestion__item input[type=\"radio\"] + label:before, .form--make-appointment .suggestion__item input[type=\"radio\"]:checked + label:after, .header-nav--promo-active:after, .breadcrumbs__item:not(:last-of-type):after, .filters__sort-item--active:after, .filters__sort-item:hover:after, .filters__type-item input[type=\"radio\"] + label:before, .filters__type-item input[type=\"radio\"]:checked + label:after, .filters__type-item input[type=\"checkbox\"] + label:before, .filters__type-item input[type=\"checkbox\"]:checked + label:after, .schedule:before, .schedule__block--left:before, .schedule__block--left:after, .calendar-legend span:after, .admin-list__line.disabled:before, .rating__overall:before, .price__block--for-free:before {\n  content: \"\";\n  position: absolute;\n  display: block; }\n\n.mixin-inline-block, .cancel, .form__item input[type=\"checkbox\"] + label, .form--make-appointment .suggestion__item input[type=\"radio\"] + label, .filters__type-item input[type=\"radio\"] + label, .filters__type-item input[type=\"checkbox\"] + label {\n  display: inline-block;\n  vertical-align: baseline; }\n\n.mixin-image-forms, .no-image, .form__item--image img,\n.form__item--image .no-image {\n  width: 70px;\n  height: 70px;\n  margin-right: 20px; }\n\nhtml {\n  overflow-y: scroll; }\n\nbody {\n  position: relative;\n  display: flex;\n  justify-content: center;\n  background-color: #ffffff;\n  background-image: url(\"https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/main_bg.png\"); }\n\n* {\n  font-family: \"Korolev\", Tahoma, Arial, sans-serif; }\n\np {\n  line-height: normal; }\n\nbutton {\n  background: none;\n  cursor: pointer; }\n\ninput,\ntextarea {\n  display: block; }\n\ninput[type=\"password\"],\ninput[type=\"text\"],\ntextarea {\n  background: #ffffff;\n  border: 1px solid #2bb673;\n  font-weight: 300;\n  font-size: 14px;\n  color: #6d6e71;\n  transition: box-shadow 0.5s ease; }\n  input[type=\"password\"]:hover,\n  input[type=\"text\"]:hover,\n  textarea:hover {\n    box-shadow: inset 0 0 0 1px #2bb673; }\n  input[type=\"password\"]:focus,\n  input[type=\"text\"]:focus,\n  textarea:focus {\n    box-shadow: inset 0 0 0 1px #2bb673; }\n\ninput[type=\"password\"],\ninput[type=\"text\"] {\n  height: 33px;\n  line-height: 33px;\n  text-align: center; }\n\ntextarea {\n  margin: 0;\n  padding: 10px;\n  line-height: 1.5;\n  resize: vertical; }\n\n#react_target {\n  display: flex;\n  justify-content: center; }\n\n.container {\n  width: 900px; }\n  .container .main,\n  .container .page-footer {\n    padding: 30px 25px; }\n  .container .main--center {\n    display: flex; }\n    .container .main--center .main__content {\n      width: 100%;\n      margin: auto; }\n  .container--user {\n    display: flex;\n    flex-direction: column;\n    min-height: 100vh;\n    margin: 0 auto;\n    box-shadow: 0 0 10px 0 #a6a9ab;\n    background: #ffffff; }\n    .container--user .page-header {\n      position: relative;\n      display: flex;\n      justify-content: space-between;\n      align-items: center;\n      min-height: 100px;\n      padding: 20px 25px; }\n      .container--user .page-header__login {\n        margin-left: auto;\n        border-radius: 3px;\n        padding: 0 10px;\n        font-size: 18px;\n        line-height: 33px;\n        background: #acdde0;\n        color: #ffffff;\n        text-decoration: none; }\n        .container--user .page-header__login i {\n          margin-right: 5px; }\n        .container--user .page-header__login:hover {\n          background: #87cdd2; }\n    .container--user .page-header,\n    .container--user .page-footer {\n      background: #d1ecee; }\n    .container--user .main {\n      position: relative;\n      flex: 1 0 auto; }\n      .container--user .main__content {\n        display: flex; }\n        .container--user .main__content-wrapper {\n          display: flex;\n          justify-content: space-between;\n          align-items: center; }\n        .container--user .main__content-header {\n          max-width: 75%;\n          text-transform: uppercase;\n          font-weight: 500;\n          font-size: 30px;\n          color: #2bb673; }\n        .container--user .main__content-additional > * {\n          font-weight: 300;\n          font-size: 16px;\n          color: #2bb673; }\n        .container--user .main__content-block {\n          flex-grow: 1;\n          flex-basis: 75%; }\n      .container--user .main__side-block {\n        flex-basis: 20%;\n        margin-left: 10px;\n        padding-left: 10px;\n        border-left: 1px solid #2bb673; }\n      .container--user .main__page-title {\n        display: flex;\n        align-items: center;\n        text-transform: uppercase;\n        font-weight: 500;\n        font-size: 76px;\n        color: #2bb673; }\n        .container--user .main__page-title--lower {\n          margin-left: 10px;\n          font-size: 24px; }\n        .container--user .main__page-title--none {\n          text-transform: none; }\n      .container--user .main .select {\n        margin-top: 30px;\n        margin-bottom: 50px; }\n    .container--user .promo-btn, .container--user .header-nav__promo {\n      position: absolute;\n      z-index: 10;\n      bottom: -25px;\n      right: 25px; }\n  .container--admin {\n    margin: 30px auto; }\n    .container--admin .main {\n      background: #d1ecee; }\n      .container--admin .main__header {\n        margin-bottom: 10px; }\n        .container--admin .main__header .logo {\n          margin-bottom: 10px;\n          margin-left: auto; }\n    .container--admin .page-footer {\n      background: #bee4e7; }\n\n.promo-btn, .header-nav__promo {\n  padding: 0 10px;\n  text-align: center;\n  text-transform: uppercase;\n  text-decoration: none;\n  background: #ee1d24;\n  transition: background 0.5s ease;\n  font-weight: 600;\n  font-size: 20px;\n  color: #ffffff; }\n  .promo-btn:hover, .header-nav__promo:hover {\n    background: #2bb673; }\n  .promo-btn:active, .header-nav__promo:active {\n    background: #d1ecee; }\n\n.index-header {\n  margin-top: 20px;\n  margin-bottom: 50px; }\n  .index-header__item {\n    text-align: center;\n    text-transform: uppercase;\n    font-weight: 300;\n    font-size: 40px;\n    color: #2bb673; }\n    .index-header__item:last-of-type {\n      font-size: 30px; }\n\n.add-edit {\n  display: block;\n  margin-bottom: 10px;\n  line-height: 40px;\n  text-align: center;\n  text-transform: uppercase;\n  text-decoration: none;\n  background: #2bb673;\n  transition: background 0.5s ease;\n  font-weight: 500;\n  font-size: 24px;\n  color: #ffffff; }\n  .add-edit:hover {\n    background: #3a673d; }\n  .add-edit:active {\n    background: #acdde0; }\n  .add-edit i {\n    margin-right: 5px; }\n\n.add-new-line, .schedule__btn {\n  text-align: center;\n  font-weight: 300;\n  font-size: 14px;\n  color: #2bb673; }\n  .add-new-line:hover, .schedule__btn:hover {\n    color: #3a673d; }\n  .add-new-line:active, .schedule__btn:active {\n    color: #acdde0; }\n  .add-new-line i:hover, .schedule__btn i:hover {\n    color: #ee1d24; }\n  .add-new-line i:active, .schedule__btn i:active {\n    color: #acdde0; }\n\n.cancel {\n  margin-bottom: 10px;\n  padding: 0 10px;\n  line-height: 33px;\n  text-decoration: none;\n  background: #ee1d24;\n  border-radius: 3px;\n  transition: background 0.5s ease;\n  font-weight: 500;\n  font-size: 16px;\n  color: #ffffff; }\n  .cancel i {\n    margin-right: 3px; }\n  .cancel:hover, .cancel:active {\n    background: #c90f15; }\n\n.disabled {\n  opacity: 0.5; }\n  .disabled * {\n    cursor: default; }\n  .disabled a {\n    visibility: hidden; }\n\n.edit, .upload-image input[type=\"file\"] + label {\n  cursor: pointer;\n  transition: all 0.5s ease;\n  font-weight: 300;\n  font-size: 14px;\n  color: #2bb673; }\n  .edit:hover, .upload-image input[type=\"file\"] + label:hover {\n    color: #3a673d; }\n  .edit:active, .upload-image input[type=\"file\"] + label:active {\n    color: #acdde0; }\n  .edit i, .upload-image input[type=\"file\"] + label i {\n    margin-right: 2px; }\n  .edit--cancel {\n    color: #ee1d24; }\n    .edit--cancel:hover {\n      color: #c90f15; }\n    .edit--cancel:active {\n      color: #acdde0; }\n\n.logo {\n  display: block;\n  width: 100px;\n  height: 30px;\n  background: url(\"https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/logo.svg\") no-repeat center center;\n  background-size: contain; }\n\n.invalid-input input[type=\"text\"],\n.invalid-input input[type=\"password\"],\n.invalid-input textarea,\n.invalid-input .Select {\n  color: #ee1d24;\n  border: 1px solid #ee1d24; }\n  .invalid-input input[type=\"text\"]:hover,\n  .invalid-input input[type=\"password\"]:hover,\n  .invalid-input textarea:hover,\n  .invalid-input .Select:hover {\n    color: #ee1d24; }\n  .invalid-input input[type=\"text\"]:active,\n  .invalid-input input[type=\"password\"]:active,\n  .invalid-input textarea:active,\n  .invalid-input .Select:active {\n    color: #acdde0; }\n  .invalid-input input[type=\"text\"]:hover,\n  .invalid-input input[type=\"password\"]:hover,\n  .invalid-input textarea:hover,\n  .invalid-input .Select:hover {\n    box-shadow: inset 0 0 0 1px #ee1d24; }\n  .invalid-input input[type=\"text\"]:focus,\n  .invalid-input input[type=\"password\"]:focus,\n  .invalid-input textarea:focus,\n  .invalid-input .Select:focus {\n    color: #ee1d24;\n    box-shadow: inset 0 0 0 1px #ee1d24; }\n\n.invalid-input .Select input {\n  border-top: 1px solid #ee1d24;\n  border-bottom: 1px solid #ee1d24; }\n\n.invalid-input .Select:hover .Select-input > input {\n  box-shadow: inset 0 1px 0 0 #ee1d24, inset 0 -1px 0 0 #ee1d24; }\n\n.invalid-input.calendar {\n  box-shadow: inset 0 0 0 1px #ee1d24; }\n\n.upload-image i {\n  margin-right: 2px; }\n\n.upload-image input[type=\"file\"] {\n  display: none; }\n\n.upload-image label {\n  margin-right: 65px;\n  text-decoration: underline; }\n\n.upload-image__file-name {\n  white-space: nowrap;\n  cursor: default;\n  font-weight: 300;\n  font-size: 14px;\n  color: #2bb673; }\n\n.tip {\n  position: relative; }\n  .tip i {\n    position: relative;\n    z-index: 110;\n    margin-left: 5px;\n    color: #acdde0;\n    cursor: pointer; }\n    .tip i:hover {\n      color: #2bb673; }\n  .tip__text {\n    position: absolute;\n    top: 0;\n    left: 0;\n    z-index: 100;\n    display: none;\n    width: 250px;\n    padding: 20px 12px 15px;\n    line-height: 1.5;\n    background: #ffffff;\n    border-radius: 3px;\n    box-shadow: inset 0 0 0 1px #2bb673;\n    font-weight: 300;\n    font-size: 13px;\n    color: #6d6e71; }\n  .tip:focus {\n    outline: none; }\n    .tip:focus i {\n      color: #2bb673; }\n    .tip:focus .tip__text {\n      display: block; }\n\n.no-image {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  border: 1px solid #2bb673; }\n  .no-image > * {\n    font-weight: 500;\n    font-size: 30px;\n    color: #2bb673; }\n\n.captcha {\n  width: 185px;\n  height: 75px;\n  margin: 0 auto;\n  line-height: 75px;\n  text-align: center;\n  box-shadow: inset 0 0 0 1px #2bb673; }\n\n.warning-text {\n  display: flex;\n  align-items: baseline;\n  margin-bottom: 10px;\n  padding: 10px;\n  line-height: 1.5;\n  border: 1px solid #ee1d24;\n  font-weight: 300;\n  font-size: 14px;\n  color: #6d6e71; }\n  .warning-text i {\n    margin-right: 5px;\n    color: #ee1d24; }\n\n.terms {\n  position: absolute;\n  bottom: 0;\n  text-decoration: none;\n  font-style: italic;\n  border-bottom: 1px dashed #3a673d;\n  font-weight: 300;\n  font-size: 12px;\n  color: #3a673d; }\n  .terms:hover {\n    color: #2bb673; }\n  .terms:active {\n    color: #acdde0; }\n  .terms:hover {\n    border-color: #2bb673; }\n\n.map {\n  width: 100%;\n  height: 260px;\n  line-height: 260px;\n  text-align: center;\n  box-shadow: inset 0 0 0 1px #2bb673; }\n  .map > * {\n    width: 100%;\n    height: 100%;\n    border: 0; }\n\n.icon-paid {\n  color: #ffcc66; }\n\n.icon-in-search, .icon-edit {\n  color: #2bb673; }\n\n.icon-not-in-search {\n  color: #ee1d24; }\n\n.status--paid:before {\n  color: #ffcc66;\n  content: \"\\F153\";\n  position: absolute;\n  display: block;\n  font-family: \"FontAwesome\"; }\n\n.status--in-search:before {\n  color: #2bb673;\n  content: \"\\F00C\";\n  position: absolute;\n  display: block;\n  font-family: \"FontAwesome\"; }\n\n.status--not-in-search:before {\n  color: #ee1d24;\n  content: \"\\F00D\";\n  position: absolute;\n  display: block;\n  font-family: \"FontAwesome\"; }\n\n.status--paid:before, .status--in-search:before, .status--not-in-search:before {\n  position: static; }\n\n.status-clinic > * {\n  width: 16px;\n  height: 16px;\n  margin: 0 auto; }\n\n.status-clinic--inactive > * {\n  background: url(\"https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-status-inactive.svg\"); }\n\n.status-clinic--completed > * {\n  background: url(\"https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-status-completed.svg\"); }\n\n.status-clinic--registered > * {\n  background: url(\"https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-status-registered.svg\"); }\n\n.status-clinic--visited > * {\n  background: url(\"https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-status-visited.svg\"); }\n\n.form {\n  width: 100%;\n  padding: 10px 0; }\n  .form fieldset {\n    padding: 10px 0; }\n    .form fieldset > *:not(:last-child) {\n      margin-bottom: 10px; }\n  .form__options {\n    display: flex; }\n    .form__options--radio {\n      width: 315px; }\n      .form__options--radio .form__item {\n        flex-grow: 1;\n        margin-bottom: 0;\n        transition: all 0.5s ease; }\n  .form__title {\n    display: flex;\n    justify-content: center;\n    margin-bottom: 10px;\n    text-transform: uppercase;\n    font-weight: 500;\n    font-size: 20px;\n    color: #2bb673; }\n  .form__header {\n    position: relative;\n    display: block;\n    width: 100%;\n    text-transform: uppercase;\n    font-weight: 500;\n    font-size: 20px;\n    color: #a6a9ab; }\n    .form__header--lower {\n      text-transform: lowercase; }\n    .form__header .edit, .form__header .upload-image input[type=\"file\"] + label, .upload-image .form__header input[type=\"file\"] + label {\n      position: absolute;\n      top: 4px;\n      right: 0;\n      text-transform: none; }\n  .form__label, .form__item label {\n    min-width: 20%;\n    font-weight: 500;\n    font-size: 16px;\n    color: #3a673d; }\n  .form__item {\n    display: flex;\n    line-height: 33px; }\n    .form__item input[type=\"text\"],\n    .form__item input[type=\"password\"] {\n      width: 315px;\n      max-height: 33px;\n      padding: 0 10px; }\n    .form__item textarea {\n      flex-grow: 1;\n      width: 100%;\n      min-height: 150px; }\n    .form__item sup {\n      top: -5px;\n      color: #ee1d24; }\n    .form__item input[type=\"checkbox\"] + label {\n      position: relative;\n      padding-left: 20px;\n      cursor: pointer; }\n      .form__item input[type=\"checkbox\"] + label:before {\n        top: 9px;\n        left: 0;\n        width: 15px;\n        height: 15px;\n        box-shadow: inset 0 0 0 1px #2bb673; }\n    .form__item input[type=\"checkbox\"]:checked + label:after {\n      top: 13px;\n      left: 4px;\n      width: 7px;\n      height: 7px;\n      background: #2bb673; }\n    .form__item input[type=\"radio\"] + label {\n      width: 100%;\n      text-align: center;\n      background: #ffffff;\n      box-shadow: inset 0 0 0 1px #2bb673;\n      cursor: pointer;\n      transition: box-shadow 0.5s ease;\n      font-weight: 300;\n      font-size: 14px;\n      color: #6d6e71; }\n    .form__item input[type=\"radio\"]:checked + label {\n      color: #ffffff;\n      background: #2bb673; }\n    .form__item input[type=\"radio\"] + label:before {\n      border-radius: 50%; }\n    .form__item input[type=\"radio\"]:checked + label:after {\n      border-radius: 50%; }\n    .form__item .tip:hover {\n      outline: none; }\n      .form__item .tip:hover i {\n        color: #2bb673; }\n      .form__item .tip:hover .tip__text {\n        display: block; }\n    .form__item--notice {\n      line-height: 1.2;\n      color: #a6a9ab; }\n    .form__item--image {\n      align-items: center; }\n      .form__item--image img,\n      .form__item--image .no-image {\n        border-radius: 50%; }\n      .form__item--image-logo img,\n      .form__item--image-logo .no-image {\n        border-radius: 0; }\n    .form__item--full-width input,\n    .form__item--full-width input[type=\"text\"],\n    .form__item--full-width input[type=\"password\"],\n    .form__item--full-width textarea {\n      flex-grow: 1;\n      width: 100%; }\n    .form__item--terms-checkbox {\n      justify-content: center;\n      margin: 20px 0;\n      font-style: italic;\n      font-weight: 300;\n      font-size: 16px; }\n      .form__item--terms-checkbox a {\n        color: inherit;\n        text-decoration: none;\n        border-bottom: 1px dashed #3a673d; }\n        .form__item--terms-checkbox a:hover, .form__item--terms-checkbox a:active {\n          color: #2bb673;\n          border-color: #2bb673; }\n  .form__error {\n    margin-bottom: 10px;\n    padding: 5px 10px;\n    text-align: center;\n    color: #ffffff;\n    background: #ee1d24;\n    border-radius: 3px; }\n  .form__value {\n    font-weight: 300;\n    font-size: 16px;\n    color: #6d6e71; }\n    .form__value--info {\n      line-height: 1.5; }\n  .form__upload-promo-image {\n    margin-bottom: 10px; }\n    .form__upload-promo-image .upload-image {\n      margin-left: 20%; }\n    .form__upload-promo-image .no-image {\n      flex-grow: 1;\n      height: 150px;\n      margin-right: 0;\n      border-radius: 0; }\n      .form__upload-promo-image .no-image > * {\n        font-size: 100px; }\n  .form__list {\n    margin-top: -10px; }\n    .form__list .form__item {\n      margin-bottom: 0; }\n      .form__list .form__item span {\n        width: 315px;\n        text-align: center;\n        border-bottom: 1px solid #2bb673;\n        font-weight: 300;\n        font-size: 14px;\n        color: #6d6e71; }\n      .form__list .form__item:last-of-type span {\n        border: 0; }\n  .form__login-help-block {\n    display: flex;\n    justify-content: space-between;\n    margin-top: 20px;\n    font-style: italic; }\n    .form__login-help-block > * {\n      font-weight: 300;\n      font-size: 14px;\n      color: #3a673d; }\n  .form__btn {\n    margin: 0 auto; }\n  .form--user-login {\n    width: 50%;\n    margin: 0 auto;\n    border-top: 0; }\n    .form--user-login .form__item {\n      display: block;\n      margin-bottom: 10px; }\n  .form--doctors-page {\n    border-top: 1px solid #2bb673; }\n    .form--doctors-page .form__item label.or {\n      color: #2bb673;\n      text-transform: uppercase; }\n    .form--doctors-page .form__item--name .rating {\n      margin-left: auto; }\n    .form--doctors-page .form__options {\n      justify-content: space-between; }\n    .form--doctors-page .calendar {\n      margin: 50px auto 15px; }\n  .form--info-page section:first-of-type {\n    margin-bottom: 10px;\n    padding-bottom: 10px;\n    border-bottom: 1px solid #2bb673; }\n  .form--info-page .form__item {\n    margin-bottom: 10px; }\n  .form--modal {\n    position: relative;\n    border-top: 0; }\n    .form--modal fieldset:not(:last-of-type) {\n      border-bottom: 1px solid #2bb673; }\n    .form--modal .form__item .add-new-line, .form--modal .form__item .schedule__btn {\n      width: 60px;\n      margin-left: 10px; }\n    .form--modal .form__login-help-block {\n      justify-content: flex-end;\n      margin-bottom: 10px; }\n  .form--promo-page .form__item .rdt input[type=\"text\"] {\n    width: 150px;\n    margin-right: 15px; }\n  .form--promo-page .form__item--image img {\n    flex-grow: 1;\n    height: 150px;\n    margin-right: 0;\n    border-radius: 0; }\n  .form--promo-page .form__item--image .upload-image {\n    margin-left: 20%; }\n  .form--appointments-page {\n    background: #d1ecee;\n    border-top: 1px solid #2bb673; }\n    .form--appointments-page .calendar {\n      margin: 0 auto; }\n      .form--appointments-page .calendar-times__time .status {\n        cursor: pointer; }\n  .form--make-appointment .calendar {\n    margin: 0 auto;\n    margin-bottom: 10px; }\n  .form--make-appointment .suggestion {\n    padding: 10px;\n    border: 1px dotted #2bb673;\n    font-weight: 500;\n    font-size: 16px; }\n    .form--make-appointment .suggestion__title {\n      margin-bottom: 10px;\n      color: #3a673d; }\n    .form--make-appointment .suggestion__item {\n      display: flex;\n      margin-bottom: 10px;\n      line-height: 1.5;\n      color: #6d6e71; }\n      .form--make-appointment .suggestion__item label {\n        max-width: 85%; }\n        .form--make-appointment .suggestion__item label > * {\n          display: inline-block;\n          color: #6d6e71; }\n          .form--make-appointment .suggestion__item label > *:hover {\n            color: #2bb673; }\n          .form--make-appointment .suggestion__item label > *:active {\n            color: #acdde0; }\n      .form--make-appointment .suggestion__item input[type=\"radio\"] + label {\n        position: relative;\n        padding-left: 20px;\n        cursor: pointer; }\n        .form--make-appointment .suggestion__item input[type=\"radio\"] + label:before {\n          top: 79999999999999995646018478963425280px;\n          left: 0;\n          width: 15px;\n          height: 15px;\n          border-radius: 50%;\n          box-shadow: inset 0 0 0 1px #2bb673; }\n      .form--make-appointment .suggestion__item input[type=\"radio\"]:checked + label:after {\n        top: 79999999999999995646018478963425280px;\n        left: 4px;\n        width: 7px;\n        height: 7px;\n        background: #2bb673;\n        border-radius: 50%; }\n    .form--make-appointment .suggestion__clinic {\n      margin-right: 10px; }\n    .form--make-appointment .suggestion__info {\n      display: flex;\n      flex-grow: 1;\n      justify-content: flex-end;\n      text-align: right; }\n    .form--make-appointment .suggestion__time {\n      margin-left: 10px; }\n\n.score-points {\n  display: flex;\n  justify-content: space-between;\n  width: 30%; }\n  .score-points > input[type=\"radio\"] + label {\n    display: block;\n    width: 38px;\n    min-width: 0;\n    height: 38px;\n    background: #2bb673;\n    border-radius: 50%;\n    box-shadow: none;\n    cursor: pointer; }\n  .score-points > input[type=\"radio\"]:checked ~ label {\n    background: #ffffff;\n    border: 1px solid #2bb673; }\n  .score-points > input[type=\"radio\"]:checked + label {\n    background: #2bb673; }\n\n.Select {\n  position: relative;\n  background: #ffffff;\n  cursor: pointer;\n  font-weight: 600;\n  font-size: 13px;\n  color: #2bb673; }\n  .Select-control {\n    position: relative;\n    display: flex; }\n  .Select > .Select-control .Select-value, .Select-placeholder {\n    position: absolute;\n    right: 0;\n    bottom: 0;\n    left: 0; }\n  .Select-placeholder {\n    color: #939598; }\n  .Select-input {\n    width: 96%;\n    outline: none; }\n    .Select-input > input {\n      box-sizing: border-box !important;\n      max-width: 96%;\n      margin-top: -1px;\n      border: 0;\n      box-shadow: none; }\n  .Select-arrow-zone, .Select-clear-zone {\n    position: relative;\n    text-align: center; }\n  .Select-clear-zone {\n    width: 15px; }\n    .Select-clear-zone:hover:before {\n      color: #ee1d24; }\n    .Select-clear-zone:before {\n      top: 10px;\n      left: 0;\n      line-height: 1;\n      color: #939598;\n      transition: all 0.5s ease;\n      font-weight: 300;\n      font-size: 12px;\n      content: \"\\F00D\";\n      position: absolute;\n      display: block;\n      font-family: \"FontAwesome\"; }\n  .Select-clear {\n    display: none; }\n  .Select-arrow {\n    display: block;\n    width: 0;\n    height: 0;\n    border-top: 8px solid #2bb673;\n    border-right: 4px solid transparent;\n    border-left: 4px solid transparent; }\n  .Select-menu-outer {\n    position: absolute;\n    top: 100%;\n    left: 0;\n    z-index: 100;\n    width: 100%;\n    margin-top: -1px;\n    background: #ffffff;\n    border: 1px solid #2bb673;\n    border-top: 1px solid #d1ecee; }\n  .Select-menu {\n    max-height: 300px;\n    overflow-y: auto; }\n  .Select-noresults, .Select-option, form .Select-search-prompt {\n    display: flex;\n    align-items: center;\n    min-height: 33px;\n    padding: 5px 7px;\n    line-height: 1.5;\n    color: #6d6e71; }\n  .Select-option, form .Select-search-prompt {\n    cursor: pointer; }\n    .Select-option.is-selected, form .is-selected.Select-search-prompt {\n      color: #2bb673; }\n    .Select-option.is-focused, form .is-focused.Select-search-prompt {\n      color: #ffffff;\n      background-color: #2bb673; }\n  .Select-noresults {\n    color: #adafb1;\n    cursor: default; }\n\n.has-value.is-pseudo-focused .Select-input {\n  opacity: 0; }\n\nform .Select {\n  width: 315px;\n  min-width: 315px;\n  height: 33px;\n  margin-bottom: 10px;\n  padding: 0 10px;\n  line-height: 33px;\n  border: 1px solid #2bb673;\n  transition: box-shadow 0.5s ease; }\n  form .Select-placeholder {\n    font-weight: 300;\n    font-size: 14px;\n    color: #6d6e71; }\n  form .Select-input > input {\n    height: 33px;\n    line-height: inherit;\n    border-top: 1px solid #2bb673;\n    border-bottom: 1px solid #2bb673;\n    transition: box-shadow 0.5s ease; }\n  form .Select-arrow-zone {\n    padding-top: 12.5px; }\n  form .Select-menu-outer {\n    left: 0;\n    margin-top: -2px; }\n  form .Select:hover {\n    box-shadow: inset 0 0 0 1px #2bb673; }\n    form .Select:hover .Select-input > input {\n      box-shadow: inset 0 1px 0 0 #2bb673, inset 0 -1px 0 0 #2bb673; }\n\n.shadow-layer {\n  position: fixed;\n  top: 0;\n  z-index: 99999;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  width: 100%;\n  height: 100%;\n  background: rgba(255, 255, 255, 0.8); }\n  .shadow-layer i {\n    margin: 30% 50%;\n    font-size: 100px;\n    color: #2bb673; }\n\n.alert {\n  position: fixed;\n  top: 0;\n  z-index: 1000;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  width: 100%;\n  height: 100%;\n  background: rgba(0, 0, 0, 0.6); }\n  .alert-block {\n    position: relative;\n    width: 500px;\n    padding: 20px 25px 20px;\n    font-size: 0;\n    line-height: 1.5;\n    text-align: center;\n    background: #ffffff;\n    font-weight: 500;\n    font-size: 16px;\n    color: #221e1f; }\n    .alert-block .alert__title {\n      text-transform: uppercase;\n      font-weight: 600;\n      font-size: 44px; }\n      .alert-block .alert__title .thin {\n        font-weight: 300; }\n    .alert-block--success {\n      box-shadow: 0 0 0 2px #2bb673; }\n      .alert-block--success .alert__title {\n        color: #2bb673; }\n    .alert-block--fail, .alert-block--confirm {\n      box-shadow: 0 0 0 2px #ee1d24; }\n      .alert-block--fail .alert__title, .alert-block--confirm .alert__title {\n        color: #ee1d24; }\n  .alert__status {\n    font-weight: 300;\n    font-size: 18px;\n    color: #6d6e71; }\n  .alert__text {\n    text-align: justify;\n    font-weight: 300;\n    font-size: 14px;\n    color: #6d6e71; }\n    .alert__text--additional {\n      margin: 20px 0 20px;\n      font-size: 18px;\n      text-align: center;\n      text-transform: uppercase; }\n    .alert__text--error {\n      margin-top: 20px;\n      color: #ee1d24; }\n      .alert__text--error a {\n        font-weight: 600; }\n    .alert__text--warning {\n      text-align: center; }\n      .alert__text--warning .attention {\n        font-weight: 600;\n        color: #ee1d24; }\n  .alert__close {\n    position: absolute;\n    top: 5px;\n    right: 5px;\n    font-size: 16px;\n    line-height: 1; }\n    .alert__close:hover {\n      color: #ee1d24; }\n    .alert__close:active {\n      color: #acdde0; }\n  .alert-info {\n    margin: 0 -25px;\n    margin-bottom: 20px;\n    padding: 10px 25px;\n    background: #d1ecee; }\n    .alert-info-block {\n      display: flex;\n      text-align: left; }\n    .alert-info__label, .alert-info__value {\n      width: 50%;\n      line-height: 2; }\n    .alert-info__label {\n      font-weight: 500;\n      font-size: 16px;\n      color: #3a673d; }\n    .alert-info__value {\n      font-weight: 500;\n      font-size: 16px;\n      color: #6d6e71; }\n    .alert-info__main:first-of-type {\n      margin-right: 15px; }\n    .alert-info__additional {\n      display: block;\n      line-height: 1.5;\n      font-weight: 300;\n      font-size: 12px;\n      color: #6d6e71; }\n  .alert .btn {\n    display: inline-block;\n    min-width: 35%;\n    margin-top: 20px; }\n    .alert .btn--center {\n      margin: auto;\n      margin-top: 20px; }\n    .alert .btn--yes {\n      margin-right: 20px; }\n    .alert .btn--no {\n      background: #ee1d24; }\n      .alert .btn--no:hover {\n        background: #c90f15; }\n      .alert .btn--no:active {\n        background: #acdde0; }\n\n.header-nav {\n  display: flex;\n  align-items: flex-end;\n  padding-right: 25px; }\n  .header-nav--promo-active {\n    position: relative; }\n    .header-nav--promo-active:after {\n      bottom: -8px;\n      left: 0;\n      z-index: 10;\n      width: 100%;\n      height: 8px;\n      background: #ee1d24; }\n  .header-nav__list {\n    display: flex;\n    flex-grow: 1; }\n  .header-nav__item {\n    max-width: 30%; }\n    .header-nav__item:first-of-type {\n      padding-left: 12px;\n      background: #ffffff;\n      border-left: 1px solid #acdde0;\n      transition: background 0.5s ease; }\n      .header-nav__item:first-of-type:hover {\n        background: #3a673d;\n        cursor: pointer; }\n        .header-nav__item:first-of-type:hover .header-nav__link {\n          color: #ffffff;\n          background: #3a673d; }\n      .header-nav__item:first-of-type:active {\n        color: #2bb673;\n        background: #d1ecee;\n        cursor: pointer; }\n        .header-nav__item:first-of-type:active .header-nav__link {\n          color: #2bb673;\n          background: #d1ecee; }\n    .header-nav__item--active .header-nav__link {\n      background: #d1ecee;\n      box-shadow: 0 1px 0 0 #d1ecee;\n      cursor: default; }\n      .header-nav__item--active .header-nav__link:hover, .header-nav__item--active .header-nav__link:active {\n        color: #2bb673;\n        background: #d1ecee; }\n    .header-nav__item--active:first-of-type {\n      background: #d1ecee;\n      box-shadow: 0 1px 0 0 #d1ecee;\n      cursor: default; }\n      .header-nav__item--active:first-of-type:hover {\n        color: #2bb673;\n        background: #d1ecee;\n        cursor: default; }\n        .header-nav__item--active:first-of-type:hover .header-nav__link {\n          color: #2bb673;\n          background: #d1ecee; }\n  .header-nav__link {\n    display: block;\n    width: 100%;\n    padding: 0 15px;\n    line-height: 40px;\n    text-decoration: none;\n    background: #ffffff;\n    border-top: 1px solid #acdde0;\n    border-right: 1px solid #acdde0;\n    transform: skewX(30deg);\n    transition: all 0.5s ease;\n    font-weight: 600;\n    font-size: 20px;\n    color: #2bb673; }\n    .header-nav__link-text {\n      display: block;\n      text-overflow: clip;\n      transform: skewX(-30deg);\n      max-width: 100%;\n      overflow: hidden;\n      white-space: nowrap;\n      text-overflow: ellipsis; }\n    .header-nav__link:hover {\n      color: #ffffff;\n      background: #3a673d; }\n    .header-nav__link:active {\n      color: #2bb673;\n      background: #d1ecee; }\n  .header-nav__sign-out {\n    margin-left: 15px;\n    font-size: 26px;\n    line-height: 1;\n    color: #2bb673;\n    cursor: pointer; }\n\n.select {\n  position: relative; }\n  .select__tabs {\n    display: flex;\n    margin-bottom: 1px;\n    box-shadow: -1px 0 0 0 #2bb673; }\n    .select__tabs-item:first-of-type {\n      padding-left: 8px;\n      background: #2bb673;\n      cursor: pointer;\n      transition: all 0.5s ease; }\n      .select__tabs-item:first-of-type .select__tabs-link {\n        border-right: 2px solid #ffffff; }\n      .select__tabs-item:first-of-type:hover {\n        background: #3a673d;\n        box-shadow: -1px 0 0 0 #3a673d; }\n        .select__tabs-item:first-of-type:hover .select__tabs-link {\n          background: #3a673d; }\n      .select__tabs-item:first-of-type:active {\n        background: #d1ecee;\n        box-shadow: -1px 0 0 0 #d1ecee; }\n        .select__tabs-item:first-of-type:active .select__tabs-link {\n          color: #2bb673;\n          background: #d1ecee; }\n    .select__tabs-item--active .select__tabs-link {\n      color: #2bb673;\n      background: #d1ecee; }\n      .select__tabs-item--active .select__tabs-link:hover, .select__tabs-item--active .select__tabs-link:active {\n        color: #2bb673;\n        background: #d1ecee;\n        cursor: default; }\n    .select__tabs-item--active:first-of-type {\n      background: #d1ecee;\n      box-shadow: -1px 0 0 0 #d1ecee;\n      cursor: default; }\n      .select__tabs-item--active:first-of-type:hover, .select__tabs-item--active:first-of-type:active {\n        background: #d1ecee;\n        box-shadow: -1px 0 0 0 #d1ecee; }\n        .select__tabs-item--active:first-of-type:hover .select__tabs-link, .select__tabs-item--active:first-of-type:active .select__tabs-link {\n          color: #2bb673;\n          background: #d1ecee; }\n    .select__tabs-link {\n      display: block;\n      width: 100%;\n      padding: 0 20px;\n      line-height: 30px;\n      text-decoration: none;\n      background: #2bb673;\n      transform: skewX(30deg);\n      transition: all 0.5s ease;\n      font-weight: 300;\n      font-size: 16px;\n      color: #ffffff; }\n      .select__tabs-link-text {\n        display: block;\n        transform: skewX(-30deg); }\n      .select__tabs-link:hover {\n        background: #3a673d; }\n      .select__tabs-link:active {\n        color: #2bb673;\n        background: #d1ecee; }\n  .select__search {\n    display: flex;\n    justify-content: space-between;\n    align-items: center;\n    margin-bottom: 10px;\n    padding: 15px 10px;\n    line-height: 2;\n    background: #ffffff;\n    box-shadow: 0 0 0 1px #2bb673; }\n    .select__search .Select {\n      min-width: 10%;\n      margin-right: 5px;\n      line-height: 1.5; }\n      .select__search .Select:first-child, .select__search .Select:nth-child(2) {\n        flex-basis: 50%; }\n      .select__search .Select:last-child {\n        margin-right: 0; }\n        .select__search .Select:last-child .Select-menu-outer {\n          right: 0;\n          width: 100%; }\n      .select__search .Select-control {\n        box-shadow: 0 1px 0 0 #d1ecee; }\n        .select__search .Select-control:hover {\n          box-shadow: 0 1px 0 0 #2bb673; }\n      .select__search .Select-placeholder, .select__search .Select-value {\n        max-width: 90%;\n        overflow: hidden;\n        white-space: nowrap;\n        text-overflow: ellipsis; }\n      .select__search .Select-arrow-zone {\n        padding-top: 2px; }\n      .select__search .Select-clear-zone:before {\n        top: 0; }\n      .select__search .Select-menu-outer {\n        width: 150%; }\n    .select__search-btn {\n      min-width: 15%;\n      text-align: center;\n      text-decoration: none;\n      background: #2bb673;\n      border-radius: 3px;\n      font-weight: 300;\n      font-size: 16px;\n      color: #ffffff;\n      transition: background 0.5s ease; }\n      .select__search-btn i {\n        margin-right: 2px; }\n      .select__search-btn:hover {\n        background: #3a673d; }\n      .select__search-btn:active {\n        background: #d1ecee; }\n    .select__search--index .select__form {\n      display: flex;\n      justify-content: space-between;\n      align-items: center;\n      width: 100%;\n      line-height: 2; }\n  .select__period {\n    display: flex;\n    height: 33px; }\n    .select__period-label {\n      display: inline-block;\n      line-height: 33px;\n      font-weight: 500;\n      font-size: 16px;\n      color: #3a673d; }\n    .select__period .rdt input[type=\"text\"] {\n      width: 145px;\n      margin-left: 15px; }\n    .select__period .rdt:first-of-type .rdtPicker {\n      left: 15px; }\n    .select__period .rdt:last-of-type .rdtPicker {\n      right: 0; }\n  .select .cancel {\n    position: absolute;\n    right: 0;\n    bottom: 0;\n    margin: 0; }\n\n.breadcrumbs {\n  margin-bottom: 10px;\n  line-height: 2;\n  font-weight: 300;\n  font-size: 12px; }\n  .breadcrumbs__list {\n    display: flex; }\n  .breadcrumbs__item {\n    position: relative;\n    color: #2bb673; }\n    .breadcrumbs__item:not(:last-of-type) {\n      margin-right: 10px; }\n      .breadcrumbs__item:not(:last-of-type) .breadcrumbs__link {\n        padding-right: 10px; }\n      .breadcrumbs__item:not(:last-of-type):after {\n        content: \"/\";\n        top: 0;\n        right: 0; }\n    .breadcrumbs__item:last-of-type .breadcrumbs__link {\n      color: #a6a9ab;\n      cursor: default; }\n  .breadcrumbs__link {\n    display: block;\n    color: #2bb673;\n    text-decoration: none; }\n    .breadcrumbs__link:hover {\n      color: #3a673d; }\n    .breadcrumbs__link:active {\n      color: #acdde0; }\n\n.filters {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  padding: 10px 0;\n  line-height: 33px;\n  border-top: 1px solid #acdde0;\n  font-weight: 300;\n  font-size: 13px; }\n  .filters__found-items {\n    font-weight: 500; }\n    .filters__found-items > * {\n      display: inline-block; }\n  .filters__number {\n    margin-right: 5px;\n    padding: 0 5px;\n    font-size: 20px;\n    color: #ffffff;\n    background: #2bb673;\n    border-radius: 3px; }\n  .filters__value {\n    color: #3a673d; }\n  .filters__sort, .filters__type {\n    font-style: italic; }\n    .filters__sort > *, .filters__type > * {\n      margin-right: 5px; }\n      .filters__sort > *:last-child, .filters__type > *:last-child {\n        margin-right: 0; }\n    .filters__sort-item, .filters__type-item {\n      color: #939598; }\n  .filters__sort-item {\n    position: relative;\n    text-decoration: none; }\n    .filters__sort-item--active {\n      color: #2bb673; }\n    .filters__sort-item--active:after, .filters__sort-item:hover:after {\n      right: 0;\n      bottom: -20px;\n      width: 100%;\n      height: 3px;\n      background: #2bb673; }\n  .filters__label {\n    font-weight: 500;\n    color: #6d6e71; }\n  .filters__search {\n    width: 30%; }\n    .filters__search .Select {\n      height: 33px;\n      padding: 0 10px;\n      line-height: 33px;\n      border: 1px solid #2bb673;\n      transition: box-shadow 0.5s ease; }\n      .filters__search .Select-placeholder {\n        font-weight: 300;\n        font-size: 14px;\n        color: #3a673d; }\n      .filters__search .Select-input > input {\n        height: 33px;\n        line-height: inherit;\n        border-top: 1px solid #2bb673;\n        border-bottom: 1px solid #2bb673;\n        transition: box-shadow 0.5s ease; }\n      .filters__search .Select-arrow-zone {\n        padding-top: 12.5px; }\n      .filters__search .Select:hover {\n        box-shadow: inset 0 0 0 1px #2bb673; }\n        .filters__search .Select:hover .Select-input > input {\n          box-shadow: inset 0 1px 0 0 #2bb673, inset 0 -1px 0 0 #2bb673; }\n  .filters__type {\n    display: flex; }\n    .filters__type-item input[type=\"radio\"] + label {\n      position: relative;\n      padding-left: 20px;\n      cursor: pointer; }\n      .filters__type-item input[type=\"radio\"] + label:before {\n        top: 9px;\n        left: 0;\n        width: 15px;\n        height: 15px;\n        border-radius: 50%;\n        box-shadow: inset 0 0 0 1px #2bb673; }\n    .filters__type-item input[type=\"radio\"]:checked + label:after {\n      top: 13px;\n      left: 4px;\n      width: 7px;\n      height: 7px;\n      background: #2bb673;\n      border-radius: 50%; }\n    .filters__type-item input[type=\"checkbox\"] + label {\n      position: relative;\n      padding-left: 20px;\n      cursor: pointer; }\n      .filters__type-item input[type=\"checkbox\"] + label:before {\n        top: 9px;\n        left: 0;\n        width: 15px;\n        height: 15px;\n        box-shadow: inset 0 0 0 1px #2bb673; }\n    .filters__type-item input[type=\"checkbox\"]:checked + label:after {\n      top: 13px;\n      left: 4px;\n      width: 7px;\n      height: 7px;\n      background: #2bb673; }\n\n.side-filters {\n  font-weight: 500;\n  font-size: 14px; }\n  .side-filters__header {\n    margin-bottom: 10px;\n    font-size: 14px;\n    color: #3a673d; }\n  .side-filters__item {\n    margin-bottom: 5px; }\n  .side-filters__link {\n    line-height: 1.5;\n    color: #2bb673;\n    text-decoration: none; }\n    .side-filters__link:hover {\n      color: #3a673d; }\n    .side-filters__link:active {\n      color: #acdde0; }\n    .side-filters__link--no-link {\n      color: #6d6e71; }\n      .side-filters__link--no-link:hover, .side-filters__link--no-link:active {\n        color: #6d6e71; }\n\n.btn {\n  display: block;\n  max-width: 30%;\n  line-height: 44px;\n  color: #ffffff;\n  background: #2bb673;\n  border: 0;\n  transform: skewX(30deg);\n  transition: background 0.5s ease;\n  font-weight: 600;\n  font-size: 19px; }\n  .btn > * {\n    display: block;\n    padding: 0 30px;\n    color: #ffffff;\n    text-decoration: none;\n    text-overflow: clip;\n    transform: skewX(-30deg);\n    max-width: 100%;\n    overflow: hidden;\n    white-space: nowrap;\n    text-overflow: ellipsis; }\n  .btn:hover {\n    background: #3a673d; }\n  .btn:active {\n    background: #acdde0; }\n  .btn--small {\n    line-height: 33px;\n    font-weight: 300;\n    font-size: 14px; }\n  .btn--right {\n    margin-right: 10px;\n    margin-left: auto;\n    line-height: 33px;\n    font-weight: 300;\n    font-size: 14px; }\n  .btn--center {\n    margin: 0 auto; }\n\n.schedule {\n  position: relative;\n  display: flex;\n  flex-flow: row wrap;\n  margin: 0 -15px 10px;\n  background: #ffffff; }\n  .schedule > div:not(.calendar) {\n    padding-right: 10px;\n    padding-left: 15px; }\n  .schedule:before {\n    top: 70px;\n    left: 15px;\n    width: 97%;\n    height: 2px;\n    background: #2bb673; }\n  .schedule__info {\n    display: flex;\n    flex: 1 0 100%;\n    justify-content: space-between;\n    font-size: 16px;\n    line-height: 32px;\n    color: #ffffff;\n    background: #2bb673; }\n    .schedule__info-text {\n      font-size: 12px; }\n  .schedule__block {\n    width: 50%;\n    color: #3a673d; }\n    .schedule__block--left {\n      position: relative; }\n      .schedule__block--left:before {\n        right: 0;\n        width: 2px;\n        height: 100%;\n        background: #2bb673; }\n      .schedule__block--left:after {\n        top: 100%;\n        right: -5px;\n        width: 0;\n        height: 0;\n        border-top: 20px solid #2bb673;\n        border-right: 6px solid transparent;\n        border-left: 6px solid transparent; }\n    .schedule__block--right {\n      padding-left: 10px !important; }\n    .schedule__block-title {\n      font-size: 16px;\n      line-height: 3; }\n  .schedule__labels {\n    display: flex;\n    align-items: center;\n    align-items: flex-start;\n    font-size: 8px; }\n  .schedule__day {\n    display: flex;\n    align-items: center;\n    height: 40px; }\n    .schedule__day-title {\n      width: 8%;\n      text-transform: uppercase; }\n  .schedule__time-line {\n    display: flex;\n    align-items: center;\n    height: 25px;\n    font-size: 9px;\n    line-height: 25px;\n    text-align: center; }\n    .schedule__time-line *:not(:first-child) {\n      border-bottom: 1px solid #2bb673; }\n    .schedule__time-line:last-of-type * {\n      border: 0; }\n  .schedule__item {\n    flex-grow: 1;\n    width: 60px; }\n    .schedule__item div,\n    .schedule__item input[type=\"text\"] {\n      width: inherit;\n      margin: auto; }\n    .schedule__item input[type=\"text\"] {\n      line-height: 30px; }\n    .schedule__item--interval {\n      width: 30px; }\n      .schedule__item--interval input[type=\"text\"] {\n        width: inherit; }\n  .schedule__btn {\n    flex-grow: 1;\n    width: 60px; }\n\n.calendar {\n  display: flex;\n  flex-direction: column;\n  justify-content: space-between;\n  width: 360px;\n  padding: 10px;\n  box-shadow: 0 0 0 1px #acdde0;\n  font-weight: 600;\n  font-size: 14px; }\n  .calendar .today {\n    box-shadow: inset 0 0 0 2px #727679; }\n  .calendar .busy, .calendar .calendar-times__time .status.busy, .calendar-times__time .calendar .status.busy {\n    background-color: #ee1d24;\n    cursor: default; }\n    .calendar .busy.today {\n      box-shadow: inset 0 0 0 2px #990c10; }\n  .calendar .chosen, .calendar .calendar-times__time .status.chosen, .calendar-times__time .calendar .status.chosen {\n    background-color: #3a673d; }\n    .calendar .chosen.today {\n      box-shadow: inset 0 0 0 2px #28462a; }\n  .calendar .another-month {\n    cursor: default;\n    opacity: 0.5; }\n  .calendar__title {\n    text-align: center;\n    text-transform: uppercase;\n    font-weight: 500;\n    font-size: 16px;\n    color: #3a673d; }\n    .calendar__title .tip {\n      text-align: left;\n      text-transform: none; }\n  .calendar-legend > span, .calendar-month, .calendar__caption {\n    color: #2bb673; }\n  .calendar-legend > span, .calendar__caption {\n    font-weight: 300;\n    font-size: 12px; }\n  .calendar-month {\n    position: relative;\n    min-width: 40%;\n    margin: 0 auto;\n    line-height: 3;\n    text-align: center;\n    cursor: pointer; }\n    .calendar-month__arrow-left, .calendar-month__arrow-right {\n      position: absolute;\n      top: 15px;\n      width: 0;\n      height: 0;\n      border-top: 6px solid transparent;\n      border-bottom: 6px solid transparent;\n      cursor: pointer; }\n    .calendar-month__arrow-left {\n      left: 0;\n      border-right: 7px solid #2bb673; }\n    .calendar-month__arrow-right {\n      right: 0;\n      border-left: 7px solid #2bb673; }\n  .calendar-week {\n    display: flex;\n    flex-wrap: wrap;\n    justify-content: space-between; }\n    .calendar-week__day {\n      width: 47px;\n      height: 40px;\n      margin-bottom: 1.83333px;\n      padding-top: 21px;\n      padding-right: 5px;\n      text-align: right;\n      color: #ffffff;\n      background: #a6a9ab;\n      cursor: pointer; }\n  .calendar__caption {\n    line-height: 3;\n    text-align: center; }\n  .calendar-times {\n    display: flex;\n    flex-wrap: wrap;\n    justify-content: center; }\n    .calendar-times__time {\n      margin-right: 1.83333px;\n      margin-bottom: 5px; }\n      .calendar-times__time .status {\n        width: 47px;\n        height: 15px;\n        background: #a6a9ab;\n        cursor: pointer; }\n      .calendar-times__time .period {\n        line-height: 2;\n        font-weight: 300;\n        font-size: 8px;\n        color: #221e1f; }\n  .calendar-legend {\n    display: flex;\n    justify-content: flex-end;\n    margin-top: 10px;\n    text-align: right; }\n    .calendar-legend span {\n      position: relative;\n      margin-left: 25px;\n      padding-right: 15px; }\n    .calendar-legend__chosen {\n      color: #3a673d; }\n    .calendar-legend__busy {\n      color: #ee1d24; }\n    .calendar-legend__empty {\n      color: #a6a9ab; }\n    .calendar-legend span:after {\n      top: 5px;\n      right: 0;\n      width: 7px;\n      height: 7px; }\n    .calendar-legend__chosen:after {\n      background-color: #3a673d; }\n    .calendar-legend__busy:after {\n      background-color: #ee1d24; }\n    .calendar-legend__empty:after {\n      background-color: #a6a9ab; }\n\n.chosen-specs {\n  display: flex;\n  flex-grow: 1;\n  flex-wrap: wrap;\n  justify-content: flex-end;\n  font-weight: 300;\n  font-size: 12px;\n  color: #2bb673; }\n  .chosen-specs__item {\n    margin-bottom: 10px;\n    margin-left: 10px;\n    padding-right: 15px;\n    padding-left: 8px;\n    line-height: 33px;\n    box-shadow: inset 0 0 0 1px #2bb673;\n    cursor: pointer;\n    transition: all 0.5s ease; }\n    .chosen-specs__item:last-child {\n      margin-right: 0; }\n    .chosen-specs__item:hover {\n      color: #ee1d24;\n      box-shadow: inset 0 0 0 1px #ee1d24; }\n      .chosen-specs__item:hover .Select-clear-zone:before {\n        color: #ee1d24; }\n    .chosen-specs__item span:not(.Select-clear-zone) {\n      padding-right: 5px; }\n    .chosen-specs__item .Select-clear-zone:before {\n      top: 2px;\n      color: #2bb673; }\n\n.rdt {\n  position: relative;\n  color: #3a673d; }\n\n.rdtPicker {\n  position: absolute;\n  z-index: 99999 !important;\n  display: none;\n  width: 250px;\n  margin-top: 1px;\n  padding: 4px;\n  background: #ffffff;\n  border: 1px solid #f9f9f9;\n  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); }\n\n.rdtOpen .rdtPicker {\n  display: block; }\n\n.rdtStatic .rdtPicker {\n  position: static;\n  box-shadow: none; }\n\n.rdtPicker .rdtTimeToggle {\n  display: none;\n  text-align: center; }\n\n.rdtPicker table {\n  width: 100%;\n  margin: 0; }\n\n.rdtPicker td,\n.rdtPicker th {\n  height: 28px;\n  text-align: center; }\n\n.rdtPicker td {\n  cursor: pointer; }\n  .rdtPicker td.rdtDay:hover, .rdtPicker td.rdtToday:hover, .rdtPicker td.rdtHour:hover, .rdtPicker td.rdtMinute:hover, .rdtPicker td.rdtSecond:hover {\n    background: #eeeeee;\n    cursor: pointer; }\n\n.rdtPicker .rdtTimeToggle:hover {\n  background: #eeeeee;\n  cursor: pointer; }\n\n.rdtPicker td.rdtOld, .rdtPicker td.rdtNew {\n  color: #999999; }\n\n.rdtPicker td.rdtToday {\n  position: relative; }\n  .rdtPicker td.rdtToday:before {\n    content: \"\";\n    position: absolute;\n    right: 4px;\n    bottom: 4px;\n    display: inline-block;\n    border-top-color: rgba(0, 0, 0, 0.2);\n    border-bottom: 8px solid #2bb673;\n    border-left: 8px solid transparent; }\n\n.rdtPicker td.rdtActive {\n  color: #ffffff;\n  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.25);\n  background-color: #2bb673; }\n  .rdtPicker td.rdtActive:hover {\n    color: #ffffff;\n    text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.25);\n    background-color: #2bb673; }\n  .rdtPicker td.rdtActive.rdtToday:before {\n    border-bottom-color: #ffffff; }\n\n.rdtPicker td.rdtDisabled {\n  color: #999999;\n  background: none;\n  cursor: not-allowed; }\n  .rdtPicker td.rdtDisabled:hover {\n    color: #999999;\n    background: none;\n    cursor: not-allowed; }\n\n.rdtPicker td span.rdtOld {\n  color: #999999; }\n\n.rdtPicker td span.rdtDisabled {\n  color: #999999;\n  background: none;\n  cursor: not-allowed; }\n  .rdtPicker td span.rdtDisabled:hover {\n    color: #999999;\n    background: none;\n    cursor: not-allowed; }\n\n.rdtPicker th {\n  border-bottom: 1px solid #f9f9f9; }\n\n.rdtPicker .dow {\n  width: 14.2857%;\n  border-bottom: none; }\n\n.rdtPicker th.rdtSwitch {\n  width: 100px; }\n\n.rdtPicker th.rdtNext, .rdtPicker th.rdtPrev {\n  font-size: 21px;\n  vertical-align: top; }\n\n.rdtPrev span,\n.rdtNext span {\n  display: block; }\n\n.rdtPicker th.rdtDisabled {\n  color: #999999;\n  background: none;\n  cursor: not-allowed; }\n  .rdtPicker th.rdtDisabled:hover {\n    color: #999999;\n    background: none;\n    cursor: not-allowed; }\n\n.rdtPicker thead tr:first-child th {\n  cursor: pointer; }\n  .rdtPicker thead tr:first-child th:hover {\n    background: #eeeeee; }\n\n.rdtPicker tfoot {\n  border-top: 1px solid #f9f9f9; }\n\n.rdtPicker button {\n  background: none;\n  border: none;\n  cursor: pointer; }\n  .rdtPicker button:hover {\n    background-color: #eeeeee; }\n\n.rdtPicker thead button {\n  width: 100%;\n  height: 100%; }\n\ntd.rdtMonth, td.rdtYear {\n  width: 25%;\n  height: 50px;\n  cursor: pointer; }\n\ntd.rdtMonth:hover, td.rdtYear:hover {\n  background: #eeeeee; }\n\n.rdtCounters {\n  display: inline-block; }\n  .rdtCounters > div {\n    float: left; }\n\n.rdtCounter {\n  width: 40px;\n  height: 100px; }\n\n.rdtCounterSeparator {\n  line-height: 100px; }\n\n.rdtCounter .rdtBtn {\n  display: block;\n  height: 40%;\n  line-height: 40px;\n  cursor: pointer;\n  -webkit-touch-callout: none;\n  /* iOS Safari */ }\n  .rdtCounter .rdtBtn:hover {\n    background: #eeeeee; }\n\n.rdtCounter .rdtCount {\n  height: 20%;\n  font-size: 1.2em; }\n\n.rdtMilli {\n  width: 48px;\n  padding-left: 8px;\n  vertical-align: middle; }\n  .rdtMilli input {\n    width: 100%;\n    margin-top: 37px;\n    font-size: 1.2em; }\n\n.rdtDayPart {\n  margin-top: 43px; }\n\n.vacation {\n  width: 50%; }\n  .vacation.schedule:before {\n    width: 95%; }\n  .vacation .schedule__block {\n    width: 100%; }\n  .vacation .schedule__day div:after {\n    display: none; }\n  .vacation .schedule__item {\n    width: 150px; }\n    .vacation .schedule__item input[type=\"text\"] {\n      width: inherit; }\n  .vacation .schedule__time-line * {\n    border-bottom: 1px solid #2bb673; }\n  .vacation .schedule__time-line:last-of-type * {\n    border: 0; }\n  .vacation .rdtPicker {\n    width: 250px; }\n  .vacation .rdtDays {\n    width: auto; }\n\n.show-label {\n  display: block;\n  width: 20%;\n  margin-bottom: 10px;\n  cursor: pointer;\n  font-weight: 500;\n  font-size: 16px;\n  color: #3a673d; }\n  .show-label:after {\n    border-bottom: 1px dashed #3a673d; }\n  .show-label:hover:after {\n    border-bottom: 1px dashed #2bb673; }\n  .show-label--vacation:after {\n    content: \"Choose vacation\"; }\n  .show-label--schedule:after {\n    content: \"Mostrar h\\F3rario\"; }\n  .show-label--map:after {\n    content: \"Show map\"; }\n  .show-label--question {\n    width: 100%;\n    color: #6d6e71;\n    text-decoration: underline; }\n  .show-label:hover {\n    color: #2bb673; }\n\n.show-input {\n  display: none; }\n  .show-input:not(checked) ~ .schedule,\n  .show-input:not(checked) ~ .vacation,\n  .show-input:not(checked) ~ .map {\n    display: none; }\n  .show-input--vacation:checked ~ .vacation {\n    display: flex; }\n  .show-input--vacation:checked ~ .show-label--vacation:after {\n    content: \"Hide vacation\"; }\n  .show-input--schedule:checked ~ .schedule {\n    display: flex; }\n  .show-input--schedule:checked ~ .show-label--schedule:after {\n    content: \"Fechar h\\F3rario\"; }\n  .show-input--map:checked ~ .map {\n    display: block; }\n  .show-input--map:checked ~ .show-label--map:after {\n    content: \"Hide map\"; }\n\n.admin-list {\n  margin-bottom: 10px; }\n  .admin-list__line {\n    display: flex;\n    flex-wrap: wrap;\n    background: #ffffff;\n    border-bottom: 1px solid #d1ecee; }\n    .admin-list__line.disabled {\n      position: relative;\n      opacity: 1; }\n      .admin-list__line.disabled:before {\n        text-transform: uppercase;\n        transform: rotate(-90deg) translateX(-50%) translateY(-50%);\n        opacity: 0.5;\n        font-weight: 500;\n        font-size: 12px;\n        color: #6d6e71; }\n      .admin-list__line.disabled > *:not(:last-of-type) {\n        opacity: 0.5; }\n      .admin-list__line.disabled > * .edit, .admin-list__line.disabled > * .upload-image input[type=\"file\"] + label, .upload-image .admin-list__line.disabled > * input[type=\"file\"] + label {\n        visibility: visible;\n        font-weight: 300;\n        font-size: 14px;\n        color: #2bb673; }\n      .admin-list__line.disabled--expired:before {\n        content: \"Pasado\";\n        left: -22px; }\n      .admin-list__line.disabled--cancelled, .admin-list__line.disabled--complained {\n        background: #fef2f3; }\n        .admin-list__line.disabled--cancelled:before, .admin-list__line.disabled--complained:before {\n          left: -30px; }\n      .admin-list__line.disabled--cancelled:before {\n        content: \"Eliminado\"; }\n      .admin-list__line.disabled--complained:before {\n        content: \"Complained\";\n        font-size: 10px; }\n      .admin-list__line.disabled .admin-list__block .rating {\n        color: #939598; }\n    .admin-list__line--labels {\n      background: #d1ecee;\n      border-top: 1px solid #2bb673; }\n      .admin-list__line--labels .admin-list__block {\n        padding: 0 10px; }\n  .admin-list__block {\n    display: flex;\n    flex-grow: 1;\n    flex-direction: column;\n    justify-content: center;\n    width: 20%;\n    padding: 10px;\n    text-align: center;\n    border-left: 1px solid #d1ecee; }\n    .admin-list__block:first-of-type, .admin-list__block:nth-of-type(2) {\n      justify-content: flex-start;\n      text-align: left; }\n    .admin-list__block:first-of-type {\n      border-left: 0; }\n  .admin-list--reviews .admin-list__block:nth-of-type(3) {\n    max-width: 15%; }\n  .admin-list--reviews .admin-list__block:nth-of-type(4) {\n    max-width: 15%; }\n  .admin-list--reviews .admin-list__block:last-of-type {\n    min-width: 20%; }\n  .admin-list--reviews .admin-list__block .rating {\n    display: flex;\n    justify-content: space-around;\n    font-size: 12px;\n    color: #2bb673; }\n    .admin-list--reviews .admin-list__block .rating__block {\n      margin-left: 0;\n      font-style: italic; }\n  .admin-list--appointments .admin-list__block:nth-of-type(2) {\n    min-width: 30%; }\n  .admin-list--appointments .admin-list__block:nth-of-type(3) {\n    min-width: 15%; }\n    .admin-list--appointments .admin-list__block:nth-of-type(3) > * {\n      display: flex;\n      justify-content: space-around; }\n      .admin-list--appointments .admin-list__block:nth-of-type(3) > * span:last-of-type {\n        color: #221e1f; }\n  .admin-list--appointments .admin-list__block:last-of-type {\n    max-width: 20%; }\n  .admin-list--registered-clinics .admin-list__line {\n    flex-wrap: nowrap; }\n    .admin-list--registered-clinics .admin-list__line--labels {\n      border-bottom: 0; }\n  .admin-list--registered-clinics .admin-list__block:first-of-type {\n    width: 30%;\n    border-right: 1px solid #d1ecee; }\n  .admin-list--registered-clinics .admin-list__block:nth-of-type(2) {\n    width: 20%;\n    border-left: 0; }\n  .admin-list--registered-clinics .admin-list__block:nth-of-type(3), .admin-list--registered-clinics .admin-list__block:nth-of-type(4), .admin-list--registered-clinics .admin-list__block:nth-of-type(5) {\n    width: 15%; }\n  .admin-list--registered-clinics .admin-list__block.status {\n    max-width: 5%;\n    padding: 0 5px; }\n  .admin-list--registered-clinics .admin-list__block:last-of-type {\n    width: 5%; }\n  .admin-list__title {\n    height: 32px;\n    line-height: 2;\n    background: #d1ecee;\n    font-weight: 500;\n    font-size: 16px;\n    color: #3a673d; }\n  .admin-list__item {\n    max-width: 100%;\n    overflow: hidden;\n    line-height: 1.2;\n    text-overflow: ellipsis;\n    font-weight: 500;\n    font-size: 16px;\n    color: #6d6e71; }\n  .admin-list__additional {\n    line-height: 1.5;\n    font-weight: 300;\n    font-size: 12px;\n    color: #6d6e71; }\n\n.promotion__item {\n  padding: 10px 0; }\n\n.promotion__block {\n  display: flex; }\n\n.promotion__valid {\n  align-self: center;\n  min-width: 20%;\n  margin-right: 10px;\n  font-weight: 500;\n  font-size: 16px;\n  color: #3a673d; }\n  .promotion__valid-text {\n    display: block;\n    text-align: center; }\n    .promotion__valid-text--date {\n      font-size: 30px; }\n\n.promotion__banner {\n  width: 100%;\n  text-align: right; }\n  .promotion__banner img {\n    width: 100%;\n    height: 150px; }\n\n.promotion__header {\n  width: 100%;\n  margin-bottom: 10px; }\n\n.promotion__title {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  text-transform: uppercase;\n  font-weight: 500;\n  font-size: 20px;\n  color: #3a673d; }\n  .promotion__title span {\n    max-width: 90%; }\n  .promotion__title .edit, .promotion__title .upload-image input[type=\"file\"] + label, .upload-image .promotion__title input[type=\"file\"] + label {\n    text-transform: capitalize; }\n\n.promotion__specs {\n  text-transform: lowercase;\n  font-weight: 300;\n  font-size: 14px;\n  color: #2bb673; }\n\n.promotion__describe {\n  margin-top: 10px;\n  font-weight: 300;\n  font-size: 14px;\n  color: #6d6e71; }\n\n.promotion--user .promotion__item {\n  border-top: 1px solid #acdde0; }\n  .promotion--user .promotion__item:last-of-type {\n    border-bottom: 1px solid #acdde0; }\n\n.promotion--admin .promotion__item {\n  border-top: 1px solid #2bb673; }\n  .promotion--admin .promotion__item:last-of-type {\n    border-bottom: 1px solid #2bb673; }\n\n.doctor__item {\n  position: relative;\n  display: flex;\n  flex-wrap: wrap;\n  background: #ffffff;\n  font-weight: 300;\n  font-size: 14px;\n  color: #6d6e71; }\n\n.doctor__section {\n  width: 100%; }\n  .doctor__section:first-of-type {\n    margin-top: 10px;\n    border-top: 1px solid #d1ecee; }\n  .doctor__section:not(:last-of-type) {\n    border-bottom: 1px solid #d1ecee; }\n\n.doctor__image {\n  width: 20%; }\n  .doctor__image img {\n    max-width: 115px;\n    height: 115px;\n    border: 1px solid #d1ecee;\n    border-radius: 50%; }\n  .doctor__image--clinic-image img {\n    border-radius: 0; }\n\n.doctor__block {\n  position: relative;\n  flex-grow: 1;\n  width: 75%; }\n  .doctor__block .edit, .doctor__block .upload-image input[type=\"file\"] + label, .upload-image .doctor__block input[type=\"file\"] + label {\n    position: absolute;\n    right: 0;\n    bottom: 0; }\n\n.doctor__header {\n  line-height: 2;\n  text-transform: uppercase;\n  font-weight: 500;\n  font-size: 18px;\n  color: #3a673d; }\n\n.doctor__title {\n  display: flex;\n  justify-content: space-between; }\n\n.doctor__name, .doctor__contacts-clinic {\n  display: flex;\n  justify-content: space-between;\n  align-items: center; }\n  .doctor__name > *, .doctor__contacts-clinic > * {\n    text-decoration: none;\n    font-weight: 600;\n    font-size: 18px;\n    color: #3a673d; }\n\n.doctor__contacts {\n  font-weight: 500; }\n  .doctor__contacts-clinic {\n    margin-bottom: 10px;\n    font-size: 16px; }\n  .doctor__contacts-item {\n    display: flex;\n    flex-wrap: wrap; }\n    .doctor__contacts-item > * {\n      margin-bottom: 10px; }\n    .doctor__contacts-item .show-label {\n      width: 15%;\n      margin-left: auto;\n      text-align: right; }\n  .doctor__contacts-title {\n    width: 10%;\n    margin-right: 10px;\n    color: #2bb673; }\n  .doctor__contacts-data {\n    max-width: 70%; }\n\n.doctor__specs {\n  width: 50%;\n  line-height: 1.5;\n  color: #2bb673; }\n\n.doctor__describe {\n  margin: 10px 0;\n  font-weight: 300; }\n\n.doctor__additional {\n  display: inline-block; }\n  .doctor__additional-value {\n    margin-left: 5px;\n    font-weight: 600;\n    color: #2bb673; }\n  .doctor__additional--experience {\n    margin-right: 20%; }\n\n.doctor__clinics-list {\n  margin-top: 10px; }\n\n.doctor .btn > * {\n  padding: 0 20px; }\n\n.doctor__extra-block {\n  flex-grow: 1;\n  width: 100%;\n  margin: 0 -10px;\n  padding: 10px;\n  line-height: 1.2; }\n  .doctor__extra-block-item {\n    display: flex; }\n    .doctor__extra-block-item:not(:last-of-type) {\n      margin-bottom: 10px; }\n    .doctor__extra-block-item-label {\n      min-width: 20%;\n      font-weight: 500;\n      font-size: 16px;\n      color: #3a673d; }\n  .doctor__extra-block-list {\n    font-weight: 300;\n    font-size: 16px;\n    color: #6d6e71; }\n    .doctor__extra-block-list-item:not(:last-of-type) {\n      margin-bottom: 5px; }\n\n.doctor__tabs {\n  display: flex;\n  margin-left: 10px; }\n  .doctor__tabs-item {\n    margin-right: 2px; }\n    .doctor__tabs-item--active .doctor__tabs-link {\n      color: #2bb673;\n      background: #ffffff; }\n      .doctor__tabs-item--active .doctor__tabs-link:hover, .doctor__tabs-item--active .doctor__tabs-link:active {\n        color: #2bb673;\n        background: #ffffff;\n        cursor: default; }\n  .doctor__tabs-link {\n    display: block;\n    width: 100%;\n    padding: 0 20px;\n    line-height: 30px;\n    text-decoration: none;\n    background: #2bb673;\n    transform: skewX(30deg);\n    transition: all 0.5s ease;\n    font-weight: 300;\n    font-size: 16px;\n    color: #ffffff; }\n    .doctor__tabs-link-text {\n      display: block;\n      transform: skewX(-30deg); }\n    .doctor__tabs-link:hover {\n      background: #3a673d; }\n    .doctor__tabs-link:active {\n      color: #2bb673;\n      background: #d1ecee; }\n\n.doctor__wrapper {\n  width: 100%; }\n\n.doctor .admin-list__block {\n  padding: 0;\n  border-left: 0; }\n  .doctor .admin-list__block:nth-of-type(2) {\n    align-self: stretch;\n    max-width: 20%;\n    text-align: center; }\n  .doctor .admin-list__block:last-of-type .admin-list__item {\n    text-align: right; }\n\n.doctor .admin-list__line {\n  border-bottom: 0; }\n  .doctor .admin-list__line:not(:last-of-type) {\n    border-bottom: 1px dashed #e1e2e3; }\n\n.doctor .admin-list__line--labels, .doctor .admin-list__title,\n.doctor .admin-list .review {\n  background: #ffffff; }\n\n.doctor .admin-list .review {\n  padding: 0; }\n  .doctor .admin-list .review__block {\n    border: 0; }\n\n.doctor--user .doctor__item {\n  padding: 10px 0;\n  border-top: 1px solid #acdde0; }\n  .doctor--user .doctor__item:last-of-type {\n    border-bottom: 1px solid #acdde0; }\n\n.doctor--user .doctor__name, .doctor--user .doctor__contacts-clinic {\n  max-width: 70%; }\n\n.doctor--user .doctor__image a {\n  text-decoration: none; }\n\n.doctor--user .doctor__image .no-image {\n  width: 115px;\n  height: 115px;\n  border-radius: 50%; }\n  .doctor--user .doctor__image .no-image > * {\n    font-size: 60px; }\n\n.doctor--user .doctor__image--clinic-image .no-image {\n  border-radius: 0; }\n\n.doctor--admin .doctor__item {\n  padding: 10px;\n  border-top: 1px solid #2bb673; }\n  .doctor--admin .doctor__item:last-of-type {\n    border-bottom: 1px solid #2bb673; }\n\n.doctor--user-rating .doctor__title, .doctor--user-rating .doctor__specs {\n  margin-bottom: 10px; }\n\n.doctor--doctor-page {\n  margin-top: 10px; }\n  .doctor--doctor-page .rating {\n    text-align: right; }\n  .doctor--doctor-page .doctor__describe {\n    margin: 0;\n    margin-bottom: 10px; }\n  .doctor--doctor-page .promotion__item {\n    border: 0;\n    border-bottom: 1px dashed #e1e2e3; }\n    .doctor--doctor-page .promotion__item:last-of-type {\n      border: 0; }\n  .doctor--doctor-page .Select {\n    height: 33px;\n    margin: 10px 0;\n    padding: 0 10px;\n    line-height: 33px;\n    border: 1px solid #2bb673;\n    transition: box-shadow 0.5s ease; }\n    .doctor--doctor-page .Select-input {\n      width: 100%; }\n      .doctor--doctor-page .Select-input > input {\n        height: 33px;\n        line-height: inherit;\n        border-top: 1px solid #2bb673;\n        border-bottom: 1px solid #2bb673;\n        transition: box-shadow 0.5s ease; }\n    .doctor--doctor-page .Select-value, .doctor--doctor-page .Select-placeholder {\n      top: 0; }\n    .doctor--doctor-page .Select-placeholder {\n      height: 33px;\n      line-height: inherit; }\n    .doctor--doctor-page .Select-arrow-zone {\n      padding-top: 12.5px; }\n    .doctor--doctor-page .Select:hover {\n      box-shadow: inset 0 0 0 1px #2bb673; }\n      .doctor--doctor-page .Select:hover .Select-input > input {\n        box-shadow: inset 0 1px 0 0 #2bb673, inset 0 -1px 0 0 #2bb673; }\n\n.doctor--recommend .doctor__item {\n  border-top: 1px dashed #e1e2e3; }\n  .doctor--recommend .doctor__item:last-of-type {\n    border-bottom: 0; }\n  .doctor--recommend .doctor__item:last-of-type {\n    margin-bottom: -10px; }\n\n.doctor--recommend .doctor__specs {\n  margin-bottom: 10px; }\n\n.doctor--recommend .doctor__image img,\n.doctor--recommend .doctor__image .no-image {\n  max-width: 90px;\n  max-height: 90px; }\n\n.doctor--recommend .doctor__image .no-image > * {\n  font-size: 45px; }\n\n.doctor--clinic-page .doctor__item {\n  border-bottom: 1px dashed #e1e2e3; }\n  .doctor--clinic-page .doctor__item:last-of-type {\n    margin-bottom: -10px;\n    border: 0; }\n\n.doctor--clinic-page .btn {\n  margin-top: 10px; }\n\n.rating {\n  font-weight: 500;\n  color: #939598;\n  font-style: italic; }\n  .rating__block {\n    display: inline-block; }\n    .rating__block:last-child {\n      margin-left: 20px; }\n  .rating__value {\n    margin-right: 2px;\n    font-size: 26px; }\n  .rating__name, .rating__overall {\n    position: relative; }\n  .rating__name {\n    top: -10px;\n    margin-right: 2px;\n    font-size: 10px; }\n  .rating__overall {\n    top: -10px;\n    left: 4px;\n    font-size: 12px; }\n    .rating__overall:before {\n      content: \"/\";\n      top: 0;\n      left: -4px;\n      line-height: normal; }\n\n.review {\n  width: 100%;\n  padding: 10px;\n  background: #d1ecee; }\n  .review__block:first-of-type {\n    padding-bottom: 10px;\n    border-bottom: 1px dotted #6bdca6; }\n  .review__block:last-of-type {\n    padding-top: 10px; }\n  .review__title {\n    line-height: 1.5;\n    font-weight: 500;\n    font-size: 16px;\n    color: #3a673d; }\n  .review__describe {\n    padding: 10px 0;\n    font-weight: 300;\n    font-size: 14px;\n    color: #6d6e71; }\n  .review .rating {\n    display: flex;\n    cursor: default; }\n    .review .rating:hover {\n      color: #939598; }\n    .review .rating:active {\n      color: #acdde0; }\n    .review .rating__block {\n      display: block; }\n      .review .rating__block:last-child {\n        margin-left: 0; }\n    .review .rating__item {\n      margin-right: 10px;\n      font-style: normal;\n      font-weight: 500;\n      font-size: 16px;\n      color: #3a673d; }\n    .review .rating__value {\n      font-weight: 500;\n      font-size: 24px;\n      color: #939598; }\n  .review-controls {\n    display: flex;\n    align-items: center;\n    padding: 0;\n    box-shadow: none; }\n    .review-controls-options {\n      display: flex;\n      width: 200px; }\n      .review-controls-options .review-controls__item {\n        flex-grow: 1; }\n        .review-controls-options .review-controls__item:first-of-type {\n          margin-right: 0; }\n    .review-controls__item {\n      margin-bottom: 0; }\n      .review-controls__item span {\n        margin-right: 30px;\n        font-weight: 500;\n        font-size: 16px;\n        color: #6d6e71; }\n      .review-controls__item:first-of-type {\n        margin-right: 50px; }\n\n.counter {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  min-height: 150px;\n  margin-top: 50px; }\n  .counter__item {\n    text-align: center;\n    color: #acdde0; }\n  .counter__number {\n    font-family: \"Korolev Compressed\", Tahoma, Arial, sans-serif;\n    font-weight: 300;\n    font-size: 60px; }\n  .counter__value {\n    display: inline-block;\n    padding: 0 5px;\n    line-height: 1.5;\n    font-family: \"Korolev Condensed\", Tahoma, Arial, sans-serif;\n    color: #acdde0;\n    border-radius: 3px;\n    font-weight: 300;\n    font-size: 16px; }\n\n.additional-page {\n  font-weight: 300;\n  font-size: 16px;\n  color: #6d6e71; }\n  .additional-page__header {\n    margin-bottom: 10px;\n    font-weight: 500;\n    font-size: 20px;\n    color: #3a673d; }\n  .additional-page__list-item {\n    margin-bottom: 30px; }\n    .additional-page__list-item-header {\n      text-decoration: underline;\n      font-weight: 300;\n      font-size: 18px; }\n  .additional-page__question-list {\n    margin-left: 70px; }\n  .additional-page__text {\n    margin-bottom: 10px; }\n  .additional-page__last-paragraph {\n    text-transform: uppercase; }\n\n.price {\n  font-weight: 500;\n  font-size: 16px;\n  color: #3a673d; }\n  .price__line {\n    display: flex;\n    background: #d1ecee; }\n    .price__line:not(:last-of-type) {\n      margin-bottom: 10px; }\n  .price__block {\n    display: flex;\n    flex-direction: column;\n    padding: 15px 0; }\n    .price__block:first-of-type {\n      width: 15%;\n      background: #2bb673; }\n    .price__block:nth-of-type(2), .price__block:nth-of-type(3) {\n      width: 35%; }\n    .price__block:nth-of-type(2) {\n      padding-left: 30px; }\n    .price__block:last-of-type {\n      width: 25%;\n      padding-right: 30px;\n      text-align: right;\n      text-transform: uppercase; }\n      .price__block:last-of-type .price__item > *:first-of-type {\n        margin-bottom: 20px;\n        font-size: 24px; }\n      .price__block:last-of-type .price__item > *:nth-of-type(2) {\n        margin-bottom: 10px;\n        font-weight: 600;\n        font-size: 30px; }\n      .price__block:last-of-type .price__item > *:last-of-type {\n        font-size: 20px; }\n    .price__block:not(:first-of-type) .price__item {\n      height: 100%; }\n      .price__block:not(:first-of-type) .price__item:not(:last-of-type) {\n        margin-bottom: 10px; }\n    .price__block--title {\n      position: relative;\n      min-height: 150px;\n      text-transform: uppercase;\n      font-weight: 500;\n      font-size: 30px;\n      color: #ffffff; }\n      .price__block--title .price__item {\n        position: absolute;\n        top: 50%;\n        left: 50%;\n        display: flex;\n        min-width: 110%;\n        transform: translateX(-50%) translateY(-50%) rotate(-90deg); }\n    .price__block--for-free {\n      position: relative; }\n      .price__block--for-free:before {\n        top: 25%;\n        right: 0;\n        width: 250px;\n        height: 0;\n        border-top: 80px solid #2bb673;\n        border-left: 40px solid transparent; }\n      .price__block--for-free:after {\n        content: \"Gr\\E1tis\";\n        position: absolute;\n        top: 27.5%;\n        right: 30px;\n        display: block;\n        font-weight: 500;\n        font-size: 60px;\n        color: #ffffff; }\n  .price__item > * {\n    display: block; }\n  .price__small-text {\n    font-size: 12px; }\n\n.page-nav {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  margin-top: 50px; }\n  .page-nav__item {\n    margin: 0 2.5px; }\n    .page-nav__item > * {\n      display: block;\n      width: 100%;\n      min-width: 30px;\n      height: 30px;\n      line-height: 30px;\n      text-align: center;\n      text-decoration: none;\n      background: #ffffff;\n      box-shadow: inset 0 0 0 1px #2bb673;\n      transition: all 0.5s ease;\n      font-weight: 600;\n      font-size: 14px;\n      color: #2bb673; }\n    .page-nav__item:hover > * {\n      color: #ffffff;\n      background: #3a673d;\n      box-shadow: inset 0 0 0 1px #3a673d; }\n    .page-nav__item:active > * {\n      color: #acdde0;\n      background: none;\n      box-shadow: inset 0 0 0 1px #acdde0; }\n    .page-nav__item--active > * {\n      color: #ffffff;\n      background: #2bb673;\n      cursor: default; }\n    .page-nav__item--active:hover > * {\n      color: #ffffff;\n      background: #2bb673;\n      box-shadow: none; }\n    .page-nav__item--skip > * {\n      font-size: 20px;\n      background: none;\n      box-shadow: none;\n      cursor: default; }\n    .page-nav__item--skip:hover > *,\n    .page-nav__item--skip:active > * {\n      color: #2bb673;\n      background: none;\n      box-shadow: none; }\n  .page-nav__switch-page {\n    margin: 0 5px; }\n    .page-nav__switch-page > * {\n      position: relative;\n      text-decoration: none;\n      transition: all 0.5s ease;\n      font-weight: 300;\n      font-size: 14px;\n      color: #2bb673; }\n      .page-nav__switch-page > *:hover {\n        color: #3a673d; }\n      .page-nav__switch-page > *:active {\n        color: #acdde0; }\n    .page-nav__switch-page--prev > *:before,\n    .page-nav__switch-page--next > *:after {\n      top: 0;\n      font-size: 18px;\n      cursor: pointer; }\n    .page-nav__switch-page--prev > *:before {\n      left: -10px;\n      content: \"\\F104\";\n      position: absolute;\n      display: block;\n      font-family: \"FontAwesome\"; }\n    .page-nav__switch-page--next > *:after {\n      right: -10px;\n      content: \"\\F105\";\n      position: absolute;\n      display: block;\n      font-family: \"FontAwesome\"; }\n\n.page-footer {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  font-size: 0;\n  color: #3a673d; }\n  .page-footer__block > * {\n    font-weight: 300;\n    font-size: 16px; }\n  .page-footer__block--social {\n    display: flex; }\n  .page-footer__item:not(:last-child) {\n    margin-bottom: 10px; }\n  .page-footer__item i {\n    margin-right: 5px; }\n  .page-footer__link {\n    color: #2bb673; }\n    .page-footer__link:hover {\n      text-decoration: none; }\n  .page-footer__social {\n    display: inline-block;\n    width: 30px;\n    height: 30px;\n    margin: 0 10px;\n    background-repeat: no-repeat;\n    background-size: contain; }\n    .page-footer__social--facebook {\n      background-image: url(\"https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-facebook.svg\"); }\n    .page-footer__social--twitter {\n      background-image: url(\"https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-twitter.svg\"); }\n    .page-footer__social--linkedin {\n      background-image: url(\"https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-linkedin.svg\"); }\n    .page-footer__social--google {\n      background-image: url(\"https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/icon-google.svg\"); }\n\n.error {\n  margin: auto;\n  text-align: center; }\n  .error__image {\n    display: block;\n    width: 480px;\n    height: 210px;\n    background-repeat: no-repeat;\n    background-size: contain; }\n    .error__image--404 {\n      background-image: url(\"https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/img-error-404.svg\"); }\n    .error__image--500 {\n      background-image: url(\"https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/img-error-500.svg\"); }\n  .error__title {\n    text-transform: uppercase;\n    font-weight: 500;\n    font-size: 40px;\n    color: #2bb673; }\n  .error__text {\n    font-weight: 300;\n    font-size: 16px;\n    color: #6d6e71; }\n\n.stats__item {\n  display: flex;\n  justify-content: space-between;\n  padding: 20px 0;\n  padding-right: 20px;\n  line-height: 1;\n  border-bottom: 1px solid #2bb673; }\n  .stats__item:last-of-type {\n    box-shadow: none; }\n  .stats__item--graph {\n    display: block; }\n    .stats__item--graph .stats__title {\n      margin-bottom: 10px; }\n    .stats__item--graph .stats-rating {\n      display: flex;\n      align-items: baseline; }\n    .stats__item--graph .stats__current-month {\n      flex-grow: 1; }\n\n.stats__block-name {\n  margin-left: 60px;\n  line-height: 1.2; }\n\n.stats__title {\n  margin-bottom: 50px;\n  text-transform: uppercase;\n  font-weight: 500;\n  font-size: 22px;\n  color: #2bb673; }\n  .stats__title .usual-font {\n    color: #221e1f; }\n\n.stats__name {\n  font-weight: 500;\n  font-size: 16px;\n  color: #3a673d; }\n\n.stats__spec {\n  font-weight: 300;\n  font-size: 12px;\n  color: #2bb673; }\n\n.stats__current-month {\n  font-weight: 500;\n  font-size: 45px;\n  color: #2bb673; }\n\n.stats__graph {\n  height: 360px;\n  margin-right: -20px;\n  line-height: 360px;\n  text-align: center;\n  box-shadow: inset 0 0 0 1px #2bb673;\n  font-weight: 500;\n  font-size: 50px;\n  color: #3a673d; }\n\n.stats-rating {\n  font-style: italic; }\n  .stats-rating > * {\n    position: relative; }\n  .stats-rating__title, .stats-rating__value, .stats-rating__overall, .stats-rating__period {\n    color: #3a673d; }\n  .stats-rating__title {\n    bottom: 20px;\n    font-weight: 300;\n    font-size: 18px; }\n  .stats-rating__value {\n    font-weight: 500;\n    font-size: 110px; }\n  .stats-rating__overall, .stats-rating__period {\n    bottom: 50px;\n    font-weight: 300;\n    font-size: 34px; }\n  .stats-rating__reviews-title {\n    bottom: 70px;\n    margin-left: 15px;\n    font-weight: 300;\n    font-size: 8px;\n    color: #939598; }\n  .stats-rating__reviews-number {\n    bottom: 60px;\n    font-weight: 500;\n    font-size: 26px;\n    color: #939598; }\n\n.legend {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  margin-bottom: 10px;\n  padding: 0 10px;\n  background: #ffffff;\n  font-weight: 300;\n  font-size: 16px;\n  color: #6d6e71; }\n  .legend__list {\n    display: flex;\n    flex-wrap: wrap;\n    justify-content: space-between;\n    font-weight: 300;\n    font-size: 12px; }\n  .legend__item {\n    flex-grow: 1;\n    width: 25%;\n    line-height: 3; }\n    .legend__item:last-of-type {\n      line-height: 33px; }\n    .legend__item img {\n      vertical-align: middle; }\n    .legend__item i {\n      width: 16px;\n      text-align: center;\n      font-weight: 300;\n      font-size: 16px; }\n    .legend__item span {\n      margin-left: 2px; }\n    .legend__item .form__item {\n      margin-bottom: 0; }\n      .legend__item .form__item input[type=\"checkbox\"] + label {\n        font-weight: 300;\n        font-size: 12px;\n        color: #6d6e71; }\n", ""]);
 
 	// exports
 
 
 /***/ },
-/* 443 */
+/* 442 */
 /***/ function(module, exports) {
 
 	/*
@@ -56432,7 +56451,7 @@
 
 
 /***/ },
-/* 444 */
+/* 443 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/*

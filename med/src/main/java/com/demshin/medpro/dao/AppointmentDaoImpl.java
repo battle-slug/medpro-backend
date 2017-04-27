@@ -1,7 +1,11 @@
 package com.demshin.medpro.dao;
 
 import java.math.BigInteger;
+import java.text.DateFormat;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.List;
 import java.util.Map;
 
@@ -13,6 +17,7 @@ import javax.persistence.Query;
 import javax.persistence.TemporalType;
 import javax.persistence.TypedQuery;
 
+import com.google.common.base.Strings;
 import org.joda.time.DateTime;
 import org.joda.time.LocalDate;
 import org.slf4j.Logger;
@@ -27,6 +32,11 @@ import com.demshin.medpro.util.SqlQueries;
 @Repository
 public class AppointmentDaoImpl implements AppointmentDao {
 	private static final Logger logger = LoggerFactory.getLogger(AppointmentDaoImpl.class);
+
+	private static DateFormat DATE_FORMAT_BEGINNING = new SimpleDateFormat("yyyy-MM-dd");
+	private static DateFormat DATE_FORMAT_END = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+	private static String END_OF_THE_DAY = "%s 23:59:59";
+
 	@PersistenceContext
 	EntityManager em;
 
@@ -114,13 +124,16 @@ public class AppointmentDaoImpl implements AppointmentDao {
 		String order = (String) params.remove(Constants.PARAM_ORDER_BY);
 		String beginning = (String) params.remove(Constants.PARAM_BEGINNING);
 		String end = (String) params.remove(Constants.PARAM_END);
-		;
+
 
 		queryString.append(GenericDaoImpl.getQueryParams(params, "", SqlQueries.WHERE));
-		if (beginning != null) {
-			queryString.append(" and starttime between '").append(beginning).append("' and '")
-			        .append(end).append("'");
-		}
+        if (!Strings.isNullOrEmpty(beginning) && !Constants.ALL.equals(beginning)) {
+            queryString.append(" and ").append(SqlQueries.APPOINTMENTS_START_DATE_CLAUSE);
+        }
+
+        if (!Strings.isNullOrEmpty(end) && !Constants.ALL.equals(end)) {
+            queryString.append(" and ").append(SqlQueries.APPOINTMENTS_END_DATE_CLAUSE);
+        }
 		if (order.equals("date")) {
 			queryString.append(" order by starttime asc");
 		} else if (order.equals("doctor")) {
@@ -132,9 +145,31 @@ public class AppointmentDaoImpl implements AppointmentDao {
 		}
 
 		Query query = em.createNativeQuery(queryString.toString(), AppointmentShort.class);
-		// if (speciality_id != null) {
-		// query.setParameter(Constants.PARAM_SPECIALITY_ID, speciality_id);
-		// }
+//        if (speciality_id != null) {
+//            query.setParameter(Constants.PARAM_SPECIALITY_ID, speciality_id);
+//        }
+
+        if (!Strings.isNullOrEmpty(beginning) && !Constants.ALL.equals(beginning)) {
+            Calendar cal = Calendar.getInstance();
+            try {
+                cal.setTime(DATE_FORMAT_BEGINNING.parse(beginning));
+            } catch (ParseException e) {
+                logger.error("Start date {} for filter cannot be parsed.", beginning);
+                e.printStackTrace();
+            }
+            query.setParameter("startDate", cal, TemporalType.DATE);
+        }
+
+        if (!Strings.isNullOrEmpty(end) && !Constants.ALL.equals(end)) {
+            Calendar cal = Calendar.getInstance();
+            try {
+                cal.setTime(DATE_FORMAT_END.parse(String.format(END_OF_THE_DAY, end)));
+            } catch (ParseException e) {
+                logger.error("End date {} for filter cannot be parsed.", end);
+                e.printStackTrace();
+            }
+            query.setParameter("endDate", cal, TemporalType.DATE);
+        }
 
 		if (pageSize != null && pageNumber != null) {
 			int startRow = pageSize * (pageNumber - 1);
@@ -157,28 +192,53 @@ public class AppointmentDaoImpl implements AppointmentDao {
 		final StringBuilder queryString = new StringBuilder();
 
 		Long speciality_id = (Long) params.get(Constants.PARAM_SPECIALITY_ID);
-		if (speciality_id != null) {
+        if (speciality_id != null) {
 			queryString.append(SqlQueries.COUNT_APPOINTMENTS_BY_SPECIALITY_AND_OTHERS);
 		} else {
 			queryString.append(SqlQueries.COUNT_APPOINTMENTS_BY_ALL_BUT_SPECIALITY);
 		}
-		Integer pageSize = (Integer) params.remove(Constants.PARAM_PAGE_SIZE);
-		Integer pageNumber = (Integer) params.remove(Constants.PARAM_PAGE_NUMBER);
-		String order = (String) params.remove(Constants.PARAM_ORDER_BY);
+		params.remove(Constants.PARAM_PAGE_SIZE);
+		params.remove(Constants.PARAM_PAGE_NUMBER);
+		params.remove(Constants.PARAM_ORDER_BY);
 		String beginning = (String) params.remove(Constants.PARAM_BEGINNING);
 		String end = (String) params.remove(Constants.PARAM_END);
-		;
 
 		queryString.append(GenericDaoImpl.getQueryParams(params, "", SqlQueries.WHERE));
-		if (beginning != null) {
-			queryString.append(" and starttime between '").append(beginning).append("' and '")
-			        .append(end).append("'");
+		if (!Strings.isNullOrEmpty(beginning) && !Constants.ALL.equals(beginning)) {
+			queryString.append(" and ").append(SqlQueries.APPOINTMENTS_START_DATE_CLAUSE);
 		}
 
+        if (!Strings.isNullOrEmpty(end) && !Constants.ALL.equals(end)) {
+            queryString.append(" and ").append(SqlQueries.APPOINTMENTS_END_DATE_CLAUSE);
+        }
+
 		Query query = em.createNativeQuery(queryString.toString());
-		// if (speciality_id != null) {
-		// query.setParameter(Constants.PARAM_SPECIALITY_ID, speciality_id);
-		// }
+
+//        if (speciality_id != null) {
+//            query.setParameter(Constants.PARAM_SPECIALITY_ID, speciality_id);
+//        }
+
+		if (!Strings.isNullOrEmpty(beginning) && !Constants.ALL.equals(beginning)) {
+			Calendar cal = Calendar.getInstance();
+			try {
+				cal.setTime(DATE_FORMAT_BEGINNING.parse(beginning));
+			} catch (ParseException e) {
+				logger.error("Start date {} for filter cannot be parsed.", beginning);
+				e.printStackTrace();
+			}
+			query.setParameter("startDate", cal, TemporalType.DATE);
+		}
+
+        if (!Strings.isNullOrEmpty(end) && !Constants.ALL.equals(end)) {
+            Calendar cal = Calendar.getInstance();
+            try {
+                cal.setTime(DATE_FORMAT_END.parse(String.format(END_OF_THE_DAY, end)));
+            } catch (ParseException e) {
+                logger.error("End date {} for filter cannot be parsed.", end);
+                e.printStackTrace();
+            }
+            query.setParameter("endDate", cal, TemporalType.DATE);
+        }
 
 		BigInteger count = BigInteger.valueOf(0L);
 		try {
