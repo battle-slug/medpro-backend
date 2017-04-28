@@ -73,4 +73,5 @@ public class Constants {
 	public static final String PARAM_VISITED_PROFILE = "visitedProfile";
 	public static final String PARAM_CREATED_BY_USER = "changedbyuser";
     public static final String RECAPTCHA_SERVER = "https://www.google.com/recaptcha/api/siteverify";
+	public static final String PARAM_NETWORK = "network";
 }

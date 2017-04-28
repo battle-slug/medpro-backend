@@ -8,18 +8,18 @@ import com.demshin.medpro.entities.AppointmentShort;
 
 public interface AppointmentDao {
 
-	public Appointment save(Appointment appointment);
+	Appointment save(Appointment appointment);
 
-	public List<Appointment> getByDoctorProfileIdMonthYear(Long doctorProfileId, int monthNumber,
+	List<Appointment> getByDoctorProfileIdMonthYear(Long doctorProfileId, int monthNumber,
 	        int year);
 
-	public List<Appointment> getByFilter(Long clinicId);
+	List<Appointment> getByFilter(Long clinicId);
 
-	public Appointment get(Long id);
+	Appointment get(Long id);
 
-	public List<AppointmentShort> getByFilter(Map params);
+	List<AppointmentShort> getByFilter(Map<String, Object> params);
 
-	public int getCountByFilter(Map params);
+	int getCountByFilter(Map<String, Object> params);
 
-	public long getClinicIdForAppointment(Long id);
+	long getClinicIdForAppointment(Long id);
 }

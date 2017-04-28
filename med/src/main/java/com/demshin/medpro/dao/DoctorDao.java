@@ -9,7 +9,7 @@ import com.demshin.medpro.entities.DoctorName;
 public interface DoctorDao extends GenericDao {
 	List<Doctor> getListByClinicAndSpeciality(Long clinic_id, Long speciality_id);
 	
-	List<Doctor> getListBySpecialityRegion(Map params);
+	List<Doctor> getListBySpecialityRegion(Map<String, Object> params);
 
 	List<Doctor> getListByClinic(Long clinic);
 
@@ -17,7 +17,7 @@ public interface DoctorDao extends GenericDao {
 
 	List<DoctorName> getNamesByInput(String input);
 	
-	long countBySpecialityAndRegion(Map params);
+	long countBySpecialityAndRegion(Map<String, Object> params);
 
 	Doctor find(Long doctor_id, Long doctorprofile_id);
 

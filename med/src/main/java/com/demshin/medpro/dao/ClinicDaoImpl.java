@@ -91,7 +91,7 @@ public class ClinicDaoImpl extends GenericDaoImpl<Clinic> implements ClinicDao {
 
 		if (beginningDate != null && endDate != null) {
 			if (!params.isEmpty()) {
-				queryString.append(" and changed between :beginning and :end");
+				queryString.append(" and changed between :begbjectinning and :end");
 			} else {
 				queryString.append(" where changed between :beginning and :end");
 			}
@@ -103,6 +103,13 @@ public class ClinicDaoImpl extends GenericDaoImpl<Clinic> implements ClinicDao {
 		}
 
 		Query query = em.createNativeQuery(queryString.toString(), ClinicSuperuser.class);
+
+		for (String parameterName : params.keySet()) {
+			Object parameterValue = params.get(parameterName);
+
+			query.setParameter(parameterName, params.get(parameterName));
+		}
+
 		if (speciality_id != null) {
 			query.setParameter(Constants.PARAM_SPECIALITY_ID, speciality_id);
 		}
@@ -171,9 +178,15 @@ public class ClinicDaoImpl extends GenericDaoImpl<Clinic> implements ClinicDao {
 		}
 
 		Query query = em.createNativeQuery(queryString.toString());
+
+		for (String parameterName : params.keySet()) {
+			query.setParameter(parameterName, params.get(parameterName));
+		}
+
 		if (speciality_id != null) {
 			query.setParameter(Constants.PARAM_SPECIALITY_ID, speciality_id);
 		}
+
 		if (state == null || state.equals(Constants.ALL)) {
 			query.setParameter(Constants.PARAM_STATE, StateType.DELETED.getName());
 		} else {

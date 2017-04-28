@@ -141,27 +141,23 @@ public class ClinicServiceImpl implements ClinicService {
         List<Clinic> list = null;
         int pageSize = Constants.PAGE_SIZE;
         long count = 0L;
-        String orderBy = "";
+
         SpecialityDescription specialityDesc = null;
-        if (order.equals("reviewsNumber")) {
-            orderBy = Constants.ORDER_BY_REVIEWS;
-        } else if (order.equals("rating")) {
-            orderBy = Constants.ORDER_BY_RATING;
-        }
+
         if (region_id != null && speciality_id != null) {
             list = (List<Clinic>) dao.getListBySpecialityAndRegion(params, speciality_id, region_id,
-                    pageSize, pageNumber, orderBy);
+                    pageSize, pageNumber, order);
             count = dao.countBySpecialityAndRegion(params, speciality_id, region_id);
             specialityDesc = specDescDao.getBySpecialityId(speciality_id);
         } else if (region_id != null && speciality_id == null) {
-            list = dao.getListByRegion(params, region_id, pageSize, pageNumber, orderBy);
+            list = dao.getListByRegion(params, region_id, pageSize, pageNumber, order);
             count = dao.countByRegion(params, region_id);
         } else if (region_id == null && speciality_id != null) {
-            list = dao.getListBySpeciality(params, speciality_id, pageSize, pageNumber, orderBy);
+            list = dao.getListBySpeciality(params, speciality_id, pageSize, pageNumber, order);
             count = dao.countBySpeciality(params, speciality_id);
             specialityDesc = specDescDao.getBySpecialityId(speciality_id);
         } else {
-            list = dao.getList(params, pageSize, pageNumber, orderBy);
+            list = dao.getList(params, pageSize, pageNumber, order);
             count = dao.count(params);
         }
 
