@@ -566,7 +566,7 @@
 	                React.createElement(
 	                    'section',
 	                    { className: 'main__header' },
-	                    React.createElement('a', { href: '#', className: 'logo' }),
+	                    React.createElement('a', { href: '/', className: 'logo' }),
 	                    React.createElement(_SearchDoctorLine2.default, this.props)
 	                ),
 	                React.createElement(
@@ -48964,7 +48964,7 @@
 	        React.createElement(
 	          'li',
 	          { className: 'page-footer__item' },
-	          React.createElement(Link, { to: '/', className: 'logo' })
+	          React.createElement('a', { href: '/', className: 'logo' })
 	        ),
 	        React.createElement(
 	          'li',
@@ -49008,7 +49008,7 @@
 	          { className: 'page-footer__item' },
 	          React.createElement(
 	            'a',
-	            { className: 'page-footer__link', href: 'about.html' },
+	            { className: 'page-footer__link', href: '/about.html' },
 	            'Sobre nos'
 	          )
 	        ),
@@ -49017,7 +49017,7 @@
 	          { className: 'page-footer__item' },
 	          React.createElement(
 	            'a',
-	            { className: 'page-footer__link', href: 'faq.html' },
+	            { className: 'page-footer__link', href: '/faq.html' },
 	            'FAQ'
 	          )
 	        ),
@@ -49026,7 +49026,7 @@
 	          { className: 'page-footer__item' },
 	          React.createElement(
 	            'a',
-	            { className: 'page-footer__link', href: 'terms.html' },
+	            { className: 'page-footer__link', href: '/terms.html' },
 	            'Termos e condi\xE7\xF5es'
 	          )
 	        ),
@@ -49035,7 +49035,7 @@
 	          { className: 'page-footer__item' },
 	          React.createElement(
 	            'a',
-	            { className: 'page-footer__link', href: 'prices.html' },
+	            { className: 'page-footer__link', href: '/prices.html' },
 	            'Programma dos parceiros'
 	          )
 	        )
@@ -49046,22 +49046,17 @@
 	        React.createElement(
 	          'li',
 	          { className: 'page-footer__item' },
-	          React.createElement('a', { className: 'page-footer__social page-footer__social--facebook', href: '#' })
+	          React.createElement('a', { className: 'page-footer__social page-footer__social--facebook', href: 'https://www.facebook.com/medpropt' })
 	        ),
 	        React.createElement(
 	          'li',
 	          { className: 'page-footer__item' },
-	          React.createElement('a', { className: 'page-footer__social page-footer__social--twitter', href: '#' })
+	          React.createElement('a', { className: 'page-footer__social page-footer__social--twitter', href: 'https://twitter.com/MedMedproinbox' })
 	        ),
 	        React.createElement(
 	          'li',
 	          { className: 'page-footer__item' },
-	          React.createElement('a', { className: 'page-footer__social page-footer__social--linkedin', href: '#' })
-	        ),
-	        React.createElement(
-	          'li',
-	          { className: 'page-footer__item' },
-	          React.createElement('a', { className: 'page-footer__social page-footer__social--google', href: '#' })
+	          React.createElement('a', { className: 'page-footer__social page-footer__social--linkedin', href: 'https://www.linkedin.com/company/medpropt' })
 	        )
 	      )
 	    );
@@ -50572,31 +50567,31 @@
 
 
 	var InfoContainer = React.createClass({
-	    displayName: 'InfoContainer',
+	  displayName: 'InfoContainer',
 
 
-	    render: function render() {
-	        return React.createElement(
-	            'div',
-	            { className: 'container container--admin' },
-	            React.createElement(_Tabs2.default, _extends({ history: this.context.history }, this.props)),
-	            React.createElement(
-	                'section',
-	                { className: 'main' },
-	                React.createElement(
-	                    'section',
-	                    { className: 'main__header' },
-	                    React.createElement('a', { href: '#', className: 'logo' })
-	                ),
-	                React.createElement(
-	                    'section',
-	                    { className: 'main__content' },
-	                    React.createElement(_InfoComponent2.default, this.props)
-	                )
-	            ),
-	            React.createElement(_Footer2.default, null)
-	        );
-	    }
+	  render: function render() {
+	    return React.createElement(
+	      'div',
+	      { className: 'container container--admin' },
+	      React.createElement(_Tabs2.default, _extends({ history: this.context.history }, this.props)),
+	      React.createElement(
+	        'section',
+	        { className: 'main' },
+	        React.createElement(
+	          'section',
+	          { className: 'main__header' },
+	          React.createElement('a', { href: '/', className: 'logo' })
+	        ),
+	        React.createElement(
+	          'section',
+	          { className: 'main__content' },
+	          React.createElement(_InfoComponent2.default, this.props)
+	        )
+	      ),
+	      React.createElement(_Footer2.default, null)
+	    );
+	  }
 	});
 
 	var Info = connect(_mapstatetoprops.mapStateToProps)(InfoContainer);
@@ -51814,7 +51809,7 @@
 	        React.createElement(
 	          'section',
 	          { className: 'main__header' },
-	          React.createElement('a', { href: '#', className: 'logo' }),
+	          React.createElement('a', { href: '/', className: 'logo' }),
 	          React.createElement(_SearchAppointmentsLine2.default, this.props)
 	        ),
 	        React.createElement(
@@ -51971,7 +51966,6 @@
 	  },
 
 	  render: function render() {
-	    console.log("Specialities options in search Appointments: ", this.props.specialitiesOptions);
 	    return React.createElement(
 	      'div',
 	      { className: 'select' },
@@ -53356,7 +53350,7 @@
 	        React.createElement(
 	          'section',
 	          { className: 'main__header' },
-	          React.createElement('a', { href: '#', className: 'logo' }),
+	          React.createElement('a', { href: '/', className: 'logo' }),
 	          React.createElement(_SearchReviewsLine2.default, this.props)
 	        ),
 	        React.createElement(

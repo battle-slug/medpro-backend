@@ -7,3 +7,6 @@ src/main/main.iml
 .elasticbeanstalk/*
 !.elasticbeanstalk/*.cfg.yml
 !.elasticbeanstalk/*.global.yml
+src/main/webapp/WEB-INF/resources/js/adminbundle.js
+src/main/webapp/WEB-INF/resources/js/main.js
+src/main/webapp/WEB-INF/resources/js/superuserbundle.js

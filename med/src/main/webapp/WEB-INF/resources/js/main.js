@@ -30792,120 +30792,118 @@
 	var Link = __webpack_require__(60).Link;
 
 	var Footer = React.createClass({
-	  displayName: 'Footer',
+	    displayName: 'Footer',
 
-	  render: function render() {
-	    return React.createElement(
-	      'footer',
-	      { className: 'page-footer' },
-	      React.createElement(
-	        'ul',
-	        { className: 'page-footer__block' },
-	        React.createElement(
-	          'li',
-	          { className: 'page-footer__item' },
-	          React.createElement(Link, { to: '/', className: 'logo' })
-	        ),
-	        React.createElement(
-	          'li',
-	          { className: 'page-footer__item' },
-	          React.createElement('i', { className: 'fa fa-phone', 'aria-hidden': 'true' }),
-	          React.createElement(
-	            'span',
-	            null,
-	            '(111) 111 1111, 10:00-19:00 em dias de semana'
-	          )
-	        ),
-	        React.createElement(
-	          'li',
-	          { className: 'page-footer__item' },
-	          React.createElement(
-	            'a',
-	            { className: 'page-footer__link', href: 'mailto:ceo@medpro.pt' },
-	            React.createElement('i', { className: 'fa fa-envelope', 'aria-hidden': 'true' }),
+	    render: function render() {
+	        return React.createElement(
+	            'footer',
+	            { className: 'page-footer' },
 	            React.createElement(
-	              'span',
-	              null,
-	              'ceo@medpro.pt'
+	                'ul',
+	                { className: 'page-footer__block' },
+	                React.createElement(
+	                    'li',
+	                    { className: 'page-footer__item' },
+	                    React.createElement(Link, { to: '/', className: 'logo' })
+	                ),
+	                React.createElement(
+	                    'li',
+	                    { className: 'page-footer__item' },
+	                    React.createElement('i', { className: 'fa fa-phone', 'aria-hidden': 'true' }),
+	                    React.createElement(
+	                        'span',
+	                        null,
+	                        '(111) 111 1111, 10:00-19:00 em dias de semana'
+	                    )
+	                ),
+	                React.createElement(
+	                    'li',
+	                    { className: 'page-footer__item' },
+	                    React.createElement(
+	                        'a',
+	                        { className: 'page-footer__link', href: 'mailto:ceo@medpro.pt' },
+	                        React.createElement('i', { className: 'fa fa-envelope', 'aria-hidden': 'true' }),
+	                        React.createElement(
+	                            'span',
+	                            null,
+	                            'ceo@medpro.pt'
+	                        )
+	                    )
+	                ),
+	                React.createElement(
+	                    'li',
+	                    { className: 'page-footer__item' },
+	                    React.createElement(
+	                        'span',
+	                        null,
+	                        'All rights reserved. Copyright \xA9 2016 \u2014 MedPRO LDA.'
+	                    )
+	                )
+	            ),
+	            React.createElement(
+	                'ul',
+	                { className: 'page-footer__block' },
+	                React.createElement(
+	                    'li',
+	                    { className: 'page-footer__item' },
+	                    React.createElement(
+	                        'a',
+	                        { className: 'page-footer__link', href: '/about.html' },
+	                        'Sobre nos'
+	                    )
+	                ),
+	                React.createElement(
+	                    'li',
+	                    { className: 'page-footer__item' },
+	                    React.createElement(
+	                        'a',
+	                        { className: 'page-footer__link', href: '/faq.html' },
+	                        'FAQ'
+	                    )
+	                ),
+	                React.createElement(
+	                    'li',
+	                    { className: 'page-footer__item' },
+	                    React.createElement(
+	                        'a',
+	                        { className: 'page-footer__link', href: '/terms.html' },
+	                        'Termos e condi\xE7\xF5es'
+	                    )
+	                ),
+	                React.createElement(
+	                    'li',
+	                    { className: 'page-footer__item' },
+	                    React.createElement(
+	                        'a',
+	                        { className: 'page-footer__link', href: '/prices.html' },
+	                        'Programma dos parceiros'
+	                    )
+	                )
+	            ),
+	            React.createElement(
+	                'ul',
+	                { className: 'page-footer__block page-footer__block--social' },
+	                React.createElement(
+	                    'li',
+	                    { className: 'page-footer__item' },
+	                    React.createElement('a', { className: 'page-footer__social page-footer__social--facebook',
+	                        href: 'https://www.facebook.com/medpropt' })
+	                ),
+	                React.createElement(
+	                    'li',
+	                    { className: 'page-footer__item' },
+	                    React.createElement('a', { className: 'page-footer__social page-footer__social--twitter',
+	                        href: 'https://twitter.com/MedMedproinbox' })
+	                ),
+	                React.createElement(
+	                    'li',
+	                    { className: 'page-footer__item' },
+	                    React.createElement('a', { className: 'page-footer__social page-footer__social--linkedin',
+	                        href: 'https://www.linkedin.com/company/medpropt' })
+	                )
 	            )
-	          )
-	        ),
-	        React.createElement(
-	          'li',
-	          { className: 'page-footer__item' },
-	          React.createElement(
-	            'span',
-	            null,
-	            'All rights reserved. Copyright \xA9 2016 \u2014 MedPRO LDA.'
-	          )
-	        )
-	      ),
-	      React.createElement(
-	        'ul',
-	        { className: 'page-footer__block' },
-	        React.createElement(
-	          'li',
-	          { className: 'page-footer__item' },
-	          React.createElement(
-	            'a',
-	            { className: 'page-footer__link', href: '/about.html' },
-	            'Sobre nos'
-	          )
-	        ),
-	        React.createElement(
-	          'li',
-	          { className: 'page-footer__item' },
-	          React.createElement(
-	            'a',
-	            { className: 'page-footer__link', href: '/faq.html' },
-	            'FAQ'
-	          )
-	        ),
-	        React.createElement(
-	          'li',
-	          { className: 'page-footer__item' },
-	          React.createElement(
-	            'a',
-	            { className: 'page-footer__link', href: '/terms.html' },
-	            'Termos e condi\xE7\xF5es'
-	          )
-	        ),
-	        React.createElement(
-	          'li',
-	          { className: 'page-footer__item' },
-	          React.createElement(
-	            'a',
-	            { className: 'page-footer__link', href: '/prices.html' },
-	            'Programma dos parceiros'
-	          )
-	        )
-	      ),
-	      React.createElement(
-	        'ul',
-	        { className: 'page-footer__block page-footer__block--social' },
-	        React.createElement(
-	          'li',
-	          { className: 'page-footer__item' },
-	          React.createElement('a', { className: 'page-footer__social page-footer__social--facebook', href: '#' })
-	        ),
-	        React.createElement(
-	          'li',
-	          { className: 'page-footer__item' },
-	          React.createElement('a', { className: 'page-footer__social page-footer__social--twitter', href: '#' })
-	        ),
-	        React.createElement(
-	          'li',
-	          { className: 'page-footer__item' },
-	          React.createElement('a', { className: 'page-footer__social page-footer__social--linkedin', href: '#' })
-	        ),
-	        React.createElement(
-	          'li',
-	          { className: 'page-footer__item' },
-	          React.createElement('a', { className: 'page-footer__social page-footer__social--google', href: '#' })
-	        )
-	      )
-	    );
-	  }
+	        );
+	    }
 	});
 
 	module.exports = Footer;
@@ -52856,7 +52854,7 @@
 	  render: function render() {
 	    var index = false;
 	    var ind = 'isSearchPage';
-	    console.log(this.props.discounts);
+	    // console.log(this.props.discounts);
 	    // console.log(this.props.discounts.totalFound);
 	    return React.createElement(
 	      'div',
