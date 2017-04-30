@@ -126,7 +126,7 @@ public class ClinicServiceImpl implements ClinicService {
     @Override
     public Results getClinicsByFilter(String speciality, String region, String network,
                                       int pageNumber, String order) {
-        Map params = new HashMap<String, Object>();
+        Map<String, Object> params = new HashMap<>();
         Long speciality_id = null;
         Long region_id = null;
         if (!network.equals(Constants.ALL)) {
@@ -138,12 +138,12 @@ public class ClinicServiceImpl implements ClinicService {
         }
         if (region.matches("[0-9]+")) {
             region_id = Long.parseLong(region);
-            params.put(Constants.PARAM_REGION_ID, speciality_id);
+            params.put(Constants.PARAM_REGION_ID, region_id);
         }
 
         int pageSize = Constants.PAGE_SIZE;
 
-        List<Clinic> list = dao.getForSearchByFilter(params, Constants.PAGE_SIZE, pageNumber, order);
+        List<ClinicSearchResultShort> list = dao.getForSearchByFilter(params, Constants.PAGE_SIZE, pageNumber, order);
 
         long count = dao.countForSearchByFilter(params);
 
