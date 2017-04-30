@@ -3,6 +3,7 @@ package com.demshin.medpro.service;
 import java.util.List;
 import java.util.Map;
 
+import com.demshin.medpro.entities.ClinicSearchResultShort;
 import org.springframework.security.core.userdetails.UserDetails;
 
 import com.demshin.medpro.dto.ClinicShortDTO;
@@ -30,7 +31,7 @@ public interface ClinicService {
 	public Results getClinicsByFilter(String speciality_id, String region_id, String network, int pageNumber,
 			String order);
 
-	public List<Clinic> getAlike(Clinic clinic);
+	public List<ClinicSearchResultShort> getAlike(Clinic clinic);
 
 	public Map<String, Object> getListForSuperuser(Long clinicId, Long specialityId, Long regionId,
 	        Long accountTypeId, String state,

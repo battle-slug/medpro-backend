@@ -24,7 +24,12 @@ public class SqlQueries {
     public static final String AND = " and ";
 	public static final String HAVING = " having ";
 	public static final String GROUP_BY_DPR = "group by dpr.doctor_id, dpr.doctorprofile_id";
-	
+
+	public static final String CLINIC_SEARCH_BASE = "select * from (select clinic.clinic_id, rating, reviewsnumber, commercial_name, address, image, description, schedule, phone, network from clinic join clinic_state on clinic.clinic_id = clinic_state.clinic_id where state_id=1) as active_clinics ";
+    public static final String CLINIC_SEARCH_COUNT_BASE = "select count(*) from (select clinic.clinic_id, commercial_name, address, image, network from clinic join clinic_state on clinic.clinic_id = clinic_state.clinic_id where state_id=1) as active_clinics ";
+    public static final String CLINIC_SEARCH_JOIN_SPECIALITIES = "join clinic_speciality on active_clinics.clinic_id = clinic_speciality.clinic_id ";
+    public static final String CLINIC_SEARCH_JOIN_REGIONS = "join clinic_region on active_clinics.clinic_id = clinic_region.clinic_id ";
+
 	public static final String DOCTORS_BY_CLINIC_SEARCH_MAIN_1 = "select doctor.firstname, doctor.lastname, doctor.reviewsnumber, doctor.rating, dpr.doctor_id, dpr.doctorprofile_id, dpr.startedworking, dpr.image, dpr.rating, dpr.services, dpr.courses, dpr.reviewsnumber,dpr.description,dpr.kids,dpr.home, dpr.price, dpr.specialitiesInString,dpr.clinic_id, dpr.created, dpr.state, dpr.education, dpr.region_id from (select doctorprofile.doctorBase_doctor_id doctor_id, doctorprofile.doctorprofile_id, doctorprofile.startedworking, doctorprofile.image, doctorprofile.rating, doctorprofile.services, doctorprofile.courses, doctorprofile.reviewsnumber,doctorprofile.description,doctorprofile.kids,doctorprofile.home, doctorprofile.education, doctorprofile.price, doctorprofile.specialitiesInString,doctorprofile.clinic_id, doctorprofile.created, state.type state, doctorprofile.region_id from doctorprofile join state on doctorprofile.state_id=state.state_id where state.TYPE ";
 	public static final String DOCTORS_BY_CLINIC_SEARCH_STATE_CONDITION_EQUALS_2 = "=:state) as dpr join doctor on doctor.doctor_id=dpr.doctor_id ";
 	public static final String DOCTORS_BY_CLINIC_SEARCH_STATE_NO_CONDITION_2 = "!=:state) as dpr join doctor on doctor.doctor_id=dpr.doctor_id ";

@@ -61,13 +61,7 @@ public class DoctorDaoImpl extends GenericDaoImpl<Doctor> implements DoctorDao {
         Query query = em.createNativeQuery(queryString.toString());
 
         for (String parameterName : params.keySet()) {
-            Object parameterValue = params.get(parameterName);
-            if (parameterValue instanceof Boolean) {
-                Boolean castedBoolean = (Boolean) parameterValue;
-                query.setParameter(parameterName, castedBoolean);
-            } else {
-                query.setParameter(parameterName, parameterValue);
-            }
+            query.setParameter(parameterName, params.get(parameterName));
         }
 
         if (speciality_id != null) {
@@ -103,13 +97,7 @@ public class DoctorDaoImpl extends GenericDaoImpl<Doctor> implements DoctorDao {
         Query query = em.createNativeQuery(queryString.toString(), Doctor.class);
 
         for (String parameterName : params.keySet()) {
-            Object parameterValue = params.get(parameterName);
-            if (parameterValue instanceof Boolean) {
-                Boolean castedBoolean = (Boolean) parameterValue;
-                query.setParameter(parameterName, castedBoolean.toString());
-            } else {
-                query.setParameter(parameterName, parameterValue);
-            }
+            query.setParameter(parameterName, params.get(parameterName));
         }
 
         if (speciality_id != null) {
@@ -126,7 +114,7 @@ public class DoctorDaoImpl extends GenericDaoImpl<Doctor> implements DoctorDao {
     }
 
     // @Override
-    // public List<Doctor> getListBySpecialityAndRegion(Map params, Long
+    // public List<Doctor> getForSearchByFilter(Map params, Long
     // speciality_id, Long region_id, Integer pageSize,
     // Integer pageNumber, String order) {
     //
@@ -250,13 +238,7 @@ public class DoctorDaoImpl extends GenericDaoImpl<Doctor> implements DoctorDao {
         Query query = em.createNativeQuery(queryString.toString(), Doctor.class);
 
         for (String parameterName : params.keySet()) {
-            Object parameterValue = params.get(parameterName);
-            if (parameterValue instanceof Boolean) {
-                Boolean castedBoolean = (Boolean) parameterValue;
-                query.setParameter(parameterName, castedBoolean);
-            } else {
-                query.setParameter(parameterName, parameterValue);
-            }
+            query.setParameter(parameterName, params.get(parameterName));
         }
 
         if (speciality_id != null) {

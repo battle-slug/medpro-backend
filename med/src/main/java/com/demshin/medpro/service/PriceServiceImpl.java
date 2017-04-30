@@ -24,7 +24,7 @@
 //	@Override
 //	public List<Price> getByRegionAndSpeciality(Map params, Long speciality_id, Long region_id, Integer pageSize,
 //			Integer pageNumber, String orderBy) { 
-//		return dao.getListBySpecialityAndRegion(params, speciality_id, region_id, pageSize, pageNumber, orderBy);
+//		return dao.getForSearchByFilter(params, speciality_id, region_id, pageSize, pageNumber, orderBy);
 //	}
 //
 //}

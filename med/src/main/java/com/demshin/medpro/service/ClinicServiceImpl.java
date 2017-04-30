@@ -134,32 +134,20 @@ public class ClinicServiceImpl implements ClinicService {
         }
         if (speciality.matches("[0-9]+")) {
             speciality_id = Long.parseLong(speciality);
+            params.put(Constants.PARAM_SPECIALITY_ID, speciality_id);
         }
         if (region.matches("[0-9]+")) {
             region_id = Long.parseLong(region);
+            params.put(Constants.PARAM_REGION_ID, speciality_id);
         }
-        List<Clinic> list = null;
+
         int pageSize = Constants.PAGE_SIZE;
-        long count = 0L;
+
+        List<Clinic> list = dao.getForSearchByFilter(params, Constants.PAGE_SIZE, pageNumber, order);
+
+        long count = dao.countForSearchByFilter(params);
 
         SpecialityDescription specialityDesc = null;
-
-        if (region_id != null && speciality_id != null) {
-            list = (List<Clinic>) dao.getListBySpecialityAndRegion(params, speciality_id, region_id,
-                    pageSize, pageNumber, order);
-            count = dao.countBySpecialityAndRegion(params, speciality_id, region_id);
-            specialityDesc = specDescDao.getBySpecialityId(speciality_id);
-        } else if (region_id != null && speciality_id == null) {
-            list = dao.getListByRegion(params, region_id, pageSize, pageNumber, order);
-            count = dao.countByRegion(params, region_id);
-        } else if (region_id == null && speciality_id != null) {
-            list = dao.getListBySpeciality(params, speciality_id, pageSize, pageNumber, order);
-            count = dao.countBySpeciality(params, speciality_id);
-            specialityDesc = specDescDao.getBySpecialityId(speciality_id);
-        } else {
-            list = dao.getList(params, pageSize, pageNumber, order);
-            count = dao.count(params);
-        }
 
         Results results = new Results();
         results.setCurrentPage(pageNumber);
@@ -173,7 +161,7 @@ public class ClinicServiceImpl implements ClinicService {
     }
 
     @Override
-    public List<Clinic> getAlike(Clinic clinic) {
+    public List<ClinicSearchResultShort> getAlike(Clinic clinic) {
         Map params = new HashMap<String, Object>();
 
         if (clinic.isNetwork()) {
@@ -181,9 +169,8 @@ public class ClinicServiceImpl implements ClinicService {
         }
 
         params.put("not d.clinic_id", clinic.getClinic_id());
-        Long speciality_id = clinic.getSpecialities().iterator().next().getSpeciality_id();
-        Long region_id = clinic.getRegions().getRegion_id();
-        return (List<Clinic>) dao.getListBySpecialityAndRegion(params, speciality_id, region_id, 2,
+
+        return dao.getForSearchByFilter(params, 2,
                 1, Constants.ORDER_BY_RATING);
     }
 
@@ -194,7 +181,7 @@ public class ClinicServiceImpl implements ClinicService {
         User user = userService.findByClinicId(clinic_id);
         logger.info("Fetching clinic for clinic_id {}", clinic_id);
 
-        Clinic clinic = (Clinic) dao.find(clinic_id);
+        Clinic clinic = dao.findLazy(clinic_id);
         UserDTO tempUser = new UserDTO();
         tempUser.setEmail(user.getEmail());
         tempUser.setUser_id(user.getUser_id());

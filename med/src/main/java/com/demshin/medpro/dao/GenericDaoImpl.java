@@ -196,7 +196,7 @@ public class GenericDaoImpl<T> implements GenericDao {
         return (List<T>) query.getResultList();
     }
 
-    protected String getQueryParamsJoin(final Map<String, Object> params) {
+    static String getQueryParamsJoin(final Map<String, Object> params) {
         final StringBuilder queryString = new StringBuilder();
         if ((params != null) && !params.isEmpty()) {
             queryString.append(" and ");
@@ -224,11 +224,11 @@ public class GenericDaoImpl<T> implements GenericDao {
         return queryString.toString();
     }
 
-    protected static String getQueryParams(final Map<String, Object> params, String alias,
-                                           String clause) {
+    static String getQueryParams(final Map<String, Object> params, String alias,
+                                           String firstClause) {
         final StringBuilder queryString = new StringBuilder();
         if ((params != null) && !params.isEmpty()) {
-            queryString.append(clause);
+            queryString.append(firstClause);
             for (final Iterator<Map.Entry<String, Object>> it = params.entrySet().iterator(); it.hasNext(); ) {
                 final Map.Entry<String, Object> entry = it.next();
                 String fieldName = entry.getKey();

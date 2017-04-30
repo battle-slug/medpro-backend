@@ -9,10 +9,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import javax.persistence.NoResultException;
-import javax.persistence.Query;
-import javax.persistence.TypedQuery;
+import javax.persistence.*;
 
+import com.demshin.medpro.entities.ClinicSearchResultShort;
+import org.hibernate.Hibernate;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Repository;
@@ -24,12 +24,15 @@ import com.demshin.medpro.util.SqlQueries;
 import com.demshin.medpro.util.StateType;
 
 @Repository
-public class ClinicDaoImpl extends GenericDaoImpl<Clinic> implements ClinicDao {
+public class ClinicDaoImpl implements ClinicDao {
 
 	private static final Logger logger = LoggerFactory.getLogger(ClinicDaoImpl.class);
 
+    @PersistenceContext
+    protected EntityManager em;
+
 	@Override
-	public Object find(Object id) {
+	public Clinic find(Long id) {
 		logger.info("Fetching clinic with id {}", id);
 		TypedQuery<Clinic> query = em.createQuery(
 		        "select distinct e from Clinic e left outer join fetch e.specialities left outer join fetch e.promos left outer join fetch e.regions left outer join fetch e.insuranceCompanies where e.clinic_id=:clinic_id",
@@ -52,8 +55,10 @@ public class ClinicDaoImpl extends GenericDaoImpl<Clinic> implements ClinicDao {
 
 		clinic = em.find(Clinic.class, id);
 		if (clinic != null) {
-			clinic.getInsuranceCompanies();
-			clinic.getSpecialities();
+			Hibernate.initialize(clinic.getAccountType());
+			Hibernate.initialize(clinic.getState());
+			Hibernate.initialize(clinic.getInsuranceCompanies());
+			Hibernate.initialize(clinic.getSpecialities());
 			logger.info("Found lazy clinic with id {}, returning", id);
 		} else {
 			logger.warn("Clinic lazy with id {}, not found", id);
@@ -87,7 +92,7 @@ public class ClinicDaoImpl extends GenericDaoImpl<Clinic> implements ClinicDao {
 		String endDate = (String) params.remove(Constants.PARAM_END);
 		String beginningDate = (String) params.remove(Constants.PARAM_BEGINNING);
 
-		queryString.append(getQueryParams(params, SqlQueries.ALIAS_CSP, SqlQueries.WHERE));
+		queryString.append(GenericDaoImpl.getQueryParams(params, SqlQueries.ALIAS_CSP, SqlQueries.WHERE));
 
 		if (beginningDate != null && endDate != null) {
 			if (!params.isEmpty()) {
@@ -105,9 +110,7 @@ public class ClinicDaoImpl extends GenericDaoImpl<Clinic> implements ClinicDao {
 		Query query = em.createNativeQuery(queryString.toString(), ClinicSuperuser.class);
 
 		for (String parameterName : params.keySet()) {
-			Object parameterValue = params.get(parameterName);
-
-			query.setParameter(parameterName, params.get(parameterName));
+			query.setParameter(parameterName, params.get(parameterName).toString());
 		}
 
 		if (speciality_id != null) {
@@ -167,7 +170,7 @@ public class ClinicDaoImpl extends GenericDaoImpl<Clinic> implements ClinicDao {
 		String endDate = (String) params.remove(Constants.PARAM_END);
 		String beginningDate = (String) params.remove(Constants.PARAM_BEGINNING);
 
-		queryString.append(getQueryParams(params, SqlQueries.ALIAS_CSP, SqlQueries.WHERE));
+		queryString.append(GenericDaoImpl.getQueryParams(params, SqlQueries.ALIAS_CSP, SqlQueries.WHERE));
 
 		if (beginningDate != null && endDate != null) {
 			if (!params.isEmpty()) {
@@ -180,7 +183,7 @@ public class ClinicDaoImpl extends GenericDaoImpl<Clinic> implements ClinicDao {
 		Query query = em.createNativeQuery(queryString.toString());
 
 		for (String parameterName : params.keySet()) {
-			query.setParameter(parameterName, params.get(parameterName));
+			query.setParameter(parameterName, params.get(parameterName).toString());
 		}
 
 		if (speciality_id != null) {
@@ -205,10 +208,12 @@ public class ClinicDaoImpl extends GenericDaoImpl<Clinic> implements ClinicDao {
 		try {
 			count = (BigInteger) query.getSingleResult();
 			logger.info("Found {} ClinicSuperuser returning", count.toString());
+            return count.longValue();
 		} catch (NoResultException e) {
 			logger.warn("ClinicSuperuser with passed parameters not found");
+			return 0;
 		}
-		return count.longValue();
+
 	}
 
 	@Override
@@ -231,5 +236,99 @@ public class ClinicDaoImpl extends GenericDaoImpl<Clinic> implements ClinicDao {
 		}
 		return clinics;
 	}
+
+    @Override
+    public List<ClinicSearchResultShort> getForSearchByFilter(Map<String, Object> params, Integer pageSize,
+                                                              Integer pageNumber, String orderBy) {
+        final StringBuilder queryString = new StringBuilder(SqlQueries.CLINIC_SEARCH_BASE);
+
+        Long region_id = (Long) params.get(Constants.PARAM_REGION_ID);
+        Long speciality_id = (Long) params.get(Constants.PARAM_SPECIALITY_ID);
+
+        if (region_id != null) {
+            queryString.append(SqlQueries.CLINIC_SEARCH_JOIN_REGIONS);
+        }
+
+        if (speciality_id != null) {
+            queryString.append(SqlQueries.CLINIC_SEARCH_JOIN_SPECIALITIES);
+        }
+
+
+        queryString.append(GenericDaoImpl.getQueryParams(params, "", SqlQueries.WHERE));
+
+        if (orderBy.equals("reviewsNumber")) {
+            queryString.append(Constants.ORDER_BY_REVIEWS);
+        } else if (orderBy.equals("rating")) {
+            queryString.append(Constants.ORDER_BY_RATING);
+        }
+
+        final Query query = this.em.createNativeQuery(queryString.toString(), ClinicSearchResultShort.class);
+
+        for (String parameterName : params.keySet()) {
+            query.setParameter(parameterName, params.get(parameterName));
+        }
+
+        if (pageSize != null && pageNumber != null) {
+            int startRow = pageSize * (pageNumber - 1);
+            query.setFirstResult(startRow);
+            query.setMaxResults(pageSize);
+        }
+
+        List<ClinicSearchResultShort> clinics = new ArrayList<>();
+
+        try {
+            clinics = query.getResultList();
+            logger.info("Found {} ClinicSearchResultShort returning", clinics.size());
+        } catch (NoResultException e) {
+            logger.warn("ClinicSearchResultShort with passed parameters not found");
+        }
+        return clinics;
+    }
+
+    @Override
+    public long countForSearchByFilter(Map<String, Object> params) {
+        final StringBuilder queryString = new StringBuilder(SqlQueries.CLINIC_SEARCH_COUNT_BASE);
+
+        Long region_id = (Long) params.get(Constants.PARAM_REGION_ID);
+        Long speciality_id = (Long) params.get(Constants.PARAM_SPECIALITY_ID);
+
+        if (region_id != null) {
+            queryString.append(SqlQueries.CLINIC_SEARCH_JOIN_REGIONS);
+        }
+
+        if (speciality_id != null) {
+            queryString.append(SqlQueries.CLINIC_SEARCH_JOIN_SPECIALITIES);
+        }
+
+
+        queryString.append(GenericDaoImpl.getQueryParams(params, "", SqlQueries.WHERE));
+
+        final Query query = this.em.createNativeQuery(queryString.toString());
+
+        for (String parameterName : params.keySet()) {
+            query.setParameter(parameterName, params.get(parameterName));
+        }
+
+        BigInteger count = null;
+        try {
+            count = (BigInteger) query.getSingleResult();
+            logger.info("Counted {} ClinicSearchResultShort", count.toString());
+            return count.longValue();
+        } catch (NoResultException e) {
+            logger.warn("ClinicSearchResultShort with passed parameters not found");
+            return 0;
+        }
+    }
+
+    @Override
+    public Clinic update(Clinic clinic) {
+        return this.em.merge(clinic);
+    }
+
+    @Override
+    public Object create(Object t) {
+        this.em.persist(t);
+        return t;
+    }
 
 }

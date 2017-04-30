@@ -11,6 +11,7 @@ import javax.mail.MessagingException;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
+import com.demshin.medpro.entities.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -32,15 +33,6 @@ import org.springframework.web.servlet.NoHandlerFoundException;
 import com.demshin.medpro.dto.DoctorProfileDTO;
 import com.demshin.medpro.dto.InitialState;
 import com.demshin.medpro.dto.Results;
-import com.demshin.medpro.entities.Appointment;
-import com.demshin.medpro.entities.Clinic;
-import com.demshin.medpro.entities.Counters;
-import com.demshin.medpro.entities.District;
-import com.demshin.medpro.entities.Doctor;
-import com.demshin.medpro.entities.DoctorSimilar;
-import com.demshin.medpro.entities.Promo;
-import com.demshin.medpro.entities.Review;
-import com.demshin.medpro.entities.Speciality;
 import com.demshin.medpro.exception.IllegalDataException;
 import com.demshin.medpro.service.AppointmentService;
 import com.demshin.medpro.service.ClinicService;
@@ -549,7 +541,7 @@ public class PageController {
 
         List<Review> clinicReviews = reviewService.getByClinicIdI(Long.parseLong(clinic_id));
         model.addAttribute("clinicReviews", clinicReviews);
-        List<Clinic> similars = clinService.getAlike(clinic);
+        List<ClinicSearchResultShort> similars = clinService.getAlike(clinic);
         model.addAttribute("similars", similars);
         initialState.setSimilars(similars);
         String stringInitState = "";
@@ -602,7 +594,7 @@ public class PageController {
         initialState.setOptionsSpec(new ArrayList());
         initialState.setClinic(clinic);
 
-        List<Clinic> similars = clinService.getAlike(clinic);
+        List<ClinicSearchResultShort> similars = clinService.getAlike(clinic);
         model.addAttribute("similars", similars);
         initialState.setSimilars(similars);
         String stringInitState = "";

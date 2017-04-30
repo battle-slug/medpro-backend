@@ -137,7 +137,7 @@ public class DoctorServiceImpl implements DoctorService {
 		// }
 		// System.out.println("Size of d is " + doctors.size());
 		// if (region_id != null && speciality_id != null) {
-		// list = (List<Doctor>) dao.getListBySpecialityAndRegion(params,
+		// list = (List<Doctor>) dao.getForSearchByFilter(params,
 		// speciality_id, region_id, pageSize,
 		// pageNumber, orderBy);
 		// count = dao.countBySpecialityAndRegion(params, speciality_id,

@@ -13,7 +13,7 @@
 //public class PriceDaoImpl extends GenericDaoImpl<Price>implements PriceDao {
 //
 //	@Override
-//	public List<Price> getListBySpecialityAndRegion(Map params, Long speciality_id, Long region_id, Integer pageSize,
+//	public List<Price> getForSearchByFilter(Map params, Long speciality_id, Long region_id, Integer pageSize,
 //			Integer pageNumber, String order) {
 //		final StringBuilder queryString = new StringBuilder(
 ////				"select distinct e from Price e left outer join fetch e.clinic left outer join fetch e.clinic.regions left outer join fetch e.doctor left outer join fetch e.doctor.specialities ds left outer join fetch e.doctor.clinics left outer join fetch e.doctor.regions dr");

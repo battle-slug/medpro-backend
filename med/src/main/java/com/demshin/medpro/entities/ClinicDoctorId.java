@@ -6,9 +6,24 @@ import javax.persistence.Embeddable;
 
 @Embeddable
 public class ClinicDoctorId implements Serializable {
-	/**
-	 * 
-	 */
+	@Override
+	public boolean equals(Object o) {
+		if (this == o) return true;
+		if (o == null || getClass() != o.getClass()) return false;
+
+		ClinicDoctorId that = (ClinicDoctorId) o;
+
+		if (clinic_id != null ? !clinic_id.equals(that.clinic_id) : that.clinic_id != null) return false;
+		return doctor_id != null ? doctor_id.equals(that.doctor_id) : that.doctor_id == null;
+	}
+
+	@Override
+	public int hashCode() {
+		int result = clinic_id != null ? clinic_id.hashCode() : 0;
+		result = 31 * result + (doctor_id != null ? doctor_id.hashCode() : 0);
+		return result;
+	}
+
 	private static final long serialVersionUID = 1L;
 	private Long clinic_id;
 	private Long doctor_id;
