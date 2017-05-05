@@ -102,6 +102,7 @@ public class WebAppConfiguration extends WebMvcConfigurerAdapter
 		registry.addResourceHandler("/resources/**").addResourceLocations("/WEB-INF/resources/");
 		registry.addResourceHandler("/images/**")
 		        .addResourceLocations("/WEB-INF/resources/images/");
+        registry.addResourceHandler("/robots.txt").addResourceLocations("/WEB-INF/txt/robots.txt");
 	}
 
 	// @Bean
