@@ -50932,6 +50932,8 @@
 
 	'use strict';
 
+	var _env_variables = __webpack_require__(411);
+
 	var React = __webpack_require__(30);
 	var Link = __webpack_require__(60).Link;
 
@@ -50993,7 +50995,7 @@
 	                React.createElement(
 	                    Link,
 	                    { to: '/doctors/' + this.props.data.doctor_id },
-	                    React.createElement('img', { src: '/resources/pics/' + this.props.data.image + '.png', alt: 'Doctor\'s name', width: '115', height: '115' })
+	                    React.createElement('img', { src: _env_variables.USER_PIC_PATH + this.props.data.image + '.png', alt: 'Doctor\'s name', width: '115', height: '115' })
 	                )
 	            ),
 	            React.createElement(
@@ -51202,6 +51204,8 @@
 
 	var _SpecialityList2 = _interopRequireDefault(_SpecialityList);
 
+	var _env_variables = __webpack_require__(411);
+
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
 	var React = __webpack_require__(30);
@@ -51282,7 +51286,7 @@
 	          React.createElement(
 	            Link,
 	            { to: '/clinics/' + this.props.data.clinic_id },
-	            React.createElement('img', { src: '/resources/pics/banners/' + this.props.data.image + '.png', width: '520', height: '150', alt: 'Write your alternative text here' })
+	            React.createElement('img', { src: _env_variables.USER_PIC_PATH + this.props.data.image + '.png', width: '520', height: '150', alt: 'Write your alternative text here' })
 	          )
 	        )
 	      ),
@@ -51303,181 +51307,177 @@
 
 	'use strict';
 
+	var _env_variables = __webpack_require__(411);
+
 	var React = __webpack_require__(30);
 	var Link = __webpack_require__(60).Link;
 
 	var SimilarClinicsList = React.createClass({
-	  displayName: 'SimilarClinicsList',
+		displayName: 'SimilarClinicsList',
 
-	  getInitialState: function getInitialState() {
-	    return { data: [] };
-	  },
+		getInitialState: function getInitialState() {
+			return { data: [] };
+		},
 
-	  componentWillReceiveProps: function componentWillReceiveProps(nextProps) {
-	    if (nextProps.data.clinic_id != null) {
-	      $.ajax({
-	        url: "/api/alike/clinics/" + nextProps.data.clinic_id,
-	        dataType: 'json',
-	        cache: false,
-	        success: function (data) {
-	          this.setState({
-	            data: data
-	          });
-	        }.bind(this),
-	        error: function (xhr, status, err) {
-	          console.error(this.props.url, status, err.toString());
-	        }.bind(this)
-	      });
-	    }
-	  },
+		componentWillReceiveProps: function componentWillReceiveProps(nextProps) {
+			if (nextProps.data.clinic_id != null) {
+				$.ajax({
+					url: "/api/alike/clinics/" + nextProps.data.clinic_id,
+					dataType: 'json',
+					cache: false,
+					success: function (data) {
+						this.setState({
+							data: data
+						});
+					}.bind(this),
+					error: function (xhr, status, err) {
+						console.error(this.props.url, status, err.toString());
+					}.bind(this)
+				});
+			}
+		},
 
-	  render: function render() {
-	    var clinicNodes = this.state.data.map(function (clinic) {
-	      return React.createElement(SimilarClinic, { key: clinic.clinic_id, data: clinic });
-	    });
-	    return React.createElement(
-	      'section',
-	      { className: 'doctor__section' },
-	      React.createElement(
-	        'h3',
-	        { className: 'doctor__header' },
-	        'Cl\xEDnicas parecidos'
-	      ),
-	      React.createElement(
-	        'ul',
-	        { className: 'doctor doctor--user doctor--recommend' },
-	        clinicNodes
-	      )
-	    )
-
-	    /*<div className="similars">
-	      <div>Clínicas parecidas:</div>
-	      {clinNodes}
-	    </div>*/
-	    ;
-	  }
+		render: function render() {
+			var clinicNodes = this.state.data.map(function (clinic) {
+				return React.createElement(SimilarClinic, { key: clinic.clinic_id, data: clinic });
+			});
+			return React.createElement(
+				'section',
+				{ className: 'doctor__section' },
+				React.createElement(
+					'h3',
+					{ className: 'doctor__header' },
+					'Cl\xEDnicas parecidos'
+				),
+				React.createElement(
+					'ul',
+					{ className: 'doctor doctor--user doctor--recommend' },
+					clinicNodes
+				)
+			);
+		}
 	});
 
 	var SimilarClinic = React.createClass({
-	  displayName: 'SimilarClinic',
+		displayName: 'SimilarClinic',
 
-	  render: function render() {
-	    return React.createElement(
-	      'li',
-	      { className: 'doctor__item' },
-	      React.createElement(
-	        'div',
-	        { className: 'doctor__image doctor__image--clinic-image' },
-	        React.createElement(
-	          Link,
-	          { to: '/clinics/' + this.props.data.clinic_id },
-	          React.createElement('img', { src: '/resources/pics/' + this.props.data.image + '.png', alt: 'Clinic\'s title', width: '115', height: '115' })
-	        )
-	      ),
-	      React.createElement(
-	        'div',
-	        { className: 'doctor__block' },
-	        React.createElement(
-	          'div',
-	          { className: 'doctor__title' },
-	          React.createElement(
-	            'h2',
-	            { className: 'doctor__name' },
-	            React.createElement(
-	              Link,
-	              { to: '/clinics/' + this.props.data.clinic_id },
-	              this.props.data.commercial_name
-	            )
-	          ),
-	          React.createElement(
-	            'div',
-	            { className: 'rating' },
-	            React.createElement(
-	              'div',
-	              { className: 'rating__block' },
-	              React.createElement(
-	                'span',
-	                { className: 'rating__name' },
-	                'Rating'
-	              ),
-	              React.createElement(
-	                'span',
-	                { className: 'rating__value' },
-	                '3'
-	              ),
-	              React.createElement(
-	                'span',
-	                { className: 'rating__overall' },
-	                '5'
-	              )
-	            ),
-	            React.createElement(
-	              'div',
-	              { className: 'rating__block' },
-	              React.createElement(
-	                'span',
-	                { className: 'rating__name' },
-	                'Avalia\xE7\xF5es'
-	              ),
-	              React.createElement(
-	                'span',
-	                { className: 'rating__value' },
-	                '8'
-	              )
-	            )
-	          )
-	        ),
-	        React.createElement(
-	          'div',
-	          { className: 'doctor__contacts' },
-	          React.createElement(
-	            'div',
-	            { className: 'doctor__contacts-item' },
-	            React.createElement(
-	              'span',
-	              { className: 'doctor__contacts-title' },
-	              'Address'
-	            ),
-	            React.createElement(
-	              'span',
-	              { className: 'doctor__contacts-data' },
-	              'Braga, Aparecao, Avenida General Norton de Matos, 13-2\xBA'
-	            ),
-	            React.createElement('input', { type: 'checkbox', id: 'show-clinic-map-11', className: 'show-input show-input--map' }),
-	            React.createElement('label', { htmlFor: 'show-clinic-map-11', className: 'show-label show-label--map' }),
-	            React.createElement(
-	              'div',
-	              { className: 'map' },
-	              React.createElement('iframe', { src: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2985.682368318698!2d-8.426259134568996!3d41.55447412924915!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x149baa3c84b215c9!2sCardiobraga!5e0!3m2!1sru!2sru!4v1480618663622', width: '540', height: '450', allowFullScreen: true })
-	            )
-	          ),
-	          React.createElement(
-	            'div',
-	            { className: 'doctor__contacts-item' },
-	            React.createElement(
-	              'span',
-	              { className: 'doctor__contacts-title' },
-	              'Horario'
-	            ),
-	            React.createElement(
-	              'span',
-	              { className: 'doctor__contacts-data' },
-	              '9.00 \u2014 19.00'
-	            )
-	          )
-	        ),
-	        React.createElement(
-	          'button',
-	          { type: 'button', className: 'btn btn--center btn--small' },
-	          React.createElement(
-	            'span',
-	            null,
-	            'Marcar consulta'
-	          )
-	        )
-	      )
-	    );
-	  }
+		render: function render() {
+			return React.createElement(
+				'li',
+				{ className: 'doctor__item' },
+				React.createElement(
+					'div',
+					{ className: 'doctor__image doctor__image--clinic-image' },
+					React.createElement(
+						Link,
+						{ to: '/clinics/' + this.props.data.clinic_id },
+						React.createElement('img', { src: _env_variables.USER_PIC_PATH + this.props.data.image + '.png', alt: this.props.data.commercial_name, width: '115', height: '115' })
+					)
+				),
+				React.createElement(
+					'div',
+					{ className: 'doctor__block' },
+					React.createElement(
+						'div',
+						{ className: 'doctor__title' },
+						React.createElement(
+							'h2',
+							{ className: 'doctor__name' },
+							React.createElement(
+								Link,
+								{ to: '/clinics/' + this.props.data.clinic_id },
+								this.props.data.commercial_name
+							)
+						),
+						React.createElement(
+							'div',
+							{ className: 'rating' },
+							React.createElement(
+								'div',
+								{ className: 'rating__block' },
+								React.createElement(
+									'span',
+									{ className: 'rating__name' },
+									'Rating'
+								),
+								React.createElement(
+									'span',
+									{ className: 'rating__value' },
+									this.props.data.rating
+								),
+								React.createElement(
+									'span',
+									{ className: 'rating__overall' },
+									'5'
+								)
+							),
+							React.createElement(
+								'div',
+								{ className: 'rating__block' },
+								React.createElement(
+									'span',
+									{ className: 'rating__name' },
+									'Avalia\xE7\xF5es'
+								),
+								React.createElement(
+									'span',
+									{ className: 'rating__value' },
+									this.props.data.reviewsNumber
+								)
+							)
+						)
+					),
+					React.createElement(
+						'div',
+						{ className: 'doctor__contacts' },
+						React.createElement(
+							'div',
+							{ className: 'doctor__contacts-item' },
+							React.createElement(
+								'span',
+								{ className: 'doctor__contacts-title' },
+								'Address'
+							),
+							React.createElement(
+								'span',
+								{ className: 'doctor__contacts-data' },
+								this.props.data.address
+							),
+							React.createElement('input', { type: 'checkbox', id: 'show-clinic-map-' + this.props.data.clinic_id, className: 'show-input show-input--map' }),
+							React.createElement('label', { htmlFor: 'show-clinic-map-' + this.props.data.clinic_id, className: 'show-label show-label--map' }),
+							React.createElement(
+								'div',
+								{ className: 'map' },
+								React.createElement('iframe', { src: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2985.682368318698!2d-8.426259134568996!3d41.55447412924915!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x149baa3c84b215c9!2sCardiobraga!5e0!3m2!1sru!2sru!4v1480618663622', width: '540', height: '450', allowFullScreen: true })
+							)
+						),
+						React.createElement(
+							'div',
+							{ className: 'doctor__contacts-item' },
+							React.createElement(
+								'span',
+								{ className: 'doctor__contacts-title' },
+								'Horario'
+							),
+							React.createElement(
+								'span',
+								{ className: 'doctor__contacts-data' },
+								this.props.data.schedule
+							)
+						)
+					),
+					React.createElement(
+						'button',
+						{ type: 'button', className: 'btn btn--center btn--small' },
+						React.createElement(
+							'span',
+							null,
+							'Marcar consulta'
+						)
+					)
+				)
+			);
+		}
 	});
 
 	module.exports = SimilarClinicsList;

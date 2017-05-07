@@ -32,7 +32,7 @@ public class ClinicSimilarDaoImpl implements ClinicSimilarDao {
 		Long region_id = clinic.getRegions().getRegion_id();
 		params.put("speciality_id", speciality_id);
 		params.put("region_id", region_id);
-		final StringBuilder queryString = new StringBuilder("select clinic.clinic_id, clinic.commercial_name, clinic.image, clinic.rating, clinic.reviewsNumber from clinic join clinic_speciality on clinic.clinic_id=clinic_speciality.clinic_id join clinic_region on clinic.clinic_id=clinic_region.clinic_id");
+		final StringBuilder queryString = new StringBuilder("select clinic.clinic_id, clinic.commercial_name, clinic.image, clinic.rating, clinic.reviewsNumber, clinic.address, clinic.schedule from clinic join clinic_speciality on clinic.clinic_id=clinic_speciality.clinic_id join clinic_region on clinic.clinic_id=clinic_region.clinic_id");
 		queryString.append(getQueryParams(params));
 		Query query = em.createNativeQuery(queryString.toString(), ClinicSimilar.class);
 		query.setMaxResults(Constants.SIMILARS_NUMBER);

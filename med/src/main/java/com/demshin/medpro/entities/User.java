@@ -84,7 +84,7 @@ public class User implements UserDetails, CredentialsContainer {
 	private Set<UserProfile> userProfiles = new HashSet<UserProfile>();
 
 	@Column(name = "login_attempts", nullable = false, columnDefinition="int(1) default 0")
-	private Integer loginFailedAttempts;
+	private Integer loginFailedAttempts = 0;
 
 	@Column(name = "lastFailingAttempt", columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
 	@Temporal(TemporalType.TIMESTAMP)

@@ -449,13 +449,15 @@ public class ClinicServiceImpl implements ClinicService {
             errors.addAll(validateUserFields(userDTO, user, isAdmin));
         }
 
-        try {
-            if (!recaptchaVerifierService.verifyRecaptchaResponse(userDTO.getRecaptchaResponse())) {
+        if (!isAdmin) {
+            try {
+                if (!recaptchaVerifierService.verifyRecaptchaResponse(userDTO.getRecaptchaResponse())) {
+                    errors.add("Recaptcha test didn't pass.");
+                }
+            } catch (IOException e) {
+                logger.info("Error validating recaptcha response.");
                 errors.add("Recaptcha test didn't pass.");
             }
-        } catch (IOException e) {
-            logger.info("Error validating recaptcha response.");
-            errors.add("Recaptcha test didn't pass.");
         }
 
         if (!errors.isEmpty()) {

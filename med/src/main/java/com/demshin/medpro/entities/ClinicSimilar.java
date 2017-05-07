@@ -15,6 +15,12 @@ public class ClinicSimilar {
 	@Column(name = "commercial_name")
 	private String commercial_name;
 
+	@Column(name = "address")
+	private String address;
+
+	@Column(name = "schedule")
+	private String schedule;
+
 	@Column(name = "image")
 	private String image;
 
@@ -69,4 +75,19 @@ public class ClinicSimilar {
 		this.reviewsNumber = reviewsNumber;
 	}
 
+	public String getAddress() {
+		return address;
+	}
+
+	public void setAddress(String address) {
+		this.address = address;
+	}
+
+	public String getSchedule() {
+		return schedule;
+	}
+
+	public void setSchedule(String schedule) {
+		this.schedule = schedule;
+	}
 }
