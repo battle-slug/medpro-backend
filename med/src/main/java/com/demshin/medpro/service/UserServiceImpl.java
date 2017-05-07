@@ -164,6 +164,21 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
+    public void incrementLoginFailingAttempts(String username) {
+        User user = loadUserByUsername(username);
+        user.setLoginFailedAttempts(user.getLoginFailedAttempts()+1);
+        user.setLastFailingAttempt(new Date());
+        update(user);
+    }
+
+    @Override
+    public void zeroLoginAttempts(String username) {
+        User user = loadUserByUsername(username);
+        user.setLoginFailedAttempts(0);
+        update(user);
+    }
+
+    @Override
     public User findByEmail(String email) {
         return dao.findByEmail(email);
     }

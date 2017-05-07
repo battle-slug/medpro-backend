@@ -83,6 +83,29 @@ public class User implements UserDetails, CredentialsContainer {
 			@JoinColumn(name = "userprofile_id") })
 	private Set<UserProfile> userProfiles = new HashSet<UserProfile>();
 
+	@Column(name = "login_attempts", nullable = false, columnDefinition="int(1) default 0")
+	private Integer loginFailedAttempts;
+
+	@Column(name = "lastFailingAttempt", columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
+	@Temporal(TemporalType.TIMESTAMP)
+	private Date lastFailingAttempt;
+
+	public Date getLastFailingAttempt() {
+		return lastFailingAttempt;
+	}
+
+	public void setLastFailingAttempt(Date lastFailingAttempt) {
+		this.lastFailingAttempt = lastFailingAttempt;
+	}
+
+	public Integer getLoginFailedAttempts() {
+		return loginFailedAttempts;
+	}
+
+	public void setLoginFailedAttempts(Integer loginFailedAttempts) {
+		this.loginFailedAttempts = loginFailedAttempts;
+	}
+
 	public User() {
 		super();
 		// TODO Auto-generated constructor stub
@@ -218,7 +241,6 @@ public class User implements UserDetails, CredentialsContainer {
 	@Override
 	public boolean isAccountNonExpired() {
 		if (StateType.ACTIVE.getName().equals(state.getType())) {
-			System.out.println("State is "+state.getType());
 			return true;
 		};
 		return false;
@@ -227,7 +249,6 @@ public class User implements UserDetails, CredentialsContainer {
 	@Override
 	public boolean isAccountNonLocked() {
 		if (StateType.ACTIVE.getName().equals(state.getType())) {
-			System.out.println("State is "+state.getType());
 			return true;
 		};
 		return false;
@@ -236,7 +257,6 @@ public class User implements UserDetails, CredentialsContainer {
 	@Override
 	public boolean isCredentialsNonExpired() {
 		if (StateType.ACTIVE.getName().equals(state.getType())) {
-			System.out.println("State is "+state.getType());
 			return true;
 		};
 		return false;
@@ -245,7 +265,6 @@ public class User implements UserDetails, CredentialsContainer {
 	@Override
 	public boolean isEnabled() {
 		if (StateType.ACTIVE.getName().equals(state.getType())) {
-			System.out.println("State is "+state.getType());
 			return true;
 		};
 		return false;

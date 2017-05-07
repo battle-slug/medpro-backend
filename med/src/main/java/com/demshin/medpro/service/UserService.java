@@ -1,5 +1,6 @@
 package com.demshin.medpro.service;
 
+import java.util.Date;
 import java.util.Locale;
 
 import javax.mail.MessagingException;
@@ -22,6 +23,10 @@ public interface UserService extends UserDetailsService {
 	User findByClinicId(Long clinic_id);
 
 	void updateLastLoginTimeByName(String username);
+
+	void incrementLoginFailingAttempts(String username);
+
+	void zeroLoginAttempts(String username);
 
 	User findByEmail(String email);
 

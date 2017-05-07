@@ -127,7 +127,6 @@ public class DoctorServiceImpl implements DoctorService {
 		// List<Price> prices = priceService.getByRegionAndSpeciality(params,
 		// speciality_id, region_id, pageSize,
 		// pageNumber, order);
-		// System.out.println("Size of p is " + prices.size());
 		// for (Price price : prices) {
 		// Doctor doctor = price.getDoctor();
 		// doctor.setPrice(price.getPrice());
@@ -135,7 +134,6 @@ public class DoctorServiceImpl implements DoctorService {
 		// doctors.add(doctor);
 		// }
 		// }
-		// System.out.println("Size of d is " + doctors.size());
 		// if (region_id != null && speciality_id != null) {
 		// list = (List<Doctor>) dao.getForSearchByFilter(params,
 		// speciality_id, region_id, pageSize,

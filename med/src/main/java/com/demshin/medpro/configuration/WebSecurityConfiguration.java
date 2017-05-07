@@ -13,6 +13,7 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.web.authentication.AuthenticationFailureHandler;
 import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
 
 import com.demshin.medpro.service.UserService;
@@ -28,8 +29,12 @@ public class WebSecurityConfiguration extends WebSecurityConfigurerAdapter {
 	UserService userDetailsService;
 	
 	@Autowired 
-	@Qualifier("customHandler")
+	@Qualifier("customSuccessHandler")
 	AuthenticationSuccessHandler authenticationSuccessHandler;
+
+	@Autowired
+	@Qualifier("customFailureHandler")
+	AuthenticationFailureHandler authenticationFailureHandler;
 	
 	@Bean
 	public PasswordEncoder passwordEncoder() {
@@ -61,6 +66,7 @@ public class WebSecurityConfiguration extends WebSecurityConfigurerAdapter {
 				.usernameParameter("username")
 				.passwordParameter("password")
 				.successHandler(authenticationSuccessHandler)
+				.failureHandler(authenticationFailureHandler)
 				.permitAll()
 				.and()
 				.logout()

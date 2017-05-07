@@ -34,7 +34,6 @@
 		<!-- Main -->
 		<section class="main">
 			<section class="main__content">
-				<div th:if="${param.error}">Invalid username and password.</div>
 				<form class="form form--user-login" th:action="@{/login}"
 					method="post">
 					<h1 class="form__title">Entre na sua conta</h1>
@@ -46,6 +45,12 @@
 						<label for="password">Palavra-pass<sup>*</sup></label> <input
 							type="password" name="password" id="password"
 							placeholder="Enter your password">
+					</div>
+					<div th:if="${session[USER_LOCKED] == null and session[SPRING_SECURITY_LAST_EXCEPTION] != null and session[SPRING_SECURITY_LAST_EXCEPTION].message != null}" class="form__error">
+						Either your login or password is invalid
+					</div>
+					<div th:if="${session[USER_LOCKED] != null}" th:text="${'Your account is locked for '+T(com.demshin.medpro.util.Constants).FAILING_LOGIN_ATTEMPT_WAITING_TIME+' minutes after '+T(com.demshin.medpro.util.Constants).MAX_FAILING_ATTEMPTS+' unsuccessful login attempts, please wait till next login attempt'}" class="form__error">
+						test message
 					</div>
 					<button class="btn form__btn">
 						<span>Entrar</span>

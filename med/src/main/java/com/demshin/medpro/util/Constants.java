@@ -74,4 +74,7 @@ public class Constants {
 	public static final String PARAM_CREATED_BY_USER = "changedbyuser";
     public static final String RECAPTCHA_SERVER = "https://www.google.com/recaptcha/api/siteverify";
 	public static final String PARAM_NETWORK = "network";
+    public static final Integer MAX_FAILING_ATTEMPTS = 5;
+	public static final String USER_TEMPORARILY_LOCKED = "USER_LOCKED";
+    public static final int FAILING_LOGIN_ATTEMPT_WAITING_TIME = 30;
 }

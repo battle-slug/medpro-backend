@@ -181,7 +181,6 @@ public class RestController {
 	        "application/json" })
 	public Doctor showDoctorById(HttpServletRequest request, HttpServletResponse response,
 	        @PathVariable("doctor_id") String doctor_id) {
-		System.out.println("Doctor rest inv");
 		Doctor doctor = doctorService.get(Long.parseLong(doctor_id));
 		return doctor;
 	}
