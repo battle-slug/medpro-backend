@@ -50,6 +50,10 @@ public class Appointment {
 	private String comments;
 	@Column(name = "processed", columnDefinition = "boolean default false")
 	private Boolean processed;
+	@Column(name = "reviewRequestSent", columnDefinition = "boolean default false")
+	private Boolean reviewRequestSent;
+	@Column(name = "primaryConfirmationSent", columnDefinition = "boolean default false")
+	private Boolean primaryConfirmationSent;
 	@Column(name = "confirmed", columnDefinition = "boolean default false")
 	private Boolean confirmed;
 	@Temporal(TemporalType.TIMESTAMP)
@@ -337,20 +341,6 @@ public class Appointment {
 		this.clinicId = clinicId;
 	}
 
-	@Override
-	public String toString() {
-		return "Appointment [id=" + id + ", created=" + created + ", startTime=" + startTime
-		    + ", endTime=" + endTime + ", firstConsultation=" + firstConsultation + ", comments="
-		    + comments + ", processed=" + processed + ", confirmed=" + confirmed + ", cancelTime="
-		    + cancelTime + ", cancelledByPatient=" + cancelledByPatient + ", occuredByClinic="
-		    + occuredByClinic + ", occuredByPatient=" + occuredByPatient + ", doctorProfile="
-		    + doctorProfile + ", insuranceCompany=" + insuranceCompany + ", currentCalendar="
-		    + currentCalendar + ", clinicId=" + clinicId + ", doctorId=" + doctorId
-		    + ", doctorName=" + doctorName + ", insuranceCompanyId=" + insuranceCompanyId
-		    + ", doctorProfileId=" + doctorProfileId + ", patient=" + patient + ", state=" + state
-		    + "]";
-	}
-
 	public Review getClinicReview() {
 		return clinicReview;
 	}
@@ -383,4 +373,19 @@ public class Appointment {
 		this.token = token;
 	}
 
+	public Boolean getReviewRequestSent() {
+		return reviewRequestSent;
+	}
+
+	public void setReviewRequestSent(Boolean reviewRequestSent) {
+		this.reviewRequestSent = reviewRequestSent;
+	}
+
+	public Boolean getPrimaryConfirmationSent() {
+		return primaryConfirmationSent;
+	}
+
+	public void setPrimaryConfirmationSent(Boolean primaryConfirmationSent) {
+		this.primaryConfirmationSent = primaryConfirmationSent;
+	}
 }

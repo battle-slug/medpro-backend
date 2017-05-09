@@ -187,7 +187,7 @@ public class ReviewDaoImpl implements ReviewDao {
 			logger.info(
 			        "Returning {} reviews for filter: doctorProfileId {}, startDate: {}, endDate: {}",
 			        reviews.size(), doctorProfileId, startDate, endDate);
-		} catch (NoResultException e) {
+		} catch (Exception e) {
 			logger.info(
 			        "No reviews found for filter: doctorProfileId {}, startDate: {}, endDate: {}",
 			        doctorProfileId, startDate, endDate);

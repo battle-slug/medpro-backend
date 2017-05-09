@@ -1,5 +1,6 @@
 package com.demshin.medpro.service;
 
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
@@ -11,7 +12,6 @@ import java.util.Map;
 import javax.mail.MessagingException;
 import javax.transaction.Transactional;
 
-import com.demshin.medpro.entities.*;
 import org.joda.time.DateTime;
 import org.joda.time.DateTimeZone;
 import org.joda.time.LocalTime;
@@ -21,6 +21,14 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.demshin.medpro.dao.AppointmentDao;
+import com.demshin.medpro.entities.Appointment;
+import com.demshin.medpro.entities.Counters;
+import com.demshin.medpro.entities.Day;
+import com.demshin.medpro.entities.DoctorProfile;
+import com.demshin.medpro.entities.InsuranceCompany;
+import com.demshin.medpro.entities.Patient;
+import com.demshin.medpro.entities.Span;
+import com.demshin.medpro.entities.State;
 import com.demshin.medpro.exception.IllegalDataException;
 import com.demshin.medpro.mail.EmailService;
 import com.demshin.medpro.util.Constants;
@@ -57,6 +65,8 @@ public class AppointmentServiceImpl implements AppointmentService {
 
 	@Autowired
 	CountersService countersService;
+
+	private SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'");
 
 	private List<String> sanitizeAllFields(Appointment appointment) {
 		List<String> errors = new ArrayList<>();
@@ -216,8 +226,26 @@ public class AppointmentServiceImpl implements AppointmentService {
 		if (appointment.getFirstConsultation() == null) {
 			appointment.setFirstConsultation(true);
 		}
+
 		appointment = dao.save(appointment);
 		logger.info("Created new appointmet, new id: {}", appointment.getId());
+
+		String dateString = Utils.formatDatePT(appointment.getStartTime(), "MMMM YYYY");
+
+		SimpleDateFormat timeFormat = new SimpleDateFormat("HH:mm");
+		String timeString = timeFormat.format(appointment.getStartTime());
+
+
+		try {
+			emailService.sendAppointmentConfirmation(appointment.getPatient().getName(), appointment.getPatient().getEmail(), dateString, timeString, doctorProfile, doctorProfile.getClinic());
+			logger.info(
+					"Sent confirmation for appointment with id {}", appointment.getId());
+			appointment.setPrimaryConfirmationSent(true);
+			dao.save(appointment);
+		} catch (MessagingException e) {
+			logger.warn(
+					"Failed sending message with appointment confirmation {}", appointment.getId());
+		}
 
 		Counters counters = countersService.get();
 		counters.incrementAppointmentsNumber();
@@ -358,6 +386,7 @@ public class AppointmentServiceImpl implements AppointmentService {
 					calendar.add(Calendar.DAY_OF_YEAR, Constants.REVIEW_LINK_VALIDITY_DAYS);
 					appointmentToReview.setLinkValidity(calendar.getTime());
 					appointmentToReview.setToken(Utils.randomString(20));
+					appointmentToReview.setReviewRequestSent(true);
 					try {
 						emailService.sendLinkWithDescription(
 						        appointmentToReview.getPatient().getName(),
