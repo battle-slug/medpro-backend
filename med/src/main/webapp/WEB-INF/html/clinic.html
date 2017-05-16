@@ -5,6 +5,20 @@
 	lang="pt">
 <head>
 <meta charset="UTF-8" />
+
+
+	<meta name="description" th:attr="content=${clinic.commercial_name}+' - Marque já a sua consulta online.'" />
+
+	<meta property="og:title" th:attr="content=${clinic.commercial_name}+' - Marque aqui a sua consulta.'" />
+	<meta property="og:description" th:attr="content=${clinic.commercial_name}+' - Marque aqui a sua consulta.'" />
+	<meta property="og:type" content="website" />
+	<meta property="og:image" content="https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/logo.svg" />
+	<meta property="og:url" content="http://med-pro.pt/" />
+	<meta property="og:site_name" content="MedPro" />
+	<meta property="og:locale" content="pt_PT" />
+
+	<meta name="robots" content="all" />
+
 <meta name="_csrf" th:content="${_csrf.token}" />
 <meta name="_csrf_header" th:content="${_csrf.headerName}" />
 

@@ -11,7 +11,9 @@ public interface AppointmentService {
 	public List<Appointment> getByDoctorProfileMonth(String doctorProfileId, int monthNumber,
 	        int year);
 
-	public Appointment create(Appointment appointment) throws IllegalDataException;
+    Appointment edit(Appointment appointment, Long clinicId) throws IllegalDataException;
+
+    public Appointment create(Appointment appointment) throws IllegalDataException;
 
 	public Map<String, Object> getByFilter(Long clinicId, Long doctorProfileId, String name,
 	        Long specialityId, String phone, String state, String orderBy,

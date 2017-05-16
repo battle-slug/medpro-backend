@@ -8,6 +8,7 @@ import java.util.List;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
+import com.demshin.medpro.entities.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,16 +30,6 @@ import com.demshin.medpro.dto.ClinicUserDTO;
 import com.demshin.medpro.dto.DoctorSchedule;
 import com.demshin.medpro.dto.Results;
 import com.demshin.medpro.dto.ReviewDTO;
-import com.demshin.medpro.entities.AccountType;
-import com.demshin.medpro.entities.Appointment;
-import com.demshin.medpro.entities.ClinicSimilar;
-import com.demshin.medpro.entities.Counters;
-import com.demshin.medpro.entities.Day;
-import com.demshin.medpro.entities.District;
-import com.demshin.medpro.entities.Doctor;
-import com.demshin.medpro.entities.DoctorSimilar;
-import com.demshin.medpro.entities.InsuranceCompany;
-import com.demshin.medpro.entities.Speciality;
 import com.demshin.medpro.exception.IllegalDataException;
 import com.demshin.medpro.service.AccountTypeService;
 import com.demshin.medpro.service.AppointmentService;
@@ -320,18 +311,28 @@ public class RestController {
 		Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
 		if (principal instanceof UserDetails) {
 			String username = ((UserDetails) principal).getUsername();
-			logger.info("Saving appointment {} requested by logged in user {}",
-			        appointment.toString(), username);
 			try {
-				Appointment appointmentCreated = appointmentService.create(appointment);
-				logger.info("Successfully saved appointment with id {} by logged in user {}",
-				        appointmentCreated.getId(), username);
-				return new ResponseEntity<>(appointmentCreated, HttpStatus.OK);
+				if (appointment.getId() != null) {
+					logger.info("User {} requested editing appointment with id {}", username,
+							appointment.getId());
+					Appointment appointmentEdited = appointmentService.edit(appointment, ((User) principal).getClinic_id());
+					logger.info("Successfully edited appointment with id {} by logged in user {}",
+							appointmentEdited.getId(), username);
+					return new ResponseEntity<>(appointmentEdited, HttpStatus.OK);
+				} else {
+					logger.info("Creating new appointment requested by logged in user {}",
+							appointment.toString(), username);
+					Appointment appointmentCreated = appointmentService.create(appointment);
+					logger.info("Successfully created appointment with id {} by logged in user {}",
+							appointmentCreated.getId(), username);
+					return new ResponseEntity<>(appointmentCreated, HttpStatus.OK);
+				}
 			} catch (IllegalDataException e) {
 				logger.info("Unable to save appointment by logged in user {}, errors: {}", username,
-				        e.getCauses());
+						e.getCauses());
 				return new ResponseEntity<>(e.getCauses(), HttpStatus.UNPROCESSABLE_ENTITY);
 			}
+
 
 		} else {
 			logger.info("Creating new appointment {} requested by anonimous user",

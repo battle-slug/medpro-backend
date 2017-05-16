@@ -176,10 +176,32 @@ public class AppointmentServiceImpl implements AppointmentService {
 		return errors;
 	}
 
-	@Override
-	public Appointment create(Appointment appointment) throws IllegalDataException {
+	private void sendConfirmationEmail(Appointment appointment, boolean setConfirmationSentFlag) {
+		String dateString = Utils.formatDatePT(appointment.getStartTime(), "MMMM YYYY");
+
+		SimpleDateFormat timeFormat = new SimpleDateFormat("HH:mm");
+		String timeString = timeFormat.format(appointment.getStartTime());
+
+		DoctorProfile doctorProfile = appointment.getDoctorProfile();
+
+		try {
+			emailService.sendAppointmentConfirmation(appointment.getPatient().getName(), appointment.getPatient().getEmail(), dateString, timeString, doctorProfile, doctorProfile.getClinic());
+			logger.info(
+					"Sent confirmation for appointment with id {}", appointment.getId());
+			if (setConfirmationSentFlag) {
+				appointment.setPrimaryConfirmationSent(true);
+				dao.save(appointment);
+			}
+		} catch (MessagingException e) {
+			logger.warn(
+					"Failed sending message with appointment confirmation {}", appointment.getId());
+		}
+	}
+
+	private List<String> validateAndGetAllErrorMessages(Appointment appointment, Long requestedByClinicId) {
 		Long doctorProfileId = appointment.getDoctorProfileId();
 		DoctorProfile doctorProfile = null;
+
 		List<String> errors = new ArrayList<>();
 		if (doctorProfileId == null) {
 			Long doctorId = appointment.getDoctorId();
@@ -188,7 +210,7 @@ public class AppointmentServiceImpl implements AppointmentService {
 				doctorProfile = doctorProfileService.getByClinicIdDoctorId(clinicId, doctorId);
 			} else {
 				errors.add(
-				        "Neither doctor profile ID nor combination doctor ID - clinic ID are correct.");
+						"Neither doctor profile ID nor combination doctor ID - clinic ID are correct.");
 			}
 		} else {
 			doctorProfile = doctorProfileService.get(doctorProfileId);
@@ -200,6 +222,13 @@ public class AppointmentServiceImpl implements AppointmentService {
 			appointment.setDoctorProfile(doctorProfile);
 			doctorProfileId = doctorProfile.getDoctorprofile_id();
 		}
+
+		// If requestedByClinicId is null that means it's a new appointment, anyone can create it.
+		if (requestedByClinicId != null && !requestedByClinicId.equals(doctorProfile.getClinic().getClinic_id())) {
+			errors.add(
+					"User not authorized.");
+		}
+
 		InsuranceCompany insuranceCompany = null;
 		if (appointment.getInsuranceCompanyId() != null) {
 			insuranceCompany = insuranceCompanyService.get(appointment.getInsuranceCompanyId());
@@ -209,12 +238,49 @@ public class AppointmentServiceImpl implements AppointmentService {
 			appointment.setInsuranceCompany(insuranceCompany);
 		}
 		if (doctorProfileId != null && !isDateTimeInScheduleAndFree(doctorProfileId,
-		        appointment.getStartTime(),
-		        appointment.getEndTime(), appointment.getId())) {
+				appointment.getStartTime(),
+				appointment.getEndTime(), appointment.getId())) {
 			errors.add("Chosen time is busy");
 		}
 		errors.addAll(validateAppointmentFields(appointment));
 		errors.addAll(sanitizeAllFields(appointment));
+		return errors;
+	}
+
+	@Override
+	public Appointment edit(Appointment appointment, Long requestedByClinicId) throws IllegalDataException {
+		List<String> errors = validateAndGetAllErrorMessages(appointment, requestedByClinicId);
+
+		if (!errors.isEmpty()) {
+			logger.info("Found {} errors while validating appointmet {}", errors.size(), errors);
+			IllegalDataException e = new IllegalDataException();
+			e.setCauses(errors);
+			throw e;
+		}
+
+		State state = stateService.getByType(StateType.CREATED.getName());
+		appointment.setState(state);
+		if (appointment.getFirstConsultation() == null) {
+			appointment.setFirstConsultation(true);
+		}
+
+		Appointment oldAppointment = dao.get(appointment.getId());
+
+		if (!oldAppointment.getDoctorProfile().getDoctorprofile_id()
+				.equals(appointment.getDoctorProfile().getDoctorprofile_id())
+				|| !oldAppointment.getStartTime().equals(appointment.getStartTime())) {
+			sendConfirmationEmail(appointment, false);
+		}
+
+		appointment = dao.save(appointment);
+		logger.info("Saved appointment, id: {}", appointment.getId());
+
+		return appointment;
+	}
+
+	@Override
+	public Appointment create(Appointment appointment) throws IllegalDataException {
+		List<String> errors = validateAndGetAllErrorMessages(appointment, null);
 		if (!errors.isEmpty()) {
 			logger.info("Found {} errors while validating appointmet {}", errors.size(), errors);
 			IllegalDataException e = new IllegalDataException();
@@ -228,24 +294,9 @@ public class AppointmentServiceImpl implements AppointmentService {
 		}
 
 		appointment = dao.save(appointment);
-		logger.info("Created new appointmet, new id: {}", appointment.getId());
+		logger.info("Saved new appointment, new id: {}", appointment.getId());
 
-		String dateString = Utils.formatDatePT(appointment.getStartTime(), "MMMM YYYY");
-
-		SimpleDateFormat timeFormat = new SimpleDateFormat("HH:mm");
-		String timeString = timeFormat.format(appointment.getStartTime());
-
-
-		try {
-			emailService.sendAppointmentConfirmation(appointment.getPatient().getName(), appointment.getPatient().getEmail(), dateString, timeString, doctorProfile, doctorProfile.getClinic());
-			logger.info(
-					"Sent confirmation for appointment with id {}", appointment.getId());
-			appointment.setPrimaryConfirmationSent(true);
-			dao.save(appointment);
-		} catch (MessagingException e) {
-			logger.warn(
-					"Failed sending message with appointment confirmation {}", appointment.getId());
-		}
+		sendConfirmationEmail(appointment, true);
 
 		Counters counters = countersService.get();
 		counters.incrementAppointmentsNumber();
