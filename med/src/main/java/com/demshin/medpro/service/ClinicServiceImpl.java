@@ -201,6 +201,11 @@ public class ClinicServiceImpl implements ClinicService {
         errors.addAll(validationService.validateNotEmptyField(clinic.getSchedule(), "Schedule"));
         errors.addAll(validationService.validateEmail(clinic.getEmail()));
         errors.addAll(validationService.validatePhone(clinic.getPhone()));
+
+        if (clinic.getSpecialities() == null || clinic.getSpecialities().isEmpty()) {
+            errors.add("Specialities list cannot be empty.");
+        }
+
         logger.info("Returning errors list size {} after validating clinic with the id {}",
                 errors.size(), clinic.getClinic_id());
         return errors;
