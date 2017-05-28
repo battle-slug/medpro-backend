@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity4"
+	lang="pt">
+<head>
+<meta charset="utf-8">
+
+<title>Recover password | MEDPRO</title>
+
+<link rel="stylesheet" type="text/css"
+	th:href="(${deployment}=='LOCAL')?@{/resources/css/spinner.min.css}:(${cssFolder}+'/spinner.min.css')" />
+
+	<link rel="icon" type="image/ico"
+		  th:href="(${deployment}=='LOCAL')?@{/resources/images/favicon.ico}:(${picFolder}+'/favicon.ico')"/>
+
+<link rel="stylesheet" type="text/css"
+	th:href="@{/resources/css/fonts/font-awesome/css/font-awesome.min.css}" />
+<link rel="stylesheet" type="text/css"
+	th:href="@{/resources/css/fonts/Korolev/stylesheet.css}" />
+<link rel="stylesheet" type="text/css"
+	th:href="@{/resources/css/user_login.min.css}" />
+
+</head>
+<body>
+	<div class="shadow-layer" id="spinner">
+		<i class="fa fa-spinner fa-pulse fa-3x fa-fw"></i>
+	</div>
+
+	<div class="container container--user">
+		<!-- Header -->
+		<header class="page-header">
+			<a href="/" class="logo"></a>
+		</header>
+		<!-- Main -->
+		<section class="main">
+			<section class="main__content">
+				<form class="form form--user-login">
+					<h1 class="form__title"></h1>
+					<div class="form__item form__item--full-width">
+						<label >Your message sent successfully</label>
+					</div>
+				</form>
+			</section>
+		</section>
+		<!-- Footer -->
+		<footer class="page-footer" th:include="fragments :: footer"></footer>
+	</div>
+	<script
+		th:src="(${deployment}=='LOCAL')?@{/resources/js/spinner.js}:(${jsFolder}+'/spinner.js')"></script>
+</body>
+</html>

@@ -12,4 +12,16 @@ public interface EnvironmentVariablesAndProperties {
 	String getUserImagesBucket();
 
 	String getJsFolder();
+
+	String getEmailToSendFrom();
+
+	String getPasswordToSendFrom();
+
+	String getHostToSendFrom();
+
+	String getPortToSendFrom();
+
+	String getEmailFromProtocol();
+
+	String getEmailsToSendFromFormFeedback();
 }

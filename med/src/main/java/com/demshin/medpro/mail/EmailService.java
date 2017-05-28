@@ -19,13 +19,13 @@
  */
 package com.demshin.medpro.mail;
 
-import java.util.Arrays;
-import java.util.Date;
-import java.util.Locale;
+import java.util.*;
 
 import javax.mail.MessagingException;
 import javax.mail.internet.MimeMessage;
 
+import com.demshin.medpro.dto.EmailMessage;
+import com.demshin.medpro.service.EnvironmentVariablesAndProperties;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.core.io.ClassPathResource;
@@ -59,6 +59,9 @@ public class EmailService {
 
     @Autowired
     private TemplateEngine stringTemplateEngine;
+
+    @Autowired
+    private EnvironmentVariablesAndProperties environmentVariablesAndProperties;
 
     /* 
      * Send plain TEXT mail 
@@ -314,6 +317,28 @@ public class EmailService {
         // "cid:image-name"
 //        message.addInline("logo", new ClassPathResource(BACKGROUND_IMAGE), PNG_MIME);
 //        message.addInline("main_bg", new ClassPathResource(LOGO_BACKGROUND_IMAGE), PNG_MIME);
+        // Send mail
+        this.mailSender.send(mimeMessage);
+    }
+
+    public void sendEmailToUs(final EmailMessage emailMessage)
+            throws MessagingException {
+
+        // Prepare message using a Spring helper
+        final MimeMessage mimeMessage = this.mailSender.createMimeMessage();
+        final MimeMessageHelper message = new MimeMessageHelper(mimeMessage, true /* multipart */,
+                "UTF-8");
+        message.setSubject(emailMessage.getSubject());
+        message.setFrom("MedPro");
+        List<String> stringsTo = Arrays.asList(environmentVariablesAndProperties.getEmailsToSendFromFormFeedback().split(","));
+
+        for (String to : stringsTo) {
+            message.addTo(to);
+        }
+
+        message.setText(String.format("Someone with email %s sent you a message: \n%s",
+                emailMessage.getSenderEmail(), emailMessage.getText()));
+
         // Send mail
         this.mailSender.send(mimeMessage);
     }

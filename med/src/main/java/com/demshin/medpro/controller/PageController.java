@@ -260,10 +260,7 @@ public class PageController {
             e.printStackTrace();
         }
 
-        model.addAttribute("deployment", environmentVariablesAndProperties.getDeployment());
-        model.addAttribute("cssFolder", environmentVariablesAndProperties.getCssFolder());
-        model.addAttribute("jsFolder", environmentVariablesAndProperties.getJsFolder());
-        model.addAttribute("picFolder", environmentVariablesAndProperties.getServiceImagesFolder());
+        modelIncludeFolderVariables(model);
 
         model.addAttribute("stringInitState", stringInitState);
 
@@ -277,22 +274,33 @@ public class PageController {
 
     @RequestMapping(value = "/about", method = RequestMethod.GET)
     public String about(Locale locale, Model model) {
+        modelIncludeFolderVariables(model);
         return "about";
     }
 
     @RequestMapping(value = "/faq", method = RequestMethod.GET)
     public String faq(Locale locale, Model model) {
+        modelIncludeFolderVariables(model);
         return "faq";
     }
 
     @RequestMapping(value = "/terms", method = RequestMethod.GET)
     public String terms(Locale locale, Model model) {
+        modelIncludeFolderVariables(model);
         return "terms";
     }
 
     @RequestMapping(value = "/prices", method = RequestMethod.GET)
     public String prices(Locale locale, Model model) {
+        modelIncludeFolderVariables(model);
         return "prices";
+    }
+
+    private void modelIncludeFolderVariables(Model model) {
+        model.addAttribute("deployment", environmentVariablesAndProperties.getDeployment());
+        model.addAttribute("cssFolder", environmentVariablesAndProperties.getCssFolder());
+        model.addAttribute("jsFolder", environmentVariablesAndProperties.getJsFolder());
+        model.addAttribute("picFolder", environmentVariablesAndProperties.getServiceImagesFolder());
     }
 
     @RequestMapping(value = "/search/doctors", method = RequestMethod.GET)
@@ -629,6 +637,12 @@ public class PageController {
         }
         throw new NoHandlerFoundException(HttpStatus.NOT_FOUND.getReasonPhrase(), "/leaveReview",
                 null);
+    }
+
+    @RequestMapping(value = "/sendFeedback", method = RequestMethod.GET)
+    public String sendFeedback(Locale locale, Model model)
+            throws JsonProcessingException {
+        return showIndex(locale, model);
     }
 
 }

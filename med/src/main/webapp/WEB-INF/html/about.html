@@ -18,8 +18,8 @@
 <meta charset="utf-8">
 <title>Sobre nos | MEDPRO</title>
 
-<link rel="icon" type="image/ico"
-	th:href="@{/resources/images/favicon.ico}" />
+	<link rel="icon" type="image/ico"
+		  th:href="(${deployment}=='LOCAL')?@{/resources/images/favicon.ico}:(${picFolder}+'/favicon.ico')"/>
 
 <link rel="stylesheet" type="text/css"
 	th:href="@{/resources/css/fonts/font-awesome/css/font-awesome.min.css}" />

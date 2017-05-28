@@ -5,10 +5,13 @@ import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 
+import javax.mail.MessagingException;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
+import com.demshin.medpro.dto.*;
 import com.demshin.medpro.entities.*;
+import com.demshin.medpro.mail.EmailService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,11 +28,6 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 
-import com.demshin.medpro.dto.ClinicShortDTO;
-import com.demshin.medpro.dto.ClinicUserDTO;
-import com.demshin.medpro.dto.DoctorSchedule;
-import com.demshin.medpro.dto.Results;
-import com.demshin.medpro.dto.ReviewDTO;
 import com.demshin.medpro.exception.IllegalDataException;
 import com.demshin.medpro.service.AccountTypeService;
 import com.demshin.medpro.service.AppointmentService;
@@ -98,13 +96,13 @@ public class RestController {
 	InsuranceCompanyService insuranceCompanyService;
 
 	@Autowired
-	UserService userService;
-
-	@Autowired
 	AccountTypeService accountTypeService;
 
 	@Autowired
 	ReviewService reviewService;
+
+	@Autowired
+	EmailService emailService;
 
 	@ResponseBody
 	@RequestMapping(value = "/api/search/doctors", method = RequestMethod.GET, produces = {
@@ -410,6 +408,21 @@ public class RestController {
 	public ResponseEntity saveReview(HttpServletRequest request, HttpServletResponse response,
 	        @RequestBody ReviewDTO reviewDto) {
 		reviewService.save(reviewDto);
+		return new ResponseEntity<>("", HttpStatus.OK);
+	}
+
+	/**
+	 * This is the method that supports sending message to our emails from the form on the site.
+	 */
+	@RequestMapping(value = "/api/sendMessage", method = RequestMethod.POST, consumes = {
+			"application/json;charset=UTF-8" })
+	public ResponseEntity sendEmailToUs(HttpServletRequest request, HttpServletResponse response,
+									 @RequestBody EmailMessage emailMessage) {
+		try {
+			emailService.sendEmailToUs(emailMessage);
+		} catch (MessagingException e) {
+			logger.warn("Error sending message to us from the online form: {}", e.getMessage());
+		}
 		return new ResponseEntity<>("", HttpStatus.OK);
 	}
 }

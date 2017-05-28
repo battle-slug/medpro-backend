@@ -12,6 +12,12 @@ public class EnvironmentVariablesAndPropertiesImpl implements EnvironmentVariabl
 	private static final String userImagesFolder = System.getProperty("AWS_USER_IMAGES_FOLDER");
 	private static final String userImagesBucket = System.getProperty("AWS_USER_IMAGES_BUCKET");
 	private static final String jsFolder = System.getProperty("AWS_JS_FOLDER");
+	private static final String emailToSendFrom = System.getProperty("EMAIL_FROM");
+	private static final String passwordToSendFrom = System.getProperty("EMAIL_PASSWORD_FROM");
+	private static final String hostToSendFrom = System.getProperty("EMAIL_HOST_FROM");
+	private static final String portToSendFrom = System.getProperty("EMAIL_PORT_FROM");
+	private static final String protocolToSendFrom = System.getProperty("EMAIL_PROTOCOL_FROM");
+	private static final String emailsToSendFromFormFeedback = System.getProperty("EMAILS_TO_SEND_FROM_FORM_FEEDBACK");
 
 	@Override
 	public String getDeployment() {
@@ -36,6 +42,36 @@ public class EnvironmentVariablesAndPropertiesImpl implements EnvironmentVariabl
 	@Override
 	public String getJsFolder() {
 		return jsFolder;
+	}
+
+	@Override
+	public String getEmailToSendFrom() {
+		return emailToSendFrom;
+	}
+
+	@Override
+	public String getPasswordToSendFrom() {
+		return passwordToSendFrom;
+	}
+
+	@Override
+	public String getHostToSendFrom() {
+		return hostToSendFrom;
+	}
+
+	@Override
+	public String getPortToSendFrom() {
+		return portToSendFrom;
+	}
+
+	@Override
+	public String getEmailFromProtocol() {
+		return protocolToSendFrom;
+	}
+
+	@Override
+	public String getEmailsToSendFromFormFeedback() {
+		return emailsToSendFromFormFeedback;
 	}
 
 	@Override
