@@ -1,5 +1,6 @@
 package com.demshin.medpro.controller;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
@@ -422,6 +423,13 @@ public class RestController {
 			emailService.sendEmailToUs(emailMessage);
 		} catch (MessagingException e) {
 			logger.warn("Error sending message to us from the online form: {}", e.getMessage());
+			return new ResponseEntity<>("", HttpStatus.SERVICE_UNAVAILABLE);
+		} catch (IllegalDataException e) {
+			logger.warn("Error sending message to us from the online form: wrong input data");
+			return new ResponseEntity<>(e.getCauses(), HttpStatus.UNPROCESSABLE_ENTITY);
+		} catch (IOException e) {
+			logger.warn("Error sending message to us from the online form: {}", e.getMessage());
+			return new ResponseEntity<>("", HttpStatus.SERVICE_UNAVAILABLE);
 		}
 		return new ResponseEntity<>("", HttpStatus.OK);
 	}

@@ -4,6 +4,7 @@ public class EmailMessage {
     String subject;
     String senderEmail;
     String text;
+    String recaptchaResponse;
 
     public String getSubject() {
         return subject;
@@ -27,5 +28,13 @@ public class EmailMessage {
 
     public void setText(String text) {
         this.text = text;
+    }
+
+    public String getRecaptchaResponse() {
+        return recaptchaResponse;
+    }
+
+    public void setRecaptchaResponse(String recaptchaResponse) {
+        this.recaptchaResponse = recaptchaResponse;
     }
 }
