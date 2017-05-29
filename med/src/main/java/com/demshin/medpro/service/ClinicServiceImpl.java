@@ -649,7 +649,7 @@ public class ClinicServiceImpl implements ClinicService {
             throw e;
         }
         DateTimeFormatter formatter = new DateTimeFormatterBuilder()
-                .appendPattern("MM/dd/yyyy[ [HH][:mm][:ss][.SSS]]")
+                .appendPattern("MM/dd/yyyy")
                 .parseDefaulting(ChronoField.HOUR_OF_DAY, 0)
                 .parseDefaulting(ChronoField.MINUTE_OF_HOUR, 0)
                 .parseDefaulting(ChronoField.SECOND_OF_MINUTE, 0).toFormatter();
