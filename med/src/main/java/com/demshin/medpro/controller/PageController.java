@@ -639,7 +639,7 @@ public class PageController {
                 null);
     }
 
-    @RequestMapping(value = "/sendFeedback", method = RequestMethod.GET)
+    @RequestMapping(value = "/feedback", method = RequestMethod.GET)
     public String sendFeedback(Locale locale, Model model)
             throws JsonProcessingException {
         return showIndex(locale, model);
