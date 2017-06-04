@@ -50,6 +50,9 @@ public interface ClinicService {
 	public void changePackage(long clinicId, Long user_id, long accountTypeId, String validity)
 	        throws IllegalDataException;
 
+	void changeRatingAndReviewNumber(Long clinicId, int rating, int reviewNumber)
+            throws IllegalDataException;
+
 	public List<Option> getClinicNames(String input);
 
 	void update(Clinic clinic);

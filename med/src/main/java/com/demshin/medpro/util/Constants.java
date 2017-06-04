@@ -4,7 +4,7 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class Constants {
-	public static final String DOMAIN = "medpro.pt";
+	public static final String DOMAIN = "med-pro.pt";
 	public static final String LEAVE_REVIEW_MESSAGE_SUBJECT = "MedPro last appointment review invitation.";
 	public static final String LEAVE_REVIEW_MESSAGE_TEXT = "please follow the link below to leave a review for the experience with your last appointment.";
 	public static final String LEAVE_REVIEW_BASE_URL = "/leaveReview?id=%s&t=%s";

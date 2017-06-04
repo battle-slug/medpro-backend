@@ -73,22 +73,7 @@ public class DoctorProfileServiceImpl implements DoctorProfileService {
 	}
 
 	@Override
-	public void saveWithSchedule(DoctorProfileDTO doctorProfileDTO, String currentClinicId)
-			throws IllegalDataException {
-		if (doctorProfileDTO == null) {
-			logger.warn("doctorProfileDTO is null, nothing to save");
-			IllegalDataException illegalDataException = new IllegalDataException();
-			illegalDataException.addCause("doctorProfileDTO is null, nothing to save");
-			throw illegalDataException;
-		}
-		DoctorProfile doctorProfileToCheck = dao.findById(doctorProfileDTO.getDoctorprofile_id());
-		if (!doctorProfileToCheck.getClinic().getClinic_id().toString().equals(currentClinicId)) {
-			logger.warn("Clinic id of doctorProfile with id {} doesn't equal to logged user's clinic id {}, cancelling",
-					doctorProfileDTO.getDoctorprofile_id(), currentClinicId);
-			IllegalDataException illegalDataException = new IllegalDataException();
-			illegalDataException.addCause("doctorProfileDTO is null, nothing to save");
-			throw illegalDataException;
-		}
+	public void saveWithSchedule(DoctorProfileDTO doctorProfileDTO) throws IllegalDataException {
 		logger.info("Saving DoctorProfile with id {}", doctorProfileDTO.getDoctorprofile_id());
 		try {
 			Clinic clinic = clinicService.get(doctorProfileDTO.getClinic_id());
@@ -108,7 +93,7 @@ public class DoctorProfileServiceImpl implements DoctorProfileService {
 			DoctorProfile doctorProfile = new DoctorProfile(doctorProfileDTO);
 
 			if (doctorProfileDTO.getImageBase64() != null
-			    && !doctorProfileDTO.getImageBase64().isEmpty()) {
+					&& !doctorProfileDTO.getImageBase64().isEmpty()) {
 				String imageKey;
 				String imageBase64 = doctorProfileDTO.getImageBase64();
 				try {
@@ -116,7 +101,7 @@ public class DoctorProfileServiceImpl implements DoctorProfileService {
 					doctorProfileDTO.setImage(imageKey);
 				} catch (IOException e) {
 					logger.info("Error saving image {} for doctor",
-					        imageBase64.substring(0, Math.max(100, imageBase64.length())));
+							imageBase64.substring(0, Math.max(100, imageBase64.length())));
 					IllegalDataException ie = new IllegalDataException();
 					ie.addCause("Error saving image for doctor.");
 					throw ie;
@@ -138,6 +123,26 @@ public class DoctorProfileServiceImpl implements DoctorProfileService {
 			illegalDataException.addCause(e.getMessage());
 			throw illegalDataException;
 		}
+	}
+
+	@Override
+	public void saveWithSchedule(DoctorProfileDTO doctorProfileDTO, String currentClinicId)
+			throws IllegalDataException {
+		if (doctorProfileDTO == null) {
+			logger.warn("doctorProfileDTO is null, nothing to save");
+			IllegalDataException illegalDataException = new IllegalDataException();
+			illegalDataException.addCause("doctorProfileDTO is null, nothing to save");
+			throw illegalDataException;
+		}
+		DoctorProfile doctorProfileToCheck = dao.findById(doctorProfileDTO.getDoctorprofile_id());
+		if (!doctorProfileToCheck.getClinic().getClinic_id().toString().equals(currentClinicId)) {
+			logger.warn("Clinic id of doctorProfile with id {} doesn't equal to logged user's clinic id {}, cancelling",
+					doctorProfileDTO.getDoctorprofile_id(), currentClinicId);
+			IllegalDataException illegalDataException = new IllegalDataException();
+			illegalDataException.addCause("doctorProfileDTO is null, nothing to save");
+			throw illegalDataException;
+		}
+		saveWithSchedule(doctorProfileDTO);
 	}
 
 	@Override

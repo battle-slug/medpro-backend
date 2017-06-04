@@ -617,21 +617,31 @@ public class PageController {
 
     @RequestMapping(value = "/leaveReview", method = RequestMethod.GET)
     public String leaveReview(Locale locale, Model model,
-                              @RequestParam(value = "id", defaultValue = "notId") String id,
+                              @RequestParam(value = "id", defaultValue = "notId") String appointmentId,
                               @RequestParam(value = "t", defaultValue = "-") String token)
             throws NoHandlerFoundException {
 
-        if (id.matches("[0-9]+") || !token.matches("[0-9a-zA-Z]+")) {
-            Appointment appointment = appointmentService.get(Long.parseLong(id));
+        logger.info("User requested page for leave review for appointment appointmentId {}.", appointmentId);
+
+        if (appointmentId.matches("[0-9]+") || !token.matches("[0-9a-zA-Z]+")) {
+            Appointment appointment = appointmentService.get(Long.parseLong(appointmentId));
             if (appointment != null && token.equals(appointment.getToken())) {
                 DoctorProfileDTO doctorProfile = doctorProfileService
                         .getDoctorProfileDetails(appointment.getDoctorProfileId().toString());
                 Clinic clinic = clinService.get(doctorProfile.getClinic_id());
+
+
+                model.addAttribute("deployment", environmentVariablesAndProperties.getDeployment());
+                model.addAttribute("cssFolder", environmentVariablesAndProperties.getCssFolder());
+                model.addAttribute("jsFolder", environmentVariablesAndProperties.getJsFolder());
+                model.addAttribute("picFolder", environmentVariablesAndProperties.getServiceImagesFolder());
+
                 model.addAttribute("clinic", clinic);
                 model.addAttribute("doctorProfile", doctorProfile);
                 model.addAttribute("appointmentId", appointment.getId());
                 model.addAttribute("t", appointment.getToken());
                 model.addAttribute("date", Utils.dateToUTCString(appointment.getStartTime()));
+                logger.info("Return page for leave review for appointment appointmentId {}.", appointmentId);
                 return "user_rating";
             }
         }

@@ -12,7 +12,9 @@ public interface DoctorProfileService {
 
 	void delete(String doctorProfile_id, String currentClinicId);
 
-	void saveWithSchedule(DoctorProfileDTO doctorProfileDTO, String currentClinicId) throws IllegalDataException;
+    void saveWithSchedule(DoctorProfileDTO doctorProfileDTO) throws IllegalDataException;
+
+    void saveWithSchedule(DoctorProfileDTO doctorProfileDTO, String currentClinicId) throws IllegalDataException;
 	
 	Doctor createWithSchedule(DoctorProfileDTO doctorProfileDTO, String currentClinicId) throws IllegalDataException;
 	

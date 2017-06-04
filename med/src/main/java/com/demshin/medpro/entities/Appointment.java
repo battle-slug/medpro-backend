@@ -109,21 +109,29 @@ public class Appointment {
 	@JoinColumn(name = "state_id")
 	private State state = new State();
 
+	@JsonIgnore
 	@OneToOne
 	@JoinColumn(name = "clinicreviewid")
 	private Review clinicReview;
 
+	@JsonIgnore
 	@OneToOne
 	@JoinColumn(name = "doctorreviewid")
 	private Review doctorReview;
 
 	@Column(name = "linkValidity", nullable = true)
 	@Temporal(TemporalType.TIMESTAMP)
-	@JsonDeserialize(using = DateDeserializer.class)
+	@JsonIgnore
 	private Date linkValidity;
 
 	@Column(name = "token")
+	@JsonIgnore
 	private String token;
+
+	@JsonSerialize
+	@JsonDeserialize
+	@Transient
+	private Boolean past;
 
 	public Appointment() {
 	}
@@ -387,5 +395,13 @@ public class Appointment {
 
 	public void setPrimaryConfirmationSent(Boolean primaryConfirmationSent) {
 		this.primaryConfirmationSent = primaryConfirmationSent;
+	}
+
+	public Boolean getPast() {
+		return past;
+	}
+
+	public void setPast(Boolean past) {
+		this.past = past;
 	}
 }

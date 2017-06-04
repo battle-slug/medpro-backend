@@ -408,7 +408,11 @@ public class RestController {
 	        "application/json;charset=UTF-8" })
 	public ResponseEntity saveReview(HttpServletRequest request, HttpServletResponse response,
 	        @RequestBody ReviewDTO reviewDto) {
-		reviewService.save(reviewDto);
+		try {
+			reviewService.save(reviewDto);
+		} catch (IllegalDataException e) {
+			return new ResponseEntity<>(e.getCauses(), HttpStatus.UNPROCESSABLE_ENTITY);
+		}
 		return new ResponseEntity<>("", HttpStatus.OK);
 	}
 

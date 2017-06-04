@@ -1,6 +1,8 @@
 package com.demshin.medpro.service;
 
 import java.text.SimpleDateFormat;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
@@ -371,11 +373,80 @@ public class AppointmentServiceImpl implements AppointmentService {
 	}
 
 	@Override
+	public Appointment get(Long id, Long requestedByClinicId, Boolean isAdmin) throws IllegalDataException {
+		Appointment appointment = get(id);
+		if (appointment == null) {
+			return appointment;
+		}
+
+		Long doctorProfileId = appointment.getDoctorProfileId();
+		DoctorProfile doctorProfile = null;
+
+		List<String> errors = new ArrayList<>();
+
+		if (doctorProfileId == null) {
+			Long doctorId = appointment.getDoctorId();
+			Long clinicId = appointment.getClinicId();
+			if (doctorId != null && clinicId != null) {
+				doctorProfile = doctorProfileService.getByClinicIdDoctorId(clinicId, doctorId);
+			} else {
+				errors.add(
+						"Neither doctor profile ID nor combination doctor ID - clinic ID are correct.");
+				logger.info(
+						"Neither doctor profile ID {} nor combination doctor ID {} - clinic ID {} are correct.",
+						doctorProfileId, doctorId, clinicId);
+			}
+		} else {
+			doctorProfile = doctorProfileService.get(doctorProfileId);
+		}
+
+		if (doctorProfile == null) {
+			errors.add(String.format("Doctor Profile not found with id: %s", doctorProfileId));
+			logger.info(
+					"Appointment with appointmentId {} has wrong doctor profile id",
+					id, doctorProfileId);
+		}
+
+		if (!isAdmin && requestedByClinicId == null) {
+			errors.add(
+					"User not authorized.");
+			logger.info(
+					"Attempted getting appointmentId {} by an anonimous, cancelling");
+		}
+		else if (!isAdmin && !requestedByClinicId.equals(doctorProfile.getClinic().getClinic_id())) {
+			errors.add(
+					"User not authorized.");
+			logger.info(
+					"Attempted getting appointmentId {} by the wrong clinic with id {}, cancelling",
+					id, requestedByClinicId);
+		}
+
+		if (!errors.isEmpty()) {
+			logger.info("Found {} errors while getting appointmet {}", errors.size(), errors);
+			IllegalDataException e = new IllegalDataException();
+			e.setCauses(errors);
+			throw e;
+		}
+
+		return appointment;
+	}
+
+	private void setPast(Appointment appointment) {
+		LocalDateTime now = LocalDateTime.now();
+		LocalDateTime appointmentTime = LocalDateTime.from(appointment.getStartTime()
+				.toInstant().atZone(ZoneId.of("UTC")));
+		appointment.setPast(now.isAfter(appointmentTime));
+	}
+
+	@Override
 	public Appointment get(Long id) {
 		Appointment appointment = dao.get(id);
 		if (appointment == null) {
 			return appointment;
 		}
+
+		setPast(appointment);
+
 		List<Day> currentCalendar = scheduleService.getMonthSchedule(
 		        appointment.getDoctorProfileId().toString(),
 		        new DateTime(appointment.getStartTime()).withZone(DateTimeZone.UTC)

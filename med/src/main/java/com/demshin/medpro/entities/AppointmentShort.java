@@ -35,6 +35,9 @@ public class AppointmentShort {
 	@Column(name = "state", insertable = false, updatable = false)
 	private String state;
 
+	@Column(name = "past", insertable = false, updatable = false)
+	private Boolean past;
+
 	public AppointmentShort() {
 		super();
 		// TODO Auto-generated constructor stub
@@ -102,6 +105,15 @@ public class AppointmentShort {
 
 	public void setState(String state) {
 		this.state = state;
+	}
+
+
+	public Boolean getPast() {
+		return past;
+	}
+
+	public void setPast(Boolean past) {
+		this.past = past;
 	}
 
 }

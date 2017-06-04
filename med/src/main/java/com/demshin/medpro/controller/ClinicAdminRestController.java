@@ -771,7 +771,13 @@ public class ClinicAdminRestController {
                         id, username);
                 return new ResponseEntity<>(HttpStatus.UNPROCESSABLE_ENTITY);
             }
-            Appointment appointment = appointmentService.get(id);
+            Appointment appointment = null;
+            Long clinicId = ((User) principal).getClinic_id();
+            try {
+                appointment = appointmentService.get(id, clinicId, false);
+            } catch (IllegalDataException e) {
+                return new ResponseEntity<>(e.getCauses(), HttpStatus.UNPROCESSABLE_ENTITY);
+            }
             logger.info(
                     "Returning Appointment details for Appointment with id {} requested by logged in user {}",
                     id, username);

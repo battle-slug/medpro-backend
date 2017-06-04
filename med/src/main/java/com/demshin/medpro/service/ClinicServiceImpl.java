@@ -662,6 +662,18 @@ public class ClinicServiceImpl implements ClinicService {
     }
 
     @Override
+    public void changeRatingAndReviewNumber(Long clinicId, int rating, int reviewNumber)
+            throws IllegalDataException {
+        logger.info("Changing rating to {} and review number to {} for clinic with id {}", rating, reviewNumber, clinicId);
+        Clinic clinic = dao.findLazy(clinicId);
+
+        clinic.setRating(rating);
+        clinic.setReviewsNumber(reviewNumber);
+        dao.update(clinic);
+        logger.info("Successfully changed rating and reviewNumber for clinic with id {}", clinicId);
+    }
+
+    @Override
     public List<Option> getClinicNames(String input) {
         List<ClinicSuperuser> clinics = dao.getByName(input);
         List<Option> options = new ArrayList<>();

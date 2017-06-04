@@ -8,7 +8,7 @@ import com.demshin.medpro.entities.Review;
 import com.demshin.medpro.exception.IllegalDataException;
 
 public interface ReviewService {
-	void save(ReviewDTO reviewDto);
+	void save(ReviewDTO reviewDto) throws IllegalDataException;
 
 	List<Review> getByDoctorId(Long id);
 

@@ -6,6 +6,7 @@ import java.util.Map;
 
 import javax.transaction.Transactional;
 
+import com.demshin.medpro.dto.DoctorProfileDTO;
 import com.demshin.medpro.entities.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -61,7 +62,7 @@ public class ReviewServiceImpl implements ReviewService {
     }
 
     @Override
-    public void save(ReviewDTO reviewDto) {
+    public void save(ReviewDTO reviewDto) throws IllegalDataException {
         if (reviewDto == null) {
             logger.info("Review is null, nothing to save");
             return;
@@ -81,10 +82,13 @@ public class ReviewServiceImpl implements ReviewService {
         Review reviewClinic = new Review();
         reviewClinic.setReviewText(reviewDto.getClinicReviewText());
         reviewClinic.setScore(reviewDto.getClinicScore());
+        reviewClinic.setPatient(patient);
+
 
         Review reviewDoctor = new Review();
         reviewDoctor.setReviewText(reviewDto.getDoctorReviewText());
         reviewDoctor.setScore(reviewDto.getDoctorScore());
+        reviewDoctor.setPatient(patient);
 
         if (patient.getName() != null) {
             String[] nameSplit = patient.getName().split(" ");
@@ -96,19 +100,23 @@ public class ReviewServiceImpl implements ReviewService {
         save(reviewClinic);
         save(reviewDoctor);
 
+        Long doctorProfileId = appointment.getDoctorProfileId();
+
         appointment.setClinicReview(reviewClinic);
         appointment.setDoctorReview(reviewDoctor);
         appointment.setToken(null);
-        DoctorProfile doctorProfile = doctorProfileService.get(reviewDoctor.getDoctorProfileId());
+        DoctorProfileDTO doctorProfile = doctorProfileService.getDoctorProfileDetails(Long.toString(doctorProfileId));
         doctorProfile.setRating(getDoctorAverageRating(doctorProfile, reviewDoctor));
-        doctorProfile.setReviewsNumber(doctorProfile.getReviewsNumber() + 1);
-        doctorProfileService.save(doctorProfile);
+        doctorProfile.setReviewsNumber(doctorProfile.getReviewsNumber() ==
+                null ? 1 : doctorProfile.getReviewsNumber() + 1);
+        doctorProfileService.saveWithSchedule(doctorProfile);
+        reviewDoctor.setDoctorProfileId(doctorProfileId);
 
-        Clinic clinic = clinicService.get(reviewClinic.getClinicId());
-        clinic.setRating(getClinicAverageRating(clinic, reviewClinic));
-        clinic.setReviewsNumber(clinic.getReviewsNumber() + 1);
-        clinicService.update(clinic);
+        Clinic clinic = clinicService.get(doctorProfile.getClinic_id());
+        reviewClinic.setClinicId(doctorProfile.getClinic_id());
 
+        clinicService.changeRatingAndReviewNumber(doctorProfile.getClinic_id(), getClinicAverageRating(clinic,
+                reviewClinic), clinic.getReviewsNumber() == null ? 1 : clinic.getReviewsNumber() + 1);
 
         Counters counters = countersService.get();
         // Twice because we actually save two reviews: one for doctor and one for clinic.
@@ -125,21 +133,21 @@ public class ReviewServiceImpl implements ReviewService {
     }
 
     private int getDoctorAverageRating(DoctorProfile doctorProfile, Review review) {
-        int initialAverageRating = doctorProfile.getRating();
-        int initialReviewNumber = doctorProfile.getReviewsNumber();
+        int initialAverageRating = doctorProfile.getRating() == null ? 0 : doctorProfile.getRating();
+        int initialReviewNumber = doctorProfile.getReviewsNumber() == null ? 0 : doctorProfile.getReviewsNumber();
         int reviewScore = review.getScore();
 
         return Math.round((initialAverageRating * initialReviewNumber + reviewScore)
-                / (initialReviewNumber++));
+                / (++initialReviewNumber));
     }
 
     private int getClinicAverageRating(Clinic clinic, Review review) {
-        int initialAverageRating = clinic.getRating();
-        int initialReviewNumber = clinic.getReviewsNumber();
+        int initialAverageRating = clinic.getRating() == null ? 0 : clinic.getRating();
+        int initialReviewNumber = clinic.getReviewsNumber() == null ? 0 : clinic.getReviewsNumber();
         int reviewScore = review.getScore();
 
         return Math.round((initialAverageRating * initialReviewNumber + reviewScore)
-                / (initialReviewNumber++));
+                / (++initialReviewNumber));
     }
 
     @Override

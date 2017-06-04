@@ -19,14 +19,18 @@
 	th:href="@{/resources/css/fonts/Korolev_Condensed/stylesheet.css}" />
 <link rel="stylesheet" type="text/css"
 	th:href="@{/resources/css/fonts/Korolev_Compressed/stylesheet.css}" />
-	
+
 <link rel="stylesheet" type="text/css"
 	th:href="@{/resources/css/fonts/font-awesome/css/font-awesome.min.css}" />
 <link rel="stylesheet"
 	href="http://code.jquery.com/ui/1.11.4/themes/smoothness/jquery-ui.css">
 
 <link rel="stylesheet" type="text/css"
-	th:href="@{/resources/css/user_rating.css}" />
+	th:href="@{/resources/css/user_rating.min.css}" />
+
+<link rel="stylesheet" type="text/css"
+	th:href="(${deployment}=='LOCAL')?@{/resources/css/user_rating.min.css}:(${cssFolder}+'/user_rating.min.css')"/>
+
 
 <script th:src="@{/resources/js/jquery-1.11.3.min.js}"></script>
 <script th:src="@{/resources/js/jquery-ui.min.js}"></script>
@@ -60,7 +64,7 @@
 						<section class="doctor doctor--user-rating">
 							<!-- Image -->
 							<div class="doctor__image">
-								<img th:src="@{/resources/pics/}+${doctorProfile.image}+'.png'"
+								<img th:src="(${deployment}=='LOCAL')?@{/resources/pics/}+${doctorProfile.image}+'.png':(${userImagesFolder}+'/person.image')"
 									alt="Doctor's name" width="115" height="115">
 							</div>
 							<div class="doctor__block">
@@ -115,7 +119,11 @@
 									id="score-point-5"> <label for="score-point-5"></label>
 							</div>
 						</div>
-						<div class="form__item">
+						<div class="form__item form__item--textarea">
+							<div class="form__counter">
+								<span class="form__characters"></span>
+								<span>You may insert just 500 characters</span>
+							</div>
 							<label for="111111">Comentario</label>
 							<textarea id="111111" name="doctorReviewText"
 								placeholder="Write your comment here"></textarea>
@@ -127,7 +135,7 @@
 						<section class="doctor doctor--user-rating">
 							<!-- Image -->
 							<div class="doctor__image doctor__image--clinic-image">
-								<img th:src="@{/resources/pics/}+${clinic.image}+'.png'"
+								<img th:src="(${deployment}=='LOCAL')?@{/resources/pics/}+${clinic.image}+'.png':(${userImagesFolder}+'/clinic.image')"
 									alt="Doctor's name" width="115" height="115">
 							</div>
 							<div class="doctor__block">
@@ -145,14 +153,6 @@
 											address</span>
 									</div>
 								</div>
-								<!-- </div> -->
-								<p class="doctor__describe" th:text="${clinic.description}">Clínica
-									moderna "Apple" fornece seus pacientes com serviços de
-									qualidade nas seguintes áreas: Diagnóstico, mammalogy,
-									cosmetologia, ambulância, medicina regenerativa,
-									dispanzerizatsiya, ginecologia, traumatologia e muito mais. Os
-									médicos do centro são bastante experiente e competente, e capaz
-									de lidar com os procedimentos de qualquer complexidade.</p>
 							</div>
 						</section>
 						<!-- Rate the item -->
@@ -173,6 +173,11 @@
 							</div>
 						</div>
 						<div class="form__item">
+							<div class="form__item form__item--textarea">
+								<div class="form__counter">
+									<span class="form__characters"></span>
+									<span>You may insert just 500 characters</span>
+								</div>
 							<label for="22222">Comentario</label>
 							<textarea id="22222" name="clinicReviewText"
 								placeholder="Write your comment here"></textarea>
@@ -261,6 +266,9 @@
 					        	dataForm.clinicScore=radioButtonsClinic[i].value;
 					        }
 					    }
+
+                        var t = document.getElementById('t');
+						dataForm.t=t.value;
 						
 						var appointmentId = document.getElementById('appointmentId');
 						dataForm.appointmentId=appointmentId.value;

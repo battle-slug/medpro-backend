@@ -55,10 +55,10 @@ public class Clinic implements Serializable {
 	private String image;
 
 	@Column(name = "rating", columnDefinition = "INT(2) default '0'")
-	private int rating;
+	private Integer rating;
 
 	@Column(name = "reviewsnumber", columnDefinition = "INT(12) default '0'")
-	private int reviewsNumber;
+	private Integer reviewsNumber;
 
 	@Column(name = "map")
 	private String map;
@@ -258,22 +258,6 @@ public class Clinic implements Serializable {
 		this.created = created;
 	}
 
-	public int getRating() {
-		return rating;
-	}
-
-	public void setRating(int rating) {
-		this.rating = rating;
-	}
-
-	public int getReviewsNumber() {
-		return reviewsNumber;
-	}
-
-	public void setReviewsNumber(int reviewsNumber) {
-		this.reviewsNumber = reviewsNumber;
-	}
-
 	public String getDescription() {
 		return description;
 	}
@@ -466,4 +450,19 @@ public class Clinic implements Serializable {
 		this.imageBase64 = imageBase64;
 	}
 
+	public Integer getRating() {
+		return rating;
+	}
+
+	public void setRating(Integer rating) {
+		this.rating = rating;
+	}
+
+	public Integer getReviewsNumber() {
+		return reviewsNumber;
+	}
+
+	public void setReviewsNumber(Integer reviewsNumber) {
+		this.reviewsNumber = reviewsNumber;
+	}
 }

@@ -19,6 +19,8 @@ public interface AppointmentService {
 	        Long specialityId, String phone, String state, String orderBy,
 	        int pageNumber, String beginning, String end);
 
+	public Appointment get(Long id, Long requestedByClinicId, Boolean isAdmin) throws IllegalDataException;
+
 	public Appointment get(Long id);
 
 	public void cancel(Long appointmentId, Long clinicId, String username);

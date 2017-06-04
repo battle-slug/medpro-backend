@@ -45,10 +45,10 @@ public class Review {
 	@Column(name = "reported")
 	private Boolean reported;
 
-	@Column(name = "clinic_id", insertable = false, updatable = false)
+	@Column(name = "clinic_id")
 	private Long clinicId;
 
-	@Column(name = "doctorprofile_id", insertable = false, updatable = false)
+	@Column(name = "doctorprofile_id")
 	private Long doctorProfileId;
 
 	@Column(name = "created", columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP", insertable = false, updatable = false)
