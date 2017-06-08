@@ -14,6 +14,9 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class Utils {
+
+	// This is temporary solution. Should be changed to global constant showing Lisbon.
+	private final static String TIMEZONE = "UTC";
 	
 	public Utils() {
 		super();
@@ -22,7 +25,7 @@ public class Utils {
 
 	public static String formatDatePT(Date date, String pattern) {
 		Instant instant = date.toInstant();
-		ZoneId zoneId = ZoneId.of("Europe/Lisbon");
+		ZoneId zoneId = ZoneId.of(TIMEZONE);
 		ZonedDateTime zdt = ZonedDateTime.ofInstant(instant, zoneId);
 		DateTimeFormatter formatter = DateTimeFormatter.ofPattern(pattern)
 		        .withLocale(new Locale("pt", "PT"));
@@ -55,10 +58,11 @@ public class Utils {
 	 * The j.u.Date stores value as UTC without timezone. ToString gives
 	 * formatting respecting local JVM time. This method disrespect local JVM
 	 * time and always formats time with Lisbon time zone.
+	 * Actually, now it will be still UTC.
 	 */
-	public static String dateToUTCString(Date date) {
+	public static String dateToPTString(Date date) {
 		Instant instant = date.toInstant();
-		ZoneId zoneId = ZoneId.of("Europe/Lisbon");
+		ZoneId zoneId = ZoneId.of(TIMEZONE);
 		ZonedDateTime zdt = ZonedDateTime.ofInstant(instant, zoneId);
 		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 		String result = zdt.format(formatter);
@@ -66,5 +70,9 @@ public class Utils {
 		return result;
 		
 	}
+
+//	public static void main(String... args) {
+//		System.out.println(formatDatePT(new Date(), "d 'de' MMMM YYYY"));
+//	}
 
 }

@@ -77,4 +77,5 @@ public class Constants {
     public static final Integer MAX_FAILING_ATTEMPTS = 5;
 	public static final String USER_TEMPORARILY_LOCKED = "USER_LOCKED";
     public static final int FAILING_LOGIN_ATTEMPT_WAITING_TIME = 30;
+	public static final String TIMEZONE = "Europe/Lisbon";
 }

@@ -640,7 +640,7 @@ public class PageController {
                 model.addAttribute("doctorProfile", doctorProfile);
                 model.addAttribute("appointmentId", appointment.getId());
                 model.addAttribute("t", appointment.getToken());
-                model.addAttribute("date", Utils.dateToUTCString(appointment.getStartTime()));
+                model.addAttribute("date", Utils.dateToPTString(appointment.getStartTime()));
                 logger.info("Return page for leave review for appointment appointmentId {}.", appointmentId);
                 return "user_rating";
             }

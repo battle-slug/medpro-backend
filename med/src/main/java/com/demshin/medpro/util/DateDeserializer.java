@@ -1,10 +1,10 @@
 package com.demshin.medpro.util;
 
 import java.io.IOException;
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Date;
-import java.util.TimeZone;
 
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -13,16 +13,15 @@ import com.fasterxml.jackson.databind.JsonDeserializer;
 
 public class DateDeserializer extends JsonDeserializer<Date> {
 
-	private SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'");
+	// This is temporary solution. Should be changed to global constant showing Lisbon.
+	private final static String TIMEZONE = "UTC";
+
+	private static ZoneId zoneId = ZoneId.of(TIMEZONE);
+	private static DateTimeFormatter formatter = DateTimeFormatter
+	        .ofPattern("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'").withZone(zoneId);
 
 	@Override
 	public Date deserialize(JsonParser jp, DeserializationContext ctxt) throws IOException, JsonProcessingException {
-		String date = jp.getText();
-		try {
-			formatter.setTimeZone(TimeZone.getTimeZone("GMT"));
-			return formatter.parse(date);
-		} catch (ParseException e) {
-			throw new RuntimeException(e);
-		}
+		return Date.from(ZonedDateTime.parse(jp.getText(), formatter).toInstant());
 	}
 }

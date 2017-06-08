@@ -10,9 +10,6 @@ import javax.mail.MessagingException;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-import com.demshin.medpro.dto.*;
-import com.demshin.medpro.entities.*;
-import com.demshin.medpro.mail.EmailService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,22 +26,39 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 
+import com.demshin.medpro.dto.ClinicShortDTO;
+import com.demshin.medpro.dto.ClinicUserDTO;
+import com.demshin.medpro.dto.DoctorSchedule;
+import com.demshin.medpro.dto.EmailMessage;
+import com.demshin.medpro.dto.Results;
+import com.demshin.medpro.dto.ReviewDTO;
+import com.demshin.medpro.entities.AccountType;
+import com.demshin.medpro.entities.Appointment;
+import com.demshin.medpro.entities.ClinicSimilar;
+import com.demshin.medpro.entities.Counters;
+import com.demshin.medpro.entities.Day;
+import com.demshin.medpro.entities.District;
+import com.demshin.medpro.entities.Doctor;
+import com.demshin.medpro.entities.DoctorSimilar;
+import com.demshin.medpro.entities.InsuranceCompany;
+import com.demshin.medpro.entities.Speciality;
+import com.demshin.medpro.entities.User;
 import com.demshin.medpro.exception.IllegalDataException;
+import com.demshin.medpro.mail.EmailService;
 import com.demshin.medpro.service.AccountTypeService;
 import com.demshin.medpro.service.AppointmentService;
 import com.demshin.medpro.service.ClinicService;
 import com.demshin.medpro.service.ClinicSimilarService;
 import com.demshin.medpro.service.CountersService;
+import com.demshin.medpro.service.DiscountService;
 import com.demshin.medpro.service.DistrictService;
 import com.demshin.medpro.service.DoctorPriceService;
 import com.demshin.medpro.service.DoctorService;
 import com.demshin.medpro.service.DoctorSimilarService;
 import com.demshin.medpro.service.InsuranceCompanyService;
-import com.demshin.medpro.service.DiscountService;
 import com.demshin.medpro.service.ReviewService;
 import com.demshin.medpro.service.ScheduleService;
 import com.demshin.medpro.service.SpecialityService;
-import com.demshin.medpro.service.UserService;
 import com.demshin.medpro.util.Constants;
 
 /**
@@ -359,10 +373,16 @@ public class RestController {
 	        "application/json" })
 	public ResponseEntity getInsuranceCompanies(HttpServletRequest request,
 	        HttpServletResponse response,
-	        @RequestParam(value = "clinicId", defaultValue = "-1") String clinicId) {
+	        @RequestParam(value = "clinicId", defaultValue = "-1") String clinicId,
+	        @RequestParam(value = "self", defaultValue = "false") String self) {
 		long clinicIdParse = Long.parseLong(clinicId);
 		List<InsuranceCompany> insuranceCompanies = new ArrayList<>();
+		Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
 		if (clinicIdParse > -1) {
+			logger.info("Requested insurance companies for clinic ID {}", clinicIdParse);
+			insuranceCompanies = insuranceCompanyService.getByClinicId(clinicIdParse);
+		} else if (self.equals("true") && principal instanceof UserDetails) {
+			clinicIdParse = ((User) principal).getClinic_id();
 			logger.info("Requested insurance companies for clinic ID {}", clinicIdParse);
 			insuranceCompanies = insuranceCompanyService.getByClinicId(clinicIdParse);
 		} else {

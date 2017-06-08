@@ -179,10 +179,9 @@ public class AppointmentServiceImpl implements AppointmentService {
 	}
 
 	private void sendConfirmationEmail(Appointment appointment, boolean setConfirmationSentFlag) {
-		String dateString = Utils.formatDatePT(appointment.getStartTime(), "MMMM YYYY");
+		String dateString = Utils.formatDatePT(appointment.getStartTime(), "d 'de' MMMM YYYY");
 
-		SimpleDateFormat timeFormat = new SimpleDateFormat("HH:mm");
-		String timeString = timeFormat.format(appointment.getStartTime());
+		String timeString = Utils.formatDatePT(appointment.getStartTime(), "HH:mm");
 
 		DoctorProfile doctorProfile = appointment.getDoctorProfile();
 
