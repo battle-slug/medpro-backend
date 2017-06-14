@@ -92,7 +92,7 @@ public class ReviewServiceImpl implements ReviewService {
 
         if (patient.getName() != null) {
             String[] nameSplit = patient.getName().split(" ");
-            String authorName = nameSplit.length > 1 ? nameSplit[0] : "Anonimous";
+            String authorName = nameSplit.length > 0 ? nameSplit[0] : "Anonimous";
             reviewClinic.setAuthorName(authorName);
             reviewDoctor.setAuthorName(authorName);
         }

@@ -1,373 +1,366 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml"
-	xmlns:th="http://www.thymeleaf.org" lang="en"
-	xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity4">
+      xmlns:th="http://www.thymeleaf.org" lang="en"
+      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity4">
 <head>
-<meta http-equiv='Content-Type' content='text/html; charset=UTF-8' />
-<meta name="_csrf" th:content="${_csrf.token}" />
-<meta name="_csrf_header" th:content="${_csrf.headerName}" />
-<title>Classificação | MEDPRO</title>
+    <meta http-equiv='Content-Type' content='text/html; charset=UTF-8'/>
+    <meta name="_csrf" th:content="${_csrf.token}"/>
+    <meta name="_csrf_header" th:content="${_csrf.headerName}"/>
+    <title>Classificação | MEDPRO</title>
 
-	<link rel="icon" type="image/ico"
-		  th:href="(${deployment}=='LOCAL')?@{/resources/images/favicon.ico}:(${picFolder}+'/favicon.ico')"/>
+    <link rel="icon" type="image/ico"
+          th:href="(${deployment}=='LOCAL')?@{/resources/images/favicon.ico}:(${picFolder}+'/favicon.ico')"/>
 
-<link rel="stylesheet" type="text/css"
-	th:href="@{/resources/css/reset.css}" />
-<link rel="stylesheet" type="text/css"
-	th:href="@{/resources/css/fonts/Korolev/stylesheet.css}" />
-<link rel="stylesheet" type="text/css"
-	th:href="@{/resources/css/fonts/Korolev_Condensed/stylesheet.css}" />
-<link rel="stylesheet" type="text/css"
-	th:href="@{/resources/css/fonts/Korolev_Compressed/stylesheet.css}" />
+    <link rel="stylesheet" type="text/css"
+          th:href="@{/resources/css/reset.css}"/>
+    <link rel="stylesheet" type="text/css"
+          th:href="@{/resources/css/fonts/Korolev/stylesheet.css}"/>
+    <link rel="stylesheet" type="text/css"
+          th:href="@{/resources/css/fonts/Korolev_Condensed/stylesheet.css}"/>
+    <link rel="stylesheet" type="text/css"
+          th:href="@{/resources/css/fonts/Korolev_Compressed/stylesheet.css}"/>
 
-<link rel="stylesheet" type="text/css"
-	th:href="@{/resources/css/fonts/font-awesome/css/font-awesome.min.css}" />
-<link rel="stylesheet"
-	href="http://code.jquery.com/ui/1.11.4/themes/smoothness/jquery-ui.css">
+    <link rel="stylesheet" type="text/css"
+          th:href="@{/resources/css/fonts/font-awesome/css/font-awesome.min.css}"/>
+    <link rel="stylesheet"
+          href="http://code.jquery.com/ui/1.11.4/themes/smoothness/jquery-ui.css">
 
-<link rel="stylesheet" type="text/css"
-	th:href="@{/resources/css/user_rating.min.css}" />
-
-<link rel="stylesheet" type="text/css"
-	th:href="(${deployment}=='LOCAL')?@{/resources/css/user_rating.min.css}:(${cssFolder}+'/user_rating.min.css')"/>
+    <link rel="stylesheet" type="text/css"
+          th:href="(${deployment}=='LOCAL')?@{/resources/css/user_rating.min.css}:(${cssFolder}+'/user_rating.min.css')"/>
 
 
-<script th:src="@{/resources/js/jquery-1.11.3.min.js}"></script>
-<script th:src="@{/resources/js/jquery-ui.min.js}"></script>
+    <script th:src="@{/resources/js/jquery-1.11.3.min.js}"></script>
+    <script th:src="@{/resources/js/jquery-ui.min.js}"></script>
 
-<title>MEDPRO - leave a review</title>
+    <title>MEDPRO - leave a review</title>
 </head>
 <body>
 
-	<div class="shadow-layer invisible" id="spinner">
-		<i class="fa fa-spinner fa-pulse fa-3x fa-fw"></i>
-	</div>
+<div class="shadow-layer invisible" id="spinner">
+    <i class="fa fa-spinner fa-pulse fa-3x fa-fw"></i>
+</div>
 
-	<div class="container container--user">
-	<input type="hidden" id="appointmentId" th:value="${appointmentId}"/>
-	<input type="hidden" id="t" th:value="${t}"/>
-				
-		<!-- Header -->
-		<header id="header">
-			<a href="/" class="logo-admin"></a>
-		</header>
-		<!-- Main -->
-		<section class="main">
-			<!-- <section class="main-header">
-				<a href="#" class="logo-admin"></a>
-			</section> -->
-			<section class="main-content">
-				<form class="form form--user-rating" id="form-user-rating">
-					<!-- Doctor's rating -->
-					<fieldset>
-						<legend class="form__header">Classifique o médico</legend>
-						<section class="doctor doctor--user-rating">
-							<!-- Image -->
-							<div class="doctor__image">
-								<img th:src="(${deployment}=='LOCAL')?@{/resources/pics/}+${doctorProfile.image}+'.png':(${userImagesFolder}+'/person.image')"
-									alt="Doctor's name" width="115" height="115">
-							</div>
-							<div class="doctor__block">
-								<!-- Title and additional info -->
-								<div class="doctor__data">
-									<h2 class="doctor__name">
-										<span
-											th:text="${doctorProfile.firstName}+' '+ ${doctorProfile.lastName}">Tiago
-											Pereira</span>
-									</h2>
-									<div class="doctor__specs"
-										th:text="${doctorProfile.specialitiesInString}">
-										<span>urologia</span> <span>cirurgia</span> <span>andrologia</span>
-										<span>urologia</span> <span>andrologia</span> <span>cirurgia</span>
-										<span>andrologia</span> <span>urologia</span> <span>cirurgia</span>
-										<span>andrologia</span>
-									</div>
-								</div>
-								<!-- Contacts -->
-								<div class="doctor__contacts">
-									<div class="doctor__fields">
-										<span class="doctor__fields-title">Clinica</span> <span
-											class="doctor__fields-data"
-											th:text="${clinic.commercial_name}">Central Clinica
-											oftalmologica de Santa Braga</span>
-									</div>
-									<div class="doctor__fields">
-										<span class="doctor__fields-title">Address</span> <span
-											class="doctor__fields-data" th:text="${clinic.address}">Some
-											address</span>
-									</div>
-									<div class="doctor__fields">
-										<span class="doctor__fields-title">Hora escolhida</span> <span
-											class="doctor__fields-data" th:text="${date}">Hora</span>
-									</div>
-								</div>
-							</div>
-						</section>
-						<!-- Rate the item -->
-						<div class="form__item">
-							<label>Avaliação global</label>
-							<div class="score-points">
-								<input type="radio" name="doctorScore" value="1"
-									id="score-point-1" checked> <label for="score-point-1"></label>
-								<input type="radio" name="doctorScore" value="2"
-									id="score-point-2"> <label for="score-point-2"></label>
-								<input type="radio" name="doctorScore" value="3"
-									id="score-point-3"> <label for="score-point-3"></label>
-								<input type="radio" name="doctorScore" value="4"
-									id="score-point-4"> <label for="score-point-4"></label>
-								<input type="radio" name="doctorScore" value="5"
-									id="score-point-5"> <label for="score-point-5"></label>
-							</div>
-						</div>
-						<div class="form__item form__item--textarea">
-							<div class="form__counter">
-								<span class="form__characters"></span>
-								<span>You may insert just 500 characters</span>
-							</div>
-							<label for="111111">Comentario</label>
-							<textarea id="111111" name="doctorReviewText"
-								placeholder="Write your comment here"></textarea>
-						</div>
-					</fieldset>
-					<!-- Clinic's rating -->
-					<fieldset>
-						<legend class="form__header">Classifique a clínica</legend>
-						<section class="doctor doctor--user-rating">
-							<!-- Image -->
-							<div class="doctor__image doctor__image--clinic-image">
-								<img th:src="(${deployment}=='LOCAL')?@{/resources/pics/}+${clinic.image}+'.png':(${userImagesFolder}+'/clinic.image')"
-									alt="Doctor's name" width="115" height="115">
-							</div>
-							<div class="doctor__block">
-								<!-- <div class="wrapper"> -->
-								<!-- Title and additional info -->
-								<div class="doctor__data">
-									<h2 class="doctor__name">
-										<span th:text="${clinic.commercial_name}">Apple Clinic</span>
-									</h2>
-								</div>
-								<div class="doctor__contacts">
-									<div class="doctor__fields">
-										<span class="doctor__fields-title">Address</span> <span
-											class="doctor__fields-data" th:text="${clinic.address}">Some
-											address</span>
-									</div>
-								</div>
-							</div>
-						</section>
-						<!-- Rate the item -->
-						<div class="form__item">
-							<label>Avaliação global</label>
-							<div class="score-points">
-								<input type="radio" name="clinicScore" value="1"
-									id="score-point-11" checked> <label
-									for="score-point-11"></label> <input type="radio"
-									name="clinicScore" value="2" id="score-point-21"> <label
-									for="score-point-21"></label> <input type="radio"
-									name="clinicScore" value="3" id="score-point-31"> <label
-									for="score-point-31"></label> <input type="radio"
-									name="clinicScore" value="4" id="score-point-41"> <label
-									for="score-point-41"></label> <input type="radio"
-									name="clinicScore" value="5" id="score-point-51"> <label
-									for="score-point-51"></label>
-							</div>
-						</div>
-						<div class="form__item">
-							<div class="form__item form__item--textarea">
-								<div class="form__counter">
-									<span class="form__characters"></span>
-									<span>You may insert just 500 characters</span>
-								</div>
-							<label for="22222">Comentario</label>
-							<textarea id="22222" name="clinicReviewText"
-								placeholder="Write your comment here"></textarea>
-						</div>
-					</fieldset>
-					<button class="btn form__btn" id="btn">
-						<span>Confirmar</span>
-					</button>
-				</form>
-			</section>
-		</section>
-			<!-- Footer -->
-		<footer class="page-footer" th:include="fragments :: footer" ></footer>
-	</div>
+<div class="container container--user">
 
-	<!-- Alert_success -->
-	<div id="success-alert" class="alert invisible">
-		<div class="alert-block alert-block--success">
-			<h2 class="alert__title">Sucesso</h2>
-			<p id="success-header" class="alert__text alert__text--additional"></p>
-			<p id="success-text" class="alert__text"></p>
-			<button id="success-alert-closeButton" class="btn btn--center">
-				<span class="btn__item">Fechar</span>
-			</button>
-			<a id="success-alert-close" class="alert__close"> <i
-				class="fa fa-close" aria-hidden="true"></i>
-			</a>
-		</div>
-	</div>
+    <input type="hidden" id="appointmentId" th:value="${appointmentId}"/>
+    <input type="hidden" id="t" th:value="${t}"/>
 
-	<!-- Alert_fail -->
-	<div id="fail-alert" class="alert invisible">
-		<div class="alert-block alert-block--fail">
-			<h2 class="alert__title">
-				<span>Erro</span> <span class="thin"></span>
-			</h2>
-			<p id="fail-header" class="alert__text alert__text--additional"></p>
-			<p id="fail-text" class="alert__text"></p>
-			<p class="alert__text alert__text--error">
-				<span>Se o erro aparecer novamente, por favor escreva para o</span>
-				<a>Suporte ao Cliente</a>
-			</p>
-			<button id="fail-alert-closeButton" class="btn btn--center">
-				<span class="btn__item">Fechar</span>
-			</button>
-			<a id="fail-alert-close" class="alert__close"> <i
-				class="fa fa-close" aria-hidden="true"></i>
-			</a>
-		</div>
-	</div>
+    <header class="page-header" th:include="fragments :: header"></header>
+    <section class="main">
+        <section class="main__content">
+            <form class="form form--user-rating" id="form-user-rating">
+                <!-- Doctor's rating -->
+                <fieldset>
+                    <legend class="form__header">Classifique o médico</legend>
+                    <section class="doctor doctor--user doctor--user-rating">
+                        <article class="doctor__item">
+                            <!-- Image -->
+                            <div class="doctor__image">
+                                <img th:src="(${deployment}=='LOCAL')?@{/resources/pics/}+${doctorProfile.image}+'.png':(${userImagesFolder}+'/person.image')"
+                                      width="115" height="115">
+                            </div>
+                            <div class="doctor__block">
+                                <!-- Title and additional info -->
+                                <div class="doctor__title">
+                                    <h2 class="doctor__name">
+                                        <span th:text="${doctorProfile.firstName}+' '+ ${doctorProfile.lastName}">Error</span>
+                                    </h2>
+                                </div>
+                                <div class="doctor__specs" th:text="${doctorProfile.specialitiesInString}">
+                                    <span>urologia</span>
+                                    <span>cirurgia</span>
+                                    <span>andrologia</span>
+                                    <span>urologia</span>
+                                    <span>andrologia</span>
+                                    <span>cirurgia</span>
+                                    <span>andrologia</span>
+                                    <span>urologia</span>
+                                    <span>cirurgia</span>
+                                    <span>andrologia</span>
+                                </div>
+                                <!-- Contacts -->
+                                <div class="doctor__contacts">
+                                    <div class="doctor__contacts-item">
+                                        <span class="doctor__contacts-title">Clinica</span>
+                                        <span class="doctor__contacts-data" th:text="${clinic.commercial_name}">Central Clinica oftalmologica de Santa Braga</span>
+                                    </div>
+                                    <div class="doctor__contacts-item">
+                                        <span class="doctor__contacts-title">Address</span>
+                                        <span class="doctor__contacts-data" th:text="${clinic.address}">Braga, Aparecao, Avenida General Norton de Matos, 13-2º</span>
+                                    </div>
+                                    <div class="doctor__contacts-item">
+                                        <span class="doctor__contacts-title">Hora escolhida</span>
+                                        <span class="doctor__contacts-data" th:text="${date}">Hora</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                    </section>
+                    <!-- Rate the item -->
+                    <div class="form__item">
+                        <label>Avaliação global</label>
+                        <div class="score-points">
+                            <input type="radio" name="score-point-doctor" value="1" id="score-point-1" checked>
+                            <label for="score-point-1"></label>
+                            <input type="radio" name="score-point-doctor" value="2" id="score-point-2">
+                            <label for="score-point-2"></label>
+                            <input type="radio" name="score-point-doctor" value="3" id="score-point-3">
+                            <label for="score-point-3"></label>
+                            <input type="radio" name="score-point-doctor" value="4" id="score-point-4">
+                            <label for="score-point-4"></label>
+                            <input type="radio" name="score-point-doctor" value="5" id="score-point-5">
+                            <label for="score-point-5"></label>
+                        </div>
+                    </div>
+                    <div class="form__item form__item--textarea">
+                        <div class="form__counter">
+                            <span class="form__characters"></span>
+                            <span>You may insert just 500 characters</span>
+                        </div>
+                        <label for="doctor-comment">Comentario</label>
+                        <textarea id="doctor-comment" name="doctorReviewText" placeholder="Write your comment here"
+                                  maxlength="500"></textarea>
+                    </div>
+                </fieldset>
 
-	<script>
-		$(document).ready(
-				function() {
-					var spinner = document.querySelector('#spinner');
-					var showSpinner = spinner.classList.remove('invisible');
-					var hideSpinner = spinner.classList.add('invisible');
-					var sendButton = document.querySelector('#btn');
-					
-					var alertPopup = document.querySelectorAll('.alert');
-					
-					var showSpinner = function() {
-					    var el = document.getElementById("spinner");
-					    el.classList.remove("invisible");
-					}
+                <!-- Clinic's rating -->
+                <fieldset>
+                    <legend class="form__header">Classifique a clínica</legend>
+                    <section class="doctor doctor--user doctor--user-rating">
+                        <article class="doctor__item">
+                            <!-- Image -->
+                            <div class="doctor__image doctor__image--clinic-image">
+                                <img th:src="(${deployment}=='LOCAL')?@{/resources/pics/}+${clinic.image}+'.png':(${userImagesFolder}+'/clinic.image')"
+                                     width="115" height="115">
+                            </div>
+                            <div class="doctor__block">
+                                <div class="doctor__title">
+                                    <h2 class="doctor__name">
+                                        <span th:text="${clinic.commercial_name}">Apple Clinic</span>
+                                    </h2>
+                                </div>
+                                <div class="doctor__contacts">
+                                    <div class="doctor__contacts-item">
+                                        <span class="doctor__contacts-title">Address</span>
+                                        <span class="doctor__contacts-data" th:text="${clinic.address}">Braga, Aparecao, Avenida General Norton de Matos, 13-2º</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                    </section>
+                    <!-- Rate the item -->
+                    <div class="form__item">
+                        <label>Avaliação global</label>
+                        <div class="score-points">
+                            <input type="radio" name="score-point-clinic" value="1" id="score-point-11" checked>
+                            <label for="score-point-11"></label>
+                            <input type="radio" name="score-point-clinic" value="2" id="score-point-21">
+                            <label for="score-point-21"></label>
+                            <input type="radio" name="score-point-clinic" value="3" id="score-point-31">
+                            <label for="score-point-31"></label>
+                            <input type="radio" name="score-point-clinic" value="4" id="score-point-41">
+                            <label for="score-point-41"></label>
+                            <input type="radio" name="score-point-clinic" value="5" id="score-point-51">
+                            <label for="score-point-51"></label>
+                        </div>
+                    </div>
+                    <div class="form__item form__item--textarea">
+                        <div class="form__counter">
+                            <span class="form__characters"></span>
+                            <span>You may insert just 500 characters</span>
+                        </div>
+                        <label for="clinic-comment">Comentario</label>
+                        <textarea id="clinic-comment" name="clinicReviewText" placeholder="Write your comment here"
+                                  maxlength="500"></textarea>
+                    </div>
+                </fieldset>
+                <button class="btn form__btn" id="btn">
+                    <span>Confirmar</span>
+                </button>
 
-					var hideSpinner = function() {
-					    var el = document.getElementById("spinner");
-					    el.classList.add("invisible");
-					}
 
-					var formData = function() {
-						var dataForm = {};
-						var radioButtonsDoctor = document.getElementsByName('doctorScore');
-						
-						for (var i = 0; i < radioButtonsDoctor.length; i++) {
-					        if (radioButtonsDoctor[i].checked) {
-					        	dataForm.doctorScore=radioButtonsDoctor[i].value;
-					        }
-					    }
-						
-						var radioButtonsClinic = document.getElementsByName('clinicScore');
-						
-						for (var i = 0; i < radioButtonsClinic.length; i++) {
-					        if (radioButtonsClinic[i].checked) {
-					        	dataForm.clinicScore=radioButtonsClinic[i].value;
-					        }
-					    }
+            </form>
+        </section>
+    </section>
+    <footer class="page-footer" th:include="fragments :: footer"></footer>
+</div>
 
-                        var t = document.getElementById('t');
-						dataForm.t=t.value;
-						
-						var appointmentId = document.getElementById('appointmentId');
-						dataForm.appointmentId=appointmentId.value;
-						
-						var comments = document.querySelectorAll('textarea');
-						
-							for (var i = 0; i < comments.length; i++) {
-								if (comments[i].value.length > 1) {
-									dataForm[comments[i].name]=comments[i].value;
-								};
-							};
-						return dataForm;
-					};
+<!-- Alert_success -->
+<div id="success-alert" class="alert invisible">
+    <div class="alert-block alert-block--success">
+        <h2 class="alert__title">Sucesso</h2>
+        <p id="success-header" class="alert__text alert__text--additional"></p>
+        <p id="success-text" class="alert__text"></p>
+        <button id="success-alert-closeButton" class="btn btn--center">
+            <span class="btn__item">Fechar</span>
+        </button>
+        <a id="success-alert-close" class="alert__close"> <i
+                class="fa fa-close" aria-hidden="true"></i>
+        </a>
+    </div>
+</div>
 
-					var closeAlert = function(name) {
-						for (var i = 0; i < alertPopup.length; i++) {
-							alertPopup[i].addEventListener('click', function(
-									event) {
-								var element = event.target;
-								if (element.classList.contains('btn__item')
-										|| element.classList
-												.contains('fa-close')) {
-									hideMessage(name);
-								}
-							});
-						}
-					};
+<!-- Alert_fail -->
+<div id="fail-alert" class="alert invisible">
+    <div class="alert-block alert-block--fail">
+        <h2 class="alert__title">
+            <span>Erro</span> <span class="thin"></span>
+        </h2>
+        <p id="fail-header" class="alert__text alert__text--additional"></p>
+        <p id="fail-text" class="alert__text"></p>
+        <p class="alert__text alert__text--error">
+            <span>Se o erro aparecer novamente, por favor escreva para o</span>
+            <a>Suporte ao Cliente</a>
+        </p>
+        <button id="fail-alert-closeButton" class="btn btn--center">
+            <span class="btn__item">Fechar</span>
+        </button>
+        <a id="fail-alert-close" class="alert__close"> <i
+                class="fa fa-close" aria-hidden="true"></i>
+        </a>
+    </div>
+</div>
 
-					var showMessage = function(name, header, text) {
-						var headerNode = document.querySelector('#' + name
-								+ '-header');
-						while (headerNode.firstChild) {
-							headerNode.removeChild(headerNode.firstChild);
-						}
-						headerNode.innerHTML = header;
-						var textNode = document.querySelector('#' + name
-								+ '-text');
-						while (textNode.firstChild) {
-							textNode.removeChild(textNode.firstChild);
-						}
-						textNode.innerHTML = text;
-						var alertElement = document.querySelector('#' + name
-								+ '-alert');
-						alertElement.classList.remove('invisible');
-						closeAlert(name);
-					};
+<script>
+    $(document).ready(
+        function () {
+            var spinner = document.querySelector('#spinner');
+            var showSpinner = spinner.classList.remove('invisible');
+            var hideSpinner = spinner.classList.add('invisible');
+            var sendButton = document.querySelector('#btn');
 
-					var hideMessage = function(name) {
-						var headerNode = document.querySelector('#' + name
-								+ '-header');
-						while (headerNode.firstChild) {
-							headerNode.removeChild(headerNode.firstChild);
-						}
-						var textNode = document.querySelector('#' + name
-								+ '-text');
-						while (textNode.firstChild) {
-							textNode.removeChild(textNode.firstChild);
-						}
-						var alertElement = document.querySelector('#' + name
-								+ '-alert');
-						alertElement.classList.add('invisible');
-					};
+            var alertPopup = document.querySelectorAll('.alert');
 
-					var saveScores = function(event) {
-						event.preventDefault();
-						var tokenValue = $("meta[name='_csrf']").attr("content");
-						showSpinner();
-						$.ajax({
-							url : '/api/saveReview',
-							dataType : 'json',
-							headers : {
-								'Accept' : 'application/json',
-								'Content-Type' : 'application/json',
-								'X-CSRF-TOKEN' : tokenValue
-							},
-							type : 'POST',
-							data : JSON.stringify(formData()),
-							cache : false,
-							success : function(data) {
-								console.log('Success', data);
-								hideSpinner();
-								showMessage('success', 'Success',
-										'Your comment was received. You will be redirected to the main page in 5 seconds. If you are not redirected automatically, then click <a href="/">here</a>.');
-								window.setTimeout(function(){
-							        window.location.href = "/";
-							    }, 5000);
-							}.bind(this),
-							error : function(xhr, status, err) {
-								console.log('Error', xhr, status, err);
-								hideSpinner();
-								showMessage('fail', 'Error',
-										'Your comment could not be sent');
-							}.bind(this)
-						});
-					};
+            var showSpinner = function () {
+                var el = document.getElementById("spinner");
+                el.classList.remove("invisible");
+            }
 
-					sendButton.addEventListener('click', saveScores);
-				});
-	</script>
+            var hideSpinner = function () {
+                var el = document.getElementById("spinner");
+                el.classList.add("invisible");
+            }
+
+            var formData = function () {
+                var dataForm = {};
+                var radioButtonsDoctor = document.getElementsByName('score-point-doctor');
+
+                for (var i = 0; i < radioButtonsDoctor.length; i++) {
+                    if (radioButtonsDoctor[i].checked) {
+                        dataForm.doctorScore = radioButtonsDoctor[i].value;
+                    }
+                }
+
+                var radioButtonsClinic = document.getElementsByName('score-point-clinic');
+
+                for (var i = 0; i < radioButtonsClinic.length; i++) {
+                    if (radioButtonsClinic[i].checked) {
+                        dataForm.clinicScore = radioButtonsClinic[i].value;
+                    }
+                }
+
+                var t = document.getElementById('t');
+                dataForm.t = t.value;
+
+                var appointmentId = document.getElementById('appointmentId');
+                dataForm.appointmentId = appointmentId.value;
+
+                var comments = document.querySelectorAll('textarea');
+
+                for (var i = 0; i < comments.length; i++) {
+                    if (comments[i].value.length > 1) {
+                        dataForm[comments[i].name] = comments[i].value;
+                    }
+                    ;
+                }
+                ;
+                return dataForm;
+            };
+
+            var closeAlert = function (name) {
+                for (var i = 0; i < alertPopup.length; i++) {
+                    alertPopup[i].addEventListener('click', function (event) {
+                        var element = event.target;
+                        if (element.classList.contains('btn__item')
+                            || element.classList
+                                .contains('fa-close')) {
+                            hideMessage(name);
+                        }
+                    });
+                }
+            };
+
+            var showMessage = function (name, header, text) {
+                var headerNode = document.querySelector('#' + name
+                    + '-header');
+                while (headerNode.firstChild) {
+                    headerNode.removeChild(headerNode.firstChild);
+                }
+                headerNode.innerHTML = header;
+                var textNode = document.querySelector('#' + name
+                    + '-text');
+                while (textNode.firstChild) {
+                    textNode.removeChild(textNode.firstChild);
+                }
+                textNode.innerHTML = text;
+                var alertElement = document.querySelector('#' + name
+                    + '-alert');
+                alertElement.classList.remove('invisible');
+                closeAlert(name);
+            };
+
+            var hideMessage = function (name) {
+                var headerNode = document.querySelector('#' + name
+                    + '-header');
+                while (headerNode.firstChild) {
+                    headerNode.removeChild(headerNode.firstChild);
+                }
+                var textNode = document.querySelector('#' + name
+                    + '-text');
+                while (textNode.firstChild) {
+                    textNode.removeChild(textNode.firstChild);
+                }
+                var alertElement = document.querySelector('#' + name
+                    + '-alert');
+                alertElement.classList.add('invisible');
+            };
+
+            var saveScores = function (event) {
+                event.preventDefault();
+                var tokenValue = $("meta[name='_csrf']").attr("content");
+                showSpinner();
+                $.ajax({
+                    url: '/api/saveReview',
+                    dataType: 'json',
+                    headers: {
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': tokenValue
+                    },
+                    type: 'POST',
+                    data: JSON.stringify(formData()),
+                    cache: false,
+                    success: function (data) {
+                        console.log('Success', data);
+                        hideSpinner();
+                        showMessage('success', 'Success',
+                            'Your comment was received. You will be redirected to the main page in 5 seconds. If you are not redirected automatically, then click <a href="/">here</a>.');
+                        window.setTimeout(function () {
+                            window.location.href = "/";
+                        }, 5000);
+                    }.bind(this),
+                    error: function (xhr, status, err) {
+                        console.log('Error', xhr, status, err);
+                        hideSpinner();
+                        showMessage('fail', 'Error',
+                            'Your comment could not be sent');
+                    }.bind(this)
+                });
+            };
+
+            sendButton.addEventListener('click', saveScores);
+        });
+</script>
 
 </body>
 </html>
