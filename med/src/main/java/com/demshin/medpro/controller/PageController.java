@@ -177,12 +177,12 @@ public class PageController {
         initialState.setNetwork(Constants.ALL);
         initialState.setRegionId(Constants.ALL);
         initialState.setSpecialityId(Constants.ALL);
-        initialState.setSearchType("doctors");
+        initialState.setSearchType("");
         initialState.setOptionsReg(new ArrayList());
         initialState.setOptionsSpec(new ArrayList());
         initialState.setDoctor(new Doctor(new ArrayList(), new HashSet(), new HashSet()));
         initialState.setClinic(new Clinic(new HashSet(), new HashSet(), new HashSet()));
-        initialState.setClindocs(new ArrayList<Doctor>());
+        initialState.setClindocs(new ArrayList<>());
         String stringInitState = "";
         try {
             stringInitState = mapper.writeValueAsString(initialState);
