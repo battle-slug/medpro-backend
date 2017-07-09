@@ -30,6 +30,7 @@ import java.time.ZoneId;
 import java.time.temporal.ChronoUnit;
 import java.time.temporal.TemporalUnit;
 import java.util.Collection;
+import java.util.Date;
 
 @Component("customFailureHandler")
 public class CustomAuthenticationFailureHandler extends SimpleUrlAuthenticationFailureHandler {
@@ -67,10 +68,14 @@ public class CustomAuthenticationFailureHandler extends SimpleUrlAuthenticationF
         } else {
 
             LocalDateTime nowMinusWaitingTime = LocalDateTime.now().minus(Constants.FAILING_LOGIN_ATTEMPT_WAITING_TIME, ChronoUnit.MINUTES);
-            LocalDateTime lastFailingLoginAttemptTime = LocalDateTime.from(user.getLastFailingAttempt()
-                    .toInstant().atZone(ZoneId.of("UTC")));
+            Date lastFailingAttempt = user.getLastFailingAttempt();
+            LocalDateTime lastFailingLoginAttemptTime = null;
+            if (lastFailingAttempt != null) {
+                lastFailingLoginAttemptTime = LocalDateTime.from(lastFailingAttempt
+                        .toInstant().atZone(ZoneId.of("UTC")));
+            }
 
-            if (user.getLoginFailedAttempts() < Constants.MAX_FAILING_ATTEMPTS) {
+            if (lastFailingLoginAttemptTime == null || user.getLoginFailedAttempts() < Constants.MAX_FAILING_ATTEMPTS) {
                 logger.info("User {} max failing attempts not exceeded, incrementing and returning " +
                         "Authentication exception.", username);
                 userService.incrementLoginFailingAttempts(username);
