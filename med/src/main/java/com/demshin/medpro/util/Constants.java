@@ -5,8 +5,8 @@ import org.springframework.stereotype.Component;
 @Component
 public class Constants {
 	public static final String DOMAIN = "med-pro.pt";
-	public static final String LEAVE_REVIEW_MESSAGE_SUBJECT = "MedPro last appointment review invitation.";
-	public static final String LEAVE_REVIEW_MESSAGE_TEXT = "please follow the link below to leave a review for the experience with your last appointment.";
+	public static final String LEAVE_REVIEW_MESSAGE_SUBJECT = "O link para deixar um comentário sobre seu compromisso.";
+	public static final String LEAVE_REVIEW_MESSAGE_TEXT = "siga o link abaixo para deixar um comentário sobre a experiência com seu último compromisso.";
 	public static final String LEAVE_REVIEW_BASE_URL = "/leaveReview?id=%s&t=%s";
 	public static final int DEFAULT_PASSWORD_LENGTH = 8;
 	public static final int REVIEW_LINK_VALIDITY_DAYS = 7;

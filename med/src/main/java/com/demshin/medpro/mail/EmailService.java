@@ -149,7 +149,7 @@ public class EmailService {
         final MimeMessage mimeMessage = this.mailSender.createMimeMessage();
         final MimeMessageHelper message = new MimeMessageHelper(mimeMessage, true /* multipart */,
                 "UTF-8");
-        message.setSubject("Your appointment confirmation");
+        message.setSubject("A sua consulta foi marcada com sucesso");
         message.setFrom("MedPro");
         message.setTo(recipientEmail);
 

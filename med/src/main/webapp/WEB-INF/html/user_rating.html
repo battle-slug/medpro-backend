@@ -85,7 +85,7 @@
                                         <span class="doctor__contacts-data" th:text="${clinic.commercial_name}">Central Clinica oftalmologica de Santa Braga</span>
                                     </div>
                                     <div class="doctor__contacts-item">
-                                        <span class="doctor__contacts-title">Address</span>
+                                        <span class="doctor__contacts-title">Morada</span>
                                         <span class="doctor__contacts-data" th:text="${clinic.address}">Braga, Aparecao, Avenida General Norton de Matos, 13-2º</span>
                                     </div>
                                     <div class="doctor__contacts-item">
@@ -115,10 +115,10 @@
                     <div class="form__item form__item--textarea">
                         <div class="form__counter">
                             <span class="form__characters"></span>
-                            <span>You may insert just 500 characters</span>
+                            <span>Você pode inserir 500 caracteres</span>
                         </div>
                         <label for="doctor-comment">Comentario</label>
-                        <textarea id="doctor-comment" name="doctorReviewText" placeholder="Write your comment here"
+                        <textarea id="doctor-comment" name="doctorReviewText" placeholder=""
                                   maxlength="500"></textarea>
                     </div>
                 </fieldset>
@@ -141,7 +141,7 @@
                                 </div>
                                 <div class="doctor__contacts">
                                     <div class="doctor__contacts-item">
-                                        <span class="doctor__contacts-title">Address</span>
+                                        <span class="doctor__contacts-title">Morada</span>
                                         <span class="doctor__contacts-data" th:text="${clinic.address}">Braga, Aparecao, Avenida General Norton de Matos, 13-2º</span>
                                     </div>
                                 </div>
@@ -167,10 +167,10 @@
                     <div class="form__item form__item--textarea">
                         <div class="form__counter">
                             <span class="form__characters"></span>
-                            <span>You may insert just 500 characters</span>
+                            <span>Você pode inserir 500 caracteres</span>
                         </div>
                         <label for="clinic-comment">Comentario</label>
-                        <textarea id="clinic-comment" name="clinicReviewText" placeholder="Write your comment here"
+                        <textarea id="clinic-comment" name="clinicReviewText" placeholder=""
                                   maxlength="500"></textarea>
                     </div>
                 </fieldset>
@@ -343,8 +343,8 @@
                     success: function (data) {
                         console.log('Success', data);
                         hideSpinner();
-                        showMessage('success', 'Success',
-                            'Your comment was received. You will be redirected to the main page in 5 seconds. If you are not redirected automatically, then click <a href="/">here</a>.');
+                        showMessage('success', 'Sucesso',
+                            'O seu comentário foi recebido. Você será redirecionado para a página principal em 5 segundos. Se você não for redirecionado automaticamente, então clique <a href="/">aqui.</a>.');
                         window.setTimeout(function () {
                             window.location.href = "/";
                         }, 5000);
@@ -352,8 +352,8 @@
                     error: function (xhr, status, err) {
                         console.log('Error', xhr, status, err);
                         hideSpinner();
-                        showMessage('fail', 'Error',
-                            'Your comment could not be sent');
+                        showMessage('fail', 'Erro',
+                            'A sua avaliação não pode ser enviada agora, tente novamente mais tarde.');
                     }.bind(this)
                 });
             };
