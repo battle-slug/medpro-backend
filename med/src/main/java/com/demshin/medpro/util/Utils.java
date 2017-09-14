@@ -10,6 +10,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.Date;
 import java.util.Locale;
 
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -44,7 +45,7 @@ public class Utils {
 		return mapUri;
 	}
 
-	private static final String AB = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+	private static final String AB = "23456789ABCDEFGHIJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
 	private static SecureRandom rnd = new SecureRandom();
 
 	public static String randomString(int len) {
@@ -71,8 +72,15 @@ public class Utils {
 		
 	}
 
-//	public static void main(String... args) {
-//		System.out.println(formatDatePT(new Date(), "d 'de' MMMM YYYY"));
-//	}
+	public static void main(String... args) {
+		BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
+		for (int i = 0; i < 4; i++) {
+			String password = randomString(19);
+
+			String encrypted = passwordEncoder.encode(password);
+			System.out.println(password);
+			System.out.println(encrypted);
+		}
+	}
 
 }

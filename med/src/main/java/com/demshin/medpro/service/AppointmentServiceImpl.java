@@ -1,5 +1,6 @@
 package com.demshin.medpro.service;
 
+import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
@@ -193,8 +194,9 @@ public class AppointmentServiceImpl implements AppointmentService {
 				appointment.setPrimaryConfirmationSent(true);
 				dao.save(appointment);
 			}
-		} catch (MessagingException e) {
-			logger.warn(
+		} catch (MessagingException | IOException e) {
+			e.printStackTrace();
+			logger.error(
 					"Failed sending message with appointment confirmation {}", appointment.getId());
 		}
 	}
@@ -519,8 +521,9 @@ public class AppointmentServiceImpl implements AppointmentService {
 						        appointmentToReview.getPatient().getEmail(),
 						        "link-with-description-email");
 						dao.save(appointmentToReview);
-					} catch (MessagingException e) {
-						logger.info(
+					} catch (MessagingException | IOException e) {
+						e.printStackTrace();
+						logger.error(
 						        "Failed sending message with review invitation for appointment {}",
 						        id);
 						throw new IllegalDataException(

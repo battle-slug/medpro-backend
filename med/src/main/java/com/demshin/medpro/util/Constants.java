@@ -17,7 +17,7 @@ public class Constants {
 	public static final String FRIDAY = "Friday";
 	public static final String SATURDAY = "Saturday";
 	public static final String SUNDAY = "Sunday";
-	public static final int PAGE_SIZE = 2;
+	public static final int PAGE_SIZE = 20;
 	public static final String ORDER_BY_PRICE = " order by price asc ";
 	public static final String ORDER_BY_REVIEWS = " order by reviewsnumber desc ";
 	public static final String ORDER_BY_RATING = " order by rating desc ";

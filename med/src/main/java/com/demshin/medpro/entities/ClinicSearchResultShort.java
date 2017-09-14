@@ -26,13 +26,13 @@ public class ClinicSearchResultShort implements Serializable {
     private String image;
 
     @Column(name = "rating", columnDefinition = "INT(2) default '0'")
-    private int rating;
+    private Integer rating;
 
     @Column(name = "reviewsnumber", columnDefinition = "INT(12) default '0'")
-    private int reviewsNumber;
+    private Integer reviewsNumber;
 
     @Column(name = "network")
-    private boolean network;
+    private Boolean network;
 
     @Lob
     @Column(name = "description")
@@ -83,27 +83,27 @@ public class ClinicSearchResultShort implements Serializable {
         this.image = image;
     }
 
-    public int getRating() {
+    public Integer getRating() {
         return rating;
     }
 
-    public void setRating(int rating) {
+    public void setRating(Integer rating) {
         this.rating = rating;
     }
 
-    public int getReviewsNumber() {
+    public Integer getReviewsNumber() {
         return reviewsNumber;
     }
 
-    public void setReviewsNumber(int reviewsNumber) {
+    public void setReviewsNumber(Integer reviewsNumber) {
         this.reviewsNumber = reviewsNumber;
     }
 
-    public boolean isNetwork() {
+    public Boolean isNetwork() {
         return network;
     }
 
-    public void setNetwork(boolean network) {
+    public void setNetwork(Boolean network) {
         this.network = network;
     }
 

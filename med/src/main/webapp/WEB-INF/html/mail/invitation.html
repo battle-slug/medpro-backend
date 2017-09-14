@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+<table border="0" cellpadding="0" cellspacing="0" bgcolor="#ffffff" style="margin:0; padding-top:50px; padding-bottom: 50px; background-image: url(https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/mail/bg-email-light.jpg);
+  background-size: 200px;" width="100%">
+    <tr>
+        <td>
+            <table width="100%" border="0" cellpadding="0" cellspacing="0" bgcolor="#ffffff"
+                   style="max-width: 600px; min-width: 320px; margin-left: auto; margin-right: auto; padding:0; border: 5px solid #e0eef2; border-radius: 5px; color: #221e1f;">
+                <!-- Logo -->
+                <tr>
+                    <td style="padding-top: 30px; padding-left: 30px; padding-right: 30px;">
+                        <a href="https://med-pro.pt" target="_blank">
+                            <img src="https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/images/mail/logo-email.jpg" alt="MedPro" width="110" height="25"
+                                 style="vertical-align: bottom;">
+                        </a>
+                    </td>
+                </tr>
+                <!-- Appeal -->
+					<tr>
+						<td
+							style="padding-top: 20px; padding-left: 30px; padding-right: 30px; padding-bottom: 10px;">
+							<span
+							style="font-family: Verdana, Geneva, sans-serif; font-size: 16px; line-height: 1;"><b>ESTIMADO
+									CLIENTE!</b></span>
+						</td>
+					</tr>
+
+					<tr>
+						<td
+							style="padding-top: 20px; padding-left: 30px; padding-right: 30px; padding-bottom: 10px;">
+							<span
+							style="font-family: Verdana, Geneva, sans-serif; font-size: 16px; line-height: 1;">MedPro
+								oferece-lhe uma nova plataforma on-line para os marcações para
+								as consultas do médico, que permitirá aumentar o número de
+								pacientes e eficiência.</span>
+						</td>
+					</tr>
+
+					<tr>
+
+						<td
+							style="padding-top: 20px; padding-left: 30px; padding-right: 30px; padding-bottom: 10px;">
+							<span
+							style="font-family: Verdana, Geneva, sans-serif; font-size: 16px; line-height: 1;">A
+								nossa plataforma oferece um sistema flexível de preços para as
+								clínicas e médicos, com uma grande variedade de serviços
+								escaláveis. A clínica ou o próprio médico determinam o pacote
+								exigido, e graças ao sistema de controle de entrada para
+								consulta.</span>
+						</td>
+					</tr>
+
+					<tr>
+
+						<td
+							style="padding-top: 20px; padding-left: 30px; padding-right: 30px; padding-bottom: 10px;">
+							<span
+							style="font-family: Verdana, Geneva, sans-serif; font-size: 16px; line-height: 1;">No
+								momento, o serviço está em versão beta, e estamos ansiosos para
+								seus comentários e classificações.</span>
+						</td>
+					</tr>
+
+					<tr>
+						<td
+							style="padd ing-top: 20px; padding-left: 30px; padding-right: 30px; padding-bottom: 10px;">
+							<span
+							style="font-family: Verdana, Geneva, sans-serif; font-size: 16px; line-height: 1;">O
+								período de teste é gratuito, bem como a possibilidade de
+								adicionar uma clínica gratuita ou médico em nosso banco de dados
+								sem a necessidade de agendar realmente uma consulta.</span>
+						</td>
+					</tr>
+
+					<!-- Link to the dashboard -->
+
+					<tr>
+						<td
+							style="padding-top: 10px; padding-left: 30px; padding-right: 30px;">
+							<span
+							style="font-family: Verdana, Geneva, sans-serif; font-size: 16px; line-height: 1;">Para
+								aceder à sua conta pessoal, siga o link - <a data-th-href="${link}"
+								data-th-text="${link}" target="_blank">https://med-pro.pt/login</a>.
+						</span>
+						</td>
+					</tr>
+					<!-- Login -->
+					<tr>
+						<td style="padding-left: 30px; padding-right: 30px;"><span
+							style="font-family: Verdana, Geneva, sans-serif; font-size: 16px; line-height: 2;">O
+								seu login: <span data-th-text="${login}">login</span>
+						</span></td>
+					</tr>
+					<!-- Password -->
+					<tr>
+						<td style="padding-left: 30px; padding-right: 30px;"><span
+							style="font-family: Verdana, Geneva, sans-serif; font-size: 16px; line-height: 2;">Sua
+								senha nova: <span data-th-text="${password}">password</span>
+						</span></td>
+					</tr>
+					<!-- Signature -->
+					<tr>
+						<td
+							style="padding-top: 20px; padding-left: 30px; padding-right: 30px; padding-bottom: 30px;">
+							<span
+							style="font-family: Verdana, Geneva, sans-serif; font-size: 16px;">Atenciosamente,</br>
+								<i
+								style="margin-left: 20px; font-family: Verdana, Geneva, sans-serif; font-size: 16px;">a
+									equipa MedPro</i></span>
+						</td>
+					</tr>
+				</table>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

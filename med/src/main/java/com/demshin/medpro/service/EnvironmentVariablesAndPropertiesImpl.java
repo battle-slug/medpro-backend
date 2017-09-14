@@ -13,6 +13,10 @@ public class EnvironmentVariablesAndPropertiesImpl implements EnvironmentVariabl
 	private static final String userImagesBucket = System.getProperty("AWS_USER_IMAGES_BUCKET");
 	private static final String jsFolder = System.getProperty("AWS_JS_FOLDER");
 	private static final String emailToSendFrom = System.getProperty("EMAIL_FROM");
+	private static final String emailToSendFromAliasSupport = System.getProperty("EMAIL_FROM_ALIAS_SUPPORT");
+	// This is not email but human readable name to be shown in the message, e.g. "MedPro Support"
+	private static final String emailToSendFromAliasSupportName = System.getProperty("EMAIL_FROM_ALIAS_SUPPORT_NAME");
+
 	private static final String passwordToSendFrom = System.getProperty("EMAIL_PASSWORD_FROM");
 	private static final String hostToSendFrom = System.getProperty("EMAIL_HOST_FROM");
 	private static final String portToSendFrom = System.getProperty("EMAIL_PORT_FROM");
@@ -49,7 +53,17 @@ public class EnvironmentVariablesAndPropertiesImpl implements EnvironmentVariabl
 		return emailToSendFrom;
 	}
 
-	@Override
+    @Override
+    public String getEmailToSendFromAliasSupport() {
+        return emailToSendFromAliasSupport;
+    }
+
+    @Override
+    public String getEmailToSendFromAliasSupportName() {
+        return emailToSendFromAliasSupportName;
+    }
+
+    @Override
 	public String getPasswordToSendFrom() {
 		return passwordToSendFrom;
 	}
@@ -59,7 +73,7 @@ public class EnvironmentVariablesAndPropertiesImpl implements EnvironmentVariabl
 		return hostToSendFrom;
 	}
 
-	@Override
+    @Override
 	public String getPortToSendFrom() {
 		return portToSendFrom;
 	}

@@ -1,6 +1,5 @@
 package com.demshin.medpro.service;
 
-import java.util.Date;
 import java.util.Locale;
 
 import javax.mail.MessagingException;
@@ -32,6 +31,9 @@ public interface UserService extends UserDetailsService {
 
 	void generateAndSendPassword(Long clinicId, String email, Locale local)
 	        throws IllegalDataException, MessagingException;
+
+	void sendInvitationEmail(Long clinicId, String email, Locale local)
+			throws IllegalDataException, MessagingException;
 
 	void generateAndSendPasswordForAnonimous(String email, Locale locale)
 	        throws IllegalDataException, MessagingException;;

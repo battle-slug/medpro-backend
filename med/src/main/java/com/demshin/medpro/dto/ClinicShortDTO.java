@@ -20,11 +20,11 @@ public class ClinicShortDTO {
 
 	private String image;
 
-	private int rating;
+	private Integer rating;
 
-	private int reviewsNumber;
+	private Integer reviewsNumber;
 
-	private boolean network;
+	private Boolean network;
 
 	private String description;
 
@@ -80,23 +80,23 @@ public class ClinicShortDTO {
 		this.image = image;
 	}
 
-	public int getRating() {
+	public Integer getRating() {
 		return rating;
 	}
 
-	public void setRating(int rating) {
+	public void setRating(Integer rating) {
 		this.rating = rating;
 	}
 
-	public int getReviewsNumber() {
+	public Integer getReviewsNumber() {
 		return reviewsNumber;
 	}
 
-	public void setReviewsNumber(int reviewsNumber) {
+	public void setReviewsNumber(Integer reviewsNumber) {
 		this.reviewsNumber = reviewsNumber;
 	}
 
-	public boolean isNetwork() {
+	public Boolean isNetwork() {
 		return network;
 	}
 

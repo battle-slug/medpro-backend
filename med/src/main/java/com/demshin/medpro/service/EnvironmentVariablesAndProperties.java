@@ -15,6 +15,10 @@ public interface EnvironmentVariablesAndProperties {
 
 	String getEmailToSendFrom();
 
+	String getEmailToSendFromAliasSupport();
+
+	String getEmailToSendFromAliasSupportName();
+
 	String getPasswordToSendFrom();
 
 	String getHostToSendFrom();

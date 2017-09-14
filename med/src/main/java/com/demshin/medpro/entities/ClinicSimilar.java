@@ -25,10 +25,10 @@ public class ClinicSimilar {
 	private String image;
 
 	@Column(name = "rating")
-	private int rating;
+	private Integer rating;
 
 	@Column(name = "reviewsnumber")
-	private int reviewsNumber;
+	private Integer reviewsNumber;
 
 	public ClinicSimilar() {
 		super();
@@ -59,19 +59,19 @@ public class ClinicSimilar {
 		this.image = image;
 	}
 
-	public int getRating() {
+	public Integer getRating() {
 		return rating;
 	}
 
-	public void setRating(int rating) {
+	public void setRating(Integer rating) {
 		this.rating = rating;
 	}
 
-	public int getReviewsNumber() {
+	public Integer getReviewsNumber() {
 		return reviewsNumber;
 	}
 
-	public void setReviewsNumber(int reviewsNumber) {
+	public void setReviewsNumber(Integer reviewsNumber) {
 		this.reviewsNumber = reviewsNumber;
 	}
 

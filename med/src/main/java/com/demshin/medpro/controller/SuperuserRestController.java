@@ -412,4 +412,51 @@ public class SuperuserRestController {
 
 	}
 
+	@ResponseBody
+	@RequestMapping(value = "/api/sendInvitationEmail", method = RequestMethod.POST, produces = {
+			"application/json" })
+	public ResponseEntity sendInvitationEmail(HttpServletRequest request,
+											   HttpServletResponse response,
+	        @RequestParam(value = "email", defaultValue = "") String email,
+											   @RequestParam(value = "clinicId", defaultValue = "-1") String clinicId, Locale locale) {
+		Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+		if (principal instanceof UserDetails) {
+			UserDetails userDetails = (UserDetails) principal;
+			String username = userDetails.getUsername();
+			logger.info("Invitation email send request for clinic id {} requested by logged in user {}", clinicId, username);
+			boolean isAdmin = false;
+			Collection<? extends GrantedAuthority> authorities = userDetails.getAuthorities();
+			for (GrantedAuthority grantedAuthority : authorities) {
+				if (grantedAuthority.getAuthority().equals("ROLE_ADMIN")) {
+					isAdmin = true;
+					break;
+				}
+			}
+			if (isAdmin) {
+				try {
+					userService.sendInvitationEmail(Long.parseLong(clinicId), email, locale);
+				} catch (IllegalDataException e) {
+					e.printStackTrace();
+					return new ResponseEntity<>("", HttpStatus.UNPROCESSABLE_ENTITY);
+				} catch (NumberFormatException e) {
+					e.printStackTrace();
+					return new ResponseEntity<>("", HttpStatus.UNPROCESSABLE_ENTITY);
+				} catch (MessagingException e) {
+					e.printStackTrace();
+					return new ResponseEntity<>("Error sending mail",
+							HttpStatus.UNPROCESSABLE_ENTITY);
+				}
+
+				logger.info(
+						"Sent invitation email for clinic id {} requested by logged in user {}",
+						clinicId, username);
+				return new ResponseEntity<>("", HttpStatus.OK);
+			}
+
+		}
+		logger.warn("Principal is anonimous, not autorized");
+		return new ResponseEntity<>(HttpStatus.FORBIDDEN);
+
+	}
+
 }

@@ -1,5 +1,6 @@
 package com.demshin.medpro.service;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashSet;
@@ -30,6 +31,7 @@ import com.demshin.medpro.util.StateType;
 import com.demshin.medpro.util.UserProfileType;
 import com.demshin.medpro.util.Utils;
 import com.demshin.medpro.validation.ValidationService;
+import com.google.common.base.Strings;
 
 @Service
 @Transactional
@@ -78,9 +80,14 @@ public class UserServiceImpl implements UserService {
     public User loadUserByUsername(String username) throws UsernameNotFoundException {
         logger.debug("Trying to find user by username: {}", username);
         User user = dao.findByUsername(username);
-        logger.debug("Returning user {} found by username {}", user, username);
+        logger.debug("Returning user: {} found by username {}", user, username);
         if (user == null) {
+            logger.warn("Username: {} not found, refused.", username, user.getState().getType());
             throw new UsernameNotFoundException("Username not found: " + username);
+        } else if (!user.getState().getType().equals(StateType.ACTIVE.getState())) {
+            logger.warn("Not active user: {} having state {} tries to login, refused.",
+                    username, user.getState().getType());
+            throw new UsernameNotFoundException("Username not active: " + username);
         }
         return user;
     }
@@ -252,9 +259,70 @@ public class UserServiceImpl implements UserService {
             user.setUserProfiles(userProfiles);
         }
         user.setPassword(encodedPassword);
-        emailService.sendPasswordMail(user.getUsername(), password, email, "password-reset",
-                locale);
+        try {
+            emailService.sendPasswordMail(user.getUsername(), password, email, "password-reset",
+                    locale);
+        } catch (IOException e) {
+            logger.error("Error while sending new password email for user email {}, " +
+                    "clinic id {}, exception: {}", email, clinicId, e.getMessage());
+            e.printStackTrace();
+            throw new MessagingException(e.getMessage());
+        }
         update(user);
+    }
+
+    @Override
+	public void sendInvitationEmail(Long clinicId, String email, Locale locale)
+	        throws IllegalDataException, MessagingException {
+		if (clinicId == null || email == null || locale == null) {
+            IllegalDataException e = new IllegalDataException();
+            List<String> errors = new ArrayList<String>();
+            errors.add("One or more parameters are null.");
+            e.setCauses(errors);
+            throw e;
+        }
+        User user = findByClinicId(clinicId);
+        if (user != null) {
+            String currentEmail = user.getEmail();
+			if (!Strings.isNullOrEmpty(currentEmail) && currentEmail.equals(email)) {
+			    if (user.getInvitationEmailSent()) {
+                    IllegalDataException e = new IllegalDataException();
+                    List<String> errors = new ArrayList<String>();
+                    errors.add(
+                            "Invitation email was already sent earlier.");
+                    e.setCauses(errors);
+                    throw e;
+                }
+                String password = Utils.randomString(Constants.DEFAULT_PASSWORD_LENGTH);
+                String encodedPassword = hashPass(password);
+                try {
+                    emailService.sendInvitation(currentEmail, password,
+                            locale);
+                } catch (IOException e) {
+                    logger.error("Error while sending invitation email for user email {}, " +
+                            "clinic id {}, exception: {}", currentEmail, clinicId, e.getMessage());
+                    e.printStackTrace();
+                    throw new MessagingException(e.getMessage());
+                }
+                user.setInvitationEmailSent(true);
+                user.setPassword(encodedPassword);
+                update(user);
+            }
+			else if (!currentEmail.equals(email)) {
+				IllegalDataException e = new IllegalDataException();
+				List<String> errors = new ArrayList<String>();
+				errors.add(
+				        "Email doesn't coincide with the one in the database. Please save the clinic with new email.");
+				e.setCauses(errors);
+				throw e;
+			}
+        } else {
+            IllegalDataException e = new IllegalDataException();
+            List<String> errors = new ArrayList<String>();
+            errors.add("Email is not set. Please set email first and save the clinic.");
+            e.setCauses(errors);
+            throw e;
+        }
     }
 
     @Override
@@ -277,8 +345,15 @@ public class UserServiceImpl implements UserService {
         }
 
         user.setPassword(encodedPassword);
-        emailService.sendPasswordMail(user.getUsername(), password, email, "password-reset",
-                locale);
+        try {
+            emailService.sendPasswordMail(user.getUsername(), password, email, "password-reset",
+                    locale);
+        } catch (IOException e) {
+            logger.error("Error while sending password for anonimous for user email {}, " +
+                    "exception: {}", email, e.getMessage());
+            e.printStackTrace();
+            throw new MessagingException(e.getMessage());
+        }
         update(user);
         logger.info("User with email {} is set new password and the new password send to the user's email", email);
     }

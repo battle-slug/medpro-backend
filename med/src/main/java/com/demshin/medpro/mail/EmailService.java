@@ -79,14 +79,15 @@ public class EmailService {
      */
     public void sendPasswordMail(final String recipientName, final String password,
                                  final String recipientEmail, final String htmlContent, final Locale locale)
-            throws MessagingException {
+            throws MessagingException, IOException, IllegalDataException {
 
         // Prepare message using a Spring helper
         final MimeMessage mimeMessage = this.mailSender.createMimeMessage();
         final MimeMessageHelper message = new MimeMessageHelper(mimeMessage, true /* multipart */,
                 "UTF-8");
-        message.setSubject("MedPro account password recovery");
-        message.setFrom("MedPro");
+        message.setSubject("Recuperação de senha");
+        message.setFrom(environmentVariablesAndProperties.getEmailToSendFromAliasSupport(),
+                environmentVariablesAndProperties.getEmailToSendFromAliasSupportName());
         message.setTo(recipientEmail);
 
         // Prepare the evaluation context
@@ -94,33 +95,52 @@ public class EmailService {
         ctx.setVariable("name", recipientName);
         ctx.setVariable("login", recipientName);
         ctx.setVariable("password", password);
+		ctx.setVariable("link", "https://" + Constants.DOMAIN + "/login");
 
         // Create the HTML body using Thymeleaf
         final String output = htmlTemplateEngine.process("password-reset", ctx);
         message.setText(output, true /* isHtml */);
 
-        // Add the inline images, referenced from the HTML code as
-        // "cid:image-name"
-		// message.addInline("logo", new ClassPathResource(BACKGROUND_IMAGE),
-		// PNG_MIME);
-		// message.addInline("main_bg", new
-		// ClassPathResource(LOGO_BACKGROUND_IMAGE),
-		// PNG_MIME);
-        // Send mail
+        this.mailSender.send(mimeMessage);
+    }
+
+    public void sendInvitation(final String recipientEmail, String password, final Locale locale)
+            throws MessagingException, IOException, IllegalDataException  {
+
+        // Prepare message using a Spring helper
+        final MimeMessage mimeMessage = this.mailSender.createMimeMessage();
+        final MimeMessageHelper message = new MimeMessageHelper(mimeMessage, true /* multipart */,
+                "UTF-8");
+        message.setSubject("A convite dо MedPRO");
+        message.setFrom(environmentVariablesAndProperties.getEmailToSendFromAliasSupport(),
+                environmentVariablesAndProperties.getEmailToSendFromAliasSupportName());
+        message.setTo(recipientEmail);
+
+        // Prepare the evaluation context
+        final Context ctx = new Context(locale);
+        ctx.setVariable("login", recipientEmail);
+        ctx.setVariable("password", password);
+		ctx.setVariable("link", "https://" + Constants.DOMAIN + "/login");
+
+        // Create the HTML body using Thymeleaf
+        final String output = htmlTemplateEngine.process("invitation", ctx);
+        message.setText(output, true /* isHtml */);
+
         this.mailSender.send(mimeMessage);
     }
 
     public void sendLinkWithDescription(final String recipientName, final String link,
                                         final String description, final String subject,
                                         final String recipientEmail, final String htmlContent)
-            throws MessagingException {
+            throws MessagingException, IOException, IllegalDataException {
 
         // Prepare message using a Spring helper
         final MimeMessage mimeMessage = this.mailSender.createMimeMessage();
         final MimeMessageHelper message = new MimeMessageHelper(mimeMessage, true /* multipart */,
                 "UTF-8");
         message.setSubject(subject);
-        message.setFrom("MedPro");
+        message.setFrom(environmentVariablesAndProperties.getEmailToSendFromAliasSupport(),
+                environmentVariablesAndProperties.getEmailToSendFromAliasSupportName());
         message.setTo(recipientEmail);
 
         // Prepare the evaluation context
@@ -143,14 +163,15 @@ public class EmailService {
 
     public void sendAppointmentConfirmation(final String recipientName, final String recipientEmail, final String date,
                                             final String time, final DoctorProfile doctorProfile, final Clinic clinic)
-            throws MessagingException {
+            throws MessagingException, IOException {
 
         // Prepare message using a Spring helper
         final MimeMessage mimeMessage = this.mailSender.createMimeMessage();
         final MimeMessageHelper message = new MimeMessageHelper(mimeMessage, true /* multipart */,
                 "UTF-8");
         message.setSubject("A sua consulta foi marcada com sucesso");
-        message.setFrom("MedPro");
+        message.setFrom(environmentVariablesAndProperties.getEmailToSendFromAliasSupport(),
+                environmentVariablesAndProperties.getEmailToSendFromAliasSupportName());
         message.setTo(recipientEmail);
 
         // Prepare the evaluation context
@@ -190,7 +211,8 @@ public class EmailService {
         final MimeMessageHelper message = new MimeMessageHelper(mimeMessage, true /* multipart */,
                 "UTF-8");
         message.setSubject(emailMessage.getSubject());
-        message.setFrom("MedPro");
+        message.setFrom(environmentVariablesAndProperties.getEmailToSendFromAliasSupport(),
+                environmentVariablesAndProperties.getEmailToSendFromAliasSupportName());
         List<String> stringsTo = Arrays.asList(environmentVariablesAndProperties.getEmailsToSendFromFormFeedback().split(","));
 
         for (String to : stringsTo) {

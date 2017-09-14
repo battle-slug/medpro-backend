@@ -5,6 +5,7 @@ import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.time.temporal.ChronoUnit;
 import java.util.Collection;
+import java.util.Date;
 
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServletRequest;
@@ -76,26 +77,32 @@ public class CustomAuthenticationSuccessHandler extends SimpleUrlAuthenticationF
 
         User user = (User) userService.loadUserByUsername(username);
 
-        LocalDateTime nowMinusWaitingTime = LocalDateTime.now(ZoneId.of("UTC")).minus(Constants.FAILING_LOGIN_ATTEMPT_WAITING_TIME, ChronoUnit.MINUTES);
-        LocalDateTime lastFailingLoginAttemptTime = LocalDateTime.from(user.getLastFailingAttempt()
-                .toInstant().atZone(ZoneId.of("UTC")));
+        Date lastFailingAttempt = user.getLastFailingAttempt();
 
-        if (user.getLoginFailedAttempts() >= Constants.MAX_FAILING_ATTEMPTS &&
-                nowMinusWaitingTime.isBefore(lastFailingLoginAttemptTime)) {
-            logger.info("User {} max failing attempts exceeded and waiting period is in action, returning " +
-                    "User Locked message.", username);
-            new SecurityContextLogoutHandler().logout(request, response, authentication);
-            if (session != null || allowSessionCreation) {
-                request.getSession().setAttribute(Constants.USER_TEMPORARILY_LOCKED,
-                        "exception");
+        if (lastFailingAttempt == null) {
+            logger.info("User {} last failing attempt is null, successful login.", username);
+        } else {
+
+            LocalDateTime nowMinusWaitingTime = LocalDateTime.now(ZoneId.of("UTC")).minus(Constants.FAILING_LOGIN_ATTEMPT_WAITING_TIME, ChronoUnit.MINUTES);
+            LocalDateTime lastFailingLoginAttemptTime = LocalDateTime.from(lastFailingAttempt
+                    .toInstant().atZone(ZoneId.of("UTC")));
+
+            if (user.getLoginFailedAttempts() >= Constants.MAX_FAILING_ATTEMPTS &&
+                    nowMinusWaitingTime.isBefore(lastFailingLoginAttemptTime)) {
+                logger.info("User {} max failing attempts exceeded and waiting period is in action, returning " +
+                        "User Locked message.", username);
+                new SecurityContextLogoutHandler().logout(request, response, authentication);
+                if (session != null || allowSessionCreation) {
+                    request.getSession().setAttribute(Constants.USER_TEMPORARILY_LOCKED,
+                            "exception");
+                }
+
+                return defaultFailureUrl;
             }
 
-            return defaultFailureUrl;
+            userService.zeroLoginAttempts(username);
+            logger.info("User {} max failing attempts not exceeded and/or waiting period is over, successful login.", username);
         }
-
-        userService.zeroLoginAttempts(username);
-        logger.info("User {} max failing attempts not exceeded and/or waiting period is over, successful login.", username);
-
 
         boolean isClinic = false;
         boolean isAdmin = false;

@@ -13,6 +13,8 @@ public class UserDTO {
 	private String emailRepeat;
 
 	private String currentPassword;
+	
+	private Boolean invitationEmailSent;
 
 	public String getRecaptchaResponse() {
 		return recaptchaResponse;
@@ -76,6 +78,14 @@ public class UserDTO {
 
 	public void setPasswordNewRepeat(String passwordNewRepeat) {
 		this.passwordNewRepeat = passwordNewRepeat;
+	}
+
+	public Boolean getInvitationEmailSent() {
+		return invitationEmailSent;
+	}
+
+	public void setInvitationEmailSent(Boolean invitationEmailSent) {
+		this.invitationEmailSent = invitationEmailSent;
 	}
 
 }

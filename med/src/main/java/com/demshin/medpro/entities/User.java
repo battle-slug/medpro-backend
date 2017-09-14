@@ -56,6 +56,9 @@ public class User implements UserDetails, CredentialsContainer {
 	private String password;
 	@Column(name = "email")
 	private String email;
+
+	@Column(name = "invitation_email_sent", columnDefinition = "boolean default false")
+	private Boolean invitationEmailSent;
 	
 	@Transient
 	@JsonSerialize
@@ -293,6 +296,15 @@ public class User implements UserDetails, CredentialsContainer {
 
 	public Date getLastLogin() {
 		return lastLogin;
+	}
+
+
+	public Boolean getInvitationEmailSent() {
+		return invitationEmailSent;
+	}
+
+	public void setInvitationEmailSent(Boolean invitationEmailSent) {
+		this.invitationEmailSent = invitationEmailSent;
 	}
 
 	public void setLastLogin(Date lastLogin) {

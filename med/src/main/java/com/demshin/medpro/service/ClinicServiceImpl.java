@@ -16,8 +16,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import com.demshin.medpro.entities.*;
-import com.demshin.medpro.util.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -32,7 +30,23 @@ import com.demshin.medpro.dto.ClinicShortDTO;
 import com.demshin.medpro.dto.ClinicUserDTO;
 import com.demshin.medpro.dto.Results;
 import com.demshin.medpro.dto.UserDTO;
+import com.demshin.medpro.entities.AccountType;
+import com.demshin.medpro.entities.Clinic;
+import com.demshin.medpro.entities.ClinicSearchResultShort;
+import com.demshin.medpro.entities.ClinicSuperuser;
+import com.demshin.medpro.entities.Counters;
+import com.demshin.medpro.entities.Option;
+import com.demshin.medpro.entities.Review;
+import com.demshin.medpro.entities.SpecialityDescription;
+import com.demshin.medpro.entities.State;
+import com.demshin.medpro.entities.User;
+import com.demshin.medpro.entities.UserProfile;
 import com.demshin.medpro.exception.IllegalDataException;
+import com.demshin.medpro.util.AccountTypeEnum;
+import com.demshin.medpro.util.Constants;
+import com.demshin.medpro.util.RecaptchaVerifierService;
+import com.demshin.medpro.util.StateType;
+import com.demshin.medpro.util.UserProfileType;
 import com.demshin.medpro.validation.ValidationService;
 
 @Service
@@ -185,6 +199,7 @@ public class ClinicServiceImpl implements ClinicService {
         UserDTO tempUser = new UserDTO();
         tempUser.setEmail(user.getEmail());
         tempUser.setUser_id(user.getUser_id());
+		tempUser.setInvitationEmailSent(user.getInvitationEmailSent());
         clinicUser.setClinic(clinic);
         clinicUser.setUser(tempUser);
         logger.info("Returning ClinicUserDTO for clinic_id {}", clinic_id);
