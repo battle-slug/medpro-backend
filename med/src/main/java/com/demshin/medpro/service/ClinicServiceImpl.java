@@ -724,6 +724,7 @@ public class ClinicServiceImpl implements ClinicService {
         result.setCommercial_name(clinic.getCommercial_name());
         result.setAddress(clinic.getAddress());
         result.setDescription(clinic.getDescription());
+        result.setSchedule(clinic.getSchedule());
         result.setEmail(clinic.getEmail());
         result.setPhone(clinic.getPhone());
         result.setImage(clinic.getImage());
