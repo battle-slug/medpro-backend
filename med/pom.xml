@@ -14,7 +14,7 @@
 		<!-- <org.springframework.security-version>4.0.3.RELEASE</org.springframework.security-version> -->
 		<org.aspectj-version>1.6.10</org.aspectj-version>
 		<org.slf4j-version>1.7.0</org.slf4j-version>
-		<hibernate.version>4.3.8.Final</hibernate.version>
+		<hibernate.version>5.3.38.Final</hibernate.version>
 		<hikaricp.version>2.4.1</hikaricp.version>
 		<thymeleaf.version>3.0.2.RELEASE</thymeleaf.version>
 		<spring-cloud-version>1.2.0.BUILD-SNAPSHOT</spring-cloud-version>
